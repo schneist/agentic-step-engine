@@ -793,6 +793,8 @@ open:
   - { id: "O#66", type: open, status: resolved, issue: 26, source: "findings.md#O#66", verified: 2026-11-16, title: "sbt test in der Cloud-Session: zwei Tests rot; beide Tests falsch (PID aus dem Namensraum der Sandbox, /tmp-Wege aus PATH), korrigiert", tested_by: [ase.core.LocalToolsSuite, ase.core.SandboxSuite] }
   - { id: "O#67", type: open, status: resolved, issue: 27, source: "findings.md#O#67", verified: 2026-11-15, resolved_by: "D#110", title: "bin/ase meldet Fehlschläge ununterscheidbar und verschluckt die Ausgabe von sbt" }
   - { id: "O#68", type: open, status: resolved, issue: 28, source: "findings.md#O#68", verified: 2026-11-17, resolved_by: "M#65", title: "Fan-out in Modellplänen: bis N = 100 vollständig (Eval 10, M#65)" }
+  - { id: "O#69", type: open, status: open, issue: 29, source: "findings.md#O#69", verified: 2026-11-30, title: "Abschluss zählt keine Dateien, die erlaubte Programme schreiben" }
+  - { id: "O#70", type: open, status: open, issue: 30, source: "findings.md#O#70", verified: 2026-11-30, title: "Ask-Antwort nur mit LastOutputContains prüfbar; Bestätigung braucht genaue Gleichheit (niedrig)" }
   - { id: "O#38", type: open, status: open, issue: 5, source: "findings.md#O#38", verified: 2026-10-30, title: "tighten übernimmt die description mit veralteten Zahlen (niedrig)" }
   - { id: "O#37", type: open, status: resolved, source: "findings.md#O#37", verified: 2026-10-30, title: "tighten engt Pfade auf die beobachteten Fälle ein, auch bei allgemeinem Flow", resolved_by: "D#78" }
   - { id: "O#35", type: open, status: open, issue: 4, source: "findings.md#O#35", verified: 2026-10-29, title: "Programmschritt: Teilterm von einem Programm statt vom Modell" }
