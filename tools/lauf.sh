@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Startet einen langen Lauf abgelöst von der Session (L#8) und höchstens einmal je Name (L#16).
+#   tools/lauf.sh <name> <verzeichnis> <programm> [argumente …]
+# Schreibt <verzeichnis>/<name>.log und am Ende <verzeichnis>/<name>.fertig mit dem Exit-Code des Programms.
+# Läuft unter demselben Namen schon einer (Sperre <verzeichnis>/<name>.lock), startet nichts: Exit 3.
+# Exit 0, wenn gestartet; 2 bei falschem Aufruf. Kein sh -c: Programm und Argumente gehen als Liste weiter.
+set -euo pipefail
+[ $# -ge 3 ] || { echo "Aufruf: $0 <name> <verzeichnis> <programm> [argumente …]" >&2; exit 2; }
+name=$1; dir=$2; shift 2
+mkdir -p "$dir"; dir=$(cd "$dir" && pwd)
+exec 9> "$dir/$name.lock"
+flock -n 9 || { echo "lauf: $name läuft schon (Sperre $dir/$name.lock), nichts gestartet" >&2; exit 3; }
+rm -f "$dir/$name.fertig"
+# der Wächter erbt die Sperre (fd 9) und hält sie, bis das Programm endet
+setsid nohup bash "$(cd "$(dirname "$0")" && pwd)/lauf-waechter.sh" "$dir/$name.fertig" "$@" < /dev/null > "$dir/$name.log" 2>&1 &
+disown
+echo "lauf: $name gestartet, Log $dir/$name.log, fertig $dir/$name.fertig"

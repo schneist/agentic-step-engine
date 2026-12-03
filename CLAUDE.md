@@ -30,7 +30,8 @@ Nichts wird ausgeführt, was nicht vorher geprüft wurde. Weder ein Plan noch ei
 
 - Verify-before-assert: erst `knowledge/context.yaml`, dann die Datei öffnen, dann behaupten. Das gilt auch für Anfragen, Antworten und den Leitstand: Was dort für die andere Session oder den Nutzer steht, ist geprüft oder ausdrücklich „ungeprüft“ (Anlass: „flock ist auf Harrysole vorhanden“, 14.11.).
 - Antworten nicht auslegen: Enthält eine kurze Antwort des Nutzers auf eine Frage ein Wort, das nicht zur Frage passt und wie ein Tipp- oder Diktierfehler aussieht, in einem Satz zurückfragen, bevor danach gehandelt oder etwas eingetragen wird (L#11: „Ja morgen“ für „Ja mergen“).
-- sbt in der Cloud-Session nur über `tools/sbt-cloud.sh` (findet sbt, löst Links im PATH für bwrap auf; L#12).
+- sbt in der Cloud-Session nur über `tools/sbt-cloud.sh` (findet sbt, löst Links im PATH für bwrap auf; L#12). In einem frischen Container vorher einmal `tools/cloud-setup.sh <verzeichnis>` (bubblewrap, Spiegel, sbt; L#14).
+- Vor jedem neuen `D#`, `O#`, `L#`, `M#`: `tools/freie-nummern.sh` (liest alle Zweige; L#15).
 - Wirkung prüfen, nicht nur Ausführung: Nach einer Änderung an Rechten, Konfiguration oder Umgebung eine Probe dessen, was sie bewirken soll (darf lesen, darf schreiben, darf nicht löschen), und das Ergebnis nennen. Ein Skript, dessen Teilschritt scheitert, endet nicht mit Exit 0 (Anlass: S-ase im Repo, aber nicht angewendet; `harrysole_abgeben.sh` meldete Erfolg nach drei gescheiterten Kopien).
 - Supersede-Grep: bei überholten Zahlen und umbenannten Symbolen jedes Vorkommen suchen und angleichen.
 - Jede Änderung an Algebra, Hüllen oder Werkzeugbeschreibungen braucht einen `M#`-Eintrag (Messung über n Läufe), ab M#1; davor gibt es keine Basis (D#13). Ein Einzellauf ist keine Messung.
@@ -41,8 +42,8 @@ Nichts wird ausgeführt, was nicht vorher geprüft wurde. Weder ein Plan noch ei
 - Nach jedem Schritt aus `SPEC.md`: `sbt test` grün, `context.yaml` und `findings.md` nachgeführt, kurze Zusammenfassung, offene Punkte, Lehren (unten). Dann warten.
 - Lehren: Am Ende jeder Sitzung und nach jedem Schritt aus `SPEC.md` den Skill `lehren` ausführen (`.claude/skills/lehren/SKILL.md`, D#108): Abweichungen mit Beleg, Ursache, je Lehre genau eine Folge, Einträge `L#` in `findings.md`, dem Nutzer vorlegen. Wiederholt sich eine Lehre, war die Folge zu schwach. Zuerst die Lehren ableiten, die der Nutzer im Leitstand eingetragen hat (Reiter „Lehren“, D#109); jede Lehre auch dort als `ase:L<n>`.
 - `record/` und API-Keys nie committen.
-- Lange Läufe (Messserien, Prüfketten) mit `setsid nohup … < /dev/null & disown` starten und eine Fertig-Datei schreiben lassen; Kindprozesse der Session sterben bei einem Neustart des Workers (L#8).
-- Gegenprobe: Jeder Test, der ein Fehlverhalten erkennen soll, wird beim Schreiben einmal mit eingebautem Fehlverhalten laufen gelassen und muss rot werden; danach zurücknehmen und in findings.md nennen (L#10).
+- Lange Läufe (Messserien, Prüfketten) mit `setsid nohup … < /dev/null & disown` starten und eine Fertig-Datei schreiben lassen; Kindprozesse der Session sterben bei einem Neustart des Workers (L#8). Dafür `tools/lauf.sh <name> <verzeichnis> <programm> …`: Es verweigert einen zweiten Start unter demselben Namen (L#16).
+- Gegenprobe: Jeder Test, der ein Fehlverhalten erkennen soll, wird beim Schreiben einmal mit eingebautem Fehlverhalten laufen gelassen und muss rot werden; danach zurücknehmen und in findings.md nennen (L#10). Das gilt auch für die `check.sh` einer Eval: vor einer Serie an einem echten Ergebnis jeder Konfiguration und an einem absichtlich falschen laufen lassen (L#13).
 - Hooks: je Klon einmal `git config core.hooksPath .githooks`; `pre-commit` lehnt Konfliktmarker ab (L#7). Nach einem `git merge` nie in derselben Befehlskette committen: erst `git status` ohne `U` und keine Marker, dann committen. In Klonen von ducktest vor jedem Commit `/home/user/agentic-step-engine/.githooks/pre-commit` (oder der Pfad dieses Klons) von Hand laufen lassen.
 
 ## Andere Sitzungen (ducktest)

@@ -817,6 +817,10 @@ lessons:
   - { id: "L#10", type: lesson, status: recorded, source: "findings.md#L#10", verified: 2026-11-16, title: "Test grün ohne zu prüfen: Gegenprobe, die rot werden muss, für jeden Test eines Fehlverhaltens" }
   - { id: "L#11", type: lesson, status: recorded, source: "findings.md#L#11", verified: 2026-11-17, title: "Kurze Antwort mit unerwartetem Wort zurückfragen statt auslegen (Regel in CLAUDE.md)" }
   - { id: "L#12", type: lesson, status: recorded, source: "findings.md#L#12", verified: 2026-11-17, title: "sbt in der Cloud über tools/sbt-cloud.sh (sucht sbt, löst PATH-Links für bwrap auf)" }
+  - { id: "L#13", type: lesson, status: recorded, source: "findings.md#L#13", verified: 2026-12-03, title: "check.sh einer Eval vor der Serie an echtem und an falschem Ergebnis proben (erweitert L#10)" }
+  - { id: "L#14", type: lesson, status: recorded, source: "findings.md#L#14", verified: 2026-12-03, title: "tools/cloud-setup.sh richtet bwrap, sbt-Spiegel und sbt ein (verstärkt L#12)" }
+  - { id: "L#15", type: lesson, status: recorded, source: "findings.md#L#15", verified: 2026-12-03, title: "tools/freie-nummern.sh: nächste freie D#/O#/L#/M# über alle Zweige" }
+  - { id: "L#16", type: lesson, status: recorded, source: "findings.md#L#16", verified: 2026-12-03, title: "tools/lauf.sh: abgelöster Lauf mit Fertig-Datei, höchstens einmal je Name (ergänzt L#8)" }
 evals:
   - id: eval.1
     type: eval
