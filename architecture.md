@@ -198,7 +198,7 @@ Aus den Reviews nicht übernommen: „`ase run` führt nach einer Korrektur am T
 
 Umkehrkosten, falls e gewählt: mittel. Neues Dateiformat, Execute über eine Liste, Plan-Datei und Record-Log je Stufe, Explain, Serien-Schlüssel. Einzelne Flows bleiben unverändert und behalten ihren Hash. Die Voraussetzung (Abbruch im Term) ist eine eigene Entscheidung mit eigenem M#.
 
-## O#71 Agenten über Auktionen koordinieren (Konzept, offen; Versuch 1 zu b gelaufen)
+## O#71 Agenten über Auktionen koordinieren (Konzept, offen; Versuche 1 und 2 gelaufen)
 
 Stand 2026-12-03: Entwurf, in der Engine nichts gebaut, kein `D#`. Alternative b ist einmal ausprobiert (Abschnitt „Versuch 1“ am Ende). Auftrag des Nutzers: ase soll zwischen Agenten koordinieren und den Preis dafür über die Auktionen aus `schneist/auction` finden; zuerst ein Konzept, die Engine eingeschlossen. Was unten über den heutigen Stand steht, ist im Code oder in den Dateien nachgesehen; was die Vergabe bringt, ist eine Annahme und ungemessen.
 
@@ -252,3 +252,13 @@ Was der Versuch für das Konzept heißt:
 - Grenzen von b: Ein zwischen Bietern geteiltes Los ist keine Stufe (eine Konfiguration je Stufe); `vergabe.py folge` lehnt das ab. Eine Folge mit verschiedenen Modellen je Stufe plant und läuft (ein Lauf des Zuschlags ohne Haiku: done, Prüfung bestanden), aber `ase series begin --folge` lehnt sie ab („Stufen mit verschiedenem Modell … als Serie nicht messbar“, D#112 Nachtrag); ein gemischter Zuschlag ist damit heute nicht als Serie messbar.
 - Die erste Fassung der Prüfung des Berichts nahm nur „0 failed“ an und ließ drei von zehn Berichten von Opus mit „0 fehlgeschlagen“ durchfallen. Korrigiert mit Gegenprobe (ohne Ergebnis rot, „10 fehlgeschlagen“ rot); die Serien des Berichts und beide Vergleiche sind wiederholt, die Zahlen oben stammen aus der Wiederholung.
 
+Versuch 2: der Preis des ganzen Flows (2026-12-03, Nutzer: „Es entscheidet der Preis für den ase-Gesamtflow … nicht einfach die Summe der geringsten Preise“, „mit Fehlschlägen und Dauer“). Preis einer Belegung (welcher Bieter füllt welches Los) = (mittlere Kosten je Versuch + Zeitwert × mittlere Dauer je Versuch) ÷ Anteil abgenommener Läufe; Kosten aus Tokens nach Art (D#113) mal Tarif der Art, gescheiterte Versuche eingeschlossen. Gemessen am ganzen Flow, vier Belegungen von Haiku und Opus auf reparatur und bericht, je n=10, ase 38b949f; Skripte, Tarif und Ergebnis in `schneist/auction` unter `agents/` (`belegung.sh`, `preis.py`, `tarif-arten.json`, `results-belegung/preis.json`, README „Trial 2“).
+
+| reparatur-bericht | abgenommen | Preis (Zeitwert 0), USD | Sekunden bis abgenommen |
+|---|---|---|---|
+| haiku-haiku | 9/10 | 0,0093 | 87 |
+| haiku-opus | 10/10 | 0,0276 | 70 |
+| opus-haiku | 9/10 | 0,0812 | 64 |
+| opus-opus | 10/10 | 0,0913 | 44 |
+
+Befund: (1) Kein Verbundvorteil in den Kosten zwischen diesen zwei Stufen: Was eine Stufe kostet, hängt nicht davon ab, wer die andere füllt (Unterschiede 0,0001 bis 0,0006 USD). Jede Stufe ist ein eigener Aufruf von `claude --print`; ihr Cache kommt aus dem Vorspann und den parallelen Läufen derselben Stufe, nicht aus der Stufe davor. Die Kosten des Flows sind hier die Summe der Stufen. (2) Vom Summenpreis weicht der Flowpreis durch Fehlschlag und Zeit ab: Beide gescheiterten Läufe waren die Stufe bericht mit Haiku; das Geld für reparatur davor war mit verloren. (3) Der Zeitwert entscheidet: bis etwa 3,9 USD je Stunde Warten gewinnt haiku-haiku, zwischen 3,9 und 8,9 die gemischte Belegung haiku-opus, darüber opus-opus. Die gemischte Belegung findet keine Rangfolge je Los, dort ist Haiku in beiden Losen am billigsten. Grenzen: n=10 je Belegung (9/10 verträgt sich mit etwa 55 bis 100 %), Dauer bei zehn parallelen Läufen, Cache-Schreiben mit angenommenem Faktor 1,25 (0,029 von 0,070 USD bei reparatur mit Opus), Cache zwischen parallelen Läufen geteilt. Nicht gebaut: Paketgebote aus diesen Preisen in der Auktion, Zuverlässigkeit des ganzen Flows als Nebenbedingung des Käufers.
