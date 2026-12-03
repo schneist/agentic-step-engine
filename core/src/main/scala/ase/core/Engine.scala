@@ -230,8 +230,8 @@ private[core] final class Engine[F[_]](ports: Ports[F], config: ExecConfig, chec
                 emit(s1, Event.FillRejected(h.at, k, gate, term, reasons, toModel)).flatMap(next(_, toModel, counted))
 
               reply match
-                case ModelReply.Failed(reason, _) => reject(Gate.Answer, None, List(reason))
-                case ModelReply.Answer(text, _) =>
+                case ModelReply.Failed(reason, _, _) => reject(Gate.Answer, None, List(reason))
+                case ModelReply.Answer(text, _, _) =>
                   Submission.decode(text, env, check.nestingLimit, Origin.Model(callId)) match
                     case Left(e) => reject(Gate.Decode, None, List(Marshal(e)))
                     case Right(raw) =>

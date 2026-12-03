@@ -815,6 +815,15 @@ object Summary:
       "verifyFailures" -> Json.fromInt(s.verifyFailures),
       "asked" -> Json.fromBoolean(result.events.exists(_.isInstanceOf[Event.Asked])),
       "tokens" -> Json.fromLong(file.tokens + s.tokens),
+      // Tokens der Fills nach Art (D#113); fehlt, wenn ein Fill nur eine Summe meldete. Ohne die Tokens des Plans.
+      "fillTokens" -> s.tokenParts.filter(_ => s.modelCalls > 0).fold(Json.Null)(p =>
+        Json.obj(
+          "input" -> Json.fromLong(p.input),
+          "output" -> Json.fromLong(p.output),
+          "cacheWrite" -> Json.fromLong(p.cacheWrite),
+          "cacheRead" -> Json.fromLong(p.cacheRead)
+        )
+      ),
       "changedFiles" -> Json.arr(s.changedFiles.map(Json.fromString)*),
       "fillFingerprints" -> Json.arr(result.events.collect { case e: Event.FillAccepted => Json.fromString(Fingerprint.of(e.term).hex) }*)
     ).dropNullValues.deepMerge(Json.obj(provenance.toList.flatMap(_.fields)*))

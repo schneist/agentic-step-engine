@@ -78,12 +78,15 @@ object Ollama:
       o <- parser.parse(body).left.map(e => ModelError.UnreadableResponse(e.message)).flatMap(_.asObject.toRight(ModelError.UnreadableResponse("kein Objekt")))
       content <- o("message").flatMap(_.asObject).flatMap(_("content")).flatMap(_.asString).toRight(ModelError.UnreadableResponse("message.content fehlt"))
     yield
+      // Ollama kennt Eingabe und Ausgabe, keinen Cache (D#113)
+      def n(k: String): Long = o(k).flatMap(_.asNumber).flatMap(_.toLong).getOrElse(0L)
+      val split = Some(TokenParts(n("prompt_eval_count"), n("eval_count"), 0, 0))
       val tokens = tokenCount(o)
       o("done_reason").flatMap(_.asString) match
         case Some("length") =>
-          ModelReply.Failed("Die Antwort wurde bei der Längengrenze abgeschnitten; liefere einen kürzeren Term.", tokens)
-        case _ if content.trim.isEmpty => ModelReply.Failed(s"Leere Antwort; antworte mit der Eingabe von ${Prompt.toolName}.", tokens)
-        case _                         => ModelReply.Answer(content.trim, tokens)
+          ModelReply.Failed("Die Antwort wurde bei der Längengrenze abgeschnitten; liefere einen kürzeren Term.", tokens, split)
+        case _ if content.trim.isEmpty => ModelReply.Failed(s"Leere Antwort; antworte mit der Eingabe von ${Prompt.toolName}.", tokens, split)
+        case _                         => ModelReply.Answer(content.trim, tokens, split)
 
   /** Ollama meldet Fehler als {"error": "…"}. */
   def error(status: Int, body: String): ModelError.Status =

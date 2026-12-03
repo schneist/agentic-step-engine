@@ -44,20 +44,18 @@ object ClaudeCode:
       .map(e => ModelError.UnreadableResponse(e.message))
       .flatMap(_.asObject.toRight(ModelError.UnreadableResponse("kein Objekt")))
       .flatMap { o =>
-        val usage = o("usage").flatMap(_.asObject)
-        val tokens = List("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
-          .flatMap(k => usage.flatMap(_(k)).flatMap(_.asNumber).flatMap(_.toLong))
-          .sum
+        val split = Messages.parts(o)
+        val tokens = split.fold(0L)(_.total)
         val isError = o("is_error").flatMap(_.asBoolean).getOrElse(true)
         val subtype = o("subtype").flatMap(_.asString).getOrElse("")
         val result = o("result").flatMap(_.asString).getOrElse("")
         val answer = o("structured_output").filterNot(_.isNull)
         if !isError && subtype == "success" then
           Right(answer match
-            case Some(a) => ModelReply.Answer(a.noSpaces, tokens)
-            case None    => ModelReply.Failed(s"Keine Antwort im Schema; antworte mit der Eingabe von ${Prompt.toolName}.", tokens)
+            case Some(a) => ModelReply.Answer(a.noSpaces, tokens, split)
+            case None    => ModelReply.Failed(s"Keine Antwort im Schema; antworte mit der Eingabe von ${Prompt.toolName}.", tokens, split)
           )
-        else if subtype.startsWith("error_max") then Right(ModelReply.Failed(s"Abbruch ($subtype); liefere einen kürzeren Term.", tokens))
+        else if subtype.startsWith("error_max") then Right(ModelReply.Failed(s"Abbruch ($subtype); liefere einen kürzeren Term.", tokens, split))
         else Left(ModelError.Status(200, "claude", s"$subtype: ${result.take(300)}"))
       }
 
