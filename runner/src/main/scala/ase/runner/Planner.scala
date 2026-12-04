@@ -35,8 +35,8 @@ object Planner:
   def run[F[_]: Monad](model: PlanModel[F], task: String, root: Envelope, check: CheckConfig, rounds: Int, bestOf: Int = 1): F[Planned] =
     def candidate(callId: String, reply: ModelReply): Either[Rejected, CheckedTerm] =
       reply match
-        case ModelReply.Failed(reason, _) => Left(Rejected("answer", None, List(reason), unusable = true))
-        case ModelReply.Answer(text, _) =>
+        case ModelReply.Failed(reason, _, _) => Left(Rejected("answer", None, List(reason), unusable = true))
+        case ModelReply.Answer(text, _, _) =>
           for
             term <- Submission.decode(text, root, check.nestingLimit, Origin.Model(callId)).leftMap(e => Rejected("decode", None, List(e.message), unusable = false))
             checked <- DryRun.plan(term, root, check).leftMap(vs => Rejected("dryrun", Some(term), vs.toList.map(_.render), unusable = false))

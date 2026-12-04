@@ -111,6 +111,7 @@ final case class Stats(
     runtimeFailures: Int,
     changedFiles: List[String],
     tokens: Long,
+    tokenParts: Option[TokenParts],
     hints: List[(StepId, String)],
     verifyFailures: Int
 )
@@ -126,6 +127,7 @@ object Stats:
       runtimeFailures = events.count(_.isInstanceOf[Event.FillFailed]),
       changedFiles = events.collect { case Event.Step(_, c, Reply(t, Right(_), _)) if c.writes => t }.flatten.distinct.toList,
       tokens = events.collect { case e: Event.Fill => e.reply.tokens }.sum,
+      tokenParts = TokenParts.sum(events.collect { case e: Event.Fill => e.reply }),
       hints = events.collect { case Event.HoleDone(at, s) if s.nonEmpty => at -> s }.toList,
       verifyFailures = events.count { case Event.Verified(_, _, passed, _) => !passed; case _ => false }
     )

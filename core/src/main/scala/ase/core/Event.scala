@@ -96,10 +96,28 @@ final case class Reply(touched: List[String], result: Either[ToolError, StepResu
 
 /** Antwort des Modells auf einen Fill: die Eingabe von submit_term als JSON-Text, oder keine verwertbare Antwort. */
 enum ModelReply:
-  case Answer(submission: String, tokens: Long)
-  case Failed(reason: String, tokens: Long)
+  case Answer(submission: String, tokens: Long, parts: Option[TokenParts] = None)
+  case Failed(reason: String, tokens: Long, parts: Option[TokenParts] = None)
 
   def tokens: Long
+
+  /** Die Aufteilung von tokens, wenn der Anbieter sie nennt (D#113); None, wenn er nur eine Summe liefert. */
+  def parts: Option[TokenParts]
+
+/** Tokens einer Modellantwort nach Art (D#113): Eingabe ohne Cache, Ausgabe, in den Cache geschrieben, aus dem Cache
+  * gelesen. Die Arten haben verschiedene Preise; die Summe allein sagt nicht, was ein Aufruf kostet. Die Summe der
+  * vier ist tokens der Antwort.
+  */
+final case class TokenParts(input: Long, output: Long, cacheWrite: Long, cacheRead: Long):
+  def total: Long = input + output + cacheWrite + cacheRead
+  def +(o: TokenParts): TokenParts = TokenParts(input + o.input, output + o.output, cacheWrite + o.cacheWrite, cacheRead + o.cacheRead)
+
+object TokenParts:
+  val zero: TokenParts = TokenParts(0, 0, 0, 0)
+
+  /** Summe über Antworten; None, sobald eine Antwort keine Aufteilung trägt (eine halbe Aufteilung wäre falsch). */
+  def sum(replies: Iterable[ModelReply]): Option[TokenParts] =
+    replies.foldLeft(Option(zero))((acc, r) => acc.flatMap(a => r.parts.map(a + _)))
 
 /** Wo ein Fill abgelehnt wurde: keine Antwort, Decoder der Hülle (D#25) oder DryRun gegen die Hülle (Tor 2). */
 enum Gate:

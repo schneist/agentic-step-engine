@@ -35,14 +35,14 @@ class AnthropicSuite extends munit.FunSuite:
   test("Antwort mit submit_term: Eingabe als Text, Tokens inklusive Cache"):
     val reply = Messages.reply(FakeApi.submit(term)).fold(e => fail(e.message), identity)
     reply match
-      case ModelReply.Answer(text, tokens) =>
+      case ModelReply.Answer(text, tokens, _) =>
         assertEquals(tokens, 3120L)
         assertEquals(Submission.decode(text, root, 5, Origin.Model("plan-1")).map(Fingerprint.of), Right(Fingerprint.of(term)))
       case other => fail(other.toString)
 
   test("Fehlversuche des Modells: kein Werkzeug, fremdes Werkzeug, max_tokens, refusal"):
     def failed(body: String): String = Messages.reply(body) match
-      case Right(ModelReply.Failed(reason, tokens)) => assertEquals(tokens, 3120L); reason
+      case Right(ModelReply.Failed(reason, tokens, _)) => assertEquals(tokens, 3120L); reason
       case other                                    => fail(other.toString)
     assert(failed(FakeApi.message("end_turn", FakeApi.text("Hier ist mein Plan …"))).contains("ohne submit_term"))
     assert(failed(FakeApi.message("tool_use", FakeApi.toolUse("bash", io.circe.Json.obj()))).contains("Unbekanntes Werkzeug"))

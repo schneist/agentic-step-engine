@@ -41,14 +41,14 @@ class OllamaSuite extends munit.FunSuite:
 
   test("Antwort: Inhalt ist die Eingabe von submit_term; Tokens aus prompt_eval_count und eval_count"):
     Ollama.reply(chat(submission)) match
-      case Right(ModelReply.Answer(text, tokens)) =>
+      case Right(ModelReply.Answer(text, tokens, _)) =>
         assertEquals(tokens, 1000L)
         assertEquals(Submission.decode(text, root, 5, Origin.Model("plan-1")).map(Fingerprint.of), Right(Fingerprint.of(term)))
       case other => fail(other.toString)
 
   test("Fehlversuche: abgeschnitten, leer"):
-    assert(Ollama.reply(chat("{\"term\":", "length")).exists { case ModelReply.Failed(r, _) => r.contains("abgeschnitten"); case _ => false })
-    assert(Ollama.reply(chat("  ")).exists { case ModelReply.Failed(r, _) => r.contains("Leere Antwort"); case _ => false })
+    assert(Ollama.reply(chat("{\"term\":", "length")).exists { case ModelReply.Failed(r, _, _) => r.contains("abgeschnitten"); case _ => false })
+    assert(Ollama.reply(chat("  ")).exists { case ModelReply.Failed(r, _, _) => r.contains("Leere Antwort"); case _ => false })
 
   test("Fehler von Ollama: nicht wiederholt bei 404, als ModelUnavailable"):
     val body = Json.obj("error" -> Json.fromString("model \"qwen3:4b-instruct\" not found")).noSpaces

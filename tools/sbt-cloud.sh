@@ -29,4 +29,6 @@ fi
 sbt=$(readlink -f "$sbt")
 
 export PATH="$(dirname "$sbt")${resolved:+:$resolved}"
+# Spiegel aus tools/cloud-setup.sh (L#14): ohne diese Option fragt sbt weiter die gesperrten Standard-Repos
+if [ -f "$HOME/.sbt/repositories" ]; then export SBT_OPTS="${SBT_OPTS:+$SBT_OPTS }-Dsbt.override.build.repos=true"; fi
 exec "$sbt" "$@"
