@@ -823,6 +823,9 @@ lessons:
   - { id: "L#16", type: lesson, status: recorded, source: "findings.md#L#16", verified: 2026-12-03, title: "tools/lauf.sh: abgelöster Lauf mit Fertig-Datei, höchstens einmal je Name (ergänzt L#8)" }
   - { id: "L#17", type: lesson, status: recorded, source: "findings.md#L#17", verified: 2026-12-04, title: "tools/zweig-stand.sh: Abstand des Zweigs zu origin/main je Repository, vor jedem neuen Schritt" }
   - { id: "L#18", type: lesson, status: recorded, source: "findings.md#L#18", verified: 2026-12-04, title: "Browsertest wartet auf den erwarteten Zustand, nicht auf den ersten (auction f7a2404)" }
+  - { id: "L#19", type: lesson, status: recorded, source: "findings.md#L#19", verified: 2026-12-05, title: "Serienskript startet nur unter tools/lauf.sh (ASE_LAUF), auch für eine Probe" }
+  - { id: "L#20", type: lesson, status: recorded, source: "findings.md#L#20", verified: 2026-12-05, title: "Kosten einer Serie aus den Probeläufen hochrechnen und vorher nennen" }
+  - { id: "L#21", type: lesson, status: recorded, source: "findings.md#L#21", verified: 2026-12-05, title: "Gegenprobe als ein Befehl: tools/gegenprobe.sh" }
 evals:
   - id: eval.1
     type: eval
