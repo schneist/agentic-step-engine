@@ -821,6 +821,8 @@ lessons:
   - { id: "L#14", type: lesson, status: recorded, source: "findings.md#L#14", verified: 2026-12-03, title: "tools/cloud-setup.sh richtet bwrap, sbt-Spiegel und sbt ein (verstärkt L#12)" }
   - { id: "L#15", type: lesson, status: recorded, source: "findings.md#L#15", verified: 2026-12-03, title: "tools/freie-nummern.sh: nächste freie D#/O#/L#/M# über alle Zweige" }
   - { id: "L#16", type: lesson, status: recorded, source: "findings.md#L#16", verified: 2026-12-03, title: "tools/lauf.sh: abgelöster Lauf mit Fertig-Datei, höchstens einmal je Name (ergänzt L#8)" }
+  - { id: "L#17", type: lesson, status: recorded, source: "findings.md#L#17", verified: 2026-12-04, title: "tools/zweig-stand.sh: Abstand des Zweigs zu origin/main je Repository, vor jedem neuen Schritt" }
+  - { id: "L#18", type: lesson, status: recorded, source: "findings.md#L#18", verified: 2026-12-04, title: "Browsertest wartet auf den erwarteten Zustand, nicht auf den ersten (auction f7a2404)" }
 evals:
   - id: eval.1
     type: eval
