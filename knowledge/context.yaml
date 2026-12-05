@@ -826,6 +826,7 @@ lessons:
   - { id: "L#19", type: lesson, status: recorded, source: "findings.md#L#19", verified: 2026-12-05, title: "Serienskript startet nur unter tools/lauf.sh (ASE_LAUF), auch für eine Probe" }
   - { id: "L#20", type: lesson, status: recorded, source: "findings.md#L#20", verified: 2026-12-05, title: "Kosten einer Serie aus den Probeläufen hochrechnen und vorher nennen" }
   - { id: "L#21", type: lesson, status: recorded, source: "findings.md#L#21", verified: 2026-12-05, title: "Gegenprobe als ein Befehl: tools/gegenprobe.sh" }
+  - { id: "L#22", type: lesson, status: recorded, source: "findings.md#L#22", verified: 2026-12-05, title: "Serienskript: ein sbt zur Zeit, Abbruch ohne Klassenpfad (auction 3bef39a)" }
 evals:
   - id: eval.1
     type: eval
