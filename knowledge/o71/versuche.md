@@ -1,12 +1,12 @@
 ---
 type: experiment-log
-title: "Versuche 1 bis 27 und ihre Befunde"
+title: "Versuche 1 bis 28 und ihre Befunde"
 status: draft
 updated: 2026-12-06
 topic: O#71
 ---
 
-# Versuche 1 bis 27 und ihre Befunde
+# Versuche 1 bis 28 und ihre Befunde
 
 Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss`, `lager`, `mahnung`); Bieter: haiku, sonnet, opus über ase; Preise nach Anthropic-Listenpreis (geprüft 2026-12-05). Details je Versuch: `agents/README.md` in auction.
 
@@ -36,5 +36,6 @@ Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss
 | 25 | gerechnet | Gleichgewicht von pay-as-bid, alle Preise eines Bieters zugleich: mit 1 und 10 wartenden Maschinen Ruhe nach 2 Zügen bei 0,3153 und 0,3163 USD (Ersparnisregel 0,3160 und 0,3183); mit 30 wartenden Maschinen in 150 Zügen keine Ruhe, Zahlungen beim Abbruch 0,2248 bis 0,7589 USD. Gegenbeispiel, kein Gleichgewichtsergebnis. |
 | 26 | gerechnet, mit Annahmen | Prioritätsmenü: zwei Klassen 52,9 bis 74,8 %, drei 77,0 bis 88,1 %, vier 84,6 bis 93,6 % des Verlusts der Warteschlange. |
 | 27 | gerechnet, mit Annahmen | Unsichere Dauer: Bei weit gestreuten Zeitwerten trägt die Meldung des Zeitwerts auch bei Streuung 1 noch 83,2 bis 86,1 % des Wegs zum Hellseher, bei engen nur 49,7 bis 50,5 %. Abrechnung nach gehaltener Dauer: 0 von 43 050 Falschmeldungen lohnen; nach gemeldeter Dauer 11 158. |
+| 28 | gerechnet, zufällige kleine Runden (auction Zweig `boerse`, `75bfd23`) | Drei Zahlungsregeln an denselben Räumungen der Börse, je 150 Runden ohne, mit kleinem und mit großem Mengenrabatt. Zahlung nach Verdrängung: keine Angabe des Rasters bringt einem Auftraggeber Gewinn; ohne Rabatt nie ein Fehlbetrag, mit Rabatt in 28 von 57 und 42 von 84 Runden, in denen er griff. Alle zahlen ihr Gebot: kein Fehlbetrag, aber 272 bis 294 von rund 364 Auftraggebern gewinnen durch eine andere Angabe, die besten Angaben nehmen zusammen 83,1 bis 86,8 % des Überschusses. Fehlbetrag anteilig gedeckt: Börse endet bei null; bei großem Rabatt haben 99 von 362 Auftraggebern eine Angabe mit Gewinn, zusammen 1,3 % des Überschusses, die Zuteilung verliert dabei 12 von 232 647. Grenzen: je ein Abweichler, nur das Raster, Gebote der Anbieter fest. |
 
 Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD, Versuch 20 5,92 USD plus 0,63 USD Probe (nach Zählung der CLI 7,05 und 0,78 USD, weil sie den Cache für eine Stunde schreibt), Probe zu Versuch 21 1,43 USD.
