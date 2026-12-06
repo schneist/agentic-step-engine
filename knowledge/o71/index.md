@@ -16,4 +16,5 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Effekte beim Model Serving](model-serving.md)
 - [Verwandte Arbeiten](literatur.md)
 - [Harness gegen ein Modell, das den Ablauf selbst macht](harness-gegen-modell.md)
+- [Auswahl der Workflows und Aufgaben](workflow-auswahl.md)
 - [Grenzen und offene Punkte](grenzen.md)

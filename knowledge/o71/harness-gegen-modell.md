@@ -35,4 +35,6 @@ Versuch 20, 2026-12-06 (auction e2df173, ohne ase; 90 Läufe, 5,92 USD nach Tari
 
 Grenzen: Schnitt in Stufen und Harness (Agentenschritt von ase gegen CLI mit eigenen Werkzeugen und Systemprompt) ändern sich zugleich; was der Schnitt allein kostet, sagt die Tabelle nicht. Die Stufenflüsse liefen an einem anderen Tag mit 10 bis 20 Versuchen je Stufe. Drei kleine Aufgaben mit Testskript, eine Modellfamilie, 30 Läufe nebeneinander.
 
-Offen: größere Aufgaben, an denen haiku mit eigener Schleife scheitert; derselbe Harness mit und ohne Schnitt.
+Probe 21, 2026-12-06 (auction 2e25a11; 21 Einzelläufe, 1,43 USD nach Tarif): drei größere Aufgaben mit echten Tests und einer Abnahme, die das Modell nicht sieht. haiku wird in 14 von 15 Läufen abgenommen (`oeffnung` 4/5, `lagerbuch` 5/5 trotz sechs Fehlern, die kein sichtbarer Test zeigt, `zuordnung` 5/5), sonnet und opus in je 3 von 3. Von Hand geschriebene Aufgaben dieser Größe sind nicht die Arbeit, an der das kleine Modell scheitert.
+
+Offen: Aufgaben aus einer anerkannten Quelle mit Schwierigkeitsstufen, siehe [Auswahl der Workflows](workflow-auswahl.md); derselbe Harness mit und ohne Schnitt.
