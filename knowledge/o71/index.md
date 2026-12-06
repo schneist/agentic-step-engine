@@ -1,0 +1,19 @@
+---
+type: index
+title: "O#71: Agentenarbeit per Auktion zuteilen, Wissensstand für einen Fachartikel"
+status: draft
+updated: 2026-12-06
+topic: O#71
+---
+
+# O#71: Agentenarbeit per Auktion zuteilen, Wissensstand für einen Fachartikel
+
+Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; angelegt nach Sekundärquellen, die Spezifikation selbst wurde nicht gelesen). Quelle der Zahlen ist `agents/README.md` in `schneist/auction` (Versuche 1 bis 18) und `findings.md` hier (O#71). Dieses Bündel ist eine Zusammenfassung, keine Quelle.
+
+- [Forschungsfrage](frage.md)
+- [Versuche und Befunde](versuche.md)
+- [Mechanismen im Vergleich](mechanismen.md)
+- [Effekte beim Model Serving](model-serving.md)
+- [Verwandte Arbeiten](literatur.md)
+- [Harness gegen ein Modell, das den Ablauf selbst macht](harness-gegen-modell.md)
+- [Grenzen und offene Punkte](grenzen.md)
