@@ -40,6 +40,10 @@ Beweisidee: Das ist die Zahlung nach Vickrey, Clarke und Groves für diese Zutei
 
 Folgerung: Ein einzelner Listenpreis je Zeiteinheit kann diese Reihenfolge nicht herstellen, weil er für alle Plätze in der Schlange gleich ist. Nötig wäre ein Preis je Platz, und der richtige hängt davon ab, wer gerade ansteht. Das ist der Befund von Versuch 23 (bester Aufschlag mal 1 bis mal 3 je nach Last) in einfachster Form.
 
+## Folgerung zum Prioritätsmenü (Versuch 26)
+
+Ein Menü aus K Prioritätsklassen, geschnitten nach w_i / t_i, verliert gegenüber der besten Reihenfolge nur die falsch stehenden Paare innerhalb einer Klasse (Satz 1, auf jede Klasse angewandt). Mit so vielen Klassen wie Aufträgen ist es die beste Reihenfolge, mit einer die Warteschlange. Gerechnet (`agents/menue.py` in auction, Zeiten aus Versuch 20, Zeitwerte angenommen): Ein fest ausgehängtes Menü nimmt der Warteschlange mit zwei Klassen 52,9 bis 74,8 % ihres Verlusts, mit drei 77,0 bis 88,1 %, mit vier 84,6 bis 93,6 %. Der Beitrag einer Auktion über einem Menü aus drei Klassen sind die übrigen 12 bis 23 %, und er ist am größten, wenn wenige Aufträge da sind, weil feste Grenzen nicht zu jeder Last passen. Das ist der ehrliche Gegner: nicht die Warteschlange, sondern das Menü. Dass ein Auftrag die Klasse seines Verhältnisses wählt, ist angenommen; die Preise dazu sind nicht gerechnet.
+
 ## Satz 3 (wann Stufen statt ganzer Aufträge)
 
 Steht schon in Versuch 22: Der Schnitt eines Auftrags in Stufen lohnt, wenn (1 + Schnitt) · (h + (1 − h) · r) < 1, mit h dem Anteil der Arbeit, den nur das große Modell kann, r dem Preisverhältnis kleines zu großem Modell und Schnitt der Zusatzarbeit durch den Schnitt.
@@ -59,3 +63,7 @@ Steht schon in Versuch 22: Der Schnitt eines Auftrags in Stufen lohnt, wenn (1 +
 Quellen: Smith (1956) für die Reihenfolge nach w/t. Dass die Zahlung der Verzögerung für Warteschlangen und Reihenfolgeprobleme in der Literatur steht (aus dem Gedächtnis: Dolan 1978; Suijs 1996; Mitra 2002), ist ungeprüft und vor dem Artikel zu belegen. Neu wäre hier nicht der Satz, sondern seine Anwendung auf den Vergleich mit dem Listenpreis für Modellaufrufe.
 
 Siehe [Forschungsfrage](frage.md), [Versuche](versuche.md), [Mechanismen](mechanismen.md), [Grenzen](grenzen.md).
+
+## Gegenbeispiel: Preise je Stufe ohne Ruhepunkt (Versuch 25)
+
+Zahlt der Käufer das Gebot und bieten die Anbieter einen Preis je Stufe, während das Warten eines Auftrags über beide Stufen zählt, dann hängt der Wert einer Stufe davon ab, wer die andere bekommt. Gerechnet auf den vier Runden von Versuch 16 (`agents/gleichgewicht.py` in auction, vollständige Information, beste Antworten mit allen Preisen zugleich): Mit 1 und 10 wartenden Maschinen gibt es ein Gleichgewicht, es zahlt bis auf die Schrittweite, was die Ersparnisregel zahlt (0,3153 gegen 0,3160 und 0,3163 gegen 0,3183 USD). Mit 30 wartenden Maschinen kommen die Züge in 150 Zügen in keiner Reihenfolge zur Ruhe, die Zahlungen beim Abbruch reichen von 0,2248 bis 0,7589 USD. Dass kein Gleichgewicht existiert, ist damit nicht gezeigt; gemischte Gebote sind nicht untersucht. Die Ersparnisse liegen in allen vier Runden im Kern. Das stützt Satz 2 von der anderen Seite: Eine Zahlungsregel, bei der die wahre Meldung dominant ist, braucht keinen Ruhepunkt des Bietens.
