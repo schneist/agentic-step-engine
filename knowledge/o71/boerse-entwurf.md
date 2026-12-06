@@ -50,7 +50,7 @@ Die Ausschreibung bekommt `workflows`:
 ```
 
 - Im ersten Schritt ist ein Ablauf eine Folge von Stufen; ihre Zeiten addieren sich, ihre Erfolgsquoten multiplizieren sich. Das ist, was die Anforderungen heute rechnen.
-- Für jeden Auftrag entstehen die Lose `<auftrag>-<stufe>`, je einmal nachgefragt. Anbieter bieten wie bisher auf Lose; ihre Regeln über mehrere Lose sind die Skaleneffekte.
+- Eine Stufe ist ein Los der Ausschreibung (etwa `reparatur`), dessen Menge die Stufen aller Aufträge zählt. Anbieter bieten wie bisher auf Lose; eine Mengenregel über ein Los ist damit ein Rabatt über die Stufen vieler Aufträge, das sind die Skaleneffekte. (Beim Bau von Schritt 1 so festgelegt; der erste Entwurf hatte je Auftrag eigene Lose `<auftrag>-<stufe>`, damit griffen Mengenregeln nicht über Aufträge hinweg. Folge für Schritt 3: Die Räumung braucht je Auftrag und Stufe die Zuordnung zu einem Anbieter, weil Zeit und Quote je Auftrag gelten.)
 - Stufen, die nebeneinander laufen (ein Ablauf als Graph), sind ein zweiter Schritt: Dann zählt nicht die Summe, sondern der längste Weg.
 
 **Zeit als Kapazität**, zwei Stufen des Ausbaus:
@@ -103,7 +103,9 @@ Empfehlung: Die Räumung so bauen, dass alle vier als Abrechnung danach rechenba
 
 Knappe Kapazität eines großen Modells, mehrere Auftraggeber mit Workflows aus zwei Stufen und verschiedenem Zeitwert, drei bis fünf Anbieter (Modellkonfigurationen, auch die Gemini-Modelle). Verglichen mit Listenpreis und Warteschlange und mit einem Prioritätsmenü. Dauern, Kosten und Erfolg zuerst aus den vorhandenen Messungen (Versuche 15, 20, 21), für die Zeitschrift aus Läufen von außen (METR, DeepSWE).
 
-## 8. Schritte, wenn zugestimmt
+## 8. Schritte (zugestimmt 2026-12-06: A vor B, Regel c, fester Höchstbetrag)
+
+Stand: Schritt 1 gebaut auf dem Arbeitszweig von auction (`2dd35c3`), noch nicht auf `main`.
 
 1. `order.json`: Modell, `validate`, `explain`, Hash, Bestätigung; Tests und Gegenproben. Kein Löser berührt.
 2. `workflows` in der Ausschreibung; Aufträge werden zu Losen und Anforderungen. Die Skripte `agents/auftraege.py` und `frist.py` rechnen dieselben Runden als Probe (L#27).
