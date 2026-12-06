@@ -6,38 +6,53 @@ updated: 2026-12-06
 topic: O#71
 ---
 
-# Forschungsfrage
+# Forschungsfrage und Gliederung der Arbeiten
 
-Zugeschnitten am 2026-12-06 nach dem Review von außen (`GEMINI_REVIEW_O71_20261206.md`) und mit Zustimmung des Nutzers: ein Kern, alles andere in den Anhang.
+Gliederung vom 2026-12-06 (Vorschlag des Nutzers, bestätigt): **eine Kernarbeit** für eine Zeitschrift, die den Mechanismus und seine Theorie liefert, und **Folgearbeiten** außerhalb von Zeitschriften, die ihn als Werkzeug benutzen.
 
-**Wie viel kostet es, knappe Kapazität eines großen Modells nach Ankunft statt nach Zeitwert zu vergeben, und wie viel davon holt schon ein ausgehängtes Prioritätsmenü, wie viel erst eine Auktion?**
+## Kernarbeit: der Mechanismus
 
-## Rahmen
+**Wie vergibt man knappe Kapazität mehrerer Modelle an Aufträge, die aus mehreren Stufen bestehen, wenn Zeitwert und Dauer der Aufträge nicht bekannt sind, und welche Zahlungsregel hält die Meldungen wahr?**
 
-- **Knapp** ist der Platz am großen Modell bei einem Preis, der den Markt nicht räumt (Limits, Warteschlange).
-- **Privat** ist der Zeitwert eines Auftrags: was eine Stunde Warten den Auftraggeber kostet, weiß nur er. Die Spieler sind die Auftraggeber, nicht die Modelle. Das ist die spieltheoretische Frage: Wer meldet seinen Zeitwert wahr, und unter welcher Zahlungsregel?
-- **Verglichen** werden vier Vergaben desselben Platzes: Listenpreis mit Warteschlange (heute), Prioritätsmenü mit festen Klassen (was Anbieter verkaufen), Auktion mit Verzögerungszahlung (Glossar), und als Maßstab die beste Reihenfolge bei bekannten Zeitwerten.
+Bausteine, mit Stand:
 
-## Was das Papier behaupten kann
+| | Baustein | Stand |
+|---|---|---|
+| K1 | Modell: Auftrag aus Stufen, jede Stufe von mehreren Modellen bedienbar (Dauer, Kosten, Erfolg), Kapazität je Modell über die Zeit, Wartekosten bis zur Abnahme | in Skripten benutzt (Versuche 15 bis 18), nicht als Modell aufgeschrieben |
+| K2 | Zuteilung: exakt, als gemischt-ganzzahliges Programm | vorhanden (`auction/winner.py`, HiGHS) |
+| K3 | Zahlung: Verzögerungszahlung; wahre Meldung des Zeitwerts dominant | Skizze und Rechnung an Fällen (Satz 2 in [Theorie](theorie.md)); Beweis für Stufen und mehrere Modelle fehlt |
+| K4 | Abrechnung nach gehaltener Dauer hält auch die Meldung der erwarteten Dauer wahr | gerechnet (Versuch 27); Beweis fehlt; Angel u. a. 2016 vorher lesen |
+| K5 | Negativbefund: Zahlt man das Gebot je Stufe, gibt es bei verbundenen Stufen keinen gefundenen Ruhepunkt | Gegenbeispiel aus gemessenen Runden (Versuch 25); ein kleines, von Hand prüfbares Beispiel mit Beweis fehlt |
+| K6 | Einordnung gegen Warteschlange, Prioritätsmenü und die Auktion um einzelne Anfragen | Warteschlange und Menü gerechnet (Versuche 17, 26); der Vergleich mit einzelnen Anfragen fehlt |
+| K7 | Werkzeug: ein nachvollziehbares Paket | fehlt; heute Skripte unter `agents/` in auction, in ase nichts gebaut |
+| K8 | Auswertung an Dauern von außen | fehlt; Quellen ohne eigene Läufe: METR (24 008 Läufe), DeepSWE (Läufe mit Kosten, in Elmachtoub u. a. benutzt; nicht geladen) |
 
-1. **Größe des Verlusts.** Der Verlust jeder Reihenfolge gegenüber der besten ist die Summe über die falsch stehenden Paare (Satz 1 in [Theorie](theorie.md)); er verschwindet ohne Knappheit, ohne Unterschied im Zeitwert und im Verhältnis zur Rechnung mit steigendem Rechenpreis. Mit Stufen und mehreren Modellen dieselbe Richtung: Warteschlange 11,3 % teurer bei Preisen mal 1, 0,3 % bei mal 5 (Versuch 17).
-2. **Anreize.** Zahlt jeder Auftrag die Verzögerung, die er den späteren zufügt, ist die wahre Meldung dominant (Satz 2; 47 280 Falschmeldungen nachgerechnet, keine lohnt sich).
-3. **Das Menü als fairer Gegner.** Ein fest ausgehängtes Menü aus drei Klassen nimmt der Warteschlange 77,0 bis 88,1 % ihres Verlusts; für die Auktion bleiben 12 bis 23 %, am meisten bei wenigen Aufträgen (Versuch 26, Zeitwerte angenommen).
-4. **Warum nicht einfach das Gebot zahlen.** Preise je Stufe haben bei viel Warten keinen gefundenen Ruhepunkt, die Zahlungen schwanken zwischen 0,2248 und 0,7589 USD; bei wenig Warten zahlen beide Regeln dasselbe (Versuch 25). Ein Gegenbeispiel, kein Gleichgewichtsergebnis.
+### Abgrenzung (Texte gelesen 2026-12-06, Hauptteile)
 
-## Was dafür noch fehlt
+- **Inference Auctions** (arXiv 2609.40070): eine Auktion um die Reihenfolge einzelner Anfragen an *ein* Modell auf *einem* Rechner; der Wert ist linear im Rang, die Reihenfolge ist an den Präfix-Cache gebunden, Zahlung nach VCG. Dauer, Aufträge aus mehreren Stufen und mehrere Modelle kommen nicht vor (im Hauptteil kein Treffer für „workflow“, „processing time“, „multi-stage“); als offene Richtungen nennt die Arbeit mehrere Rechner und reichere Latenz-Präferenzen. Sie nennt sich die erste anreizverträgliche Prioritätsvergabe für LLM-Serving; das kann die Kernarbeit also nicht sein.
+- **Elmachtoub, Kanoria, Tan** (arXiv 2610.33334): eine Warteschlange im Dauerbetrieb, Kunden mit privater Warteempfindlichkeit, der Anbieter wählt Priorität und Bedientiefe, Preismenü zur Selbstauswahl; keine Auktion, ein Modell, keine Stufen. Kalibriert an 2 260 veröffentlichten Läufen von DeepSWE.
 
-- **Dauern und Erfolg aus Aufgaben von außen** (Terminal-Bench 2.0 oder vergleichbar), Auswahl und Auswertung vorab festgelegt, mindestens zwei Anbieter und ein offenes Modell. Die eigenen Aufgaben trennen die Modelle nicht (Versuche 20, 21). Kostet Geld; Kosten werden vor dem Start genannt. Ohne eigene Läufe gibt es die veröffentlichten Läufe von METR (24 008 Läufe, 228 Aufgaben, Beginn, Ende, Token; siehe [Auswahl der Workflows](workflow-auswahl.md)).
-- **Unsichere Dauer.** Gerechnet in Versuch 27 (Annahmen zur Streuung): Abrechnung nach der gehaltenen Dauer hält die wahre Meldung von Zeitwert und erwarteter Dauer; bei engen Zeitwerten zählt das Wissen um die Dauer mehr als die Meldung des Zeitwerts. Offen: Unterbrechen, Risikoscheu, echte Dauern.
-- **Neuheit.** Enger als gedacht. Satz 1, die Verzögerungszahlung und das Prioritätsmenü sind Lehrbuchstoff (Smith 1956, Dolan 1978, Mendelson und Whang 1990; Angaben aus Verzeichnissen, Texte nicht gelesen). Seit Herbst 2026 gibt es zudem „Inference Auctions“ (arXiv 2609.40070: Auktion um Priorität mit wahren Geboten für LLM-Anfragen) und Elmachtoub u. a. (arXiv 2610.33334: private Warteempfindlichkeit, zufällige Dauer, kalibriert an Coding-Agenten); gelesen sind die Zusammenfassungen, siehe [Literatur](literatur.md). Was bleibt, soweit bisher zu sehen: Aufträge aus mehreren Stufen an verschiedenen Modellen (Versuch 25), Abrechnung nach gehaltener Dauer (Versuch 27), Bezahlung bei Abnahme. Die Behauptungen 1 bis 3 oben sind damit Einordnung, kein Beitrag.
-- **Ankünfte über die Zeit** mit Zeitwert als privater Größe (Versuch 23 rechnet mit bekannten Zeitwerten und hat die Schwächen, die das Review nennt).
+Was die Kernarbeit ihnen gegenüber hat: den Auftrag als Verbund von Stufen an verschiedenen Modellen (K1, K5), die Abrechnung nach dem Lauf (K4), Bezahlung bei Abnahme. Was sie ihr voraushaben: Beweise, ein laufendes System (SGLang), Daten von außen.
 
-## In den Anhang oder ein zweites Papier
+### Eine offene Entscheidung im Kern
 
-- **Stufen statt ganzer Aufträge** (frühere Leitfrage): Der Schnitt lohnt nur, wenn die kleinen Modelle am schweren Teil scheitern und der Schnitt wenig kostet (Satz 3, Versuch 22: 8,3 bis 16,3 % ohne Schnittkosten, Schwelle 15 bis 30 % Zusatzarbeit). An den eigenen Aufgaben besteht jedes Modell allein (Versuch 20).
-- **Harness gegen Modell und eigenes Modell** (Versuch 24, [Harness gegen Modell](harness-gegen-modell.md)).
-- **Angebotsseite**: Bieter sind Modellkonfigurationen mit Kosten bis zur Abnahme (Versuche 1 bis 16). Sie liefern die Zahlen für Dauer und Kosten, sind aber kein Markt: hinter allen steht derselbe Listenpreis.
+Wer ist der Spieler? Die Theorie (K3, K4) hat die **Auftraggeber** mit privatem Zeitwert als Spieler; das Repository auction und Versuch 25 haben die **Anbieter** als Bieter. Empfehlung: die Auftraggeber, weil dort die private Größe echt ist (hinter allen Anbietern steht heute derselbe Listenpreis); die Anbieterseite liefert Kosten und Dauern und den Negativbefund K5.
 
-Die frühere These (Treiber ist Knappheit bei einem Preis, der den Markt nicht räumt; drei begrenzende Größen Knappheit, Zeitwert im Verhältnis zum Rechenpreis, Vorteil der Mischung gegenüber den Schnittkosten) bleibt richtig; die ersten beiden Größen sind jetzt der Kern, die dritte steht im Anhang.
+## Folgearbeiten: Anwendungen des Werkzeugs
+
+Keine Zeitschrift nötig; jede rechnet mit dem Mechanismus der Kernarbeit und nennt ihre Annahmen.
+
+| | Frage | Stand |
+|---|---|---|
+| F1 | Harness gegen ein Modell, das den Ablauf selbst macht | Versuche 19 bis 21, 24; [Harness gegen Modell](harness-gegen-modell.md) |
+| F2 | Wann lohnt der Schnitt eines Auftrags in Stufen? | Versuch 22, Satz 3 (Schwelle 15 bis 30 % Zusatzarbeit) |
+| F3 | Eigenes Modell und Investition: Was ist die Wahl wert, wann trägt sich eine eigene Maschine? | Versuch 24, [Model Serving](model-serving.md) |
+| F4 | Wie viele Preisklassen braucht ein Anbieter? | Versuch 26 (drei Klassen: 77,0 bis 88,1 %) |
+| F5 | Ankünfte über die Zeit, Mindestpreis unter Dauerlast | Versuch 23, mit den Schwächen, die das Review nennt |
+| F6 | Bieter anderer Anbieter | zwei Gemini-Modelle über Harrysole, je 15 von 15 abgenommen |
+
+## Was gleich bleibt
+
+Treiber ist Knappheit bei einem Preis, der den Markt nicht räumt; ohne Knappheit und ohne Unterschied im Zeitwert bringt jede Vergabe dasselbe (Satz 1). Satz 1, die Verzögerungszahlung für einen Platz und das Prioritätsmenü sind Lehrbuchstoff und Einordnung, kein Beitrag (siehe [Literatur](literatur.md)).
 
 Siehe [Theorie](theorie.md), [Mechanismen](mechanismen.md), [Versuche](versuche.md), [Auswahl der Workflows](workflow-auswahl.md), [Grenzen](grenzen.md).

@@ -36,9 +36,9 @@ Was sie haben und O#71 fehlt: Aufgaben aus fremder Quelle, nach Schwierigkeit ge
 
 ## Konkurrenz vom Herbst 2026 (Zusammenfassungen gelesen 2026-12-06)
 
-Zwei Arbeiten besetzen den Kern, auf den die Frage zugeschnitten wurde. Gelesen sind nur die Zusammenfassungen auf arxiv.org, nicht die Texte.
+Zwei Arbeiten besetzen den Kern, auf den die Frage zuerst zugeschnitten wurde. Gelesen: Zusammenfassungen und Hauptteile (Einleitung, Modell, verwandte Arbeiten, Schluss; bei Elmachtoub u. a. Einleitung, Beiträge, Daten), nicht die Beweise. Die Abgrenzung steht in [Forschungsfrage](frage.md).
 
-- **Harris, Prasad, Trockman, Haghtalab, Jordan: „Inference Auctions“**, arXiv 2609.40070, 30.09.2026. Nachfrage über der Kapazität; Nutzer bieten um schnellere Bedienung statt grober Preisstufen; effiziente Zuteilung der Priorität, schnelle Verfahren für Preise, die wahres Bieten lohnen; ein Agent, der mit Budget bietet; Versuche auf SGLang. Das ist die Auktion mit Verzögerungszahlung gegen das Prioritätsmenü, für einzelne Anfragen. Ob die Dauer dort eine Rolle spielt und nach gehaltener Zeit abgerechnet wird, ist ungeprüft (Auskunft einer Recherche: im Anfang des Textes nicht).
+- **Harris, Prasad, Trockman, Haghtalab, Jordan: „Inference Auctions“**, arXiv 2609.40070, 30.09.2026. Nachfrage über der Kapazität; Nutzer bieten um schnellere Bedienung statt grober Preisstufen; effiziente Zuteilung der Priorität, schnelle Verfahren für Preise, die wahres Bieten lohnen; ein Agent, der mit Budget bietet; Versuche auf SGLang. Das ist die Auktion mit Verzögerungszahlung gegen das Prioritätsmenü, für einzelne Anfragen. Im Text nachgesehen: ein Modell auf einem Rechner, Wert linear im Rang innerhalb eines Stapels, Reihenfolge an den Präfix-Cache gebunden; die Dauer einer Anfrage und eine Abrechnung nach gehaltener Zeit kommen nicht vor.
 - **Elmachtoub, Kanoria, Tan: „Joint Service Depth and Priority Design in Queueing Systems“**, arXiv 2610.33334, 23.10.2026. Ein Platz, Kunden mit privater Empfindlichkeit für Warten, zufällige Bediendauer („weil KI-Modelle probabilistisch sind“), Preismenü gegen zentrale Steuerung, kalibriert an veröffentlichten Läufen von Coding-Agenten (DeepSWE).
 - **McDougall, Sankaralingam**, arXiv 2609.40098 (schon in [Model Serving](model-serving.md) benutzt): Zeitpräferenz als private Größe, Stufen der Hardware zur Selbstauswahl.
 
