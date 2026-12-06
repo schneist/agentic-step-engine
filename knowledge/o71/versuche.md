@@ -1,12 +1,12 @@
 ---
 type: experiment-log
-title: "Versuche 1 bis 21 und ihre Befunde"
+title: "Versuche 1 bis 23 und ihre Befunde"
 status: draft
 updated: 2026-12-06
 topic: O#71
 ---
 
-# Versuche 1 bis 21 und ihre Befunde
+# Versuche 1 bis 23 und ihre Befunde
 
 Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss`, `lager`, `mahnung`); Bieter: haiku, sonnet, opus über ase; Preise nach Anthropic-Listenpreis (geprüft 2026-12-05). Details je Versuch: `agents/README.md` in auction.
 
@@ -26,9 +26,11 @@ Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss
 | 15 | gemessen | sonnet als dritter Bieter: so teuer wie opus (0,88- bis 1,18-fach), 1,3- bis 2,4-mal so langsam; gewinnt nur bei knappem opus, senkt aber die Ersparnis-Zahlung an opus von 0,1891 auf 0,0553 USD. |
 | 16 | gerechnet | Eigennützige Gebote, zum Gebot bezahlt, landen bei reichlicher Kapazität bei der Zahlung nach Ersparnis (0,3107 gegen 0,3160 USD; zu Kosten 0,0585). Gleiche Belegung. |
 | 17 | gerechnet | Listenpreis mit Warteschlange kostet bei knappem opus im Mittel 11,3 % mehr als die Auktion (höchstens 25,5 %); bei Preisen mal 5 noch 0,3 %. Einzeln 97 Aufträge besser, 103 schlechter von 270. |
-| 18 | gerechnet | Zeit ist Kapazität (ein opus füllt 2,4 Stufen); spät kaufen schlägt früh buchen (26 von 45 Fällen); der Auktion bleibt die Reihenfolge am knappen Bieter (bis 13,6 %). |
+| 18 | gerechnet | Zeit ist Kapazität (ein opus füllt 2,8 Stufen); ganzer Flow gebucht 13,5 % über der Auktion (höchstens 25,6 %), Stufe für Stufe 8,0 % (höchstens 14,6 %); spät kaufen schlägt früh buchen in 27 von 45 Fällen. Am 2026-12-06 berichtigt (Stufenreihenfolge), davor 9,4 % und 6,8 %. |
 | 19 | gemessen (Probe) | Der ganze Auftrag als ein Agentenschritt in ase: 0 von 9 abgenommen; Ursache ist die Engine (Bericht entsteht vor dem Testergebnis), keine Serie. |
 | 20 | gemessen | Eigene Agentenschleife der Modelle ohne ase: 90 von 90 abgenommen, auch haiku; bei haiku und sonnet das 0,16- bis 0,57-Fache der Kosten des Stufenflusses, bei opus 0,86 bis 1,37. An diesen Aufgaben bleibt nichts zu vergeben. |
 | 21 | gemessen (Probe) | Drei größere Aufgaben mit verdeckter Abnahme (`oeffnung`, `lagerbuch`, `zuordnung`): haiku 14 von 15 abgenommen, sonnet und opus je 3 von 3. Auch sie trennen die Modelle nicht; keine Serie. |
+| 22 | gerechnet, mit Annahmen | Ein Schnitt in Stufen bringt nichts, solange jedes Modell den ganzen Auftrag besteht. Scheitern die kleinen am schweren Teil, bringt er 7,9 bis 15,6 %, wenn er nichts kostet, und fast nichts ab 25 % Zusatzarbeit. Schwelle, wenn nur opus den schweren Teil kann: 15 bis 30 % Zusatzarbeit. |
+| 23 | gerechnet | Ankünfte über die Zeit: Einzeln ankommende Aufträge brauchen keine Auktion (Listenpreis mit richtigem Aufschlag 0,0 bis 0,1 % teurer); in Gruppen bleibt der Listenpreis 2,2 bis 5,5 % teurer. Unter Dauerlast braucht auch die Auktion einen Mindestpreis (mal 3 senkt die Gesamtkosten um 7,4 %). |
 
 Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD, Versuch 20 5,92 USD plus 0,63 USD Probe (nach Zählung der CLI 7,05 und 0,78 USD, weil sie den Cache für eine Stunde schreibt), Probe zu Versuch 21 1,43 USD.
