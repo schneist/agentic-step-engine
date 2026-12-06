@@ -28,7 +28,7 @@ Nichts wird ausgeführt, was nicht vorher geprüft wurde. Weder ein Plan noch ei
 
 ## Arbeitsregeln
 
-- Verify-before-assert: erst `knowledge/context.yaml`, dann die Datei öffnen, dann behaupten. Das gilt auch für Anfragen, Antworten und den Leitstand: Was dort für die andere Session oder den Nutzer steht, ist geprüft oder ausdrücklich „ungeprüft“ (Anlass: „flock ist auf Harrysole vorhanden“, 14.11.).
+- Verify-before-assert: erst `knowledge/context.yaml`, dann die Datei öffnen, dann behaupten. Das gilt auch für Anfragen, Antworten und den Leitstand: Was dort für die andere Session oder den Nutzer steht, ist geprüft oder ausdrücklich „ungeprüft“ (Anlass: „flock ist auf Harrysole vorhanden“, 14.11.). Zahlen in Doku und Antworten stammen aus einer Ausgabe; abgeleitete Zahlen (Differenz, Verhältnis, Vorsprung) werden gerechnet, nicht überschlagen (L#24).
 - Antworten nicht auslegen: Enthält eine kurze Antwort des Nutzers auf eine Frage ein Wort, das nicht zur Frage passt und wie ein Tipp- oder Diktierfehler aussieht, in einem Satz zurückfragen, bevor danach gehandelt oder etwas eingetragen wird (L#11: „Ja morgen“ für „Ja mergen“).
 - sbt in der Cloud-Session nur über `tools/sbt-cloud.sh` (findet sbt, löst Links im PATH für bwrap auf; L#12). In einem frischen Container vorher einmal `tools/cloud-setup.sh <verzeichnis>` (bubblewrap, Spiegel, sbt; L#14).
 - Vor jedem neuen `D#`, `O#`, `L#`, `M#`: `tools/freie-nummern.sh` (liest alle Zweige; L#15).
@@ -40,11 +40,12 @@ Nichts wird ausgeführt, was nicht vorher geprüft wurde. Weder ein Plan noch ei
 - `architecture.md` nur für Entscheidungen mit echten Alternativen und Umkehrkosten. Alles andere ist eine Zeile in `findings.md`.
 - Neue Begriffe noch in derselben Session ins Glossar (`context.md` §7).
 - Jeder offene Punkt (`O#`) hat ein GitHub-Issue in `schneist/agentic-step-engine`: Titel `O#<n>: <Kurztitel>`, Text aus `findings.md`. Die Nummer steht in `findings.md` (`- O#<n> · Issue [#<i>](…) · …`) und in `knowledge/context.yaml` (`issue: <i>`). Wird der Punkt erledigt, das Issue mit Verweis auf das `D#` (und den Commit) schließen.
+- Versuche zu O#71 dürfen ohne Merge-Rückfrage nach `main`, wenn sie in ase nur Doku ändern und in auction nur `agents/` (Nutzer 2026-12-06, L#26); das Ergebnis wird weiter vorgelegt. Änderungen an Gebotssprache, Löser oder Tests in auction fragen wie bisher.
 - Nach jedem Schritt aus `SPEC.md`: `sbt test` grün, `context.yaml` und `findings.md` nachgeführt, kurze Zusammenfassung, offene Punkte, Lehren (unten). Dann warten.
 - Lehren: Am Ende jeder Sitzung und nach jedem Schritt aus `SPEC.md` den Skill `lehren` ausführen (`.claude/skills/lehren/SKILL.md`, D#108): Abweichungen mit Beleg, Ursache, je Lehre genau eine Folge, Einträge `L#` in `findings.md`, dem Nutzer vorlegen. Wiederholt sich eine Lehre, war die Folge zu schwach. Zuerst die Lehren ableiten, die der Nutzer im Leitstand eingetragen hat (Reiter „Lehren“, D#109); jede Lehre auch dort als `ase:L<n>`.
 - `record/` und API-Keys nie committen.
 - Lange Läufe (Messserien, Prüfketten) mit `setsid nohup … < /dev/null & disown` starten und eine Fertig-Datei schreiben lassen; Kindprozesse der Session sterben bei einem Neustart des Workers (L#8). Dafür `tools/lauf.sh <name> <verzeichnis> <programm> …`: Es verweigert einen zweiten Start unter demselben Namen (L#16). Das gilt auch für einen einzelnen Probelauf mit Modellaufrufen; Serienskripte starten ohne `tools/lauf.sh` nicht (L#19). Vor einer Serie die Kosten aus den Probeläufen ihrer Konfigurationen hochrechnen und dem Nutzer nennen (L#20).
-- Gegenprobe: Jeder Test, der ein Fehlverhalten erkennen soll, wird beim Schreiben einmal mit eingebautem Fehlverhalten laufen gelassen und muss rot werden; danach zurücknehmen und in findings.md nennen (L#10); mit `tools/gegenprobe.sh <datei> <sed-ausdruck> <programm> …` ist das ein Befehl (L#21). Das gilt auch für die `check.sh` einer Eval: vor einer Serie an einem echten Ergebnis jeder Konfiguration und an einem absichtlich falschen laufen lassen (L#13).
+- Gegenprobe: Jeder Test, der ein Fehlverhalten erkennen soll, wird beim Schreiben einmal mit eingebautem Fehlverhalten laufen gelassen und muss rot werden; danach zurücknehmen und in findings.md nennen (L#10); mit `tools/gegenprobe.sh <datei> <sed-ausdruck> <programm> …` ist das ein Befehl (L#21). Rot zählt nur mit dem erwarteten Grund: die Ausgabe ansehen, nicht verwerfen (L#25). Das gilt auch für die `check.sh` einer Eval: vor einer Serie an einem echten Ergebnis jeder Konfiguration und an einem absichtlich falschen laufen lassen (L#13).
 - Hooks: je Klon einmal `git config core.hooksPath .githooks`; `pre-commit` lehnt Konfliktmarker ab (L#7). Nach einem `git merge` nie in derselben Befehlskette committen: erst `git status` ohne `U` und keine Marker, dann committen. In Klonen von ducktest vor jedem Commit `/home/user/agentic-step-engine/.githooks/pre-commit` (oder der Pfad dieses Klons) von Hand laufen lassen.
 
 ## Andere Sitzungen (ducktest)
@@ -71,6 +72,7 @@ Der Nutzer sieht beide Stränge im Leitstand: <https://claude.ai/artifact/UNWXg1
 - `entscheidungen/<kurz>` für jede Frage an den Nutzer, und wenn er entschieden hat.
 - `anfragen/<datei>`, `ziele/<kurz>`, `verlauf/<JJJJMMTT-HHMM-kurz>` bei Änderungen; im Verlauf höchstens 200 Einträge.
 - Nur, was in einem Commit, einem Lauf oder einer Datei steht. Keine Schlüssel, keine Laufdaten im Volltext. Der Leitstand ersetzt keine Datei in git.
+- Zeitstempel und Verlauf-Schlüssel kommen aus `tools/leitstand-zeit.sh [kurz]`, nie von Hand (L#23).
 - Vor jedem neuen Eintrag die Sammlung lesen: Gibt es die Frage, den Lauf oder das Ziel schon (auch von der anderen Session), wird der Eintrag ergänzt, nicht doppelt angelegt.
 
 ## Ausgabeformat

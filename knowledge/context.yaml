@@ -827,6 +827,10 @@ lessons:
   - { id: "L#20", type: lesson, status: recorded, source: "findings.md#L#20", verified: 2026-12-05, title: "Kosten einer Serie aus den Probeläufen hochrechnen und vorher nennen" }
   - { id: "L#21", type: lesson, status: recorded, source: "findings.md#L#21", verified: 2026-12-05, title: "Gegenprobe als ein Befehl: tools/gegenprobe.sh" }
   - { id: "L#22", type: lesson, status: recorded, source: "findings.md#L#22", verified: 2026-12-05, title: "Serienskript: ein sbt zur Zeit, Abbruch ohne Klassenpfad (auction 3bef39a)" }
+  - { id: "L#23", type: lesson, status: recorded, source: "findings.md#L#23", verified: 2026-12-06, title: "Leitstand-Zeit aus tools/leitstand-zeit.sh, nie von Hand" }
+  - { id: "L#24", type: lesson, status: recorded, source: "findings.md#L#24", verified: 2026-12-06, title: "Abgeleitete Zahlen rechnen, nicht überschlagen" }
+  - { id: "L#25", type: lesson, status: recorded, source: "findings.md#L#25", verified: 2026-12-06, title: "Gegenprobe zählt nur mit dem erwarteten Grund" }
+  - { id: "L#26", type: lesson, status: recorded, source: "findings.md#L#26", verified: 2026-12-06, title: "Versuche zu O#71 (ase nur Doku, auction nur agents/) ohne Merge-Rückfrage nach main" }
 evals:
   - id: eval.1
     type: eval
