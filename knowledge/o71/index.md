@@ -20,4 +20,4 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Theorie-Teil (Skizze)](theorie.md)
 - [Grenzen und offene Punkte](grenzen.md)
 
-Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort steht noch aus).
+Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
