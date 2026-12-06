@@ -16,5 +16,6 @@ topic: O#71
 - „Bis zur Abnahme“ wurde mit einem einzigen gescheiterten Versuch von 37 ausgeführt.
 - Cache über Stufen hinweg, Batching und Last sind nicht gemessen.
 - In ase selbst ist nichts gebaut; alles lebt in Skripten unter `agents/` in auction. O#71 und Issue #31 bleiben offen.
+- Versuch 20: Die drei Aufgaben sind für die eigene Agentenschleife der Modelle zu klein; alle Modelle bestehen jedes Mal. Die Befunde der Versuche 1 bis 18 gelten für Stufenflüsse in ase an diesen Aufgaben, nicht für Aufträge, die ein Modell allein erledigt.
 
 Siehe [Forschungsfrage](frage.md), [Harness gegen Modell](harness-gegen-modell.md).
