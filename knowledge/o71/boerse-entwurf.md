@@ -105,7 +105,7 @@ Knappe Kapazität eines großen Modells, mehrere Auftraggeber mit Workflows aus 
 
 ## 8. Schritte (zugestimmt 2026-12-06: A vor B, Regel c, fester Höchstbetrag)
 
-Stand: Schritt 1 gebaut auf dem Arbeitszweig von auction (`2dd35c3`), noch nicht auf `main`.
+Stand: Schritt 1 gebaut (`2dd35c3`). Der ganze Umbau lebt auf dem Zweig `boerse` in auction (Nutzer 2026-12-06), nicht auf `main`.
 
 1. `order.json`: Modell, `validate`, `explain`, Hash, Bestätigung; Tests und Gegenproben. Kein Löser berührt.
 2. `workflows` in der Ausschreibung; Aufträge werden zu Losen und Anforderungen. Die Skripte `agents/auftraege.py` und `frist.py` rechnen dieselben Runden als Probe (L#27).
