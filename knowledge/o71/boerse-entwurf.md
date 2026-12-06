@@ -105,7 +105,7 @@ Knappe Kapazität eines großen Modells, mehrere Auftraggeber mit Workflows aus 
 
 ## 8. Schritte (zugestimmt 2026-12-06: A vor B, Regel c, fester Höchstbetrag)
 
-Stand: Schritt 1 gebaut (`2dd35c3`). Der ganze Umbau lebt auf dem Zweig `boerse` in auction (Nutzer 2026-12-06), nicht auf `main`.
+Stand: Schritte 1 bis 3 gebaut (`772f5a4`): Gebot des Auftraggebers, `workflows`, Schließen der Aufträge, Räumung (`auction/exchange.py`, Befehle `close-orders`, `clear`, `check-clearing`), Zahlung bisher nur an die Anbieter zu ihrem Gebot. Als Probe für Schritt 2 dient nicht `agents/auftraege.py`, sondern: vollständiges Aufzählen an 25 zufälligen Runden und die Gleichheit mit der Beschaffungsauktion, wenn alle Aufträge erledigt werden müssen. Offen: Schritt 4 (Abrechnung der Auftraggeber), 5 (erste Anwendung), 6 (Reihenfolge am knappen Anbieter). Der ganze Umbau lebt auf dem Zweig `boerse` in auction (Nutzer 2026-12-06), nicht auf `main`.
 
 1. `order.json`: Modell, `validate`, `explain`, Hash, Bestätigung; Tests und Gegenproben. Kein Löser berührt.
 2. `workflows` in der Ausschreibung; Aufträge werden zu Losen und Anforderungen. Die Skripte `agents/auftraege.py` und `frist.py` rechnen dieselben Runden als Probe (L#27).
