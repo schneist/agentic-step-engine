@@ -8,7 +8,7 @@ topic: O#71
 
 # O#71: Agentenarbeit per Auktion zuteilen, Wissensstand für einen Fachartikel
 
-Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; angelegt nach Sekundärquellen, die Spezifikation selbst wurde nicht gelesen). Quelle der Zahlen ist `agents/README.md` in `schneist/auction` (Versuche 1 bis 30) und `findings.md` hier (O#71). Dieses Bündel ist eine Zusammenfassung, keine Quelle.
+Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; angelegt nach Sekundärquellen, die Spezifikation selbst wurde nicht gelesen). Quelle der Zahlen ist `agents/README.md` in `schneist/auction` (Versuche 1 bis 31) und `findings.md` hier (O#71). Dieses Bündel ist eine Zusammenfassung, keine Quelle.
 
 - [Forschungsfrage](frage.md)
 - [Versuche und Befunde](versuche.md)
