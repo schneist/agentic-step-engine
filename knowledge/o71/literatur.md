@@ -44,6 +44,17 @@ Zwei Arbeiten besetzen den Kern, auf den die Frage zuerst zugeschnitten wurde. G
 
 Folge: „Erste Auktion mit wahren Geboten für knappe Modellkapazität“ kann das Papier nicht behaupten. Was nach den Zusammenfassungen dort nicht steht: Aufträge aus mehreren Stufen an verschiedenen Modellen (Komplementarität, Versuch 25), Bezahlung bei Abnahme, die Abrechnung nach der gehaltenen statt der gemeldeten Dauer (Versuch 27). Beide Texte sind vor jeder weiteren Festlegung ganz zu lesen.
 
+## Energie und Umwelt (nur Zusammenfassungen gelesen, 2026-12-06)
+
+Für Glied 1 der Storyline ([Frage](frage.md)). Gefunden über die Suche von arxiv.org; die Zahlen stehen in den Zusammenfassungen, die Arbeiten selbst sind nicht gelesen und nicht geprüft.
+
+- **Luo, Li, Wang, Chen: „Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs“**, arXiv 2609.29707. Gemessen an zwei Grafikkarten mit einem offenen Modell: Ein Agent, der nacheinander arbeitet, braucht je ausgegebenem Token das 63-Fache der Systemenergie eines voll ausgelasteten Servers (kein Batching, wachsender Kontext, Leerlauf bei Werkzeugaufrufen); Batching verbessert die Energieeffizienz von 1 auf 16 Anfragen je Sekunde um das 3,2-Fache. Stützt Glied 1 und, als Messung von außen, den Skaleneffekt in Glied 4.
+- **Ruf, de Mailly Nesle, Detyniecki: „Toward Sustainable Agentic AI“**, arXiv 2611.12128. Schätzung von Energie und CO2 für Agenten beim Programmieren (SWE-bench Lite, drei Modelle); nur Ausgabe-Tokens gerechnet, also eine untere Grenze.
+- **Bahi, Ourici, Gasmi: „Environmental Impact of Generative and Agentic AI“**, arXiv 2609.32960. Übersicht ohne eigene Messung: Agenten-Workflows vervielfachen die Energie eines einzelnen Aufrufs um eine bis mehrere Größenordnungen, je nach Zahl der Aufrufe.
+- **Ali, Danish, Kaur, Litoiu, Asad: „Towards Energy-Efficient Large Language Model Inference: A Systematic Literature Review“**, arXiv 2611.18570. Literaturübersicht zu Techniken und Messung.
+
+Vor einem Zitat in der Arbeit: die erste und zweite ganz lesen; eine Quelle mit begutachteter Veröffentlichung oder einer Behörde zum Strombedarf von Rechenzentren fehlt noch (von hier nur arxiv.org erreichbar).
+
 ## Klassische Quellen (Stand der Prüfung 2026-12-06)
 
 Bibliografische Angaben aus Suchtreffern der Verzeichnisse, die Seiten selbst und die Texte waren aus der Cloud-Umgebung nicht erreichbar (nur arxiv.org); also weiter ungeprüft im Sinn von „nicht gelesen“:
