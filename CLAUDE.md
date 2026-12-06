@@ -28,7 +28,7 @@ Nichts wird ausgeführt, was nicht vorher geprüft wurde. Weder ein Plan noch ei
 
 ## Arbeitsregeln
 
-- Verify-before-assert: erst `knowledge/context.yaml`, dann die Datei öffnen, dann behaupten. Das gilt auch für Anfragen, Antworten und den Leitstand: Was dort für die andere Session oder den Nutzer steht, ist geprüft oder ausdrücklich „ungeprüft“ (Anlass: „flock ist auf Harrysole vorhanden“, 14.11.). Zahlen in Doku und Antworten stammen aus einer Ausgabe; abgeleitete Zahlen (Differenz, Verhältnis, Vorsprung) werden gerechnet, nicht überschlagen (L#24).
+- Verify-before-assert: erst `knowledge/context.yaml`, dann die Datei öffnen, dann behaupten. Das gilt auch für Anfragen, Antworten und den Leitstand: Was dort für die andere Session oder den Nutzer steht, ist geprüft oder ausdrücklich „ungeprüft“ (Anlass: „flock ist auf Harrysole vorhanden“, 14.11.). Zahlen in Doku und Antworten stammen aus einer Ausgabe; abgeleitete Zahlen (Differenz, Verhältnis, Vorsprung) werden gerechnet, nicht überschlagen (L#24). Eine Ursache für ein Ergebnis heißt „Vermutung“, bis eine Probe sie von der nächstliegenden anderen unterscheidet; die Probe wird genannt (L#32).
 - Antworten nicht auslegen: Enthält eine kurze Antwort des Nutzers auf eine Frage ein Wort, das nicht zur Frage passt und wie ein Tipp- oder Diktierfehler aussieht, in einem Satz zurückfragen, bevor danach gehandelt oder etwas eingetragen wird (L#11: „Ja morgen“ für „Ja mergen“).
 - sbt in der Cloud-Session nur über `tools/sbt-cloud.sh` (findet sbt, löst Links im PATH für bwrap auf; L#12). In einem frischen Container vorher einmal `tools/cloud-setup.sh <verzeichnis>` (bubblewrap, Spiegel, sbt; L#14).
 - Vor jedem neuen `D#`, `O#`, `L#`, `M#`: `tools/freie-nummern.sh` (liest alle Zweige; L#15).
