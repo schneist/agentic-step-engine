@@ -63,4 +63,18 @@ METR veröffentlicht die Läufe hinter seinen Zeit-Horizont-Berichten: `reports/
 
 Streuung ist die Standardabweichung durch den Mittelwert. Vorsicht: Die Dauer ist die Zeit von Beginn bis Ende des Laufs und kann Warten in METRs Anlage enthalten (GPT-5.2: Median 62 939 s); als Bediendauer taugt sie erst nach Prüfung. Die Größenordnung stützt den Bereich von Versuch 27: Wer die Aufgabe kennt, sieht Streuungen von 0,1 bis 0,5; wer sie nicht kennt, 1 bis 2.
 
+Prüfung der Dauer (2026-12-06, Nutzer: mit vorhandenen Daten beginnen): **Die Dauer in den METR-Läufen ist keine Bediendauer.** Probe an den SWAA-Aufgaben, die aus einer einzigen kurzen Antwort bestehen (Menschenzeit im Median 0,08 Minuten, keine Werkzeugzeit):
+
+| Modell (Bezeichner dort) | SWAA-Läufe | Tokens Median | Dauer 10 % / Median / 90 % in s |
+|---|---|---|---|
+| Claude Opus 4.6 | 396 | 296 | 6 / 13 / 20 |
+| Claude 3.7 Sonnet | 396 | 464 | 131 / 153 / 164 |
+| GPT-4o | 396 | 247 | 1146 / 1155 / 1166 |
+
+Eine Antwort von 247 Tokens braucht keine 1155 Sekunden, und die Spanne von 1146 bis 1166 ist zu eng für Rechenzeit: In der Dauer steckt ein fester Anteil der Anlage (Aufbau, Stapel), der je Modell und Serie verschieden ist. Dazu starten fast alle Läufe in derselben Minute wie ein anderer (etwa 954 von 956 HCAST-Läufen von Opus 4.6), laufen also nebeneinander. Die Zählung `tokens_count` ist zwischen den Gerüsten nicht vergleichbar (GPT-4 0314: Median 747 807 je Lauf gegen 4 639 bei GPT-4 1106).
+
+Was die Daten hergeben: Abnahme je Aufgabe und Modell (18 Modelle mit vergleichbarem Gerüst, 228 Aufgaben), Tokens je Lauf als Maß der Arbeit, Menschenzeit als Größe der Aufgabe. Was sie nicht hergeben: Bediendauer, Kosten in Geld (`generation_cost` ist überall 0), Stufen eines Workflows, Skaleneffekte aus Cache und Batching.
+
+Die Konkurrenz (Elmachtoub u. a., arXiv 2610.33334, §7) hat dasselbe Problem und nimmt an, dass die Bediendauer proportional zu den Token-Kosten ist; sie nutzt 2 260 veröffentlichte Läufe von DeepSWE v1.1 (113 Aufgaben, ein Modell in fünf Denkstufen, je vier Versuche, mit Erfolg, Tokens und Kosten je Lauf). Die Datei liegt unter `deepswe.datacurve.ai`; der Host ist aus der Cloud-Umgebung gesperrt (403 vom Proxy, 2026-12-06), nicht geladen.
+
 Terminal-Bench 2.0 (Recherche, nicht selbst geprüft): 89 Aufgaben, Apache-2.0, läuft mit Harbor und Docker auf einer Linux-Maschine, je Aufgabe 1 bis 4 Kerne und 2 bis 8 GB, Zeitgrenzen meist 900 bis 3600 s, üblich 5 Versuche je Aufgabe. Kostenangaben der Autoren sind uneinheitlich.
