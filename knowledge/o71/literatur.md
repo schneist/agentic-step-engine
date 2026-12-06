@@ -15,6 +15,8 @@ Im Volltext gelesen (durch Hilfsagenten, 2026-12-06):
 
 Folge: Die Zweitpreisauktion mit Qualität und Preis ist nicht neu und muss zitiert werden. Neu wären Stufen eines Workflows als getrennte Lose, die Komplementarität daraus, Zeit als Kapazität und der Vergleich mit Listenpreis.
 
+Neu gefunden am 2026-12-06 und noch nicht vollständig gelesen, beide mit Auktionen unter Agenten: SALE, Scaling Small Agents Through Strategy Auctions (arXiv 2602.02751; erste 100 000 Zeichen durch einen Hilfsagenten) und MarketBench (arXiv 2604.23897; ebenso). Die Abgrenzung oben steht unter dem Vorbehalt dieser beiden; siehe [Auswahl der Workflows](workflow-auswahl.md).
+
 Nur als Kurzfassung gelesen: Erdil, Inference economics of language models (arXiv 2506.04645); McDougall u. a., Agora (arXiv 2510.05111).
 
 Noch nicht gelesen (aus den Literaturlisten): Bergemann, Bonatti, Smolin (EC 2025); Duetting u. a., Mechanism design for large language models (WWW 2024); Iyer u. a., How to sell a service with uncertain outcomes (EC 2025); Mendelson, Whang, Prioritätspreise in Warteschlangen (1990); Che, Scoring auctions (1993).
