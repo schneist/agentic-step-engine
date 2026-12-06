@@ -1,12 +1,12 @@
 ---
 type: experiment-log
-title: "Versuche 1 bis 24 und ihre Befunde"
+title: "Versuche 1 bis 26 und ihre Befunde"
 status: draft
 updated: 2026-12-06
 topic: O#71
 ---
 
-# Versuche 1 bis 24 und ihre Befunde
+# Versuche 1 bis 26 und ihre Befunde
 
 Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss`, `lager`, `mahnung`); Bieter: haiku, sonnet, opus über ase; Preise nach Anthropic-Listenpreis (geprüft 2026-12-05). Details je Versuch: `agents/README.md` in auction.
 
@@ -33,5 +33,7 @@ Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss
 | 22 | gerechnet, mit Annahmen | Ein Schnitt in Stufen bringt nichts, solange jedes Modell den ganzen Auftrag besteht. Scheitern die kleinen am schweren Teil, bringt er 8,3 bis 16,3 %, wenn er nichts kostet, und fast nichts ab 25 % Zusatzarbeit. Schwelle, wenn nur opus den schweren Teil kann: 15 bis 30 % Zusatzarbeit. |
 | 23 | gerechnet | Ankünfte über die Zeit: Einzeln ankommende Aufträge brauchen keine Auktion (Listenpreis mit richtigem Aufschlag 0,0 bis 0,1 % teurer); in Gruppen bleibt der Listenpreis 2,2 bis 5,5 % teurer. Unter Dauerlast braucht auch die Auktion einen Mindestpreis (mal 3 senkt die Gesamtkosten um 7,4 %). |
 | 24 | gerechnet, mit Annahmen | Wert der Wahl: Die Auswahl unter den Modellen des Anbieters kostet 6 bis 41 % dessen, was „alles an das große Modell“ kostet, ohne Harness. Der Harness bringt darüber 0 bis 11 %. Ein selbst betriebenes Modell kostet bei voller Auslastung so viel wie haiku bei Preisen mal 3,9 und deckelt die Rechnung, ist aber dreimal so langsam. |
+| 25 | gerechnet | Gleichgewicht von pay-as-bid, alle Preise eines Bieters zugleich: mit 1 und 10 wartenden Maschinen Ruhe nach 2 Zügen bei 0,3153 und 0,3163 USD (Ersparnisregel 0,3160 und 0,3183); mit 30 wartenden Maschinen in 150 Zügen keine Ruhe, Zahlungen beim Abbruch 0,2248 bis 0,7589 USD. Gegenbeispiel, kein Gleichgewichtsergebnis. |
+| 26 | gerechnet, mit Annahmen | Prioritätsmenü: zwei Klassen 52,9 bis 74,8 %, drei 77,0 bis 88,1 %, vier 84,6 bis 93,6 % des Verlusts der Warteschlange. |
 
 Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD, Versuch 20 5,92 USD plus 0,63 USD Probe (nach Zählung der CLI 7,05 und 0,78 USD, weil sie den Cache für eine Stunde schreibt), Probe zu Versuch 21 1,43 USD.
