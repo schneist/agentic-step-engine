@@ -27,10 +27,10 @@ Bausteine, mit Stand:
 |---|---|---|
 | K1 | Angebotsseite: Gebote in LESS mit Mengen- und Verbundrabatt, geprüft und bestätigt | vorhanden (auction, `less.py`, Übersetzung gemessen) |
 | K2 | Zuteilung der Anbieter, exakt (SQS auf HiGHS, unabhängig geprüft) | vorhanden (`winner.py`) |
-| K3 | Workflow mit Ablauf: Stufen, Reihenfolge, Kapazität in der Zeit, Warten bis zur Abnahme | in Skripten unter `agents/` (Versuche 15 bis 18), nicht im Kern von auction |
-| K4 | Nachfrageseite: Gebote der Auftraggeber (Wert, Zeitwert oder Frist, erwartete Dauer) | fehlt; heute ein Käufer mit festem Bedarf |
-| K5 | Räumung der Börse: eine Zuteilung über beide Seiten | fehlt |
-| K6 | Zahlungsregel für zwei Seiten | offen, siehe unten |
+| K3 | Workflow mit Ablauf: Stufen, Reihenfolge, Kapazität in der Zeit, Warten bis zur Abnahme | Stufen und Warten bis zur Abnahme im Kern (Zweig `boerse`, `workflows`); Reihenfolge am knappen Anbieter noch in Skripten unter `agents/` (Versuche 15 bis 18) |
+| K4 | Nachfrageseite: Gebote der Auftraggeber (Wert, Zeitwert oder Frist, erwartete Dauer) | gebaut auf Zweig `boerse` (`order.py`: Wert, Zeitwert oder Frist, Mindestquote); erwartete Dauer kommt aus den Geboten der Anbieter |
+| K5 | Räumung der Börse: eine Zuteilung über beide Seiten | gebaut auf Zweig `boerse` (`exchange.py`), gegen vollständiges Aufzählen geprüft |
+| K6 | Zahlungsregel für zwei Seiten | Regel (c) gebaut (`settle.py`); mit Mengenrabatt deckt sie die Zahlungen an die Anbieter nicht immer, siehe unten und [Entwurf](boerse-entwurf.md) §5 |
 | K7 | Theorie: Was gilt für Anreize und Ruhepunkte | Skizzen für eine Seite (Sätze 1 bis 3, Versuche 25, 27 in [Theorie](theorie.md)) |
 | K8 | Erste Anwendung mit Ergebnissen | Teile gerechnet (Versuche 15 bis 18, 25 bis 27), mit eigenen Aufgaben |
 
