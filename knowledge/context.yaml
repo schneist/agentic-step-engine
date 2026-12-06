@@ -830,7 +830,7 @@ lessons:
   - { id: "L#23", type: lesson, status: recorded, source: "findings.md#L#23", verified: 2026-12-06, title: "Leitstand-Zeit aus tools/leitstand-zeit.sh, nie von Hand" }
   - { id: "L#24", type: lesson, status: recorded, source: "findings.md#L#24", verified: 2026-12-06, title: "Abgeleitete Zahlen rechnen, nicht überschlagen" }
   - { id: "L#25", type: lesson, status: recorded, source: "findings.md#L#25", verified: 2026-12-06, title: "Gegenprobe zählt nur mit dem erwarteten Grund" }
-  - { id: "L#26", type: lesson, status: recorded, source: "findings.md#L#26", verified: 2026-12-06, title: "Rückfrage zum Mergen von Versuchen: Frage an den Nutzer offen" }
+  - { id: "L#26", type: lesson, status: recorded, source: "findings.md#L#26", verified: 2026-12-06, title: "Versuche zu O#71 (ase nur Doku, auction nur agents/) ohne Merge-Rückfrage nach main" }
 evals:
   - id: eval.1
     type: eval
