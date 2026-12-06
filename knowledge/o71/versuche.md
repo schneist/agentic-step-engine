@@ -1,12 +1,12 @@
 ---
 type: experiment-log
-title: "Versuche 1 bis 29 und ihre Befunde"
+title: "Versuche 1 bis 30 und ihre Befunde"
 status: draft
 updated: 2026-12-06
 topic: O#71
 ---
 
-# Versuche 1 bis 29 und ihre Befunde
+# Versuche 1 bis 30 und ihre Befunde
 
 Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss`, `lager`, `mahnung`); Bieter: haiku, sonnet, opus über ase; Preise nach Anthropic-Listenpreis (geprüft 2026-12-05). Details je Versuch: `agents/README.md` in auction.
 
@@ -38,5 +38,6 @@ Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss
 | 27 | gerechnet, mit Annahmen | Unsichere Dauer: Bei weit gestreuten Zeitwerten trägt die Meldung des Zeitwerts auch bei Streuung 1 noch 83,2 bis 86,1 % des Wegs zum Hellseher, bei engen nur 49,7 bis 50,5 %. Abrechnung nach gehaltener Dauer: 0 von 43 050 Falschmeldungen lohnen; nach gemeldeter Dauer 11 158. |
 | 28 | gerechnet, zufällige kleine Runden (auction Zweig `boerse`, `75bfd23`) | Drei Zahlungsregeln an denselben Räumungen der Börse, je 150 Runden ohne, mit kleinem und mit großem Mengenrabatt. Zahlung nach Verdrängung: keine Angabe des Rasters bringt einem Auftraggeber Gewinn; ohne Rabatt nie ein Fehlbetrag, mit Rabatt in 28 von 57 und 42 von 84 Runden, in denen er griff. Alle zahlen ihr Gebot: kein Fehlbetrag, aber 272 bis 294 von rund 364 Auftraggebern gewinnen durch eine andere Angabe, die besten Angaben nehmen zusammen 83,1 bis 86,8 % des Überschusses. Fehlbetrag anteilig gedeckt: Börse endet bei null; bei großem Rabatt haben 99 von 362 Auftraggebern eine Angabe mit Gewinn, zusammen 1,3 % des Überschusses, die Zuteilung verliert dabei 12 von 232 647. Grenzen: je ein Abweichler, nur das Raster, Gebote der Anbieter fest. |
 | 29 | gerechnet; Abnahme und Tokens aus veröffentlichten Läufen von METR, alles andere angenommen (auction Zweig `boerse`, `41fdc06`) | Erste Anwendung der Börse: zwei Modelle als Anbieter (Claude Opus 4.6, Claude 3.7 Sonnet), vier Größenklassen von Aufgaben, 4 Auftraggeber mit je 3 Aufträgen, je 100 Runden in 18 Einstellungen. Gegen Kauf der Reihe nach zum Listenpreis bringt die Börse nichts, wenn Plätze für alle da sind und kein Rabatt gilt (Überschuss auf den Cent gleich), und bis 12,4 % mehr Überschuss bei knappen Plätzen und 30 % Mengenrabatt. Zahlung nach Verdrängung: ohne Rabatt bleiben der Börse 0 bis 8,3 % der Zahlungen an die Anbieter; mit Rabatt fehlt in 11 bis 76 von 100 Runden Geld, über alle Runden bis 15,7 %; anteilige Deckung bringt jede Runde auf mindestens null. Angenommen: Preis je Token, Dauer proportional zu Tokens, Wert und Zeitwert der Aufträge, Plätze, Rabatte. Die Probe „Räumung mindestens so gut wie Kauf der Reihe nach“ fand einen Fehler der Räumung (L#33). |
+| 30 | gerechnet; Daten und Annahmen wie Versuch 29 (auction Zweig `boerse`, Skript `anwendung_plaetze.py`) | Die Anwendung mit Plätzen statt Stückzahl: Das große Modell hat 1, 3 oder 12 Plätze, die Räumung legt die Reihenfolge fest (Börse Schritt 6). Gegen Listenpreis mit Warteschlange bringt die Reihenfolge allein wenig (0,4 bis 2,8 % mehr Überschuss ohne Rabatt); der größere Teil kommt mit 30 % Mengenrabatt (bis 10,7 %, auch bei einem Platz für jeden). Zahlung nach Verdrängung: ohne Rabatt bleiben der Börse 0 bis 8,9 %, mit Rabatt fehlt in 5 bis 38 von 50 Runden Geld; anteilige Deckung bringt jede Runde auf mindestens null. Probe: Mit 12 Plätzen dieselben Überschüsse wie Versuch 29 mit 12 Stück. Grenzen: eine Stufe je Workflow, alle Aufträge zu Beginn bekannt. |
 
 Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD, Versuch 20 5,92 USD plus 0,63 USD Probe (nach Zählung der CLI 7,05 und 0,78 USD, weil sie den Cache für eine Stunde schreibt), Probe zu Versuch 21 1,43 USD.
