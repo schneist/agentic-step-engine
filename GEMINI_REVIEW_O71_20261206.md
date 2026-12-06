@@ -443,3 +443,77 @@ die Gewichtung 1/25 in `schnitt.py:116` und `wahl.py:85`, die Division des ganze
 
 (Aufruf der CLI als Argumentliste, Modellnamen, je Modell und Aufgabe: abgenommen von fünf, Sekunden, Tokens falls
 vorhanden. Was nicht ging und warum.)
+
+**Stand und Ablage:** auction Zweig `harrysole-gemini-o71-20261206`, Commit `05d4c76`, Ordner
+`agents/harrysole-gemini/` (je Lauf `check.txt`, `seconds.txt`, `exit.txt`, `usage.json`; Zusammenfassung
+`serie/serie.json`; Aufruf `agy-lauf.sh`, Rechte `settings.json`). Aufgaben, `check.sh` und `fremd.sh` von auction
+`974840b`. Harrysole: Windows 10, Git-Bash, Antigravity CLI `agy` 1.5.25. 06.12.2026, 09:30 bis 10:33.
+
+**Modelle:** klein `gemini-4-hydrogen-medium`, groß `gemini-4-neon-high`. Die vorgesehenen `gemini-3.8-flash-medium` und
+`gemini-4-argon-high` bietet `agy models` auf Harrysole nicht an; das Paar hat der Nutzer gewählt. Welches der Modelle
+größer ist, sagt die CLI nicht; „klein“ und „groß“ folgen der Wahl des Nutzers.
+
+**Aufruf** (je Lauf, im Arbeitsordner, durch
+`fremd.sh 5 OUT agents/aufgaben/<aufgabe> <modell>-<aufgabe> bash agents/harrysole-gemini/agy-lauf.sh gemini-4-<modell> {goal}`):
+
+```
+agy --print "<goal.txt>\n\n<Hinweis>" --model gemini-4-<modell> --mode accept-edits --output-format json
+    --print-timeout 1800s --settings agents/harrysole-gemini/settings.json
+```
+
+mit `settings.json` = `{"permissions":{"allow":["command(bash ./run-tests.sh)"]}}` (gilt nur für die Sitzung) und dem
+Hinweis: „Hinweis zur Umgebung: Windows, PowerShell. Der einzige erlaubte Shell-Befehl ist genau: bash ./run-tests.sh
+(ohne Zusatz, ohne Pipe). Jeder andere Shell-Befehl, auch Get-ChildItem oder Get-Content, ist gesperrt und beendet den
+Lauf. Dateien und Ordner listest, liest und schreibst du nur mit deinen Datei-Werkzeugen.“ Rechte damit wie in
+`eigen.sh`: Dateien lesen und schreiben, als Befehl nur die Tests. In keinem der 32 Läufe meldet agy eine verweigerte
+Aktion, alle mit Status `SUCCESS` (aus `usage.json`).
+
+**Ergebnis** (Serie, je fünf Läufe; Sekunden Wandzeit aus `seconds.txt`, Tokens `total_tokens` der CLI, je Mittel und
+Spanne; aus `serie/serie.json`):
+
+| Modell | Aufgabe | abgenommen | Sekunden | Tokens |
+|---|---|---|---|---|
+| hydrogen-medium | oeffnung | 5 von 5 | 68,7 (56,9 bis 80,8) | 41 714 (37 366 bis 44 123) |
+| hydrogen-medium | lagerbuch | 5 von 5 | 58,8 (54,4 bis 62,9) | 40 109 (36 285 bis 43 924) |
+| hydrogen-medium | zuordnung | 5 von 5 | 39,3 (36,5 bis 46,8) | 29 108 (27 027 bis 31 941) |
+| neon-high | oeffnung | 5 von 5 | 275,4 (260,4 bis 289,8) | 80 771 (75 567 bis 86 035) |
+| neon-high | lagerbuch | 5 von 5 | 258,9 (236,4 bis 286,4) | 75 216 (65 905 bis 89 909) |
+| neon-high | zuordnung | 5 von 5 | 244,7 (213,3 bis 291,4) | 63 548 (55 863 bis 76 477) |
+
+Probeläufe vor der Serie (zählen nicht mit, in `probe/`): hydrogen-medium auf oeffnung abgenommen, 75,5 s, 40 983
+Tokens; neon-high abgenommen, 260,7 s, 78 053 Tokens.
+
+`usage.json` zerlegt die Tokens in Eingabe, Ausgabe, Denken und Cache-Treffer. Schritte nennt die CLI nicht:
+`num_turns` ist immer 1 (eine Gesprächsrunde je `--print`). Preise in USD gibt es nicht; die Läufe gehen über das
+Kontingent der Anmeldung. Probeläufe und Serie zusammen: Fünfstundenlimit von 92 auf 56 % frei, Wochenlimit von 97 auf
+88 % (`agy usage` vorher und nachher; das Review aus Teil A war schon vorher abgezogen).
+
+**Was nicht ging und warum:**
+
+1. `tools/lauf.sh` läuft unter Git-Bash nicht (`flock` und `setsid` fehlen, WSL hat keine Distribution). Gestartet wurde
+   direkt über `tools/lauf-waechter.sh` (setzt `ASE_LAUF`, schreibt die Fertig-Datei); die Sperre gegen einen zweiten
+   Start gleichen Namens fehlt damit, `fremd.sh` verweigert aber einen vorhandenen Laufordner. `ASE_KOSTEN` war gesetzt
+   (0 USD, Kontingent, dem Nutzer vorher genannt).
+2. `pytest` fehlte im Python auf Harrysole; jeder Lauf wäre aus diesem Grund rot gewesen. Nachinstalliert
+   (`pip install --user pytest`, 9.2.0). Gegenprobe der `check.sh` je Aufgabe danach: unveränderte Arbeitskopie
+   `FAIL: run-tests.sh still red`, Referenz aus `abnahme/` `OK`.
+3. Drei Fehlstarts der Probeläufe, keiner abgenommen, nicht in der Ablage:
+   - `--settings` mit dem Schlüssel `permission` wird abgelehnt (`unknown setting "permission"`), es heißt
+     `permissions`; kein Modellaufruf.
+   - Nur `command(./run-tests.sh)` u. a. freigegeben: Beide Modelle riefen zuerst `Get-ChildItem -Recurse -File |
+     Select-Object FullName` (PowerShell) auf; verweigert, und im Print-Modus endet der Lauf dann ohne Arbeit (6 und 9 s).
+   - Freigaben `command(Get-ChildItem)` bzw. `command(Get-ChildItem *)`: griffen in agy 1.5.25 nicht für Aufrufe mit
+     Argumenten; wieder verweigert. Die exakte Regel `command(bash ./run-tests.sh)` greift (Probe: „15 passed“).
+   Daraus der Hinweis im Ziel. Er ist eine Abweichung vom Ziel der Claude-Läufe in `eigen.sh`, die nur `goal.txt`
+   bekommen.
+4. Der Agent arbeitet in PowerShell. `bash` ist dort `C:\WINDOWS\system32\bash.exe` (WSL ohne Distribution), außer
+   agy wird aus Git-Bash gestartet: dann findet die PowerShell `C:\Program Files\Git\usr\bin\bash.exe`. `fremd.sh`
+   startet aus Git-Bash, darum läuft `bash ./run-tests.sh`.
+
+**Harrysole:** Zum Vergleich mit Versuch 21 steht in auction `agents/README.md:786` „haiku is accepted
+in 14 of 15 runs“ auf denselben drei Aufgaben. Auch die beiden Gemini-Modelle bestehen alle 30 Läufe; die Aufgaben
+trennen also auch sie nicht, wie in Frage 8 von Teil A angemerkt. Neon-high braucht je Lauf das 4,01-, 4,40- und 6,23-Fache
+der Zeit von hydrogen-medium (oeffnung, lagerbuch, zuordnung) und das 1,94-, 1,88- und 2,18-Fache der Tokens
+(Quotienten der Mittel oben, mit Python gerechnet, nicht im Repository). Die Läufe sind
+wegen des Hinweises im Ziel und der anderen Umgebung (Windows, PowerShell, agy statt Claude Code) nicht unmittelbar mit
+den Claude-Läufen vergleichbar.
