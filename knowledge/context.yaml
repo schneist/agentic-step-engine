@@ -831,6 +831,10 @@ lessons:
   - { id: "L#24", type: lesson, status: recorded, source: "findings.md#L#24", verified: 2026-12-06, title: "Abgeleitete Zahlen rechnen, nicht überschlagen" }
   - { id: "L#25", type: lesson, status: recorded, source: "findings.md#L#25", verified: 2026-12-06, title: "Gegenprobe zählt nur mit dem erwarteten Grund" }
   - { id: "L#26", type: lesson, status: recorded, source: "findings.md#L#26", verified: 2026-12-06, title: "Versuche zu O#71 (ase nur Doku, auction nur agents/) ohne Merge-Rückfrage nach main" }
+  - { id: "L#27", type: lesson, status: recorded, source: "findings.md#L#27", verified: 2026-12-06, title: "Eine Rechnung nahm die Reihenfolge der Stufen aus sortierten Schlüsseln" }
+  - { id: "L#28", type: lesson, status: recorded, source: "findings.md#L#28", verified: 2026-12-06, title: "Nach einer Änderung nur unter agents/ die Tests des Repositories nicht laufen lassen" }
+  - { id: "L#29", type: lesson, status: recorded, source: "findings.md#L#29", verified: 2026-12-06, title: "Ein Probelauf mit Modellaufrufen ohne eigene Kostenangabe" }
+  - { id: "L#30", type: lesson, status: recorded, source: "findings.md#L#30", verified: 2026-12-06, title: "Nach einem Begriff gefragt, der in einem Zweig von ducktest stand" }
 evals:
   - id: eval.1
     type: eval
