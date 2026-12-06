@@ -517,3 +517,153 @@ der Zeit von hydrogen-medium (oeffnung, lagerbuch, zuordnung) und das 1,94-, 1,8
 (Quotienten der Mittel oben, mit Python gerechnet, nicht im Repository). Die Läufe sind
 wegen des Hinweises im Ziel und der anderen Umgebung (Windows, PowerShell, agy statt Claude Code) nicht unmittelbar mit
 den Claude-Läufen vergleichbar.
+
+## Nachtrag 1: Ideen von Gemini, das Papier zu schärfen (06.12.2026)
+
+Nutzer 06.12.2026: „Frag das Gemini Topmodell nach Ideen im das Papier zu schärfen“. Gleiches Modell und gleiche
+Konversation wie in Antwort A (`gemini-pro-orchestrator-argon`, `79cac1b9-81ea-45cb-ae12-99a0c5df55e3`), gleiche Dateien
+(ase `26c64d1`, auction `974840b`), dazu das Ergebnis aus Antwort B als Text. Gefragt waren Forschungsfrage, Kernsatz,
+kleinstes Experiment, Streichungen, Titel und Abstract, Gliederung, verbleibende Gegenargumente. Markierung wie in
+Antwort A. Unten gekürzt, aber in allen Punkten wiedergegeben.
+
+### 1. Forschungsfrage
+
+Zeitschriften: Management Science (Information Systems oder Revenue Management & Market Analytics), Operations
+Research, ACM TEAC bzw. ACM EC als Konferenzstufe.
+
+- **A (empfohlen):** „Unter welchen Bedingungen an Kapazitätsknappheit, Zeitwert-Heterogenität und
+  Kontext-Schnittkosten übertrifft eine kombinatorische Stufenauktion für mehrstufige LLM-Agenten-Workflows sowohl die
+  Vergabe ganzer Aufträge als auch optimierte Prioritäts-Listenpreise?“ Nachfrageseite mit privatem Zeitwert θ_i,
+  bekannten Tarifen und Fähigkeiten; formalisiert die drei Größen aus `frage.md:19-23`; behält Versuche 17, 18, 20, 22,
+  23; Versuch 20/21 und Antwort B werden Beleg für die äußere Grenze. Nachteil: braucht neue Messungen auf Aufgaben,
+  die die Modelle trennen, und eine getrennte Messung des Schnitts; Versuch 16 und 24 fallen weg.
+- **B:** Scoring-Auktion mit Zahlung bei Abnahme, in der Anbieter mit privaten Kosten und privater Erfolgsquote ihre
+  Zuverlässigkeit offenlegen und Wartezeit nicht auf den Käufer abwälzen (aus Versuch 13, `README.md:529`). Originell,
+  verlässt aber die Kernthese und bleibt beim Einwand „keine echten strategischen Anbieter“ (`grenzen.md:12`).
+- Empfehlung A; B als Bemerkung im Erweiterungsabschnitt.
+
+### 2. Kernsatz
+
+**Annahmen:** n Aufträge zugleich bei t = 0, privater linearer Zeitwert θ_i (USD/s); großes Modell L mit K = 1
+seriellem Platz und Erfolgsquote 1, kleines Modell S unbegrenzt parallel, c_S < c_L. Korrelierte Fähigkeiten: Anteil α
+schwer (nur L löst die schwere Stufe, p_S = 0), der Rest löst S als Ganzes sicher. Schnittkosten nur auf der Stufe,
+die Kontext neu aufbaut. ΔC_cut = c_L − (c_L⁽¹⁾ + c_S⁽²⁾), ΔD_cut = d_L − (d_L⁽¹⁾ + d_S⁽²⁾), auf L frei werdende
+Zeit ΔB_L = (1 − h_d)·d_L.
+
+**Satz 1:**
+1. Die kostenminimale Vergabe (ganz oder geschnitten, S oder L, Reihenfolge auf L absteigend nach θ_i/b_i, b_i die
+   belegte Dauer) ist mit VCG/Clarke-Pivot DSIC und IR.
+2. Schneiden des Auftrags an Position r der Reihenfolge auf L senkt die Gesamtkosten genau dann, wenn
+   `ΔC_cut/c_L + (θ_(r)/c_L)·ΔD_cut + (ΔB_L/c_L)·Σ_{r'>r} θ_(r') > 0`
+   (Mischvorteil abzüglich Schnittkosten; Zeitwert zu Rechenpreis; Knappheit). Der dritte Term ist eine Externalität
+   auf alle Nachfolgenden: Schneiden kann sich lohnen, auch wenn es für den Auftrag selbst langsamer oder teurer ist.
+   Beim Listenpreis rechnet der Auftrag ihn nicht ein, es wird zu wenig geschnitten.
+3. Räumt der Listenpreis den Markt (höchstens K Aufträge fragen L nach), ist sein Verlust null. Im knappen Schub
+   verliert FCFS mit zufälliger Reihenfolge im Erwartungswert genau `½·Σ_{i<j} |θ_i b_j − θ_j b_i|` (Sortierverlust)
+   plus den Verlust durch zu wenig Schnitt. Ein Menü mit zwei Prioritätsstufen behält den Sortierverlust innerhalb
+   jeder Stufe und, solange Priorität je Auftrag statt je Engpass-Sekunde bepreist wird, den Verlust durch zu wenig
+   Schnitt.
+
+**Proposition 2 (dynamisch):** Im stationären Modell (M/G/1 oder Compound-Poisson-Schübe) ist der beste Mindestpreis
+μ* der Schattenpreis der Kapazität von L (Naor 1969) und steigt mit der Ankunftsrate; ein fester Listenpreis verfehlt
+bei schwankender Last das Optimum. [Behauptet, nicht hergeleitet.]
+
+**Beweisideen:** (1) Quasilinearität, Standard-VCG über dem endlichen Entscheidungsraum; Smiths Vertauschungsargument
+für die Reihenfolge. (2) Kosten mit und ohne Schnitt vergleichen: eigene Kosten ändern sich um −ΔC_cut − θ_(r)·ΔD_cut,
+jeder Nachfolger wird um ΔB_L früher fertig. (3) Σ θ_i C_i(π) = Σ θ_i b_i + Σ_{i≠j} 1[j vor i]·θ_i b_j; bei zufälliger
+Reihenfolge ist P(j vor i) = ½, die optimale zahlt je Paar min(θ_i b_j, θ_j b_i); Differenz ½·|θ_i b_j − θ_j b_i|.
+Harrysole hat (3) von Hand nachvollzogen; es stimmt. Das erklärt nach Gemini auch, warum 30/30/30 bis 17,9 % verliert
+(gleiche θ, verschiedene b): [nachgesehen] `auction/agents/README.md:656-657` „That costs even when all orders wait
+equally (30/30/30: up to 17.9 %), because the tasks differ in what opus saves them.“
+
+### 3. Kleinstes überzeugendes Experiment
+
+- **Aufgaben:** Terminal-Bench 2.0 (89 Aufgaben, `workflow-auswahl.md:37`), zuerst Ausschluss von Netz-, GPU- und
+  nicht deterministischen Aufgaben (dokumentiert; etwa 60 bis 70 bleiben, Gemini, Schätzung). 24 Aufgaben in drei
+  Schichten zu acht nach der externen Schwierigkeit bzw. Expertenzeit, über Domänen ausgewogen, mit vorab festem Seed.
+  Kontrollgruppe: die acht leichten und die drei Aufgaben aus Versuch 21.
+- **Modelle:** vier aus zwei Familien, Claude Haiku 4.5 und Opus 4.5 (Gemini nimmt die Fassungen aus
+  `workflow-auswahl.md`), gemini-4-hydrogen-medium und gemini-4-neon-high; alle im selben schlanken Harness (z. B.
+  Terminus 2 oder ein minimaler Wrapper mit gleichem Systemprompt, gleichen Werkzeugen, gleicher Cache-Bepreisung).
+  Damit entfällt die Vermengung aus `harness-gegen-modell.md:36` ([nachgesehen]: „was der Schnitt allein kostet, sagt
+  die Tabelle nicht“).
+- **Phase 1:** 24 Aufgaben × 4 Modelle × 3 Wiederholungen = 288 Läufe mit einer Stufe; misst je Aufgabe
+  p̂ ∈ {0, ⅓, ⅔, 1} (trennt echtes Scheitern von Streuung), Kosten, Zeit, Tokens.
+- **Phase 2:** 12 Aufgaben (je 6 mittel und schwer) × 3 Wiederholungen auf einem Anbieterpaar: A opus→opus kalt (minus
+  Phase 1 = reine Schnittkosten), B opus→haiku (schwer→leicht), C haiku→opus (leicht→schwer), D opus→opus warm
+  innerhalb der Cache-Lebensdauer (6 Aufgaben; zu `grenzen.md:17`, [nachgesehen]: „Cache über Stufen hinweg,
+  Batching und Last sind nicht gemessen“). 126 zweistufige Läufe, ohne D 108.
+- **Messgrößen:** Abnahme gegen verdeckte Tests, Eingabe-, Cache-Lese-, Cache-Schreib- und Ausgabe-Tokens,
+  Tarifkosten, Sekunden, Züge, Korrelation der Wiederholungen.
+- **Simulation** auf den neuen Messungen mit korrelierten p̂: statisch mit korrigiertem `zeitplan.py`/`schnitt.py`
+  (ohne die Gewichtung aus `schnitt.py:116`); dynamisch mit Compound-Poisson-Schüben, 100 Aufträge Einschwingen plus
+  500 Messung, 200 Wiederholungen, gepaarte Bootstrap-Intervalle, Aufschläge außerhalb der Stichprobe gewählt.
+- **Sechs Gegner:** Stufen-VCG mit Schatten-Mindestpreis μ*, VCG für ganze Aufträge, FCFS-Listenpreis (zu Kosten und
+  bestem festen Aufschlag), Menü mit zwei Prioritätsstufen, stauabhängiger Spot-Preis p(q_t), Offline-Optimum.
+- **Vorab festgelegt** (eigener Commit vor Lauf 1): Ausschlussliste und Seed, Modell-IDs, Temperatur, Grenzen,
+  Harness-Commit, Schnittregel für B und C, Simulationsdesign mit Spreizung der Zeitwerte 10 : 1 und 200 : 1.
+- **Kosten** (Gemini, Schätzung; je Lauf etwa 0,04 USD haiku, 0,60 opus, 0,04 hydrogen, 0,55 neon, das 3- bis
+  6-Fache von Versuch 20): Phase 1 etwa 89 USD (60 bis 140), Phase 2 etwa 67 USD (45 bis 95, ohne D etwa 55),
+  Proben und Puffer etwa 30 USD; zusammen etwa 185 USD (130 bis 265), davon bei Anthropic 110 bis 170 USD, wenn
+  Gemini über das Kontingent läuft.
+
+### 4. Streichen oder auslagern
+
+1. **Versuch 24 als zweiter Artikel** (Eigenbetrieb als Absicherung gegen Anbieterpreise): eigene Frage; die Rechnung
+   ist ohne echte vLLM/SGLang-Messungen nicht zu retten (`wahl.py:74`, kein Präfix-Cache, Betriebskosten,
+   `round24/spec.json:68` „rateLike: haiku“).
+2. **Aus den Haupttabellen:** Versuche 1 bis 18 auf `round15` und das Stückzahlmodell (`zeitplan.py:108-112`).
+3. **Versuch 16 streichen:** kein bewiesenes Gleichgewicht unter Knappheit (`README.md:629`), bei reichlicher
+   Kapazität Bertrand; passt nicht zur Nachfrageseite von A.
+4. **Versuch 19 streichen, Versuch 20 und 21 samt Antwort B auf eine halbe Seite** als Beleg für die Lage ohne Schnitt.
+
+### 5. Titel und Abstract
+
+*When Should Agentic Workflows Be Split and Auctioned? Scarcity, Context-Cut Costs, and Mechanism Design for
+Multi-Stage LLM Jobs*
+
+> Large language model (LLM) agents increasingly execute multi-stage workflows combining scarce frontier models with
+> abundant smaller models. When does auctioning workflow stages outperform both whole-job allocation and posted
+> pricing? We develop a scheduling and mechanism-design model with private job delay costs, correlated model
+> capabilities, and context-rebuild costs at stage boundaries. We prove that a combinatorial VCG stage auction is
+> incentive compatible and derive the exact boundary of the auction-dominant regime in three parameters:
+> frontier-model scarcity, delay-to-compute price ratio, and mixing gain net of cut overhead, including the
+> bottleneck externality freed by offloading easy stages. We decompose the exact welfare loss of
+> first-come-first-served queues and benchmark against two-tier priority menus and congestion-dependent spot prices.
+> Evaluating stratified Terminal-Bench 2.0 tasks across two model families with within-harness cut ablations, we map
+> where stage auctions win and where monolithic agent loops dominate.
+
+### 6. Gliederung (26 Seiten und Online-Anhang)
+
+| Abschnitt | Seiten | zeigt |
+|---|---|---|
+| 1 Introduction | 3,0 | Frage, Marktarchitektur (Planer mit privaten Zeitwerten), drei Lagen, Hauptbefunde |
+| 2 Related Literature | 2,5 | Abgrenzung gegen Cloud- und Spot-Preise, Prioritätswarteschlangen, kombinatorisches Scheduling, LLM-Routing und -Auktionen (SALE, MarketBench, Artola Velasco u. a., McDougall/Sankaralingam) |
+| 3 Model | 3,5 | korrelierte Fähigkeiten, gerichtete Schnittkosten (ΔC, ΔD, ΔB_L) je Reihenfolge, knappe Kapazität |
+| 4 Theoretical Analysis | 5,0 | Satz 1; Bemerkung zum Anreiz bei der Abnahmeregel |
+| 5 Dynamic Arrivals and Competing Mechanisms | 3,5 | Proposition 2, die sechs Gegner formal |
+| 6 Empirical Study | 3,5 | Terminal-Bench-Studie, getrennte Schnittkosten, Kontrollgruppe mit Versuch 20/21 und Antwort B |
+| 7 Counterfactual Simulations and Regime Map | 3,5 | statisch und stationär, Intervalle, Empfindlichkeit für Continuous Batching, Karte in den drei Größen |
+| 8 Discussion and Limitations | 1,5 | Entscheidungsregel Monolith / Prioritätsmenü / Stufenauktion mit Schwelle der Transaktionskosten |
+| Online-Anhang | – | Beweise, Ausschlussliste, Tabellen, Empfindlichkeiten |
+
+### 7. Gegenargumente, die danach bleiben
+
+1. **„Ein Menü mit zwei Prioritätsstufen holt 80 bis 90 % des Gewinns, wozu bei Cent-Losen eine Auktion?“** Das Papier
+   weist den Rest über dem besten Menü aus (Sortierung innerhalb der Stufen, zu wenig Schnitt) und nennt in Abschnitt 8
+   eine Schwelle: bei kurzen Aufgaben im Cent-Bereich selbst das Menü empfehlen (bepreist je Engpass-Sekunde), die
+   Auktion erst bei langen, teuren Läufen und breiter Streuung der Dringlichkeit.
+2. **„Serving ist Continuous Batching und Token-Bucket, kein serieller Platz; die Schnitte auf Terminal-Bench sind
+   konstruiert.“** Robustheitsprüfung mit stetiger Latenz über der Zahl paralleler Aufträge (vgl. `model-serving.md:15,18`
+   [nicht nachgesehen]): Jede ausgelagerte leichte Stufe senkt die Last und beschleunigt die übrigen, das Argument bleibt.
+   Gegen den konstruierten Schnitt: vorab festgelegte Regel in beide Richtungen, gemessene Schnittkosten, Karte über
+   beliebige Schnittkosten.
+3. **„Ein Anbieter maximiert Gewinn, Ankünfte werden strategisch verzögert, Zwischenstufen sind nicht prüfbar.“**
+   Betreiber als Planer festlegen (internes Kontingent oder Börse); den gewinnmaximierenden Monopolisten (Afèche 2013)
+   in Abschnitt 8 besprechen; offen sagen, dass myopes Online-VCG bei verzögerbaren Ankünften nicht DSIC ist
+   (Bergemann/Välimäki 2010, Parkes 2007); Stufenabrechnung auf automatisch prüfbare Übergaben beschränken.
+
+**Harrysole:** Neu gegenüber Antwort A sind vor allem die Externalität des Schnitts auf die Nachfolger (Term 3 in
+Satz 1) und die geschlossene Form des Sortierverlusts; beides ist nicht im Repository gerechnet oder gegen die
+Versuche geprüft. Literatur [nicht nachgesehen]. Die Kosten in Abschnitt 3 sind Geminis Schätzung; die Claude-Fassungen
+dort sind die aus `workflow-auswahl.md`, nicht die heute aktuellen.
