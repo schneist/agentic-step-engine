@@ -8,28 +8,36 @@ topic: O#71
 
 # Forschungsfrage
 
-**In welchem Bereich schlägt die Auktion von Stufen eines Agenten-Workflows den Listenpreis und die Vergabe ganzer Aufträge?**
+Zugeschnitten am 2026-12-06 nach dem Review von außen (`GEMINI_REVIEW_O71_20261206.md`) und mit Zustimmung des Nutzers: ein Kern, alles andere in den Anhang.
 
-These (umgestellt am 2026-12-06 mit Zustimmung des Nutzers): Treiber ist nicht, dass KI teurer wird, sondern Knappheit bei einem Preis, der den Markt nicht räumt. Die ursprüngliche Stoßrichtung des Nutzers (wahre Kosten verrechnet, also teurer, also Auktion) ordnet sich so ein:
+**Wie viel kostet es, knappe Kapazität eines großen Modells nach Ankunft statt nach Zeitwert zu vergeben, und wie viel davon holt schon ein ausgehängtes Prioritätsmenü, wie viel erst eine Auktion?**
 
-1. **Preis unter den Kosten, Kapazität knapp.** Der Anbieter rationiert über Limits und Warteschlange. Hier ist der Vorteil der Auktion am größten (Versuch 17: Warteschlange im Mittel 11,3 % teurer; Versuch 18: 8,0 bis 13,5 %).
-2. **Kostendeckender Preis, gleichmäßige Nachfrage.** Der Preis rationiert selbst. Einzeln ankommende Aufträge brauchen keine Auktion (Versuch 23: 0,0 bis 0,1 %); bei Preisen mal 5 verschwindet der Vorteil (Versuch 17: 0,3 %).
-3. **Kostendeckender Preis, Nachfrage in Schüben.** Der richtige Aufschlag hängt von der Last ab (mal 1 bis mal 3), ein fester Preis ist für die meisten Lagen falsch; in Gruppen bleibt der Listenpreis auch beim besten Aufschlag 2,2 bis 5,5 % teurer (Versuch 23).
+## Rahmen
 
-Drei Größen begrenzen den Bereich:
+- **Knapp** ist der Platz am großen Modell bei einem Preis, der den Markt nicht räumt (Limits, Warteschlange).
+- **Privat** ist der Zeitwert eines Auftrags: was eine Stunde Warten den Auftraggeber kostet, weiß nur er. Die Spieler sind die Auftraggeber, nicht die Modelle. Das ist die spieltheoretische Frage: Wer meldet seinen Zeitwert wahr, und unter welcher Zahlungsregel?
+- **Verglichen** werden vier Vergaben desselben Platzes: Listenpreis mit Warteschlange (heute), Prioritätsmenü mit festen Klassen (was Anbieter verkaufen), Auktion mit Verzögerungszahlung (Glossar), und als Maßstab die beste Reihenfolge bei bekannten Zeitwerten.
 
-- **Knappheit** des großen Modells bei dem Preis, der gilt. Unter Dauerlast gehört ein Preis für den belegten Platz dazu, auch in der Auktion (Mindestpreis, Versuch 23).
-- **Zeitwert im Verhältnis zum Rechenpreis.** Im Modell zählt nur das Verhältnis: Preise mal 5 ist dasselbe wie Warten zu einem Fünftel.
-- **Vorteil der Mischung gegenüber den Schnittkosten.** Stufen lohnen nur, wenn die kleinen Modelle am schweren Teil scheitern und der Schnitt wenig kostet (Versuch 22: Schwelle 15 bis 30 % Zusatzarbeit; gemessenes Cache-Schreiben 38 bis 41 %). Bestehen alle Modelle den ganzen Auftrag, ist der Auftrag das Los (Versuch 20), und es bleibt eine gewöhnliche Beschaffungsauktion, die es in der Literatur schon gibt.
+## Was das Papier behaupten kann
 
-Was unabhängig von der Fähigkeit der Modelle für Stufen spricht (Argument, nicht gemessen): Wer bei Abnahme bezahlt wird, kann nicht selbst abnehmen; ein Modell mit eigener Schleife fragt zur Laufzeit selbst nach dem knappen großen Modell; die Grenze dessen, was ein Modell allein kann, wandert.
+1. **Größe des Verlusts.** Der Verlust jeder Reihenfolge gegenüber der besten ist die Summe über die falsch stehenden Paare (Satz 1 in [Theorie](theorie.md)); er verschwindet ohne Knappheit, ohne Unterschied im Zeitwert und im Verhältnis zur Rechnung mit steigendem Rechenpreis. Mit Stufen und mehreren Modellen dieselbe Richtung: Warteschlange 11,3 % teurer bei Preisen mal 1, 0,3 % bei mal 5 (Versuch 17).
+2. **Anreize.** Zahlt jeder Auftrag die Verzögerung, die er den späteren zufügt, ist die wahre Meldung dominant (Satz 2; 47 280 Falschmeldungen nachgerechnet, keine lohnt sich).
+3. **Das Menü als fairer Gegner.** Ein fest ausgehängtes Menü aus drei Klassen nimmt der Warteschlange 77,0 bis 88,1 % ihres Verlusts; für die Auktion bleiben 12 bis 23 %, am meisten bei wenigen Aufträgen (Versuch 26, Zeitwerte angenommen).
+4. **Warum nicht einfach das Gebot zahlen.** Preise je Stufe haben bei viel Warten keinen gefundenen Ruhepunkt, die Zahlungen schwanken zwischen 0,2248 und 0,7589 USD; bei wenig Warten zahlen beide Regeln dasselbe (Versuch 25). Ein Gegenbeispiel, kein Gleichgewichtsergebnis.
 
-Weiter gilt:
+## Was dafür noch fehlt
 
-- Eine VCG-Auktion ist auch kombinatorisch effizient; was bei Nichtlinearität scheitert, sind Einzelauktionen, Stückpreise und Warteschlangen (Einordnung, Literatur dazu noch nicht belegt).
-- Die Nichtlinearität hat zwei Quellen: die Workflows (Nachfrage, Versuch 4) und das Serving (Angebot: Cache, Batching, Last; siehe [Model Serving](model-serving.md)).
-- „Für die Spieler“ gilt in der Summe, nicht für jeden einzelnen Auftrag (Versuch 17).
+- **Dauern und Erfolg aus Aufgaben von außen** (Terminal-Bench 2.0 oder vergleichbar), Auswahl und Auswertung vorab festgelegt, mindestens zwei Anbieter und ein offenes Modell. Die eigenen Aufgaben trennen die Modelle nicht (Versuche 20, 21). Kostet Geld; Kosten werden vor dem Start genannt.
+- **Unsichere Dauer.** Satz 2 nimmt die Dauer als bekannt. Bei Agentenläufen streut sie und der Auftraggeber kennt sie nicht; das ist die Stelle, an der die Anwendung über die Warteschlangen-Literatur hinausgehen kann. Noch nicht gerechnet.
+- **Neuheit.** Satz 1 ist Smith 1956; die Zahlung in Satz 2 steht nach Erinnerung bei Dolan 1978, Suijs 1996 und Mitra 2002 (ungeprüft, siehe [Literatur](literatur.md)). Neu kann nur sein: gemessene Dauern von Agentenarbeit, der Vergleich mit dem Menü, die unsichere Dauer. Ob das für eine Zeitschrift reicht, ist offen, bis die Quellen gelesen sind.
+- **Ankünfte über die Zeit** mit Zeitwert als privater Größe (Versuch 23 rechnet mit bekannten Zeitwerten und hat die Schwächen, die das Review nennt).
 
-Wert der Wahl (Nutzer 2026-12-06, Versuch 24): In Geld liegt das meiste in der Auswahl unter Modellen, nicht im Harness; ein selbst betriebenes Modell ist eine Versicherung gegen den Preis, deren Prämie die Auslastung der Maschine ist. Siehe [Harness gegen Modell](harness-gegen-modell.md).
+## In den Anhang oder ein zweites Papier
 
-Siehe [Mechanismen](mechanismen.md), [Versuche](versuche.md), [Harness gegen Modell](harness-gegen-modell.md), [Auswahl der Workflows](workflow-auswahl.md), [Grenzen](grenzen.md).
+- **Stufen statt ganzer Aufträge** (frühere Leitfrage): Der Schnitt lohnt nur, wenn die kleinen Modelle am schweren Teil scheitern und der Schnitt wenig kostet (Satz 3, Versuch 22: 8,3 bis 16,3 % ohne Schnittkosten, Schwelle 15 bis 30 % Zusatzarbeit). An den eigenen Aufgaben besteht jedes Modell allein (Versuch 20).
+- **Harness gegen Modell und eigenes Modell** (Versuch 24, [Harness gegen Modell](harness-gegen-modell.md)).
+- **Angebotsseite**: Bieter sind Modellkonfigurationen mit Kosten bis zur Abnahme (Versuche 1 bis 16). Sie liefern die Zahlen für Dauer und Kosten, sind aber kein Markt: hinter allen steht derselbe Listenpreis.
+
+Die frühere These (Treiber ist Knappheit bei einem Preis, der den Markt nicht räumt; drei begrenzende Größen Knappheit, Zeitwert im Verhältnis zum Rechenpreis, Vorteil der Mischung gegenüber den Schnittkosten) bleibt richtig; die ersten beiden Größen sind jetzt der Kern, die dritte steht im Anhang.
+
+Siehe [Theorie](theorie.md), [Mechanismen](mechanismen.md), [Versuche](versuche.md), [Auswahl der Workflows](workflow-auswahl.md), [Grenzen](grenzen.md).

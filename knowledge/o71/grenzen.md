@@ -11,7 +11,7 @@ topic: O#71
 - Kleine Stichproben: 10 bis 20 Läufe je Zelle, drei kleine Aufgaben.
 - Kein echter Markt: hinter allen Bietern derselbe Listenpreis; eigennützige Gebote sind gerechnet (vollständige Information, eine Runde), nicht beobachtet.
 - Zeitwerte (wartende Maschinen) und Kostenfaktoren sind angenommen.
-- Bei knapper Kapazität ist der Ruhepunkt eigennütziger Gebote kein gezeigtes Gleichgewicht (Versuch 16).
+- Bei viel Warten haben eigennützige Gebote je Stufe keinen gefundenen Ruhepunkt (Versuch 25: 150 Züge, reine Preise); dass keiner existiert, ist nicht gezeigt.
 - Dauern sind Mittelwerte; die Streuung echter Läufe ist in Versuch 18 nicht gerechnet. Alle Aufträge starten gleichzeitig.
 - „Bis zur Abnahme“ wurde mit einem einzigen gescheiterten Versuch von 37 ausgeführt.
 - Cache über Stufen hinweg, Batching und Last sind nicht gemessen.
