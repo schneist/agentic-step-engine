@@ -10,6 +10,22 @@ topic: O#71
 
 Gliederung vom 2026-12-06 (Nutzer): **die Auktion als Werkzeug im Mittelpunkt**, dazu **eine erste Anwendung mit Ergebnissen**; weitere Fragen (Harness, Schnitt, Investition) werden Folgearbeiten außerhalb von Zeitschriften, die das Werkzeug benutzen.
 
+## Storyline (Nutzer 2026-12-06, gegen den Stand geprüft)
+
+| | Glied | Beleg und Stand |
+|---|---|---|
+| 1 | Arbeit von KI-Agenten braucht viel Rechenleistung und belastet die Umwelt; es liegt im Interesse der Gesellschaft, sie effizient zu gestalten. | Quellen von außen, nur Zusammenfassungen gelesen ([Literatur](literatur.md), „Energie und Umwelt“). Eigene Messung von Energie gibt es nicht: Wir messen Geld und Zeit. In der Arbeit ein Absatz der Einleitung, kein Ergebnis. |
+| 2 | Es gibt verschiedene Wege der Ausgestaltung: Listenpreis mit Warteschlange, Preismenü mit Prioritätsklassen, Auktion. | Versuche 25 bis 27; Konkurrenz vom Herbst 2026. |
+| 3 | Auktionen teilen effizient zu, weil sie Wissen heben, das nur die Bieter haben (Zeitwert, Dauer, Kosten). | Versuch 27: Meldung des Zeitwerts deckt bei breiten Zeitwerten 83,2 bis 86,1 % des Wegs zum Hellseher, bei engen 49,7 bis 50,5 %. Der Vorteil hängt an der Streuung der Zeitwerte. |
+| 4 | Skalen- und Verbundeffekte sind vorhanden (Cache, Batching, Auslastung); LESS drückt sie aus. | Preisfakten in [Model Serving](model-serving.md); eine Quelle von außen misst Batching (Literatur). In unseren Runden sind die Rabatte gesetzt, nicht gemessen ([Grenzen](grenzen.md)); die erste Anwendung muss das nachholen. |
+| 5 | Workflows bilden die Arbeit ab, auch im zeitlichen Verlauf. | Stufen, Dauer und Warten bis zur Abnahme im Kern (Zweig `boerse`); die Reihenfolge am knappen Anbieter fehlt im Löser. |
+| 6 | Gebote sind schwer zu formulieren; deshalb LESS erweitern, mit Prüfung, Erklärung in Sätzen und Bestätigung. | Für Anbieter gemessen (Übersetzung aus natürlicher Sprache); für Auftraggeber gebaut, nicht gemessen. Das ist ein Hindernis, das das Werkzeug abbaut, nicht die Spannung der Arbeit. |
+| 7 | **Spannung:** Die Regeln müssen stabil sein (wahre Angaben lohnen, es gibt einen Ruhepunkt). Genau die Skaleneffekte, die die Zuteilung effizient machen, lassen die anreizgerechte Zahlung die Kosten nicht decken. | Börse Schritt 4: ohne Rabatt nie ein Fehlbetrag; mit Mengenrabatt in 45 von 95 zufälligen Runden, Handbeispiel mit Zahlungen unter null ([Entwurf](boerse-entwurf.md) §5). Anbieterseite: Zahlung zum Gebot ohne gefundenen Ruhepunkt bei viel Warten (Versuch 25). Beweise fehlen. |
+| 8 | Daher braucht der Markt eine Steuerung in einem Rahmen: Jemand setzt die Regel und entscheidet, welche Eigenschaft weicht. | Folgt aus 7. Die Arbeit rechnet Regel (c) als Maßstab und daneben zwei Regeln, die den Fehlbetrag decken (alle zahlen ihr Gebot; Fehlbetrag anteilig auf die Auftraggeber), je mit dem Gewinn durch Falschmeldung (Nutzer 2026-12-06: ja). |
+| 9 | Zusammen: ein Werkzeug, mit dem sich Marktregeln für Agentenarbeit vergleichen und Szenarien bewerten lassen. | Räumung, Abrechnung, unabhängige Nachprüfung stehen. `scenario` gibt es nur für die Beschaffungsauktion, nicht für die Börse. „Markt etablieren“ ist Ziel, nicht Ergebnis. |
+
+Abgrenzung in einem Satz: Die Konkurrenz versteigert Priorität für einzelne Anfragen an ein Modell; hier sind es Skaleneffekte, Workflows mit Ablauf und zwei bietende Seiten (Glieder 4, 5 und der Aufbau als Börse).
+
 ## Kernarbeit: die Auktion als Werkzeug
 
 **Eine Börse für Agentenarbeit: Beide Seiten bieten. Anbieter bieten Modellkapazität in LESS, Auftraggeber bieten auf Workflows mit Ablauf; eine Zuteilung räumt beides.**
