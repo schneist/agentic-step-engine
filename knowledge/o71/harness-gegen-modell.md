@@ -51,8 +51,8 @@ Frage des Nutzers (2026-12-06): Lässt sich ein Harness, den man selbst in der H
 | 0,1; 0,55 | 0,9182; 0,8403; 0,8127 | 0,4250; 0,2631; 0,2357 |
 | nie; nie | 0,9182; 0,9182; 0,8823 | 0,4250; 0,4250; 0,3778 |
 
-   - Das meiste Geld liegt in der Auswahl, nicht im Harness. Der Harness bringt darüber 0 bis 3,9 % (Zeit teuer) oder 0 bis 11,1 % (Zeit billig).
-   - Rationiert der Anbieter das große Modell, zahlt der Käufer ohne Alternative 16,8 % mehr; fehlt es, steht er still. Kann nur das große Modell den schweren Teil, ersetzt es nichts.
+   - Das meiste Geld liegt in der Auswahl, nicht im Harness. Der Harness bringt darüber 0 bis 4,0 % (Zeit teuer) oder 0 bis 11,1 % (Zeit billig).
+   - Rationiert der Anbieter das große Modell, zahlt der Käufer ohne Alternative 20,7 % mehr; fehlt es, steht er still. Kann nur das große Modell den schweren Teil, ersetzt es nichts.
    - Selbst betriebenes Modell (Llama3-70B auf 8 H100, 18,32 USD je Stunde, Latenzfunktion aus arXiv 2609.40098): 54 bis 81 Sekunden je Auftrag, 0,017 bis 0,026 USD bei voller Auslastung. Es kostet so viel wie haiku bei Anbieterpreisen mal 3,9 (voll ausgelastet), mal 15,6 (ein Viertel), mal 78 (ein Zwanzigstel). Bei billiger Zeit deckelt es die Rechnung auf 0,0952 USD; bei Preisen mal 10 kostet die Auswahl 0,1820 und „nur großes Modell“ 4,1411. Es versichert gegen den Preis, nicht gegen Langsamkeit und nicht gegen Aufgaben, die es nicht kann.
 3. **Bau und Pflege des Harness:** keine Zahl; ginge als Schwelle ein.
 
