@@ -1,12 +1,12 @@
 ---
 type: experiment-log
-title: "Versuche 1 bis 18 und ihre Befunde"
+title: "Versuche 1 bis 20 und ihre Befunde"
 status: draft
 updated: 2026-12-06
 topic: O#71
 ---
 
-# Versuche 1 bis 18 und ihre Befunde
+# Versuche 1 bis 20 und ihre Befunde
 
 Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss`, `lager`, `mahnung`); Bieter: haiku, sonnet, opus über ase; Preise nach Anthropic-Listenpreis (geprüft 2026-12-05). Details je Versuch: `agents/README.md` in auction.
 
@@ -27,5 +27,7 @@ Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss
 | 16 | gerechnet | Eigennützige Gebote, zum Gebot bezahlt, landen bei reichlicher Kapazität bei der Zahlung nach Ersparnis (0,3107 gegen 0,3160 USD; zu Kosten 0,0585). Gleiche Belegung. |
 | 17 | gerechnet | Listenpreis mit Warteschlange kostet bei knappem opus im Mittel 11,3 % mehr als die Auktion (höchstens 25,5 %); bei Preisen mal 5 noch 0,3 %. Einzeln 97 Aufträge besser, 103 schlechter von 270. |
 | 18 | gerechnet | Zeit ist Kapazität (ein opus füllt 2,4 Stufen); spät kaufen schlägt früh buchen (26 von 45 Fällen); der Auktion bleibt die Reihenfolge am knappen Bieter (bis 13,6 %). |
+| 19 | gemessen (Probe) | Der ganze Auftrag als ein Agentenschritt in ase: 0 von 9 abgenommen; Ursache ist die Engine (Bericht entsteht vor dem Testergebnis), keine Serie. |
+| 20 | gemessen | Eigene Agentenschleife der Modelle ohne ase: 90 von 90 abgenommen, auch haiku; bei haiku und sonnet das 0,16- bis 0,57-Fache der Kosten des Stufenflusses, bei opus 0,86 bis 1,37. An diesen Aufgaben bleibt nichts zu vergeben. |
 
-Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD.
+Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD, Versuch 20 5,92 USD plus 0,63 USD Probe (nach Zählung der CLI 7,05 und 0,78 USD, weil sie den Cache für eine Stunde schreibt).
