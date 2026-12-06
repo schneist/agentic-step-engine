@@ -1,0 +1,31 @@
+---
+type: experiment-log
+title: "Versuche 1 bis 18 und ihre Befunde"
+status: draft
+updated: 2026-12-06
+topic: O#71
+---
+
+# Versuche 1 bis 18 und ihre Befunde
+
+Aufgaben: Reparatur eines roten Builds und Abnahmebericht, drei Aufgaben (`gruss`, `lager`, `mahnung`); Bieter: haiku, sonnet, opus über ase; Preise nach Anthropic-Listenpreis (geprüft 2026-12-05). Details je Versuch: `agents/README.md` in auction.
+
+| Versuch | Art | Befund |
+|---|---|---|
+| 1, 2 | gemessen | Gebote aus Messreihen (Tokens mal Tarif), Zuschlag wird ausführbare Stufenfolge, ohne Änderung an der Engine. |
+| 3 | gerechnet | Zeitwert am Zuschlag ablesbar (5 bis 19 USD/h zwischen benachbarten Zuschlägen); gemischte Belegung entsteht aus der Optimierung. |
+| 4, 6 | gerechnet | Knappe Kapazität: Wert einer opus-Einheit 0,031, 0,386, 0,031 USD; kein einheitlicher Stückpreis (Komplementarität im Flow). |
+| 5 | gebaut | Frist und Mindestquote in der Gebotssprache. |
+| 7 | gerechnet | Gezählt wird das Schlechtere aus Angabe und Messung; Verdrängungszahlung an den Auktionator. |
+| 8 | gemessen | Drei Aufgaben; haiku repariert `mahnung` nur 9 von 20 Mal. |
+| 9 | gerechnet | Zeitwert aus wartenden Maschinen (0,47 USD/h je Maschine). |
+| 10 | gemessen | Eine Runde ausgeführt und abgerechnet; harte Mindestquote kippt bei Nachmessung (21 von 24 unter 0,9). |
+| 11, 12 | gerechnet, gebaut | Regel „bis zur Abnahme“: bezahlt je abgenommener Stufe, Bieter wiederholt auf eigene Kosten; `repeat` im Löser. |
+| 13 | gemessen | 18 Aufträge bis zur Abnahme, alle abgenommen, Käufer zahlt genau den Zuschlag; nur 1 von 37 Versuchen scheiterte. |
+| 14 | gerechnet | Zum Gebot bezahlt trägt der Bieter die Streuung (opus −0,061 USD in einer von drei Runden); Zahlung nach Ersparnis kostet den Käufer bei zwei Bietern das 2,5- bis 5,6-Fache. |
+| 15 | gemessen | sonnet als dritter Bieter: so teuer wie opus (0,88- bis 1,18-fach), 1,3- bis 2,4-mal so langsam; gewinnt nur bei knappem opus, senkt aber die Ersparnis-Zahlung an opus von 0,1891 auf 0,0553 USD. |
+| 16 | gerechnet | Eigennützige Gebote, zum Gebot bezahlt, landen bei reichlicher Kapazität bei der Zahlung nach Ersparnis (0,3107 gegen 0,3160 USD; zu Kosten 0,0585). Gleiche Belegung. |
+| 17 | gerechnet | Listenpreis mit Warteschlange kostet bei knappem opus im Mittel 11,3 % mehr als die Auktion (höchstens 25,5 %); bei Preisen mal 5 noch 0,3 %. Einzeln 97 Aufträge besser, 103 schlechter von 270. |
+| 18 | gerechnet | Zeit ist Kapazität (ein opus füllt 2,4 Stufen); spät kaufen schlägt früh buchen (26 von 45 Fällen); der Auktion bleibt die Reihenfolge am knappen Bieter (bis 13,6 %). |
+
+Kosten der Messungen in dieser Reihe nach Tarif: Versuch 13 0,70 USD, Versuch 15 3,57 USD plus 0,38 USD Probe, Probe zu Versuch 19 0,68 USD.
