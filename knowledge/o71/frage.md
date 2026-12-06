@@ -15,7 +15,7 @@ Gliederung vom 2026-12-06 (Nutzer): **die Auktion als Werkzeug im Mittelpunkt**,
 | | Glied | Beleg und Stand |
 |---|---|---|
 | 1 | Arbeit von KI-Agenten braucht viel Rechenleistung und belastet die Umwelt; es liegt im Interesse der Gesellschaft, sie effizient zu gestalten. | Quellen von außen, nur Zusammenfassungen gelesen ([Literatur](literatur.md), „Energie und Umwelt“). Eigene Messung von Energie gibt es nicht: Wir messen Geld und Zeit. In der Arbeit ein Absatz der Einleitung, kein Ergebnis. |
-| 2 | Es gibt verschiedene Wege der Ausgestaltung: Listenpreis mit Warteschlange, Preismenü mit Prioritätsklassen, Auktion. | Versuche 25 bis 27; Konkurrenz vom Herbst 2026. |
+| 2 | Es gibt verschiedene Wege der Ausgestaltung: Listenpreis mit Warteschlange, Preismenü mit Prioritätsklassen, Auktion. | Versuche 25 bis 27; Konkurrenz vom Herbst 2026. Börse gegen Kauf der Reihe nach zum Listenpreis: Versuch 29, 0 bis 12,4 % mehr Überschuss. |
 | 3 | Auktionen teilen effizient zu, weil sie Wissen heben, das nur die Bieter haben (Zeitwert, Dauer, Kosten). | Versuch 27: Meldung des Zeitwerts deckt bei breiten Zeitwerten 83,2 bis 86,1 % des Wegs zum Hellseher, bei engen 49,7 bis 50,5 %. Der Vorteil hängt an der Streuung der Zeitwerte. |
 | 4 | Skalen- und Verbundeffekte sind vorhanden (Cache, Batching, Auslastung); LESS drückt sie aus. | Preisfakten in [Model Serving](model-serving.md); eine Quelle von außen misst Batching (Literatur). In unseren Runden sind die Rabatte gesetzt, nicht gemessen ([Grenzen](grenzen.md)); die erste Anwendung muss das nachholen. |
 | 5 | Workflows bilden die Arbeit ab, auch im zeitlichen Verlauf. | Stufen, Dauer und Warten bis zur Abnahme im Kern (Zweig `boerse`); die Reihenfolge am knappen Anbieter fehlt im Löser. |
@@ -48,7 +48,7 @@ Bausteine, mit Stand:
 | K5 | Räumung der Börse: eine Zuteilung über beide Seiten | gebaut auf Zweig `boerse` (`exchange.py`), gegen vollständiges Aufzählen geprüft |
 | K6 | Zahlungsregel für zwei Seiten | Regel (c) gebaut (`settle.py`); mit Mengenrabatt deckt sie die Zahlungen an die Anbieter nicht immer, siehe unten und [Entwurf](boerse-entwurf.md) §5 |
 | K7 | Theorie: Was gilt für Anreize und Ruhepunkte | Skizzen für eine Seite (Sätze 1 bis 3, Versuche 25, 27 in [Theorie](theorie.md)) |
-| K8 | Erste Anwendung mit Ergebnissen | Teile gerechnet (Versuche 15 bis 18, 25 bis 27), mit eigenen Aufgaben |
+| K8 | Erste Anwendung mit Ergebnissen | erste Fassung gerechnet (Versuch 29): Abnahme und Tokens aus veröffentlichten Läufen, Dauer, Preise, Werte und Rabatte angenommen; ohne Stufen |
 
 ### Die schwierige Stelle: Zahlungen an einer Börse
 
