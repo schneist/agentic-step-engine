@@ -34,3 +34,27 @@ Was beide nicht haben und O#71 hat: knappe Kapazität des großen Modells und Wa
 
 Was sie haben und O#71 fehlt: Aufgaben aus fremder Quelle, nach Schwierigkeit geschichtet (SALE: 753 Aufgaben, fünf Klassen nach Menschenzeit); einen formalen Satz (MarketBench, Proposition 1); gemessene Selbsteinschätzung. Der Befund von MarketBench trifft die Bieter von Versuch 16, die für sich selbst bieten: Gebote aus Selbstauskunft sind wenig verlässlich. MarketBench stützt außerdem die Trennung von Harness und Modell: Dort ändert die Ausführungsumgebung das Ergebnis stärker als das Routing (35 von 50 gegen 23 bis 29 von 50, bei 321,3 gegen 5,82 Millionen Tokens).
 
+## Konkurrenz vom Herbst 2026 (Zusammenfassungen gelesen 2026-12-06)
+
+Zwei Arbeiten besetzen den Kern, auf den die Frage zugeschnitten wurde. Gelesen sind nur die Zusammenfassungen auf arxiv.org, nicht die Texte.
+
+- **Harris, Prasad, Trockman, Haghtalab, Jordan: „Inference Auctions“**, arXiv 2609.40070, 30.09.2026. Nachfrage über der Kapazität; Nutzer bieten um schnellere Bedienung statt grober Preisstufen; effiziente Zuteilung der Priorität, schnelle Verfahren für Preise, die wahres Bieten lohnen; ein Agent, der mit Budget bietet; Versuche auf SGLang. Das ist die Auktion mit Verzögerungszahlung gegen das Prioritätsmenü, für einzelne Anfragen. Ob die Dauer dort eine Rolle spielt und nach gehaltener Zeit abgerechnet wird, ist ungeprüft (Auskunft einer Recherche: im Anfang des Textes nicht).
+- **Elmachtoub, Kanoria, Tan: „Joint Service Depth and Priority Design in Queueing Systems“**, arXiv 2610.33334, 23.10.2026. Ein Platz, Kunden mit privater Empfindlichkeit für Warten, zufällige Bediendauer („weil KI-Modelle probabilistisch sind“), Preismenü gegen zentrale Steuerung, kalibriert an veröffentlichten Läufen von Coding-Agenten (DeepSWE).
+- **McDougall, Sankaralingam**, arXiv 2609.40098 (schon in [Model Serving](model-serving.md) benutzt): Zeitpräferenz als private Größe, Stufen der Hardware zur Selbstauswahl.
+
+Folge: „Erste Auktion mit wahren Geboten für knappe Modellkapazität“ kann das Papier nicht behaupten. Was nach den Zusammenfassungen dort nicht steht: Aufträge aus mehreren Stufen an verschiedenen Modellen (Komplementarität, Versuch 25), Bezahlung bei Abnahme, die Abrechnung nach der gehaltenen statt der gemeldeten Dauer (Versuch 27). Beide Texte sind vor jeder weiteren Festlegung ganz zu lesen.
+
+## Klassische Quellen (Stand der Prüfung 2026-12-06)
+
+Bibliografische Angaben aus Suchtreffern der Verzeichnisse, die Seiten selbst und die Texte waren aus der Cloud-Umgebung nicht erreichbar (nur arxiv.org); also weiter ungeprüft im Sinn von „nicht gelesen“:
+
+- Smith, W. E. (1956): Various optimizers for single-stage production. Naval Research Logistics Quarterly 3, 59–66. (Satz 1)
+- Rothkopf, M. H. (1966): Scheduling with random service times. Management Science 12(9), 707–713. (Reihenfolge nach erwarteter Dauer, Versuch 27)
+- Dolan, R. J. (1978): Incentive mechanisms for priority queuing problems. Bell Journal of Economics 9(2), 421–436. (Preis gleich der Verzögerung der anderen; Satz 2)
+- Suijs, J. (1996): On incentive compatibility and budget balancedness in public decision making. Economic Design 2, 193–209.
+- Mitra, M. (2001): Mechanism design in queueing problems. Economic Theory 17(2), 277–305. Mitra, M. (2002): Achieving the first best in sequencing problems. Review of Economic Design 7(1), 75–91.
+- Mendelson, H.; Whang, S. (1990): Optimal incentive-compatible priority pricing for the M/M/1 queue. Operations Research 38(5), 870–883. (Prioritätsmenü)
+- Afèche, P.; Mendelson, H. (2004), Management Science 50(7), 869–882; Kittsteiner, T.; Moldovanu, B. (2005), Management Science 51(2), 236–248 (Prioritätsauktionen, private Bediendauer); Hassin, R.; Haviv, M. (2003): To Queue or Not to Queue.
+- Nisan, N.; Ronen, A. (2001): Algorithmic mechanism design. Games and Economic Behavior 35, 166–196 (Zahlung nach beobachteter Ausführung, „mit Verifikation“; andere Aufgabe). Angel, Bampis, Pascual, Thibault (2016): Truthfulness for the sum of weighted completion times (COCOON): nach Auskunft der Recherche gibt es dort mit Zahlungen kein bestes wahrheitstreues Verfahren, wenn die Längen privat sind; das steht gegen eine unbedingte Fassung des Befunds von Versuch 27 und ist vorher zu lesen.
+
+Als neu nicht zu behaupten: Satz 1, die Reihenfolge nach erwarteter Dauer, die Verzögerungszahlung, das Prioritätsmenü.

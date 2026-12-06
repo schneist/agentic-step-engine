@@ -49,3 +49,18 @@ Empfehlung der Recherche: Hauptversuch auf einer nach Schwierigkeit geschichtete
 - MarketBench (arXiv 2604.23897, 2026): 93 SWE-bench-Lite-Aufgaben, sechs Modelle, Auktion aus Selbstauskünften; Teilmenge nicht begründet.
 
 Siehe [Verwandte Arbeiten](literatur.md), [Grenzen](grenzen.md).
+
+## Daten von außen, ohne eigene Läufe (geprüft 2026-12-06)
+
+METR veröffentlicht die Läufe hinter seinen Zeit-Horizont-Berichten: `reports/time-horizon-1-1/data/raw/runs.jsonl` in `github.com/METR/eval-analysis-public`, geladen und gezählt: 24 008 Läufe, 228 Aufgaben (HCAST 15 176 Läufe, SWAA 8 287, RE-Bench 545), 21 Bezeichner (20 Modelle und Menschen), je Lauf Beginn, Ende, Token, Erfolg, Zeit eines Menschen. Kosten stehen nicht darin (alle 0); sie lassen sich aus den Token nur grob schätzen. Eine Lizenzdatei fand die Recherche nicht (ungeprüft).
+
+| Modell (Bezeichner dort) | Läufe | Dauer Median / 90 % in s | Streuung über alle Läufe | Streuung in einer Aufgabe (Median) | abgenommen |
+|---|---|---|---|---|---|
+| Claude Opus 4.6 | 1391 | 815 / 8934 | 2,03 | 0,40 | 83,7 % |
+| Claude Opus 4.5 | 1044 | 657 / 10800 | 1,57 | 0,28 | 82,7 % |
+| Claude 3.7 Sonnet | 1043 | 703 / 14386 | 1,70 | 0,12 | 70,1 % |
+| Gemini 3 Pro | 1044 | 8370 / 32204 | 1,09 | 0,16 | 81,3 % |
+
+Streuung ist die Standardabweichung durch den Mittelwert. Vorsicht: Die Dauer ist die Zeit von Beginn bis Ende des Laufs und kann Warten in METRs Anlage enthalten (GPT-5.2: Median 62 939 s); als Bediendauer taugt sie erst nach Prüfung. Die Größenordnung stützt den Bereich von Versuch 27: Wer die Aufgabe kennt, sieht Streuungen von 0,1 bis 0,5; wer sie nicht kennt, 1 bis 2.
+
+Terminal-Bench 2.0 (Recherche, nicht selbst geprüft): 89 Aufgaben, Apache-2.0, läuft mit Harbor und Docker auf einer Linux-Maschine, je Aufgabe 1 bis 4 Kerne und 2 bis 8 GB, Zeitgrenzen meist 900 bis 3600 s, üblich 5 Versuche je Aufgabe. Kostenangaben der Autoren sind uneinheitlich.
