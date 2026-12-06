@@ -837,6 +837,7 @@ lessons:
   - { id: "L#30", type: lesson, status: recorded, source: "findings.md#L#30", verified: 2026-12-06, title: "Nach einem Begriff gefragt, der in einem Zweig von ducktest stand" }
   - { id: "L#31", type: lesson, status: recorded, source: "findings.md#L#31", verified: 2026-12-06, title: "Gewichtungsfehler erst vom Review von außen gefunden" }
   - { id: "L#32", type: lesson, status: recorded, source: "findings.md#L#32", verified: 2026-12-06, title: "Ursache eines Rechenergebnisses als Tatsache genannt, bevor sie geprüft war" }
+  - { id: "L#33", type: lesson, status: recorded, source: "findings.md#L#33", verified: 2026-12-06, title: "Löser meldete optimal für Zuteilungen, die es nicht waren; Tests deckten die Größenordnung nicht" }
 evals:
   - id: eval.1
     type: eval
