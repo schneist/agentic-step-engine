@@ -17,6 +17,8 @@ Folge: Die Zweitpreisauktion mit Qualität und Preis ist nicht neu und muss ziti
 
 Neu gefunden am 2026-12-06 und noch nicht vollständig gelesen, beide mit Auktionen unter Agenten: SALE, Scaling Small Agents Through Strategy Auctions (arXiv 2602.02751; erste 100 000 Zeichen durch einen Hilfsagenten) und MarketBench (arXiv 2604.23897; ebenso). Die Abgrenzung oben steht unter dem Vorbehalt dieser beiden; siehe [Auswahl der Workflows](workflow-auswahl.md).
 
+Zum Harness (nur Zusammenfassung gelesen): Zeng u. a., Freehand: The Bitter Lesson Comes to Agent Harnesses (arXiv 2612.02442); siehe [Harness gegen Modell](harness-gegen-modell.md).
+
 Nur als Kurzfassung gelesen: Erdil, Inference economics of language models (arXiv 2506.04645); McDougall u. a., Agora (arXiv 2510.05111).
 
 Noch nicht gelesen (aus den Literaturlisten): Bergemann, Bonatti, Smolin (EC 2025); Duetting u. a., Mechanism design for large language models (WWW 2024); Iyer u. a., How to sell a service with uncertain outcomes (EC 2025); Mendelson, Whang, Prioritätspreise in Warteschlangen (1990); Che, Scoring auctions (1993).

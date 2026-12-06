@@ -30,6 +30,6 @@ Weiter gilt:
 - Die Nichtlinearität hat zwei Quellen: die Workflows (Nachfrage, Versuch 4) und das Serving (Angebot: Cache, Batching, Last; siehe [Model Serving](model-serving.md)).
 - „Für die Spieler“ gilt in der Summe, nicht für jeden einzelnen Auftrag (Versuch 17).
 
-Offen (Nutzer 2026-12-06): Lässt sich ein eigener Harness, den man selbst in der Hand hat, gegen ein großes Modell vom Anbieter in Geld bewerten?
+Wert der Wahl (Nutzer 2026-12-06, Versuch 24): In Geld liegt das meiste in der Auswahl unter Modellen, nicht im Harness; ein selbst betriebenes Modell ist eine Versicherung gegen den Preis, deren Prämie die Auslastung der Maschine ist. Siehe [Harness gegen Modell](harness-gegen-modell.md).
 
 Siehe [Mechanismen](mechanismen.md), [Versuche](versuche.md), [Harness gegen Modell](harness-gegen-modell.md), [Auswahl der Workflows](workflow-auswahl.md), [Grenzen](grenzen.md).
