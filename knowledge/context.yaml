@@ -838,6 +838,7 @@ lessons:
   - { id: "L#31", type: lesson, status: recorded, source: "findings.md#L#31", verified: 2026-12-06, title: "Gewichtungsfehler erst vom Review von außen gefunden" }
   - { id: "L#32", type: lesson, status: recorded, source: "findings.md#L#32", verified: 2026-12-06, title: "Ursache eines Rechenergebnisses als Tatsache genannt, bevor sie geprüft war" }
   - { id: "L#33", type: lesson, status: recorded, source: "findings.md#L#33", verified: 2026-12-06, title: "Löser meldete optimal für Zuteilungen, die es nicht waren; Tests deckten die Größenordnung nicht" }
+  - { id: "L#34", type: lesson, status: recorded, source: "findings.md#L#34", verified: 2026-12-07, title: "Löser meldete erneut optimal für nicht beste Räumungen; Toleranz 1e-9 zu eng für Modelle mit Zeiten" }
 evals:
   - id: eval.1
     type: eval

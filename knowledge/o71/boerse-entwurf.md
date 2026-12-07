@@ -115,6 +115,7 @@ Stand: Schritte 1 bis 3 gebaut (`772f5a4`): Gebot des Auftraggebers, `workflows`
 4. Abrechnung (a) und (c), (b) als Maßstab; Probe an den Fällen von `agents/theorie/probe.py` und Versuch 27.
 5. Erste Anwendung rechnen und vorlegen.
 6. Ausbau B (Reihenfolge am knappen Anbieter) als eigener Schritt mit eigener Rückfrage.
+7. Räumen in Folge (zugestimmt 2026-12-07, gebaut in auction `98a4981` auf `boerse`): Eine Kapazität mit Plätzen kann `busyUntil` nennen, je Platz die Millisekunden ab Rundenbeginn, bis er frei ist; `exchange.busy_after` rechnet das aus einer Räumung für die nächste. Rabatte eines Anbieters zählen je Räumung. Seit `139265f` wird jede Räumung zweimal gelöst (L#34).
 
 Jeder Schritt endet mit grünen Tests, Gegenprobe und Vorlage; Merge nach `main` in auction nur nach „ja“, weil Gebotssprache, Löser und Tests betroffen sind.
 
