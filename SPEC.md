@@ -21,6 +21,7 @@ enum Term:
   EditFile(path, expectedOld, replacement)      -- CAS: expectedOld muss genau einmal vorkommen, sonst Abbruch mit Handlungsanweisung
   MoveFile(from, to)                            -- D#18: from normale Datei, to existiert nicht, Elternverzeichnis von to existiert
   Shell(cmd, args), Ask(question), Done(summary)
+  Abort(reason)                                 -- D#111: Lauf endet mit aborted (Exit 3); nur in Flows, nie im Schema fürs Modell
   Seq(steps: List[Term])
   If(pred: Pred, thenT: Term, elseT: Term)
   RepeatUntil(body: Term, until: Pred, max: Int)
@@ -99,6 +100,7 @@ INTERPRETER (alle über AgentAlg)
   Kern und Ports (D#32): Engine deutet die Algebra über Tools, FillModel, AskHandler, Clock, Recorder; Execute und Replay unterscheiden sich nur in den Ports. Ablauf und Ausgang D#33, Zählung D#34, Record-Log D#35, Shell-Zusätze D#36, Dateien D#37.
   Nimmt ausschließlich ApprovedTerm. Fill-Teilterme laufen nur als CheckedFill (Ergebnis von Tor 2), intern, ohne eigene Freigabe (D#6).
   Schreibt termHash als erstes Ereignis ins Record-Log; jeder Fill-Teilterm erhält seinen eigenen Hash im Log.
+  Tokens nach Art (D#113): Jede Modellantwort trägt die Summe tokens und, wenn der Anbieter sie meldet, parts (input, output, cacheWrite, cacheRead); Record-Log Version 5, liest 2 bis 4. summary.json nennt fillTokens, wenn alle Fills eine Aufteilung trugen.
   Dateisystem nur unter dem Arbeitsverzeichnis. Syntaktisch (RelPath, auch in DryRun, auf allen Plattformen): nur relative Pfade mit / als Trenner; kein `..`, kein Backslash, keine Steuerzeichen, Zeilentrenner oder Bidi-Steuerung, kein Segment `.git` (D#31); kein Doppelpunkt, keine reservierten Gerätenamen (CON, PRN, AUX, NUL, COM1–9, LPT1–9, auch mit Endung), kein Namensteil mit Punkt oder Leerzeichen am Ende (D#29). Pfadprüfung zur Laufzeit: tiefstes existierendes Elternverzeichnis mit toRealPath() auflösen, Restpfad normalisiert anhängen, gegen workspace.toRealPath() und envelope.pathPrefix prüfen (toRealPath auf die Zieldatei selbst wirft bei writeFile NoSuchFileException). moveFile: from mit toRealPath (existiert, normale Datei, NOFOLLOW_LINKS), to nach der Regel für nicht existierende Ziele; beide geprüft; Files.move mit ATOMIC_MOVE, ohne REPLACE_EXISTING.
   Shell: nur AllowedCommand-Treffer (binary + Präfix-Args), keine Shell-Interpretation (kein sh -c), Argumente als Liste, keine Pipes/Redirections, Timeout, Ausgabe begrenzt.
   Argument-Policy pro Binary (D#12, Runner-Konfiguration): erlaubte Flags als Allowlist; jedes Nicht-Flag-Argument ist ein Pfad (bei grep das erste: Muster; bei `PatternThenPaths` kann die Konfiguration für dieses erste ein Muster vorschreiben, `firstPositional`, D#105) und unterliegt derselben Pfadprüfung wie ReadFile. Start-Allowlist mit Policy:
@@ -146,7 +148,7 @@ Aufgabe → Plan (mit bestOfN n Kandidaten je Runde, D#63) → DryRun (CheckedTe
 =====================================================================
 EVALS
 =====================================================================
-Neun Aufgaben, Details zu Eval 6 (Integrations-Use-Case, deterministisch und live), Eval 7 (Spot-Rechnung gegen ein Double der AWS CLI, O#40, D#81) Eval 8 (Vorprüfung vor dem teuren Schritt gegen dasselbe Double, D#84) und Eval 9 (zwei Fehler, einer verdeckt; misst die Abnahme, O#39 b) in evals/README.md. Erfolgsquote über n Läufe; Ergebnis als Datensatz measurements/M<n>.json und M#-Eintrag nach playbook/evals.md (D#77). evals/series.sh misst eine Eval (ase series begin und end), evals/harness.sh alle sechs mit derselben Konfiguration (D#64); ase compare vergleicht zwei Serien nur bei gleichem Schlüssel. Prüfvertrag: check.sh WORKDIR OUTCOME (D#17).
+Zehn Aufgaben, Details zu Eval 6 (Integrations-Use-Case, deterministisch und live), Eval 7 (Spot-Rechnung gegen ein Double der AWS CLI, O#40, D#81) Eval 8 (Vorprüfung vor dem teuren Schritt gegen dasselbe Double, D#84) Eval 9 (zwei Fehler, einer verdeckt; misst die Abnahme, O#39 b) und Eval 10 (Fan-out: ein Modellplan mit bis zu 100 gleichartigen Schritten, nur der Plan bewertet, O#68) in evals/README.md. Erfolgsquote über n Läufe; Ergebnis als Datensatz measurements/M<n>.json und M#-Eintrag nach playbook/evals.md (D#77). evals/series.sh misst eine Eval (ase series begin und end), evals/harness.sh alle sechs mit derselben Konfiguration (D#64); ase compare vergleicht zwei Serien nur bei gleichem Schlüssel. Prüfvertrag: check.sh WORKDIR OUTCOME (D#17).
 
 =====================================================================
 TESTS

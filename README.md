@@ -175,6 +175,8 @@ Eval 7 ist schwerer gebaut: eine Rechnung auf einer Spot-Maschine in AWS starten
 
 Eval 9 misst, was die Abnahme eines Agentenschritts bringt (D#80): Ein Kompilierfehler verdeckt einen zweiten Fehler, den erst der Testlauf danach zeigt. Ein fester Flow, der nach der Reparatur einmal testet und bei Rot fragt, bestand 0 von 10 Läufen (M#46); derselbe Flow mit `verify ./run-tests.sh` an der Reparatur 10 von 10, weil jeder zweite Durchlauf den roten Test sah (M#47), bei rund 2,5-mal so vielen Tokens. Plant das Modell selbst, gibt es der Reparatur in allen 10 Läufen eine Abnahme und braucht sie in 3 (M#48).
 
+Eval 10 prüft eine Schwäche, die Patel u. a. (arXiv 2608.06370) für JSON-Tool-Calls messen: Ab etwa 70 gleichartigen Aufrufen in einer Antwort fallen welche weg. Ein Plan in ase ist ebenfalls ein einziges JSON-Objekt; mit Opus 5.5 blieben alle 20 Pläne bis N = 100 Schritte vollständig (M#65).
+
 Im Einsatz ist `ase` an einem privaten Python-Projekt mit 75 Skripten, 18 davon in einer Prüfkette: Sie rechnet die Skripte in der vorgeschriebenen Reihenfolge, bricht ab, wenn eine Konsistenzprüfung scheitert, und ein Agentenschritt schreibt den Prüfbericht, den ein Skript abnimmt. Die Kette ist seit 11 Fassungen das Tor vor `main`; in der letzten Serie bestanden 5 von 5 Läufen, je mit einem Modellaufruf und rund 64k Tokens (M#55). Ein Agentenschritt, der Hypothesen zu einem Befund nur durch Lesen prüft, wurde in 5 von 5 Läufen abgenommen, seit seine Allowlist `python3` auf ein Werkzeugskript festlegt, bei 26 % weniger Tokens als vorher (M#57 gegen M#56). Flows für Spot-Maschinen in AWS (Spotpreise, Kostendeckel, Start, Zustand) laufen seit dem 04.11.2026 gegen echtes AWS, alle mit festen Schritten.
 
 ## Schnellstart
@@ -222,14 +224,32 @@ Ein Flow ist ein JSON-Objekt mit vier Pflichtfeldern und einem optionalen:
 
 Was ein Flow wie der Release-Flow im eigenen Repository braucht: `ase.json` mit `{ "scripts": ["./run-tests.sh"] }`, denn Skripte laufen nur, wenn sie dort stehen. Dazu `release-envelope.json`, die äußere Hülle; sie muss mindestens so weit sein wie die Hülle im Flow, am einfachsten ist eine Kopie des Felds `envelope` aus `flows/release.json`. `ase plan` braucht für jeden Parameter in `params` einen Wert, der zur Regex passt. Das Record-Log muss außerhalb von `--workspace` liegen. Mit `--workspace .` und ohne `--record` bricht `ase run` ab, denn der Standard `record/…` läge im Arbeitsverzeichnis.
 
+### Flows nacheinander: eine Stufenfolge
+
+Brauchen zwei Flows verschiedene Hüllen oder Konfigurationen, etwa einer, der eine Datei schreibt, und einer, der sie nur liest, laufen sie als Stufenfolge (D#112). Eine Datei `*.folge.json`:
+
+```json
+{
+  "description": "Deckel setzen, dann starten",
+  "params": { "zone": "^[a-z]{2}-[a-z]+-[0-9][a-z]$" },
+  "stufen": [
+    { "name": "deckel", "flow": "deckel.json", "envelope": "envelope-deckel.json", "config": "ase-deckel.json", "werte": { "zone": "${zone}" } },
+    { "name": "start",  "flow": "start.json",  "envelope": "envelope-start.json",  "config": "ase-start.json",  "werte": { "zone": "${zone}" } }
+  ]
+}
+```
+
+Pfade gelten relativ zur Folge. `ase plan --folge F zone=… --out P` prüft jede Stufe für sich wie einen Flow, zeigt je Stufe den Explain und am Ende die Zeile `folge-hash`. `ase run --plan P --workspace W --approve <folge-hash>` prüft alle Stufen neu, gibt einmal frei und führt sie nacheinander aus, jede mit ihrer Konfiguration und Sandbox. Die nächste Stufe läuft nur, wenn die vorige mit done endet; ein `Abort` im Flow hält die Folge an (Exit 3). Record-Log und Summary bekommen je Stufe ihren Namen: `record-deckel.log`, `summary-deckel.json`. `--envelope` und `--config` entfallen bei `run`, sie stehen je Stufe in der Plan-Datei. Mit `--summary S` schreibt jede Stufe `S` mit ihrem Namen und die Folge danach `S` selbst mit den Summen über die Stufen (`ase stats` zählt nur die Stufen). Gemessen wird eine Folge mit `evals/series.sh … --folge F --werte DATEI`.
+
 ## Kommandozeile und Konfiguration
 
 ```
 ase plan --envelope E (--task T | --flow F [name=wert …]) --out P [--summary S] [--config C] [--workspace W]
-ase run  --plan P --envelope E --workspace W [--approve HASH] [--record R] [--summary S] [--no-ask] [--config C]
+ase plan --folge F [name=wert …] --out P [--workspace W]
+ase run  --plan P [--envelope E] --workspace W [--approve HASH] [--record R] [--summary S] [--no-ask] [--config C]
 ase stats PFAD …
 ase tighten --flow F --out NEU [--min-calls N] [--config C] PFAD …
-ase series begin --eval DIR [--flow F] --commit C --status S --n N [--parallel] [--reference FP] [--config C] --out I
+ase series begin --eval DIR [--flow F | --folge F] --commit C --status S --n N [--parallel] [--reference FP] [--config C] --out I
 ase series end --input I --out DATENSATZ PFAD …
 ase series show DATENSATZ
 ase compare BASIS KANDIDAT
@@ -267,6 +287,7 @@ Term ::= ReadFile(path) | ListDir(path)                -- ListDir samt Unterverz
        | EditFile(path, expectedOld, replacement)    -- Compare-and-Swap, expectedOld genau einmal
        | MoveFile(from, to)                          -- Ziel darf nicht existieren
        | Shell(cmd, args) | Ask(question) | Done(summary)
+       | Abort(reason)                               -- beendet den Lauf als abgebrochen; nur in Flows (D#111)
        | Seq(steps) | If(pred, thenT, elseT) | RepeatUntil(body, until: pred, max)
        | Hole(goal, envelope) | Hole(goal, envelope, verify: (cmd, args, until: pred, max))
 

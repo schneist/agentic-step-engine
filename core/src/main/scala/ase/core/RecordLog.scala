@@ -18,9 +18,10 @@ object RecordLog:
   /** 2: End trägt die Schrittzahl der Engine, Io trägt Art und Pfad statt des Ausnahmetextes (Review 3).
     * 3: HoleRound (D#55). Ein Log der Version 2 ist ein gültiges Log der Version 3 ohne Runden und bleibt lesbar.
     * 4: Verified und Löcher mit verify (D#80); Logs der Versionen 2 und 3 bleiben lesbar.
+    * 5: Modellantworten können parts tragen, die Tokens nach Art (D#113); Logs der Versionen 2 bis 4 bleiben lesbar.
     */
-  val Version = 4
-  private val Readable = Set(2, 3, 4)
+  val Version = 5
+  private val Readable = Set(2, 3, 4, 5)
 
   /** Verschachtelungsgrenze beim Lesen eingebetteter Terme; großzügig, das Log schreibt die Engine selbst. */
   private val LogNesting = 64
@@ -113,8 +114,8 @@ object RecordLog:
     )
 
   private def encodeModelReply(r: ModelReply): Json = r match
-    case ModelReply.Answer(text, tokens)   => obj("Answer", "submission" -> s(text), "tokens" -> Json.fromLong(tokens))
-    case ModelReply.Failed(reason, tokens) => obj("Failed", "reason" -> s(reason), "tokens" -> Json.fromLong(tokens))
+    case ModelReply.Answer(text, tokens, parts)   => obj("Answer", (List("submission" -> s(text), "tokens" -> Json.fromLong(tokens)) ++ encodeParts(parts))*)
+    case ModelReply.Failed(reason, tokens, parts) => obj("Failed", (List("reason" -> s(reason), "tokens" -> Json.fromLong(tokens)) ++ encodeParts(parts))*)
 
   def encodeError(e: ToolError): Json = e match
     case ToolError.InvalidPath(p, reason)        => obj("InvalidPath", "path" -> s(p), "reason" -> s(reason))
@@ -157,6 +158,7 @@ object RecordLog:
         case AbortReason.AttemptsExhausted(at, n) => obj("AttemptsExhausted", "at" -> s(at.show), "attempts" -> Json.fromInt(n))
         case AbortReason.BudgetExhausted(at, n)   => obj("BudgetExhausted", "at" -> s(at.show), "maxSteps" -> Json.fromInt(n))
         case AbortReason.LimitReached(l)          => obj("LimitReached", "limit" -> encodeLimit(l))
+        case AbortReason.Requested(at, reason)    => obj("Requested", "at" -> s(at.show), "reason" -> s(reason))
       obj("Aborted", "reason" -> reason)
 
   // ---------- Decoder
@@ -247,10 +249,26 @@ object RecordLog:
 
   private def decodeModelReply(c: ACursor): Result[ModelReply] =
     tpe(c).flatMap {
-      case "Answer" => (get[String](c, "submission"), get[Long](c, "tokens")).mapN(ModelReply.Answer(_, _))
-      case "Failed" => (get[String](c, "reason"), get[Long](c, "tokens")).mapN(ModelReply.Failed(_, _))
+      case "Answer" => (get[String](c, "submission"), get[Long](c, "tokens"), decodeParts(c)).mapN(ModelReply.Answer(_, _, _))
+      case "Failed" => (get[String](c, "reason"), get[Long](c, "tokens"), decodeParts(c)).mapN(ModelReply.Failed(_, _, _))
       case other    => Left(s"unbekannte Modellantwort „$other“")
     }
+
+  /** Aufteilung der Tokens (D#113, Version 5): fehlt das Feld, kennt die Antwort nur die Summe. */
+  private def encodeParts(parts: Option[TokenParts]): List[(String, Json)] =
+    parts.toList.map(p =>
+      "parts" -> Json.obj(
+        "input" -> Json.fromLong(p.input),
+        "output" -> Json.fromLong(p.output),
+        "cacheWrite" -> Json.fromLong(p.cacheWrite),
+        "cacheRead" -> Json.fromLong(p.cacheRead)
+      )
+    )
+
+  private def decodeParts(c: ACursor): Result[Option[TokenParts]] =
+    val p = c.downField("parts")
+    if p.failed then Right(None)
+    else (get[Long](p, "input"), get[Long](p, "output"), get[Long](p, "cacheWrite"), get[Long](p, "cacheRead")).mapN(TokenParts(_, _, _, _)).map(Some(_))
 
   def decodeError(c: ACursor): Result[ToolError] =
     def p = get[String](c, "path")
@@ -304,6 +322,7 @@ object RecordLog:
           case "AttemptsExhausted" => (at(r), get[Int](r, "attempts")).mapN(AbortReason.AttemptsExhausted(_, _))
           case "BudgetExhausted"   => (at(r), get[Int](r, "maxSteps")).mapN(AbortReason.BudgetExhausted(_, _))
           case "LimitReached"      => decodeLimit(r.downField("limit")).map(AbortReason.LimitReached(_))
+          case "Requested"         => (at(r), get[String](r, "reason")).mapN(AbortReason.Requested(_, _))
           case other               => Left(s"unbekannter Abbruchgrund „$other“")
         }.map(Outcome.Aborted(_))
       case other => Left(s"unbekannter Ausgang „$other“")

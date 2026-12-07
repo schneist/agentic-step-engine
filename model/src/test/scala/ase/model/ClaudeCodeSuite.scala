@@ -48,14 +48,16 @@ class ClaudeCodeSuite extends munit.FunSuite:
 
   test("Antwort: structured_output ist die Eingabe von submit_term; Tokens aus allen vier usage-Feldern"):
     ClaudeCode.reply(output("success", false, Some(submission))) match
-      case Right(ModelReply.Answer(text, tokens)) =>
+      case Right(ModelReply.Answer(text, tokens, parts)) =>
         assertEquals(tokens, 1100L)
+        // D#113: die vier Arten einzeln, Summe gleich tokens
+        assertEquals(parts, Some(TokenParts(input = 2, output = 70, cacheWrite = 1000, cacheRead = 28)))
         assertEquals(Submission.decode(text, root, 5, Origin.Model("plan-1")).map(Fingerprint.of), Right(Fingerprint.of(term)))
       case other => fail(other.toString)
 
   test("Fehlversuche: Erfolg ohne Schema-Antwort, Abbruch an einer Grenze; sonst ModelUnavailable"):
-    assert(ClaudeCode.reply(output("success", false, None)).exists { case ModelReply.Failed(r, _) => r.contains("Keine Antwort im Schema"); case _ => false })
-    assert(ClaudeCode.reply(output("error_max_structured_output_retries", true, None)).exists { case ModelReply.Failed(r, _) => r.contains("error_max"); case _ => false })
+    assert(ClaudeCode.reply(output("success", false, None)).exists { case ModelReply.Failed(r, _, _) => r.contains("Keine Antwort im Schema"); case _ => false })
+    assert(ClaudeCode.reply(output("error_max_structured_output_retries", true, None)).exists { case ModelReply.Failed(r, _, _) => r.contains("error_max"); case _ => false })
     ClaudeCode.reply(output("error_during_execution", true, None, "Not logged in")) match
       case Left(ModelError.Status(_, "claude", d)) => assert(d.contains("Not logged in"), d)
       case other                                    => fail(other.toString)
@@ -89,5 +91,5 @@ class ClaudeCodeSuite extends munit.FunSuite:
     val c = config.copy(endpoint = exe.toString, workDir = work.toString)
     val r = runIO(ClaudeCodeTransport[IO](c).post(ClaudeCode.request(c, "SYS", 4, "hallo").noSpaces))
     assertEquals(r.map(_.status), Right(200))
-    assertEquals(r.map(x => ClaudeCode.reply(x.body)), Right(Right(ModelReply.Answer("""{"term":{"type":"Done","summary":"hallo"}}""", 5L))))
+    assertEquals(r.map(x => ClaudeCode.reply(x.body)), Right(Right(ModelReply.Answer("""{"term":{"type":"Done","summary":"hallo"}}""", 5L, Some(TokenParts(5, 0, 0, 0))))))
     assertEquals(Files.list(work).count(), 0L)

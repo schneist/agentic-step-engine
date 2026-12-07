@@ -1,0 +1,24 @@
+---
+type: index
+title: "O#71: Agentenarbeit per Auktion zuteilen, Wissensstand für einen Fachartikel"
+status: draft
+updated: 2026-12-06
+topic: O#71
+---
+
+# O#71: Agentenarbeit per Auktion zuteilen, Wissensstand für einen Fachartikel
+
+Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; angelegt nach Sekundärquellen, die Spezifikation selbst wurde nicht gelesen). Quelle der Zahlen ist `agents/README.md` in `schneist/auction` (Versuche 1 bis 33) und `findings.md` hier (O#71). Dieses Bündel ist eine Zusammenfassung, keine Quelle.
+
+- [Forschungsfrage](frage.md)
+- [Versuche und Befunde](versuche.md)
+- [Mechanismen im Vergleich](mechanismen.md)
+- [Effekte beim Model Serving](model-serving.md)
+- [Verwandte Arbeiten](literatur.md)
+- [Harness gegen ein Modell, das den Ablauf selbst macht](harness-gegen-modell.md)
+- [Auswahl der Workflows und Aufgaben](workflow-auswahl.md)
+- [Theorie-Teil (Skizze)](theorie.md)
+- [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
+- [Grenzen und offene Punkte](grenzen.md)
+
+Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).

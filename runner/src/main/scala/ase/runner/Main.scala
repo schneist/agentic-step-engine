@@ -2,6 +2,7 @@ package ase.runner
 
 import ase.core.*
 import ase.model.*
+import cats.data.NonEmptyList
 import cats.effect.{ExitCode, IO, IOApp}
 import cats.syntax.all.*
 import io.circe.{Json, parser}
@@ -26,9 +27,12 @@ enum Command:
       /** für die Vorprüfung der Skripte (D#94); ohne sie prüft erst `ase run` */
       workspace: Option[Path] = None
   )
+  /** Stufenfolge (D#112): Hülle und Konfiguration stehen je Stufe in der Folge. */
+  case PlanFolge(folge: Path, values: Map[String, String], out: Path, workspace: Option[Path] = None)
   case Run(
       plan: Path,
-      envelope: Path,
+      /** nur für einen einzelnen Plan; bei einer Folge stehen Hülle und Konfiguration je Stufe in der Plan-Datei */
+      envelope: Option[Path],
       workspace: Path,
       approve: Option[String],
       record: Option[Path],
@@ -41,6 +45,8 @@ enum Command:
   case SeriesBegin(
       eval: Path,
       flow: Option[Path],
+      /** statt Aufgabe oder Flow eine Stufenfolge (D#112) */
+      folge: Option[Path],
       commit: String,
       status: Path,
       n: Int,
@@ -56,10 +62,11 @@ enum Command:
 object Cli:
   val usage: String =
     """ase plan --envelope E (--task T | --flow F [name=wert …]) --out P [--summary S] [--config C] [--workspace W]
-      |ase run  --plan P --envelope E --workspace W [--approve HASH] [--record R] [--summary S] [--no-ask] [--config C]
+      |ase plan --folge F [name=wert …] --out P [--workspace W]
+      |ase run  --plan P [--envelope E] --workspace W [--approve HASH] [--record R] [--summary S] [--no-ask] [--config C]
       |ase stats PFAD …
       |ase tighten --flow F --out NEU [--min-calls N] [--config C] PFAD …
-      |ase series begin --eval DIR [--flow F] --commit C --status S --n N [--parallel] [--reference FP] [--config C] --out I
+      |ase series begin --eval DIR [--flow F | --folge F] --commit C --status S --n N [--parallel] [--reference FP] [--config C] --out I
       |ase series end --input I --out DATENSATZ PFAD …
       |ase series show DATENSATZ
       |ase compare BASIS KANDIDAT
@@ -83,6 +90,19 @@ object Cli:
       o.keys.find(k => !ks.contains(k)).map(k => s"unbekannte Option --$k").toLeft(())
 
     args match
+      case "plan" :: rest if rest.contains("--folge") =>
+        for
+          (o, flags, free) <- opts(rest, Map.empty, Set.empty, Nil)
+          _ <- known(o, "folge", "out", "workspace")
+          _ <- flags.headOption.map(f => s"unbekannte Option --$f").toLeft(())
+          folge <- need(o, "folge")
+          out <- need(o, "out")
+          values <- free.traverse(a =>
+            a.split("=", 2) match
+              case Array(k, v) => Right(k -> v)
+              case _           => Left(s"unerwartetes Argument „$a“")
+          )
+        yield Command.PlanFolge(folge, values.toMap, out, o.get("workspace").map(Path.of(_)))
       case "plan" :: rest =>
         for
           (o, _, free) <- opts(rest, Map.empty, Set.empty, Nil)
@@ -112,11 +132,10 @@ object Cli:
           _ <- (flags - "no-ask").headOption.map(f => s"unbekannte Option --$f").toLeft(())
           _ <- free.headOption.map(a => s"unerwartetes Argument „$a“").toLeft(())
           plan <- need(o, "plan")
-          envelope <- need(o, "envelope")
           workspace <- need(o, "workspace")
         yield Command.Run(
           plan,
-          envelope,
+          o.get("envelope").map(Path.of(_)),
           workspace,
           o.get("approve"),
           o.get("record").map(Path.of(_)),
@@ -142,7 +161,8 @@ object Cli:
       case "series" :: "begin" :: rest =>
         for
           (o, flags, free) <- opts(rest, Map.empty, Set.empty, Nil)
-          _ <- known(o, "eval", "flow", "commit", "status", "n", "reference", "config", "out")
+          _ <- known(o, "eval", "flow", "folge", "commit", "status", "n", "reference", "config", "out")
+          _ <- Either.cond(!(o.contains("flow") && o.contains("folge")), (), "höchstens eines von --flow und --folge")
           _ <- (flags - "parallel").headOption.map(f => s"unbekannte Option --$f").toLeft(())
           _ <- free.headOption.map(a => s"unerwartetes Argument „$a“").toLeft(())
           eval <- need(o, "eval")
@@ -151,7 +171,7 @@ object Cli:
           commit <- o.get("commit").filter(Commit.matches).toRight("--commit erwartet einen Commit-Hash")
           n <- o.get("n").flatMap(_.toIntOption).filter(_ >= 1).toRight("--n erwartet eine Zahl ab 1")
           reference <- o.get("reference").traverse(r => Either.cond(Hex64.matches(r), r, "--reference erwartet einen Fingerprint aus 64 Hex-Zeichen"))
-        yield Command.SeriesBegin(eval, o.get("flow").map(Path.of(_)), commit, status, n, flags("parallel"), reference, o.get("config").map(Path.of(_)), out)
+        yield Command.SeriesBegin(eval, o.get("flow").map(Path.of(_)), o.get("folge").map(Path.of(_)), commit, status, n, flags("parallel"), reference, o.get("config").map(Path.of(_)), out)
       case "series" :: "end" :: rest =>
         for
           (o, flags, free) <- opts(rest, Map.empty, Set.empty, Nil)
@@ -172,7 +192,8 @@ object Main extends IOApp:
       case Right(cmd) =>
         val go = cmd match
           case p: Command.Plan => plan(p)
-          case r: Command.Run  => execute(r)
+          case f: Command.PlanFolge => planFolge(f)
+          case r: Command.Run  => read(r.plan).flatMap(t => if FolgePlanFile.isFolge(t) then executeFolge(r, t) else execute(r, t))
           case s: Command.Stats => stats(s)
           case t: Command.Tighten => tighten(t)
           case b: Command.SeriesBegin => seriesBegin(b)
@@ -326,14 +347,23 @@ object Main extends IOApp:
   private def seriesBegin(cmd: Command.SeriesBegin): IO[ExitCode] =
     val dir = cmd.eval.toAbsolutePath.normalize
     val fixture = dir.resolve("fixture")
-    val (kind, sourcePath) = cmd.flow.fold((Series.SourceKind.Task, dir.resolve("task.md")))(f => (Series.SourceKind.Flow, f))
+    val (kind, sourcePath) = (cmd.flow, cmd.folge) match
+      case (Some(f), _) => (Series.SourceKind.Flow, f)
+      case (_, Some(f)) => (Series.SourceKind.Folge, f)
+      case _            => (Series.SourceKind.Task, dir.resolve("task.md"))
     val requiredFile = dir.resolve("series.json")
     for
-      (config, _) <- loadConfig(cmd.config)
-      envelope <- loadEnvelope(dir.resolve("envelope.json"))
+      // eine Folge: Konfiguration und Hüllen je Stufe, Fassung über alle Stufen (D#112)
+      (config, sourceSha, envelopeSha) <- cmd.folge match
+        case Some(f) => folgeKey(f)
+        case None =>
+          for
+            (config, _) <- loadConfig(cmd.config)
+            envelope <- loadEnvelope(dir.resolve("envelope.json"))
+            source <- read(sourcePath)
+          yield (config, Canonical.sha256Hex(source), Canonical.sha256Hex(Canonical.print(Codec.envelope(envelope))))
       checkSha <- fileSha(dir.resolve("check.sh"))
       fixtureSha <- fixtureSha(fixture)
-      source <- read(sourcePath)
       required <- IO.blocking(Files.isRegularFile(requiredFile)).ifM(
         read(requiredFile).flatMap(t => orFail(Series.parseRequired(t))),
         IO.pure(Series.DefaultRequired)
@@ -343,8 +373,8 @@ object Main extends IOApp:
       key = Series.Key(
         kind,
         sourcePath.getFileName.toString,
-        Canonical.sha256Hex(source),
-        Canonical.sha256Hex(Canonical.print(Codec.envelope(envelope))),
+        sourceSha,
+        envelopeSha,
         fixtureSha,
         checkSha,
         m.provider.toString,
@@ -360,6 +390,38 @@ object Main extends IOApp:
       _ <- IO.blocking(Files.writeString(cmd.out, Series.encodeInput(input).spaces2 + "\n", UTF_8))
       _ <- IO.println(s"Serie ${input.eval} · Schlüssel ${key.hash.take(8)} · n=${cmd.n}, verlangt $required" + (if dirty.isEmpty then "" else " · Arbeitsbaum geändert, zählt nicht"))
     yield ExitCode.Success
+
+  /** Schlüssel einer Folge für eine Serie (D#112): sourceSha über die Folge-Datei und je Stufe Name, Flow und
+    * Konfiguration, envelopeSha über die Hüllen der Stufen. Modell, Effort und System-Prompt kommen aus den
+    * Konfigurationen der Stufen; sind sie verschieden, ist die Folge keine Serie mit einem Modell (Fehler).
+    */
+  private def folgeKey(path: Path): IO[(RunnerConfig, String, String)] =
+    val file = path.toAbsolutePath.normalize
+    val dir = Option(file.getParent).getOrElse(Path.of("").toAbsolutePath)
+    for
+      text <- read(file)
+      folge <- orFail(Folge.parse(text).leftMap(_.render))
+      stages <- folge.stufen.toList.traverse { s =>
+        val config = s.config.map(c => dir.resolve(c).normalize)
+        for
+          (cfg, cfgSha) <- loadConfig(config)
+          flow <- read(dir.resolve(s.flow).normalize)
+          envelope <- loadEnvelope(dir.resolve(s.envelope).normalize)
+        yield (s.name, cfg, cfgSha, Canonical.sha256Hex(flow), envelope)
+      }
+      models = stages.map((_, c, _, _, _) => (c.model.provider.toString, c.model.model, c.model.effort, Provenance.promptSha(c.check))).distinct
+      _ <- orFail(Either.cond(models.size == 1, (), s"Folge: Stufen mit verschiedenem Modell, Effort oder System-Prompt (${stages.map(_._1).mkString(", ")}); als Serie nicht messbar"))
+      envelopes = Json.arr(stages.map((n, _, _, _, e) => Json.obj("name" -> Json.fromString(n), "envelope" -> Codec.envelope(e)))*)
+    yield (stages.head._2, folgeSourceSha(text, stages.map((n, _, cs, fs, _) => (n, fs, cs))), Canonical.sha256Hex(Canonical.print(envelopes)))
+
+  /** Fassung einer Folge (D#112): die Folge-Datei und je Stufe Name, Flow und Konfiguration. Dieselbe in der Plan-Datei,
+    * der Summe der Folge und dem Schlüssel einer Serie, damit `ase series end` die Läufe der Fassung zuordnet.
+    */
+  private def folgeSourceSha(text: String, stages: List[(String, String, String)]): String =
+    Canonical.sha256Hex(Canonical.print(Json.obj(
+      "folge" -> Json.fromString(Canonical.sha256Hex(text)),
+      "stufen" -> Json.arr(stages.map((n, fs, cs) => Json.obj("name" -> Json.fromString(n), "flow" -> Json.fromString(fs), "config" -> Json.fromString(cs)))*)
+    )))
 
   /** `ase series end` (D#77): der Datensatz aus series-input.json und jedem Verzeichnis mit run.json unter den Pfaden.
     * Hasht das Fixture erneut; was nicht zählt, wird markiert. Druckt die M#-Zeile.
@@ -453,7 +515,8 @@ object Main extends IOApp:
     }
     def load(summary: Path): IO[Option[RunStats.Run]] =
       read(summary).flatMap { text =>
-        parser.parse(text).toOption.filter(_.hcursor.downField("outcome").succeeded) match
+        // die Summe einer Folge (Feld folge) zählt nicht; ihre Stufen haben eigene Dateien (D#112)
+        parser.parse(text).toOption.filter(j => j.hcursor.downField("outcome").succeeded && !j.hcursor.downField("folge").succeeded) match
           case None => IO.pure(None)
           case Some(json) =>
             (recordOf(summary, json).flatMap(_.traverse(read)), IO.blocking(Files.getLastModifiedTime(summary).toMillis)).mapN { (log, modified) =>
@@ -463,26 +526,13 @@ object Main extends IOApp:
       }
     paths.flatTraverse(files).flatMap(found => found.distinct.traverse(load).map(_.flatten.toVector))
 
-  private def execute(cmd: Command.Run): IO[ExitCode] =
+  private def execute(cmd: Command.Run, text: String): IO[ExitCode] =
     for
       (config, sha) <- loadConfig(cmd.config)
-      root <- loadEnvelope(cmd.envelope)
-      file <- read(cmd.plan).flatMap(t => orFail(PlanFile.parse(t, config.check.nestingLimit)))
-      _ <- orFail(Either.cond(file.configSha == sha, (), "Plan und Lauf haben verschiedene Runner-Konfigurationen (D#40)"))
-      // die Hülle der Plan-Datei darf die des Runners nur abschwächen (D#22)
-      _ <- orFail(Attenuation.check(file.envelope, root, Location.root / "envelope", Attenuation.Mode.Flow) match
-        case Nil => Right(())
-        case vs  => Left(vs.map(_.render).mkString("\n")))
-      // die Plan-Datei trägt den elaborierten Term; ase run elaboriert nicht neu, prüft nur die Tabelle (D#87)
-      _ <- orFail(Implicits.check(file.implicits, config.check))
-      checked <- orFail(DryRun.plan(file.term, file.envelope, config.check, file.params, file.implicits).leftMap(_.toList.map(_.render).mkString("\n")))
-      explain = Explain.render(checked, config.explain)
-      _ <- IO.println(explain)
-      // Skripte vor der Freigabe (D#94): reject startet nichts, warn zeigt den Befund und läuft
-      problems <- IO.blocking(ScriptCheck.problems(cmd.workspace, ScriptCheck.scripts(checked.term)))
-      _ <- IO.whenA(problems.nonEmpty)(config.scriptCheck match
-        case ScriptCheck.Mode.Reject => IO.raiseError(Failure(ScriptCheck.render(config.scriptCheck, problems)))
-        case ScriptCheck.Mode.Warn   => IO.println(ScriptCheck.render(config.scriptCheck, problems)))
+      envelope <- orFail(cmd.envelope.toRight("--envelope fehlt"))
+      root <- loadEnvelope(envelope)
+      file <- orFail(PlanFile.parse(text, config.check.nestingLimit))
+      checked <- recheck(file, root, config, sha, cmd.workspace)
       terminal <- IO.blocking(Terminal.stdin)
       // ohne Menschen (--no-ask, oder keine Eingabe vom Terminal) keine Wirkung nach außen ohne Ask davor (D#103)
       open = if cmd.noAsk || !terminal then Effects.unguarded(checked.term, config.check) else Nil
@@ -494,6 +544,27 @@ object Main extends IOApp:
             case Some(a) => runApproved(a, file, cmd, config)
           }
     yield code
+
+  /** Was ase run vor der Freigabe mit einer Plan-Datei tut: dieselbe Konfiguration, die Hülle des Runners nur
+    * abgeschwächt, die Tabelle impliziter Flags passend, DryRun neu, Explain, Skripte im Arbeitsverzeichnis (D#11).
+    */
+  private def recheck(file: PlanFile, root: Envelope, config: RunnerConfig, sha: String, workspace: Path): IO[CheckedTerm] =
+    for
+      _ <- orFail(Either.cond(file.configSha == sha, (), "Plan und Lauf haben verschiedene Runner-Konfigurationen (D#40)"))
+      // die Hülle der Plan-Datei darf die des Runners nur abschwächen (D#22)
+      _ <- orFail(Attenuation.check(file.envelope, root, Location.root / "envelope", Attenuation.Mode.Flow) match
+        case Nil => Right(())
+        case vs  => Left(vs.map(_.render).mkString("\n")))
+      // die Plan-Datei trägt den elaborierten Term; ase run elaboriert nicht neu, prüft nur die Tabelle (D#87)
+      _ <- orFail(Implicits.check(file.implicits, config.check))
+      checked <- orFail(DryRun.plan(file.term, file.envelope, config.check, file.params, file.implicits).leftMap(_.toList.map(_.render).mkString("\n")))
+      _ <- IO.println(Explain.render(checked, config.explain))
+      // Skripte vor der Freigabe (D#94): reject startet nichts, warn zeigt den Befund und läuft
+      problems <- IO.blocking(ScriptCheck.problems(workspace, ScriptCheck.scripts(checked.term)))
+      _ <- IO.whenA(problems.nonEmpty)(config.scriptCheck match
+        case ScriptCheck.Mode.Reject => IO.raiseError(Failure(ScriptCheck.render(config.scriptCheck, problems)))
+        case ScriptCheck.Mode.Warn   => IO.println(ScriptCheck.render(config.scriptCheck, problems)))
+    yield checked
 
   /** Warum ein Lauf ohne Menschen nicht startet (D#103). */
   private[runner] def unattendedRefusal(open: List[Effects.Site]): String =
@@ -517,6 +588,133 @@ object Main extends IOApp:
       case None =>
         IO.print("\nFreigeben? [y/N] ") >> answer.recover { case _: java.io.EOFException => "" }.map(_.trim.toLowerCase).map {
           case "y" | "j" => Approval.approve(checked, checked.termHash).toOption
+          case _         => None
+        }
+
+  /** `ase plan --folge` (D#112): jede Stufe wie ein Flow mit ihrer eigenen Hülle und Konfiguration gebunden und
+    * geprüft; abgelegt wird nur, wenn alle bestehen, mit einem Hash über alle Stufen. Exit 0 geprüft, 3 eine Stufe
+    * abgelehnt oder, mit --workspace und scriptCheck reject, ein Skript fehlt (dann liegt keine Plan-Datei vor), 1 Fehler.
+    */
+  private def planFolge(cmd: Command.PlanFolge): IO[ExitCode] =
+    val path = cmd.folge.toAbsolutePath.normalize
+    val dir = Option(path.getParent).getOrElse(Path.of("").toAbsolutePath)
+    for
+      text <- read(path)
+      folge <- orFail(Folge.parse(text).leftMap(_.render))
+      bound <- orFail(Folge.bind(folge, cmd.values).leftMap(_.render))
+      stages <- bound.traverse { (s, werte) =>
+        val flow = dir.resolve(s.flow).normalize
+        val envelope = dir.resolve(s.envelope).normalize
+        val config = s.config.map(c => dir.resolve(c).normalize)
+        for
+          _ <- IO.println(s"\n── Stufe ${s.name}: ${s.flow}")
+          (cfg, sha) <- loadConfig(config)
+          root <- loadEnvelope(envelope)
+          flowText <- read(flow)
+          planned <- planFlow(flowText, werte, root, cfg)
+          ok <- planned.checked.flatTraverse { checked =>
+            val scripts = ScriptCheck.scripts(checked.term)
+            IO.println(Explain.render(checked, cfg.explain)) >>
+              cmd.workspace.traverse(w => IO.blocking(ScriptCheck.problems(w, scripts))).flatMap {
+                case Some(ps) if ps.nonEmpty =>
+                  IO.println(ScriptCheck.render(cfg.scriptCheck, ps)).as(cfg.scriptCheck != ScriptCheck.Mode.Reject)
+                case _ => IO.pure(true)
+              }.map { pass =>
+                val file = PlanFile(flow.toString, sha, checked.rootEnvelope, checked.params, checked.term, 0, 0, 0, 0L, 1, 1, Some(Canonical.sha256Hex(flowText)), checked.implicits)
+                Option.when(pass)(FolgePlanFile.Stufe(s.name, flow.toString, envelope.toString, config.map(_.toString), PlanFile.encode(file)) -> checked)
+              }
+          }
+        yield ok
+      }
+      code <- stages.sequence match
+        case None => IO.println("\nfolge     abgelehnt; nichts abgelegt").as(ExitCode(3))
+        case Some(ok) =>
+          orFail(CheckedFolge.of(ok.map((s, c) => s.name -> c))).flatMap { checked =>
+            val shas = ok.toList.map((st, _) => (st.name, st.plan.hcursor.get[String]("sourceSha").getOrElse(""), st.plan.hcursor.get[String]("configSha").getOrElse("")))
+            val file = FolgePlanFile(path.toString, folgeSourceSha(text, shas), cmd.values, ok.toList.map(_._1))
+            IO.blocking(Files.writeString(cmd.out, FolgePlanFile.encode(file).spaces2 + "\n", UTF_8)) >>
+              IO.println(folgeFooter(checked)).as(ExitCode.Success)
+          }
+    yield code
+
+  private def folgeFooter(f: CheckedFolge): String =
+    s"\nfolge     ${f.stages.size} Stufen: ${f.stages.toList.map(_._1).mkString(" → ")}; die nächste läuft nur nach done\n" +
+      s"folge     freigegeben wird die Folge, nicht eine Stufe\nfolge-hash ${f.hash.hex}"
+
+  /** `ase run` mit dem Plan einer Folge (D#112): jede Stufe mit der Hülle und Konfiguration von ihren Pfaden neu
+    * geprüft, eine Freigabe über den Hash der Folge, dann Stufe für Stufe; die nächste nur nach done. Record und
+    * Summary je Stufe mit dem Namen der Stufe im Dateinamen. Exit-Code der letzten gelaufenen Stufe.
+    */
+  private def executeFolge(cmd: Command.Run, text: String): IO[ExitCode] =
+    for
+      _ <- orFail(Either.cond(cmd.envelope.isEmpty && cmd.config.isEmpty, (), "Bei einer Folge stehen Hülle und Konfiguration je Stufe in der Plan-Datei; --envelope und --config entfallen"))
+      plan <- orFail(FolgePlanFile.parse(text))
+      stages <- plan.stufen.traverse { s =>
+        for
+          _ <- IO.println(s"\n── Stufe ${s.name}: ${s.flow}")
+          (cfg, sha) <- loadConfig(s.config.map(Path.of(_)))
+          root <- loadEnvelope(Path.of(s.envelope))
+          file <- orFail(PlanFile.parse(s.plan.noSpaces, cfg.check.nestingLimit).leftMap(e => s"Stufe ${s.name}: $e"))
+          checked <- recheck(file, root, cfg, sha, cmd.workspace)
+        yield FolgeStage(s, cfg, file, checked)
+      }
+      nel <- orFail(NonEmptyList.fromList(stages).toRight("Folge-Plan ohne Stufen"))
+      folge <- orFail(CheckedFolge.of(nel.map(st => st.stufe.name -> st.checked)))
+      _ <- IO.println(folgeFooter(folge))
+      terminal <- IO.blocking(Terminal.stdin)
+      // ohne Menschen gilt D#103 für jede Stufe: keine Wirkung nach außen ohne Ask davor
+      open = if cmd.noAsk || !terminal then stages.flatMap(st => Effects.unguarded(st.checked.term, st.config.check)) else Nil
+      code <-
+        if open.nonEmpty then IO.println(unattendedRefusal(open)).as(ExitCode(4))
+        else
+          approveFolge(folge, cmd.approve, terminal, IO.readLine).flatMap {
+            case None    => IO.println("nicht freigegeben").as(ExitCode(4))
+            case Some(a) => runFolge(a, stages, cmd, plan)
+          }
+    yield code
+
+  private final case class FolgeStage(stufe: FolgePlanFile.Stufe, config: RunnerConfig, file: PlanFile, checked: CheckedTerm)
+
+  /** Mit --summary S schreibt jede Stufe ihre summary-<name>.json und die Folge danach S mit den Summen (FolgeSummary),
+    * die `ase series end` liest; `ase stats` zählt nur die Stufen.
+    */
+  private def runFolge(approved: ApprovedFolge, stages: List[FolgeStage], cmd: Command.Run, plan: FolgePlanFile): IO[ExitCode] =
+    val record = cmd.record.getOrElse(Path.of("record", LocalDateTime.now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH-mm-ss")) + ".log"))
+    def go(rest: List[((String, ApprovedTerm), FolgeStage)], ran: List[(String, ExitCode)]): IO[(ExitCode, List[(String, ExitCode)], List[String])] = rest match
+      case Nil => IO.println(s"\nfolge     done: alle ${stages.size} Stufen").as((ExitCode.Success, ran.reverse, Nil))
+      case ((name, a), st) :: tail =>
+        val stageCmd = cmd.copy(config = st.stufe.config.map(Path.of(_)), record = Some(Folge.suffixed(record, name)), summary = cmd.summary.map(Folge.suffixed(_, name)))
+        IO.println(s"\n── Stufe $name") >> runApproved(a, st.file, stageCmd, st.config).flatMap { code =>
+          if code == ExitCode.Success then go(tail, (name, code) :: ran)
+          else
+            val notRun = tail.map(_._1._1)
+            val rest = if notRun.isEmpty then "" else s"; nicht gelaufen: ${notRun.mkString(", ")}"
+            IO.println(s"\nfolge     Stufe $name endete mit ${FolgeSummary.label(code.code)}$rest").as((code, ((name, code) :: ran).reverse, notRun))
+        }
+    for
+      (code, ran, notRun) <- go(approved.stages.toList.zip(stages), Nil)
+      _ <- cmd.summary.traverse_ { s =>
+        ran.traverse((name, c) =>
+          val p = Folge.suffixed(s, name)
+          IO.blocking(Files.isRegularFile(p)).ifM(read(p).map(t => parser.parse(t).toOption), IO.pure(None)).map(j => (name, FolgeSummary.label(c.code), j))
+        ).flatMap(done => IO.blocking(Files.writeString(s, FolgeSummary.of(plan, approved.hash, done, notRun).spaces2 + "\n", UTF_8)))
+      }
+    yield code
+
+  /** Freigabe einer Folge (D#112): wie approve, aber über den Hash der Folge; der Hash einer Stufe gibt nichts frei. */
+  private[runner] def approveFolge(folge: CheckedFolge, confirmed: Option[String], terminal: Boolean, answer: IO[String]): IO[Option[ApprovedFolge]] =
+    confirmed match
+      case Some(hex) =>
+        orFail(TermHash.fromHex(hex).toRight(s"--approve: „$hex“ ist kein Hash aus 64 Hex-Zeichen")).flatMap { h =>
+          Approval.approveFolge(folge, h) match
+            case Right(a) => IO.pure(Some(a))
+            case Left(ApprovalError.HashMismatch(expected, got)) =>
+              IO.println(s"Freigabe gescheitert: bestätigt ${got.short}, geprüft ist die Folge ${expected.short}").as(None)
+        }
+      case None if !terminal => IO.println(Terminal.refusal).as(None)
+      case None =>
+        IO.print(s"\nFolge freigeben (${folge.stages.size} Stufen)? [y/N] ") >> answer.recover { case _: java.io.EOFException => "" }.map(_.trim.toLowerCase).map {
+          case "y" | "j" => Approval.approveFolge(folge, folge.hash).toOption
           case _         => None
         }
 
@@ -617,6 +815,15 @@ object Summary:
       "verifyFailures" -> Json.fromInt(s.verifyFailures),
       "asked" -> Json.fromBoolean(result.events.exists(_.isInstanceOf[Event.Asked])),
       "tokens" -> Json.fromLong(file.tokens + s.tokens),
+      // Tokens der Fills nach Art (D#113); fehlt, wenn ein Fill nur eine Summe meldete. Ohne die Tokens des Plans.
+      "fillTokens" -> s.tokenParts.filter(_ => s.modelCalls > 0).fold(Json.Null)(p =>
+        Json.obj(
+          "input" -> Json.fromLong(p.input),
+          "output" -> Json.fromLong(p.output),
+          "cacheWrite" -> Json.fromLong(p.cacheWrite),
+          "cacheRead" -> Json.fromLong(p.cacheRead)
+        )
+      ),
       "changedFiles" -> Json.arr(s.changedFiles.map(Json.fromString)*),
       "fillFingerprints" -> Json.arr(result.events.collect { case e: Event.FillAccepted => Json.fromString(Fingerprint.of(e.term).hex) }*)
     ).dropNullValues.deepMerge(Json.obj(provenance.toList.flatMap(_.fields)*))
@@ -642,3 +849,39 @@ object PlanSummary:
       "tokens" -> Json.fromLong(p.tokens)
     ).deepMerge(Json.obj(p.checked.map(c => "planFingerprint" -> Json.fromString(Fingerprint.of(c.term).hex)).toList*))
       .deepMerge(Json.obj(provenance.toList.flatMap(_.copy(approval = None).fields)*))
+
+/** Kennzahlen einer Folge (D#112) für `ase series end`: dieselben Schlüssel wie Summary, summiert über die gelaufenen
+  * Stufen; outcome ist der Ausgang der letzten gelaufenen Stufe (done nur, wenn alle done). Das Feld folge nennt Hash,
+  * Ausgang je Stufe und was nicht lief; `ase stats` überspringt Dateien mit diesem Feld und zählt die Stufen selbst.
+  */
+object FolgeSummary:
+  def label(code: Int): String = code match
+    case 0 => "done"
+    case 2 => "ask"
+    case 3 => "aborted"
+    case _ => "error"
+
+  private val Sums = List("steps", "planCalls", "fillCalls", "gate1Rejections", "gate2Rejections", "unusableAnswers", "runtimeFailures", "holeRounds", "verifyFailures", "tokens")
+
+  def of(plan: FolgePlanFile, hash: TermHash, stages: List[(String, String, Option[Json])], notRun: List[String]): Json =
+    val summaries = stages.flatMap(_._3)
+    def sum(f: String): Long = summaries.flatMap(_.hcursor.get[Long](f).toOption).sum
+    val first = summaries.headOption.map(_.hcursor)
+    val provenance = List("promptSha", "aseCommit", "approval").flatMap(f => first.flatMap(_.get[Json](f).toOption).map(f -> _))
+    Json.obj(
+      (List(
+        "outcome" -> Json.fromString(stages.lastOption.fold("error")(_._2)),
+        "source" -> Json.fromString(plan.source),
+        "sourceSha" -> Json.fromString(plan.sourceSha),
+        "seconds" -> Json.fromDoubleOrNull(summaries.flatMap(_.hcursor.get[Double]("seconds").toOption).sum),
+        "termHash" -> Json.fromString(hash.hex)
+      ) ++ Sums.map(f => f -> Json.fromLong(sum(f))) ++ List(
+        "asked" -> Json.fromBoolean(summaries.exists(_.hcursor.get[Boolean]("asked").getOrElse(false))),
+        "changedFiles" -> Json.arr(summaries.flatMap(_.hcursor.get[List[String]]("changedFiles").getOrElse(Nil)).distinct.map(Json.fromString)*),
+        "folge" -> Json.obj(
+          "hash" -> Json.fromString(hash.hex),
+          "stufen" -> Json.arr(stages.map((n, o, _) => Json.obj("name" -> Json.fromString(n), "outcome" -> Json.fromString(o)))*),
+          "nichtGelaufen" -> Json.arr(notRun.map(Json.fromString)*)
+        )
+      ) ++ provenance)*
+    )

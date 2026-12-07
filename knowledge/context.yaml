@@ -3,6 +3,8 @@
 # Jeder Eintrag: id, type, status, source (Code-Pfad#Symbol oder Datei), verified (Datum, an dem Eintrag und Quelle übereinstimmten).
 # status: Code-Einträge, Evals, Flows: planned|implemented|superseded. Entscheidungen: decided|superseded. Offene Punkte: open|resolved. Referenzen: kein status.
 # IDs von Entscheidungen und offenen Punkten wie in findings.md: "D#n", "O#n".
+# Lehren ("L#n", type lesson, status recorded) stehen im Abschnitt lessons. Messungen ("M#n") stehen nur in findings.md;
+# hier verweisen Evals mit measurements darauf.
 # Kanten: implements (interpreter→operation), guards (invariant→interpreter), tested_by (invariant→Test-Symbol), decided_by (→decision), measured_by (decision→eval).
 # Nichts eintragen, was nur in einer Modellantwort stand und nie im Code gelandet ist.
 
@@ -61,6 +63,14 @@ operations:
     verified: 2026-10-27
     decided_by: ["D#15"]
     note: in einem Fill beendet Done nur das Loch (Execute)
+  - id: op.abort
+    type: operation
+    status: implemented
+    source: core/src/main/scala/ase/core/AgentAlg.scala#AgentAlg.abort
+    verified: 2026-11-17
+    decided_by: ["D#111"]
+    tested_by: [ase.core.AbortSuite]
+    note: "beendet den ganzen Lauf mit Ausgang aborted (AbortReason.Requested, Exit 3); nur aus Flows (OriginMode.Required); aus dem Modell weisen Decoder und DryRun ab (Violation.AbortFromModel); nicht im Schema, Prompt unverändert"
   - id: op.think
     type: operation
     status: implemented
@@ -292,7 +302,7 @@ interpreters:
     status: implemented
     source: core/src/main/scala/ase/core/AgentAlg.scala#AgentAlg.termWriter
     verified: 2026-10-27
-    implements: [op.readFile, op.listDir, op.writeFile, op.editFile, op.moveFile, op.shell, op.ask, op.done, op.think]
+    implements: [op.readFile, op.listDir, op.writeFile, op.editFile, op.moveFile, op.shell, op.ask, op.done, op.abort, op.think]
     decided_by: ["D#4"]
   - id: int.dryRun
     type: interpreter
@@ -370,8 +380,8 @@ interpreters:
     type: type
     status: implemented
     source: core/src/main/scala/ase/core/Event.scala#Event
-    verified: 2026-11-08
-    note: "Record-Log JSON Lines, Version 4 (RecordLog.Version; 2 mit D#35, 3 mit D#55, 4 mit Verified D#80), liest 2 und 3; Codec in RecordLog.scala"
+    verified: 2026-12-03
+    note: "Record-Log JSON Lines, Version 5 (RecordLog.Version; 2 mit D#35, 3 mit D#55, 4 mit Verified D#80, 5 mit parts D#113), liest 2 bis 4; Codec in RecordLog.scala; ModelReply trägt optional TokenParts (input, output, cacheWrite, cacheRead)"
   - id: type.ports
     type: type
     status: implemented
@@ -437,9 +447,17 @@ interpreters:
     status: implemented
     source: runner/src/main/scala/ase/runner/Main.scala#Main
     verified: 2026-11-07
-    decided_by: ["D#45", "D#46", "D#63", "D#64", "D#74", "D#75", "D#76", "D#79", "D#94", "D#95", "D#98"]
-    tested_by: [ase.runner.RunnerSuite, ase.runner.Eval1Suite, ase.runner.SeriesSuite, ase.runner.ScriptCheckSuite, ase.runner.TerminalSuite]
-    note: "ase plan / ase run / ase stats / ase series begin|end|show / ase compare; PlanFile.scala (Version 4 mit implicits und elaboriertem Term, liest 1 bis 3), RunnerConfig.scala (bestOfN, programs D#68, programs[].required D#87, scriptCheck D#94, scripts[] als {path, positional} D#100, programs[].args mit Werkzeugskript an erster Stelle D#101, programs[].firstPositional D#105, Provenance in summary.json D#102), Terminal.scala (Freigabe ohne --approve nur an einem Terminal, D#95), ScriptCheck.scala (Skripte des Terms vor der Freigabe, ase plan --workspace), Summary (source, sourceSha, seconds, record seit D#74), PlanSummary (ase plan --summary), RunStats.scala (ase stats), FlowTighten.scala (ase tighten); plan Exit 2 ohne Mehrheit, 3 abgelehnt (auch Flows)"
+    decided_by: ["D#45", "D#46", "D#63", "D#64", "D#74", "D#75", "D#76", "D#79", "D#94", "D#95", "D#98", "D#112"]
+    tested_by: [ase.runner.RunnerSuite, ase.runner.Eval1Suite, ase.runner.SeriesSuite, ase.runner.ScriptCheckSuite, ase.runner.TerminalSuite, ase.runner.FolgeSuite]
+    note: "ase plan (auch --folge, D#112: FolgePlanFile kind folge Version 1, je Stufe Pfade und Plan-Datei) / ase run (--envelope nur für einen einzelnen Plan; Folge: Stufen neu geprüft, eine Freigabe, nacheinander bis zur ersten ohne done) / ase stats / ase series begin|end|show / ase compare; PlanFile.scala (Version 4 mit implicits und elaboriertem Term, liest 1 bis 3), RunnerConfig.scala (bestOfN, programs D#68, programs[].required D#87, scriptCheck D#94, scripts[] als {path, positional} D#100, programs[].args mit Werkzeugskript an erster Stelle D#101, programs[].firstPositional D#105, Provenance in summary.json D#102), Terminal.scala (Freigabe ohne --approve nur an einem Terminal, D#95), ScriptCheck.scala (Skripte des Terms vor der Freigabe, ase plan --workspace), Summary (source, sourceSha, seconds, record seit D#74), PlanSummary (ase plan --summary), RunStats.scala (ase stats), FlowTighten.scala (ase tighten); plan Exit 2 ohne Mehrheit, 3 abgelehnt (auch Flows)"
+  - id: core.folge
+    type: transformation
+    status: implemented
+    source: core/src/main/scala/ase/core/Folge.scala#Folge.bind
+    verified: 2026-11-17
+    decided_by: ["D#112"]
+    tested_by: [ase.runner.FolgeSuite]
+    note: "Stufenfolge (Nachtrag: FolgeSummary und ase series begin --folge in Main.scala, series.sh --folge und --werte, Leitstand-Zeile Stufe): parse (description, params, stufen mit name, flow, envelope, config, werte), bind (Werte der Folge in die Werte jeder Stufe), suffixed (Dateiname je Stufe); CheckedFolge, ApprovedFolge und approveFolge in Approval.scala, TermHash.ofFolge in Canonical.scala"
   - id: core.usage
     type: interpreter
     status: implemented
@@ -476,9 +494,41 @@ interpreters:
     type: runner
     status: implemented
     source: bin/ase
-    verified: 2026-11-14
+    verified: 2026-11-17
     decided_by: ["D#60", "D#102", "D#104", "D#106", "D#110"]
-    note: "baut beim ersten Aufruf und nach Änderungen (Klassenpfad in target/ase-classpath.txt), startet dann java mit ase.commit; jeder Aufruf hält eine geteilte Sperre auf .ase-lock, Bauen, bin/ase pull und bin/ase checkout <commit> eine exklusive (D#104, D#106)"
+    note: "baut beim ersten Aufruf und nach Änderungen (Klassenpfad in target/ase-classpath.txt), startet dann java mit ase.commit; jeder Aufruf hält eine geteilte Sperre auf .ase-lock, Bauen, bin/ase pull und bin/ase checkout <commit> eine exklusive (D#104, D#106); eigene Exit-Codes 20 bis 23, Bau-Log target/ase-build.log, Rumpf als Block gegen Selbstaustausch (D#110)"
+  - id: tools.leitstandFlows
+    type: runner
+    status: implemented
+    source: tools/leitstand_flows.py
+    verified: 2026-11-17
+    note: "Flow-Dateien als Schrittlisten für den Leitstand (Sammlung flows); Stufenfolgen (*.folge.json, D#112) als Eintrag mit Zeilen Stufe und Toren; Aufruf in CLAUDE.md, Abschnitt Leitstand"
+  - id: tools.sbtCloud
+    type: runner
+    status: implemented
+    source: tools/sbt-cloud.sh
+    verified: 2026-11-17
+    note: "sbt in der Cloud-Session (L#12): sucht sbt über ASE_SBT, PATH oder das Scratchpad, löst Links im PATH auf (bwrap, O#66), Exit 1 ohne sbt"
+  - id: tools.lehrenExport
+    type: runner
+    status: implemented
+    source: tools/lehren_export.py
+    verified: 2026-11-17
+    decided_by: ["D#109"]
+    note: "Sammlung lehren des Leitstands als LEHREN.md und lehren.json für s3://ducktest-cfd-<konto>/lehren/"
+  - id: tools.preCommit
+    type: runner
+    status: implemented
+    source: .githooks/pre-commit
+    verified: 2026-11-17
+    note: "lehnt Commits mit Konfliktmarkern oder ungelösten Konflikten ab (L#7); je Klon git config core.hooksPath .githooks"
+  - id: skills.lehren
+    type: runner
+    status: implemented
+    source: .claude/skills/lehren/SKILL.md
+    verified: 2026-11-17
+    decided_by: ["D#108", "D#109"]
+    note: "Lehren am Ende jeder Sitzung: Einträge des Nutzers im Leitstand zuerst, dann eigene Abweichungen; je Lehre genau eine Folge; L# in findings.md, Spiegel im Leitstand und in S3"
   - id: runner.seriesScript
     type: runner
     status: implemented
@@ -664,6 +714,9 @@ decisions:
   - { id: "D#108", type: decision, status: decided, source: "findings.md#D#108", verified: 2026-11-15, title: "Lehren am Ende fest im Ablauf: Skill lehren (.claude/skills/lehren), L# in findings.md, je Lehre genau eine Folge, kein Hook" }
   - { id: "D#109", type: decision, status: decided, source: "findings.md#D#109", verified: 2026-11-15, title: "Lehren zentral im Leitstand (Sammlung lehren, Reiter, Formular für den Nutzer); Skill lehren beginnt mit dem Ableiten der Einträge des Nutzers" }
   - { id: "D#110", type: decision, status: decided, source: "findings.md#D#110", verified: 2026-11-15, title: "bin/ase: eigene Exit-Codes 20 bis 23, Bau-Log target/ase-build.log mit Ende bei Fehlschlag, Rumpf als Block gegen Selbstaustausch (O#67)" }
+  - { id: "D#111", type: decision, status: decided, source: "findings.md#D#111", verified: 2026-11-17, title: "Abbruch im Term: Abort(reason) beendet den Lauf mit aborted; nur in Flows, nicht im Schema fürs Modell, Prompt unverändert (promptSha gleich); Voraussetzung für O#47", tested_by: [ase.core.AbortSuite] }
+  - { id: "D#112", type: decision, status: decided, source: "findings.md#D#112", verified: 2026-11-17, title: "Stufenfolge: *.folge.json, jede Stufe mit eigener Hülle, Konfiguration und Tabelle geprüft und ausgeführt; ein Folge-Hash (TermHash.ofFolge), eine Freigabe (Approval.approveFolge); nächste Stufe nur nach done; kein Term, kein M#; Nachtrag: Summe der Folge, ase series begin --folge, series.sh --folge, Leitstand", tested_by: [ase.runner.FolgeSuite] }
+  - { id: "D#113", type: decision, status: decided, source: "findings.md#D#113", verified: 2026-12-03, title: "Tokens nach Art: TokenParts an ModelReply, Record-Log Version 5 (parts), Stats.tokenParts, summary.json fillTokens; Agy ohne Aufteilung" }
   - { id: "D#79", type: decision, status: decided, source: "findings.md#D#79", verified: 2026-10-30, title: "Umsetzung von D#77: ase series begin/end/show, ase compare, run.json aus series.sh, StartNotFixture und RunsNotAsPlanned", tested_by: [runner.SeriesSuite] }
   - { id: "D#77", type: decision, status: decided, source: "findings.md#D#77", verified: 2026-10-30, title: "Serien als Datensatz mit Schlüssel; Vergleich nur aus Comparison.of", tested_by: [runner.SeriesSuite] }
   - { id: "D#78", type: decision, status: decided, source: "findings.md#D#78", verified: 2026-10-30, title: "tighten engt Pfade nur bei verschiedenen Ausgangsständen ein (workspaceSha)", tested_by: [core.TightenSuite, runner.RunnerSuite] }
@@ -719,7 +772,7 @@ open:
   - { id: "O#44", type: open, status: resolved, source: "findings.md#O#44", verified: 2026-11-02, resolved_by: "D#88", title: "Umsetzung von D#88 mit Kontrollserie M#40 (Eval 1, 10/10); bwrap im Container von Claude Code ungeprüft" }
   - { id: "O#45", type: open, status: open, issue: 8, source: "findings.md#O#45", verified: 2026-11-03, title: "Plan hängt festes Done an eine Prüfung, die nie besteht (M#41, Eval 2: grep zählt CHANGELOG.md mit)" }
   - { id: "O#46", type: open, status: resolved, resolved_by: "D#94", issue: 9,source: "findings.md#O#46", verified: 2026-11-04, title: "Skript ohne Ausführungsbit fällt erst im Lauf auf, nicht beim Plan" }
-  - { id: "O#47", type: open, status: open, issue: 10, source: "findings.md#O#47", verified: 2026-11-04, title: "Flows zusammensetzen: Einbinden verworfen, Stufenfolge vorgeschlagen, Abbruch im Term als Voraussetzung (architecture.md)" }
+  - { id: "O#47", type: open, status: resolved, issue: 10, source: "findings.md#O#47", verified: 2026-11-17, resolved_by: "D#112", title: "Flows zusammensetzen: Stufenfolge (D#112) mit Abbruch im Term (D#111)" }
   - { id: "O#48", type: open, status: resolved, source: "findings.md#O#48", verified: 2026-11-04, resolved_by: "D#90", title: "termHash umfasste die Tabelle der impliziten Flags nicht" }
   - { id: "O#49", type: open, status: resolved, source: "findings.md#O#49", verified: 2026-11-04, resolved_by: "D#92", title: "Hash bindet die Runner-Konfiguration nicht (configSha nur in der ungeschützten Plan-Datei)" }
   - { id: "O#50", type: open, status: resolved, source: "findings.md#O#50", verified: 2026-11-05, resolved_by: "D#93", title: "Vertrauensgrenze der Runner-Konfiguration: model.endpoint, http, Umgebung und Werkzeuge der CLI-Modelle (Rest in O#52)" }
@@ -738,15 +791,10 @@ open:
   - { id: "O#63", type: open, status: open, issue: 23, source: "findings.md#O#63", verified: 2026-11-13, title: "Schwärzen vor dem Modellaufruf (Muster aus der Konfiguration), niedrig" }
   - { id: "O#64", type: open, status: resolved, issue: 24, source: "findings.md#O#64", verified: 2026-11-14, resolved_by: "D#104", title: "Sperre in bin/ase gegen Bauen und Ziehen während laufender Aufrufe" }
   - { id: "O#65", type: open, status: resolved, issue: 25, source: "findings.md#O#65", verified: 2026-11-14, resolved_by: "D#106", title: "Feste ase-Fassung unter der Sperre auschecken (bin/ase checkout)" }
-  - { id: "O#66", type: open, status: open, issue: 26, source: "findings.md#O#66", verified: 2026-11-15, title: "sbt test in der Cloud-Session: zwei Tests rot am Container (SandboxSuite TMPDIR, LocalToolsSuite Kindprozess)" }
+  - { id: "O#66", type: open, status: resolved, issue: 26, source: "findings.md#O#66", verified: 2026-11-16, title: "sbt test in der Cloud-Session: zwei Tests rot; beide Tests falsch (PID aus dem Namensraum der Sandbox, /tmp-Wege aus PATH), korrigiert", tested_by: [ase.core.LocalToolsSuite, ase.core.SandboxSuite] }
   - { id: "O#67", type: open, status: resolved, issue: 27, source: "findings.md#O#67", verified: 2026-11-15, resolved_by: "D#110", title: "bin/ase meldet Fehlschläge ununterscheidbar und verschluckt die Ausgabe von sbt" }
-  - { id: "L#1", type: lesson, status: recorded, source: "findings.md#L#1", verified: 2026-11-15, title: "Parallele Session nicht bemerkt: list_sessions zu Beginn, Nummern vorher ansagen" }
-  - { id: "L#2", type: lesson, status: recorded, source: "findings.md#L#2", verified: 2026-11-15, title: "Dokumentiert, aber nicht angewendet: Wirkung prüfen, Skripte melden Fehlschläge" }
-  - { id: "L#3", type: lesson, status: recorded, source: "findings.md#L#3", verified: 2026-11-15, title: "Eingabe von Hand ungeprüft: einrichten.sh prüft Schlüssel (angefragt)" }
-  - { id: "L#4", type: lesson, status: recorded, source: "findings.md#L#4", verified: 2026-11-15, title: "Zugang nur auf einem Rechner: Schlüssel je Ort, Notiz Zugänge" }
-  - { id: "L#5", type: lesson, status: recorded, source: "findings.md#L#5", verified: 2026-11-15, title: "Nachrichten zwischen Sessions nicht verlässlich: Inhalt in git oder Leitstand" }
-  - { id: "L#6", type: lesson, status: recorded, source: "findings.md#L#6", verified: 2026-11-15, title: "Ungeprüftes in Anfrage, doppelter Leitstand-Eintrag: Verify-before-assert auch dort" }
-  - { id: "L#7", type: lesson, status: recorded, source: "findings.md#L#7", verified: 2026-11-15, title: "Konfliktmarker committet und gepusht: .githooks/pre-commit lehnt sie ab, nach einem Merge nie in derselben Kette committen" }
+  - { id: "O#68", type: open, status: resolved, issue: 28, source: "findings.md#O#68", verified: 2026-11-17, resolved_by: "M#65", title: "Fan-out in Modellplänen: bis N = 100 vollständig (Eval 10, M#65)" }
+  - { id: "O#71", type: open, status: open, issue: 31, source: "findings.md#O#71", verified: 2026-12-03, title: "Agenten über Auktionen koordinieren (Konzept in architecture.md, O#71; in ase nichts gebaut; Versuch 1 zu b in schneist/auction agents/, b55e72c)" }
   - { id: "O#38", type: open, status: open, issue: 5, source: "findings.md#O#38", verified: 2026-10-30, title: "tighten übernimmt die description mit veralteten Zahlen (niedrig)" }
   - { id: "O#37", type: open, status: resolved, source: "findings.md#O#37", verified: 2026-10-30, title: "tighten engt Pfade auf die beobachteten Fälle ein, auch bei allgemeinem Flow", resolved_by: "D#78" }
   - { id: "O#35", type: open, status: open, issue: 4, source: "findings.md#O#35", verified: 2026-10-29, title: "Programmschritt: Teilterm von einem Programm statt vom Modell" }
@@ -754,6 +802,42 @@ open:
   - { id: "O#33", type: open, status: resolved, source: "findings.md#O#33", verified: 2026-10-30, title: "Ergebnisse in If-Zweigen für spätere Agentenschritte unsichtbar (Befund falsch; Ursache war der pathPrefix, D#69)", resolved_by: "D#69" }
   - { id: "O#32", type: open, status: open, issue: 2, source: "findings.md#O#32", verified: 2026-10-29, title: "BestOfN fragt bei mehreren guten Wegen meist den Menschen" }
 
+
+lessons:
+  # Lehren aus Abweichungen (Skill lehren, D#108); gespiegelt im Leitstand als ase:L<n> (D#109)
+  - { id: "L#1", type: lesson, status: recorded, source: "findings.md#L#1", verified: 2026-11-15, title: "Parallele Session nicht bemerkt: list_sessions zu Beginn, Nummern vorher ansagen" }
+  - { id: "L#2", type: lesson, status: recorded, source: "findings.md#L#2", verified: 2026-11-15, title: "Dokumentiert, aber nicht angewendet: Wirkung prüfen, Skripte melden Fehlschläge" }
+  - { id: "L#3", type: lesson, status: recorded, source: "findings.md#L#3", verified: 2026-11-15, title: "Eingabe von Hand ungeprüft: einrichten.sh prüft Schlüssel (angefragt)" }
+  - { id: "L#4", type: lesson, status: recorded, source: "findings.md#L#4", verified: 2026-11-15, title: "Zugang nur auf einem Rechner: Schlüssel je Ort, Notiz Zugänge" }
+  - { id: "L#5", type: lesson, status: recorded, source: "findings.md#L#5", verified: 2026-11-15, title: "Nachrichten zwischen Sessions nicht verlässlich: Inhalt in git oder Leitstand" }
+  - { id: "L#6", type: lesson, status: recorded, source: "findings.md#L#6", verified: 2026-11-15, title: "Ungeprüftes in Anfrage, doppelter Leitstand-Eintrag: Verify-before-assert auch dort" }
+  - { id: "L#7", type: lesson, status: recorded, source: "findings.md#L#7", verified: 2026-11-15, title: "Konfliktmarker committet und gepusht: .githooks/pre-commit lehnt sie ab, nach einem Merge nie in derselben Kette committen" }
+  - { id: "L#8", type: lesson, status: recorded, source: "findings.md#L#8", verified: 2026-11-16, title: "Hintergrundläufe sterben beim Neustart der Session: setsid nohup, Fertig-Datei" }
+  - { id: "L#9", type: lesson, status: recorded, source: "findings.md#L#9", verified: 2026-11-16, title: "Erinnerungen werden abgelehnt: nicht auf send_later bauen, Fertig-Datei statt Erinnerung" }
+  - { id: "L#10", type: lesson, status: recorded, source: "findings.md#L#10", verified: 2026-11-16, title: "Test grün ohne zu prüfen: Gegenprobe, die rot werden muss, für jeden Test eines Fehlverhaltens" }
+  - { id: "L#11", type: lesson, status: recorded, source: "findings.md#L#11", verified: 2026-11-17, title: "Kurze Antwort mit unerwartetem Wort zurückfragen statt auslegen (Regel in CLAUDE.md)" }
+  - { id: "L#12", type: lesson, status: recorded, source: "findings.md#L#12", verified: 2026-11-17, title: "sbt in der Cloud über tools/sbt-cloud.sh (sucht sbt, löst PATH-Links für bwrap auf)" }
+  - { id: "L#13", type: lesson, status: recorded, source: "findings.md#L#13", verified: 2026-12-03, title: "check.sh einer Eval vor der Serie an echtem und an falschem Ergebnis proben (erweitert L#10)" }
+  - { id: "L#14", type: lesson, status: recorded, source: "findings.md#L#14", verified: 2026-12-03, title: "tools/cloud-setup.sh richtet bwrap, sbt-Spiegel und sbt ein (verstärkt L#12)" }
+  - { id: "L#15", type: lesson, status: recorded, source: "findings.md#L#15", verified: 2026-12-03, title: "tools/freie-nummern.sh: nächste freie D#/O#/L#/M# über alle Zweige" }
+  - { id: "L#16", type: lesson, status: recorded, source: "findings.md#L#16", verified: 2026-12-03, title: "tools/lauf.sh: abgelöster Lauf mit Fertig-Datei, höchstens einmal je Name (ergänzt L#8)" }
+  - { id: "L#17", type: lesson, status: recorded, source: "findings.md#L#17", verified: 2026-12-04, title: "tools/zweig-stand.sh: Abstand des Zweigs zu origin/main je Repository, vor jedem neuen Schritt" }
+  - { id: "L#18", type: lesson, status: recorded, source: "findings.md#L#18", verified: 2026-12-04, title: "Browsertest wartet auf den erwarteten Zustand, nicht auf den ersten (auction f7a2404)" }
+  - { id: "L#19", type: lesson, status: recorded, source: "findings.md#L#19", verified: 2026-12-05, title: "Serienskript startet nur unter tools/lauf.sh (ASE_LAUF), auch für eine Probe" }
+  - { id: "L#20", type: lesson, status: recorded, source: "findings.md#L#20", verified: 2026-12-05, title: "Kosten einer Serie aus den Probeläufen hochrechnen und vorher nennen" }
+  - { id: "L#21", type: lesson, status: recorded, source: "findings.md#L#21", verified: 2026-12-05, title: "Gegenprobe als ein Befehl: tools/gegenprobe.sh" }
+  - { id: "L#22", type: lesson, status: recorded, source: "findings.md#L#22", verified: 2026-12-05, title: "Serienskript: ein sbt zur Zeit, Abbruch ohne Klassenpfad (auction 3bef39a)" }
+  - { id: "L#23", type: lesson, status: recorded, source: "findings.md#L#23", verified: 2026-12-06, title: "Leitstand-Zeit aus tools/leitstand-zeit.sh, nie von Hand" }
+  - { id: "L#24", type: lesson, status: recorded, source: "findings.md#L#24", verified: 2026-12-06, title: "Abgeleitete Zahlen rechnen, nicht überschlagen" }
+  - { id: "L#25", type: lesson, status: recorded, source: "findings.md#L#25", verified: 2026-12-06, title: "Gegenprobe zählt nur mit dem erwarteten Grund" }
+  - { id: "L#26", type: lesson, status: recorded, source: "findings.md#L#26", verified: 2026-12-06, title: "Versuche zu O#71 (ase nur Doku, auction nur agents/) ohne Merge-Rückfrage nach main" }
+  - { id: "L#27", type: lesson, status: recorded, source: "findings.md#L#27", verified: 2026-12-06, title: "Eine Rechnung nahm die Reihenfolge der Stufen aus sortierten Schlüsseln" }
+  - { id: "L#28", type: lesson, status: recorded, source: "findings.md#L#28", verified: 2026-12-06, title: "Nach einer Änderung nur unter agents/ die Tests des Repositories nicht laufen lassen" }
+  - { id: "L#29", type: lesson, status: recorded, source: "findings.md#L#29", verified: 2026-12-06, title: "Ein Probelauf mit Modellaufrufen ohne eigene Kostenangabe" }
+  - { id: "L#30", type: lesson, status: recorded, source: "findings.md#L#30", verified: 2026-12-06, title: "Nach einem Begriff gefragt, der in einem Zweig von ducktest stand" }
+  - { id: "L#31", type: lesson, status: recorded, source: "findings.md#L#31", verified: 2026-12-06, title: "Gewichtungsfehler erst vom Review von außen gefunden" }
+  - { id: "L#32", type: lesson, status: recorded, source: "findings.md#L#32", verified: 2026-12-06, title: "Ursache eines Rechenergebnisses als Tatsache genannt, bevor sie geprüft war" }
+  - { id: "L#33", type: lesson, status: recorded, source: "findings.md#L#33", verified: 2026-12-06, title: "Löser meldete optimal für Zuteilungen, die es nicht waren; Tests deckten die Größenordnung nicht" }
 evals:
   - id: eval.1
     type: eval
@@ -834,6 +918,15 @@ evals:
     relates_to: ["O#39", "eval.6"]
     note: "Flows ohne-abnahme.json und mit-abnahme.json, gleich bis auf verify an der Reparatur; Eval9Suite mit Skript-Modell für beide; check.sh gegen Lösung und fünf Fehllösungen geprüft; nicht im Harness. Ohne Abnahme 0/10 (M#46), mit 10/10 (M#47), offener Plan 10/10 mit Abnahme in jedem Plan (M#48)"
     measurements: ["M#46", "M#47", "M#48"]
+  - id: eval.10
+    type: eval
+    status: implemented
+    source: evals/10-fan-out/
+    verified: 2026-11-17
+    title: fan-out (ein Modellplan mit N gleichartigen WriteFile-Schritten, N = 10 bis 100; bewertet nur den Plan)
+    relates_to: ["O#68", "O#35"]
+    note: "task-<N>.md, namen.txt, envelope.json (nur WriteFile, maxSteps 110), auswerten.py (Vollständigkeit des Plans), serie.sh (n Pläne je Stufe); kein check.sh, nicht im Harness. Anlass arXiv 2608.06370. Opus 5.5: 20/20 vollständig bis N = 100 (M#65)"
+    measurements: ["M#65"]
   - id: eval.lib
     type: eval
     status: implemented
@@ -908,3 +1001,11 @@ references:
     type: reference
     source: github.com/schneist/IoTTE
     note: "Vorgängermuster: Algebra, Interpreter, Runner, Marshalling"
+  - id: ref.leitstand
+    type: reference
+    source: https://claude.ai/artifact/UNWXg1fbSdzGRgb3VueAWV
+    note: "Leitstand des Nutzers (Stränge, Flows, Entscheidungen, Läufe, Lehren, Anfragen, Verlauf); Pflichten in CLAUDE.md"
+  - id: ref.bitter-lesson-tool-calling
+    type: reference
+    source: arXiv 2608.06370 (Patel u. a., The Bitter Lesson of Tool Calling, PwC, August 2026)
+    note: "Programmatic tool calling gegen JSON-Tool-Calls an BFCL v4; Anlass für M#64 (Escape-Fehler) und O#68/M#65 (Fan-out); der Kern (freie Skripte) widerspricht der Invariante"

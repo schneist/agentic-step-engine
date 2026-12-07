@@ -230,8 +230,8 @@ private[core] final class Engine[F[_]](ports: Ports[F], config: ExecConfig, chec
                 emit(s1, Event.FillRejected(h.at, k, gate, term, reasons, toModel)).flatMap(next(_, toModel, counted))
 
               reply match
-                case ModelReply.Failed(reason, _) => reject(Gate.Answer, None, List(reason))
-                case ModelReply.Answer(text, _) =>
+                case ModelReply.Failed(reason, _, _) => reject(Gate.Answer, None, List(reason))
+                case ModelReply.Answer(text, _, _) =>
                   Submission.decode(text, env, check.nestingLimit, Origin.Model(callId)) match
                     case Left(e) => reject(Gate.Decode, None, List(Marshal(e)))
                     case Right(raw) =>
@@ -333,6 +333,15 @@ private[core] final class Engine[F[_]](ports: Ports[F], config: ExecConfig, chec
             emit(count(ctx, s0), Event.Finished(at, summary)).map(s =>
               (s.copy(last = StepResult(None, Some(summary))), Left(Stop.Finished(summary)))
             )
+      (n + 1, run)
+
+    /** Abbruch aus einem Flow (D#111): zählt als Schritt und beendet den ganzen Lauf mit Ausgang aborted. */
+    def abort(reason: String, origin: Origin): Exec[StepResult] = n =>
+      val run: Run = (ctx, s0) =>
+        val at = ctx.id(n)
+        admit(ctx, s0, at) match
+          case Some(stop) => halt(s0, stop)
+          case None       => halt(count(ctx, s0), aborted(AbortReason.Requested(at, reason)))
       (n + 1, run)
 
     def think(goal: String, envelope: Envelope, verify: Option[Verify], origin: Origin): Exec[StepResult] = hole(goal, envelope, verify, origin)

@@ -41,15 +41,15 @@ class AgySuite extends munit.FunSuite:
   test("Antwort: structured_output ist die Eingabe von submit_term; Tokens aus usage.total_tokens"):
     val submission = Json.obj("term" -> Codec.term(term, withOrigin = false))
     Agy.reply(output("SUCCESS", Some(submission))) match
-      case Right(ModelReply.Answer(text, tokens)) =>
+      case Right(ModelReply.Answer(text, tokens, _)) =>
         assertEquals(tokens, 8000L)
         assertEquals(Submission.decode(text, root, 5, Origin.Model("plan-1")).map(Fingerprint.of), Right(Fingerprint.of(term)))
       case other => fail(other.toString)
 
   test("Ohne structured_output ein Fehlversuch; ein anderer status ist kein Modellfehler"):
-    assert(Agy.reply(output("SUCCESS", None)).exists { case ModelReply.Failed(r, 8000L) => r.endsWith("submit_term."); case _ => false })
+    assert(Agy.reply(output("SUCCESS", None)).exists { case ModelReply.Failed(r, 8000L, _) => r.endsWith("submit_term."); case _ => false })
     Agy.reply(output("SUCCESS", None, response = "Ich lese\n zuerst die Datei " + "x" * 400)) match
-      case Right(ModelReply.Failed(r, _)) =>
+      case Right(ModelReply.Failed(r, _, _)) =>
         assert(r.contains("Keine Antwort im Schema") && r.contains("„Ich lese zuerst die Datei x") && r.endsWith("…“"), r)
       case other => fail(other.toString)
     Agy.reply(output("ERROR", None, "authentication failed or timed out")) match
