@@ -348,6 +348,14 @@ interpreters:
     verified: 2026-10-27
     decided_by: ["D#16"]
     note: derselbe Kern wie Execute, Ports aus dem Log
+  - id: int.resume
+    type: interpreter
+    status: implemented
+    source: core/src/main/scala/ase/core/Resume.scala#Resume.run
+    verified: 2026-12-07
+    decided_by: ["D#114"]
+    tested_by: [ase.core.ResumeSuite]
+    note: "Fortsetzen nach einer Frage: derselbe Kern wie Execute; Ports aus der Aufzeichnung bis zur offenen Frage, danach die echten; check (rein) nimmt nur Aufzeichnungen an, die an Asked ohne Antwort und End(ask) enden, zum termHash passen und das Replay bestehen; Execute.resumeLocal verbindet mit Dateisystem und Uhr"
   - id: int.engine
     type: interpreter
     status: implemented
@@ -490,6 +498,14 @@ interpreters:
     decided_by: ["D#77", "D#78", "D#79"]
     tested_by: [ase.runner.RunnerSuite, ase.runner.SeriesSuite]
     note: "Tree-Hash eines Verzeichnisses: of rein, collect am Rand; ohne .git/, Links nicht verfolgt; ase run --summary schreibt damit workspaceSha (Ausgangsstand), ase tighten engt Pfade nur bei mindestens zwei verschiedenen ein"
+  - id: runner.stand
+    type: runner
+    status: implemented
+    source: runner/src/main/scala/ase/runner/Stand.scala#Stand.check
+    verified: 2026-12-07
+    decided_by: ["D#114"]
+    tested_by: [ase.runner.ResumeRunSuite]
+    note: "Stand-Datei R.stand.json neben dem Record-Log eines Laufs, der an einer Frage endete (termHash, Schritt, Frage, workspaceSha, Zeit); ase run --answer setzt nur fort, wenn sie zu Plan, Frage und Tree-Hash des Arbeitsverzeichnisses passt; Aufzeichnung bis zur Frage danach unter R.vor-antwort-<n>; summary.json Feld resumed"
   - id: runner.launcher
     type: runner
     status: implemented
@@ -717,6 +733,7 @@ decisions:
   - { id: "D#111", type: decision, status: decided, source: "findings.md#D#111", verified: 2026-11-17, title: "Abbruch im Term: Abort(reason) beendet den Lauf mit aborted; nur in Flows, nicht im Schema fürs Modell, Prompt unverändert (promptSha gleich); Voraussetzung für O#47", tested_by: [ase.core.AbortSuite] }
   - { id: "D#112", type: decision, status: decided, source: "findings.md#D#112", verified: 2026-11-17, title: "Stufenfolge: *.folge.json, jede Stufe mit eigener Hülle, Konfiguration und Tabelle geprüft und ausgeführt; ein Folge-Hash (TermHash.ofFolge), eine Freigabe (Approval.approveFolge); nächste Stufe nur nach done; kein Term, kein M#; Nachtrag: Summe der Folge, ase series begin --folge, series.sh --folge, Leitstand", tested_by: [ase.runner.FolgeSuite] }
   - { id: "D#113", type: decision, status: decided, source: "findings.md#D#113", verified: 2026-12-03, title: "Tokens nach Art: TokenParts an ModelReply, Record-Log Version 5 (parts), Stats.tokenParts, summary.json fillTokens; Agy ohne Aufteilung" }
+  - { id: "D#114", type: decision, status: decided, source: "findings.md#D#114", verified: 2026-12-07, title: "Fortsetzen nach einer Frage: ase run --record R --answer TEXT; Resume (Aufzeichnung bis zur Frage abspielen, dann echte Ports), Stand-Datei R.stand.json mit Tree-Hash, summary.json resumed; nicht für Folgen" }
   - { id: "D#79", type: decision, status: decided, source: "findings.md#D#79", verified: 2026-10-30, title: "Umsetzung von D#77: ase series begin/end/show, ase compare, run.json aus series.sh, StartNotFixture und RunsNotAsPlanned", tested_by: [runner.SeriesSuite] }
   - { id: "D#77", type: decision, status: decided, source: "findings.md#D#77", verified: 2026-10-30, title: "Serien als Datensatz mit Schlüssel; Vergleich nur aus Comparison.of", tested_by: [runner.SeriesSuite] }
   - { id: "D#78", type: decision, status: decided, source: "findings.md#D#78", verified: 2026-10-30, title: "tighten engt Pfade nur bei verschiedenen Ausgangsständen ein (workspaceSha)", tested_by: [core.TightenSuite, runner.RunnerSuite] }
@@ -794,6 +811,7 @@ open:
   - { id: "O#66", type: open, status: resolved, issue: 26, source: "findings.md#O#66", verified: 2026-11-16, title: "sbt test in der Cloud-Session: zwei Tests rot; beide Tests falsch (PID aus dem Namensraum der Sandbox, /tmp-Wege aus PATH), korrigiert", tested_by: [ase.core.LocalToolsSuite, ase.core.SandboxSuite] }
   - { id: "O#67", type: open, status: resolved, issue: 27, source: "findings.md#O#67", verified: 2026-11-15, resolved_by: "D#110", title: "bin/ase meldet Fehlschläge ununterscheidbar und verschluckt die Ausgabe von sbt" }
   - { id: "O#68", type: open, status: resolved, issue: 28, source: "findings.md#O#68", verified: 2026-11-17, resolved_by: "M#65", title: "Fan-out in Modellplänen: bis N = 100 vollständig (Eval 10, M#65)" }
+  - { id: "O#72", type: open, status: open, issue: 82, source: "findings.md#O#72", verified: 2026-12-07, title: "Ein Lauf, der an einem Ask steht, übersteht den Neustart (gebaut als D#114 auf dem Arbeitszweig; offen: Merge nach main, Stufenfolge)" }
   - { id: "O#71", type: open, status: open, issue: 31, source: "findings.md#O#71", verified: 2026-12-03, title: "Agenten über Auktionen koordinieren (Konzept in architecture.md, O#71; in ase nichts gebaut; Versuch 1 zu b in schneist/auction agents/, b55e72c)" }
   - { id: "O#38", type: open, status: open, issue: 5, source: "findings.md#O#38", verified: 2026-10-30, title: "tighten übernimmt die description mit veralteten Zahlen (niedrig)" }
   - { id: "O#37", type: open, status: resolved, source: "findings.md#O#37", verified: 2026-10-30, title: "tighten engt Pfade auf die beobachteten Fälle ein, auch bei allgemeinem Flow", resolved_by: "D#78" }

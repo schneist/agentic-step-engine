@@ -38,7 +38,9 @@ enum Command:
       record: Option[Path],
       summary: Option[Path],
       noAsk: Boolean,
-      config: Option[Path]
+      config: Option[Path],
+      /** Antwort auf die Frage, an der der Lauf in --record endete; setzt ihn fort (D#114) */
+      answer: Option[String] = None
   )
   case Stats(paths: List[Path])
   case Tighten(flow: Path, out: Path, runs: List[Path], minCalls: Int, config: Option[Path])
@@ -64,6 +66,7 @@ object Cli:
     """ase plan --envelope E (--task T | --flow F [name=wert …]) --out P [--summary S] [--config C] [--workspace W]
       |ase plan --folge F [name=wert …] --out P [--workspace W]
       |ase run  --plan P [--envelope E] --workspace W [--approve HASH] [--record R] [--summary S] [--no-ask] [--config C]
+      |ase run  --plan P --envelope E --workspace W [--approve HASH] --record R --answer TEXT [--summary S] [--no-ask] [--config C]
       |ase stats PFAD …
       |ase tighten --flow F --out NEU [--min-calls N] [--config C] PFAD …
       |ase series begin --eval DIR [--flow F | --folge F] --commit C --status S --n N [--parallel] [--reference FP] [--config C] --out I
@@ -128,7 +131,10 @@ object Cli:
       case "run" :: rest =>
         for
           (o, flags, free) <- opts(rest, Map.empty, Set.empty, Nil)
-          _ <- known(o, "plan", "envelope", "workspace", "approve", "record", "summary", "config")
+          _ <- known(o, "plan", "envelope", "workspace", "approve", "record", "summary", "config", "answer")
+          answer = o.get("answer").map(_.trim)
+          _ <- Either.cond(answer.forall(_.nonEmpty), (), "--answer braucht einen Text")
+          _ <- Either.cond(answer.isEmpty || o.contains("record"), (), "--answer braucht --record: die Aufzeichnung des Laufs, der an der Frage endete")
           _ <- (flags - "no-ask").headOption.map(f => s"unbekannte Option --$f").toLeft(())
           _ <- free.headOption.map(a => s"unerwartetes Argument „$a“").toLeft(())
           plan <- need(o, "plan")
@@ -141,7 +147,8 @@ object Cli:
           o.get("record").map(Path.of(_)),
           o.get("summary").map(Path.of(_)),
           flags("no-ask"),
-          o.get("config").map(Path.of(_))
+          o.get("config").map(Path.of(_)),
+          answer
         )
       case "stats" :: rest =>
         rest match
@@ -533,6 +540,8 @@ object Main extends IOApp:
       root <- loadEnvelope(envelope)
       file <- orFail(PlanFile.parse(text, config.check.nestingLimit))
       checked <- recheck(file, root, config, sha, cmd.workspace)
+      // vor der Freigabe: Gehört die Antwort zu diesem Plan, dieser Frage und diesem Stand des Arbeitsverzeichnisses (D#114)?
+      resuming <- cmd.answer.traverse(resumable(cmd, checked, _))
       terminal <- IO.blocking(Terminal.stdin)
       // ohne Menschen (--no-ask, oder keine Eingabe vom Terminal) keine Wirkung nach außen ohne Ask davor (D#103)
       open = if cmd.noAsk || !terminal then Effects.unguarded(checked.term, config.check) else Nil
@@ -541,9 +550,40 @@ object Main extends IOApp:
         else
           approve(checked, cmd.approve, terminal, IO.readLine).flatMap {
             case None    => IO.println("nicht freigegeben").as(ExitCode(4))
-            case Some(a) => runApproved(a, file, cmd, config)
+            case Some(a) => runApproved(a, file, cmd, config, resuming)
           }
     yield code
+
+  /** Eine Aufzeichnung, die an einer Frage steht, mit der Antwort dazu (D#114). */
+  private final case class Resuming(record: Path, recorded: Vector[Event], pending: Resume.Pending, answer: String, stand: Stand)
+
+  /** Liest Aufzeichnung und Stand-Datei und zeigt vor der Freigabe, was fortgesetzt wird. Lehnt ab, wenn die
+    * Aufzeichnung nicht an einer Frage endet, zu einem anderen Plan gehört oder das Arbeitsverzeichnis sich seit der
+    * Frage geändert hat. Die volle Prüfung gegen den freigegebenen Term (Replay) folgt nach der Freigabe.
+    */
+  private def resumable(cmd: Command.Run, checked: CheckedTerm, answer: String): IO[Resuming] =
+    for
+      record <- orFail(cmd.record.toRight("--answer braucht --record"))
+      recorded <- read(record).flatMap(t => orFail(RecordLog.parse(t).leftMap(e => s"$record: ${e.message}")))
+      refuse = (reason: String) => s"nicht fortgesetzt: $reason"
+      pending <- orFail(Resume.pending(recorded).leftMap(e => refuse(Stand.refusal(e))))
+      _ <- orFail(recorded.headOption match
+        case Some(Event.Start(h, _, _)) if h == checked.termHash => Right(())
+        case Some(Event.Start(h, _, _)) => Left(refuse(Stand.refusal(Resume.ResumeError.Record(Replay.ReplayError.HashMismatch(h, checked.termHash)))))
+        case _                          => Left(refuse(Stand.refusal(Resume.ResumeError.Record(Replay.ReplayError.NoStart)))))
+      standFile = Stand.path(record)
+      stand <- IO.blocking(Files.exists(standFile)).flatMap {
+        case false => IO.raiseError(Failure(refuse(s"die Stand-Datei $standFile fehlt; ohne sie ist nicht prüfbar, ob das Arbeitsverzeichnis noch der Stand der Frage ist")))
+        case true  => read(standFile).flatMap(t => orFail(Stand.parse(t).leftMap(e => refuse(s"$standFile: $e"))))
+      }
+      tree <- TreeHash.collect(cmd.workspace)
+      _ <- orFail(Stand.check(stand, checked.termHash, pending, tree).leftMap(refuse))
+      _ <- IO.println(
+        s"\nFortsetzung (D#114): Der Lauf in $record endete am ${stand.time} an Schritt ${pending.at.show} mit der Frage „${pending.question}“.\n" +
+          s"  Antwort: „$answer“\n" +
+          s"  Die ${recorded.size - 2} Einträge davor kommen aus der Aufzeichnung; kein Schritt davor läuft noch einmal. Das Arbeitsverzeichnis ist unverändert."
+      )
+    yield Resuming(record, recorded, pending, answer, stand)
 
   /** Was ase run vor der Freigabe mit einer Plan-Datei tut: dieselbe Konfiguration, die Hülle des Runners nur
     * abgeschwächt, die Tabelle impliziter Flags passend, DryRun neu, Explain, Skripte im Arbeitsverzeichnis (D#11).
@@ -648,6 +688,7 @@ object Main extends IOApp:
   private def executeFolge(cmd: Command.Run, text: String): IO[ExitCode] =
     for
       _ <- orFail(Either.cond(cmd.envelope.isEmpty && cmd.config.isEmpty, (), "Bei einer Folge stehen Hülle und Konfiguration je Stufe in der Plan-Datei; --envelope und --config entfallen"))
+      _ <- orFail(Either.cond(cmd.answer.isEmpty, (), "--answer setzt nur einen einzelnen Plan fort, keine Folge (D#114)"))
       plan <- orFail(FolgePlanFile.parse(text))
       stages <- plan.stufen.traverse { s =>
         for
@@ -722,7 +763,7 @@ object Main extends IOApp:
   private def provenanceOf(config: RunnerConfig, way: Option[Provenance.Way]): IO[Provenance] =
     IO.delay(sys.props.get("ase.commit")).map(c => Provenance(Provenance.promptSha(config.check), Provenance.aseCommit(c), way))
 
-  private def runApproved(approved: ApprovedTerm, file: PlanFile, cmd: Command.Run, config: RunnerConfig): IO[ExitCode] =
+  private def runApproved(approved: ApprovedTerm, file: PlanFile, cmd: Command.Run, config: RunnerConfig, resuming: Option[Resuming] = None): IO[ExitCode] =
     val record = cmd.record.getOrElse(Path.of("record", LocalDateTime.now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH-mm-ss")) + ".log"))
     for
       forbidden <- modelRoots(cmd.config, Some(cmd.workspace))
@@ -733,10 +774,31 @@ object Main extends IOApp:
       // ohne Sandbox die erste Zeile des Laufs (D#88)
       _ <- IO.whenA(config.exec.sandbox == Sandbox.Off)(IO.println(s"sandbox   ${Sandbox.describe(Sandbox.Off)}"))
       _ <- IO.println(s"approved  ${approved.termHash.short}  → $record\n")
+      // Fortsetzung (D#114): erst die volle Prüfung gegen den freigegebenen Term, dann wandert die Aufzeichnung bis zur
+      // Frage unter einen anderen Namen; die neue, vollständige entsteht unter dem alten. Bricht die Fortsetzung ab,
+      // endet die neue nicht an einer Frage und wird nicht noch einmal fortgesetzt.
+      resumed <- resuming.traverse { r =>
+        for
+          _ <- orFail(Resume.check(approved, r.recorded, config.exec).leftMap(e => s"nicht fortgesetzt: ${Stand.refusal(e)}"))
+          at <- IO.realTimeInstant.map(_.truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString)
+          kept <- IO.blocking {
+            val to = Iterator.from(1).map(Stand.kept(r.record, _)).find(p => !Files.exists(p)).get
+            Files.move(r.record, to, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            Files.move(Stand.path(r.record), Stand.path(to), java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            to
+          }
+          _ <- IO.println(s"fortgesetzt  $at  Schritt ${r.pending.at.show}, Antwort „${r.answer}“; Aufzeichnung bis zur Frage: $kept\n")
+        yield (r, at, kept)
+      }
       // Ausgangsstand für ase tighten (D#78); nur mit --summary, und ein Fehler beim Lesen lässt das Feld weg
       start <- cmd.summary.flatTraverse(_ => TreeHash.collect(cmd.workspace).attempt.map(_.toOption))
       started <- IO.monotonic
-      result <- Execute.local[IO](approved, cmd.workspace, model, ask, config.exec, Some(record)).flatMap(e => orFail(e.leftMap(_.message)))
+      result <- resumed match
+        case None => Execute.local[IO](approved, cmd.workspace, model, ask, config.exec, Some(record)).flatMap(e => orFail(e.leftMap(_.message)))
+        case Some((r, _, _)) =>
+          Execute
+            .resumeLocal[IO](approved, cmd.workspace, model, ask, config.exec, Some(record), r.recorded, r.answer)
+            .flatMap(e => orFail(e.leftMap(_.message).flatMap(_.leftMap(x => s"Fortsetzung abgebrochen: ${Stand.refusal(x)}"))))
       ended <- IO.monotonic
       checked = approved.checked
       shown = (cmd: String, args: List[String]) => Implicits.stripArgs(cmd, args, checked.implicits, checked.config.argPolicies)
@@ -744,8 +806,16 @@ object Main extends IOApp:
       seconds = (ended - started).toMillis / 1000.0
       provenance <- provenanceOf(config, Some(if cmd.approve.isDefined then Provenance.Way.Flag else Provenance.Way.Terminal))
       _ <- cmd.summary.traverse_(p =>
-        IO.blocking(Files.writeString(p, Summary.of(file, approved, result, seconds, record.toAbsolutePath.normalize.toString, start, Some(provenance)).spaces2 + "\n", UTF_8))
+        IO.blocking(Files.writeString(p, Summary.of(file, approved, result, seconds, record.toAbsolutePath.normalize.toString, start, Some(provenance), resumed.map((r, at, kept) => Summary.Resumed(at, r.pending.at.show, r.pending.question, r.answer, r.recorded.size - 2, kept.toAbsolutePath.normalize.toString))).spaces2 + "\n", UTF_8))
       )
+      // endet der Lauf an einer Frage, hält die Stand-Datei fest, wozu eine spätere Antwort gehört (D#114); nach
+      // summary.json, die im Arbeitsverzeichnis liegen darf und sonst den Tree-Hash änderte
+      _ <- result.events.takeRight(2) match
+        case Vector(Event.Asked(askedAt, q, None), Event.End(Outcome.Ask(_), _)) =>
+          (TreeHash.collect(cmd.workspace), IO.realTimeInstant.map(_.truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString)).flatMapN { (tree, now) =>
+            IO.blocking(Files.writeString(Stand.path(record), Stand(approved.termHash.hex, askedAt.show, q, tree, now).json.spaces2 + "\n", UTF_8)).void
+          }
+        case _ => IO.unit
     yield result.outcome match
       case Outcome.Done       => ExitCode.Success
       case Outcome.Ask(_)     => ExitCode(2)
@@ -783,6 +853,19 @@ object AskContext:
   * aseCommit und approval seit D#102 (Provenance).
   */
 object Summary:
+  /** Eine Fortsetzung nach einer Frage (D#114): wann, an welchem Schritt, mit welcher Antwort; replayed: Einträge aus
+    * der Aufzeichnung; from: die Aufzeichnung bis zur Frage. seconds zählt dann nur die Fortsetzung.
+    */
+  final case class Resumed(time: String, at: String, question: String, answer: String, replayed: Int, from: String):
+    def json: Json = Json.obj(
+      "time" -> Json.fromString(time),
+      "at" -> Json.fromString(at),
+      "question" -> Json.fromString(question),
+      "answer" -> Json.fromString(answer),
+      "replayed" -> Json.fromInt(replayed),
+      "from" -> Json.fromString(from)
+    )
+
   def of(
       file: PlanFile,
       approved: ApprovedTerm,
@@ -790,7 +873,8 @@ object Summary:
       seconds: Double,
       record: String,
       workspaceSha: Option[String] = None,
-      provenance: Option[Provenance] = None
+      provenance: Option[Provenance] = None,
+      resumed: Option[Resumed] = None
   ): Json =
     val s = result.stats
     Json.obj(
@@ -800,6 +884,7 @@ object Summary:
       "workspaceSha" -> workspaceSha.fold(Json.Null)(Json.fromString),
       "seconds" -> Json.fromDoubleOrNull(seconds),
       "record" -> Json.fromString(record),
+      "resumed" -> resumed.fold(Json.Null)(_.json),
       "termHash" -> Json.fromString(approved.termHash.hex),
       "planFingerprint" -> Json.fromString(Fingerprint.of(file.term).hex),
       "steps" -> Json.fromLong(s.steps),

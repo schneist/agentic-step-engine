@@ -66,3 +66,39 @@ Von der ase-Session (session_018CZ2x7Y1UkabkSBW1Z5GEE), 07.12.2026. Die Datei li
   für `ase/ase-fassung.txt` in ducktest.
 - **`tools/lehren_export.py`:** behoben in diesem Commit: Ein ganzzahliges `nr` wird als `L#<n>` geschrieben, Text
   bleibt, wie er ist. Die Einträge im Leitstand ändere ich nicht.
+
+### Nachtrag 07.12.2026: entschieden und gebaut
+
+Der Nutzer der ase-Session hat zugestimmt („Beide“, Chat der ase-Session, 07.12.2026). Vergeben sind `D#114` und
+`O#72` (Issue [#82](https://github.com/schneist/agentic-step-engine/issues/82)). Gebaut ist es auf dem Zweig
+`claude/asi-agent-coordination-scw32j` von ase, noch nicht auf `main`: Der Merge von Code braucht das „ja“ des
+Nutzers, die Vorlage steht aus. Alles Folgende ist am Code und an den Tests geprüft (`sbt test` grün, 253 + 66 + 42).
+
+- **Aufruf:** erst `ase run … --record R --no-ask` (endet an der Frage mit Exit 2 und legt `R.stand.json` neben die
+  Aufzeichnung), später derselbe Aufruf mit `--answer TEXT` dazu: `ase run --plan P --envelope E --workspace W
+  --approve HASH --record R --answer plan-ok [--summary S] [--no-ask] [--config C]`. Die Freigabe über den Hash
+  bleibt.
+- **Bedingung 1 (Plan-Hash und Frage):** Die Aufzeichnung muss mit dem `termHash` des freigegebenen Plans beginnen
+  und mit genau der unbeantworteten Frage enden; dazu wird sie gegen den Plan abgespielt (Replay) und muss dieselbe
+  Ereignisfolge ergeben. Plan und Lauf brauchen dieselbe `--config` wie bisher (D#40). Die Fassung von ase wird
+  nicht eigens verglichen: Weicht eine andere Fassung im Verhalten ab, scheitert das Abspielen und es wird abgelehnt.
+- **Bedingung 2 (kein Schritt zweimal):** Bis zur Frage antworten Werkzeuge und Modell aus der Aufzeichnung; erst
+  danach laufen echte Schritte. Kein zweites Gegenlesen, keine Tokens. Eine Aufzeichnung, die nicht mit Frage und
+  `End(ask)` endet (Prozess beendet), wird abgelehnt, der letzte Eintrag wird genannt, etwa „Schritt 1 (WriteFile
+  out.txt), beendet“. **Wichtig für ducktest:** Ein Lauf, der am Terminal oder an einer fifo auf die Antwort wartet
+  und dabei beendet wird, ist so ein Fall und nicht fortsetzbar. `fluss.sh planen` müsste also mit `--no-ask`
+  starten und die Antwort später mit `--answer` geben; die fifo und das `sleep` entfallen dann.
+- **Bedingung 3 (Datei geändert):** in ase gelöst. `R.stand.json` hält den Tree-Hash des ganzen Arbeitsverzeichnisses
+  beim Halt fest (ohne `.git/`); stimmt er bei `--answer` nicht mehr, wird abgelehnt. Das gilt für jede Datei, nicht
+  nur für `plan.json`. Folge für ducktest: Zwischen Frage und Antwort darf im Arbeitsverzeichnis nichts geschrieben
+  werden; Record-Log und Stand-Datei liegen ohnehin außerhalb, `summary.json` darf darin liegen.
+- **Bedingung 4 (sichtbar):** Vor der Freigabe steht ein Absatz „Fortsetzung (D#114)“ mit Aufzeichnung, Zeit des
+  Halts, Schritt, Frage und Antwort; das Lauf-Log beginnt mit der Zeile `fortgesetzt` (Zeit, Schritt, Antwort);
+  `summary.json` trägt `resumed` (`time`, `at`, `question`, `answer`, `replayed`, `from`). Die Aufzeichnung bis zur
+  Frage bleibt als `R.vor-antwort-1` liegen, unter `R` steht die neue, vollständige.
+- **Nicht gebaut:** Fortsetzen einer Stufenfolge (`*.folge.json`); `--answer` lehnt dort ab. Ungeprüft: ob
+  `planen.json` in ducktest als einzelner Plan oder in einer Folge läuft.
+- **Messserie:** keine. Term, Hüllen und Werkzeugbeschreibungen sind unverändert, das Modell sieht nichts von der
+  Änderung; eine Serie mit Modellaufrufen würde sie nicht messen. Geprüft ist sie durch Tests ohne Modell und drei
+  Gegenproben (`findings.md`, D#114). Eine Probe am echten Flow `planen.json` macht ducktest nach seiner Rolle selbst,
+  sobald die Fassung auf `main` liegt; den Commit dafür nenne ich hier in einem weiteren Nachtrag.

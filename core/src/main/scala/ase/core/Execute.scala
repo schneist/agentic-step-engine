@@ -68,16 +68,35 @@ object Execute:
       config: ExecConfig,
       record: Option[Path]
   ): F[Either[ExecuteError, RunResult]] =
+    withLocal(approved, workspace, config, record)((tools, clock, recorder) => run(approved, Ports(tools, model, ask, clock, recorder), config))
+
+  /** Fortsetzung eines Laufs, der an einer Frage endete (D#114, Resume). recorded: seine Aufzeichnung; record: die
+    * Datei für die neue, vollständige Aufzeichnung. Das Zeitlimit zählt ab der Fortsetzung.
+    */
+  def resumeLocal[F[_]: Sync](
+      approved: ApprovedTerm,
+      workspace: Path,
+      model: FillModel[F],
+      ask: AskHandler[F],
+      config: ExecConfig,
+      record: Option[Path],
+      recorded: Vector[Event],
+      answer: String
+  ): F[Either[ExecuteError, Either[Resume.ResumeError, RunResult]]] =
+    withLocal(approved, workspace, config, record)((tools, clock, recorder) =>
+      Resume.run(approved, recorded, answer, Ports(tools, model, ask, clock, recorder), config)
+    )
+
+  private def withLocal[F[_]: Sync, A](approved: ApprovedTerm, workspace: Path, config: ExecConfig, record: Option[Path])(
+      use: (Tools[F], Clock[F], Recorder[F]) => F[A]
+  ): F[Either[ExecuteError, A]] =
     LocalTools.open[F](workspace, config, checkConfig(approved)).flatMap {
       case Left(e) => Sync[F].pure(Left(e))
       case Right(tools) =>
         Sync[F].blocking(outsideWorkspace(workspace, record)).flatMap(_.flatTraverse(_ => openRecorder[F](record))).flatMap {
           case Left(e) => Sync[F].pure(Left(e))
           case Right((recorder, close)) =>
-            deadline[F](config.maxDuration)
-              .flatMap(clock => run(approved, Ports(tools, model, ask, clock, recorder), config))
-              .guarantee(close)
-              .map(Right(_))
+            deadline[F](config.maxDuration).flatMap(clock => use(tools, clock, recorder)).guarantee(close).map(Right(_))
         }
     }
 
