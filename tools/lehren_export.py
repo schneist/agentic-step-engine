@@ -39,7 +39,9 @@ def main():
         zeilen += [f"## {TITEL.get(st, st or 'ohne Status')} ({len(teil)})", ""]
         for d in teil:
             quelle = "von dir" if d.get("quelle") == "nutzer" else d.get("quelle", "?")
-            kopf = f"- **{(d.get('nr', '') + ' ').lstrip()}{d.get('titel', '')}** ({quelle}, {d.get('zeit', '')[:10]})"
+            nr = d.get('nr', '')
+            nr = f"L#{nr}" if isinstance(nr, int) and not isinstance(nr, bool) else str(nr)   # ase schreibt Zahlen, ducktest "L#17"
+            kopf = f"- **{(nr + ' ').lstrip()}{d.get('titel', '')}** ({quelle}, {d.get('zeit', '')[:10]})"
             zeilen.append(kopf)
             for feld in ("anlass", "ursache", "folge", "abgeleitet_in"):
                 if d.get(feld):
