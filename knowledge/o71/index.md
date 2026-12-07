@@ -15,6 +15,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Mechanismen im Vergleich](mechanismen.md)
 - [Effekte beim Model Serving](model-serving.md)
 - [Verwandte Arbeiten](literatur.md)
+- [Literatur für das Ziel JAAMAS: Sprachmodelle als Bieter, Märkte für Rechenzeit, Börsen und Fehlbetrag](literatur-jaamas.md) (Bericht einer Suche vom 7.12.; nur arXiv lesbar, Kennzeichnung je Eintrag)
 - [Harness gegen ein Modell, das den Ablauf selbst macht](harness-gegen-modell.md)
 - [Auswahl der Workflows und Aufgaben](workflow-auswahl.md)
 - [Theorie-Teil (Skizze)](theorie.md)
