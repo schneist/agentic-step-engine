@@ -106,3 +106,39 @@ Das ist kein Mangel der Regel, sondern der bekannte Befund, dass Grenzkostenprei
 **Gegenbeispiel B5 (Anbieterseite: Zahlung zum Gebot ohne Ruhepunkt).** Zwei Anbieter ohne Kosten, jeder kann zwei Berichte liefern; drei Aufträge über je einen Bericht, je 10 wert. Jeder Anbieter nennt einen ganzzahligen Preis von 1 bis 10 und erhält ihn je Bericht; der billigere liefert zwei, der andere den dritten. Keines der 100 Preispaare ist ein Ruhepunkt, bei jeder von drei Regeln für gleiche Preise (`agents/theorie/ruhepunkt.py` in auction, vollständig aufgezählt; die Zahlungen stimmen für ungleiche Preise mit der Räumung überein). Von Hand: Fordert der andere p > 6, lohnt es, ihn um 1 zu unterbieten (2(p − 1) > 10); fordert er 5 oder weniger, lohnt der Sprung zurück auf 10 für den einen Auftrag, den er nicht schafft (10 ≥ 2(p − 1)); danach unterbietet er wieder. Das ist der Kreislauf von Edgeworth für Verkäufer mit begrenzter Kapazität (aus dem Gedächtnis, Quelle nicht gelesen), hier in den Begriffen der Börse. Er braucht weder Stufen noch Wartekosten; Versuch 25 zeigt dasselbe Verhalten auf gemessenen Runden mit Stufen.
 
 Was fehlt: ein Satz für die Anbieterseite (unter welcher Regel bieten Anbieter wahr, und was kostet das die Börse; Versuch 14 hatte für eine Seite das 2,5- bis 5,6-Fache); eine Schranke für den Fehlbetrag in B4; B1 bei unsicherer Dauer in der Börse.
+
+## Räumperiode: wann Bündeln lohnt (Satz P, 2026-12-07)
+
+Anlass: Versuch 34 zeigt, dass die Periode der Räumung zwischen Warten und Bündeln wählt. Modell, bewusst klein: Aufträge einer Klasse kommen bei einem Anbieter in gleichem Abstand a (Minuten) an. Eine Sitzung mit n Aufträgen kostet n mal den Listenpreis minus (n − 1)·F; F ist der Fixanteil einer Sitzung, die gemessene Gerade aus Versuch 31. Jeder Auftrag kostet w je Minute Warten. Die Börse räumt, wenn der n-te Auftrag da ist; verglichen wird mit sofortiger Bedienung zum Listenpreis.
+
+**Satz P1.** Ein Bündel aus n Aufträgen gewinnt gegenüber sofortiger Bedienung G(n) = (n − 1)·F − w·a·n(n − 1)/2. Für n ≥ 2 ist das genau dann positiv, wenn w·a·n < 2F.
+
+Beweis. Gespart wird der Fixanteil für jeden Auftrag nach dem ersten, (n − 1)·F. Die Aufträge warten (n − 1)a, …, a, 0 Minuten, zusammen a·n(n − 1)/2. Also G(n) = (n − 1)(F − w·a·n/2). ∎
+
+**Folgerung P2.** Bündeln lohnt überhaupt genau dann, wenn w·a < F: wenn der Fixanteil einer Sitzung größer ist als die Wartekosten eines Auftrags über einen Ankunftsabstand.
+
+**Satz P3 (beste Größe je Zeit).** Der Gewinn je Minute ist G(n)/(n·a). Er steigt von n auf n + 1 genau dann, wenn w·a·n(n + 1) < 2F. Die beste Bündelgröße ist also das kleinste n mit w·a·n(n + 1) ≥ 2F, ungefähr n* = √(2F/(w·a)), die beste Periode T* = n*·a ≈ √(2F·a/w).
+
+Beweis. G(n + 1)·n − G(n)·(n + 1) = F − w·a·n(n + 1)/2 (ausmultiplizieren); das Vorzeichen entscheidet, welcher der beiden Quotienten größer ist. ∎
+
+Einordnung: P3 ist die Formel der klassischen Losgröße (Fixkosten je Los gegen Lagerkosten), hier mit dem Fixanteil der Sitzung als Fixkosten und den Wartekosten als Lagerkosten; neu ist nicht die Rechnung, sondern dass der Fixanteil gemessen ist und die Periode einer Börse damit eine Größe bekommt. Ob das für Sitzungen von Agenten schon so geschrieben wurde, ist nicht geprüft.
+
+Geprüft: P1 bis P3 und die Summe der Wartezeiten stehen in [lean/Periode.lean](lean/Periode.lean) und werden von Lean 4.36.0 angenommen. `agents/theorie/periode.py` in auction rechnet 200 Fälle (2 Anbieter, 4 Klassen der Tabelle aus Versuch 29, w = 1 bis 100 Cent je Minute, a = 1 bis 60 Minuten, n = 1 bis 40): Der Gewinn, direkt gezählt mit dem Preis, den das Gebot in LESS verlangt, stimmt in jedem Fall mit der Formel, das Vorzeichen mit P1 und die durch Ausprobieren beste Größe mit P3. Gegenproben rot (Regel mit n² statt n(n + 1): 68 Abweichungen; Schwelle F statt 2F: 603).
+
+Zu Versuch 34, nur die Richtung: Mit den Fixanteilen der Tabelle (11 bis 1 962 Cent) lohnt das Bündeln zweier Aufträge der kleinen Klassen k1 und k2 nur bei Abständen unter etwa 0,4 bis 5 Minuten, der großen k3 und k4 bis 6 bis 196 Minuten (F/w mit mittleren Wartekosten 28,8 und 10 Cent je Minute). Das passt dazu, dass die Börse in Versuch 34 bei 6 Aufträgen in 5 Minuten vorn liegt und bei denselben über eine Stunde nicht. Nicht geprüft ist die Größe: In Versuch 34 warten bei einer Periode auch die Aufträge, für die es nichts zu bündeln gibt, es gibt vier Klassen, zwei Stufen und knappe Plätze; der Satz deckt eine Klasse bei einem Anbieter in gleichmäßigem Strom.
+
+## Fehlbetrag als untere Schranke (Satz U, 2026-12-07)
+
+Frage: Lässt sich der Fehlbetrag aus B4 durch eine klügere Zahlungsregel vermeiden, ohne etwas aufzugeben?
+
+**Satz U.** Betrachte Regeln für die Auftraggeber, die (i) die beste Zuteilung wählen, (ii) wahre Meldungen für jeden zur besten Antwort machen, was die anderen auch melden, und (iii) niemanden schlechter stellen als ohne Teilnahme, auch den nicht, dem kein Auftrag etwas wert ist. Unter allen diesen Regeln nimmt die Zahlung nach Verdrängung von jedem Auftraggeber am meisten ein. Zahlt die Börse den Anbietern ihre Gebotspreise, ist ihr Fehlbetrag unter der Zahlung nach Verdrängung also der kleinste, den eine solche Regel haben kann.
+
+Beweis in zwei Schritten. (a) Jede Regel mit (i) und (ii) ist eine Groves-Regel: p_b = h_b − (W(x*) − v_b(x*)), wobei h_b nicht von der Meldung von b abhängt. Das ist der Satz von Green und Laffont (1977) und Holmström (1979); er verlangt, dass die Menge der möglichen Meldungen zusammenhängt, was hier gilt (Werte und Wartekosten ab 0, eine konvexe Menge). **Dieser Schritt ist aus der Literatur übernommen und an der Quelle nicht nachgelesen.** (b) Meldet b, dass ihm kein Auftrag etwas wert ist, wählt die Räumung eine für die anderen beste Zuteilung, sein Wert ist 0 und er zahlt h_b − W_−b. Nach (iii) ist das höchstens 0, also h_b ≤ W_−b. Die Zahlung nach Verdrängung ist die Groves-Regel mit h_b = W_−b, der größten erlaubten Wahl; ihre Zahlungen sind bei jeder Meldung mindestens so groß wie die jeder anderen solchen Regel, ihre Summe auch. ∎
+
+Was daraus folgt: Die Fehlbeträge der Versuche 28 bis 34 (bis 19,1 % der Anbieterzahlungen in Versuch 32 mit Plätzen) sind keine Schwäche der gewählten Regel, sondern der Preis der drei Eigenschaften bei fallenden Stückkosten. Wer keinen Zuschuss will, muss eine davon aufgeben: `pivot-covered` gibt (ii) zum Teil auf (Versuch 28), `pay-as-bid` gibt (ii) ganz auf. Im Handbeispiel von B4 fehlen jeder solchen Regel mindestens 120.
+
+Einordnung: Schritt (b) ist für Auktionen mit einer Seite bekannt (die Zahlung nach Verdrängung als einnahmenstärkste Groves-Regel bei freiwilliger Teilnahme; Krishna und Perry 1998, nicht nachgelesen). Hier ist es auf die Auftraggeberseite der Börse mit festen Anbietergeboten angewandt. Neu wäre daran höchstens die Verbindung mit dem gemessenen Skaleneffekt, nicht der Satz.
+
+Geprüft: Schritt (b) und die Summe stehen in [lean/Fehlbetrag.lean](lean/Fehlbetrag.lean) (U1 bis U3) und werden von Lean 4.36.0 angenommen; Gegenprobe rot (mit „Wert ≥ 0“ statt „Wert = 0“ für die leere Meldung scheitert U1). Dass die leere Meldung im Code W_−b ergibt und 0 zahlt, ist B2 (Test in auction). Schritt (a) ist nicht formalisiert.
+
+Grenzen: Der Satz gilt für die Auftraggeber bei festen, wahren Geboten der Anbieter; er sagt nichts über Regeln, die nur im Mittel (über die Typen) wahr gemeldet werden oder nur im Mittel freiwillige Teilnahme sichern; dort kann der Zuschuss kleiner sein. Eine obere Schranke für den Fehlbetrag (etwa als Vielfaches des gewährten Rabatts) fehlt weiter.

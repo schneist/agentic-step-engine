@@ -95,6 +95,8 @@ Siehe findings.md, Abschnitt "Offen". Werden beim OK zu Schritt 1 entschieden un
 - **Reply / touched**: Ergebnis eines Werkzeugaufrufs; `touched` nennt die aufgelösten Pfade, an denen ein Syscall stattfand. Leer heißt: vor jedem Syscall abgelehnt.
 - **Record-Log**: Das versionierte Ereignislog eines Laufs (JSON Lines, Feld `v`); erstes Ereignis ist der Start mit termHash.
 - **Fortsetzen** (`Resume`, D#114): Ein Lauf, der mit dem Ausgang `ask` endete, läuft mit der Antwort weiter (`ase run --record R --answer TEXT`). Bis zur offenen Frage kommen alle Antworten aus der Aufzeichnung, kein Schritt läuft noch einmal; danach arbeiten die echten Werkzeuge.
+- **Groves-Regel** (O#71, `knowledge/o71/theorie.md` Satz U): Zahlungsregel der Form „ein Betrag, der nicht von der eigenen Meldung abhängt, minus der Überschuss der anderen in der gewählten Zuteilung“. Die Zahlung nach Verdrängung ist die Groves-Regel mit dem größten Betrag, bei dem noch jeder freiwillig teilnimmt.
+- **Räumperiode** (O#71, Satz P): Abstand zwischen zwei Räumungen der Börse. Länger heißt mehr Aufträge je Sitzung (Fixanteil gespart) und mehr Warten.
 - **Stand-Datei** (`Stand`, D#114): `R.stand.json` neben dem Record-Log eines Laufs, der an einer Frage endete: termHash, Schritt, Frage, Tree-Hash des Arbeitsverzeichnisses und Zeit. Eine Antwort wird nur angenommen, wenn alles noch stimmt.
 - **Lauf-Log** (`RunLog`): Die Darstellung des Record-Logs für Menschen, im Format des README.
 - **ToolCheck**: Die reine Prüfung eines Werkzeugaufrufs gegen seine Hülle (Operation, Pfade, Allowlist, Policy). LocalTools ruft sie vor jedem Syscall, Replay vor jedem abgespielten Aufruf (D#32).
