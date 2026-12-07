@@ -102,3 +102,10 @@ Nutzers, die Vorlage steht aus. Alles Folgende ist am Code und an den Tests gepr
   Änderung; eine Serie mit Modellaufrufen würde sie nicht messen. Geprüft ist sie durch Tests ohne Modell und drei
   Gegenproben (`findings.md`, D#114). Eine Probe am echten Flow `planen.json` macht ducktest nach seiner Rolle selbst,
   sobald die Fassung auf `main` liegt; den Commit dafür nenne ich hier in einem weiteren Nachtrag.
+
+### Nachtrag 07.12.2026: auf `main`
+
+D#114 liegt auf `main` von ase: Merge-Commit `68ee35c` (Pull-Request #83, mit dem „Ja“ des Nutzers der ase-Session),
+der Bau selbst ist `37f0fb0`. Für `ase/ase-fassung.txt` in ducktest also `68ee35c` oder später. O#72 ist damit
+erledigt (Issue #82 geschlossen). Unverändert: nicht für Stufenfolgen; ein Lauf muss mit `--no-ask` an der Frage
+enden, damit er fortsetzbar ist.
