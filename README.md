@@ -247,6 +247,7 @@ Pfade gelten relativ zur Folge. `ase plan --folge F zone=… --out P` prüft jed
 ase plan --envelope E (--task T | --flow F [name=wert …]) --out P [--summary S] [--config C] [--workspace W]
 ase plan --folge F [name=wert …] --out P [--workspace W]
 ase run  --plan P [--envelope E] --workspace W [--approve HASH] [--record R] [--summary S] [--no-ask] [--config C]
+ase run  --plan P --envelope E --workspace W [--approve HASH] --record R --answer TEXT [--summary S] [--no-ask] [--config C]
 ase stats PFAD …
 ase tighten --flow F --out NEU [--min-calls N] [--config C] PFAD …
 ase series begin --eval DIR [--flow F | --folge F] --commit C --status S --n N [--parallel] [--reference FP] [--config C] --out I
@@ -257,6 +258,7 @@ ase compare BASIS KANDIDAT
 
 - `--approve` nimmt die 64 Hex-Zeichen der Zeile `hash` und gibt ohne Rückfrage frei. Ohne Terminal immer damit aufrufen: Ohne `--approve` fragt `ase run` nur, wenn die Eingabe ein Terminal ist, und gibt sonst nicht frei (Exit 4); ein durchgereichtes `y` zählt nicht (D#95).
 - `--no-ask` beantwortet `Ask`-Fragen nicht; der Lauf endet dann mit `ask`.
+- `--answer TEXT` setzt einen Lauf fort, der an einer Frage endete (Exit 2), mit dieser Antwort; `--record` nennt seine Aufzeichnung. Kein Schritt vor der Frage läuft noch einmal, auch kein Modellaufruf: Bis zur Frage kommen die Antworten aus der Aufzeichnung. Freigegeben wird wie sonst über den Hash. `ase run` lehnt ab, wenn die Aufzeichnung zu einem anderen Plan gehört, nicht an einer unbeantworteten Frage endet (etwa weil der Prozess beendet wurde; der letzte Eintrag wird genannt) oder das Arbeitsverzeichnis seit der Frage geändert wurde (Tree-Hash in `R.stand.json`, die der erste Lauf neben die Aufzeichnung legt). Die Aufzeichnung bis zur Frage bleibt als `R.vor-antwort-1` liegen, die neue, vollständige steht unter `R`; `summary.json` nennt die Fortsetzung im Feld `resumed`. Wer lange auf eine Antwort wartet, lässt den Lauf mit `--no-ask` an der Frage enden, statt einen Prozess warten zu lassen. Nicht für Stufenfolgen (D#114).
 - `--summary` schreibt Kennzahlen als JSON, bei `plan` auch dann, wenn kein Plan zustande kam. Dazu die Herkunft des Laufs (D#102): `promptSha` (SHA-256 des System-Prompts), `aseCommit` (die Fassung von ase, mit `-dirty`, wenn ihre Quellen davon abweichen; nur über `bin/ase`) und bei `run` `approval` (`terminal` oder `--approve`). Wer freigegeben hat, steht nicht darin.
 - `plan` und `run` brauchen dieselbe `--config`.
 - `stats` liest alle `summary*.json` unter den Pfaden samt Record-Log und fasst die Läufe je Flow und Fassung zusammen: Ausgänge, Tokens, Dauer, Ablehnungen, und je Agentenschritt, was die Hülle erlaubt und was er genutzt hat. Hinweise nennen nie genutzte Rechte und Agentenschritte, die jedes Mal denselben Teilterm liefern. Die Zeile „Herkunft“ nennt System-Prompt und Fassung von ase und sagt, wenn eine Gruppe Läufe aus verschiedenen enthält (D#102). Es ändert nichts; eine engere Hülle wird ein neuer Flow mit eigener Freigabe.
