@@ -857,6 +857,9 @@ lessons:
   - { id: "L#32", type: lesson, status: recorded, source: "findings.md#L#32", verified: 2026-12-06, title: "Ursache eines Rechenergebnisses als Tatsache genannt, bevor sie geprüft war" }
   - { id: "L#33", type: lesson, status: recorded, source: "findings.md#L#33", verified: 2026-12-06, title: "Löser meldete optimal für Zuteilungen, die es nicht waren; Tests deckten die Größenordnung nicht" }
   - { id: "L#34", type: lesson, status: recorded, source: "findings.md#L#34", verified: 2026-12-07, title: "Löser meldete erneut optimal für nicht beste Räumungen; Toleranz 1e-9 zu eng für Modelle mit Zeiten" }
+  - { id: "L#35", type: lesson, status: recorded, source: "findings.md#L#35", verified: 2026-12-07, title: "Abgelöste Läufe sterben, sobald die Session ruht; tools/lauf-warten.sh wartet im Vordergrund" }
+  - { id: "L#36", type: lesson, status: recorded, source: "findings.md#L#36", verified: 2026-12-07, title: "Fremdes Paket unter geratenem Namen geladen; Werkzeuge nur aus der Quelle des Projekts" }
+  - { id: "L#37", type: lesson, status: recorded, source: "findings.md#L#37", verified: 2026-12-07, title: "Dauer im README geschätzt; lauf-waechter.sh schreibt die gemessene Dauer nach <name>.dauer" }
 evals:
   - id: eval.1
     type: eval
