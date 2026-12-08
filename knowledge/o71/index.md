@@ -19,6 +19,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Harness gegen ein Modell, das den Ablauf selbst macht](harness-gegen-modell.md)
 - [Auswahl der Workflows und Aufgaben](workflow-auswahl.md)
 - [Theorie-Teil (Skizze)](theorie.md)
+- [Gliederung des Artikels für JAAMAS (Entwurf vom 8.12.)](gliederung-jaamas.md)
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
 - [Grenzen und offene Punkte](grenzen.md)
 
