@@ -40,7 +40,7 @@ Quellen: vier Quellen zu Rechenbedarf und Knappheit (bisher nur Zusammenfassunge
 2. Märkte und Auktionen für Rechenzeit und Agentenarbeit: Harris u. a. (Inference Auctions), Gemp u. a. (sequentielle Auktionen für Workflows), Elmachtoub u. a. (Preismenü), Wellman (marktorientierte Programmierung), Kontraktnetz (Smith 1980, Sandholm 1993).
 3. Kombinatorische Börsen und Fehlbetrag der VCG-Regel: Myerson–Satterthwaite, Krishna–Perry, Parkes u. a. (Börsen), McAfee (Handelsreduktion), Cavallo (Umverteilung).
 
-Stand: Bericht `literatur-jaamas.md`, nur arXiv gelesen. **Fehlt:** Tagungsbände (AAMAS, IJCAI, EC) und die Klassiker an der Quelle.
+Stand: Berichte `literatur-jaamas.md` (arXiv) und `literatur-jaamas-2.md` (Klassiker über Crossref und OpenAlex, AAMAS 2023 bis 2026, IJCAI 2023 bis 2025; kein Klassiker im Volltext). Nächste Arbeit zu Versuch 41: „Markets, Not Planners“ (arXiv 2608.23867): zentraler LLM-Zuteiler leicht zu manipulieren, Markt mit VCG-artiger Zahlung, nur Anbieterseite; hier dagegen die Seite der Auftraggeber und der Befund, dass der zentrale Planer mit wahren Werten fast optimal plant. Keine Arbeit in AAMAS und IJCAI zu LLM-Auftraggebern unter Pivot gegen Zahlung des Gebots gefunden (Abwesenheit in einer Suche, kein Beweis). **Fehlt:** EC-Tagungsbände; Volltexte von Myerson–Satterthwaite, McAfee, Krishna–Perry.
 
 ### 3 Model
 
@@ -97,10 +97,10 @@ Vorschlag (Vermutung, was Gutachter verlangen): kein neuer Satz. Die Anbieter bi
 
 ## Was noch fehlt, nach Vorrang
 
-1. **Literatur aus Tagungsbänden und Klassiker an der Quelle** (Myerson–Satterthwaite, Krishna–Perry, Green–Laffont, McAfee, Smith 1980): braucht `dblp.org`, `ifaamas.org`, `ijcai.org` und Zugang zu Verlagsseiten.
+1. **Literatur, Rest** (8.12. zum größten Teil erledigt, `literatur-jaamas-2.md`): Volltexte von Myerson–Satterthwaite, McAfee und Krishna–Perry (welcher Begriff von Anreiz und Teilnahme dort gilt; davon hängt die Einordnung von Satz U ab); EC-Tagungsbände; ijcai.org, Springer und ScienceDirect waren nicht erreichbar.
 2. ~~Eine Regel, die Effizienz aufgibt statt Geld~~ erledigt mit Versuch 43 (Pivot zu Listenpreisen). Offen bleibt ein Satz im Artikel, warum die Handelsreduktion nach McAfee hier nicht direkt passt (eine Ware, eine Seite je Handel) und welche Verallgemeinerungen es gibt (Babaioff–Walsh, MUDA; an der Quelle zu lesen).
 3. **Streuung**: ein zweiter und dritter Lauf für Versuch 42 auf einem Teil der Runden, und Versuch 36 mit mehr als einem Lauf.
-4. **Autorenhinweise von JAAMAS** (Länge, Preprint, Gebühren): an der Quelle nicht gelesen.
+4. **Autorenhinweise von JAAMAS** (Länge, Preprint, Gebühren): an der Quelle nicht lesbar (Springer leitet auf idp.springer.com um, das der Proxy sperrt); nur OpenAlex nennt eine Gebühr für offenen Zugang von 3290 USD, ungeprüft. Im Browser nachsehen.
 5. Schritt (a) von Satz U an der Quelle nachlesen.
 6. Ein Lernverfahren ohne Sprachmodell als Bieter (Q-Learning oder Banditen) als Einordnung zwischen Theorie und Modell: wünschenswert, nicht zwingend.
 
