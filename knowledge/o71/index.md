@@ -20,6 +20,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Auswahl der Workflows und Aufgaben](workflow-auswahl.md)
 - [Theorie-Teil (Skizze)](theorie.md)
 - [Gliederung des Artikels für JAAMAS (Entwurf vom 8.12.)](gliederung-jaamas.md)
+- [Literatur für JAAMAS, zweite Suche: Klassiker, AAMAS, IJCAI, OpenAlex](literatur-jaamas-2.md) (8.12.; Kennzeichnung je Eintrag, vier Punkte selbst nachgeprüft)
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
 - [Grenzen und offene Punkte](grenzen.md)
 
