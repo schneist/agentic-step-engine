@@ -28,7 +28,7 @@ In einer Börse für Agentenarbeit entscheidet die Zahlungsregel, nicht der Lös
 
 ## Gliederung
 
-Englischer Textentwurf der Abschnitte 3 bis 6: [entwurf-jaamas-3-6.md](entwurf-jaamas-3-6.md) (8.12.). Abweichung von der Gliederung dort: Pivot zu Listenpreisen steht als vierte Regel in 4.3, nicht nur in den Ergebnissen.
+Englischer Textentwurf der Abschnitte 3 bis 6: [entwurf-jaamas-3-6.md](entwurf-jaamas-3-6.md) (8.12.). Zusammenfassung, Abschnitte 1, 2, 7 bis 9 und Erklärungen: [entwurf-jaamas-1-2-7-9.md](entwurf-jaamas-1-2-7-9.md) (8.12.). Abweichung von der Gliederung dort: Pivot zu Listenpreisen steht als vierte Regel in 4.3, nicht nur in den Ergebnissen.
 
 ### 1 Introduction
 
