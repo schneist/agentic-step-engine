@@ -1,0 +1,113 @@
+---
+type: draft
+title: "Gliederung des Artikels für JAAMAS (Entwurf)"
+status: draft
+updated: 2026-12-08
+topic: O#71
+---
+
+# Gliederung des Artikels für JAAMAS (Entwurf, 8. Dezember)
+
+Entwurf zur Abstimmung mit dem Nutzer. Zahlen stammen aus `agents/README.md` in `schneist/auction` (Zweig `boerse`, Stand 6d32db2) und aus `findings.md` (O#71); jede Zahl hier steht dort mit Lauf und Commit. Der Artikel wird englisch geschrieben; Titel und Abschnittsnamen deshalb englisch, die Erläuterungen deutsch.
+
+## Arbeitstitel
+
+- *Paying for Displacement: Truthful LLM Agents in a Two-Sided Exchange for Agent Work*
+- *The Payment Rule, Not the Solver: Coordinating LLM Agents through an Exchange for Compute*
+
+## Hauptaussage in einem Satz
+
+In einer Börse für Agentenarbeit entscheidet die Zahlungsregel, nicht der Löser, wie viel Überschuss verloren geht: Unter Zahlung nach Verdrängung (Pivot) melden Sprachmodelle als Auftraggeber wahr und die Börse erreicht das Optimum; zahlen sie ihr Gebot, melden sie weniger, und mit schwächeren Modellen fällt die Börse unter eine Warteschlange zum Listenpreis; ein zentrales Modell, dem man die wahren Werte gibt, plant fast so gut wie der Löser, kann diese Werte aber nicht selbst erfahren.
+
+## Beiträge
+
+- **C1 Mechanismus.** Eine Börse mit zwei bietenden Seiten für Agentenarbeit: Anbieter bieten Preisfunktionen mit Mengen- und Verbundrabatt (LESS), Kapazität und Plätze; Auftraggeber melden Workflows aus Stufen mit Wert und Wartekosten; die Räumung wählt Aufträge, Anbieter je Stufe und Reihenfolge auf den Plätzen exakt.
+- **C2 Garantien und Grenze.** Unter Zahlung nach Verdrängung: wahre Meldung dominant (B1), freiwillige Teilnahme (B2), ohne Rabatt kein Fehlbetrag (B3), alle drei in Lean geprüft. Mit Rabatt kann Geld fehlen (B4); unter allen effizienten, anreizgerechten Regeln mit freiwilliger Teilnahme ist dieser Fehlbetrag der kleinste (Satz U, Schritt (b) in Lean; Schritt (a) aus der Literatur).
+- **C3 Verhalten.** Drei Sprachmodelle als Auftraggeber, ohne Hinweis auf die beste Meldung: unter Pivot wahr (Versuch 35: 664 von 666; Versuch 42: 1785 von 1785), unter Zahlung des Gebots nicht (54 von 665). Das hält bei verfremdetem Wortlaut (Versuch 37) und mit Rückmeldung über fünf Male (Versuch 36). Eine Falle, die wie Pivot aussieht, aber Weniger-Melden belohnt, erkennen die stärkeren Modelle (Versuch 38).
+- **C4 Vergleich auf denselben Runden.** Auf 80 größeren Runden mit Plätzen: Pivot-Börse 100 %, zentrales Modell mit wahren Werten 99,47 bis 99,72 % (Versuch 41), Warteschlange zum Listenpreis 96,24 %, Kontraktnetz 96,42 % (Versuch 40), Börse mit Zahlung des Gebots 92,81 % (haiku), 97,42 % (sonnet), 99,24 % (opus) (Versuch 42).
+
+## Gliederung
+
+### 1 Introduction
+
+Agenten verschiedener Eigentümer teilen knappe Rechenzeit; jeder kennt nur den eigenen Wert und Zeitdruck. Frage: Wie koordiniert man sie so, dass die Zuteilung gut ist, obwohl die Agenten selbst melden? Drei naheliegende Antworten (Listenpreis mit Warteschlange, zentrales Modell als Planer, Auktion) und warum sie sich an zwei Stellen unterscheiden: Rechnen und Anreiz. Beiträge C1 bis C4. Ergebnis in einem Absatz mit der Tabelle aus C4.
+
+Quellen: vier Quellen zu Rechenbedarf und Knappheit (bisher nur Zusammenfassungen gelesen); „Inference Auctions“ (arXiv 2609.40070) und Gemp u. a. (arXiv 2610.22201) als nächste Arbeiten zum Markt.
+
+### 2 Related work
+
+1. Sprachmodelle als Bieter: Shah u. a. (2507.09083), Zhu/Shah/Parkes (2609.36365), Mehta (2612.04366), Fish/Gonczarowski/Shorrer, Kesari, Khaleti u. a. Abgrenzung: dort eine Einheit, eine Seite, kaum Effizienzmaß.
+2. Märkte und Auktionen für Rechenzeit und Agentenarbeit: Harris u. a. (Inference Auctions), Gemp u. a. (sequentielle Auktionen für Workflows), Elmachtoub u. a. (Preismenü), Wellman (marktorientierte Programmierung), Kontraktnetz (Smith 1980, Sandholm 1993).
+3. Kombinatorische Börsen und Fehlbetrag der VCG-Regel: Myerson–Satterthwaite, Krishna–Perry, Parkes u. a. (Börsen), McAfee (Handelsreduktion), Cavallo (Umverteilung).
+
+Stand: Bericht `literatur-jaamas.md`, nur arXiv gelesen. **Fehlt:** Tagungsbände (AAMAS, IJCAI, EC) und die Klassiker an der Quelle.
+
+### 3 Model
+
+- Auftraggeber, Aufträge als Workflows aus Stufen, Wert, Wartekosten (je angefangene Zeiteinheit) oder Frist; Regel „bis zur Abnahme“ (Dauer über Erfolgsquote).
+- Anbieter, Gebote in LESS: Stückpreis, Höchstmengen, Kapazität, Plätze, Mengenrabatt.
+- Räumung: Zuteilung und Reihenfolge, die den gemeldeten Überschuss maximiert; exakte Zeiten (`left_shift`).
+- Maße: Überschuss bei wahren Werten, Saldo der Börse, Gewinn eines Auftraggebers durch eine andere Meldung.
+
+### 4 Payment rules and guarantees
+
+- Drei Regeln: Zahlung nach Verdrängung (`pivot`), Zahlung des Gebots (`pay-as-bid`), anteilige Deckung des Fehlbetrags (`pivot-covered`).
+- Sätze B1 bis B3 mit Beweis; Lean im Anhang (geprüft ist die Schlusskette; die Eigenschaften der Räumung stehen dort als Voraussetzung).
+- B4 mit Handbeispiel (zwei Auftraggeber, es fehlen 120); Satz U als untere Schranke; was `pivot-covered` und `pay-as-bid` dafür aufgeben.
+- Anbieterseite: Annahme fester Anbietergebote; Gegenbeispiel B5 (Zahlung zum Gebot ohne Ruhepunkt, Edgeworth-Kreislauf). Vorschlag unten.
+
+### 5 Experimental design
+
+- Runden: 30 kleine (Versuch 35: zwei bis drei Auftraggeber, kein oder großer Rabatt), 80 große (Versuch 40: 4 bis 6 oder 8 bis 12 Auftraggeber, 1 oder 3 Plätze, kein oder großer Rabatt).
+- Modelle: haiku, sonnet, opus über `claude -p` ohne Werkzeuge; Wortlaut der Fragen im Anhang.
+- Messung: eine Meldung allein (die anderen wahr) und alle zugleich.
+- Prüfungen: Löser gegen vollständiges Aufzählen; Zuteilung der Börse als Schranke für jedes Vergleichsverfahren; Pläne auf zwei Wegen gemessen; Gegenproben. Kosten je Versuch.
+
+### 6 Results
+
+- **6.1 Truthfulness by rule** (Versuche 35, 42): Anteil wahrer Meldungen je Regel und Modell; angegebener Wert in Prozent des wahren.
+- **6.2 Robustness**: verfremdeter Wortlaut (37: 1327 von 1331 wahr, aber die meisten Antworten nennen VCG oder Clarke), Falle (38: sonnet und opus erreichen 60,7 und 79,7 % der besten Gewinne, haiku bleibt meist wahr), Lernen mit Rückmeldung (36, ein Lauf).
+- **6.3 Efficiency against baselines** (39 bis 42): die Tabelle aus C4, je Einstellung; wo die Börse mit Zahlung des Gebots unter die Warteschlange fällt (haiku in 25 von 79 Runden).
+- **6.4 Budget**: Fehlbetrag unter Pivot mit gemessenem Rabatt (Versuch 32: in 33 bis 94 von 100 Runden), `pivot-covered` und sein Preis (Versuche 28 und 36).
+
+### 7 Discussion
+
+- Der Vorsprung der Börse liegt im Anreiz, nicht im Rechnen (41 gegen 42).
+- Wiedererkennen oder Herleiten (37 und 38): Was folgt daraus für den Entwurf von Regeln für Sprachmodelle?
+- Wann sich eine Börse lohnt: Knappheit, Zahl der Aufträge, Wartekosten (40: Vorsprung über die Warteschlange bis 6,0 %).
+- Anbieterseite und Fehlbetrag: wer den Zuschuss trägt.
+
+### 8 Limitations
+
+Ein Lauf je Fall in den großen Runden; drei Modelle eines Herstellers; Werte und Wartekosten gezogen, nicht gemessen; alle Aufträge zugleich (eine Räumung); feste Anbietergebote; Kosten nach Listenpreis.
+
+### 9 Conclusion
+
+### Anhang
+
+A Beweise und Lean; B Wortlaut der Fragen; C Prüfung des Lösers; D Kosten und Dauer je Versuch.
+
+## Was nicht hineinkommt (Vorschlag)
+
+Die Versuche bis 27 (Harness, Stufenfluss, Bieter-Modellkonfiguration) gehören zu einer anderen Frage und zahlen das Gebot; sie bleiben draußen oder kommen in einen Satz der Einleitung. Satz P (Räumperiode) und die Anwendung mit Läufen von METR (Versuche 31 bis 34) sind Folgearbeiten; im Artikel höchstens ein Absatz in der Diskussion. Grund: JAAMAS will Mechanismus, Garantie und Verhalten; jedes weitere Thema verdünnt das.
+
+## Ist ein Satz zur Anbieterseite nötig?
+
+Vorschlag (Vermutung, was Gutachter verlangen): kein neuer Satz. Die Anbieter bieten fest; das wird als Annahme benannt und begründet: Mit zwei strategischen Seiten gehen Effizienz, wahre Meldung, freiwillige Teilnahme und eine Börse ohne Zuschuss nicht zugleich (Myerson–Satterthwaite, aus dem Gedächtnis, an der Quelle zu lesen), und das Gegenbeispiel B5 zeigt, dass Zahlung zum Gebot auf der Anbieterseite keinen Ruhepunkt haben muss. Ein Satz würde den Artikel verlängern, ohne die Hauptaussage zu tragen. Gegenvorschlag, falls der Nutzer ihn will: Pivot auch für die Anbieter, mit dem Fehlbetrag als Preis, gerechnet auf den Runden von Versuch 40.
+
+## Was noch fehlt, nach Vorrang
+
+1. **Literatur aus Tagungsbänden und Klassiker an der Quelle** (Myerson–Satterthwaite, Krishna–Perry, Green–Laffont, McAfee, Smith 1980): braucht `dblp.org`, `ifaamas.org`, `ijcai.org` und Zugang zu Verlagsseiten.
+2. **Eine Regel, die Effizienz aufgibt statt Geld** (Handelsreduktion nach McAfee oder ein einheitlicher Preis) auf denselben 80 Runden: reine Rechnung, keine Modellaufrufe. Gutachter werden fragen, warum nicht etwas Effizienz statt Zuschuss (Bericht, Closing 2).
+3. **Streuung**: ein zweiter und dritter Lauf für Versuch 42 auf einem Teil der Runden, und Versuch 36 mit mehr als einem Lauf.
+4. **Autorenhinweise von JAAMAS** (Länge, Preprint, Gebühren): an der Quelle nicht gelesen.
+5. Schritt (a) von Satz U an der Quelle nachlesen.
+6. Ein Lernverfahren ohne Sprachmodell als Bieter (Q-Learning oder Banditen) als Einordnung zwischen Theorie und Modell: wünschenswert, nicht zwingend.
+
+## Tabellen und Abbildungen
+
+- T1: Vergleich auf den 80 großen Runden (C4), je Einstellung.
+- T2: wahre Meldungen je Regel, Modell und Versuch (35, 37, 42).
+- T3: Falle (38).
+- A1: angegebener Wert in Prozent des wahren, je Modell unter Zahlung des Gebots (Verteilung).
+- A2: Überschuss je Einstellung für Warteschlange, Börse mit Zahlung des Gebots je Modell und zentrales Modell.
