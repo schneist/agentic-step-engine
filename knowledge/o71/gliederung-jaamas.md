@@ -24,7 +24,7 @@ In einer Börse für Agentenarbeit entscheidet die Zahlungsregel, nicht der Lös
 - **C1 Mechanismus.** Eine Börse mit zwei bietenden Seiten für Agentenarbeit: Anbieter bieten Preisfunktionen mit Mengen- und Verbundrabatt (LESS), Kapazität und Plätze; Auftraggeber melden Workflows aus Stufen mit Wert und Wartekosten; die Räumung wählt Aufträge, Anbieter je Stufe und Reihenfolge auf den Plätzen exakt.
 - **C2 Garantien und Grenze.** Unter Zahlung nach Verdrängung: wahre Meldung dominant (B1), freiwillige Teilnahme (B2), ohne Rabatt kein Fehlbetrag (B3), alle drei in Lean geprüft. Mit Rabatt kann Geld fehlen (B4); unter allen effizienten, anreizgerechten Regeln mit freiwilliger Teilnahme ist dieser Fehlbetrag der kleinste (Satz U, Schritt (b) in Lean; Schritt (a) aus der Literatur).
 - **C3 Verhalten.** Drei Sprachmodelle als Auftraggeber, ohne Hinweis auf die beste Meldung: unter Pivot wahr (Versuch 35: 664 von 666; Versuch 42: 1785 von 1785), unter Zahlung des Gebots nicht (54 von 665). Das hält bei verfremdetem Wortlaut (Versuch 37) und mit Rückmeldung über fünf Male (Versuch 36). Eine Falle, die wie Pivot aussieht, aber Weniger-Melden belohnt, erkennen die stärkeren Modelle (Versuch 38).
-- **C4 Vergleich auf denselben Runden.** Auf 80 größeren Runden mit Plätzen: Pivot-Börse 100 %, zentrales Modell mit wahren Werten 99,47 bis 99,72 % (Versuch 41), Warteschlange zum Listenpreis 96,24 %, Kontraktnetz 96,42 % (Versuch 40), Börse mit Zahlung des Gebots 92,81 % (haiku), 97,42 % (sonnet), 99,24 % (opus) (Versuch 42).
+- **C4 Vergleich auf denselben Runden.** Auf 80 größeren Runden mit Plätzen: Pivot-Börse 100 %, zentrales Modell mit wahren Werten 99,47 bis 99,72 % (Versuch 41), Warteschlange zum Listenpreis 96,24 %, Kontraktnetz 96,42 % (Versuch 40), Börse mit Zahlung des Gebots 92,81 % (haiku), 97,42 % (sonnet), 99,24 % (opus) (Versuch 42). Wer keinen Zuschuss will, räumt zu Listenpreisen: 99,56 % ohne Fehlbetrag (Versuch 43).
 
 ## Gliederung
 
@@ -68,7 +68,7 @@ Stand: Bericht `literatur-jaamas.md`, nur arXiv gelesen. **Fehlt:** Tagungsbänd
 - **6.1 Truthfulness by rule** (Versuche 35, 42): Anteil wahrer Meldungen je Regel und Modell; angegebener Wert in Prozent des wahren.
 - **6.2 Robustness**: verfremdeter Wortlaut (37: 1327 von 1331 wahr, aber die meisten Antworten nennen VCG oder Clarke), Falle (38: sonnet und opus erreichen 60,7 und 79,7 % der besten Gewinne, haiku bleibt meist wahr), Lernen mit Rückmeldung (36, ein Lauf).
 - **6.3 Efficiency against baselines** (39 bis 42): die Tabelle aus C4, je Einstellung; wo die Börse mit Zahlung des Gebots unter die Warteschlange fällt (haiku in 25 von 79 Runden).
-- **6.4 Budget**: Fehlbetrag unter Pivot mit gemessenem Rabatt (Versuch 32: in 33 bis 94 von 100 Runden), `pivot-covered` und sein Preis (Versuche 28 und 36).
+- **6.4 Budget**: Fehlbetrag unter Pivot mit gemessenem Rabatt (Versuch 32: in 33 bis 94 von 100 Runden; auf den Runden von Versuch 40 in 5 von 80), `pivot-covered` und sein Preis (Versuche 28 und 36), Pivot zu Listenpreisen als Regel, die Effizienz statt Geld aufgibt (Versuch 43: 99,56 %, nie ein Fehlbetrag).
 
 ### 7 Discussion
 
@@ -87,18 +87,18 @@ Ein Lauf je Fall in den großen Runden; drei Modelle eines Herstellers; Werte un
 
 A Beweise und Lean; B Wortlaut der Fragen; C Prüfung des Lösers; D Kosten und Dauer je Versuch.
 
-## Was nicht hineinkommt (Vorschlag)
+## Was nicht hineinkommt (Nutzer 8.12.: einverstanden)
 
 Die Versuche bis 27 (Harness, Stufenfluss, Bieter-Modellkonfiguration) gehören zu einer anderen Frage und zahlen das Gebot; sie bleiben draußen oder kommen in einen Satz der Einleitung. Satz P (Räumperiode) und die Anwendung mit Läufen von METR (Versuche 31 bis 34) sind Folgearbeiten; im Artikel höchstens ein Absatz in der Diskussion. Grund: JAAMAS will Mechanismus, Garantie und Verhalten; jedes weitere Thema verdünnt das.
 
-## Ist ein Satz zur Anbieterseite nötig?
+## Ist ein Satz zur Anbieterseite nötig? (Nutzer 8.12.: kein neuer Satz)
 
 Vorschlag (Vermutung, was Gutachter verlangen): kein neuer Satz. Die Anbieter bieten fest; das wird als Annahme benannt und begründet: Mit zwei strategischen Seiten gehen Effizienz, wahre Meldung, freiwillige Teilnahme und eine Börse ohne Zuschuss nicht zugleich (Myerson–Satterthwaite, aus dem Gedächtnis, an der Quelle zu lesen), und das Gegenbeispiel B5 zeigt, dass Zahlung zum Gebot auf der Anbieterseite keinen Ruhepunkt haben muss. Ein Satz würde den Artikel verlängern, ohne die Hauptaussage zu tragen. Gegenvorschlag, falls der Nutzer ihn will: Pivot auch für die Anbieter, mit dem Fehlbetrag als Preis, gerechnet auf den Runden von Versuch 40.
 
 ## Was noch fehlt, nach Vorrang
 
 1. **Literatur aus Tagungsbänden und Klassiker an der Quelle** (Myerson–Satterthwaite, Krishna–Perry, Green–Laffont, McAfee, Smith 1980): braucht `dblp.org`, `ifaamas.org`, `ijcai.org` und Zugang zu Verlagsseiten.
-2. **Eine Regel, die Effizienz aufgibt statt Geld** (Handelsreduktion nach McAfee oder ein einheitlicher Preis) auf denselben 80 Runden: reine Rechnung, keine Modellaufrufe. Gutachter werden fragen, warum nicht etwas Effizienz statt Zuschuss (Bericht, Closing 2).
+2. ~~Eine Regel, die Effizienz aufgibt statt Geld~~ erledigt mit Versuch 43 (Pivot zu Listenpreisen). Offen bleibt ein Satz im Artikel, warum die Handelsreduktion nach McAfee hier nicht direkt passt (eine Ware, eine Seite je Handel) und welche Verallgemeinerungen es gibt (Babaioff–Walsh, MUDA; an der Quelle zu lesen).
 3. **Streuung**: ein zweiter und dritter Lauf für Versuch 42 auf einem Teil der Runden, und Versuch 36 mit mehr als einem Lauf.
 4. **Autorenhinweise von JAAMAS** (Länge, Preprint, Gebühren): an der Quelle nicht gelesen.
 5. Schritt (a) von Satz U an der Quelle nachlesen.
