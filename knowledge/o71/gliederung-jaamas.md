@@ -97,10 +97,10 @@ Vorschlag (Vermutung, was Gutachter verlangen): kein neuer Satz. Die Anbieter bi
 
 ## Was noch fehlt, nach Vorrang
 
-1. **Literatur, Rest** (8.12. zum größten Teil erledigt, `literatur-jaamas-2.md`): Volltexte von Myerson–Satterthwaite, McAfee und Krishna–Perry (welcher Begriff von Anreiz und Teilnahme dort gilt; davon hängt die Einordnung von Satz U ab); EC-Tagungsbände; ijcai.org, Springer und ScienceDirect waren nicht erreichbar.
+1. **Literatur, Rest** (8.12. zum größten Teil erledigt, `literatur-jaamas-2.md` und `literatur-jaamas-3.md`): Myerson–Satterthwaite trägt die Annahme fester Anbietergebote (Korollar 1, Bayessch und interim, also erst recht für unsere stärkeren Eigenschaften); Krishna–Perry nur im Erwartungswert und in der Bayesschen Klasse, Satz U steht auf eigenem Beweis; offen: ob in unserem Typenraum der Typ 0 der zögerlichste ist; EC-Tagungsbände.
 2. ~~Eine Regel, die Effizienz aufgibt statt Geld~~ erledigt mit Versuch 43 (Pivot zu Listenpreisen). Offen bleibt ein Satz im Artikel, warum die Handelsreduktion nach McAfee hier nicht direkt passt (eine Ware, eine Seite je Handel) und welche Verallgemeinerungen es gibt (Babaioff–Walsh, MUDA; an der Quelle zu lesen).
 3. **Streuung**: ein zweiter und dritter Lauf für Versuch 42 auf einem Teil der Runden, und Versuch 36 mit mehr als einem Lauf.
-4. **Autorenhinweise von JAAMAS** (Länge, Preprint, Gebühren): an der Quelle nicht lesbar (Springer leitet auf idp.springer.com um, das der Proxy sperrt); nur OpenAlex nennt eine Gebühr für offenen Zugang von 3290 USD, ungeprüft. Im Browser nachsehen.
+4. ~~Autorenhinweise von JAAMAS~~ gelesen (8.12., `literatur-jaamas-3.md`): keine Längengrenze gefunden; Zusammenfassung 150 bis 250 Wörter, 4 bis 6 Schlüsselwörter; **Informationsblatt von 1 bis 2 Seiten Pflicht**; LaTeX mit Vorlage von Springer Nature, Zitate nummeriert; Preprint erlaubt; offener Zugang wahlweise (3390 USD); single-anonymous; **Nutzung von Sprachmodellen im Methodenteil dokumentieren**, Hilfe beim Schreiben offenlegen; **Data availability statement Pflicht**.
 5. Schritt (a) von Satz U an der Quelle nachlesen.
 6. Ein Lernverfahren ohne Sprachmodell als Bieter (Q-Learning oder Banditen) als Einordnung zwischen Theorie und Modell: wünschenswert, nicht zwingend.
 
