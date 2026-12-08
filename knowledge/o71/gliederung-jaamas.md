@@ -106,6 +106,10 @@ Vorschlag (Vermutung, was Gutachter verlangen): kein neuer Satz. Die Anbieter bi
 5. Schritt (a) von Satz U an der Quelle nachlesen.
 6. Ein Lernverfahren ohne Sprachmodell als Bieter (Q-Learning oder Banditen) als Einordnung zwischen Theorie und Modell: wünschenswert, nicht zwingend.
 
+## Daten (Nutzer 8.12.)
+
+`schneist/auction` wird **erst bei der Einreichung** öffentlich (Nutzer 8.12.: „Erst bei Einreichung“). Vorher geprüft (8.12.): 4 Zweige, 192 Commits, keine Schlüssel, kein `record/`, keine Rohantworten, Lizenz Apache 2.0; sichtbar würden Name und Gmail-Adresse des Autors in den Commits und der Rechnername im Zweig `harrysole-gemini-o71-20261206`. ase ist schon öffentlich (Lean-Beweise).
+
 ## Tabellen und Abbildungen
 
 - T1: Vergleich auf den 80 großen Runden (C4), je Einstellung.

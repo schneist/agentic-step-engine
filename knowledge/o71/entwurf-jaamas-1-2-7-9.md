@@ -111,7 +111,7 @@ An exchange for agent work can coordinate language-model agents of different own
 
 **Use of language models.** Language models are the subjects of the experiments; their use is described in Section 5.2 and the questions are given in Appendix B. The text of this article was drafted with the help of Claude Code, a coding assistant based on a language model, under the supervision of the author, who checked every statement and figure against the code and the result files. [**TODO**: wording as the author wants it; JAAMAS asks to document use in the methods section, Springer to disclose writing support.]
 
-**Data availability.** The exchange, the experiment scripts, the rounds and the result files of every trial are in the repository [**TODO**: public archive with DOI, e.g. a tagged release of `schneist/auction`, branch `boerse`; the raw model answers are kept outside the repository and would need to be published separately]. The Lean proofs are in [**TODO**].
+**Data availability.** The exchange, the experiment scripts, the rounds and the result files of every trial are in the repository `schneist/auction` (branch `boerse`, Apache 2.0), which will be made public with the submission [**TODO**: link and a tagged release; the raw model answers are kept outside the repository and would need to be published separately]. The Lean proofs are in the public repository `schneist/agentic-step-engine`, directory `knowledge/o71/lean` [**TODO**: tagged release].
 
 **Funding, competing interests.** [**TODO**]
 
