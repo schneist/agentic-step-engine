@@ -28,6 +28,8 @@ In einer Börse für Agentenarbeit entscheidet die Zahlungsregel, nicht der Lös
 
 ## Gliederung
 
+Englischer Textentwurf der Abschnitte 3 bis 6: [entwurf-jaamas-3-6.md](entwurf-jaamas-3-6.md) (8.12.). Abweichung von der Gliederung dort: Pivot zu Listenpreisen steht als vierte Regel in 4.3, nicht nur in den Ergebnissen.
+
 ### 1 Introduction
 
 Agenten verschiedener Eigentümer teilen knappe Rechenzeit; jeder kennt nur den eigenen Wert und Zeitdruck. Frage: Wie koordiniert man sie so, dass die Zuteilung gut ist, obwohl die Agenten selbst melden? Drei naheliegende Antworten (Listenpreis mit Warteschlange, zentrales Modell als Planer, Auktion) und warum sie sich an zwei Stellen unterscheiden: Rechnen und Anreiz. Beiträge C1 bis C4. Ergebnis in einem Absatz mit der Tabelle aus C4.
