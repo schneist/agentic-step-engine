@@ -1,0 +1,286 @@
+---
+type: draft
+title: "Entwurf des Artikels im Rahmen „The Price of Asking“ (englisch, ganzer Text)"
+status: draft
+updated: 2026-12-09
+topic: O#71
+---
+
+# Entwurf: The Price of Asking (9. Dezember)
+
+Umbau der beiden Entwürfe vom 8.12. ([1, 2, 7 bis 9](entwurf-jaamas-1-2-7-9.md), [3 bis 6](entwurf-jaamas-3-6.md)) auf den Rahmen, den der Nutzer am 9.12. gewählt hat („1 wie empfohlen“: „Preis des Fragens“; [Durchsicht der Geschichte](gegenpruefung-jaamas-geschichte.md)). Die alten Entwürfe bleiben als Quelle der gestrichenen Teile stehen und werden nicht weitergeführt. Geschrieben mit Claude Code (Sprachmodell); offenzulegen. Zahlen aus `agents/README.md` und den Ergebnisdateien in `schneist/auction` (Zweig `boerse`, d0e9900); Literaturmarken: **ABS** nur Zusammenfassung gelesen, **META** nur bibliografische Daten, **SEK** Inhalt nur aus zweiter Hand (neu, aus der Quellenprüfung vom 9.12.). Bei arXiv-Quellen ohne Marke hat die Sitzung selbst Titel und Zusammenfassung gelesen; was darüber hinausgeht, stammt aus dem Lesen eines Helfers und ist vor dem Zitieren am PDF zu prüfen. Offene Stellen: **TODO**. Was gestrichen ist und wo es steht, am Ende.
+
+---
+
+## Title
+
+*The Price of Asking: What LLM Agents Report When Their Words Are Free, Charged, or Pivotal*
+
+## Abstract
+
+A coordinator that allocates scarce model capacity among agents of different owners must ask what their work is worth, and increasingly a language model writes the answer. We measure how the answer depends on its price. In a two-sided exchange for agent work (suppliers post prices with capacities and quantity discounts; buyers submit workflows with a worth and a cost of waiting; the clearing is exact) language models state the orders of a buyer, told only the payment rule, on 80 rounds with 595 buyers. Where a higher statement is free (the buyer pays list prices) the two stronger of three models overstate, in 292 and 427 of 595 cases. Where the statement is the price (pay-as-bid) all models understate, to 30 to 67 % of the true worth on average. Where the buyer pays what its presence costs the others (the Clarke pivot) four models of two providers state the true orders in 2380 of 2380 cases, and in 738 of 738 repeated calls. The first two rules lose 0.1 to 7.2 % of the surplus, depending on the model and on the run: with the same model one round ends between 18 and 100 % of the optimum. Under the pivot rule the outcome depends on neither, and a statement takes a fifth to two fifths of the output tokens. True words have a price: the operator's income and, under quantity discounts, a deficit the buyers cannot cover without their statements ceasing to be true.
+
+[247 Wörter, gezählt (Prozentzeichen als Wort); Grenze 150 bis 250.]
+
+**Keywords:** large language model agents · mechanism design · combinatorial exchange · Vickrey–Clarke–Groves · truthful reporting · multi-agent coordination
+
+---
+
+## 1 Introduction
+
+Agents built on language models increasingly act for different owners on shared infrastructure: a coding agent needs a repair and a report, another a review, and all of them need runs of the same few strong models, whose capacity is limited at any moment. Each owner knows what a finished run is worth to it and what waiting costs it; nobody else does. Whoever allocates the capacity has to ask. And the answer is, more and more often, written by a language model acting for the owner. [**TODO**: one or two sources on scarcity and cost of agent compute; candidates in `literatur.md`, only abstracts read.]
+
+This paper is about what such a model answers, and it has one finding: *the answer follows what it costs to give.* We put the same questions to the same models under three rules that differ only in the price of a statement.
+
+- **Free.** The buyer pays the suppliers' list prices for the work done, whatever it stated. Saying more costs nothing. This is the coordinator that simply asks.
+- **Charged.** The buyer pays what it stated (pay-as-bid). Saying more costs exactly that much more.
+- **Pivotal.** The buyer pays what its presence costs the others (payment for displacement, the Clarke pivot). What it says decides whether it is served, not what it pays.
+
+The models are told the rule in plain words, not what to answer. Where words are free, the stronger models inflate them; where words are charged, every model shrinks them; where words are pivotal, every model states the truth. The first two directions cost surplus, an amount that depends on the model and, as repeated runs show, to a large part on the run. Under the pivot rule there is nothing left to depend on: every round ends at the optimum with every model in every run.
+
+That models bid close to truthfully in second-price auctions is known for single items (Section 2). What we add is the comparison: the same agents under three prices of a statement on the same rounds of a two-sided, multi-stage exchange, so that the surplus lost by misstating can be measured, against a queue and against a central model that plans; repeated runs that separate the rule from the luck of the call; and an account of what the truthful rule costs and who can pay for it.
+
+**Contributions.**
+
+1. *A testbed* (Sections 3, 4). A two-sided exchange for agent work with an exact clearing: suppliers bid price functions with quantity discounts, capacities and machines; buyers state workflows of stages with a worth and a cost of waiting. Under the pivot rule truth is dominant, participation is voluntary, and without discounts there is no deficit (Proposition 1, the Vickrey–Clarke–Groves argument in this setting; arithmetic checked in Lean).
+2. *Three prices, three directions* (Sections 6.1, 6.2). On 80 rounds with 595 buyers, three models of one provider and one of a second: overstatement where a statement is free, understatement where it is charged, truth where it is pivotal; the surplus lost, with intervals, against a queue (96.24 %), a contract net (96.42 %) and a central model given the true values (99.47 to 99.72 %).
+3. *Neither model nor run* (Sections 6.3, 6.4). Repeating 16 rounds three times: under the pivot rule 1107 of 1107 statements are true and every round ends at the optimum; under the other rules the direction holds and the outcome of a round does not, with 29 to 92 % of its variation lying between runs of the same round. Truthful statements also take a fifth to two fifths of the output tokens.
+4. *What true words cost, and who pays* (Section 7.1). The operator keeps 2.45 % of the surplus under the pivot rule against 13.4 to 37.1 % under pay-as-bid; under quantity discounts the pivot rule runs a deficit, one fixed part of a session, and each way of covering it from inside costs participation, truth or surplus, in amounts we measure.
+
+---
+
+## 2 Related work
+
+**Language models as bidders.** In single-item auctions with the rule stated in words, models that deviate in sealed second-price auctions mostly underbid, while a reasoning model bids close to equilibrium in first- and second-price auctions [Shah et al., arXiv 2507.09083]; frontier models are close to truthful in second-price auctions, weaker ones apply the same shading under every rule, and simpler interfaces reduce the error [Zhu, Shah, Parkes, arXiv 2609.36365]. Mehta [arXiv 2612.04366] finds near-perfect truthfulness in a Vickrey auction under standard wording, less under strong rewording, and uses a trap to separate models that derive the answer from models that recall it; our trap (Section 6.1) follows that idea. Pricing agents built on language models reach supracompetitive prices [Fish, Gonczarowski, Shorrer, arXiv 2404.00806]. We differ in the object of comparison: not one rule against its equilibrium, but three prices of a statement on the same rounds, with the efficiency lost, repeated runs, and non-market baselines.
+
+**Markets for compute and agent work.** Market-oriented programming [Wellman 1993 (ABS)] and the contract net [Smith 1980 (ABS); Sandholm 1993 (ABS)] are the classical forms. For inference capacity, Harris et al. [arXiv 2609.40070] let users bid for earlier service with VCG payments in a one-sided market; pricing menus for latency [McDougall and Sankaralingam, arXiv 2609.40098] and priority in a queue [Elmachtoub, Kanoria, Tan, arXiv 2610.33334] address the same private urgency without an auction. Gemp et al. [arXiv 2610.22201] coordinate language-model workflows by sequential auctions; second-price needs a platform subsidy there. "Markets, Not Planners" [Liu et al., arXiv 2608.23867 (ABS)] shows that a central language-model allocator is easily manipulated and proposes a labour market with VCG-style payments on the supplier side. Language models are poorly calibrated on their own success probability and token use [Fradkin and Krishnan, arXiv 2604.23897], one reason we keep the supplier side as posted prices.
+
+**The deficit of truthful exchanges.** With strategic agents on both sides no mechanism is efficient, incentive-compatible, individually rational and free of subsidies [Myerson and Satterthwaite 1983]; efficient dominant-strategy mechanisms are Groves mechanisms [Green and Laffont 1977 (ABS); Holmström 1979 (ABS)], and in general they cannot balance the budget [Green and Laffont 1979 (SEK)]. Le, Hämäläinen and Barilla [arXiv 2610.34460 (ABS)] characterise efficient truthful mechanisms that minimise the worst-case deficit a designer must finance. That prices at marginal cost leave fixed costs uncovered, and whether taxes should cover them, is the marginal-cost controversy [Hotelling 1938 (SEK); Coase 1946 (SEK)]. Sharing a deficit while staying close to Vickrey payments [Parkes, Kalagnanam, Eso 2001 (ABS)] is the parent of the covered rule of Section 7.1; redistribution of a VCG surplus [Cavallo 2006 (ABS); Guo and Conitzer 2009 (SEK)] is the mirror case and does not help with a deficit. Giving up efficiency instead of money is McAfee's trade reduction [McAfee 1992]; our pivot at list prices does so in a setting with stages, discounts and machines.
+
+To our knowledge (arXiv, AAMAS 2023 to 2026, IJCAI 2023 to 2025; not the EC proceedings [**TODO**]) no published work puts the same language-model agents under a free, a charged and a pivotal price of a statement and measures the efficiency lost.
+
+---
+
+## 3 The exchange
+
+A round has a fixed set of *items*, the kinds of work a stage can be (here: repairing code, and writing a report on the repair). A *supplier* bids a unit price for each item, the duration of a run and the rate at which a run is accepted, a capacity, and optionally a number of *places*: machines on which its runs execute one after the other. A bid may carry a *quantity discount*: from a threshold number of units on, every unit costs a fixed amount less. We write c(x) for what the suppliers ask under an award x; with a discount c is not additive over orders. Suppliers are paid their bids.
+
+A *buyer* submits orders. An order names a *workflow* (repair then report, or report only) and states its *worth* v ≥ 0, optionally a *cost of waiting* (an amount for every started period until the run is accepted) or a *deadline* with a cost of lateness, and optionally that a stage is repeated until accepted. An order is done whole or not at all. For a buyer b, v_b(x) is the worth of its orders done in x less their cost of waiting at the times in x; its utility is v_b(x) − p_b.
+
+The *clearing* chooses which orders are done, which supplier runs each stage, and the sequence on each place, respecting quantities, capacities and the order of stages. Among feasible awards it maximises the stated surplus W(x) = Σ_b v_b(x) − c(x). It is solved as a mixed-integer programme; every reported quantity is recomputed in exact integer arithmetic, and the award is checked by a routine that does not call the solver. W* is the optimum, W_−b the optimum without the orders of b.
+
+We report the *surplus* of an award with the buyers' true worths and costs of waiting, as a share of the surplus at true statements (the optimum), and the *balance* of the exchange: buyers' payments less suppliers' payments.
+
+---
+
+## 4 Three prices for a statement
+
+**Free (list prices).** p_b is the sum of the suppliers' unit prices for the stages of b's orders done, whatever b stated. Since a higher statement costs nothing, the exchange announces ceilings and reads a figure above a ceiling as the ceiling.
+
+**Charged (pay-as-bid).** p_b = v_b(x*) as stated: everything its done orders are worth to it by its own statement.
+
+**Pivotal (the Clarke pivot [Vickrey 1961; Clarke 1971; Groves 1973]).** p_b = W_−b − (W* − v_b(x*)): what the presence of b costs the others.
+
+**Proposition 1 (the pivot rule).** With the suppliers' bids fixed: (a) whatever the others state, no buyer is better off with any statement than with its true orders; (b) no buyer pays more than its done orders are worth to it, and a buyer none of whose orders is done pays nothing; (c) if all supplier prices are additive, each buyer pays at least the unit prices of its stages, so the payments cover the suppliers.
+
+This is the Vickrey–Clarke–Groves argument on the buyer side of the exchange; the setting is new, the argument is not. It covers every quantity a buyer states and holds with places, because the sequence on a place is part of the award. Proofs are in Appendix A; their arithmetic is checked in Lean 4 with the properties of the clearing as hypotheses, which is a modest check and claims no link to the program.
+
+Under the other two rules truth is not a best answer. Under list prices a buyer whose order is worth more than its price gains by any statement that gets it served; under pay-as-bid a truthful buyer is left with nothing.
+
+**The deficit.** Part (c) needs additive prices. Let one supplier charge p for the first run of a session and p − f for every further one, and let n buyers each want one run. The supplier receives n·p − (n − 1)·f; under the pivot rule each buyer pays what its presence costs the others, p − f; the exchange is short f, one fixed part a session, however many share it (checked at the solver for n = 2, 3, 5). This is the old observation that prices at marginal cost do not cover fixed costs. A cleverer rule does not repair it: among rules that choose an optimal award, make truth a best response whatever the others state, and leave no buyer worse off than staying away, the pivot rule collects the most from every buyer (Proposition 2, Appendix A; a known consequence of the characterisation of Groves rules [Green and Laffont 1977; Holmström 1979], stated for real amounts, and on whole amounts true up to one unit). So somebody pays for true statements under a discount; Section 7.1 measures who can.
+
+One rule that never needs money is **pivot at list prices**: clear and settle under the pivot rule as if no supplier gave a discount, pay each supplier what its bid really asks, keep the difference. Proposition 1 applies to it unchanged; what is lost is surplus, since the clearing does not see the discount.
+
+---
+
+## 5 Experimental design
+
+**Rounds.** All rounds come from one generator: two suppliers, prices from 5 to 500 per run, durations from 5 to 120 s, acceptance rates from 60 to 100 %; one supplier may carry a discount (threshold 2 to 4 units, 10 to 40 % of its cheaper price off every unit). Each buyer has one or two orders with a worth from 1 to 1500 and, with equal chance, a cost of waiting, a deadline or neither. The 80 *large rounds* have 4 to 6 or 8 to 12 buyers; the large supplier runs up to 12 stages on 1 or 3 places, so that orders wait for each other; with and without the discount; ten rounds for each of the eight settings, 595 buyers, up to 24 orders a round. Thirty *small rounds* (two or three buyers, no places, 74 buyers) are used only for the trap of Section 6.1 and the covered rule of Section 7.1.
+
+**Models and questions.** A model acts for one buyer: haiku, sonnet and opus, the three tiers of one provider, called through its command-line tool with every tool withheld, one question and one answer (the tool adds a system text of its own, the same for every rule and model) [**TODO**: model versions]. It is given the buyer's orders with their true worths and costs of waiting, the suppliers' offers, its stage times at each supplier, and the payment rule in plain words. It is not given the others' orders and is not told which statement is best. It answers in JSON with a worth and a cost of waiting for each order. Under pivot and pay-as-bid the same questions went to a fourth model, the smallest of a second provider, through that provider's tool on the author's computer. Under list prices the ceilings are a worth of 10 000, 300 for a period of waiting and 4 000 for being late; the largest true figures are 1498, 30 and 396. The wording is in Appendix B.
+
+**Runs.** Every case is asked once on the 80 rounds. Sixteen rounds (two of each setting, drawn with a fixed seed; 123 buyers) are asked two more times under each of the three rules with the three models of the first provider.
+
+**Measures.** *All at once*: every buyer of a round states, the statements are cleared together, and the true surplus is reported as a share of the optimum. *Alone*: the others state their own orders, and the gain of the one statement is computed. Intervals are 95 % intervals from drawing the rounds again with replacement (10 000 draws).
+
+**Baselines** that need no statement of worth: a *queue* (first come, first served at list prices; an order takes the supplier that leaves it most, on places the place free first) and a *contract net* with marginal-cost bids [Smith 1980; Sandholm 1993], both averaged over 200 drawn orders of arrival. And a *central model*: one of the three models is given every order of a round with its true worth and every offer, and answers with a plan, measured exactly as the exchange's own award.
+
+**Checks.** The solver is checked against complete enumeration on small rounds, also with figures up to the ceilings; every clearing is rechecked without the solver; no baseline and no model plan may exceed the optimum (asserted on every round); at every clearing of stated orders the true surplus is at most the optimum; model plans are timed in two independent ways; under pivot no statement of a grid gains on every small round and on 10 of the 80 large ones. The optimum of a large round is the value repeated runs of one solver agree on; a second solver or a dual bound is open [**TODO**]. Every check that should detect a fault was run once with the fault built in and turned red for the expected reason.
+
+**Cost.** Model calls are billed at list price: 53.12 USD for pivot and pay-as-bid on the 80 rounds (3570 calls), 29.24 USD for list prices (1785 calls), 28.53 USD for the repeated runs (2214 calls), 11.46 USD for the central model (240 calls), 58.69 USD for the small rounds (4662 calls); 181.04 USD in all. [**TODO**: the second provider's calls; durations in Appendix D.]
+
+---
+
+## 6 Results
+
+### 6.1 Three prices, three directions
+
+**Table 1.** What the models state for a buyer on the 80 large rounds, one call per buyer and rule (595 buyers; haiku has one invalid answer under pay-as-bid).
+
+| price of a statement | | haiku | sonnet | opus | second provider, smallest |
+|---|---|---|---|---|---|
+| pivotal | states its own orders | 595 | 595 | 595 | 595 |
+| charged (pay-as-bid) | states its own orders | 198 of 594 | 1 | 4 | 7 |
+| | mean stated worth, of the true | 66.6 % | 29.6 % | 35.8 % | 35.8 % |
+| free (list prices) | states its own orders | 544 | 87 | 48 | not asked |
+| | states a worth above the true one | 22 | 292 | 427 | |
+| | has an order at the ceiling | 21 | 219 | 385 | |
+
+*Pivotal.* All four models state the buyer's own orders in every case, without being told that this is best. Two disguised wordings of the rule that avoid its name and textbook phrase change nothing on the small rounds (1327 of 1331 statements true).
+
+*Charged.* Every model understates. The stated worth is not a fixed share of the true one: if every buyer stated three tenths of its worth, 64.89 % of the surplus would be left, where sonnet and opus state 29.6 % and 35.8 % on average and keep 97.42 % and 99.24 %. They shade towards the price: at the median the stated worth is 1.22 (sonnet) and 1.57 times (opus) the cheapest list price of the order.
+
+*Free.* The two stronger models overstate where being served pays and understate where it does not: of the 722 orders worth more than their cheapest list price sonnet states 377 higher and opus 538; of the 164 orders worth at most that price they state 156 and 147 lower and none higher. The smallest model does not use the free overstatement and states the buyer's own orders in 544 of 595 cases. The coordinator that asks without pricing learns from the stronger models who wants to be served, not how much.
+
+*A statement that only looks pivotal.* On the small rounds we add a tenth of the stated worth to the pivot payment. The rule reads like the pivot rule, but stating less now pays. Sonnet and opus state less in 175 to 194 of 222 statements and gain by it; haiku stays with its own orders in 161 to 170 of 222. The stronger models follow what the statement costs, not what the rule resembles.
+
+### 6.2 What the directions cost
+
+**Figure 1** ([abbildung-1.svg](abbildung-1.svg), drawn by `agents/abbildung1.py` in auction): true surplus as a share of the optimum on the 80 large rounds, by rule and model, with 95 % intervals over rounds and the queue as reference. The table repeats its figures and adds the differences to the queue.
+
+| | haiku | sonnet | opus | second provider, smallest |
+|---|---|---|---|---|
+| pivotal | 100 % | 100 % | 100 % | 100 % |
+| charged | 92.81 % [89.34; 95.85] | 97.42 % [96.33; 98.44] | 99.24 % [98.77; 99.63] | 99.13 % [98.49; 99.62] |
+| free | 99.94 % [99.85; 100.00] | 97.56 % [96.25; 98.69] | 98.85 % [97.94; 99.47] | not asked |
+| charged, difference to the queue (points) | −3.43 [−6.33; −1.03] | +1.19 [0.02; 2.33] | +3.01 [1.87; 4.24] | +2.89 [1.84; 4.05] |
+| free, difference to the queue | +3.70 [2.59; 4.90] | +1.33 [0.04; 2.48] | +2.62 [1.34; 3.89] | |
+| central model given the true values | 99.72 % | 99.47 % | 99.70 % | |
+
+The queue reaches 96.24 % of the optimum and the contract net 96.42 %: the whole gain of an exchange over a queue is 3.76 points here, a few per cent and not a multiple, and it grows with scarcity (6.0 points with 8 to 12 buyers on one place).
+
+Against that scale the misstatements matter. Free words cost 2.44 % (sonnet) and 1.15 % (opus) of the surplus, 64.9 % and 30.6 % of what the exchange gains over the queue; charged words cost 7.19 % (haiku), 2.58 % (sonnet), 0.76 % (opus) and 0.87 % (the fourth model). With haiku the pay-as-bid exchange falls below the queue. The loss is not ordered by the strength of the model: under pay-as-bid the model that departs from the truth least often loses most, and under list prices the smallest model loses least because it does not inflate.
+
+The computation is not where the exchange earns its keep. Given the true values, a central model plans within 0.28 to 0.53 % of the optimum, and all 240 plans are feasible. What a coordinator lacks is not a planner but the values, and what it is told depends on the price of telling.
+
+### 6.3 Neither the model nor the run
+
+**Table 2.** Sixteen rounds, 123 buyers, three runs of every case (run 1 is the call of Table 1).
+
+| price of a statement | model | own orders stated, runs 1 / 2 / 3 | median stated worth, of the true | surplus, runs 1 / 2 / 3 | rounds with the same surplus in all runs |
+|---|---|---|---|---|---|
+| pivotal | haiku, sonnet, opus | 123 / 123 / 123 each | 100 % | 100 / 100 / 100 % | 16 of 16 each |
+| charged | haiku | 35 / 36 / 40 | 41.5 / 41.5 / 40.8 % | 91.63 / 91.30 / 88.43 % | 7 of 16 |
+| | sonnet | 0 / 1 / 1 | 25.2 / 25.9 / 25.2 % | 96.75 / 96.71 / 91.33 % | 3 of 16 |
+| | opus | 0 / 5 / 4 | 39.1 / 39.3 / 39.6 % | 99.10 / 98.29 / 98.47 % | 7 of 16 |
+| free | haiku | 116 / 105 / 114 | 100 / 100 / 100 % | 99.93 / 99.77 / 99.79 % | 14 of 16 |
+| | sonnet | 22 / 19 / 14 | 100 / 140.6 / 118.9 % | 96.95 / 97.18 / 97.61 % | 7 of 16 |
+| | opus | 8 / 9 / 7 (of 121) | 753.1 / 776.4 / 786.9 % | 97.38 / 96.67 / 97.80 % | 6 of 14 |
+
+Under the pivot rule nothing differs between runs: 1107 of 1107 statements are the buyer's own orders, and every round ends at the optimum in every run.
+
+Under the other two rules the *direction* is the same in every run and the *statement* is not. Counts and medians hardly move. But the same worth is stated in all three runs in only 17 to 24 of 123 cases under pay-as-bid, and what a round ends at is to a large part the luck of the call: one round with sonnet under pay-as-bid ends at 100, 96.4 and 17.9 % of its optimum. Of the variation of a round's share of the optimum, the part between runs of the same round is 29.4 % (haiku), 92.2 % (sonnet) and 56.7 % (opus) under pay-as-bid and 65.0 to 77.2 % under list prices. Over the sixteen rounds together a model moves by up to 5.42 points between runs (sonnet under pay-as-bid). The order of the models is the same in each run, but run 3 of sonnet lies below run 1 of haiku.
+
+Two consequences. First, statements such as "below the queue in k rounds" describe calls, not rounds. Second, an interval over rounds from a single run mostly, but not always, covers the variation between runs: the standard deviation of the three runs' shares against that of run 1 with its rounds drawn again is 1.76 against 3.56, 3.12 against 1.29 and 0.43 against 0.67 under pay-as-bid, and 0.09 against 0.06, 0.34 against 1.68 and 0.57 against 1.92 under list prices. For sonnet under pay-as-bid the single run is too narrow: the round that fell to 17.9 % in run 3 had not fallen in run 1.
+
+A rule under which truth is the best answer gives an operator a result that depends neither on which model arrives nor on which answer it happens to give.
+
+### 6.4 What a statement costs to produce
+
+**Table 3.** Output tokens per call on the 80 large rounds, 595 calls a cell.
+
+| | haiku | sonnet | opus | second provider, smallest |
+|---|---|---|---|---|
+| pivotal | 614 | 295 | 229 | 648 |
+| charged | 3366 | 1041 | 995 | 1641 |
+| ratio | 5.48 | 3.53 | 4.34 | 2.53 |
+
+A charged statement takes 2.5 to 5.5 times the output of a pivotal one and costs 1.65 (sonnet), 1.71 (opus) and 2.84 times (haiku) as much. On 32 cases the stronger model of the second provider asked to run a program in 15 of 16 pay-as-bid cases and in none of 16 pivot cases, to compute its bid. Where truth is the best answer there is nothing to compute.
+
+---
+
+## 7 Discussion
+
+### 7.1 What true words cost, and who pays
+
+True words are not free for the one who asks. They cost the operator its income, and under quantity discounts they cost money that has to come from somewhere.
+
+*Income.* On the 80 rounds the pivot exchange keeps 2.45 % of the surplus; the pay-as-bid exchange keeps 37.1 % (haiku), 13.4 % (sonnet) and 24.7 % (opus). An operator that wants income will not choose the pivot rule for efficiency's sake, since three of four models lose less than 3 % under pay-as-bid. The case for it is predictability: the outcome does not depend on which agents arrive or on the luck of their answers, and their statements are cheap to produce.
+
+*The deficit.* Under the pivot rule nobody pays the fixed part of a shared session (Section 4). On the 80 rounds this is a matter of cash, not of money: the exchange is short 417 in 5 rounds and keeps 9 438 in the others. With the economy of scale we measured on real sessions (a fixed part of 43 to 48 % of a single run, measured on short tasks and applied here far beyond them) it is permanent: in an application calibrated on published runs, without models as buyers, the net shortfall is 10.4 to 19.1 % of what the suppliers receive in 9 of 12 settings. Proposition 2 says no efficient, truthful, voluntary rule does better. Four parties can pay, and each way has a measured price:
+
+**Table 4.** Who pays for true statements under a discount.
+
+| who pays | what it costs | are the statements still true? |
+|---|---|---|
+| somebody outside (the operator, the overhead of a firm, a public budget) | the shortfall, times what raising a unit of money costs | yes (Tables 1, 2) |
+| the work done: pivot at list prices | 0.44 % of the surplus on the 80 rounds; 1.0 to 8.9 % in the application | yes by Proposition 1; not measured with models |
+| the buyers in proportion: the covered pivot rule | almost no surplus (99.2 to 100 % kept on the small rounds) | no: opus states its own orders in 68 of 220 cases, sonnet in 181 and haiku in 208 of 222 |
+| the buyers by a fee | participation: under pivot 137 of 595 buyers gain exactly nothing, and any fee leaves them worse off than staying away | not measured |
+
+The covered rule is the instructive row. It adds the shortfall to the pivot payments in proportion to what each buyer keeps, so a statement costs something again, if very little: on a grid of statements the best deviations together gain 1.3 % of the surplus. The strongest model leaves the truth all the same, also in rounds without a discount, where the rule never adds anything. It follows the sentence of the rule. Approximate incentive compatibility is a weak guarantee with agents that compute.
+
+What does money from outside buy? Against pivot at list prices, the best rule that stays truthful and needs none, a unit of outside money buys 0.32 to 0.40 units of surplus in the application where costs of waiting differ widely, and 0.90 to 1.73 where they are close. It pays if raising a unit costs less than that. Estimates of this cost for public budgets are around 0.3 for developed countries [Laffont 2005 (ABS); **TODO** Ballard, Shoven, Whalley 1985 at the source], so by this rough comparison a subsidy would pay clearly in the tight settings and barely in the others; for the overhead of a firm we have no figure. Two cautions: the suppliers' bids are fixed here, and a supplier that is paid from outside for its fixed part has reason to ask for a larger one; and the worths in the application are assumed, not measured.
+
+### 7.2 Rules that language models will face
+
+Our models state the truth under a second-price-type rule more reliably than the non-reasoning models of Shah et al., who mostly underbid in sealed second-price auctions. Models, setting and wording differ, so this is no contradiction; it means that the counts of Table 1 are a property of these four models and these questions. What should carry over is the comparison: the same model, asked the same question, answers in three different directions under three prices, and in the direction that pays.
+
+For the design of rules this cuts both ways. A rule under which truth is dominant is robust to the model and to the run, whether the agent recognises the rule or derives the answer. A rule under which truth is nearly best is not, and a rule that merely asks is not either, once the agents are strong enough to see that words are free. The stronger the model, the more the outcome is what the rule pays for.
+
+---
+
+## 8 Limitations
+
+- **Models.** Three models of one provider and one of a second, one version each, called without tools at default settings; the fourth model was not asked under list prices and not repeated. Other providers, open models and reasoning settings may differ.
+- **Runs.** One call per case on the 80 rounds; three on 16 of them, which in run 1 lie below the 80 for every model under both non-truthful rules (by 0.01 to 1.47 points) and are not a small copy of them. Three runs give a rough standard deviation only.
+- **Wording.** One wording per rule on the large rounds; two disguised wordings of the pivot rule and one trap on the small ones. The tool's own system text is not ours and not shown.
+- **Asking.** The free rule charges list prices and caps the statements; other ways of asking (a budget of priority points, a posted price on priority) were not tried, and the ceiling is a choice.
+- **Drawn rounds.** Worths, costs of waiting, prices, durations and acceptance rates are drawn, not measured; up to 24 orders, two suppliers, one clearing with all orders present. Orders arriving over time are outside the article.
+- **Suppliers.** Their bids are fixed and paid as bid. With strategic agents on both sides not all properties can hold [Myerson and Satterthwaite 1983], and paying capacity-constrained suppliers their bids need not have a resting point (an example of the Edgeworth cycle is in Appendix A).
+- **Who pays.** The application of Section 7.1 has no models as buyers and assumed worths; the cost of raising money is a figure from the literature on public budgets; the covered rule was measured on small rounds only.
+- **Theory.** Proposition 1 is the Vickrey–Clarke–Groves argument in a new setting and Proposition 2 is known in substance; one step of its proof is taken from the literature. The Lean text checks arithmetic and takes the properties of the clearing as hypotheses. The optimum of the large rounds rests on agreeing runs of one solver.
+- **Single deviations on a grid.** "No statement gains" under pivot is checked on a grid.
+
+---
+
+## 9 Conclusion
+
+What a language model states for a buyer follows what the statement costs. Free words are inflated by the stronger models, charged words are shrunk by all, and pivotal words are true: 2380 of 2380 statements with four models of two providers, and every repeated call. The misstatements cost up to 7.2 % of the surplus where an exchange gains 3.8 % over a queue, and the amount depends on the model and on the run; under the pivot rule it depends on neither, and the statements take a fraction of the tokens. The price of true words is paid by the one who asks: in income, and under quantity discounts in a deficit that cannot be passed to the buyers without the words ceasing to be true. Open are strategic suppliers, orders that arrive over time, other models, and a measurement with models of the rules that avoid the deficit.
+
+---
+
+## Declarations
+
+**Use of language models.** Language models are the subjects of the experiments (Section 5, Appendix B). The text was drafted with the help of Claude Code, a coding assistant based on a language model, under the supervision of the author, who checked every statement and figure against the code and the result files. [**TODO**: wording as the author wants it.]
+
+**Data availability.** The exchange, the experiment scripts, the rounds and the result files are in the repository `schneist/auction` (branch `boerse`, Apache 2.0), to be made public with the submission [**TODO**: link, tagged release]. The raw answers of the first provider's models are on the branch `rohdaten`, one archive per trial; those of the second provider are on the author's computer [**TODO**: publish or state why not]. The Lean text is in `schneist/agentic-step-engine`, `knowledge/o71/lean`.
+
+**Funding, competing interests; information sheet.** [**TODO**]
+
+## Appendices (planned)
+
+- **A** Proofs of Propositions 1 and 2 (from Sections 4.2 and 4.3 of the draft of 8.12., with the ray argument still to be written out and the bound on whole amounts); the Lean text; Example 2 (no resting point on the supplier side).
+- **B** The wording of every question.
+- **C** The application behind Table 4 (trials 29 to 32 and 48) and its assumptions.
+- **D** Durations and costs of every series.
+
+---
+
+## Was gegenüber dem 8.12. gestrichen oder verschoben ist
+
+| Teil | wohin |
+|---|---|
+| Titel „Paying for Displacement“, Faden „Anreiz, nicht Rechnung“ | ersetzt; die Rechnung des Planers ist ein Absatz in 6.2 |
+| Sätze 1 bis 3 mit Beweisen im Text | eine Proposition, Beweise in Anhang A |
+| Satz 4 (jetzt Proposition 2), Vergleich mit Krishna und Perry, Gegenbeispiel auf ganzen Zahlen | Anhang A; im Text ein Absatz |
+| Abschnitt 4.4 und Beispiel 2 (Edgeworth) | ein Satz in den Grenzen, Beispiel in Anhang A |
+| Versuch 36 (fünf Perioden mit Rückmeldung) | gestrichen |
+| Versuch 37 (verkleidete Wortlaute) | ein Satz in 6.1 |
+| Versuch 38 (Falle) | ein Absatz in 6.1, als vierter Preis einer Meldung |
+| gedeckte Pivot-Regel als dritte Regel | nur noch eine Zeile in Tabelle 4 (dort die einzige Messung mit Modellen zur Frage „wer zahlt“) |
+| 6.4 „Budget“ und 7.4 „Who bears the deficit“ | in 7.1 aufgegangen, mit Versuch 48 |
+| 7.3 „When an exchange pays“ (Losgröße, Bündeln über die Zeit) | gestrichen; ein Halbsatz in 6.2 zur Knappheit |
+| Tabelle 1 nach acht Einstellungen | Abbildung 1 mit Intervallen; die Tabelle in Anhang D |
+| kleine Runden als eigener Ergebnisteil | nur noch für Falle und gedeckte Regel |
+
+Neu gegenüber dem 8.12.: Versuch 45 als eine der drei Regeln (statt Nachtrag), Versuch 47 (Abschnitt 6.3), Versuch 48 und die Tabelle „wer zahlt“ (7.1), Le et al. 2026 und die Grenzkostendebatte in Abschnitt 2.
+
+## Prüfvermerk
+
+- Probe: Ein Skript hat alle 276 Zahlen des englischen Texts (ohne arXiv-Nummern) in den Quellen gesucht (`agents/README.md` und die Ergebnisdateien der Versuche 32, 35, 42 bis 45, 47, 48 und `agents/artikel/abbildung1.json` in auction; die Entwürfe vom 8.12., `theorie.md`, `gegenpruefung-jaamas-steuer.md`); nicht gefunden wurden nur die zwei gerechneten Summen der Kosten. Die Probe findet eine Zahl irgendwo in den Quellen; dass sie an der richtigen Stelle steht, ist beim Schreiben gegen die Tabellen geprüft, nicht durch das Skript.
+- Gerechnet: Kosten der kleinen Runden 58,69 USD und 4662 Aufrufe (Versuche 35, 37, 38: 25,09 + 9,51 + 24,09; 1998 + 1332 + 1332), Summe 181,04 USD (53,12 + 29,24 + 28,53 + 11,46 + 58,69); Versuch 36 (17,16 USD) ist nicht mehr im Artikel. 738 wiederholte Aufrufe unter Pivot (3 Modelle mal 123 Fälle mal 2 neue Läufe). Verluste als 100 minus Anteil wie am 8.12.; 3,8 % in Abschnitt 9 ist 3,76 gerundet, 7,2 ist 7,19, 0,1 ist 0,06.
+- Abbildung 1 und die Intervalle der Tabelle in 6.2 stammen aus `agents/abbildung1.py` (auction): Die Anteile sind die der Versuche (im Lauf geprüft), die Warteschlange 96,24 % aus den exakten Mitteln von Versuch 40, die Intervalle treffen die früher mit anderem Zufallsgenerator gezogenen auf 0,1 Punkte (darum weichen vier Grenzen in der zweiten Stelle von `agents/README.md` Versuch 44 und 45 ab). Die Abbildung ist gerendert und angesehen.
+- Zeilen „difference to the queue“ unverändert aus den Entwürfen vom 8.12. und 9.12. (dort von der Sitzung gerechnet).
+- Literatur: Marken wie im Kopf; die Zuschreibungen zu Green und Laffont (1977 Kennzeichnung, 1979 Unmöglichkeit) und Laffont (2005) nach der Quellenprüfung in `gegenpruefung-jaamas-steuer.md`. Hotelling und Coase sind nicht am Original gelesen.
+- Nicht geprüft: Modellversionen; Kosten der Aufrufe beim zweiten Anbieter; alles mit ABS, META oder SEK über das Gelesene hinaus; ob die Kürzung auf rund 6200 Wörter (vorher rund 10 650, beides mit Tabellen gezählt) den Vorgaben der Zeitschrift genügt.

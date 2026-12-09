@@ -12,6 +12,8 @@ Zweiter Teil des englischen Textentwurfs nach der [Gliederung](gliederung-jaamas
 
 **Stand 9.12.:** Nach der Gegenprüfung ([Richtigkeit](gegenpruefung-jaamas.md), [Geschichte](gegenpruefung-jaamas-geschichte.md)) sind Zusammenfassung, Beitrag 2 bis 4, 7.1 und 9 auf das Gemessene umgestellt: „der Planer kann nicht erfragen“ ist durch das Ergebnis von Versuch 45 ersetzt, Satz 4 heißt Proposition 4, die Gemini-Serie (Versuch 44) ist genannt. Titel, Aufbau und Kürzungen sind offen, bis der Nutzer über die Geschichte entschieden hat; die übrigen Abschnitte (1 Anfang, 2, 7.2 bis 7.4, 8) sind noch auf dem Stand vom 8.12.
 
+**Abgelöst am 9.12.** durch [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md) (Rahmen „The Price of Asking“). Dieser Text wird nicht weitergeführt; er bleibt als Quelle der Beweise und der gestrichenen Teile stehen.
+
 ---
 
 ## Title (working)
