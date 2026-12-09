@@ -60,11 +60,13 @@ theorem b2_unerledigt_zahlt_null {X Y : Type} (feasX : X → Prop) (feasY : Y �
   omega
 
 /-- **Satz B3 für einen Auftraggeber.** Bei additiven Preisen zahlt b mindestens die Stückpreise `cb` seiner
-eigenen Stufen. `remove x`: x ohne die Aufträge von b; zulässig ohne b, und der Überschuss ist der der anderen plus
-die Stückpreise von b, die wegfallen (hier steckt die Additivität). -/
+eigenen Stufen. `remove x`: x ohne die Aufträge von b; zulässig ohne b, und der Überschuss ist mindestens der der
+anderen plus die Stückpreise von b, die wegfallen (hier steckt die Additivität). „Mindestens“, nicht „gleich“: Mit
+Plätzen rücken die Läufe der anderen nach, wenn die von b fehlen, und ihre Wartekosten können nur sinken
+(Gegenprüfung 9.12.; vorher stand hier eine Gleichung, die mit Plätzen nicht gilt). -/
 theorem b3_zahlung_mindestens_stueckpreise {X Y : Type} (feasX : X → Prop) (feasY : Y → Prop)
     (others : X → Int) (wY : Y → Int) (cb : X → Int) (remove : X → Y)
-    (hremove : ∀ x, feasX x → feasY (remove x) ∧ wY (remove x) = others x + cb x)
+    (hremove : ∀ x, feasX x → feasY (remove x) ∧ others x + cb x ≤ wY (remove x))
     (xs : X) (hxs : feasX xs)
     (y0 : Y) (hy0opt : ∀ y, feasY y → wY y ≤ wY y0) :
     cb xs ≤ wY y0 - others xs := by
@@ -88,7 +90,7 @@ der Stufen der einzelnen Auftraggeber. -/
 theorem b3 {B X : Type} {Y : B → Type} (L : List B) (feasX : X → Prop) (feasY : ∀ b, Y b → Prop)
     (others : B → X → Int) (wY : ∀ b, Y b → Int) (cb : B → X → Int) (cost : X → Int)
     (remove : ∀ b, X → Y b)
-    (hremove : ∀ b x, feasX x → feasY b (remove b x) ∧ wY b (remove b x) = others b x + cb b x)
+    (hremove : ∀ b x, feasX x → feasY b (remove b x) ∧ others b x + cb b x ≤ wY b (remove b x))
     (hadd : ∀ x, cost x = (L.map (fun b => cb b x)).sum)
     (xs : X) (hxs : feasX xs)
     (y0 : ∀ b, Y b) (hy0opt : ∀ b y, feasY b y → wY b y ≤ wY b (y0 b)) :
