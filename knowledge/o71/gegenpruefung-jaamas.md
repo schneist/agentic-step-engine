@@ -110,6 +110,17 @@ Kennzeichnung: **geprüft** = von der Sitzung an Code, Datei oder Rechnung nachg
 - **Argument:** Die Erklärung „the author … checked every statement and figure“ muss stimmen, bevor sie eingereicht wird; bisher hat die Sitzung geprüft, nicht der Autor.
 - **Argument:** Fragen, Regeln und Auswertung stammen von einem Modell desselben Anbieters wie die drei Versuchsmodelle; die Gemini-Probe (Versuch 44) ist die erste Gegenprobe von außen.
 
+## Nachtrag 9.12., abends: die Gemini-Serie (Versuch 44) zu A2 und A3
+
+Die Serie von Harrysole kam nach der Durchsicht (auction `boerse` 10cc342, `agents/round44/serie.json`; Antwort in `GEMINI_O71_20261208.md`). `gemini-4-hydrogen-low`, das kleinste angebotene Gemini-Modell, auf denselben 1190 Fällen wie Versuch 42, ein Lauf je Fall.
+
+- **Geprüft (aus den Zeilen nachgezählt):** unter Pivot 595 von 595 Meldungen die eigenen Aufträge, gemeinsam 100 %. Unter Zahlung des Gebots 7 von 595, im Mittel 35,8 % des wahren Werts, 441 Meldungen mit Gewinn, 33 Meldungen kosten allein Überschuss (zusammen 3 957), gemeinsam 364 702 von 367 915 (99,13 %).
+- **Geprüft (Bootstrap wie oben, 80 Runden):** 99,13 % [98,49; 99,63]; minus Warteschlange +2,89 Punkte [1,84; 4,05]; minus opus −0,12 [−0,73; 0,43]. Unter der Warteschlange in 5 von 80 Runden (haiku 25 von 79, sonnet 16, opus 6). Dieselbe Rechnung gibt für Versuch 42 haiku −3,43 [−6,33; −1,03], sonnet +1,19 [0,02; 2,33], opus +3,01 [1,87; 4,24], also die Werte von oben bis auf 0,05 Punkte.
+- **Folge für A2:** Das billigste Gemini-Modell verliert unter Zahlung des Gebots so wenig wie das teuerste Claude-Modell. „Unter Zahlung des Gebots fällt die Börse unter die Warteschlange“ gilt damit für eines von vier Modellen; als allgemeine Aussage ist es nicht zu halten. Der Verlust ordnet sich nicht nach der Preisklasse.
+- **Geprüft:** Was haiku in den Zahlen von den anderen trennt, ist die Streuung der Meldungen in einer Runde (Standardabweichung des angegebenen Werts in Prozent des wahren, Mittel über Runden: haiku 68,3 Punkte, sonnet 22,0, opus 23,4, Gemini 23,5) und 198 wahre Meldungen, die unter dieser Regel nichts bringen. **Vermutung:** Kürzen alle ähnlich, bleibt die Reihenfolge der Aufträge erhalten und damit der Überschuss; die Streuung zerstört ihn. Probe: Runden, in denen jeder denselben Anteil seines Werts meldet (ohne Modellaufrufe zu rechnen), gegen Runden mit der gemessenen Streuung.
+- **Folge für A3:** Unter Pivot sind es jetzt 2380 von 2380 Meldungen bei vier Modellen zweier Anbieter. Der Einwand „abschreiben oder verstehen“ bleibt; dass dasselbe Modell unter der anderen Regel in 588 von 595 Fällen nicht abschreibt, spricht gegen bloßes Abschreiben bei diesem Modell.
+- **Für den Artikel:** Die Einnahme der Börse fällt unter Zahlung des Gebots auf 89 895 von 367 915. Der Überschuss bleibt fast ganz, er geht nur an die Auftraggeber.
+
 ## D. Was hält
 
 - Die Zählungen selbst: unter Pivot wahr (664 von 666; 1785 von 1785; Gemini-Probe 32 von 32), unter Zahlung des Gebots nicht. Die Regel ändert das Verhalten derselben Modelle auf denselben Fragen.
@@ -121,7 +132,7 @@ Kennzeichnung: **geprüft** = von der Sitzung an Code, Datei oder Rechnung nachg
 
 ## E. Welcher Artikel sich halten ließe
 
-Statt „Anreiz, nicht Rechnen“: **„Unter Pivot hängt das Ergebnis nicht vom Können des Agenten ab, unter Zahlung des Gebots schon.“** Schwache Agenten zerstören unter der Erstpreisregel Überschuss bis unter eine Warteschlange, starke rechnen sich nah ans Optimum (und wollen dafür Werkzeuge, Versuch 44). Dazu passt alles, was gemessen ist. Die stärkere Aussage zum Planer braucht den Versuch aus A1.
+Statt „Anreiz, nicht Rechnen“: **„Unter Pivot hängt das Ergebnis nicht vom Können des Agenten ab, unter Zahlung des Gebots schon.“** Ein Modell von vieren (haiku) zerstört unter der Erstpreisregel Überschuss bis unter eine Warteschlange; die drei anderen (sonnet, opus, das kleinste Gemini-Modell) kommen auf 97,42 bis 99,24 %, und das starke Gemini-Modell will dafür Werkzeuge (Versuch 44). Welches Modell es trifft, folgt nicht der Preisklasse (Nachtrag oben). Dazu passt alles, was gemessen ist. Die stärkere Aussage zum Planer braucht den Versuch aus A1.
 
 ## F. Reihenfolge der Abhilfen (Vorschlag)
 
