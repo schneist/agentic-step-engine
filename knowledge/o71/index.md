@@ -22,6 +22,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Gliederung des Artikels für JAAMAS (Entwurf vom 8.12.)](gliederung-jaamas.md)
 - [Textentwurf der Abschnitte 3 bis 6, englisch](entwurf-jaamas-3-6.md) (8.12.; Modell, Zahlungsregeln und Sätze, Versuchsaufbau, Ergebnisse)
 - [Textentwurf: Zusammenfassung, Abschnitte 1, 2, 7 bis 9, Erklärungen, englisch](entwurf-jaamas-1-2-7-9.md) (8.12.)
+- [Gegenprüfung der Entwürfe](gegenpruefung-jaamas.md) (9.12.; vom Artikel zurück zu Sätzen, Versuchen, Code und Daten) und der [Bericht des Helfers als feindlicher Gutachter](gegenpruefung-jaamas-gutachter.md) (wörtlich)
 - [Literatur für JAAMAS, zweite Suche: Klassiker, AAMAS, IJCAI, OpenAlex](literatur-jaamas-2.md) (8.12.; Kennzeichnung je Eintrag, vier Punkte selbst nachgeprüft)
 - [Literatur für JAAMAS, dritte Prüfung: Autorenhinweise und vier Volltexte](literatur-jaamas-3.md) (8.12., Recherche im Browser des Nutzers; [Bericht wörtlich](literatur-jaamas-3-bericht.md))
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
