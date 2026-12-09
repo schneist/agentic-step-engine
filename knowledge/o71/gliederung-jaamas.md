@@ -2,13 +2,39 @@
 type: draft
 title: "Gliederung des Artikels für JAAMAS (Entwurf)"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 topic: O#71
 ---
 
-# Gliederung des Artikels für JAAMAS (Entwurf, 8. Dezember)
+# Gliederung des Artikels (Entwurf, 8. Dezember; neuer Rahmen 9. Dezember)
 
 Entwurf zur Abstimmung mit dem Nutzer. Zahlen stammen aus `agents/README.md` in `schneist/auction` (Zweig `boerse`, Stand 6d32db2) und aus `findings.md` (O#71); jede Zahl hier steht dort mit Lauf und Commit. Der Artikel wird englisch geschrieben; Titel und Abschnittsnamen deshalb englisch, die Erläuterungen deutsch.
+
+## Stand 9. Dezember: Rahmen „The Price of Asking“
+
+Der Nutzer hat am 9.12. den Rahmen gewählt („1 wie empfohlen“, [Durchsicht der Geschichte](gegenpruefung-jaamas-geschichte.md)). Der ganze Text steht neu in [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md); die Abschnitte unten sind der Stand vom 8.12. und gelten nur noch, wo dieser Abschnitt nichts anderes sagt. Zeitschrift oder erst Vorabdruck und Konferenz ist offen.
+
+**Titel:** *The Price of Asking: What LLM Agents Report When Their Words Are Free, Charged, or Pivotal*
+
+**Hauptaussage:** Was ein Sprachmodell für einen Auftraggeber meldet, folgt dem, was die Meldung kostet. Kostet sie nichts (Abrechnung zu Listenpreisen), übertreiben die stärkeren Modelle; ist sie der Preis (Zahlung des Gebots), kürzen alle; entscheidet sie nur über die Zuteilung (Pivot), melden alle wahr, und dann hängt das Ergebnis weder vom Modell noch vom Lauf ab. Wahre Meldungen haben einen Preis, den der Fragende zahlt.
+
+**Beiträge:** (1) Prüfstand: die Börse mit exakter Räumung und Proposition 1; (2) drei Preise, drei Richtungen auf 80 Runden mit vier Modellen, Verlust mit Intervallen gegen Warteschlange, Kontraktnetz und zentrales Modell; (3) weder Modell noch Lauf: drei Läufe auf 16 Runden (Versuch 47) und die Ausgabe-Tokens; (4) was wahre Meldungen kosten und wer zahlt (Einnahme des Betreibers, Fehlbetrag, Versuch 48, [Prüfung der Subventionsgeschichte](gegenpruefung-jaamas-steuer.md)).
+
+**Aufbau:** 1 Introduction · 2 Related work · 3 The exchange · 4 Three prices for a statement (Proposition 1, Fehlbetrag, Pivot zu Listenpreisen) · 5 Experimental design · 6 Results (6.1 Three prices, three directions; 6.2 What the directions cost; 6.3 Neither the model nor the run; 6.4 What a statement costs to produce) · 7 Discussion (7.1 What true words cost, and who pays; 7.2 Rules that language models will face) · 8 Limitations · 9 Conclusion · Anhänge A Beweise, B Wortlaute, C Anwendung, D Dauern und Kosten.
+
+**Tabellen und Abbildungen:** T1 Meldungen je Preis und Modell; A1 Überschuss mit Intervallen ([abbildung-1.svg](abbildung-1.svg), `agents/abbildung1.py` in auction); T2 drei Läufe; T3 Tokens; T4 wer zahlt.
+
+**Was noch fehlt, nach Vorrang (9.12.):**
+
+1. Entscheidung des Nutzers: Zeitschrift oder Vorabdruck; dritter Anbieter (OpenAI, Schlüssel über das Formular).
+2. Zweiter Löser oder duale Schranke auf den 80 Runden.
+3. Messung mit Modellen zu „wer zahlt“ (Pivot zu Listenpreisen, gedeckte Regel, Gebühr) auf Runden mit der gemessenen Linie; kostet Geld, Betrag erst nach einer Probe.
+4. Gemini unter der Abrechnung zu Listenpreisen und in Wiederholung (Rechner des Nutzers); Probe mit dem stärkeren Modell frühestens ab 13.12.
+5. Ein anderer Weg zu fragen als Vergleich (Prioritätsmenü, Budget an Punkten).
+6. Anhang A ausschreiben (Strahlargument zu Proposition 2, Schranke auf ganzen Beträgen); Hotelling, Coase, Green und Laffont am Original; EC-Tagungsbände.
+7. Modellversionen, Kosten beim zweiten Anbieter, Erklärungen, Informationsblatt.
+
+Erledigt seit dem 8.12.: Streuung (Versuch 47, statt „zweiter und dritter Lauf für Versuch 42“); Planer, der fragt (Versuch 45); zweiter Anbieter (Versuch 44); Rohantworten gesichert (Zweig `rohdaten`).
 
 ## Arbeitstitel
 

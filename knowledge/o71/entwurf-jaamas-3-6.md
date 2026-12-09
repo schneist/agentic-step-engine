@@ -10,6 +10,8 @@ topic: O#71
 
 Erster englischer Textentwurf nach der [Gliederung](gliederung-jaamas.md). Geschrieben mit Claude Code (Sprachmodell); JAAMAS und Springer verlangen, diese Hilfe beim Schreiben offenzulegen, die Nutzung der Modelle als Versuchspersonen steht ohnehin im Methodenteil (5.2). Jede Zahl stammt aus `agents/README.md` in `schneist/auction` (Zweig `boerse`, Stand d3a3744) oder aus [theorie.md](theorie.md); abgeleitete Zahlen (Differenzen zu 100 %, Summe der Kosten) sind gerechnet. Offene Stellen stehen in eckigen Klammern mit **TODO**. Literatur als Platzhalter `[Autor Jahr]`, Belege in [literatur-jaamas-2.md](literatur-jaamas-2.md) und [literatur-jaamas-3.md](literatur-jaamas-3.md).
 
+**Abgelöst am 9.12.** durch [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md) (Rahmen „The Price of Asking“). Dieser Text wird nicht weitergeführt; er bleibt als Quelle der Beweise und der gestrichenen Teile stehen.
+
 ---
 
 ## 3 Model
