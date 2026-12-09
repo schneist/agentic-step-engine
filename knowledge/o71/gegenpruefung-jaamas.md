@@ -121,6 +121,16 @@ Die Serie von Harrysole kam nach der Durchsicht (auction `boerse` 10cc342, `agen
 - **Folge für A3:** Unter Pivot sind es jetzt 2380 von 2380 Meldungen bei vier Modellen zweier Anbieter. Der Einwand „abschreiben oder verstehen“ bleibt; dass dasselbe Modell unter der anderen Regel in 588 von 595 Fällen nicht abschreibt, spricht gegen bloßes Abschreiben bei diesem Modell.
 - **Für den Artikel:** Die Einnahme der Börse fällt unter Zahlung des Gebots auf 89 895 von 367 915. Der Überschuss bleibt fast ganz, er geht nur an die Auftraggeber.
 
+## Nachtrag 9.12., spät: A1 gemessen (Versuch 45), die Vermutung zur Streuung geprüft (Versuch 46)
+
+Der Nutzer hat beide Wege freigegeben („2 beides“). Einzelheiten und Proben im README von auction (`agents/README.md`, Versuche 45 und 46).
+
+- **A1, geprüft:** Dieselben 595 Auftraggeber melden an eine Börse, die nur Listenpreise verlangt (eine höhere Meldung kostet nichts; öffentliche Decke). haiku meldet in 544 von 595 Fällen die eigenen Aufträge; sonnet und opus melden in 292 und 427 Fällen einen Wert über dem wahren, und zwar für Aufträge, die mehr wert sind als ihr Listenpreis (377 und 538 von 722 Aufträgen), und einen niedrigeren für die anderen (156 und 147 von 164). Gemeinsam 99,94 %, 97,56 % [96,27; 98,68] und 98,85 % [97,95; 99,48] des Optimums.
+- **Folge für A1:** Der Satz gilt schwächer, als er im Entwurf stand. Ein Koordinator, der fragt und die Antwort nicht bepreist, bekommt von den zwei stärkeren Modellen überhöhte Angaben und verliert 2,44 und 1,15 % des Überschusses, das sind 64,9 und 30,6 % dessen, was die Börse über der Warteschlange gewinnt. Er fällt im Mittel nicht unter die Warteschlange. Das ist etwa so viel, wie Zahlung des Gebots mit denselben Modellen verliert (Unterschied +0,14 [−1,37; 1,56] und −0,39 [−1,32; 0,35] Punkte).
+- **Die Vermutung zur Streuung (Nachtrag oben), geprüft und widerlegt:** Meldet jeder Auftraggeber denselben Anteil seines Werts, bleiben bei 3/10 nur 64,89 % des Überschusses (mit gleich gekürzten Zeitkosten 74,52 %). Die Modelle melden im Mittel 29,6 bis 35,8 % und verlieren 0,76 bis 2,58 %; sie kürzen also nicht um einen Anteil, sondern zum Preis hin (gemeldeter Wert im Median das 1,22- bis 1,57-fache der billigsten Listenkosten). Gemischte Runden kosten für sich wenig (96,06 % gegen 96,34 %).
+- **B2, behoben:** Lean `hremove` ist jetzt eine Ungleichung; der Prosabeweis von Satz 3 sagt „mindestens“.
+- **In den Entwürfen berichtigt:** Zusammenfassung, Beiträge, 7.1, 9; Satz 4 als Proposition für reelle Beträge mit dem Gegenbeispiel; 5.2 und 5.4; 6.3 mit Intervallen; 6.5 und 6.6 neu. Offen bleiben B3 (zweiter Löser), B4, B5, C1 (Prioritätsmenü), C3, wiederholte Läufe, Tabellen 1 und 2, Titel und Aufbau ([gegenpruefung-jaamas-geschichte.md](gegenpruefung-jaamas-geschichte.md)).
+
 ## D. Was hält
 
 - Die Zählungen selbst: unter Pivot wahr (664 von 666; 1785 von 1785; Gemini-Probe 32 von 32), unter Zahlung des Gebots nicht. Die Regel ändert das Verhalten derselben Modelle auf denselben Fragen.

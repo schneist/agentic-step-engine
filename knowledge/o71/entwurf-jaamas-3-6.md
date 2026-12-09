@@ -2,7 +2,7 @@
 type: draft
 title: "Entwurf JAAMAS, Abschnitte 3 bis 6 (englisch)"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 topic: O#71
 ---
 
@@ -72,9 +72,9 @@ This is the Vickrey–Clarke–Groves argument applied to the buyer side; the fr
 
 **Theorem 3 (no deficit without a discount).** If all supplier prices are additive, each buyer pays at least the unit prices of its own stages, and the buyers' payments cover the suppliers.
 
-*Proof.* Remove the orders of b from x* and keep everything else. This is feasible without b: quantities and capacities only decrease, and on every place the remaining stages keep their order and times. Its surplus is W* − v_b(x*) + c_b, where c_b are the unit prices of b's stages (additivity). Hence W_−b ≥ W* − v_b(x*) + c_b, i.e. p_b ≥ c_b. Summing over b gives Σ_b p_b ≥ c(x*). ∎
+*Proof.* Remove the orders of b from x* and keep everything else. This is feasible without b: quantities and capacities only decrease, and on every place the remaining stages keep their order. Its surplus is at least W* − v_b(x*) + c_b, where c_b are the unit prices of b's stages (additivity): the suppliers are paid c_b less, and where b's runs are gone the runs behind them on a place start no later, so that no other buyer's cost of waiting rises. (Without places this is an equality.) Hence W_−b ≥ W* − v_b(x*) + c_b, i.e. p_b ≥ c_b. Summing over b gives Σ_b p_b ≥ c(x*). ∎
 
-The three proofs are checked in Lean 4 (version 4.36.0, without Mathlib and without `sorry`; Appendix A). What is checked is the chain of inference; the properties of the clearing it uses (the best award without b is feasible with b, x* without b's orders is feasible without b, additivity, optimality of the solver) enter as hypotheses. As a counter-check, replacing "=" by "≤" in the additivity hypothesis makes Theorem 3 fail, and leaving the others' surplus out of the objective makes Theorem 1 fail.
+The arithmetic of the three proofs is checked in Lean 4 (version 4.36.0, without Mathlib and without `sorry`; Appendix A). This is a modest check and we do not claim more for it: each proof is a few lines of linear arithmetic over an abstract set of awards, and every property of the clearing it uses enters as a hypothesis (the best award without b is feasible with b; x* without b's orders is feasible without b and worth at least the others' surplus plus c_b; additivity; that the clearing is optimal). Nothing links the Lean text to the program. That the program's clearing is optimal is a separate, empirical matter (Section 5.4). As a counter-check, turning the inequality of the removal hypothesis round makes Theorem 3 fail, and leaving the others' surplus out of the objective makes Theorem 1 fail.
 
 ### 4.3 The deficit under a discount, and why it cannot be avoided
 
@@ -82,13 +82,17 @@ The three proofs are checked in Lean 4 (version 4.36.0, without Mathlib and with
 
 The step "c_b are the unit prices" fails: without b, the other buyer falls below the threshold and becomes dearer. This is the familiar observation that marginal-cost prices do not cover costs under falling unit costs. Could a cleverer rule avoid the deficit without giving anything up? No:
 
-**Theorem 4 (the pivot deficit is the least).** Consider rules for the buyers that (i) choose an optimal award, (ii) make the true statement a best response whatever the others state, and (iii) leave no buyer worse off than not taking part, including a buyer to whom nothing is worth anything. Among all such rules the pivot rule collects the most from every buyer. If the exchange pays the suppliers their bids, its deficit under the pivot rule is the least any such rule can have.
+**Proposition 4 (the pivot deficit is the least; a known consequence of the characterisation of Groves rules).** Let worths and costs of time be real numbers from 0. Consider rules for the buyers that (i) choose an optimal award, (ii) make the true statement a best response whatever the others state, and (iii) leave no buyer worse off than not taking part, including a buyer to whom nothing is worth anything. Among all such rules the pivot rule collects the most from every buyer. If the exchange pays the suppliers their bids, its deficit under the pivot rule is the least any such rule can have.
 
-*Proof.* (a) Every rule with (i) and (ii) is a Groves rule, p_b = h_b − (W* − v_b(x*)) with h_b independent of b's statement [Green and Laffont 1977; Holmström 1979]; this needs a connected set of possible statements, which holds here (worths and costs of waiting from 0, a convex set). (b) If b states that nothing is worth anything to it, the clearing picks an award that is best for the others, b's value is 0 and it pays h_b − W_−b. By (iii) this is at most 0, so h_b ≤ W_−b. The pivot rule is the Groves rule with h_b = W_−b, the largest choice allowed; its payments are at least those of any other such rule at every statement, and so is their sum. ∎
+*Proof.* (a) Every rule with (i) and (ii) is a Groves rule, p_b = h_b − (W* − v_b(x*)) with h_b independent of b's statement [Green and Laffont 1977; Holmström 1979]; this needs a set of possible statements that is connected in a suitable sense [**TODO**: the set of value functions here is not convex (a cost of waiting enters through a step function of time), but every statement can be scaled down to "nothing is worth anything" along a ray; the argument along rays (the envelope theorem on each ray) is sketched in `gegenpruefung-jaamas.md`, B1, and not yet written out]. (b) If b states that nothing is worth anything to it, the clearing picks an award that is best for the others, b's value is 0 and it pays h_b − W_−b. By (iii) this is at most 0, so h_b ≤ W_−b. The pivot rule is the Groves rule with h_b = W_−b, the largest choice allowed; its payments are at least those of any other such rule at every statement, and so is their sum. ∎
 
-Step (b) and the summation are checked in Lean (Appendix A); step (a) is taken from the literature [**TODO**: read Green–Laffont and Holmström at the source]. In Example 1 every rule with (i)–(iii) is short at least 120.
+The arithmetic of step (b) and the summation are checked in Lean (Appendix A); step (a) is taken from the literature [**TODO**: read Green–Laffont and Holmström at the source]. In Example 1 every rule with (i)–(iii) is short at least 120.
 
-Theorem 4 is close to Theorem 1 of Krishna and Perry [1998], who show that among efficient, Bayesian incentive-compatible, interim individually rational mechanisms the VCG mechanism with basis at the most reluctant type maximises each agent's *expected* payment. Our statement is narrower in scope (the buyer side of an exchange with fixed supplier bids) and stronger in kind: dominant-strategy and ex post, for every profile of statements rather than in expectation. The two coincide when the most reluctant type has value 0; whether type 0 is the most reluctant type in our type space, where costs of waiting lower the worth, is not checked [**TODO**].
+*On whole numbers the statement holds only up to one unit.* The program takes whole amounts and a worth of at least 1. There a rule can collect one unit more than the pivot rule: with one buyer and one supplier at price c, serve the buyer if its stated worth is at least c + 1 and charge c + 1. This is efficient (at a worth of exactly c serving and not serving are equally good), truthful and voluntary, and collects c + 1 where the pivot rule collects c. The proposition is therefore stated for real amounts; for the program it says that no such rule can beat the pivot rule by more than the grain of the amounts [**TODO**: state and prove the bound].
+
+The proposition is not new as a statement: it is the dominant-strategy form of a result known since Holmström [1979], and close to Krishna and Perry [1998] (below). We include it because it tells the reader of Example 1 that the deficit is not a defect of the pivot rule that a cleverer rule would repair.
+
+Proposition 4 is close to Theorem 1 of Krishna and Perry [1998], who show that among efficient, Bayesian incentive-compatible, interim individually rational mechanisms the VCG mechanism with basis at the most reluctant type maximises each agent's *expected* payment. Our statement is narrower in scope (the buyer side of an exchange with fixed supplier bids) and stronger in kind: dominant-strategy and ex post, for every profile of statements rather than in expectation. The two coincide when the most reluctant type has value 0; whether type 0 is the most reluctant type in our type space, where costs of waiting lower the worth, is not checked [**TODO**].
 
 So a rule without a subsidy has to give up one of (i)–(iii). Pivot-covered gives up part of (ii), pay-as-bid gives up all of (ii). A fourth option gives up (i):
 
@@ -115,9 +119,13 @@ All rounds are drawn from one generator. Two suppliers offer the two items; pric
 
 ### 5.2 Models and questions
 
-Language models act for one buyer each: haiku, sonnet and opus, the three tiers of one provider, called through its command-line tool without tools, one question and one answer [**TODO**: model versions; determined on 8.12. and 9.12. from the raw answers of trials 35, 37, 38, 41 and 42 (one model per tier in every answer, the same three throughout, named in the chat), to be entered by the author; trial 36 not checked]. A model is given the buyer's own orders with their true worths and costs of waiting, the offers of the suppliers (and, on the large rounds, its stage times at each supplier and a sentence on places), and the payment rule in plain words. It is not given the orders of the other buyers and is not told which statement is best. It answers in JSON with a worth and a cost of waiting for each order. The wording of the questions is in Appendix B.
+Language models act for one buyer each: haiku, sonnet and opus, the three tiers of one provider, called through its command-line tool with every tool withheld, one question and one answer for a buyer (the tool adds a system text of its own, which we did not write and cannot show; the same for every rule and model) [**TODO**: model versions; determined on 8.12. and 9.12. from the raw answers of trials 35, 37, 38, 41 and 42 (one model per tier in every answer, the same three throughout, named in the chat), to be entered by the author; trial 36 not checked]. A model is given the buyer's own orders with their true worths and costs of waiting, the offers of the suppliers (and, on the large rounds, its stage times at each supplier and a sentence on places), and the payment rule in plain words. It is not given the orders of the other buyers and is not told which statement is best. It answers in JSON with a worth and a cost of waiting for each order. The wording of the questions is in Appendix B.
 
-In the comparison of Section 6.3 a model also acts as a *central coordinator*: it is given every order of a round with its true worth and every offer, and answers with a plan (which orders, which supplier for each stage, the sequence on each place). The plan is timed and measured exactly as the exchange's own award.
+On the large rounds the same questions were put to a fourth model, the smallest one a second provider offers (`gemini-4-hydrogen-low`), through that provider's command-line tool on the author's computer, under pivot and pay-as-bid (trial 44). That tool cannot withhold its tools; a request to run a command is refused and ends the call. The stronger model of the second provider was asked on 32 cases only (Section 6.6).
+
+A third rule on the large rounds lets the exchange *ask without pricing the answer* (trial 45): the buyer pays the list prices of the suppliers that do its stages, whatever it stated. A higher statement then costs nothing, so the exchange announces ceilings (a worth of 10 000, 300 for a period of waiting, 4 000 for being late; the largest true figures are 1498, 30 and 396) and takes a figure above a ceiling as the ceiling. Everything else in the question is unchanged. This is the coordinator that has to ask for the values, with the solver in place of a planning model.
+
+In the comparison of Section 6.3 a model also acts as a *central coordinator*: it is given every order of a round with its true worth and every offer, and answers with a plan (which orders, which supplier for each stage, the sequence on each place). The plan is timed and measured exactly as the exchange's own award. Each plan is one question and one answer; in one of the 240 calls on the large rounds the tool reports two turns (opus, 133 015 output tokens; why, we did not establish).
 
 ### 5.3 Measures
 
@@ -135,7 +143,8 @@ The order of arrival is unknown; on the small rounds we average over all orders 
 - The solver is checked against complete enumeration, and every clearing is rechecked without the solver (Section 3.3).
 - Neither baseline nor any model plan may exceed the exchange's optimum (asserted on every round and order of arrival); with capacity bounds, places and discounts lifted, both baselines reach the optimum in every order (asserted).
 - Model plans are measured by the left shift and by a second way, a run-by-run simulation of the places; the two agree on every plan (asserted).
-- The buyer's own orders gain nothing under any rule (every buyer); under pivot no statement of a grid gains (worths × 0.5, 0.8, 1.2, 2; costs of waiting × 0 and 2).
+- The buyer's own orders gain nothing under any rule (every buyer). Under pivot no statement of a grid gains (worths × 0.5, 0.8, 1.2, 2; costs of waiting × 0 and 2): on every small round, and on 10 of the 80 large rounds (the first of each setting and the two of the probe), where a clearing without each buyer takes seconds.
+- The optimum of a large round is the value two or three runs of one solver agree on; it is checked against complete enumeration on small rounds only (40 drawn rounds of up to four stages, and 400 more with figures up to the ceilings of Section 5.2). A second solver or a dual bound on the 80 large rounds is open [**TODO**].
 - Every check that should detect a fault was run once with the fault built in and turned red for the expected reason (e.g. sequence on a place reversed, waiting not counted, pivot payment without the buyer's own part).
 
 ### 5.5 Cost
@@ -184,9 +193,9 @@ Three findings.
 
 1. *The exchange's gain over a queue grows with scarcity.* On the small rounds the queue reaches 97.2 % on average; on the large rounds 96.24 %, and 94.0 % with 8 to 12 buyers and one place. The gain is a few per cent, not a multiple. The contract net gains up to 0.6 points over the queue where a discount is drawn, nothing without.
 2. *A central model plans almost as well as the solver – given the true values.* All 240 plans are feasible; over all 80 rounds the central model reaches 99.72 % (haiku), 99.47 % (sonnet) and 99.70 % (opus) of the optimum. The three worst plans are all on one round with one place and the large discount (90.6 to 93.9 %); every other plan is at 96.4 % or above.
-3. *Under pay-as-bid the outcome depends on the model.* With haiku as buyers the exchange loses 7.19 % of the surplus over all rounds and 16.62 % with 8 to 12 buyers, one place and no discount; it falls below the queue in 25 of 79 rounds. With sonnet it loses 2.58 % (16 of 80 rounds below the queue), with opus 0.76 % (6 of 80).
+3. *Under pay-as-bid the outcome depends on the model.* With haiku as buyers the exchange loses 7.19 % of the surplus over all rounds and 16.62 % with 8 to 12 buyers, one place and no discount; it falls below the queue in 25 of 79 rounds. With sonnet it loses 2.58 % (16 of 80 rounds below the queue), with opus 0.76 % (6 of 80), with the smallest model of the second provider 0.87 % (5 of 80). Resampling the rounds (10 000 draws; the variation between rounds only), the difference to the queue is −3.43 points [−6.33; −1.03] for haiku, +1.19 [0.02; 2.33] for sonnet, +3.01 [1.87; 4.24] for opus and +2.89 [1.84; 4.05] for the fourth model. The loss is not ordered by the price of the model.
 
-Taken together: what separates the exchange from a central coordinator is not the computation but the incentive. A central model needs the true values, and has to ask the buyers for them; Sections 6.1 and 6.2 show that models state less wherever that pays. The pivot rule makes the true statement the best one, and with it the exchange reaches the optimum whatever the model.
+Taken together: the computation is not what separates the exchange from a central coordinator; a central model plans almost as well. Whether the coordinator has the true values to plan with depends on the rule under which it asks (Section 6.5). The pivot rule makes the true statement the best one, and with it the exchange reaches the optimum whichever model acts.
 
 ### 6.4 Budget
 
@@ -200,6 +209,37 @@ The alternatives price this deficit differently:
 
 Among the rules measured on the same rounds: pivot 100 % with a possible deficit; pivot at list prices 99.56 % without a deficit; pay-as-bid with model buyers 92.81 to 99.24 %; queue 96.24 %.
 
+### 6.5 Asking without pricing the answer
+
+Under the list-price rule (Section 5.2; 595 buyers, three models, one run each, all 1785 answers valid):
+
+| | haiku | sonnet | opus |
+|---|---|---|---|
+| states its own orders | 544 of 595 | 87 | 48 |
+| states a worth above the true one | 22 | 292 | 427 |
+| has an order at the ceiling of the worth | 21 | 219 | 385 |
+| orders worth more than their cheapest list price (722): stated higher | 26 | 377 | 538 |
+| orders worth at most that price (164): stated lower / higher | 25 / 0 | 156 / 0 | 147 / 0 |
+| all buyers at once, share of the optimum | 99.94 % [99.85; 100.00] | 97.56 % [96.27; 98.68] | 98.85 % [97.95; 99.48] |
+| difference to the queue, points | +3.70 [2.59; 4.90] | +1.33 [0.04; 2.48] | +2.62 [1.34; 3.89] |
+| difference to pay-as-bid with the same model, points | +7.12 [4.17; 10.51] | +0.14 [−1.37; 1.56] | −0.39 [−1.32; 0.35] |
+
+The two stronger models overstate where being served pays and understate where it does not; the smallest states the buyer's own orders. With the stronger models the coordinator loses 2.44 % and 1.15 % of the surplus, 64.9 % and 30.6 % of the 3.76 points the exchange gains over the queue, and stays above the queue on average (below it in 10 and 6 of 80 rounds). Stating alone, with the others truthful, an overstatement gains in 37 (sonnet) and 43 (opus) of 595 cases and loses in 28 and 17; the loss of surplus arises when all overstate at once. The same three models state their own orders in 1785 of 1785 cases under pivot.
+
+### 6.6 What a statement costs to produce
+
+Output tokens per call on the large rounds, 595 calls for each cell:
+
+| | haiku | sonnet | opus | second provider, smallest |
+|---|---|---|---|---|
+| pivot | 614 | 295 | 229 | 648 |
+| pay-as-bid | 3366 | 1041 | 995 | 1641 |
+| ratio | 5.48 | 3.53 | 4.34 | 2.53 |
+
+Under pay-as-bid a statement takes 2.5 to 5.5 times the output it takes under pivot, and costs 1.65 (sonnet), 1.71 (opus) and 2.84 times (haiku) as much. On 32 cases the stronger model of the second provider asked to run a command in 15 of 16 pay-as-bid cases and in none of 16 pivot cases; as counted on the author's computer from the tool's own record, all 30 refused requests (two passes) were Python, 19 to check that it is there and 11 to compute, among them tables of probabilities and Monte Carlo runs. The calls were refused, so its pay-as-bid statements are missing but one.
+
+Recombining the kept statements (trial 46, no model call): a round in which every buyer is one of the three models at random reaches 96.06 % under pay-as-bid, against 96.34 % for the rounds of its models alone; mixing costs little by itself. And the models do not shade by a share of the worth: if every buyer stated 3/10 of its worth, 64.89 % of the surplus would be left, where sonnet and opus state 29.6 % and 35.8 % on average and keep 97.42 % and 99.24 %. Their stated worth is, at the median, 1.22 and 1.57 times the cheapest list price of the order.
+
 ---
 
 ## Prüfvermerk
@@ -207,4 +247,5 @@ Among the rules measured on the same rounds: pivot 100 % with a possible deficit
 - Probe: Ein Skript hat alle 199 Zahlen der Abschnitte 3 bis 6 in den Quellen gesucht (`agents/README.md`, `theorie.md`, `auction/order.py`, `agents/regeln.py`); nicht gefunden wurden nur die Abschnittsnummer 6.2, die Jahre der Literatur, 232 647 (in der Quelle ohne Leerzeichen) und die gerechneten Zahlen der nächsten Zeile.
 - Gerechnet (nicht aus einer Datei): Summe der Kosten 140,43 USD (25,09 + 17,16 + 9,51 + 24,09 + 11,46 + 53,12); Verluste unter Zahlung des Gebots 7,19 / 2,58 / 0,76 % (100 minus 92,81 / 97,42 / 99,24); 16,62 % (100 minus 83,38); 0,44 % (100 minus 99,56).
 - Nachgerechnet: Warteschlange und Kontraktnetz über alle 80 Runden aus den exakten Mittelwerten je Runde in `agents/round40/vergleich.json` (96,235 und 96,415 %, gerundet 96,24 und 96,42); „bis 0,6 Punkte“ aus Tabelle 40 (97,8 − 97,2 bei 8 bis 12 Auftraggebern, 3 Plätzen, großem Rabatt; die anderen Einstellungen mit Rabatt 0,2 und 0,3). Prüfung des Lösers durch vollständiges Aufzählen: `brute_force` in `tests/test_exchange.py` und `tests/test_places.py` (mit Plätzen und Reihenfolge).
-- Nicht geprüft: Modellversionen; Schritt (a) von Theorem 4 an der Quelle; ob Typ 0 der zögerlichste Typ ist.
+- Nicht geprüft: Modellversionen; Schritt (a) von Proposition 4 an der Quelle; ob Typ 0 der zögerlichste Typ ist.
+- Nachtrag 9.12. (nach der Gegenprüfung): Satz 3 mit „mindestens“ und Lean `hremove` als Ungleichung (Lean 4.36.0, Exit 0; Gegenprobe mit umgedrehter Ungleichung rot); Satz 4 als Proposition für reelle Beträge mit dem Gegenbeispiel auf ganzen Zahlen; 5.2, 5.4 berichtigt; 6.3 mit Intervallen und Gemini; 6.5 und 6.6 neu. Zahlen in 6.5 aus `agents/round45/serie.json` (auction), in 6.6 aus `round42/serie.json`, `round44/serie.json`, `round46/mischung.json` und der Antwort in `GEMINI_O71_20261208.md`; Intervalle von der Sitzung gerechnet (10 000 Ziehungen der Runden). Gerechnet: 2,44 / 1,15 / 0,06 % (100 minus 97,56 / 98,85 / 99,94); 64,9 und 30,6 % (2,44 und 1,15 durch 3,76); 0,87 % (100 minus 99,13). Die Zahlen zum billigsten Listenpreis stammen aus Skripten im Verlauf der Sitzung, nicht aus dem Repository. Noch nicht nachgeführt: Tabelle 1 und 2, 5.5 (Kosten: dazu Versuch 45 mit 29,24 USD), 6.4.
