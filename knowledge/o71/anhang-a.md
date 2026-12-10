@@ -8,13 +8,15 @@ topic: O#71
 
 # Anhang A: Beweise und Beispiele (Entwurf, 10. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Die Beweise von Proposition 1 stammen aus dem Entwurf vom 8.12. ([entwurf-jaamas-3-6.md](entwurf-jaamas-3-6.md), Abschnitt 4.2). Der Beweis von Proposition 2 ist neu geschrieben: Der alte Schritt (b) („meldet b, dass ihm nichts etwas wert ist, wählt die Räumung eine für die anderen beste Zuteilung ohne b“) stimmt nicht, wenn ein Rabatt auf jede Einheit einen wertlosen Auftrag für die anderen nützlich macht (Beispiel N, am Löser gerechnet: `agents/satz2_beispiel.py` in auction). Der neue Beweis braucht die Literatur nicht mehr für den Schritt entlang der Strahlen und nennt die Annahme, an der er hängt. Literaturmarken wie im Entwurf (L#38). Geschrieben mit Claude Code (Sprachmodell); der Beweis ist von einem unabhängigen Leser gegengelesen (Vermerk am Ende), nicht von einem Menschen.
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Die Beweise von Proposition 1 stammen aus dem Entwurf vom 8.12. ([entwurf-jaamas-3-6.md](entwurf-jaamas-3-6.md), Abschnitt 4.2). Der Beweis von Proposition 2 ist neu geschrieben: Der alte Schritt (b) („meldet b, dass ihm nichts etwas wert ist, wählt die Räumung eine für die anderen beste Zuteilung ohne b“) stimmt nicht, wenn ein Rabatt auf jede Einheit einen wertlosen Auftrag für die anderen nützlich macht (Beispiel N, am Löser gerechnet: `agents/satz2_beispiel.py` in auction). Der neue Beweis braucht die Literatur nicht mehr für den Schritt entlang der Strahlen und nennt die Annahme, an der er hängt. Literaturmarken wie im Entwurf (L#38). Geschrieben mit Claude Code (Sprachmodell); der Beweis ist von einem unabhängigen Leser (ebenfalls ein Sprachmodell, ohne den Verlauf der Sitzung) gegengelesen, nicht von einem Menschen (Vermerk am Ende).
 
 ---
 
 ## A.1 Setting
 
 The suppliers' bids and the statements of the other buyers are fixed throughout. A buyer b has orders. An order has a *workflow* (with what it asks of a run: a least rate of acceptance, repetition until accepted) and *amounts*: a worth and, optionally, a cost of waiting for every started period until its last run is accepted, or a cost for every started period after a deadline. In this appendix amounts are real numbers from 0; the program takes whole amounts and a worth of at least 1 (Remark 3).
+
+Two assumptions are used throughout. *Known workflows:* which workflows a buyer's orders have, and what they ask of a run, is known; a buyer states amounts. *Runs take time:* every way of doing an order lasts at least one started period. In our rounds a run lasts 5 to 120 s; the program would also accept a duration of 0.
 
 F is the set of feasible awards given the workflows of b's orders; it does not depend on b's amounts, since a deadline costs and does not forbid. For x in F,
 
@@ -28,11 +30,11 @@ The horizon is finite and costs of time count started periods, so v_b and S_−b
 
 ## A.2 Proposition 1
 
-**(a) Whatever the others state, no buyer is better off with any statement than with its true orders.**
+**(a) Whatever the others state, no buyer is better off with any statement of amounts than with its true ones.**
 
 *Proof.* Whatever b states, the clearing picks a feasible x, and b's utility is v_b(x) − p_b = [v_b(x) + S_−b(x)] − W_−b with b's true v_b. W_−b does not depend on b's statement. The bracket is the surplus of x with b's true amounts; if b states them, this is the clearing's objective, which the clearing maximises over all feasible x. Any other statement leads to a feasible x and so to no larger bracket. ∎
 
-The argument covers every amount a buyer states for its orders. The sequence of runs on a place is part of x, so the proof holds with places.
+The argument covers every amount a buyer states for its orders, and needs the workflows to be the true ones: a buyer that leaves out a requirement of its order can be served a run that is worth nothing to it. The sequence of runs on a place is part of x, so the proof holds with places.
 
 **(b) p_b ≤ v_b(x*), and a buyer none of whose orders is done pays nothing.**
 
@@ -48,7 +50,7 @@ The arithmetic of the three proofs is checked in Lean 4 (`knowledge/o71/lean/Boe
 
 ## A.3 Proposition 2
 
-**Proposition 2.** Let amounts be real numbers from 0, and let every order be allowed to carry a cost of waiting of any size (assumption T). Consider a rule for the buyers that
+**Proposition 2.** Let amounts be real numbers from 0, workflows known and runs take time (A.1), and let every order be allowed to carry a cost of waiting of any size (assumption T). Consider a rule for the buyers that
 
 - (i) chooses an award that maximises the stated surplus,
 - (ii) makes the true statement a best response whatever the others state, and
@@ -62,23 +64,23 @@ Then at every profile of statements every buyer pays at most its pivot payment. 
 
 (λ − μ)·g(μ) ≤ U(λ) − U(μ) ≤ (λ − μ)·g(λ), and the same for G.
 
-So g does not fall, and D = U − G satisfies |D(λ) − D(μ)| ≤ (λ − μ)·(g(λ) − g(μ)). Cut [0, 1] into n equal parts: |D(1) − D(0)| ≤ (1/n)·Σ_k (g(k/n) − g((k − 1)/n)) = (g(1) − g(0))/n. This holds for every n and g is bounded, so D(1) = D(0):
+So g does not fall, and D = U − G satisfies |D(λ) − D(μ)| ≤ (λ − μ)·(g(λ) − g(μ)). Cut [0, 1] into n equal parts: |D(1) − D(0)| ≤ (1/n)·Σ_k (g(k/n) − g((k − 1)/n)) = (g(1) − g(0))/n. This holds for every n, so D(1) = D(0):
 
 U(1) − U(0) = G(1) − G(0) = W* − W⁰_b.
 
-*Step 2: buyers to whom nothing is worth anything all have the same utility.* The buyer with orders 0θ values every award at 0. Let s and s′ be two statements, each the true orders of a buyer that values every award at 0. By (ii) the first buyer does not gain by stating s′, so −p(s) ≥ −p(s′), and conversely. So all such buyers pay the same amount −u₀ and have utility u₀, which depends on the others' statements only. With Step 1,
+*Step 2: buyers to whom nothing is worth anything all have the same utility.* The buyer with orders 0θ values every award at 0. Let s and s′ be two statements with the workflows of θ, each the true orders of a buyer that values every award at 0. By (ii) the first buyer does not gain by stating s′, so −p(s) ≥ −p(s′), and conversely. So all such buyers pay the same amount −u₀ and have utility u₀, which depends on the others' statements and on the workflows of θ only. With Step 1,
 
 U(1) = u₀ + W* − W⁰_b, that is, b pays v(x*) − (W* − W⁰_b) − u₀. (∗)
 
-*Step 3: the buyer whose orders are not worth doing.* Let θ′ be the orders of θ, each with worth 0 and, by (T), a cost of waiting of w a period in place of whatever cost of time it had. F is unchanged, and so is W⁰_b. A run takes time, so an order that is done waits at least one started period: a buyer with orders θ′ values an award that does one of its orders at −w or less, and such an award has a surplus of at most W⁰_b − w. Choose w > W⁰_b − W_−b. Then every optimal award at θ′ leaves the orders of b undone, the optimum is W_−b, and the buyer's value is 0. Its ray ends at a buyer that values every award at 0, so (∗) applies to it with the same u₀ and the same W⁰_b: its utility is u₀ + W_−b − W⁰_b, which by (iii) is at least 0. Hence u₀ ≥ W⁰_b − W_−b.
+*Step 3: the buyer whose orders are not worth doing.* Let θ′ be the orders of θ, each with worth 0 and, by (T), a cost of waiting of w a period in place of whatever cost of time it had. F is unchanged, and so is W⁰_b. Runs take time (A.1), so an order that is done waits at least one started period: a buyer with orders θ′ values an award that does one of its orders at −w or less, and such an award has a surplus of at most W⁰_b − w. Choose w > W⁰_b − W_−b. Then every optimal award at θ′ leaves the orders of b undone, the optimum is W_−b, and the buyer's value is 0. Its ray ends at a buyer that values every award at 0, so (∗) applies to it with the same u₀ and the same W⁰_b: its utility is u₀ + W_−b − W⁰_b, which by (iii) is at least 0. Hence u₀ ≥ W⁰_b − W_−b.
 
 *Step 4.* With (∗): b pays at most v(x*) − (W* − W⁰_b) − (W⁰_b − W_−b) = W_−b − (W* − v(x*)), its pivot payment. Summing over the buyers bounds what the rule collects by what the pivot rule collects at the same award, and the suppliers receive the same there. ∎
 
 **Remark 1 (why the buyer to whom nothing is worth anything is not enough).** If the suppliers never ask less for more work, an order worth nothing is never worth doing for the others, W⁰_b = W_−b, and Step 3 is not needed: (iii) for the buyer of Step 2 gives u₀ ≥ 0 and (∗) is the bound. Under a discount on every unit this fails. *Example N* (computed at the solver, `agents/satz2_beispiel.py`): one supplier asks 100 for a report and, from 2 reports on, 60 less for every report, so that 1 report costs 100 and 2 cost 80. Buyer A has an order worth 500, buyer B one worth 1. Both are done (a surplus of 421 against 400 with A alone): B's order is done because it makes A's report cheaper. Under the pivot rule A pays 79 and B pays −20; the exchange pays B and is short 21. Here W⁰_B = 420 and W_−B = 400. If B's order carries a cost of waiting of 1000 a period, it is not done, the surplus is 400, and B pays 0. On our 40 large rounds with a discount, whose discounts are of this kind, no pivot payment at the true orders is below 0 (286 buyers).
 
-**Remark 2 (without assumption T the statement is false).** Let orders carry a worth only. In Example N let B be charged 0 whenever its order is done, in place of −20, and A as under the pivot rule. For B this is (∗) with u₀ = 0. The award is optimal; B's payment does not depend on what it states, and its order is done at every stated worth from 0 as long as A states 100 or more, so truth is a best response; B's utility is its worth, at least 0. The rule meets (i) to (iii) on these orders and collects 20 more from B than the pivot rule. With a cost of waiting allowed it fails (iii): a buyer B whose order is worth 0 and costs it 10 of waiting when done is served (410 against 400), values that at −10 and pays 0.
+**Remark 2 (without assumption T the statement is false).** Let orders carry a worth only. In Example N let A pay as under the pivot rule and let B, when its order is done, pay 80 less what A stated, and nothing if A stated 80 or more. For B this is (∗) with u₀ = 0: W⁰_B is A's stated worth less 80, or 0 if that is less. The award is optimal. B's payment does not depend on the worth it states, and its order is done exactly when its stated worth is at least that payment, so truth is a best response whatever A states; its utility is never below 0. The rule meets (i) to (iii) on these orders, and where A states 100 or more it collects 0 from B, 20 more than the pivot rule (enumerated on whole amounts: every worth of A from 0 to 200 and of B from 0 to 150 against every statement of B, `agents/satz2_beispiel.py bemerkung2`). With a cost of waiting allowed it fails (iii): a buyer B whose order is worth 0 and costs it 10 of waiting when done is served (410 against 400), values that at −10 and pays 0.
 
-**Remark 3 (whole amounts).** The program takes whole amounts and a worth of at least 1. There a rule can collect one unit more than the pivot rule: with one buyer and one supplier at price c, serve the buyer if its stated worth is at least c + 1 and charge c + 1. This is optimal (at a worth of exactly c serving and not serving are equally good), truthful and voluntary, and collects c + 1 where the pivot rule collects c. Step 1 uses every λ between 0 and 1 and has no counterpart on whole amounts; we have no bound for them and claim none. [**TODO**: a bound on whole amounts, or leave it.]
+**Remark 3 (whole amounts).** The program takes whole amounts and a worth of at least 1. There a rule can collect one unit more than the pivot rule for every order: with one buyer and one supplier at price c, serve the buyer if its stated worth is at least c + 1 and charge c + 1. This is optimal (at a worth of exactly c serving and not serving are equally good), truthful and voluntary, and collects c + 1 where the pivot rule collects c; a buyer with k such orders at k suppliers pays k more. Step 1 uses every λ between 0 and 1 and has no counterpart on whole amounts; we have no bound for them and claim none. [**TODO**: a bound on whole amounts, or leave it.]
 
 **Remark 4 (what is known).** That a rule with (i) and (ii) is a Groves rule, so that payments are fixed up to a term that does not depend on the buyer's own statement, is a known characterisation [Green and Laffont 1977 (ABS); Holmström 1979 (ABS)]; Step 1 proves what is needed of it here directly, along rays, which suffices because the value of an award is linear in the amounts. That among efficient mechanisms a generalisation of the Vickrey–Clarke–Groves mechanism maximises the planner's revenue is a known result as well [Krishna and Perry 1997 (ABS)]; the abstract does not say which notion of incentive compatibility and of participation it uses [**TODO**: at the full text]. In those terms Step 3 says that the buyer that is hardest to keep in is not the one to whom nothing is worth anything but the one whose orders are not worth doing, and that the pivot rule is the Groves rule based on it. Proposition 2 asks for truth as a best response whatever the others state. Rules that make truth best only on average over the others' orders are not covered and were not studied.
 
@@ -86,7 +88,7 @@ U(1) = u₀ + W* − W⁰_b, that is, b pays v(x*) − (W* − W⁰_b) − u₀.
 
 ## A.4 Examples
 
-All four are computed at the solver with the program's payment functions, every figure asserted against the calculation by hand.
+Examples 1, X, Y and N are computed at the solver with the program's payment functions, every figure asserted against the calculation by hand; Example 2 is an enumeration.
 
 **Example 1 (the deficit; `agents/subvention.py`).** One supplier asks p for the first run of a session and p − f for every further one; n buyers each want one run, worth more than p. The supplier receives n·p − (n − 1)·f. Without one buyer the others save p − f, so each pays p − f, and the exchange is short f. Checked for n = 2, 3 and 5.
 
@@ -103,5 +105,6 @@ All four are computed at the solver with the program's payment functions, every 
 ## Prüfvermerk
 
 - Beispiele: `agents/satz2_beispiel.py` (N; die Zählung der Pivot-Zahlungen auf den 40 Runden mit Rabatt: 286 Käufer, kleinste Zahlung 0, 5 Runden mit Fehlbetrag, zusammen 417 wie in Versuch 43, 64 s), `agents/gebuehr_beispiel.py` (X, Y), `agents/subvention.py` (Beispiel 1), alle in auction. Beispiel 2 unverändert aus dem Entwurf vom 8.12. (dort vollständig aufgezählt, hier nicht neu gerechnet).
-- Bemerkung 2 ist von Hand gerechnet, nicht am Löser: Die Regel „B zahlt 0“ ist im Programm nicht gebaut. Die 410 gegen 400 im letzten Satz: 500 + 0 − 10 − 80 gegen 500 − 100.
+- Bemerkung 2 ist nicht am Löser gerechnet (die Regel ist im Programm nicht gebaut), aber vollständig aufgezählt: `agents/satz2_beispiel.py bemerkung2`, 30351 Fälle, in 15251 davon 20 mehr als die Pivot-Regel; die erste, falsche Fassung der Regel wird als Gegenprobe rot. Die 410 gegen 400 im letzten Satz sind von Hand: 500 + 0 − 10 − 80 gegen 500 − 100.
+- Unabhängiger Leser (10.12., ein Helfer ohne Verlauf, mit `agents/satz2_beispiel.py` und `agents/gebuehr_beispiel.py` am Löser): Schritte 1 und 4 und die Folgerung zum Fehlbetrag ohne Befund (die Bilanz der Pivot-Regel ist an jedem optimalen Zuschlag dieselbe); Schritt 2 gilt nur unter Meldungen mit denselben Workflows, Schritt 3 nur, wenn jeder Lauf Zeit braucht (das Programm ließe eine Dauer von 0 zu), Proposition 1 (a) nur für Meldungen von Beträgen: Alle drei stehen jetzt als Annahmen in A.1. Bemerkung 2 war in der ersten Fassung falsch („B zahlt immer 0“ ist keine beste Antwort, wenn A weniger als 80 meldet); die Regel ist berichtigt. Er hat versucht, die Proposition unter den Annahmen zu brechen (Groves-Regel mit W⁰_b, Gleichstände, Fristen, mehrere Aufträge), ohne Erfolg. Im Hauptentwurf fand er „on whole amounts true up to one unit“ falsch (k Aufträge: k Einheiten mehr); dort berichtigt.
 - Nicht geprüft: Krishna und Perry am Volltext; ob die Zeitschrift den Beweis im Anhang oder im Text will; Lean für die neue Fassung.
