@@ -236,7 +236,9 @@ Output tokens per call on the large rounds, 595 calls for each cell:
 |---|---|---|---|---|
 | pivot | 614 | 295 | 229 | 648 |
 | pay-as-bid | 3366 | 1041 | 995 | 1641 |
-| ratio | 5.48 | 3.53 | 4.34 | 2.53 |
+| ratio | 5.48 | 3.53 | 4.36 | 2.53 |
+
+[Berichtigt am 10.12.: opus 4.36, nicht 4.34 (Quotient der gerundeten Mittel); `agents/tokens.py` in auction.]
 
 Under pay-as-bid a statement takes 2.5 to 5.5 times the output it takes under pivot, and costs 1.65 (sonnet), 1.71 (opus) and 2.84 times (haiku) as much. On 32 cases the stronger model of the second provider asked to run a command in 15 of 16 pay-as-bid cases and in none of 16 pivot cases; as counted on the author's computer from the tool's own record, all 30 refused requests (two passes) were Python, 19 to check that it is there and 11 to compute, among them tables of probabilities and Monte Carlo runs. The calls were refused, so its pay-as-bid statements are missing but one.
 
