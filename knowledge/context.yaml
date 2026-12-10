@@ -860,6 +860,11 @@ lessons:
   - { id: "L#35", type: lesson, status: recorded, source: "findings.md#L#35", verified: 2026-12-07, title: "Abgelöste Läufe sterben, sobald die Session ruht; tools/lauf-warten.sh wartet im Vordergrund" }
   - { id: "L#36", type: lesson, status: recorded, source: "findings.md#L#36", verified: 2026-12-07, title: "Fremdes Paket unter geratenem Namen geladen; Werkzeuge nur aus der Quelle des Projekts" }
   - { id: "L#37", type: lesson, status: recorded, source: "findings.md#L#37", verified: 2026-12-07, title: "Dauer im README geschätzt; lauf-waechter.sh schreibt die gemessene Dauer nach <name>.dauer" }
+  - { id: "L#38", type: lesson, status: recorded, source: "findings.md#L#38", verified: 2026-12-10, title: "Literaturangaben aus dem Gedächtnis; tools/quellen-probe.py verlangt eine Marke je Angabe" }
+  - { id: "L#39", type: lesson, status: recorded, source: "findings.md#L#39", verified: 2026-12-10, title: "Zahlen nur irgendwo geprüft; tools/zahlenprobe.py sucht ganze Zahlen in schmalen Quellen" }
+  - { id: "L#40", type: lesson, status: recorded, source: "findings.md#L#40", verified: 2026-12-10, title: "Entwurf vor der Prüfung der Geschichte; erst Leser und Versuch je Aussage, dann Fließtext" }
+  - { id: "L#41", type: lesson, status: recorded, source: "findings.md#L#41", verified: 2026-12-10, title: "Commit in auction nicht an pytest gebunden; tools/auction-commit.sh" }
+  - { id: "L#42", type: lesson, status: recorded, source: "findings.md#L#42", verified: 2026-12-10, title: "Lauf spät im Leitstand; tools/lauf.sh nennt Schlüssel und Zeit beim Start" }
 evals:
   - id: eval.1
     type: eval
