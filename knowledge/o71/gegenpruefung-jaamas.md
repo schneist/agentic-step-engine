@@ -59,7 +59,7 @@ Kennzeichnung: **geprüft** = von der Sitzung an Code, Datei oder Rechnung nachg
 - **Geprüft:** Die Lean-Sätze sind Einzeiler (`omega`); alles Inhaltliche steht als Hypothese (`hembed`, `hrestrict`, `hremove`, `hopt`), nichts verbindet sie mit `exchange.py`. Der Entwurf sagt das in 4.2, die Zusammenfassung nicht.
 - **Geprüft:** `hopt` (der Löser findet ein Optimum) ist im Code schon zweimal verletzt gewesen (`_run_twice`: „The solver has called a clearing optimal that was not“). „Optimal“ heißt jetzt: zwei von drei Läufen desselben Lösers stimmen überein. Vollständiges Aufzählen gibt es nur für kleine Fälle. Für die 80 großen Runden gibt es nur einseitige Belege (kein Plan und kein Vergleichsverfahren liegt darüber). Eine Pivot-Zahlung auf einer nicht optimalen Räumung ist nicht wahrhaftig.
 - **Geprüft:** Die Gitterprobe „unter Pivot gewinnt keine Meldung“ lief in Versuch 42 auf 10 von 80 Runden (`pivotGrid`); 5.4 liest sich wie alle.
-- **Abhilfe:** die 80 Räumungen mit einem zweiten Löser (SCIP ist in `winner.py` angebunden) oder mit der dualen Schranke belegen; Zusammenfassung: „the chain of inference is machine-checked“; 5.4 berichtigen.
+- **Abhilfe:** die 80 Räumungen mit einem zweiten Löser (SCIP ist in `winner.py` angebunden) oder mit der dualen Schranke belegen (erledigt 10.12., Versuch 51: CBC aus den Paketen der Distribution, weil SCIP in der Umgebung nicht installiert ist; 675 Räumungen, alle gleich); Zusammenfassung: „the chain of inference is machine-checked“; 5.4 berichtigen.
 
 ### B4. Nutzen bei „bis zur Abnahme“ (mittel)
 
