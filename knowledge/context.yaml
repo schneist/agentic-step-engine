@@ -865,6 +865,7 @@ lessons:
   - { id: "L#40", type: lesson, status: recorded, source: "findings.md#L#40", verified: 2026-12-10, title: "Entwurf vor der Prüfung der Geschichte; erst Leser und Versuch je Aussage, dann Fließtext" }
   - { id: "L#41", type: lesson, status: recorded, source: "findings.md#L#41", verified: 2026-12-10, title: "Commit in auction nicht an pytest gebunden; tools/auction-commit.sh" }
   - { id: "L#42", type: lesson, status: recorded, source: "findings.md#L#42", verified: 2026-12-10, title: "Lauf spät im Leitstand; tools/lauf.sh nennt Schlüssel und Zeit beim Start" }
+  - { id: "L#43", type: lesson, status: recorded, source: "findings.md#L#43", verified: 2026-12-10, title: "Commit auf rohdaten in auction ohne auction-commit.sh; Ausnahme oder nicht ist dem Nutzer vorgelegt" }
 evals:
   - id: eval.1
     type: eval
