@@ -866,6 +866,8 @@ lessons:
   - { id: "L#41", type: lesson, status: recorded, source: "findings.md#L#41", verified: 2026-12-10, title: "Commit in auction nicht an pytest gebunden; tools/auction-commit.sh" }
   - { id: "L#42", type: lesson, status: recorded, source: "findings.md#L#42", verified: 2026-12-10, title: "Lauf spät im Leitstand; tools/lauf.sh nennt Schlüssel und Zeit beim Start" }
   - { id: "L#43", type: lesson, status: recorded, source: "findings.md#L#43", verified: 2026-12-10, title: "Commit auf rohdaten in auction ohne auction-commit.sh; Ausnahme oder nicht ist dem Nutzer vorgelegt" }
+  - { id: "L#44", type: lesson, status: recorded, source: "findings.md#L#44", verified: 2026-12-10, title: "Aussage über die Anreizwirkung einer Regel ohne gerechneten Fall in der Vorlage; Folge (Regel: erst Beispiel am Löser) dem Nutzer vorgelegt" }
+  - { id: "L#45", type: lesson, status: recorded, source: "findings.md#L#45", verified: 2026-12-10, title: "Langer Lauf ohne Zeitschätzung, beim Abbrechen den Wächter getroffen; Folge (tools/lauf-abbrechen.sh) dem Nutzer vorgelegt" }
 evals:
   - id: eval.1
     type: eval
