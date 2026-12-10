@@ -82,3 +82,54 @@ Ein zweiter Helfer ohne Verlauf las die geänderten Absätze des Entwurfs gegen 
 Nicht geprüft hat auch der zweite Leser: den Beweis von Proposition 2, die Rohantworten der Modelle, die Pivot-Zeile aus Versuch 42 über `wer-zahlt.json` hinaus.
 
 Lehre daraus (für den Skill `lehren` am Ende der Sitzung): Die falsche Aussage zu 1 hätte ein Rechenbeispiel am Löser vor der Vorlage gefunden; das Raster fand sie nicht, weil es zu grob ist.
+
+## Teil 4: Vorlage nach Versuch 52 (drei Läufe statt einem), 10.12.
+
+Versuch 52 hat jeden Fall von Versuch 50 noch zweimal gefragt (auction `agents/round52/wiederholung.json`, `agents/README.md`, Abschnitt „Trial 52“). Bevor der Fließtext geändert wird, gehen die geänderten Aussagen an einen unabhängigen Leser (L#40). Jede Aussage nennt, was sie misst.
+
+**Zusammenfassung, letzter Satz (neu).** „In three runs on 40 rounds, clearing at list prices avoids it, guarantee intact, at 0.9 % of the surplus; a fee in equal parts leaves 2532 of 2574 statements true without a guarantee; under a proportional share the strongest model understates in 151 to 159 of 286 cases a run.“ (Versuche 50 und 52; 0.9 % aus Versuch 43.)
+
+**Beitrag 4 (neu).** „… to the same three models, three runs each. Clearing at list prices keeps both guarantees at 0.93 % of the surplus, and 2569 of 2574 statements are the buyer's own orders. A fee in equal parts on the buyers served has neither guarantee (two examples), yet 2532 of 2574 statements are the buyer's own orders and none gains in any run. Under a share in proportion to what a buyer states it keeps, opus states a lower worth in 151 to 159 of 286 cases a run, and not in the same cases from run to run.“
+
+**Tabelle 4 (neu: je Zelle kleinster bis größter Wert der drei Läufe; haiku / sonnet / opus).**
+
+| who pays | buyers that state their own orders, of 286 | surplus with the models' statements |
+|---|---|---|
+| the pivot rule (one run, trial 42) | 286 / 286 / 286 | 100 / 100 / 100 % |
+| pivot at list prices | 285–286 / 283–286 / 286 | 98.86–99.07 / 99.04–99.07 / 99.07 % |
+| the fee | 283–286 / 274–278 / 282–284 | 100.00 / 99.99–100.00 / 99.79–100.00 % |
+| the covered rule | 274–284 / 277–280 / 127–134 | 99.94–100.00 / 100.00 / 99.64–100.00 % |
+
+„No round is short under the last three rules in any run.“
+
+**Aussagen im Text.**
+
+1. Pivot at list prices: 2569 of 2574 statements of the three runs are the buyer's own orders; of the other 5 none gains, 3 lose and 2 change nothing for the buyer.
+2. The fee: 2532 of 2574 statements are the buyer's own orders and none gains in any run; of the other 42, 4 lose (1 of sonnet in run 1, 3 of opus in run 2, at most 239) and 38 change nothing. The largest effect on the surplus is run 2 of opus: 99.79 %, 3 rounds below the optimum. „The lack of a guarantee did not show in three runs.“
+3. The covered rule: opus states its own orders in 127, 134 and 129 of its cases and a lower worth in 159, 151 and 157; of these 12, 9 and 14 gain (at most 37) and 5, 5 and 0 lose; 5 of 40, 4 of 39 and 0 of 40 rounds end below the optimum (99.64, 99.90 and 100.00 % of the surplus). Haiku and sonnet stay with their orders (274 to 284 and 277 to 280 of 286).
+4. Which cases opus understates is not fixed: of 285 cases, in all three runs in 76, in none in 57, in one or two in 152. „The rate is stable from run to run, the case is not.“
+5. Every statement that gains, in every run, lies in one of the 5 rounds where the pivot rule is short (37 under the covered rule, none under the other two).
+6. Opus states less as often where the covered rule never adds anything as where it does: in 145 of 257, 141 of 256 and 141 of 257 cases in the 35 rounds without a shortfall, and in 14, 10 and 16 of 29 in the 5 with one.
+7. The surplus of a run moves little: the standard deviation of the three runs is at most 0.19 points of the optimum.
+8. Schluss: „Neither outcome is a guarantee. It is three runs of three models under one wording per rule, on the same 40 rounds.“
+9. Kosten: 57.61 USD for the two further runs (5148 calls); 275.00 USD for all series with the three models (20193 calls).
+
+## Teil 5: Bericht des unabhängigen Lesers zu Teil 4 und was daraus wurde (10.12.)
+
+Der Leser (ein Sprachmodell in eigener Sitzung, nur mit Teil 4, `agents/README.md` und den Dateien in `round52/`) rechnete jede Zahl aus den Zeilen der drei Auswertungen nach. Keine Zahl war falsch. Neun Aussagen sagten mehr, als gemessen ist:
+
+| Nr. | Befund des Lesers | was daraus wurde |
+|---|---|---|
+| 1 | „Unter der Gebühr gewinnt keine Meldung“ prüft wenig: Nur 4 der 42 abweichenden Meldungen liegen in den 5 kurzen Runden, und nur dort kann eine gewinnen. „Gewinn“ war nicht erklärt. | Im Text steht „a weak test“ mit beiden Zahlen und dem Grund; „gain“ ist als Vergleich mit den eigenen Aufträgen bei wahren Meldungen der anderen benannt. Die Zählung kommt jetzt aus dem Skript (`notOwnOrdersInShortRounds`). |
+| 2 | „Nicht dieselben Fälle“: Der Fall zählt doch. 133 von 285 Fällen verhalten sich in allen drei Läufen gleich, bei unabhängigen Läufen wären es 73; zwischen zwei Läufen wechseln 95 bis 106. „Stabile Rate“ ruht auf drei Werten. | Neuer Absatz in 7.1 („neither fixed nor drawn anew“); im Skript `worthBelowSwitches` und `worthBelowSameIfIndependent` (72.8), mit Probe von Hand und Gegenprobe. |
+| 3 | „Ebenso oft“: gedeckt ist „nicht öfter“ (40 von 87, 46.0 %, gegen 427 von 770, 55.5 %); der Vorbehalt, dass ein Käufer die Aufträge der anderen nicht sieht, fehlte. | Satz geändert, Vorbehalt steht wieder da. |
+| 4 | „Bewegt sich wenig“: Der schlechteste Lauf unter der Gebühr (opus, 99.79 %) liegt unter zwei der drei Läufe von opus unter der gedeckten Regel. Der Überschuss trennt die beiden Regeln nicht. | Steht so in 7.1; der Satz zur Standardabweichung ist aus dem Artikel gestrichen und steht nur in der README. |
+| 5 | Zusammenfassung: „leaves … true“ ist kausal; alle Modelle unter der Gebühr gegen opus allein unter der gedeckten Regel; „0.9 %“ gilt bei wahren Aufträgen, mit Meldungen 0.93 bis 1.14 %. | Letzter Satz neu: opus gegen opus (849 von 858, 390 von 857), „about 1 %“, kein „true“. 250 Wörter. |
+| 6 | Tabelle 4: die Pivot-Zeile ist ein Lauf neben Spannen; 134 und 151 von opus sind von 285; „keine Runde zu kurz“ deckt 1079 von 1080 Räumungen; die Enden einer Spanne kommen aus verschiedenen Läufen. | Alle vier Punkte in der Tabellenunterschrift und im Satz darunter. |
+| 7 | Aussage 5 (jeder Gewinn liegt in den kurzen Runden) ist für Gebühr und gedeckte Regel so gebaut: eine Probe, kein Befund. „37“ ist zugleich Anzahl und größter Gewinn. | Im Artikel als Begründung, nicht als Befund; in der README als „a check, not a finding“. Die Anzahl steht im Artikel nach Modellen (35 von opus, je 1 von haiku und sonnet), der größte Gewinn eigens. |
+| 8 | README: „largest single effect“ gilt nur innerhalb der Gebühr. | Satz geändert. |
+| 9 | Aussage 8 nennt „einen Anbieter“ nicht; die Läufe teilen Runden und Fragen und messen nur die Streuung der Antworten. | Schlusssatz von 7.1 und die Grenzen sagen beides. |
+
+Nicht übernommen: der Hinweis des Lesers, kein Modell habe unter der Gebühr eine Meldung wie die gewinnende aus Beispiel X abgegeben. Das ist von mir nicht nachgezählt und steht deshalb nicht im Text.
+
+Stand danach: auction `c8c719e` (Zweig `boerse`, Tests grün), Artikeltext in `entwurf-preis-des-fragens.md` auf drei Läufen.

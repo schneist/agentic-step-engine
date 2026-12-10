@@ -869,6 +869,8 @@ lessons:
   - { id: "L#44", type: lesson, status: recorded, source: "findings.md#L#44", verified: 2026-12-10, title: "Aussage über die Anreizwirkung einer Regel ohne gerechneten Fall in der Vorlage; Regel in CLAUDE.md: erst ein Beispiel am Löser oder ein Satz" }
   - { id: "L#45", type: lesson, status: recorded, source: "findings.md#L#45", verified: 2026-12-10, title: "Langer Lauf ohne Zeitschätzung, beim Abbrechen den Wächter getroffen; tools/lauf-abbrechen.sh beendet genau die Prozessgruppe (tools/probe-lauf-abbrechen.sh); Dauer vorher an einem Teilstück schätzen" }
   - { id: "L#46", type: lesson, status: recorded, source: "findings.md#L#46", verified: 2026-12-10, title: "„Lean ist nicht installiert“ ungeprüft behauptet (lag im Scratchpad); tools/lean-holen.sh holt Lean 4.36.0 als Release-Archiv, tools/lean-probe.sh prüft die Lean-Texte in knowledge/o71/lean/ und 7 Gegenproben an Proposition2.lean" }
+  - { id: "L#47", type: lesson, status: recorded, source: "findings.md#L#47", verified: 2026-12-10, title: "Serie mit Listen ohne die 36 Fälle der Probe gestartet, Läufe endeten mit Exit 0; agents/vollstaendig.py in auction zählt die Ergebnisse einer Serie gegen cases.json" }
+  - { id: "L#48", type: lesson, status: recorded, source: "findings.md#L#48", verified: 2026-12-10, title: "Vorlage an den Leser sagte mehr, als gezählt war (dritter Leserbericht); Regel bei L#40: Fälle nennen, die das Gegenteil hätten zeigen können" }
 evals:
   - id: eval.1
     type: eval
