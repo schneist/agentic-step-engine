@@ -27,7 +27,7 @@ Der Nutzer hat am 9.12. den Rahmen gewählt („1 wie empfohlen“, [Durchsicht 
 **Was noch fehlt, nach Vorrang (9.12.):**
 
 1. Entschieden (Nutzer 10.12.): Ziel bleibt die Zeitschrift (JAAMAS). Dritter Anbieter ja, „so wie Gemini“: auf Harrysole über die eigene Anmeldung und die Codex-CLI, kein API-Schlüssel; Anfrage [OPENAI_O71_20261210.md](../../OPENAI_O71_20261210.md), erst Probe. Offen: Messung „wer zahlt“ mit Modellen (dem Nutzer am 10.12. erklärt).
-2. Zweiter Löser oder duale Schranke auf den 80 Runden.
+2. ~~Zweiter Löser oder duale Schranke auf den 80 Runden.~~ Erledigt 10.12. (Versuch 51, auction `c958bf0`): CBC erreicht in allen 80 Räumungen und in den 595 ohne je einen Käufer denselben Überschuss wie HiGHS.
 3. Messung mit Modellen zu „wer zahlt“ (Pivot zu Listenpreisen, gedeckte Regel, Gebühr) auf Runden mit der gemessenen Linie; kostet Geld, Betrag erst nach einer Probe.
 4. Gemini unter der Abrechnung zu Listenpreisen und in Wiederholung (Rechner des Nutzers); Probe mit dem stärkeren Modell frühestens ab 13.12.
 5. Ein anderer Weg zu fragen als Vergleich (Prioritätsmenü, Budget an Punkten).
