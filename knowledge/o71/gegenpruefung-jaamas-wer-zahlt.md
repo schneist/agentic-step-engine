@@ -54,7 +54,7 @@ Gelesen hat ein Helfer ohne den Verlauf der Sitzung, mit der Vorlage oben, dem E
 |---|---|---|
 | 1 | **Falsch.** „Under equal parts a buyer's part does not depend on its own stated worth“: Der eigene Teil hängt über die Pivot-Zahlungen der anderen an der eigenen Meldung. Wer knapp über der Schwelle meldet, ab der sein Auftrag nicht mehr erledigt würde, hebt die Zahlung der anderen und senkt den Fehlbetrag. | Am Löser nachgerechnet (`agents/gebuehr_beispiel.py`, Beispiel X): 61 statt 500 gemeldet spart 19 unter der Gebühr und 20 unter der gedeckten Regel. Die Hauptaussage „if a buyer's part does not grow with what it states“ ist gestrichen. |
 | 2 | **Falsch.** Tabelle 4 nannte für die gedeckte Regel „neither“. Sie ist freiwillig (niemand zahlt mehr als seinen gemeldeten Wert, `settle.py`); damit folgt aus Proposition 2, dass Wahrheit dort keine beste Antwort sein kann. Für die Gebühr gibt Proposition 2 allein nur „nicht beides“. | Spalte „guarantees“ neu: gedeckte Regel „voluntary; truth not a best answer“, Gebühr „neither“ mit zwei Beispielen: X (Wahrheit keine beste Antwort) und Y (ein Käufer mit einem Auftrag im Wert von 61 zahlt 73). |
-| 3 | Zusammenfassung 271 Wörter (Grenze 250). | 250, gezählt. |
+| 3 | Zusammenfassung 271 Wörter (Grenze 250). | 249, gezählt. |
 | 4 | „2.45 %“ steht in der Tabelle von Versuch 43, nicht 42. | Im englischen Text stehen keine Versuchsnummern; in der Vorlage war die Angabe falsch. |
 | 5 | „10.4 to 19.1 %“ ohne „in 9 of 12 settings“. | Im Entwurf mit dem Zusatz. |
 | 6 | „in proportion to stated worth“ ist ungenau. | „in proportion to what the pivot payment leaves each buyer of the worth it stated“ (Abschnitt 4), in der Tabelle kurz „what they state they keep“. |
@@ -64,5 +64,21 @@ Gelesen hat ein Helfer ohne den Verlauf der Sitzung, mit der Vorlage oben, dem E
 | 10 | Raster grob (4 oder 6 Meldungen je Käufer); ein Lauf je Fall; die 108 Aufrufe der Probe sind Teil der Serie; die Gebühr von Versuch 50 (auf bediente Käufer) ist nicht die von Versuch 48 (auf alle: 10 von 29 schlechter gestellt); Frage nach Anreizverträglichkeit im Mittel. | Grenzen (zwei Punkte), 7.1 (Satz zur Gebühr auf alle Käufer), Anhang A (Vergleich mit Regeln, die nur im Mittel wahrheitsgemäß sind; noch zu schreiben). |
 
 Hauptaussage nach der Prüfung: Was ein Sprachmodell für einen Käufer meldet, folgt dem, was die Meldung kostet (Versuche 42, 44, 45, 47). Wahre Meldungen lassen unter Mengenrabatt einen Fehlbetrag (Versuch 43; Proposition 2). Keine effiziente Regel legt ihn auf die Käufer um und behält beide Garantien. Pivot zu Listenpreisen behält sie für 0,93 % des Überschusses (Versuche 43, 50). Von den zwei Regeln, die die Käufer belasten, hat in einem Lauf mit drei Modellen eine die Meldungen wahr gelassen (Gebühr: 842 von 858, obwohl Wahrheit dort keine beste Antwort ist, Beispiel X) und eine nicht (gedeckte Regel: opus meldet in 159 von 286 Fällen einen niedrigeren Wert); warum, ist nicht gezeigt (Versuch 50).
+
+## Teil 3: zweiter Leser, am fertigen Schlussteil (10.12.)
+
+Ein zweiter Helfer ohne Verlauf las die geänderten Absätze des Entwurfs gegen dieselben Quellen und rechnete aus `round50/serie.json` nach. Ohne Befund blieben alle Zahlen des Schlussteils (die 12 Zellen, 854 und 842, 159 / 12 / 5 / 142, 145 von 257 und 14 von 29, 16 / 15 / 1 unter der Gebühr, das Raster, 19 Käufer und 6 bis 34 und 4 von 27, die Überschüsse, 36,35 und 217,39 USD, die Beispiele X und Y) und die Spalte „guarantees“ der Tabelle 4. Beanstandet hat er:
+
+| Nr. | Befund | Folge |
+|---|---|---|
+| 1 | **Falsche Bezugsgröße.** „on small rounds without any discount (68 of 220)“: Die 68 von 220 stehen für alle 30 kleinen Runden, 15 davon mit Rabatt. | „on the 30 small rounds, 15 of them without any discount“. |
+| 2 | **Zu stark.** „It follows the sentence of the rule, not the arithmetic of the round at hand“ nennt eine Ursache als Tatsache; der Vergleich 145 von 257 gegen 14 von 29 trennt die Lesarten nicht, weil ein Käufer die Aufträge der anderen nicht sieht. | Satz gestrichen; der Vergleich steht mit diesem Vorbehalt. |
+| 3 | **Zu stark.** „The statement that would gain is … just above the worth at which the order is no longer done“: In Beispiel X gewinnt jede Meldung unter dem Preis eines einzelnen Laufs. | Am Löser für jede Meldung von 61 bis 100 geprüft (`gebuehr_beispiel.py`: 61 bis 98 gewinnen, ab 99 nichts; allein mit 98 wird der Käufer nicht bedient). Text und README berichtigt; dass das Risiko die Modelle abhielt, steht als „we cannot say“. |
+| 4 | **Zu stark.** Die Gebühr hieß in 7.2 eine Regel, unter der Wahrheit „nearly best“ ist, die gedeckte eine, unter der „almost nothing is to be gained“; für die Gebühr ist das nicht gemessen. „Answered truthfully by all three models“ für 842 von 858. | Ersetzt durch die Zählungen (842 von 858; 159 von 286). |
+| 5, 6 | **Unklar.** „truth cannot be a best answer whatever the others state“ liest sich wie „nie“; in Zusammenfassung, Beitrag 4 und Schluss fehlte „whatever the others state“. | „there are statements of the others against which truth is not a best answer“; „always a best answer“ in der Zusammenfassung, sonst der volle Wortlaut. |
+| 7 | Kleinere Unstimmigkeiten: „neither comes with a guarantee“ (die gedeckte Regel ist freiwillig); „both guarantees of Proposition 1“ (drei Teile); „0.9 %“ im Schluss ohne Bezug; „the only way around the deficit“; Verweis auf die gedeckte Regel in Abschnitt 2; „a statement that gains exists“ in den Grenzen. | Alle berichtigt. |
+| – | Nebenbei: „15 state next to nothing for an order that is not done either way“ (README) war für 2 der 15 nicht gezeigt. | README und Entwurf: 14 nennen weniger als 1 % des wahren Werts (13 ohne Wirkung, 1 verliert 18), 2 von sonnet 43 und 45 % (ohne Wirkung). |
+
+Nicht geprüft hat auch der zweite Leser: den Beweis von Proposition 2, die Rohantworten der Modelle, die Pivot-Zeile aus Versuch 42 über `wer-zahlt.json` hinaus.
 
 Lehre daraus (für den Skill `lehren` am Ende der Sitzung): Die falsche Aussage zu 1 hätte ein Rechenbeispiel am Löser vor der Vorlage gefunden; das Raster fand sie nicht, weil es zu grob ist.
