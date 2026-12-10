@@ -1,0 +1,42 @@
+---
+type: draft
+title: "Anhang D des Artikels „The Price of Asking“: Aufrufe, Kosten und Dauer je Serie (englisch)"
+status: draft
+updated: 2026-12-10
+topic: O#71
+---
+
+# Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 10. Dezember)
+
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 733d1e9).
+
+---
+
+## Appendix D: calls, cost and duration of every series
+
+Cost is what the provider's command-line tool reported for each call, at list price, in USD. A series ran as several runs side by side, each asking its cases one after the other; the duration is that of the runs.
+
+| series | trial | calls | haiku | sonnet | opus | all | duration of the runs |
+|---|---|---|---|---|---|---|---|
+| Small rounds: pivot, pay-as-bid, the covered rule | 35 | 1998 | 0.92 | 7.72 | 16.45 | 25.09 | not kept |
+| Small rounds: pivot in two other wordings | 37 | 1332 | 0.37 | 3.14 | 6.00 | 9.51 | not kept |
+| Small rounds: the trap, in two wordings | 38 | 1332 | 0.91 | 8.15 | 15.02 | 24.09 | not kept |
+| Large rounds: the central model | 41 | 240 | 0.39 | 2.61 | 8.46 | 11.46 | 12 side by side, 242 to 1323 s each |
+| Large rounds: pivot and pay-as-bid | 42 | 3570 | 1.70 | 17.61 | 33.82 | 53.12 | 15 side by side, 1452 to 2622 s each |
+| Large rounds: list prices | 45 | 1785 | 0.73 | 9.83 | 18.68 | 29.24 | 15 side by side, 929 to 1109 s each |
+| 16 large rounds, two more runs | 47 | 2214 | 0.94 | 9.52 | 18.07 | 28.53 | parts of 430 to 2292 s |
+| 40 rounds with a discount: three rules around the deficit | 50 | 2574 | 0.83 | 11.65 | 23.86 | 36.35 | 2 waves of 15 side by side, 552 and 602 s |
+| The same 40 rounds, two more runs | 52 | 5148 | 1.47 | 18.34 | 37.80 | 57.61 | 4 waves of 15 side by side, 2363 s in all |
+| all | | 20193 | | | | 275.00 | |
+
+The second run of trial 52 cost less than the first because more of each question was read from the provider's cache (the same text had been sent minutes before); the answers are new ones. The calls to the fourth model, of a second provider, ran through that provider's tool on the author's computer under a subscription: 1190 calls in the series of trial 44, no cost per call [**TODO**: their duration].
+
+---
+
+## Prüfvermerk
+
+- Erzeugt am 10.12. mit `agents/anhang_d.py` (auction 733d1e9). Aufrufe und Kosten sind aus den Ergebnisdateien summiert und gegen die Angaben im README der Versuche geprüft (im Skript als `EXPECT`); zwei Gegenproben rot (Kosten der falschen Modelle; der erste Lauf von Versuch 47 als neu gezählt).
+- Die Dauern sind nicht aus den Ergebnisdateien, sondern im Skript eingetragen, wie das README sie nennt (dort aus den Dateien `<name>.dauer` von `tools/lauf.sh`). Für die Versuche 35, 37 und 38 ist keine Dauer aufbewahrt.
+- Die Summe 275.00 USD ist die Summe der neun gerundeten Beträge; 217.39 USD davon sind die acht Serien bis Versuch 50, wie im Entwurf.
+- „read from the provider's cache“: aus den Zählern der Antworten (in den Cache geschriebene Tokens je Modell 0,52 bis 0,54 Millionen in Lauf 3 gegen 1,76 bis 1,78 Millionen in Lauf 2; Ausgabe-Tokens wie zuvor; derselbe Antworttext wie im Lauf davor in 5 von 2574 Fällen), auction `agents/README.md`, Versuch 52.
+- Zweiter Anbieter: 1190 Aufrufe und „Cost 0 USD“ (Kontingent des Abos) aus dem README von Versuch 44; die Dauer ist dort nur für Teile genannt und hier offen.

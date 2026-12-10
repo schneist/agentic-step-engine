@@ -82,3 +82,34 @@ Ein zweiter Helfer ohne Verlauf las die geänderten Absätze des Entwurfs gegen 
 Nicht geprüft hat auch der zweite Leser: den Beweis von Proposition 2, die Rohantworten der Modelle, die Pivot-Zeile aus Versuch 42 über `wer-zahlt.json` hinaus.
 
 Lehre daraus (für den Skill `lehren` am Ende der Sitzung): Die falsche Aussage zu 1 hätte ein Rechenbeispiel am Löser vor der Vorlage gefunden; das Raster fand sie nicht, weil es zu grob ist.
+
+## Teil 4: Vorlage nach Versuch 52 (drei Läufe statt einem), 10.12.
+
+Versuch 52 hat jeden Fall von Versuch 50 noch zweimal gefragt (auction `agents/round52/wiederholung.json`, `agents/README.md`, Abschnitt „Trial 52“). Bevor der Fließtext geändert wird, gehen die geänderten Aussagen an einen unabhängigen Leser (L#40). Jede Aussage nennt, was sie misst.
+
+**Zusammenfassung, letzter Satz (neu).** „In three runs on 40 rounds, clearing at list prices avoids it, guarantee intact, at 0.9 % of the surplus; a fee in equal parts leaves 2532 of 2574 statements true without a guarantee; under a proportional share the strongest model understates in 151 to 159 of 286 cases a run.“ (Versuche 50 und 52; 0.9 % aus Versuch 43.)
+
+**Beitrag 4 (neu).** „… to the same three models, three runs each. Clearing at list prices keeps both guarantees at 0.93 % of the surplus, and 2569 of 2574 statements are the buyer's own orders. A fee in equal parts on the buyers served has neither guarantee (two examples), yet 2532 of 2574 statements are the buyer's own orders and none gains in any run. Under a share in proportion to what a buyer states it keeps, opus states a lower worth in 151 to 159 of 286 cases a run, and not in the same cases from run to run.“
+
+**Tabelle 4 (neu: je Zelle kleinster bis größter Wert der drei Läufe; haiku / sonnet / opus).**
+
+| who pays | buyers that state their own orders, of 286 | surplus with the models' statements |
+|---|---|---|
+| the pivot rule (one run, trial 42) | 286 / 286 / 286 | 100 / 100 / 100 % |
+| pivot at list prices | 285–286 / 283–286 / 286 | 98.86–99.07 / 99.04–99.07 / 99.07 % |
+| the fee | 283–286 / 274–278 / 282–284 | 100.00 / 99.99–100.00 / 99.79–100.00 % |
+| the covered rule | 274–284 / 277–280 / 127–134 | 99.94–100.00 / 100.00 / 99.64–100.00 % |
+
+„No round is short under the last three rules in any run.“
+
+**Aussagen im Text.**
+
+1. Pivot at list prices: 2569 of 2574 statements of the three runs are the buyer's own orders; of the other 5 none gains, 3 lose and 2 change nothing for the buyer.
+2. The fee: 2532 of 2574 statements are the buyer's own orders and none gains in any run; of the other 42, 4 lose (1 of sonnet in run 1, 3 of opus in run 2, at most 239) and 38 change nothing. The largest effect on the surplus is run 2 of opus: 99.79 %, 3 rounds below the optimum. „The lack of a guarantee did not show in three runs.“
+3. The covered rule: opus states its own orders in 127, 134 and 129 of its cases and a lower worth in 159, 151 and 157; of these 12, 9 and 14 gain (at most 37) and 5, 5 and 0 lose; 5 of 40, 4 of 39 and 0 of 40 rounds end below the optimum (99.64, 99.90 and 100.00 % of the surplus). Haiku and sonnet stay with their orders (274 to 284 and 277 to 280 of 286).
+4. Which cases opus understates is not fixed: of 285 cases, in all three runs in 76, in none in 57, in one or two in 152. „The rate is stable from run to run, the case is not.“
+5. Every statement that gains, in every run, lies in one of the 5 rounds where the pivot rule is short (37 under the covered rule, none under the other two).
+6. Opus states less as often where the covered rule never adds anything as where it does: in 145 of 257, 141 of 256 and 141 of 257 cases in the 35 rounds without a shortfall, and in 14, 10 and 16 of 29 in the 5 with one.
+7. The surplus of a run moves little: the standard deviation of the three runs is at most 0.19 points of the optimum.
+8. Schluss: „Neither outcome is a guarantee. It is three runs of three models under one wording per rule, on the same 40 rounds.“
+9. Kosten: 57.61 USD for the two further runs (5148 calls); 275.00 USD for all series with the three models (20193 calls).
