@@ -45,3 +45,24 @@ To stay within 250 words the abstract loses the bracket that describes the excha
 4. Was würde ein Gutachter von JAAMAS an Hauptaussage, Zusammenfassung und Tabelle 4 als Erstes beanstanden?
 5. Fehlt eine naheliegende Gegenerklärung für den Unterschied zwischen Gebühr und anteiliger Regel?
 
+
+## Teil 2: Bericht des unabhängigen Lesers und was daraus wurde (10.12.)
+
+Gelesen hat ein Helfer ohne den Verlauf der Sitzung, mit der Vorlage oben, dem Entwurf und den Quellen in auction (`agents/README.md`, `round50/`, `auction/settle.py`). Bestätigt hat er die 12 Zellen der Tabelle (je 286), 842 und 854 von 858, 159 / 12 / 5, 127, 99.64 %, 417 in 5 Runden, 0.93 %, 0.44 % und das Raster 160 / 0 / 35. Beanstandet hat er:
+
+| Nr. | Befund | Folge |
+|---|---|---|
+| 1 | **Falsch.** „Under equal parts a buyer's part does not depend on its own stated worth“: Der eigene Teil hängt über die Pivot-Zahlungen der anderen an der eigenen Meldung. Wer knapp über der Schwelle meldet, ab der sein Auftrag nicht mehr erledigt würde, hebt die Zahlung der anderen und senkt den Fehlbetrag. | Am Löser nachgerechnet (`agents/gebuehr_beispiel.py`, Beispiel X): 61 statt 500 gemeldet spart 19 unter der Gebühr und 20 unter der gedeckten Regel. Die Hauptaussage „if a buyer's part does not grow with what it states“ ist gestrichen. |
+| 2 | **Falsch.** Tabelle 4 nannte für die gedeckte Regel „neither“. Sie ist freiwillig (niemand zahlt mehr als seinen gemeldeten Wert, `settle.py`); damit folgt aus Proposition 2, dass Wahrheit dort keine beste Antwort sein kann. Für die Gebühr gibt Proposition 2 allein nur „nicht beides“. | Spalte „guarantees“ neu: gedeckte Regel „voluntary; truth not a best answer“, Gebühr „neither“ mit zwei Beispielen: X (Wahrheit keine beste Antwort) und Y (ein Käufer mit einem Auftrag im Wert von 61 zahlt 73). |
+| 3 | Zusammenfassung 271 Wörter (Grenze 250). | 250, gezählt. |
+| 4 | „2.45 %“ steht in der Tabelle von Versuch 43, nicht 42. | Im englischen Text stehen keine Versuchsnummern; in der Vorlage war die Angabe falsch. |
+| 5 | „10.4 to 19.1 %“ ohne „in 9 of 12 settings“. | Im Entwurf mit dem Zusatz. |
+| 6 | „in proportion to stated worth“ ist ungenau. | „in proportion to what the pivot payment leaves each buyer of the worth it stated“ (Abschnitt 4), in der Tabelle kurz „what they state they keep“. |
+| 7 | README von Versuch 50 nannte noch das Raster der Probe (66 Meldungen) als Beleg für die Gebühr. | Satz ersetzt, zweiter Nachtrag im README (auction `4ec1d94`). |
+| 8 | **Zu stark.** „Whether the words stay true depends on how it is covered“; „the strongest model“; „keeps the statements“; „might find a statement that gains“; „opus says so in its reasons“ (ein Zitat aus der Probe). | Ersetzt durch Zählungen aus einem Lauf („842 of 858 statements are the buyer's own orders“), „one run“, das gerechnete Beispiel statt „might“; das Zitat ist gestrichen. Der Unterschied zwischen Gebühr und gedeckter Regel steht als Befund an einem Modell (sonnet weicht unter der Gebühr öfter ab, 12 gegen 9 Fälle). |
+| 9 | **Fehlende Gegenerklärungen.** Wortlaut (der Satz der gedeckten Regel nennt den gemeldeten Wert des Käufers, der der Gebühr keine eigene Zahl; opus meldet unter der gedeckten Regel gleich oft zu wenig, wo sie nie etwas aufschlägt); Wissen und Risiko (die gewinnende Meldung unter der Gebühr braucht die Aufträge der anderen und kann den Auftrag kosten). | Beide stehen in 7.1 als Lesarten, nicht als Ursache; nachgezählt aus `serie.json`: 145 von 257 Fällen ohne Fehlbetrag, 14 von 29 mit. |
+| 10 | Raster grob (4 oder 6 Meldungen je Käufer); ein Lauf je Fall; die 108 Aufrufe der Probe sind Teil der Serie; die Gebühr von Versuch 50 (auf bediente Käufer) ist nicht die von Versuch 48 (auf alle: 10 von 29 schlechter gestellt); Frage nach Anreizverträglichkeit im Mittel. | Grenzen (zwei Punkte), 7.1 (Satz zur Gebühr auf alle Käufer), Anhang A (Vergleich mit Regeln, die nur im Mittel wahrheitsgemäß sind; noch zu schreiben). |
+
+Hauptaussage nach der Prüfung: Was ein Sprachmodell für einen Käufer meldet, folgt dem, was die Meldung kostet (Versuche 42, 44, 45, 47). Wahre Meldungen lassen unter Mengenrabatt einen Fehlbetrag (Versuch 43; Proposition 2). Keine effiziente Regel legt ihn auf die Käufer um und behält beide Garantien. Pivot zu Listenpreisen behält sie für 0,93 % des Überschusses (Versuche 43, 50). Von den zwei Regeln, die die Käufer belasten, hat in einem Lauf mit drei Modellen eine die Meldungen wahr gelassen (Gebühr: 842 von 858, obwohl Wahrheit dort keine beste Antwort ist, Beispiel X) und eine nicht (gedeckte Regel: opus meldet in 159 von 286 Fällen einen niedrigeren Wert); warum, ist nicht gezeigt (Versuch 50).
+
+Lehre daraus (für den Skill `lehren` am Ende der Sitzung): Die falsche Aussage zu 1 hätte ein Rechenbeispiel am Löser vor der Vorlage gefunden; das Raster fand sie nicht, weil es zu grob ist.
