@@ -113,3 +113,23 @@ Versuch 52 hat jeden Fall von Versuch 50 noch zweimal gefragt (auction `agents/r
 7. The surplus of a run moves little: the standard deviation of the three runs is at most 0.19 points of the optimum.
 8. Schluss: „Neither outcome is a guarantee. It is three runs of three models under one wording per rule, on the same 40 rounds.“
 9. Kosten: 57.61 USD for the two further runs (5148 calls); 275.00 USD for all series with the three models (20193 calls).
+
+## Teil 5: Bericht des unabhängigen Lesers zu Teil 4 und was daraus wurde (10.12.)
+
+Der Leser (ein Sprachmodell in eigener Sitzung, nur mit Teil 4, `agents/README.md` und den Dateien in `round52/`) rechnete jede Zahl aus den Zeilen der drei Auswertungen nach. Keine Zahl war falsch. Neun Aussagen sagten mehr, als gemessen ist:
+
+| Nr. | Befund des Lesers | was daraus wurde |
+|---|---|---|
+| 1 | „Unter der Gebühr gewinnt keine Meldung“ prüft wenig: Nur 4 der 42 abweichenden Meldungen liegen in den 5 kurzen Runden, und nur dort kann eine gewinnen. „Gewinn“ war nicht erklärt. | Im Text steht „a weak test“ mit beiden Zahlen und dem Grund; „gain“ ist als Vergleich mit den eigenen Aufträgen bei wahren Meldungen der anderen benannt. Die Zählung kommt jetzt aus dem Skript (`notOwnOrdersInShortRounds`). |
+| 2 | „Nicht dieselben Fälle“: Der Fall zählt doch. 133 von 285 Fällen verhalten sich in allen drei Läufen gleich, bei unabhängigen Läufen wären es 73; zwischen zwei Läufen wechseln 95 bis 106. „Stabile Rate“ ruht auf drei Werten. | Neuer Absatz in 7.1 („neither fixed nor drawn anew“); im Skript `worthBelowSwitches` und `worthBelowSameIfIndependent` (72.8), mit Probe von Hand und Gegenprobe. |
+| 3 | „Ebenso oft“: gedeckt ist „nicht öfter“ (40 von 87, 46.0 %, gegen 427 von 770, 55.5 %); der Vorbehalt, dass ein Käufer die Aufträge der anderen nicht sieht, fehlte. | Satz geändert, Vorbehalt steht wieder da. |
+| 4 | „Bewegt sich wenig“: Der schlechteste Lauf unter der Gebühr (opus, 99.79 %) liegt unter zwei der drei Läufe von opus unter der gedeckten Regel. Der Überschuss trennt die beiden Regeln nicht. | Steht so in 7.1; der Satz zur Standardabweichung ist aus dem Artikel gestrichen und steht nur in der README. |
+| 5 | Zusammenfassung: „leaves … true“ ist kausal; alle Modelle unter der Gebühr gegen opus allein unter der gedeckten Regel; „0.9 %“ gilt bei wahren Aufträgen, mit Meldungen 0.93 bis 1.14 %. | Letzter Satz neu: opus gegen opus (849 von 858, 390 von 857), „about 1 %“, kein „true“. 250 Wörter. |
+| 6 | Tabelle 4: die Pivot-Zeile ist ein Lauf neben Spannen; 134 und 151 von opus sind von 285; „keine Runde zu kurz“ deckt 1079 von 1080 Räumungen; die Enden einer Spanne kommen aus verschiedenen Läufen. | Alle vier Punkte in der Tabellenunterschrift und im Satz darunter. |
+| 7 | Aussage 5 (jeder Gewinn liegt in den kurzen Runden) ist für Gebühr und gedeckte Regel so gebaut: eine Probe, kein Befund. „37“ ist zugleich Anzahl und größter Gewinn. | Im Artikel als Begründung, nicht als Befund; in der README als „a check, not a finding“. Die Anzahl steht im Artikel nach Modellen (35 von opus, je 1 von haiku und sonnet), der größte Gewinn eigens. |
+| 8 | README: „largest single effect“ gilt nur innerhalb der Gebühr. | Satz geändert. |
+| 9 | Aussage 8 nennt „einen Anbieter“ nicht; die Läufe teilen Runden und Fragen und messen nur die Streuung der Antworten. | Schlusssatz von 7.1 und die Grenzen sagen beides. |
+
+Nicht übernommen: der Hinweis des Lesers, kein Modell habe unter der Gebühr eine Meldung wie die gewinnende aus Beispiel X abgegeben. Das ist von mir nicht nachgezählt und steht deshalb nicht im Text.
+
+Stand danach: auction `c8c719e` (Zweig `boerse`, Tests grün), Artikeltext in `entwurf-preis-des-fragens.md` auf drei Läufen.
