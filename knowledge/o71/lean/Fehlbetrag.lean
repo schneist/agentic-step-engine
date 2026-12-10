@@ -13,6 +13,10 @@ Hier bewiesen: Lässt eine Groves-Regel auch den Auftraggeber mit der Meldung z 
 dann ist h ≤ W_−b, also jede ihrer Zahlungen höchstens die Zahlung nach Verdrängung, und die Summe der Zahlungen
 höchstens die Summe der Zahlungen nach Verdrängung. NICHT hier bewiesen, sondern aus der Literatur übernommen: dass
 jede Regel, die die beste Zuteilung wählt und wahre Meldungen zur besten Antwort macht, eine Groves-Regel ist.
+
+Nachtrag 10.12.2026: `hz` gilt nur, wenn ein Auftrag ohne Wert den anderen nichts nützt (W⁰_b = W_−b). Bei einem
+Rabatt auf jede Einheit gilt es nicht (Beispiel N in `knowledge/o71/anhang-a.md`). Der Beweis ohne diese Annahme
+steht in `Proposition2.lean`.
 -/
 
 namespace Fehlbetrag
