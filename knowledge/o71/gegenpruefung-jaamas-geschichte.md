@@ -2,7 +2,7 @@
 type: review
 title: "Gegenprüfung JAAMAS: Zieht die Geschichte?"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 topic: O#71
 ---
 
@@ -112,3 +112,53 @@ It becomes a credible JAAMAS submission as an empirical behavioural-mechanism-de
 - an answer to F.
 
 My advice (inferred): post a preprint with story C quickly and aim for a conference-length version first. The related-work list shows the area moves faster than a journal's review cycle.
+
+## Nachtrag 11.12.: Zusammenfassung und Einleitung nach zwei Anmerkungen des Nutzers, mit einem Prüfer als Gutachter
+
+Anlass: Der Nutzer las den Entwurf am 11.12. und merkte an, (1) die Einleitung spreche nur davon, was Modelle angeben, nicht davon, wie ein Mechanismus hilft (Entlocken), und (2) in der Zusammenfassung komme nicht heraus, dass Größen- und Verbundvorteile mitgedacht sind, begründet etwa durch den Cache; beim Lesen wirke die Aufgabe sehr einfach. Die Sitzung änderte Einleitung und Zusammenfassung (PR #128, #129). Danach bat der Nutzer um eine Durchsicht als Gegner: Ist der Artikel besser geworden? Ein Helfer der Sitzung bekam beide Fassungen (vor PR #128 und nach PR #129), den ganzen Entwurf, die Anhänge und das README von auction, nicht das Urteil der Sitzung.
+
+### Urteil des Prüfers
+
+- Zusammenfassung: so nicht besser. Der zweite Satz sagte zwar, warum es kein einzelnes Gut ist, aber seine Zahl (43 bis 48 %) geht in keinen der Versuche ein, die folgen; was der Mechanismus dem Koordinator gibt und „True words have a price“ fehlten; drei Aussagen sagten zu viel.
+- Einleitung: im Aufbau besser (die Frage des Entlockens steht vor dem Befund), in drei Sätzen schlechter („not an instruction“, „textbook material“, „has to be computed“).
+
+### Was die Sitzung an seinen Belegen nachgesehen hat
+
+Jede dieser Stellen im Entwurf und in Anhang B geöffnet; sie stehen dort so, wie er sie anführt:
+
+- Jede Frage nennt unter jeder Regel das Ziel des Käufers („Your only goal: the buyer ends with as much as possible“) und sagt „You may state the true figures or any others; the exchange cannot tell“ (Anhang B). Eine Bedingung, die zur Wahrheit anweist, gibt es nicht. „told only the payment rule“ (schon in der alten Zusammenfassung) war damit falsch gefasst.
+- Die Gebote der Anbieter sind fest (Abschnitt 8); der Rabatt der 80 Runden kommt aus dem Generator (10 bis 40 % ab einer Schwelle von 2 bis 4 Einheiten, Abschnitt 5), nicht aus der Messung von Versuch 31; die gemessene Linie geht nur in die Anwendung ohne Modelle als Käufer ein (7.1).
+- Versuch 31 (README von auction): 20 Sitzungen, 60 Aufträge, sonnet und opus, 2 und 4 Aufträge je Sitzung, Aufgaben von 16 bis 33 s, eine Art von Aufgabe; die Cache-Schreibungen sind für ein Modell gezählt, und was vom Vorteil der gemeinsame Anfang der Sitzung ist, ist nicht getrennt.
+- „The computation is not where the exchange earns its keep“ (6.2) steht gegen „the allocation has to be computed“.
+- Das vierte Modell wurde nicht wiederholt (Abschnitt 8); 0.93 % gilt für die 40 Runden mit Rabatt (0.44 % über alle 80); 200 von 228 gilt „in at least one of three runs“ (74 in allen dreien); der Fehlbetrag tritt in 5 Runden auf (7.1).
+
+Nicht nachgerechnet, Zahlen des Prüfers: seine Neuziehung der 80 Runden (595 Käufer, 886 Aufträge, davon 441 mit zwei Stufen und 445 mit einer; Rabatte von 9.6 bis 39.9 %) und sein fester Teil gegen den gemessenen Einzellauf (42 und 49 %).
+
+### Was geändert wurde (Entwurf, 11.12.)
+
+- Keine Gegenüberstellung mit einer Anweisung mehr: „With the question otherwise the same, the payment rule decides the direction of the answer“; „an instruction to be truthful we did not test“.
+- „told only the payment rule“ ersetzt durch „told to serve it and given the payment rule in words“.
+- 43 bis 48 % aus der Zusammenfassung genommen; in der Einleitung mit dem, was gemessen ist (Sitzungen von 2 und 4 kurzen Aufgaben) und dem Satz, dass der Anteil des gemeinsamen, vom Anbieter gecachten Anfangs nicht getrennt ist.
+- „suppliers bid“ und „combinatorial“ gestrichen; „orders have one or two stages“; „has to be computed“ gestrichen.
+- „textbook material“ ersetzt: Das Argument für die Wahrheit ist Standard und geht unverändert über (Proposition 1); was nicht übergeht, ist, dass die Zahlungen die Anbieter decken (Proposition 2). Das ist die Antwort auf „das muss doch sehr einfach sein“.
+- „can leave a deficit (5 of 40 rounds)“, „0.93 % of the surplus there“, „at least once in three runs“, die 1107 Wiederholungen wieder genannt, „Discounts give truth a price“.
+
+### Offen
+
+- Das Schlüsselwort „combinatorial exchange“ steht noch in den Keywords; der Prüfer hält es für nicht verdient (keine Bündelgebote der Modelle).
+- Verbundvorteil in den Kosten: Versuch 2 konnte keinen finden, weil jede Stufe ein frischer Aufruf war. Der Prüfer schlägt die Messung vor: Reparatur und Bericht in einer Sitzung gegen zwei frische Sitzungen, im selben Gerüst. Hinweise im README (Versuche 20 und 22) sind mit dem Gerüst vermengt. Kostet Geld; nicht gemessen.
+- Regel gegen Anweisung: ein Arm mit Listenpreisen und der Anweisung, den wahren Wert zu nennen, und ein Pivot-Arm ohne den Satz zum Ziel. Kostet Geld; nicht gemessen.
+- Die geänderte Fassung selbst war noch nicht bei einem Leser (L#40); sie geht mit Versuch 55 dorthin.
+
+### Bericht des Prüfers (gekürzt auf die Befunde, in seinen Worten)
+
+- UNSUPPORTED: "the payment rule, not an instruction, is what elicits a true statement" and "So the mechanism does the eliciting". No condition instructs truthfulness. What is supported: with the question fixed, the payment paragraph changes the direction, and the trap. Against the contrast: haiku states its own orders in 544 of 595 cases under the free rule.
+- WRONG (unchanged from before, now more exposed): "told only the payment rule".
+- OVERSTATED: "runs sharing a session and its cached context cost less (a fixed part of 43 to 48 % of a run), which suppliers bid as quantity discounts". The fixed part is the intercept of a line through two session sizes. The cache is one count for one model. No supplier bids. The 80 rounds do not use the measured discount.
+- OVERSTATED: "orders are workflows of stages"; "the allocation has to be computed"; "two-sided combinatorial exchange" (only buyers are strategic; models state one worth and one waiting cost per order, there are no bundle bids).
+- OK: "complements"; "a fifth to two fifths of the output tokens" (the upper end is the second provider only).
+- WRONG as placed: "For a single item this would be textbook material". It promises difficulty the paper disclaims ("the setting is new, the argument is not"). Not textbook here is the deficit (Proposition 2), not truthfulness.
+- OVERSTATED: "Under discounts the pivot rule leaves a deficit"; "every repeat"; "about 1 %"; "understates for 200 of 228 buyers" without "in at least one of three runs".
+- The cuts: "neither model nor run" is missed most (Contribution 3); the operator's income moderately; output tokens least; 220 is a good cut.
+- The author's remarks: remark 1 answered in framing, not in evidence; remark 2 half answered. Avoiding "economies of scope" for supplier cost is right as far as trial 2 goes.
+- Not checked by him: the proofs, the literature, the generator of the 58 short rounds, the raw answers.
