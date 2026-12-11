@@ -333,3 +333,45 @@ Dazu gehören Zusammenfassung und Einleitung des Entwurfs, wie sie nach den Anme
 - 7.1, Absatz „More the two wordings do not show“: der letzte Satz („… so whether the clause or the series moves these counts we cannot say“) wird durch den Satz aus A123 ersetzt, mit der Grenze aus A125 für die anderen Zellen.
 - Kosten in Abschnitt 5 und Anhang D nach A126; Anhang C.4 bekommt einen Absatz zu Versuch 55.
 - Zusammenfassung und Beitrag 4 bleiben bei 200 von 228; die Zahl 220 steht seit dem 11.12. nicht mehr in der Zusammenfassung.
+
+## Teil 12: Bericht des Lesers zu Teil 11 und die Aussagen danach, 11.12.
+
+Ein Helfer der Sitzung als unabhängiger Leser, ohne das Urteil der Sitzung; er rechnete A121 bis A126 aus den Zeilen nach, mit eigenen Skripten und ohne `wechsel.py`, und ging Zusammenfassung und Einleitung Satz für Satz durch.
+
+### Zu Versuch 55
+
+| Nr. | Befund des Lesers | Was die Sitzung nachgesehen hat | Folge |
+|---|---|---|---|
+| M1 | Jede Zahl in A121 bis A126 bestätigt. | entfällt | keine |
+| M2 | Vorab festgelegt: Der Commit mit Regel und Auswertung lag vor der ersten Antwort; nach der Serie kamen nur Tabellen, Kosten und der genaue p-Wert dazu. | `git log` in auction: a4ee49b vor der Serie, 52d45a4 danach | keine |
+| M3 | „not the series“ sagt zu viel: Für den Vergleich 16.8 gegen 17.7 Punkte war keine Lesart festgelegt; die Regel hatte keinen Ausgang „beides“ und konnte nach den Versuchen 53 und 54 kaum anders ausfallen. | README, Abschnitt „Trial 55, prepared“: so | A123 neu gefasst (A133) |
+| M4 | „not how deep“ sagt zu viel: Die Mediane vergleichen verschiedene Antworten. Auf den 254 Antworten, die in beiden Formulierungen im selben Lauf darunter liegen, sind die Mediane 62.65 und 60.15; 125 tiefer, 108 flacher, 21 gleich; im Mittel 1.81 Punkte tiefer. | nachgerechnet aus den Zeilen: 254; 62.65 und 60.15; 125, 108, 21; −1.81 | A124 neu gefasst (A134) |
+| M5 | Lage in der Liste, die 2 ungültigen Antworten und die ausgelassenen Käufer erklären es nicht: über alle gültigen Antworten 310 von 628 gegen 397 von 630; je Lauf mehr in 30 und weniger in 5 Runden (Lauf 1), 33 und 6 (Lauf 2). | nachgerechnet: 310 von 628, 397 von 630; 30 und 5, 33 und 6 | in A132 |
+| M6 | Der zweite Teilsatz ist ein Bündel: dritte Person, das Verhältnis ausgeschrieben, länger. Eine Kontrolle mit einem nur längeren Teilsatz fehlt, ebenso eine zweite Umschreibung. | Teilsätze in Teil 9 | in A135 (Grenze) |
+| M7 | „alle Serien“ in A126: Die Summe lässt Versuch 36 und die Aufrufe beim zweiten Anbieter aus. | Abschnitt 5 des Entwurfs: so | A136 nennt es |
+
+Nicht nachgerechnet, Zahlen des Lesers: seine Spannen aus dem Ziehen mit Zurücklegen nach Runden (17.2 Punkte, 12.1 bis 22.1; Unterschied der beiden Wege −6.4 bis +8.1), die Denk-Tokens (Median 795 gegen 673 in Lauf 1) und die Tiefe der Antworten, die nur in der zweiten Formulierung darunter liegen (er nennt 76.7 und 69.3; die Sitzung findet mit ihrer Abgrenzung 116 solche Antworten mit Median 71.85 und 36 nur in der ersten mit 76.85, seine Abgrenzung ist nicht gefunden).
+
+### Geltende Aussagen zu Versuch 55 (ersetzen A121 bis A126)
+
+- A131. Nebeneinander gefragt, nennt opus unter der gedeckten Regel in der zweiten Formulierung öfter einen Wert unter dem wahren als in der ersten. Über die 233 Käufer, die bei eigenen Aufträgen gewinnen und in beiden Läufen beider Formulierungen gültig antworten: 290 von 466 Antworten in der ersten (62.2 %) und 370 von 466 in der zweiten (79.4 %); in mindestens einem Lauf 185 gegen 213 Käufer, in beiden Läufen 105 gegen 157. [Einheit: Antworten, Käufer; Nenner: 466 Antworten, 233 Käufer; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, Runden und Läufe, in denselben Minuten gefragt)]
+- A132. Mit der Runde als Einheit: mehr solche Antworten in der zweiten Formulierung in 40 Runden, weniger in 7, gleich viele in 11 von 58 (Vorzeichentest, zweiseitig, p < 0.0001); in jedem Lauf für sich mehr in 30 und weniger in 5 Runden (Lauf 1) und in 33 und 6 (Lauf 2). Über alle gültigen Antworten, auch der Käufer ohne Gewinn: 310 von 628 gegen 397 von 630. [Einheit: Runden, Antworten; Nenner: 58 Runden, von denen jede das Gegenteil hätte zeigen können, dazu 628 und 630 Antworten; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden und Läufe, in denselben Minuten gefragt)]
+- A133. Lesart nach der vorab festgelegten Regel: „the clause“. Zusammen gefragt ist der Unterschied in dieser Zelle so groß wie zwischen den zwei Serien: für dieselben 229 Käufer und 2 Läufe 16.8 Punkte nebeneinander (288 und 365 von 458 Antworten) und 17.7 Punkte nacheinander (283 und 364 von 458). Satz für den Artikel: „Asked again side by side, in the same minutes, opus cuts in 370 of 466 answers under the second clause against 290 under the first, in more answers in 40 of the 58 rounds and in fewer in 7 (sign test, p < 0.0001); the difference is as large as it was between the two series (16.8 against 17.7 points for the same buyers), so in this cell it comes with the clause.“ Für den Vergleich 16.8 gegen 17.7 war keine Lesart festgelegt. [Einheit: Antworten, Runden; Nenner: 466 und 458 Antworten je Formulierung, 58 Runden; Art: Lesart; Vergleich: gleich (dieselben Käufer und Läufe; nebeneinander gegen nacheinander gefragt)]
+- A134. Wie tief. Wo die Angabe unter dem wahren Wert liegt, beträgt sie im Median 64.4 % davon in der ersten und 63.6 % in der zweiten Formulierung. Auf den 254 Antworten, die in beiden Formulierungen im selben Lauf darunter liegen: 62.65 % und 60.15 % im Median, 125 tiefer in der zweiten, 108 flacher, 21 gleich. Ein Unterschied in der Tiefe ist nicht gefunden; ein kleiner ist nicht ausgeschlossen. [Einheit: Antworten; Nenner: 290 und 370 Antworten, 254 Paare; Art: Befund; Vergleich: gleich (für die 254 Paare: derselbe Käufer und Lauf in beiden Formulierungen)]
+- A135. Was Versuch 55 nicht zeigt. Warum der Teilsatz so wirkt: Der zweite ist ein Bündel von Unterschieden (er nennt den Schlüssel, schreibt das Verhältnis aus und ist länger), beide beschreiben die Regel wahr, und jeder ist ein Text von uns; eine Kontrolle mit einem nur längeren Teilsatz und eine zweite Umschreibung fehlen. Ein Modell, ein Tag, eine Regel. Die anderen Zellen, die sich zwischen den Versuchen 53 und 54 bewegten (haiku unter der gedeckten Regel 20 gegen 5 von 315 Käufern, sonnet unter der Gebühr 30 gegen 18 von 315, opus unter der Gebühr 8 gegen 22 von 311), wurden nicht noch einmal gefragt. [Einheit: Käufer; Nenner: 315 und 311 Käufer; Art: Grenze; Vergleich: keiner]
+- A136. Kosten. Versuch 55: 1260 Aufrufe, 37.63 USD, 2 ungültige Antworten, beide in der ersten Formulierung. Die Serien mit den drei Modellen, die Abschnitt 5 des Entwurfs aufzählt (ohne Versuch 36 und ohne die Aufrufe beim zweiten Anbieter), danach: 32793 Aufrufe und 448.21 USD. [Einheit: Aufrufe, Betrag; Nenner: entfällt; Art: Rechnung; Vergleich: keiner]
+
+### Zu Zusammenfassung und Einleitung
+
+| Stelle | Befund des Lesers | Nachgesehen | Folge im Entwurf |
+|---|---|---|---|
+| „all 2380 cases and all 1107 repeats“ | falsch gezählt: 1107 sind 123 Käufer, 3 Modelle und 3 Läufe, und Lauf 1 ist der Aufruf aus Tabelle 1; Wiederholungen sind 738, von drei Modellen | Tabelle 2 („run 1 is the call of Table 1“); 123 × 3 × 2 = 738 | „and three of them in all 738 repeats“ |
+| „at 0.93 % of the surplus there“ | „there“ liest sich als die 5 Runden mit Fehlbetrag; die Zahl gilt für die 40 Runden mit Rabatt | 7.1: so | „of those 40 rounds“ |
+| 2779 von 2835 neben 200 von 228 | ungleich verglichen: Antworten dreier Modelle aller Käufer gegen Käufer eines Modells mit Gewinn | 7.1: opus unter der Gebühr 2 von 232 Käufern | gleich mit gleich: opus, 2 von 232 gegen 200 von 228 Käufer |
+| „hence quantity discounts“ | sagt zu viel: Die Rabatte der 80 Runden sind gezogen, nicht abgeleitet | Abschnitt 5: so | neu gefasst, zusammen mit Versuch 56 |
+| Satz 2 zu Proposition 2, auch in der Einleitung | Bedingungen fehlen; in der Einleitung fehlt „whatever the others state“ | Abschnitt 4 nennt sie | Einleitung ergänzt; die Zusammenfassung verweist nur |
+| „share one context, which the provider caches“ | die zweite, nicht getrennte Quelle fehlt (das Modell lernt das Muster der Aufgaben) | README, Versuch 31: so | neu gefasst, zusammen mit Versuch 56 |
+| „the payment rule decides the direction“ | zu stark: haiku nennt unter der freien Regel in 544 von 595 Fällen die eigenen Aufträge | Tabelle 1: so | „moves the answer“ |
+| „So here the rule does the eliciting“ | weiter zu stark, kein Arm trennt es | so | „So here the answer follows the rule“ |
+| „Saying more costs nothing“ | nicht für die 164 Aufträge, die höchstens ihren Preis wert sind | 6.1: so | „A higher statement does not raise the payment“ |
+| Schlüsselwort „combinatorial exchange“ | weiter nicht gedeckt | Keywords | ersetzt durch „two-sided exchange“ |
