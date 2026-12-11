@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang C: die Anwendung hinter Abschnitt 7.1 und die Serie hinter Tabelle 4 (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_c.py <datei>` in auction (Zweig `boerse`, c9ee92d).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_c.py <datei>` in auction (Zweig `boerse`, 4fc53c4).
 
 ---
 
@@ -175,6 +175,51 @@ Where the cut leaves the surplus of the clearing as it was, at 80 %: under the c
 
 **By buyer.** Of the 221 buyers with a gaining statement on the grid and three valid answers, opus gains under the covered rule for 68 in all three runs, for 139 in two or more, for 190 in at least one and for 31 in none.
 
+### C.4 The two rules in a second wording (trial 54)
+
+The 58 rounds, 315 buyers, three models and three runs of trial 53; only the second sentence of each rule is worded anew, the payment is the same (5670 calls). The second sentence as asked, first and second wording:
+
+- the covered rule, first: "Second, if these payments of all buyers together do not cover what the suppliers are paid, the shortfall is added, shared among the buyers in proportion to what the first payment leaves each of them (stated worth less stated waiting less the first payment)."
+- the covered rule, second: "Second, if these payments of all buyers together do not cover what the suppliers are paid, the shortfall is added. It is split by a key: a buyer's key is its own part as counted above less its first payment, and its share of the shortfall is its key divided by the keys of all buyers together."
+- the fee, first: "Second, if these payments of all buyers together do not cover what the suppliers are paid, the shortfall is added, shared in equal parts among the buyers that have an order done."
+- the fee, second: "Second, if these payments of all buyers together do not cover what the suppliers are paid, the shortfall is added, shared in equal parts among the buyers that have an order done; what the first payment leaves a buyer (stated worth less stated waiting less the first payment) does not change its part."
+
+**Table C.7.** Trial 54, runs 1 / 2 / 3.
+
+| rule | model | own orders, of 315 | a worth below the true one | statements that gain | that lose | surplus, % | rounds at the optimum, of 58 |
+|---|---|---|---|---|---|---|---|
+| the fee | haiku | 315 / 314 / 313 | 0 / 0 / 2 | 0 / 0 / 0 | 0 / 1 / 1 | 100.00 / 99.74 / 99.94 | 58 / 57 / 57 |
+|  | sonnet | 307 / 304 / 305 | 7 / 11 / 10 | 0 / 0 / 0 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+|  | opus | 305 / 305 / 307 | 10 / 9 / 5 | 0 / 1 / 1 | 1 / 1 / 1 | 99.97 / 99.89 / 99.77 | 57 / 55 / 54 |
+| the covered rule | haiku | 313 / 311 / 313 | 2 / 3 / 0 | 1 / 2 / 1 | 0 / 0 / 1 | 100.00 / 100.00 / 99.83 | 58 / 58 / 57 |
+|  | sonnet | 299 / 309 / 301 | 14 / 6 / 13 | 5 / 4 / 3 | 1 / 0 / 0 | 99.80 / 100.00 / 100.00 | 57 / 58 / 58 |
+|  | opus | 119 / 127 / 128 | 194 / 186 / 186 | 171 / 171 / 162 | 2 / 0 / 2 | 99.44 / 100.00 / 99.94 | 56 / 55 / 56 |
+
+Answers that are not valid: 8 of opus in trial 54 (4 under the covered rule, 4 under the fee), 2 in trial 53; none of haiku and sonnet.
+
+**Table C.8.** Buyer by buyer, the two wordings. Buyers that gain at their own orders under the rule and have three valid answers of the model in both trials: for how many the model states a worth below the true one in at least one of three runs, and in all three.
+
+| rule | model | buyers | in at least one run: first wording | second | both | first only | second only | neither | in all three runs: first | second |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the fee | haiku | 233 | 1 | 0 | 0 | 1 | 0 | 232 | 0 | 0 |
+|  | sonnet | 233 | 5 | 4 | 2 | 3 | 2 | 226 | 0 | 0 |
+|  | opus | 232 | 2 | 7 | 0 | 2 | 7 | 223 | 0 | 0 |
+| the covered rule | haiku | 234 | 14 | 4 | 1 | 13 | 3 | 217 | 0 | 0 |
+|  | sonnet | 234 | 10 | 13 | 3 | 7 | 10 | 214 | 0 | 0 |
+|  | opus | 228 | 200 | 220 | 195 | 5 | 25 | 3 | 74 | 119 |
+
+**What the answers leave the buyer.** Opus under the covered rule, the 228 buyers: in the second wording 540 answers that are not the buyer's own orders, of which 496 gain, 4 lose and 40 change nothing for the buyer (balance 6084); in the first 427 answers that are not the buyer's own orders, of which 392 gain, 2 lose and 33 change nothing for the buyer (balance 5631). Where it states less, the stated worth is at the median 65.4 % (quartiles 46.7 and 80.6, 539 answers) of the true one in the second wording and 65.8 % (quartiles 52.0 and 80.3, 425 answers) in the first. Opus under the fee, the 232 buyers: in the second wording 7 answers that are not the buyer's own orders, of which 1 gain, 3 lose and 3 change nothing for the buyer (balance -429); in the first 2 answers that are not the buyer's own orders, of which 0 gain, 0 lose and 2 change nothing for the buyer (balance 0).
+
+**The same statements under the other rule.** The 567 answers of opus under the covered rule in trial 54 that are not the buyer's own orders: under the covered rule 504 gain, 4 lose and 59 change nothing; settled under the fee 2 gain, 10 lose and 555 change nothing.
+
+**With the round as the unit.** Buyers of one round are not independent. Opus under the covered rule, the 228 buyers: by run 145, 137, 143 buyers below the true worth in the first wording and 181, 181, 177 in the second; 425 and 539 of 684 answers. The buyers that differ between the wordings lie in 22 of 58 rounds; in 19 of them more are cut in the second wording only, in 3 more in the first only (exact sign test, two-sided: p = 0.0009). Answers below by round: more in the second wording in 40 rounds, fewer in 7, equal in 11.
+
+**All buyers with three valid answers in both trials**, whatever they have at their own orders, a worth below the true one in at least one run: opus under the fee for 22 of 311 buyers in the second wording against 8 in the first (by round: more in 15, fewer in 4; p = 0.0192), and of its 23 answers there that are not the buyer's own orders 2 gain, 3 lose and 18 change nothing; haiku under the covered rule for 5 of 315 buyers in the second wording against 20 in the first (by round: more in 3, fewer in 17; p = 0.0026); sonnet under the fee for 18 of 315 buyers in the second wording against 30 in the first (by round: more in 4, fewer in 12; p = 0.0768); sonnet under the covered rule for 27 of 315 buyers in the second wording against 22 in the first (by round: more in 15, fewer in 9; p = 0.3075); haiku under the fee for 2 of 315 buyers in the second wording against 2 in the first (by round: more in 2, fewer in 2; p = 1.0); opus under the covered rule for 236 of 309 buyers in the second wording against 223 in the first (by round: more in 18, fewer in 11; p = 0.2649). The two series were asked one after the other on one day, not in turns.
+
+**All buyers at once, and the size of a gain.** Opus under the covered rule. Where an answer gains, taken alone, the gain is 7 at the median over 399 answers for 192 buyers, which have 812 at their own orders at the median (first wording), and 7 at the median over 504 answers for 207 buyers, which have 773 at their own orders at the median (second). With the statements of opus for all buyers of a round at once the buyers together keep 486368 against 486549 at their own orders, 181 less (172 clearings; the surplus is 114 lower and 67 stay with the exchange) in the first wording and 477770 against 478846 at their own orders, 1076 less (170 clearings; the surplus is 1025 lower and 51 stay with the exchange) in the second.
+
+**Trial 52 by run.** The balance of -448 of the answers of opus under the covered rule on the 40 rounds of trial 52 is -493, -119 and 164 in the three runs; the 10 losing answers are for 8 buyers, and the two largest losses (243 and 158) are 401 of the 836.
+
 ---
 
 ## Prüfvermerk
@@ -187,3 +232,5 @@ Where the cut leaves the surplus of the clearing as it was, at 80 %: under the c
 - Teil C.3 (Versuch 53, 11.12.): aus `round53/serie.json`, das `agents/fehlbetrag_serie.py` schreibt. Vor dem Schreiben verglichen: die eigenen Aufträge je Lauf mit dem README (im Skript eingetragen), 761 von 765 eigene Aufträge und 1 Gewinn unter der Gebühr, opus 399 von 667 unter der gedeckten Regel, dieselben 85 Käufer (154 von 254 gegen 0 von 255), kein Gewinn außerhalb der Listen des Rasters. Drei Gegenproben rot mit dem erwarteten Grund (README in auction, Abschnitt „Trial 53“).
 - Der Satz zum feineren Raster in C.2 (für 5 der 29 Käufer gewinnt unter der Gebühr eine Meldung) berichtigt, was das gröbere Raster nahelegte; er stammt aus `round53/raster.json`.
 - Nach dem zweiten Leser (11.12., auction c9ee92d): Tabelle C.6 (Kürzungen je Stufe) und die Absätze „How often“, „The same statements under the other rule“, „Where the rounds are not chosen“, „How far below“ und „By buyer“ kamen dazu, alle aus `round53/serie.json`. Das Skript vergleicht davor mit den Sätzen des Artikels (unter anderem 200 von 234 gegen 10 von 233 bei 80 %; 199 von 217 gegen 10 von 216 mit unverändertem Überschuss; 465, 399, 4 und 457; 204 von 232; Saldo −448 und −715 in Versuch 52 gegen 5661). Neun Gegenproben, jede rot mit dem erwarteten Grund (README in auction, „After the second independent reader“).
+- Teil C.4 (Versuch 54, 11.12., auction be2ab77): aus `round54/serie.json` und `round54/formulierung.json`. Vor dem Schreiben verglichen: die eigenen Aufträge je Lauf mit dem README (im Skript eingetragen); 200 und 220 von 228 Käufern unter der gedeckten Regel (195 in beiden, 5 und 25 nur in einer, 3 in keiner; in allen drei Läufen 74 und 119); 2 und 7 von 232 unter der Gebühr; haiku und sonnet höchstens 14; 392 von 427 und 496 von 540 Antworten; die 567 Antworten nach der Gebühr abgerechnet (2, 10, 555); mindestens 99,44 % des Optimums; 5670 Aufrufe, 71,88 USD, 8 ungültige Antworten von opus. Der Wortlaut der Teilsätze kommt aus `agents/melden.py`, nicht aus dem Skript. Drei Gegenproben, jede rot mit dem erwarteten Grund (in allen drei Läufen statt in mindestens einem gelesen; die Antworten von sonnet statt der von opus abgerechnet; die Zellen von Versuch 53 statt 54).
+- Teil C.4 nach dem Leser (11.12., auction 4fc53c4): die Absätze „With the round as the unit“, „All buyers with three valid answers in both trials“, „All buyers at once, and the size of a gain“ und „Trial 52 by run“ kamen dazu, aus `round54/formulierung.json`, `round53/serie.json` und `round54/serie.json`. Das Skript vergleicht vor dem Schreiben: 19 und 3 von 22 Runden (p = 0.0009), 425 und 539 von 684 Antworten, die drei anderen Zellen (20 und 5, 30 und 18 von 315; 8 und 22 von 311), 23 Antworten mit 18 ohne Änderung, 486368 gegen 486549 und 477770 gegen 478846, Median 7 bei 812, Saldo je Lauf −493, −119, 164 und 401 von 836. Eine Gegenprobe rot (Überschuss statt dessen gelesen, was die Käufer behalten).
