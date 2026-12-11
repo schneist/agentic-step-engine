@@ -185,6 +185,11 @@ Siehe findings.md, Abschnitt "Offen". Werden beim OK zu Schritt 1 entschieden un
 - **Feste Fassung** (`bin/ase checkout <commit>`): Ein Klon von ase, der losgelöst auf genau dem Commit steht, den ein Projekt für seinen Stand nennt (in ducktest `ase/ase-fassung.txt`); gewechselt wird nur unter der Sperre (D#106).
 - **Lehre** (`L#`): Was eine Sitzung aus einer Abweichung vom Erwarteten mitnimmt, mit Beleg, Ursache und genau einer Folge; Einträge in `findings.md`, Abschnitt Lehren, abgeleitet mit dem Skill `lehren` (D#108).
 - **Muster des ersten Positionsarguments** (`programs[].firstPositional`): Regel `{"type": "Pattern", "regex": …}` bei `positional: PatternThenPaths`, auf die das erste Nicht-Flag-Argument ganz passen muss, etwa die Quelle von `aws s3 sync`; ohne sie ist es ungeprüft wie das Suchmuster von grep (D#105).
+- **Kurze Runde** (O#71, Versuch 53): Runde, in der die Zahlungen nach Verdrängung (Pivot-Regel) die Anbieter nicht decken (`pivotBalance < 0`); nur dort fügen Gebühr und anteilige Deckung etwas zur Pivot-Zahlung hinzu, und nur dort kann eine Meldung unter ihnen gewinnen.
+- **Raster** (O#71, auction `agents/fehlbetrag_runden.py raster`): für jeden Käufer einer kurzen Runde eine feste Liste von Meldungen (alle Werte oder der Wert eines Auftrags auf 10 bis 90 %), jede allein geprüft, die anderen bei ihren Aufträgen. Nennt die Käufer, für die eine Meldung gewinnt; eine Untergrenze, kein Beweis, dass sonst keine gewinnt (L#44).
+- **Kürzung** (O#71, Versuch 53, `fehlbetrag_runden.py schnitte`, englisch „cut“): alle Werte eines Käufers auf p % der wahren, die anderen bei ihren Aufträgen. Die Rechnung je Stufe zeigt, was eine Regel einem Käufer bringt, der die anderen nicht kennt, bevor ein Modell antwortet.
+- **Gegenrechnung** (O#71, Versuch 53, `fehlbetrag_serie.py kreuz`, englisch „settled under the other rule“): die Antworten, die ein Modell unter einer Regel gab, nach der anderen Regel abgerechnet. Trennt „die Regel belohnt die Meldung nicht“ von „das Modell macht die Meldung nicht“.
+- **Vorlage-Block** (L#50, `tools/vorlage-probe.py`): `[Einheit: …; Nenner: …; Art: …; Vergleich: …]` am Ende jeder Aussage einer Vorlage an den unabhängigen Leser.
 
 ## 8. Warum
 

@@ -872,6 +872,7 @@ lessons:
   - { id: "L#47", type: lesson, status: recorded, source: "findings.md#L#47", verified: 2026-12-10, title: "Serie mit Listen ohne die 36 Fälle der Probe gestartet, Läufe endeten mit Exit 0; agents/vollstaendig.py in auction zählt die Ergebnisse einer Serie gegen cases.json" }
   - { id: "L#48", type: lesson, status: recorded, source: "findings.md#L#48", verified: 2026-12-10, title: "Vorlage an den Leser sagte mehr, als gezählt war (dritter Leserbericht); Regel bei L#40: Fälle nennen, die das Gegenteil hätten zeigen können" }
   - { id: "L#49", type: lesson, status: recorded, source: "findings.md#L#49", verified: 2026-12-11, title: "Dauer aus einer Stichprobe hochgerechnet, in der die langsamste Art von Fall fehlte; tools/dauer-hochrechnen.py verweigert eine Gruppe ohne Messung" }
+  - { id: "L#50", type: lesson, status: recorded, source: "findings.md#L#50", verified: 2026-12-11, title: "Vorlage sagte wieder mehr, als gezählt war (vierter Leserbericht); tools/vorlage-probe.py verlangt je Aussage Einheit, Nenner, Art, Vergleich" }
 evals:
   - id: eval.1
     type: eval
