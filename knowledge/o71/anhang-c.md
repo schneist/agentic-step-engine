@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang C: die Anwendung hinter Abschnitt 7.1 und die Serie hinter Tabelle 4 (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_c.py <datei>` in auction (Zweig `boerse`, 4fc53c4).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_c.py <datei>` in auction (Zweig `boerse`, 46c9b0e).
 
 ---
 
@@ -220,6 +220,50 @@ Answers that are not valid: 8 of opus in trial 54 (4 under the covered rule, 4 u
 
 **Trial 52 by run.** The balance of -448 of the answers of opus under the covered rule on the 40 rounds of trial 52 is -493, -119 and 164 in the three runs; the 10 losing answers are for 8 buyers, and the two largest losses (243 and 158) are 401 of the 836.
 
+### C.5 The covered rule in both wordings, side by side (trial 55)
+
+The 58 rounds and 315 buyers again, opus under the covered rule, each case in the first and in the second wording at the same place of two lists that ran side by side, 2 runs (1260 calls; 2 answers under the first wording are not valid, 0 under the second). Fixed before the series: the reading is "the clause" if the answers below the true worth are more under the second wording by the exact sign test over the rounds (two-sided, p < 0.05). The counts are over the 233 buyers that gain at their own orders and have a valid answer in both runs of both wordings.
+
+**Table C.9.** Trial 55, the two wordings side by side.
+
+| wording | answers below the true worth | buyers below, by run | in at least one run | in every run | the buyer's own orders stated | stated worth where below, median |
+|---|---|---|---|---|---|---|
+| first | 290 of 466 (62.2 %) | 146 / 144 | 185 | 105 | 176 | 64.4 % |
+| second | 370 of 466 (79.4 %) | 188 / 182 | 213 | 157 | 94 | 63.6 % |
+
+**Table C.10.** The same buyers and runs, asked one after the other (trials 53 and 54) and side by side (trial 55).
+
+| the same 229 buyers, 2 runs | first wording, answers below | second wording, answers below | difference of the shares, points |
+|---|---|---|---|
+| one after the other (trials 53 and 54) | 283 of 458 | 364 of 458 | 17.7 |
+| side by side (trial 55) | 288 of 458 | 365 of 458 | 16.8 |
+
+**Table C.11.** The round as the unit.
+
+| rounds | more answers below under the second wording | fewer | as many | exact sign test, two-sided |
+|---|---|---|---|---|
+| 58 | 40 | 7 | 11 | p < 0.0001 |
+
+The reading is "the clause". For the comparison of Table C.10 no reading was fixed before.
+
+**Table C.12.** Counted after the series, at the request of an independent reader: all valid answers, also of buyers without a gain; how deep, on the answers that are below under both wordings for the same buyer in the same run; and each run alone.
+
+| counted after the series | first wording | second wording |
+|---|---|---|
+| answers below the true worth, all valid answers | 310 of 628 | 397 of 630 |
+| stated worth at the median, the 254 answers below under both wordings for the same buyer and run | 62.65 % | 60.15 % |
+
+| run | rounds with more answers below under the second wording | fewer | as many |
+|---|---|---|---|
+| 1 | 30 | 5 | 23 |
+| 2 | 33 | 6 | 19 |
+
+| of the 254 answers | deeper under the second wording | less deep | the same | mean difference, points |
+|---|---|---|---|---|
+| | 125 | 108 | 21 | -1.81 |
+
+What the trial does not show: why. The second clause is a bundle of differences (it names the key, writes the proportion out and is longer), both clauses state the rule truly, and each is one text written by us; a control with a clause that is only longer and a second rewording are missing. One model, one rule, one day. The other cells that moved between trials 53 and 54 were not asked again.
+
 ---
 
 ## Prüfvermerk
@@ -234,3 +278,4 @@ Answers that are not valid: 8 of opus in trial 54 (4 under the covered rule, 4 u
 - Nach dem zweiten Leser (11.12., auction c9ee92d): Tabelle C.6 (Kürzungen je Stufe) und die Absätze „How often“, „The same statements under the other rule“, „Where the rounds are not chosen“, „How far below“ und „By buyer“ kamen dazu, alle aus `round53/serie.json`. Das Skript vergleicht davor mit den Sätzen des Artikels (unter anderem 200 von 234 gegen 10 von 233 bei 80 %; 199 von 217 gegen 10 von 216 mit unverändertem Überschuss; 465, 399, 4 und 457; 204 von 232; Saldo −448 und −715 in Versuch 52 gegen 5661). Neun Gegenproben, jede rot mit dem erwarteten Grund (README in auction, „After the second independent reader“).
 - Teil C.4 (Versuch 54, 11.12., auction be2ab77): aus `round54/serie.json` und `round54/formulierung.json`. Vor dem Schreiben verglichen: die eigenen Aufträge je Lauf mit dem README (im Skript eingetragen); 200 und 220 von 228 Käufern unter der gedeckten Regel (195 in beiden, 5 und 25 nur in einer, 3 in keiner; in allen drei Läufen 74 und 119); 2 und 7 von 232 unter der Gebühr; haiku und sonnet höchstens 14; 392 von 427 und 496 von 540 Antworten; die 567 Antworten nach der Gebühr abgerechnet (2, 10, 555); mindestens 99,44 % des Optimums; 5670 Aufrufe, 71,88 USD, 8 ungültige Antworten von opus. Der Wortlaut der Teilsätze kommt aus `agents/melden.py`, nicht aus dem Skript. Drei Gegenproben, jede rot mit dem erwarteten Grund (in allen drei Läufen statt in mindestens einem gelesen; die Antworten von sonnet statt der von opus abgerechnet; die Zellen von Versuch 53 statt 54).
 - Teil C.4 nach dem Leser (11.12., auction 4fc53c4): die Absätze „With the round as the unit“, „All buyers with three valid answers in both trials“, „All buyers at once, and the size of a gain“ und „Trial 52 by run“ kamen dazu, aus `round54/formulierung.json`, `round53/serie.json` und `round54/serie.json`. Das Skript vergleicht vor dem Schreiben: 19 und 3 von 22 Runden (p = 0.0009), 425 und 539 von 684 Antworten, die drei anderen Zellen (20 und 5, 30 und 18 von 315; 8 und 22 von 311), 23 Antworten mit 18 ohne Änderung, 486368 gegen 486549 und 477770 gegen 478846, Median 7 bei 812, Saldo je Lauf −493, −119, 164 und 401 von 836. Eine Gegenprobe rot (Überschuss statt dessen gelesen, was die Käufer behalten).
+- Teil C.5 (Versuch 55, 11.12., auction 46c9b0e): aus `round55/wechsel.json`; die Tabellen C.9 bis C.12 sind die Zeilen, die `agents/wechsel.py` druckt und gegen das README des Versuchs prüft (22 Zeilen). Tabelle C.12 hält fest, was der unabhängige Leser nachgezählt hat ([Teil 12](gegenpruefung-jaamas-wer-zahlt.md)); zwei Gegenproben daran rot aus dem erwarteten Grund. Der übrige erzeugte Teil ist unverändert (mit `diff` gegen den Stand davor verglichen).
