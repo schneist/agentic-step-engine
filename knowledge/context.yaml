@@ -880,6 +880,9 @@ lessons:
   - { id: "L#55", type: lesson, status: recorded, source: "findings.md#L#55", verified: 2026-12-11, title: "Erzeugten Anhang direkt in die Datei geschrieben; tools/anhang-einsetzen.py ersetzt nur den erzeugten Teil" }
   - { id: "L#56", type: lesson, status: recorded, source: "findings.md#L#56", verified: 2026-12-11, title: "Zahl eines Lesers verworfen, weil die Zusammenfassung sie nicht gab; erst in den Zeilen suchen und nach der Rechnung fragen" }
   - { id: "L#57", type: lesson, status: recorded, source: "findings.md#L#57", verified: 2026-12-11, title: "Zahl ohne Quelle bestand die Zahlenprobe gegen das eigene README; Quelle sind Ausgaben von Skripten" }
+  - { id: "L#58", type: lesson, status: recorded, source: "findings.md#L#58", verified: 2026-12-11, title: "Zusammenfassung und Einleitung ohne Leser geändert; pre-commit verlangt Vorlage oder Leserbericht im selben Commit" }
+  - { id: "L#59", type: lesson, status: recorded, source: "findings.md#L#59", verified: 2026-12-11, title: "Verhältnis je Modell aus gerundeten Zellmitteln; verbund.py rechnet über die Paare" }
+  - { id: "L#60", type: lesson, status: recorded, source: "findings.md#L#60", verified: 2026-12-11, title: "Artefakt des Gerüsts (abgelehnter Testaufruf) als Befund eingetragen; agents/abgelehnt.py läuft über die Probe" }
 evals:
   - id: eval.1
     type: eval

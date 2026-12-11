@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, e3470d4).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 46c9b0e).
 
 ---
 
@@ -29,7 +29,17 @@ Cost is what the provider's command-line tool reported for each call, at list pr
 | The same 40 rounds, two more runs | 52 | 5148 | 1.47 | 18.34 | 37.80 | 57.61 | 4 waves of 15 side by side, 2363 s in all |
 | 58 more rounds where the pivot rule is short: the fee and the covered rule, three runs | 53 | 5670 | 1.57 | 18.41 | 43.72 | 63.70 | 3 waves (one a run) of 15 side by side, 3233 s in all |
 | The same 58 rounds, both rules in a second wording, three runs | 54 | 5670 | 1.58 | 20.46 | 49.83 | 71.88 | waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it |
-| all | | 31533 | | | | 410.58 | |
+| The same 58 rounds, the covered rule in both wordings side by side, opus, two runs | 55 | 1260 | not asked | not asked | 37.63 | 37.63 | 5 lists of each wording side by side, 1526 s |
+| all | | 32793 | | | | 448.21 | |
+
+Sessions of the models' own agent loop (Section 3), cost by the tool's own count, which charges a write to the cache at twice the input price:
+
+| series | trial | sessions | USD |
+|---|---|---|---|
+| Single runs of repair and report in one session, 3 tasks, 3 models | 20 | 90 | 7.05 |
+| Sessions of 2 and 4 orders, sonnet and opus (without 4 probe sessions, 0.78 USD) | 31 | 20 | 4.62 |
+| Repair and report in one session against two, 3 tasks, 3 models, 10 runs | 56 | 270 | 18.34 |
+| all | | 380 | 30.01 |
 
 ---
 
@@ -42,3 +52,4 @@ Cost is what the provider's command-line tool reported for each call, at list pr
 - „The same holds for runs 2 and 3 of trial 53“: aus den Zählern der Rohantworten (`agents/rohdaten/v53.tgz`): in den Cache geschriebene Tokens je Modell 1,28 bis 1,30 Millionen in Lauf 1 gegen 0,38 bis 0,40 Millionen in den Läufen 2 und 3; Ausgabe-Tokens je Modell fast gleich (opus 0,43, 0,44, 0,43 Millionen).
 - Zweiter Anbieter: 1190 Aufrufe und „Cost 0 USD“ (Kontingent des Abos) aus dem README von Versuch 44; die Dauer ist dort nur für Teile genannt und hier offen.
 - Versuch 54 (11.12., auction e3470d4): 5670 Aufrufe, 71.88 USD; alle Serien damit 31533 Aufrufe und 410.58 USD (338.70 USD bis Versuch 53). Der Kopf nennt jetzt e3470d4; die Zeile oben „Erzeugt am 11.12. … (auction 7130187 …)“ beschreibt den Stand davor. „written to the cache again in run 2“: aus den Zählern der Rohantworten (`agents/rohdaten/v54.tgz`): in den Cache geschriebene Tokens je Modell 1,30 bis 1,33 Millionen in Lauf 1, 0,72 bis 0,96 Millionen in Lauf 2 und 0,38 bis 0,40 Millionen in Lauf 3 (Versuch 53: 0,38 bis 0,40 Millionen schon in Lauf 2). Die Serie stand von 10:14 bis 11:40 UTC am 5-Stunden-Limit des Kontos; die 2516 abgewiesenen Aufrufe kosteten nichts und zählen nicht mit.
+- Versuch 55 und die Sitzungen (11.12., auction 46c9b0e): Versuch 55 mit 1260 Aufrufen und 37.63 USD, nur opus; alle Serien damit 32793 Aufrufe und 448.21 USD (410.58 USD bis Versuch 54). Neu ist die zweite Tabelle mit den Sitzungen der eigenen Schleife der Modelle (Versuche 20, 31 und 56: 90, 20 und 270 Sitzungen, 7.05, 4.62 und 18.34 USD, zusammen 380 Sitzungen und 30.01 USD), aus den Summen der Auswertungen und im Skript gegen die Angaben im README geprüft. Die 4 Probesitzungen von Versuch 31 (0.78 USD) sind nicht mitgezählt.
