@@ -883,6 +883,8 @@ lessons:
   - { id: "L#58", type: lesson, status: recorded, source: "findings.md#L#58", verified: 2026-12-11, title: "Zusammenfassung und Einleitung ohne Leser geändert; pre-commit verlangt Vorlage oder Leserbericht im selben Commit" }
   - { id: "L#59", type: lesson, status: recorded, source: "findings.md#L#59", verified: 2026-12-11, title: "Verhältnis je Modell aus gerundeten Zellmitteln; verbund.py rechnet über die Paare" }
   - { id: "L#60", type: lesson, status: recorded, source: "findings.md#L#60", verified: 2026-12-11, title: "Artefakt des Gerüsts (abgelehnter Testaufruf) als Befund eingetragen; agents/abgelehnt.py läuft über die Probe" }
+  - { id: "L#61", type: lesson, status: recorded, source: "findings.md#L#61", verified: 2026-12-11, title: "Ursache ohne Zählung im README (wieder, nach L#32); agents/abgelehnt.py druckt die Sitzungen mit kaltem Start je Bieter und Lauf" }
+  - { id: "L#62", type: lesson, status: recorded, source: "findings.md#L#62", verified: 2026-12-11, title: "Unterschied zweier Arme nach der Frage des Versuchs benannt, Zerlegung unvollständig genannt; Regel in CLAUDE.md" }
 evals:
   - id: eval.1
     type: eval

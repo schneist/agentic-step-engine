@@ -8,13 +8,13 @@ topic: O#71
 
 # Anhang E: was das Teilen einer Sitzung spart, über Aufträge und über die Stufen eines Auftrags (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_e.py <datei>` in auction (Zweig `boerse`, 7247560).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_e.py <datei>` in auction (Zweig `boerse`, 9c14231).
 
 ---
 
-## Appendix E: what sharing a session saves (trials 31 and 56)
+## Appendix E: what sharing a session saves (trials 31, 56 and 57)
 
-Both measurements use the models' own agent loop (the provider's command-line tool with the tools to read, edit and write files and to run the tests of the task) on three small tasks: a failing test in a small code base is repaired, and a report on the repair is written; a check accepts the result or not. Cost is counted by the tariff (list prices, a write to the cache at the price of the 5-minute cache), as fixed before the series, and where it says so at the price charged (the tool's own count; every session wrote to the cache for one hour, at twice the input price). "zusammen" and "getrennt" in the tables are the names of the two arms of trial 56 (together, apart).
+Both measurements use the models' own agent loop (the provider's command-line tool with the tools to read, edit and write files and to run the tests of the task) on three small tasks: a failing test in a small code base is repaired, and a report on the repair is written; a check accepts the result or not. Cost is counted by the tariff (list prices, a write to the cache at the price of the 5-minute cache), as fixed before the series, and where it says so at the price charged (the tool's own count; every session wrote to the cache for one hour, at twice the input price). "zusammen" and "getrennt" in the tables are the names of the two arms of trial 56 (together, apart); trial 57 adds "fremd" (a control session whose report is on another task) and "bericht" (a report alone).
 
 ### E.1 Across orders: several orders in one session (trial 31)
 
@@ -112,6 +112,134 @@ Arm "zusammen": one session repairs and reports. Arm "getrennt": a session with 
 
 What trial 56 does not show. Whether the report gains from the repair that went before it in the same session: the fixed part of a session, which any two orders in a session share, is the larger part of the difference (Table E.10), and a control with the repair of one task and a report on another in one session was not run. How much of the saving is the harness: a refused call costs a turn, the arm with two sessions meets it twice, and there is no pair without a refused call. The size without a warm cache: all but 4 sessions read their opening part from a cache they had not written (counted by hand from the raw results), and in run 1, where the 4 are, the saving is smaller (Table E.9). Three small tasks of one kind, one harness, the same model in both sessions, one day.
 
+### E.3 The order or only the session: a control session (trial 57)
+
+Four arms for a task A and the task B after it in the rotation mahnung, lager, folge, so that a run holds repairs of the same three tasks and reports on the same three tasks in the arms "zusammen" and "fremd". "zusammen": one session repairs A and reports on A. "getrennt": a session repairs A, then a fresh session reports on A in the directory the first left. "fremd", the control: one session repairs A and reports on B, which lies in a directory of A's work directory, repaired by a reference repair (the one changed line in each failing file); the goal says that its build is green and that nothing in it is to be changed. "bericht": a fresh session reports on A as the reference repair leaves it. Haiku, sonnet and opus, 10 runs, the 12 arms of a model in a run started at the same moment: 450 sessions, 0 errors. The release of the harness is as in trial 56, but every goal ends with a sentence that names it; no call was refused. Fixed before the series: the unit is a run of a model, its three sessions "zusammen" against its three sessions "fremd", summed at the price charged and counted where all six are accepted; the stages of one order share more than a session if "zusammen" costs less in the runs by the exact sign test (two-sided, p < 0.05). Measured is a report on the project the session has just repaired against a report on another project; a report of another order on the same project would have the same advantage.
+
+**Table E.11.** The reading: the session on one order against the control session, by run.
+
+| bidder | runs counted | `zusammen` cheaper than `fremd` | dearer | exact sign test, two-sided | `zusammen`, USD a run | `fremd`, USD a run | ratio | saving | cheaper by the tariff | reading |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 10 | 10 | 0 | p = 0.0020 | 0.0171 | 0.0198 | 0.861 | 13.9 % | 10 | more than a session is shared |
+| sonnet | 10 | 10 | 0 | p = 0.0020 | 0.1982 | 0.2405 | 0.824 | 17.6 % | 10 | more than a session is shared |
+| opus | 10 | 10 | 0 | p = 0.0020 | 0.4281 | 0.5243 | 0.816 | 18.4 % | 10 | more than a session is shared |
+
+**Table E.12.** Session by session with the same repair. The report of the control session is on another task, of another size; the run, which holds every report once in each arm, is the unit of Table E.11.
+
+| bidder | sessions with the same repair, `zusammen` cheaper than `fremd`: mahnung (`fremd` reports on lager) | lager (`fremd` reports on folge) | folge (`fremd` reports on mahnung) | all |
+|---|---|---|---|---|
+| haiku | 10 of 10 | 5 of 10 | 10 of 10 | 25 of 30 |
+| sonnet | 10 of 10 | 9 of 10 | 10 of 10 | 29 of 30 |
+| opus | 10 of 10 | 9 of 10 | 10 of 10 | 29 of 30 |
+
+**Table E.13.** Trial 56 again with a harness that refused no call: one session against a repair session and a report session.
+
+| bidder | pairs | `zusammen` cheaper than `getrennt` | dearer | exact sign test, two-sided | `zusammen`, USD | `getrennt`, USD | saving |
+|---|---|---|---|---|---|---|---|
+| haiku | 30 | 30 | 0 | p = 1.9e-09 | 0.0057 | 0.0097 | 41.2 % |
+| sonnet | 30 | 30 | 0 | p = 1.9e-09 | 0.0661 | 0.1072 | 38.4 % |
+| opus | 30 | 30 | 0 | p = 1.9e-09 | 0.1427 | 0.2475 | 42.4 % |
+
+**Table E.14.** The control session against its two parts alone (the repair session of the task and the report alone on the other task).
+
+| bidder | cases | `fremd` cheaper than its two parts alone | dearer | exact sign test, two-sided | `fremd`, USD | repair alone and report alone, USD | saving |
+|---|---|---|---|---|---|---|---|
+| haiku | 30 | 30 | 0 | p = 1.9e-09 | 0.0066 | 0.0101 | 34.6 % |
+| sonnet | 30 | 30 | 0 | p = 1.9e-09 | 0.0802 | 0.1077 | 25.6 % |
+| opus | 30 | 30 | 0 | p = 1.9e-09 | 0.1748 | 0.2495 | 29.9 % |
+
+**Table E.15.** The saving of one session over two, split: what the control session saves over its parts as well, the control session less the session on one order, and the report after its own repair less the report alone. Arithmetic over the runs; the three parts sum to the saving.
+
+| bidder | runs with all 15 sessions accepted | `getrennt` less `zusammen`, USD a run | of it: the control session saves as well | `fremd` less `zusammen` | the report after its own repair less the report alone |
+|---|---|---|---|---|---|
+| haiku | 10 | 0.0120 | 0.0105 (87.4 %) | 0.0027 (22.9 %) | -0.0012 (-10.3 %) |
+| sonnet | 10 | 0.1234 | 0.0827 (67.0 %) | 0.0423 (34.3 %) | -0.0016 (-1.3 %) |
+| opus | 10 | 0.3145 | 0.2240 (71.2 %) | 0.0963 (30.6 %) | -0.0058 (-1.8 %) |
+
+**Table E.16.** The control session less the session on one order, by kind of token. A split, not a cause.
+
+| bidder | `fremd` less `zusammen` at the price charged, USD a run | output | cache write (one hour) | cache read | input |
+|---|---|---|---|---|---|
+| haiku | 0.0027 | 0.0008 | 0.0006 | 0.0013 | 0.0000 |
+| sonnet | 0.0423 | 0.0161 | 0.0131 | 0.0131 | 0.0000 |
+| opus | 0.0963 | 0.0364 | 0.0320 | 0.0278 | 0.0000 |
+
+**Table E.17.** Turns a session.
+
+| bidder | turns a session, all started: `zusammen` | `fremd` | repair session | report session after it | `bericht` |
+|---|---|---|---|---|---|
+| haiku | 14.6 | 21.5 | 11.7 | 12.8 | 12.6 |
+| sonnet | 14.6 | 20.7 | 11.4 | 10.8 | 10.7 |
+| opus | 15.1 | 21.8 | 11.2 | 12.7 | 12.7 |
+
+**Table E.18.** Acceptance, refused calls and writes to the cache.
+
+| bidder | accepted: `zusammen` | repair session | `getrennt` | `fremd` | `bericht` | sessions with a refused call | tokens written to the cache | of them for one hour |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 0 of 150 | 1806446 | 1806446 |
+| sonnet | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 0 of 150 | 1154988 | 1154988 |
+| opus | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 0 of 150 | 1243177 | 1243177 |
+
+**Table E.19.** Sessions that wrote their opening part to the cache themselves. The sessions of a run that start together do so when the cache is cold (haiku in runs 1 and 2, which ran three hours apart); the report session after a repair starts later and reads it, which moves the third part of Table E.15 for haiku.
+
+| bidder | sessions that wrote more than 20000 tokens to the cache (their opening part) | in the runs | most written by any other session | the report after its own repair less the report alone, sum of those runs, USD | sum of the other runs, USD |
+|---|---|---|---|---|---|
+| haiku | 24 of 150 | 1, 2 | 13538 | -0.0233 | 0.0110 |
+| sonnet | 0 of 150 | none | 12823 | 0.0000 | -0.0164 |
+| opus | 0 of 150 | none | 14403 | 0.0000 | -0.0578 |
+
+**Table E.20.** Duration, and run 1 against the later runs.
+
+| bidder | seconds a session: `zusammen` | `getrennt`, both | `fremd` | `bericht` | ratio `zusammen` over `fremd`, all started: run 1 | later runs |
+|---|---|---|---|---|---|---|
+| haiku | 13.9 | 23.6 | 16.3 | 12.5 | 0.892 | 0.856 |
+| sonnet | 13.8 | 21.1 | 18.1 | 10.2 | 0.832 | 0.823 |
+| opus | 21.2 | 34.3 | 26.7 | 19.8 | 0.782 | 0.821 |
+
+Counted after the series, at the request of an independent reader (Tables E.21 to E.24); the series, the arms and the reading are unchanged.
+
+**Table E.21.** What a report adds to a repair session ("zusammen" or "fremd" less the repair session of "getrennt"), beside a report session alone.
+
+| bidder | runs | a report added to a repair session, on the project just repaired (`zusammen` less the repair session), USD a run | on another project (`fremd` less the repair session) | a report session alone (`bericht`) | own, of alone | other, of alone | own, of other | output tokens a report: own | other | alone |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 10 | 0.0022 | 0.0049 | 0.0154 | 14.2 % | 32.0 % | 0.444 | 1309 | 1846 | 2813 |
+| haiku, the runs without a cold start | 8 | 0.0019 | 0.0047 | 0.0132 | 14.3 % | 35.6 % | 0.402 | 1230 | 1790 | 2808 |
+| sonnet | 10 | 0.0296 | 0.0720 | 0.1546 | 19.2 % | 46.5 % | 0.412 | 732 | 1269 | 1423 |
+| opus | 10 | 0.0784 | 0.1747 | 0.3987 | 19.7 % | 43.8 % | 0.449 | 1005 | 1611 | 2187 |
+
+**Table E.22.** The saving against two sessions that share nothing (the repair session and the report alone), split in two parts that sum to it: what the control session saves as well, and the control session less the session on one order. The share of the second part is given for the runs with the least and the most.
+
+| bidder | runs | repair session and `bericht` less `zusammen`, USD a run | of the two | of it: the control session saves as well | `fremd` less `zusammen` | that share in a run, least | most | pairs with `zusammen` cheaper than the repair session and `bericht` |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 10 | 0.0132 | 43.6 % | 0.0105 (79.2 %) | 0.0027 (20.8 %) | 8.8 % | 33.6 % | 30 of 30 |
+| haiku, the runs without a cold start | 8 | 0.0113 | 43.5 % | 0.0085 (75.1 %) | 0.0028 (24.9 %) | 18.7 % | 33.6 % | 24 of 24 |
+| sonnet | 10 | 0.1250 | 38.7 % | 0.0827 (66.1 %) | 0.0423 (33.9 %) | 25.6 % | 51.8 % | 30 of 30 |
+| opus | 10 | 0.3203 | 42.8 % | 0.2240 (69.9 %) | 0.0963 (30.1 %) | 21.0 % | 39.2 % | 30 of 30 |
+
+**Table E.23.** The runs in which sessions wrote their opening part themselves against the others. The threshold of 20000 tokens was chosen after the series.
+
+| bidder | runs with a session that wrote its opening part | `zusammen` less than `fremd` there | USD a run | the other runs | `zusammen` less than `fremd` there | USD a run |
+|---|---|---|---|---|---|---|
+| haiku | 2 | 8.5 % | 0.0025 | 8 | 16.1 % | 0.0028 |
+| sonnet | 0 | none | none | 10 | 17.6 % | 0.0423 |
+| opus | 0 | none | none | 10 | 18.4 % | 0.0963 |
+
+**Table E.24.** By repair: the turns and streams the control session takes more, beside the number of files its second project has under src/ and test/ and one call of its tests. The streams are a field of the tool's result that we read as requests to the model.
+
+| bidder | repair of | `fremd` reports on | files under its src/ and test/, and one call of its tests | turns, `fremd` less `zusammen` | streams of the model (main_stream_count) | USD a session |
+|---|---|---|---|---|---|---|
+| haiku | mahnung | lager | 11 | 11.0 | 2.2 | 0.0018 |
+| haiku | lager | folge | 5 | 2.7 | 1.5 | 0.0001 |
+| haiku | folge | mahnung | 7 | 7.1 | 1.0 | 0.0009 |
+| sonnet | mahnung | lager | 11 | 10.7 | 1.4 | 0.0217 |
+| sonnet | lager | folge | 5 | 1.0 | 3.2 | 0.0089 |
+| sonnet | folge | mahnung | 7 | 6.8 | 0.4 | 0.0117 |
+| opus | mahnung | lager | 11 | 10.5 | 0.8 | 0.0384 |
+| opus | lager | folge | 5 | 3.2 | 3.7 | 0.0351 |
+| opus | folge | mahnung | 7 | 6.3 | 0.6 | 0.0228 |
+
+What trial 57 does not show. Whether the advantage belongs to the order or to the project: a report of another order on the project just repaired was not run. The size elsewhere: the report asks for exactly the files the repair reads, the files are a few lines long, and each task is paired with one other task only, so the 10 runs repeat 3 pairs of tasks. The size with a cold cache: the percentages are percentages with a warm cache (Table E.23), and for sonnet and opus the cache was warm from sessions outside the series. Whether the two arms write the same reports: the reports were checked by keyword and number of lines and were not kept. The second project lies in a directory of the first, and what the directory itself costs (longer paths, a larger listing, two more sentences in the goal) counts against the control session; a control with an empty directory was not run. The other project is of the same kind, not another kind of work. Three small tasks, one harness, the same model in every session, one day.
+
 ---
 
 ## Prüfvermerk
@@ -120,3 +248,5 @@ What trial 56 does not show. Whether the report gains from the repair that went 
 - Die Aussagen gingen vor dem Text an einen unabhängigen Leser ([Teil 13 und 14](gegenpruefung-jaamas-wer-zahlt.md)); geltend sind A151 bis A160. Die Tabellen E.7 bis E.10 halten fest, was er gefunden hat.
 - „counted by hand from the raw results“ (266 von 270 Sitzungen lesen ihren Anfang aus einem Cache, den sie nicht schrieben): gezählt aus `usage.iterations` der Rohantworten (`agents/rohdaten/v56.tgz`), der Kontext der letzten Anfrage weniger alles, was die Sitzung selbst in den Cache schrieb; dafür gibt es kein Skript im Repository.
 - Nicht geprüft: die Modellversionen; ob der Cache, aus dem die Sitzungen ihren Anfang lasen, von Sitzungen dieser Serie oder von früheren Aufrufen des Kontos stammt.
+- Versuch 57 (11.12., auction 9c14231): Abschnitt E.3 mit den Tabellen E.11 bis E.24 ist neu; der Kopf nennt jetzt 9c14231, die Zeile oben „Erzeugt am 11.12. … (auction 7247560)“ beschreibt den Stand davor. Die Tabellen sind die Zeilen, die `agents/verbund57.py` druckt und gegen das README von Versuch 57 prüft (81 Zeilen mit der Summe); das Skript des Anhangs liest `round57/verbund57.json` und prüft 10 von 10 Läufen und 13.9, 17.6 und 18.4 % gegen die Angabe im README. Zweiter Weg: `round57/zweiter_weg.py` aus `total_cost_usd` allein, und die Skripte des unabhängigen Lesers. Die Aussagen gingen vor dem Text an den Leser ([Teil 15 und 16](gegenpruefung-jaamas-wer-zahlt.md)); geltend sind A172 bis A184; die Tabellen E.21 bis E.24 halten fest, was er gefunden hat. Die Überschrift von E.3 („The order or only the session“) ist die Frage vor der Serie; gemessen ist das eben reparierte Projekt, nicht der Auftrag (A179).
+- Nicht geprüft zu Versuch 57: ob `main_stream_count` die Anfragen ans Modell zählt (Vermutung); was die Berichte der zwei Arme unterscheidet (nicht aufbewahrt); von welchen Sitzungen der warme Cache bei sonnet und opus stammt.
