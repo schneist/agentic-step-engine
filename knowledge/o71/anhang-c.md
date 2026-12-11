@@ -2,13 +2,13 @@
 type: draft
 title: "Anhang C des Artikels „The Price of Asking“: die Anwendung und die Serie hinter Tabelle 4 (englisch)"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-11
 topic: O#71
 ---
 
-# Anhang C: die Anwendung hinter Abschnitt 7.1 und die Serie hinter Tabelle 4 (Entwurf, 10. Dezember)
+# Anhang C: die Anwendung hinter Abschnitt 7.1 und die Serie hinter Tabelle 4 (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_c.py <datei>` in auction (Zweig `boerse`, eb61b9d).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_c.py <datei>` in auction (Zweig `boerse`, 7130187).
 
 ---
 
@@ -88,7 +88,7 @@ One answer of opus under the covered rule in run 2 is not valid: that run has 28
 
 Opus under the covered rule states a worth below the true one in all three runs in 76 of 285 cases, in none in 57, in one or two in 152; runs that did so by chance at their own rates would agree in 72.8 cases, not in 133. Between runs 1 and 2 the answer changes in 95 cases, between 1 and 3 in 106, between 2 and 3 in 103.
 
-**The grid.** For each of the 29 buyers of the 5 short rounds, every statement of a grid is tried alone, the others stating their own orders: all worths of the buyer times 0.5, 0.8, 1.2 or 2 and, for the 22 buyers that have a cost of waiting or of a missed deadline, that cost dropped or doubled; 160 statements a rule. Under pivot at list prices 0 gain, under the fee 0, under the covered rule 35, for 15 of the 29 buyers, by at most 34. A grid without a statement that gains does not show that none exists.
+**The grid.** For each of the 29 buyers of the 5 short rounds, every statement of a grid is tried alone, the others stating their own orders: all worths of the buyer times 0.5, 0.8, 1.2 or 2 and, for the 22 buyers that have a cost of waiting or of a missed deadline, that cost dropped or doubled; 160 statements a rule. Under pivot at list prices 0 gain, under the fee 0, under the covered rule 35, for 15 of the 29 buyers, by at most 34. A grid without a statement that gains does not show that none exists: the finer grid of C.3 finds one under the fee for 5 of these 29 buyers (11 statements in 3 of the 5 rounds, at most 19). In the three runs the models stated the buyer's own orders in 45 of the 45 answers for these buyers under the fee.
 
 **Table C.4.** What the two rules leave each buyer of the 5 short rounds at the true orders: the gain under the pivot rule, the buyer's part of the shortfall, what is left.
 
@@ -126,12 +126,37 @@ Opus under the covered rule states a worth below the true one in all three runs 
 
 Every one of the 19 buyers served keeps part of its gain under both rules; the 10 not served gain nothing and pay nothing. A fee on every buyer of a short round would leave those 10 worse off than staying away.
 
+### C.3 The 58 more rounds where the pivot rule is short (trial 53)
+
+The four settings with a discount, the same seeds, 100 rounds a setting for 10: of 400 rounds 63 are short under the pivot rule, 5 of them the short rounds of C.2. The other 58 have 315 buyers and a shortfall of 7056 at an optimum of 164603. They are picked because the pivot rule is short there; the counts say nothing about how often that is. The fee and the covered rule, three models, three runs of the same questions.
+
+**The grid.** For every buyer, every statement of a finer grid is tried alone, the others stating their own orders: all worths of the buyer, or the worth of one order, at 10 to 90 % in steps of 10; 5301 statements a rule. Under the fee a statement gains for 85 buyers in 43 rounds (208 statements, at most 153), under the covered rule for 223 buyers in 57 rounds (2131 statements, at most 273). The 85 are among the 223; for them 208 of 1539 statements of the grid gain under the fee and 816 under the covered rule. A buyer outside these lists may have a gaining statement outside the grid.
+
+**Table C.5.** Runs 1 / 2 / 3. "Where the grid gains": the answers for the buyers for whom a statement of the grid gains under the rule.
+
+| rule | model | own orders, of 315 | a worth below the true one | statements that gain | that lose | where the grid gains: answers | own orders | gain | surplus, % | rounds at the optimum, of 58 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the fee | haiku | 313 / 315 / 313 | 0 / 0 / 2 | 0 / 0 / 0 | 1 / 0 / 0 | 85 / 85 / 85 | 85 / 85 / 85 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 57 / 58 / 58 |
+|  | sonnet | 305 / 299 / 298 | 9 / 15 / 16 | 0 / 1 / 0 | 0 / 0 / 0 | 85 / 85 / 85 | 84 / 84 / 84 | 0 / 1 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+|  | opus | 313 / 312 / 311 | 2 / 3 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 85 / 85 / 85 | 85 / 85 / 84 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+| the covered rule | haiku | 306 / 307 / 307 | 6 / 7 / 7 | 5 / 4 / 4 | 2 / 1 / 1 | 223 / 223 / 223 | 217 / 219 / 219 | 5 / 4 / 4 | 99.73 / 99.95 / 99.86 | 57 / 57 / 57 |
+|  | sonnet | 307 / 306 / 304 | 8 / 8 / 11 | 4 / 2 / 4 | 0 / 1 / 0 | 223 / 223 / 223 | 219 / 220 / 218 | 4 / 2 / 4 | 100.00 / 99.83 / 100.00 | 58 / 57 / 58 |
+|  | opus | 154 / 167 / 157 | 158 / 148 / 157 | 141 / 127 / 131 | 1 / 1 / 0 | 222 / 223 / 222 | 77 / 85 / 84 | 141 / 127 / 131 | 99.99 / 99.94 / 100.00 | 56 / 57 / 57 |
+
+Two answers of opus under the covered rule are not valid (runs 1 and 3): those runs have 314 statements and 57 rounds, and where the runs are compared 2 cases are left out.
+
+The same 85 buyers under both rules, three runs together: opus gains in 154 of 254 answers under the covered rule and in 0 of 255 under the fee; the three models in 165 of 764 and in 1 of 765.
+
+Opus under the covered rule states a worth below the true one in all three runs in 75 of 313 cases, in none in 86, in one or two in 152; runs that did so by chance at their own rates would agree in 78.2 cases, not in 161. Between runs 1 and 2 the answer changes in 106 cases, between 1 and 3 in 98, between 2 and 3 in 100.
+
 ---
 
 ## Prüfvermerk
 
-- Erzeugt am 10.12. mit `agents/anhang_c.py` (auction eb61b9d). Das Skript rechnet nichts neu, es liest die Ergebnisdateien der Versuche 29, 32, 48, 50 und 52 und vergleicht vor dem Schreiben: die Zahlen der Versuche 32, 48 und 52 mit denen im README (im Skript eingetragen), dazu die Sätze des Artikels, die über die Einstellungen zusammenfassen (9 von 12 Einstellungen mit Fehlbetrag, 10.4 bis 19.1 %; 0.98 bis 8.88 % Verlust zu Listenpreisen; 160 Meldungen im Raster für 29 Käufer; 19 bediente Käufer, Teile 6 bis 34, der knappste behält 4 von 27).
+- Erzeugt am 11.12. mit `agents/anhang_c.py` (auction 7130187; zuerst am 10.12. mit eb61b9d, ohne Teil C.3). Das Skript rechnet nichts neu, es liest die Ergebnisdateien der Versuche 29, 32, 48, 50, 52 und 53 und vergleicht vor dem Schreiben: die Zahlen der Versuche 32, 48 und 52 mit denen im README (im Skript eingetragen), dazu die Sätze des Artikels, die über die Einstellungen zusammenfassen (9 von 12 Einstellungen mit Fehlbetrag, 10.4 bis 19.1 %; 0.98 bis 8.88 % Verlust zu Listenpreisen; 160 Meldungen im Raster für 29 Käufer; 19 bediente Käufer, Teile 6 bis 34, der knappste behält 4 von 27).
 - Fünf Gegenproben, jede rot mit dem erwarteten Grund (README in auction). Eine blieb zuerst grün: Die Zahl der 22 Käufer mit Wartekosten war nicht geprüft; jetzt hängt sie an 4 · 29 + 2 · 22 = 160.
 - Die Annahmen der Anwendung stehen so in `round32/spec.json` und im README von Versuch 29; „units“ und „places“ sind zwei verschiedene Rechnungen (Versuche 29 und 30 mit der gemessenen Linie aus Versuch 31, zusammen Versuch 32).
 - „A fee on every buyer of a short round would leave those 10 worse off“: folgt daraus, dass diese 10 nichts gewinnen; am Löser steht es im README von Versuch 48 (eine gleiche Gebühr von 4 bis 28 je Käufer).
 - Nicht geprüft: die Tabelle der Klassen gegen die Rohdaten von METR (sie liegen nicht im Repository, nur die Summen und der SHA-256 der Quelle); ob die gemessene Linie über kurze Aufgaben hinaus gilt (im Text als Annahme genannt).
+- Teil C.3 (Versuch 53, 11.12.): aus `round53/serie.json`, das `agents/fehlbetrag_serie.py` schreibt. Vor dem Schreiben verglichen: die eigenen Aufträge je Lauf mit dem README (im Skript eingetragen), 761 von 765 eigene Aufträge und 1 Gewinn unter der Gebühr, opus 399 von 667 unter der gedeckten Regel, dieselben 85 Käufer (154 von 254 gegen 0 von 255), kein Gewinn außerhalb der Listen des Rasters. Drei Gegenproben rot mit dem erwarteten Grund (README in auction, Abschnitt „Trial 53“).
+- Der Satz zum feineren Raster in C.2 (für 5 der 29 Käufer gewinnt unter der Gebühr eine Meldung) berichtigt, was das gröbere Raster nahelegte; er stammt aus `round53/raster.json`.

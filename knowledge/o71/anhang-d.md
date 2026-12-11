@@ -2,13 +2,13 @@
 type: draft
 title: "Anhang D des Artikels „The Price of Asking“: Aufrufe, Kosten und Dauer je Serie (englisch)"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-11
 topic: O#71
 ---
 
-# Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 10. Dezember)
+# Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 733d1e9).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 7130187).
 
 ---
 
@@ -27,16 +27,18 @@ Cost is what the provider's command-line tool reported for each call, at list pr
 | 16 large rounds, two more runs | 47 | 2214 | 0.94 | 9.52 | 18.07 | 28.53 | parts of 430 to 2292 s |
 | 40 rounds with a discount: three rules around the deficit | 50 | 2574 | 0.83 | 11.65 | 23.86 | 36.35 | 2 waves of 15 side by side, 552 and 602 s |
 | The same 40 rounds, two more runs | 52 | 5148 | 1.47 | 18.34 | 37.80 | 57.61 | 4 waves of 15 side by side, 2363 s in all |
-| all | | 20193 | | | | 275.00 | |
+| 58 more rounds where the pivot rule is short: the fee and the covered rule, three runs | 53 | 5670 | 1.57 | 18.41 | 43.72 | 63.70 | 3 waves (one a run) of 15 side by side, 3233 s in all |
+| all | | 25863 | | | | 338.70 | |
 
-The second run of trial 52 cost less than the first because more of each question was read from the provider's cache (the same text had been sent minutes before); the answers are new ones. The calls to the fourth model, of a second provider, ran through that provider's tool on the author's computer under a subscription: 1190 calls in the series of trial 44, no cost per call [**TODO**: their duration].
+The second run of trial 52 cost less than the first because more of each question was read from the provider's cache (the same text had been sent minutes before); the answers are new ones. The same holds for runs 2 and 3 of trial 53 (28.40, 17.69 and 17.61 USD a run). The calls to the fourth model, of a second provider, ran through that provider's tool on the author's computer under a subscription: 1190 calls in the series of trial 44, no cost per call [**TODO**: their duration].
 
 ---
 
 ## Prüfvermerk
 
-- Erzeugt am 10.12. mit `agents/anhang_d.py` (auction 733d1e9). Aufrufe und Kosten sind aus den Ergebnisdateien summiert und gegen die Angaben im README der Versuche geprüft (im Skript als `EXPECT`); zwei Gegenproben rot (Kosten der falschen Modelle; der erste Lauf von Versuch 47 als neu gezählt).
+- Erzeugt am 11.12. mit `agents/anhang_d.py` (auction 7130187; zuerst am 10.12. mit 733d1e9, ohne Versuch 53). Aufrufe und Kosten sind aus den Ergebnisdateien summiert und gegen die Angaben im README der Versuche geprüft (im Skript als `EXPECT`); zwei Gegenproben rot (Kosten der falschen Modelle; der erste Lauf von Versuch 47 als neu gezählt).
 - Die Dauern sind nicht aus den Ergebnisdateien, sondern im Skript eingetragen, wie das README sie nennt (dort aus den Dateien `<name>.dauer` von `tools/lauf.sh`). Für die Versuche 35, 37 und 38 ist keine Dauer aufbewahrt.
-- Die Summe 275.00 USD ist die Summe der neun gerundeten Beträge; 217.39 USD davon sind die acht Serien bis Versuch 50, wie im Entwurf.
+- Die Summe 338.70 USD ist die Summe der zehn gerundeten Beträge: 275.00 USD bis Versuch 52 (217.39 USD davon die acht Serien bis Versuch 50) und 63.70 USD für Versuch 53. Eine dritte Gegenprobe rot: Versuch 53 ohne seinen dritten Lauf (3780 Aufrufe statt 5670).
 - „read from the provider's cache“: aus den Zählern der Antworten (in den Cache geschriebene Tokens je Modell 0,52 bis 0,54 Millionen in Lauf 3 gegen 1,76 bis 1,78 Millionen in Lauf 2; Ausgabe-Tokens wie zuvor; derselbe Antworttext wie im Lauf davor in 5 von 2574 Fällen), auction `agents/README.md`, Versuch 52.
+- „The same holds for runs 2 and 3 of trial 53“: aus den Zählern der Rohantworten (`agents/rohdaten/v53.tgz`): in den Cache geschriebene Tokens je Modell 1,28 bis 1,30 Millionen in Lauf 1 gegen 0,38 bis 0,40 Millionen in den Läufen 2 und 3; Ausgabe-Tokens je Modell fast gleich (opus 0,43, 0,44, 0,43 Millionen).
 - Zweiter Anbieter: 1190 Aufrufe und „Cost 0 USD“ (Kontingent des Abos) aus dem README von Versuch 44; die Dauer ist dort nur für Teile genannt und hier offen.
