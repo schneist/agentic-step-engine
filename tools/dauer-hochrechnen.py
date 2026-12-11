@@ -6,7 +6,9 @@
 Eine Gruppe ist eine Art von Fall, die unterschiedlich lange dauern kann (eine Einstellung, eine Rundengröße).
 Rechnet je Gruppe Fälle mal gemessene Sekunden je Fall und nennt die Summe. Exit 1, wenn eine Gruppe mit Fällen
 keine Messung hat: Dann sagt die Stichprobe über sie nichts (Anlass: Versuch 53, 16 Minuten genannt, rund 100
-gebraucht, weil die Stichprobe keine Runde der langsamsten Einstellung enthielt). Exit 2 bei falschem Aufruf.
+gebraucht, weil die Stichprobe keine Runde der langsamsten Einstellung enthielt), oder wenn eine Gruppe mit
+mehr als einem Fall nur eine Messung hat (Anlass: Versuch 54, 8 Minuten genannt, 695 s gebraucht; je Einstellung
+war eine Runde gemessen, die Runden einer Einstellung haben verschieden viele Käufer; L#54). Exit 2 bei falschem Aufruf.
 """
 import sys
 
@@ -39,6 +41,10 @@ def main(argv):
     ohne = [g[0] for g in gruppen if g[1] > 0 and g[2] == 0]
     if ohne:
         print(f"dauer-hochrechnen: keine Messung für {', '.join(ohne)}; die Stichprobe sagt über diese Gruppen nichts", file=sys.stderr)
+        return 1
+    einzeln = [g[0] for g in gruppen if g[1] > 1 and g[2] == 1]
+    if einzeln:
+        print(f"dauer-hochrechnen: nur 1 Messung für {', '.join(einzeln)}; ein Fall sagt nichts über die Spanne in der Gruppe, mindestens 2 messen (L#54)", file=sys.stderr)
         return 1
     summe = 0.0
     for name, faelle, gemessen, sekunden in gruppen:

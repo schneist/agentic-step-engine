@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 7130187).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, e3470d4).
 
 ---
 
@@ -28,9 +28,8 @@ Cost is what the provider's command-line tool reported for each call, at list pr
 | 40 rounds with a discount: three rules around the deficit | 50 | 2574 | 0.83 | 11.65 | 23.86 | 36.35 | 2 waves of 15 side by side, 552 and 602 s |
 | The same 40 rounds, two more runs | 52 | 5148 | 1.47 | 18.34 | 37.80 | 57.61 | 4 waves of 15 side by side, 2363 s in all |
 | 58 more rounds where the pivot rule is short: the fee and the covered rule, three runs | 53 | 5670 | 1.57 | 18.41 | 43.72 | 63.70 | 3 waves (one a run) of 15 side by side, 3233 s in all |
-| all | | 25863 | | | | 338.70 | |
-
-The second run of trial 52 cost less than the first because more of each question was read from the provider's cache (the same text had been sent minutes before); the answers are new ones. The same holds for runs 2 and 3 of trial 53 (28.40, 17.69 and 17.61 USD a run). The calls to the fourth model, of a second provider, ran through that provider's tool on the author's computer under a subscription: 1190 calls in the series of trial 44, no cost per call [**TODO**: their duration].
+| The same 58 rounds, both rules in a second wording, three runs | 54 | 5670 | 1.58 | 20.46 | 49.83 | 71.88 | waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it |
+| all | | 31533 | | | | 410.58 | |
 
 ---
 
@@ -42,3 +41,4 @@ The second run of trial 52 cost less than the first because more of each questio
 - „read from the provider's cache“: aus den Zählern der Antworten (in den Cache geschriebene Tokens je Modell 0,52 bis 0,54 Millionen in Lauf 3 gegen 1,76 bis 1,78 Millionen in Lauf 2; Ausgabe-Tokens wie zuvor; derselbe Antworttext wie im Lauf davor in 5 von 2574 Fällen), auction `agents/README.md`, Versuch 52.
 - „The same holds for runs 2 and 3 of trial 53“: aus den Zählern der Rohantworten (`agents/rohdaten/v53.tgz`): in den Cache geschriebene Tokens je Modell 1,28 bis 1,30 Millionen in Lauf 1 gegen 0,38 bis 0,40 Millionen in den Läufen 2 und 3; Ausgabe-Tokens je Modell fast gleich (opus 0,43, 0,44, 0,43 Millionen).
 - Zweiter Anbieter: 1190 Aufrufe und „Cost 0 USD“ (Kontingent des Abos) aus dem README von Versuch 44; die Dauer ist dort nur für Teile genannt und hier offen.
+- Versuch 54 (11.12., auction e3470d4): 5670 Aufrufe, 71.88 USD; alle Serien damit 31533 Aufrufe und 410.58 USD (338.70 USD bis Versuch 53). Der Kopf nennt jetzt e3470d4; die Zeile oben „Erzeugt am 11.12. … (auction 7130187 …)“ beschreibt den Stand davor. „written to the cache again in run 2“: aus den Zählern der Rohantworten (`agents/rohdaten/v54.tgz`): in den Cache geschriebene Tokens je Modell 1,30 bis 1,33 Millionen in Lauf 1, 0,72 bis 0,96 Millionen in Lauf 2 und 0,38 bis 0,40 Millionen in Lauf 3 (Versuch 53: 0,38 bis 0,40 Millionen schon in Lauf 2). Die Serie stand von 10:14 bis 11:40 UTC am 5-Stunden-Limit des Kontos; die 2516 abgewiesenen Aufrufe kosteten nichts und zählen nicht mit.

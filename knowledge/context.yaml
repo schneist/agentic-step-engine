@@ -873,6 +873,11 @@ lessons:
   - { id: "L#48", type: lesson, status: recorded, source: "findings.md#L#48", verified: 2026-12-10, title: "Vorlage an den Leser sagte mehr, als gezählt war (dritter Leserbericht); Regel bei L#40: Fälle nennen, die das Gegenteil hätten zeigen können" }
   - { id: "L#49", type: lesson, status: recorded, source: "findings.md#L#49", verified: 2026-12-11, title: "Dauer aus einer Stichprobe hochgerechnet, in der die langsamste Art von Fall fehlte; tools/dauer-hochrechnen.py verweigert eine Gruppe ohne Messung" }
   - { id: "L#50", type: lesson, status: recorded, source: "findings.md#L#50", verified: 2026-12-11, title: "Vorlage sagte wieder mehr, als gezählt war (vierter Leserbericht); tools/vorlage-probe.py verlangt je Aussage Einheit, Nenner, Art, Vergleich" }
+  - { id: "L#51", type: lesson, status: recorded, source: "findings.md#L#51", verified: 2026-12-11, title: "Serie erschöpfte das 5-Stunden-Limit des Kontos; tools/limit-fenster.py vor dem Start, agents/kostenwaechter.py hält beim ersten abgewiesenen Aufruf" }
+  - { id: "L#52", type: lesson, status: recorded, source: "findings.md#L#52", verified: 2026-12-11, title: "Fehlermeldung blieb als Ergebnis liegen; melden.sh fragt sie neu (melden_probe.sh), erst vollstaendig.py, dann auswerten" }
+  - { id: "L#53", type: lesson, status: recorded, source: "findings.md#L#53", verified: 2026-12-11, title: "Zahlen aus dem Gedächtnis in einer README-Tabelle; das Skript des Versuchs druckt die Tabelle und prüft das README" }
+  - { id: "L#54", type: lesson, status: recorded, source: "findings.md#L#54", verified: 2026-12-11, title: "Dauer aus einer Messung je Gruppe zu kurz; tools/dauer-hochrechnen.py verlangt mindestens 2 Messungen je Gruppe" }
+  - { id: "L#55", type: lesson, status: recorded, source: "findings.md#L#55", verified: 2026-12-11, title: "Erzeugten Anhang direkt in die Datei geschrieben; tools/anhang-einsetzen.py ersetzt nur den erzeugten Teil" }
 evals:
   - id: eval.1
     type: eval

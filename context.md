@@ -190,6 +190,9 @@ Siehe findings.md, Abschnitt "Offen". Werden beim OK zu Schritt 1 entschieden un
 - **Kürzung** (O#71, Versuch 53, `fehlbetrag_runden.py schnitte`, englisch „cut“): alle Werte eines Käufers auf p % der wahren, die anderen bei ihren Aufträgen. Die Rechnung je Stufe zeigt, was eine Regel einem Käufer bringt, der die anderen nicht kennt, bevor ein Modell antwortet.
 - **Gegenrechnung** (O#71, Versuch 53, `fehlbetrag_serie.py kreuz`, englisch „settled under the other rule“): die Antworten, die ein Modell unter einer Regel gab, nach der anderen Regel abgerechnet. Trennt „die Regel belohnt die Meldung nicht“ von „das Modell macht die Meldung nicht“.
 - **Vorlage-Block** (L#50, `tools/vorlage-probe.py`): `[Einheit: …; Nenner: …; Art: …; Vergleich: …]` am Ende jeder Aussage einer Vorlage an den unabhängigen Leser.
+- **Zweite Formulierung** (O#71, Versuch 54, `melden.WORDINGS["zweite"]` in auction): der letzte Teilsatz der gedeckten Regel und der Gebühr in anderen Worten, dieselbe Zahlung. Der Teilsatz der gedeckten Regel wiederholt „stated worth“ nicht, der der Gebühr trägt die Worte und sagt, dass sie nicht zählen. „Erste Formulierung“ ist `RULE_TEXT` (Versuch 53).
+- **Limit-Fenster** (L#51, `tools/limit-fenster.py`): die letzten 5 Stunden, über die das Konto die Aufrufe der Serien und die Sitzung selbst gegen sein Limit zählt.
+- **Kostenwächter** (`agents/kostenwaechter.py` in auction, seit Versuch 50 im Scratchpad, seit Versuch 54 im Repository): summiert die Kosten einer laufenden Serie und beendet ihre Läufe an der genannten Grenze oder beim ersten Aufruf, den das Limit des Kontos abweist.
 
 ## 8. Warum
 
