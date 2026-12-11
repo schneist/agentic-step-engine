@@ -871,6 +871,7 @@ lessons:
   - { id: "L#46", type: lesson, status: recorded, source: "findings.md#L#46", verified: 2026-12-10, title: "„Lean ist nicht installiert“ ungeprüft behauptet (lag im Scratchpad); tools/lean-holen.sh holt Lean 4.36.0 als Release-Archiv, tools/lean-probe.sh prüft die Lean-Texte in knowledge/o71/lean/ und 7 Gegenproben an Proposition2.lean" }
   - { id: "L#47", type: lesson, status: recorded, source: "findings.md#L#47", verified: 2026-12-10, title: "Serie mit Listen ohne die 36 Fälle der Probe gestartet, Läufe endeten mit Exit 0; agents/vollstaendig.py in auction zählt die Ergebnisse einer Serie gegen cases.json" }
   - { id: "L#48", type: lesson, status: recorded, source: "findings.md#L#48", verified: 2026-12-10, title: "Vorlage an den Leser sagte mehr, als gezählt war (dritter Leserbericht); Regel bei L#40: Fälle nennen, die das Gegenteil hätten zeigen können" }
+  - { id: "L#49", type: lesson, status: recorded, source: "findings.md#L#49", verified: 2026-12-11, title: "Dauer aus einer Stichprobe hochgerechnet, in der die langsamste Art von Fall fehlte; tools/dauer-hochrechnen.py verweigert eine Gruppe ohne Messung" }
 evals:
   - id: eval.1
     type: eval
