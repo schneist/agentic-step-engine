@@ -8,13 +8,13 @@ topic: O#71
 
 # Anhang F: woraus der Gewinn der Börse über eine Schlange besteht, und was die Modelle zu den Zeitkosten melden (Entwurf, 12. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md), Abschnitt 6.2. Der englische Teil unten ist erzeugt: `python3 agents/anhang_f.py <datei>` in auction (Zweig `boerse`, 3a9c40d).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md), Abschnitt 6.2. Der englische Teil unten ist erzeugt: `python3 agents/anhang_f.py <datei>` in auction (Zweig `boerse`, 8e0179a).
 
 ---
 
 ## Appendix F: what the gain over a queue consists of (trial 59)
 
-A calculation on the 80 large rounds at true statements, supplier bids fixed, no model call. Every surplus is the true worth of the orders done less their waiting less what the suppliers' bids ask, as a share of the optimum; points are points of the optimum. The queue serves each order for itself at list prices; "by arrival" is the mean of 200 drawn sequences of arrival a round. An interval is the 2.5 % and 97.5 % point of 10 000 draws of the rounds with replacement. In the tables "order of service" and "drawn orders" name the sequence in which the queue serves the orders.
+A calculation on the 80 large rounds at true statements, supplier bids fixed, no model call. Every surplus is the true worth of the orders done less their waiting less what the suppliers' bids ask, as a share of the optimum; points are points of the optimum. The queue serves each order for itself at list prices; "by arrival" is the mean of 200 drawn sequences of arrival a round. An interval is the 2.5 % and 97.5 % point of 10 000 draws of the rounds with replacement. In the tables "order of service" and "drawn orders" name the sequence in which the queue serves the orders, and a "rule of thumb" is a priority rule of the article.
 
 **Table F.1.** The gain in three parts along a first path: the queue by arrival, the queue by worth (highest first), the clearing at list prices, the optimum.
 
@@ -98,6 +98,6 @@ Not counted: by how much a stated cost of time departs from the true one, and wh
 ## Prüfvermerk
 
 - Erzeugt am 12.12. mit `agents/anhang_f.py` in auction. Das Skript rechnet nichts neu: Es liest `round59/preisfindung.json`, druckt die Tabellen von `preisfindung.py` (die dieses gegen das README des Versuchs prüft) und die Zählung von `zeitangabe.py`, und prüft vor dem Schreiben die Zahlen, die der Artikel nennt, gegen die Angaben im README (im Skript eingetragen).
-- Die Aussagen gingen vor dem Text an einen unabhängigen Leser ([Teil 29](gegenpruefung-jaamas-wer-zahlt.md); sein Bericht folgt als Teil 30).
+- Die Aussagen gingen vor dem Text an einen unabhängigen Leser ([Teil 29 und 30](gegenpruefung-jaamas-wer-zahlt.md)); geltend sind A298 bis A301 und A305. Der Leser ließ das Skript selbst laufen: die Ausgabe ist die hier eingesetzte.
 - In den Tabellen F.1 bis F.5 steht „order of service“ und „drawn orders“ für die Reihenfolge, in der die Schlange bedient; der Artikel sagt „sequence“. Die Zeilen sind die des Skripts und stehen so im README von auction.
 - Nicht geprüft: die Regel von Smith an der Quelle (nur Metadaten gelesen); eine beste Reihenfolge der Schlange durch vollständiges Aufzählen.
