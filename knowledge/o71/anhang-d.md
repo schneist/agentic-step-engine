@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 9c14231).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 695374f).
 
 ---
 
@@ -40,7 +40,8 @@ Sessions of the models' own agent loop (Section 3), cost by the tool's own count
 | Sessions of 2 and 4 orders, sonnet and opus (without 4 probe sessions, 0.78 USD) | 31 | 20 | 4.62 |
 | Repair and report in one session against two, 3 tasks, 3 models, 10 runs | 56 | 270 | 18.34 |
 | The same with a control session (repair of one task, report on another) and a report alone | 57 | 450 | 30.90 |
-| all | | 830 | 60.91 |
+| One session with a second project lying beside it, against the session without it and the control session, 3 runs (without 3 probe sessions, 0.26 USD) | 58 | 81 | 6.16 |
+| all | | 911 | 67.07 |
 
 ---
 

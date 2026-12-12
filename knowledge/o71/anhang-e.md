@@ -8,13 +8,13 @@ topic: O#71
 
 # Anhang E: was das Teilen einer Sitzung spart, über Aufträge und über die Stufen eines Auftrags (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_e.py <datei>` in auction (Zweig `boerse`, 9c14231).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_e.py <datei>` in auction (Zweig `boerse`, 695374f).
 
 ---
 
-## Appendix E: what sharing a session saves (trials 31, 56 and 57)
+## Appendix E: what sharing a session saves (trials 31, 56, 57 and 58)
 
-Both measurements use the models' own agent loop (the provider's command-line tool with the tools to read, edit and write files and to run the tests of the task) on three small tasks: a failing test in a small code base is repaired, and a report on the repair is written; a check accepts the result or not. Cost is counted by the tariff (list prices, a write to the cache at the price of the 5-minute cache), as fixed before the series, and where it says so at the price charged (the tool's own count; every session wrote to the cache for one hour, at twice the input price). "zusammen" and "getrennt" in the tables are the names of the two arms of trial 56 (together, apart); trial 57 adds "fremd" (a control session whose report is on another task) and "bericht" (a report alone).
+Both measurements use the models' own agent loop (the provider's command-line tool with the tools to read, edit and write files and to run the tests of the task) on three small tasks: a failing test in a small code base is repaired, and a report on the repair is written; a check accepts the result or not. Cost is counted by the tariff (list prices, a write to the cache at the price of the 5-minute cache), as fixed before the series, and where it says so at the price charged (the tool's own count; every session wrote to the cache for one hour, at twice the input price). "zusammen" and "getrennt" in the tables are the names of the two arms of trial 56 (together, apart); trial 57 adds "fremd" (a control session whose report is on another task) and "bericht" (a report alone), trial 58 "daneben" (beside: the session of "zusammen" with the second project of "fremd" lying in its directory).
 
 ### E.1 Across orders: several orders in one session (trial 31)
 
@@ -238,7 +238,49 @@ Counted after the series, at the request of an independent reader (Tables E.21 t
 | opus | lager | folge | 5 | 3.2 | 3.7 | 0.0351 |
 | opus | folge | mahnung | 7 | 6.3 | 0.6 | 0.0228 |
 
-What trial 57 does not show. Whether the advantage belongs to the order or to the project: a report of another order on the project just repaired was not run. The size elsewhere: the report asks for exactly the files the repair reads, the files are a few lines long, and each task is paired with one other task only, so the 10 runs repeat 3 pairs of tasks. The size with a cold cache: the percentages are percentages with a warm cache (Table E.23), and for sonnet and opus the cache was warm from sessions outside the series. Whether the two arms write the same reports: the reports were checked by keyword and number of lines and were not kept. The second project lies in a directory of the first, and what the directory itself costs (longer paths, a larger listing, two more sentences in the goal) counts against the control session; a control with an empty directory was not run. The other project is of the same kind, not another kind of work. Three small tasks, one harness, the same model in every session, one day.
+What trial 57 does not show. Whether the advantage belongs to the order or to the project: a report of another order on the project just repaired was not run. The size elsewhere: the report asks for exactly the files the repair reads, the files are a few lines long, and each task is paired with one other task only, so the 10 runs repeat 3 pairs of tasks. The size with a cold cache: the percentages are percentages with a warm cache (Table E.23), and for sonnet and opus the cache was warm from sessions outside the series. Whether the two arms write the same reports: the reports were checked by keyword and number of lines and were not kept. The second project lies in a directory of the first, and what the directory itself costs (longer paths, a larger listing, two more sentences in the goal) counts against the control session; trial 58 (E.4) measures it. The other project is of the same kind, not another kind of work. Three small tasks, one harness, the same model in every session, one day.
+
+### E.4 The second project being there, or the report being on it (trial 58)
+
+The control session of trial 57 differs from the session on one order in two things: a second project lies in its directory, and its report is on that project. A third arm parts them. "daneben": one session repairs A and reports on A, while B lies repaired in a directory of A's work directory exactly as in "fremd"; its goal is the goal of "zusammen" with the sentence of "fremd" on the second project, and the test calls of both projects are released. So "daneben" and "fremd" differ in the project the report is on, "daneben" and "zusammen" in the second project being there (the directory, one sentence, one more released call). Haiku, sonnet and opus, 3 runs, the 9 sessions of a model in a run started at the same moment: 81 sessions, 0 errors, on the day after trial 57. Fixed before the series: the unit is a run of a model, its three sessions of an arm summed at the price charged and counted where all nine are accepted; the units of the three models are read together by two exact sign tests (two-sided, p < 0.05, which 9 units reach only at 8 or 9 of 9).
+
+**Table E.25.** The reading: the 9 runs of the three models together.
+
+| units (runs of a bidder with all 9 sessions accepted) | `daneben` dearer than `zusammen` | cheaper | exact sign test, two-sided | reading | `fremd` dearer than `daneben` | cheaper | exact sign test, two-sided | reading |
+|---|---|---|---|---|---|---|---|---|
+| 9 | 5 | 4 | p = 1.0000 | none shown | 9 | 0 | p = 0.0039 | reporting on the other project costs beyond its presence |
+
+**Table E.26.** By model: the control session less the session on one order, split into what the second project being there adds and what the report being on it adds. Arithmetic over 3 runs; the two parts sum to the difference, and a part can be negative or more than the whole.
+
+| bidder | runs counted | `zusammen`, USD a run | `daneben` | `fremd` | `fremd` less `zusammen` | of it: `daneben` less `zusammen` | `fremd` less `daneben` | runs with `daneben` dearer than `zusammen` | runs with `fremd` dearer than `daneben` |
+|---|---|---|---|---|---|---|---|---|---|
+| haiku | 3 | 0.0145 | 0.0154 | 0.0179 | 0.0034 | 0.0009 (25.7 %) | 0.0025 (74.3 %) | 3 of 3 | 3 of 3 |
+| sonnet | 3 | 0.2006 | 0.1968 | 0.2401 | 0.0395 | -0.0038 (-9.6 %) | 0.0433 (109.6 %) | 1 of 3 | 3 of 3 |
+| opus | 3 | 0.4367 | 0.4165 | 0.5154 | 0.0787 | -0.0203 (-25.7 %) | 0.0990 (125.7 %) | 1 of 3 | 3 of 3 |
+
+**Table E.27.** Beside the reading: the session on one order against the control session in these runs and in trial 57.
+
+| bidder | runs counted | runs with `fremd` dearer than `zusammen` | `zusammen` less than `fremd` | trial 57, the day before: runs | `zusammen` less than `fremd` |
+|---|---|---|---|---|---|
+| haiku | 3 | 3 of 3 | 19.0 % | 10 of 10 | 13.9 % |
+| sonnet | 3 | 3 of 3 | 16.4 % | 10 of 10 | 17.6 % |
+| opus | 3 | 3 of 3 | 15.3 % | 10 of 10 | 18.4 % |
+
+**Table E.28.** Acceptance, refused calls, writes to the cache, turns and streams a session.
+
+| bidder | accepted: `zusammen` | `daneben` | `fremd` | sessions with a refused call | sessions that wrote more than 20000 tokens to the cache | turns a session: `zusammen` | `daneben` | `fremd` | streams (main_stream_count): `zusammen` | `daneben` | `fremd` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 14.4 | 15.1 | 21.7 | 6.00 | 5.89 | 7.33 |
+| sonnet | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 14.9 | 14.4 | 20.8 | 6.11 | 6.00 | 7.56 |
+| opus | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 15.2 | 14.8 | 21.3 | 5.78 | 5.89 | 7.67 |
+
+**Table E.29.** Sessions and cost.
+
+| sessions with a result | errors set aside | USD by the CLI's count |
+|---|---|---|
+| 81 | 0 | 6.16 |
+
+What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one is not excluded. The shares of Table E.26 beyond their sign and order of size: 3 runs a model. "Being there" is the directory, one sentence in the goal and one more released call together. Every session found its opening part in the cache. Otherwise the limits of trial 57 hold.
 
 ---
 

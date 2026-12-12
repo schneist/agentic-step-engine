@@ -885,6 +885,8 @@ lessons:
   - { id: "L#60", type: lesson, status: recorded, source: "findings.md#L#60", verified: 2026-12-11, title: "Artefakt des Gerüsts (abgelehnter Testaufruf) als Befund eingetragen; agents/abgelehnt.py läuft über die Probe" }
   - { id: "L#61", type: lesson, status: recorded, source: "findings.md#L#61", verified: 2026-12-11, title: "Ursache ohne Zählung im README (wieder, nach L#32); agents/abgelehnt.py druckt die Sitzungen mit kaltem Start je Bieter und Lauf" }
   - { id: "L#62", type: lesson, status: recorded, source: "findings.md#L#62", verified: 2026-12-11, title: "Unterschied zweier Arme nach der Frage des Versuchs benannt, Zerlegung unvollständig genannt; Regel in CLAUDE.md" }
+  - { id: "L#63", type: lesson, status: recorded, source: "findings.md#L#63", verified: 2026-12-12, title: "limit-fenster zählte Ergebnisse einer Attrappe als Kosten; zählt jetzt nur Ergebnisse mit session_id" }
+  - { id: "L#64", type: lesson, status: recorded, source: "findings.md#L#64", verified: 2026-12-12, title: "Nach dem Ja einen anderen Aufbau gestartet als den genannten; Regel in CLAUDE.md" }
 evals:
   - id: eval.1
     type: eval

@@ -12,6 +12,9 @@ Die Vorgabe für --grenze ist 60 USD: darunter ist am 11.12. kein Fenster ausgeg
 Exit 0: Summe und --neu liegen unter der Grenze; 1: darüber (erst nach dem Fenster starten oder den Nutzer
 fragen, mit den Zahlen); 2: falscher Aufruf. Der Betrag ist kein Maß des Limits, nur ein Anhalt: Das Limit zählt
 Tokens, nicht USD, und die Sitzung selbst verbraucht mit.
+Gezählt werden nur Antworten des Werkzeugs des Anbieters (mit `session_id`); Ergebnisse einer Attrappe aus Proben
+ohne Modellaufruf haben keine und werden mit ihrer Zahl genannt, nicht summiert (L#63: 501.16 USD gemeldet, als
+das Verzeichnis der Proben von Versuch 58 mit übergeben war; echt waren 0.00 USD).
 """
 import json
 import sys
@@ -39,16 +42,22 @@ def main(argv):
     if neu is None or neu < 0 or not args or not all(Path(a).is_dir() for a in args):
         print(__doc__, file=sys.stderr)
         return 2
-    seit, summe, zahl = time.time() - stunden * 3600, 0.0, 0
+    seit, summe, zahl, attrappe = time.time() - stunden * 3600, 0.0, 0, 0
     for a in args:
         for f in Path(a).rglob("result.json"):
             try:
                 if f.stat().st_mtime >= seit:
-                    summe += json.loads(f.read_text()).get("total_cost_usd") or 0
+                    antwort = json.loads(f.read_text())
+                    if not antwort.get("session_id"):
+                        attrappe += 1
+                        continue
+                    summe += antwort.get("total_cost_usd") or 0
                     zahl += 1
             except (ValueError, OSError):
                 pass
     print(f"limit-fenster: {summe:.2f} USD in {zahl} Antworten der letzten {stunden:g} Stunden, dazu {neu:.2f} USD neu: {summe + neu:.2f} USD, Grenze {grenze:.2f}")
+    if attrappe:
+        print(f"limit-fenster: {attrappe} Ergebnisse ohne session_id (Attrappe, kein Modellaufruf) nicht gezählt")
     if summe + neu > grenze:
         print("limit-fenster: über der Grenze; erst nach dem Fenster starten oder den Nutzer mit diesen Zahlen fragen", file=sys.stderr)
         return 1
