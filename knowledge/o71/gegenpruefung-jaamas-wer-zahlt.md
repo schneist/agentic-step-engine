@@ -1499,3 +1499,69 @@ Gerechnet: 467 + 463 = 930, 857 + 943 = 1800, 930 / 1800 = 51.7 %; die übrigen 
 > When work competes for scarce compute capacity, efficient allocation depends on the work's true worth, which only the buyer, human or model, knows. In theory, a payment rule that makes truth the best answer elicits it; we test this with language models. We build a two-sided exchange for agent work: an order's stages are all-or-nothing, and suppliers' posted offers carry quantity discounts, motivated by measured savings from shared sessions. Models serving a buyer, given its true orders, state them under three plainly worded payment rules. The answer follows what a statement costs. Where payment ignores the statement, the two stronger of three models often overstate. Where the buyer pays what it states, every model understates. Where it pays what its presence costs the others (the Clarke pivot), four models of two providers state true orders in all 2380 cases, though not told that this is best. Misstatements cost up to 7.2 % of surplus, with one model more than the exchange gains over a queue. But truth has a price: under discounts the pivot rule can leave a deficit, and we prove, for real-valued amounts, that no efficient, voluntary rule charging it to buyers keeps truth always a best answer. Clearing as if there were no discounts avoids it, guarantee intact, at about 1 % of surplus in our discount rounds. Without the guarantee, charging buyers an equal fee left nearly all statements true; under a share proportional to stated gains the strongest model understated in about half its answers.
 
 Nicht geändert: Titel, Schlüsselwörter, Einleitung, alle Abschnitte und Zahlen des Artikels. Offen für den Nutzer: ob die Zahlen zur Sitzung zurück sollen (A331); der Sprung von drei auf vier Modelle (N7); die Wiederholungen (N9); „ %“ oder „%“ im ganzen Artikel (N17).
+
+## Teil 33: Zwei Quellen zur Knappheit in der Einleitung, Vorlage an den unabhängigen Leser, 12.12.
+
+Anlass: In der Einleitung stand seit Teil 29 „[**TODO**: one or two sources on scarcity and cost of agent compute; candidates in `literatur.md`, only abstracts read.]“. Der Nutzer sagte am 12.12. „Yes, start with the sources“. Zwei Arbeiten sind am 12.12. von arxiv.org geholt und am Volltext gelesen (Einleitung und die Stellen mit den Zahlen, nicht jede Seite). Kein Versuch, kein Modellaufruf, keine eigene gemessene Zahl. Zusammenfassung, Titel und alle anderen Abschnitte bleiben.
+
+### Was in den Quellen steht
+
+- Harris, Prasad, Trockman, Haghtalab, Jordan: „Inference Auctions“, arXiv 2609.40070v1 (30.09.2026). Zusammenfassung: „When inference demand exceeds available compute capacity, model providers must decide which requests should be served first.“ Einleitung: „Today, most major model providers allocate priority through a small number of fixed-price service tiers (typically two or three), with higher-paying requests receiving priority over lower-paying ones during times of high traffic [e.g., 3, 6, 23, 38, 49].“
+- Luo, Li, Wang, Wang, Chen: „Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs“, arXiv 2609.29707v2 (06.12.2026). Einleitung: „Serving LLMs at scale already consumes substantial energy [4, 5], and agents compound this demand. Each task issues many model calls [6], and the server stays powered while tools run.“ Und: „Because sequential agents spread the platform’s power over few output tokens, they use 32–105× the system energy per output token of serving at 16 requests per second, which batches many concurrent requests.“ Gemessen an einem Server mit zwei Grafikkarten, mit zwei Modellen (Qwen3.8-27B, gpt-oss-20b), an Aufgaben aus SWE-bench Verified und Terminal-Bench 2.1. `literatur.md` nannte aus der Zusammenfassung vom 06.12. „das 63-Fache“; die Fassung v2 nennt die Spanne 32 bis 105.
+
+### Der vorgeschlagene Text
+
+Der Satz mit TODO entfällt. Nach „…whose capacity is limited at any moment.“ stehen zwei neue Sätze:
+
+> Providers already ration it: in times of high traffic most major ones give priority by two or three fixed-price tiers [Harris et al., arXiv 2609.40070 (FT)]. Agent work is costly to serve: a task issues many model calls, and in one measurement agents working one call after another used 32 to 105 times the system energy per output token of batched serving [Luo et al., arXiv 2609.29707 (FT)].
+
+Danach geht es weiter wie bisher: „Each owner knows what a finished run is worth to it …“.
+
+### Aussagen
+
+- A332. Der erste Satz gibt die Aussage von Harris et al. wieder, nicht eine eigene Zählung: „most major model providers“, „typically two or three“ Stufen, „during times of high traffic“. Die Quelle belegt das mit fünf Verweisen, die nicht gelesen sind. „ration“ ist das Wort des Artikels, nicht das der Quelle. [Einheit: Meldungen (hier: 1 Literaturangabe, am Volltext); Nenner: 1; Art: Grenze; Vergleich: keiner]
+- A333. Der zweite Satz gibt zwei Stellen von Luo et al. wieder: „Each task issues many model calls“ und die Spanne 32 bis 105 für die Energie des ganzen Systems je ausgegebenem Token, Agenten nacheinander gegen einen Server mit 16 Anfragen je Sekunde. Gemessen ist Energie, nicht Preis und nicht Kapazität; 2 Modelle auf 1 Server, keines der Modelle des Artikels. „costly to serve“ ist die Lesart des Artikels dafür. Andere Lesart: Die Spanne misst, wie schlecht ein einzelner Agent einen Server auslastet, nicht, was Agentenarbeit bei einem Anbieter kostet, der viele Agenten bündelt. Probe: nicht getrennt, die Quelle misst keinen Server mit mehreren Agenten zugleich. Im Text: „in one measurement“. [Einheit: Meldungen (hier: 1 Literaturangabe, am Volltext); Nenner: 1; Art: Lesart; Vergleich: ungleich (Agenten nacheinander gegen gebündeltes Bedienen, so stellt die Quelle es gegenüber)]
+- A334. Der Befund steht in der Einleitung danach nach 284 Wörtern statt nach 234 (gezählt von „## 1 Introduction“ bis „This paper measures it“, durch Leerraum getrennt; 18 Wörter der offenen Quellenangabe entfallen, 68 kommen dazu). [Einheit: Anteil (hier: Wörter bis zum Befund); Nenner: 234 vorher; Art: Rechnung; Vergleich: gleich (alte und neue Einleitung, dieselbe Zählung)]
+
+### Fragen an den Leser
+
+- F1. Sagen die zwei Sätze mehr, als die zitierten Stellen tragen? Bitte an den beiden Volltexten nachsehen, nicht an dieser Vorlage.
+- F2. Trägt „costly to serve“ bei einer Messung von Energie, oder ist ein engeres Wort nötig?
+- F3. Passt der zweite Satz an diese Stelle, oder lenkt er vom Gang der Einleitung ab (50 Wörter mehr bis zum Befund)?
+- F4. Ist das Englisch der zwei Sätze richtig und ohne Anstoß lesbar?
+
+## Teil 34: Bericht des Lesers zu Teil 33 und der Satz danach, 12.12.
+
+Der unabhängige Leser (ein Helfer ohne den Verlauf der Sitzung) las die Vorlage, die Einleitung und Abschnitt 2 des Entwurfs und die beiden geholten Texte: Luo et al. ganz, Harris et al. in den Zeilen 1 bis 260 und 570 bis 795 des Textauszugs (Einleitung, Modell, Anfang von Abschnitt 3, verwandte Arbeiten, Schluss, Literatur), den Rest nur durchsucht. Die Stellen, auf die sich die Sitzung unten stützt, hat sie an den geholten Dateien nachgesehen.
+
+### Was der Leser fand
+
+- N1, N4. Alle Zitate der Vorlage stehen wörtlich in den Quellen. Die fünf Verweise bei Harris et al. sind Seiten von Anbietern (mit „e.g.“ eingeführt); hinter „most“ steht keine Zählung.
+- N2. „ration“ trägt die Quelle nicht: Sie spricht von Vorrang (wer zuerst bedient wird), nicht von Mengen; kein Treffer für „rate limit“, „ration“, „scarc“ als Wort.
+- N3. Satz 1 lässt „a small number of“ und „typically“ weg und sagt nicht, wer es sagt.
+- N5. Die Spanne 32 bis 105 sind vier Verhältnisse (2 Modelle mal 2 Aufgabensammlungen: 37, 40, 32, 105), beide Enden beim kleineren Modell auf einem zu großen Server. Die Vergleichsseite ist eine andere Last (unabhängige Anfragen, Denken aus, 16 je Sekunde als höchste gemessene Rate); die Quelle nennt ihre Zerlegung selbst „descriptive“. Gegen 1 Anfrage je Sekunde ist der Abstand nach der Rechnung des Lesers aus den Tabellen deutlich kleiner (von der Sitzung nicht nachgerechnet, die Zahlen stehen deshalb nicht hier).
+- N6. „agents working one call after another“ verdeckt die Bedingung der Messung: ein Agent allein auf dem Server („Agents run one task at a time … Running several agents concurrently would spread the idle power of the platform over more tasks, which we leave to future work“).
+- N7. „costly to serve“ ist zu stark: gemessen ist Energie, kein Preis; die Werkzeuge laufen auf dem gemessenen Rechner; die Quelle selbst schließt, der Abstand komme vom Betrieb einzeln („Most of the extra energy per token of agents thus comes from running one request at a time“). Für den Fall des Artikels (Agenten vieler Eigentümer an denselben Modellen) misst sie nichts. „in one measurement“ kennzeichnet die Lesart nicht.
+- N8. „a task issues many model calls“ steht dort, aber als Hintergrundsatz mit Verweis auf eine dritte Arbeit.
+- N11. „whose capacity is limited at any moment“ trägt Harris et al. nur schwach: Die Quelle sagt knapp zu Zeiten hoher Last, nicht jederzeit.
+- N12, N13. Satz 1 passt und passte besser mit dem Folgesatz der Quelle (grobe Stufen lassen wenig Raum, Dringlichkeit auszudrücken). Satz 2 lenkt ab und lädt zur Verwechslung mit dem eigenen Befund zu gemeinsamen Sitzungen ein. Empfehlung: streichen.
+- N15. A332 hält (zu ergänzen: „typically“ fehlte). A333 hält in dem, was es über die Quelle sagt, nennt die Einschränkungen aber unvollständig. A334 hält (vom Leser nachgezählt).
+
+### Was daraus wurde
+
+- Ä1. Satz 2 entfällt. Luo et al. wird im Artikel nicht zitiert; der Grund steht in `literatur.md`. A333 ist damit gegenstandslos.
+- Ä2. Satz 1 neu, mit Quelle im Satz, „allocate priority“ statt „ration“, „a small number of“ und „typically“ wieder da, dazu das Urteil der Quelle über die groben Stufen als deren Urteil („they argue“).
+- Ä3. „whose capacity is limited at any moment“ heißt „whose capacity is finite and at busy times falls short of demand“.
+- Ä4. Der Kopf des Entwurfs nennt, dass die Sitzung von arXiv 2609.40070 Zusammenfassung und Einleitung am Volltext gelesen hat.
+
+Zweites Lesen: Der Leser bekam den Absatz nach Ä1 bis Ä3 noch einmal und las ihn gegen Harris et al. (Zeilen 15 bis 41). In der Sache geht nichts über die Quelle hinaus. Drei Wörter lehnten falsch: „this“ ohne klaren Bezug, „report“ (klingt nach Erhebung; die Quelle behauptet es in einem Satz ihrer Begründung), „note that“ (stellt das Urteil als Tatsache hin). Der 60-Wörter-Satz sei besser drei Sätze. Der Absatz steht jetzt im Wortlaut des Lesers aus diesem zweiten Lesen:
+
+> … and all of them need runs of the same few strong models, whose capacity is finite and at busy times falls short of demand. Model providers already face this shortage. According to Harris et al. [arXiv 2609.40070 (FT)], most major ones allocate priority through a small number of fixed-price service tiers, typically two or three, and serve higher-paying requests first during times of high traffic. Such coarse tiers, they argue, leave users little room to express how urgent a request is. Each owner knows what a finished run is worth to it …
+
+Vom Leser nicht gelesen: der Entwurf nach dem Einsetzen (nur der Absatz als eigene Datei, in der Fassung vor seinem Wortlaut), die PDF-Dateien, die fünf Seiten der Anbieter, die Abschnitte 3.2 bis 5 und die Anhänge von Harris et al. über die Suche nach Stichwörtern hinaus. Hinweise des Lesers, denen die Sitzung nicht gefolgt ist: ein Komma („finite and, at busy times, falls short“); die Praxis der Anbieter an einer ihrer Seiten selbst zu belegen (die Seiten sind von hier nicht gelesen).
+
+### Aussagen, die danach gelten
+
+- A335. Die Einleitung belegt die Knappheit mit 1 Angabe am Volltext: Harris et al. (arXiv 2609.40070v1) schreiben, die meisten großen Anbieter vergäben Vorrang über wenige Stufen zu festen Preisen, typisch zwei oder drei, mit Vorrang für höher zahlende Anfragen zu Zeiten hoher Last. Das ist eine Aussage der Quelle aus ihrer Begründung, gestützt auf fünf Seiten von Anbietern, die nicht gelesen sind; der Artikel sagt „According to“. Dass grobe Stufen wenig Raum lassen, Dringlichkeit auszudrücken, steht als Urteil der Quelle („they argue“). [Einheit: Meldungen (hier: 1 Literaturangabe, am Volltext); Nenner: 1; Art: Grenze; Vergleich: keiner]
+- A336. „falls short of demand“ zu Zeiten hoher Last ist die Voraussetzung der Quelle („When inference demand exceeds available compute capacity“), dort nicht gemessen. „the same few strong models“ und der Schritt von einzelnen Anfragen zu Läufen von Agenten sind die Rahmung des Artikels und werden der Quelle nicht zugeschrieben. Für die Kosten von Agentenarbeit nennt die Einleitung keine Quelle. [Einheit: Meldungen (hier: 1 Literaturangabe, am Volltext); Nenner: 1; Art: Grenze; Vergleich: keiner]
+- A337. Der Befund steht in der Einleitung nach 278 Wörtern statt nach 234 (gezählt von „## 1 Introduction“ bis „This paper measures it“, durch Leerraum getrennt; 18 Wörter der offenen Quellenangabe und 7 des alten Halbsatzes entfallen, 69 kommen dazu). [Einheit: Anteil (hier: Wörter bis zum Befund); Nenner: 234 vorher; Art: Rechnung; Vergleich: gleich (alte und neue Einleitung, dieselbe Zählung)]
