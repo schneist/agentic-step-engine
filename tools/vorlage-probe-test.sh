@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Probe für tools/vorlage-probe.py (L#50): eine vollständige Vorlage besteht, jede Art von Lücke wird genannt.
+# Probe für tools/vorlage-probe.py (L#50, L#67): eine vollständige Vorlage besteht, jede Art von Lücke wird genannt.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT
 gut='- A1. Opus gewinnt in 154 von 254 Antworten. [Einheit: Antworten; Nenner: 254; Art: Befund; Vergleich: gleich (opus, drei Läufe, dieselben 85 Käufer, Maß gewinnt)]'
@@ -15,5 +15,8 @@ pruefe einheit '- A1. x [Einheit: Fälle; Nenner: 667; Art: Befund; Vergleich: k
 pruefe nenner '- A1. x [Einheit: Antworten; Nenner: alle; Art: Befund; Vergleich: keiner]' 'Nenner ohne Zahl'
 pruefe art '- A1. x [Einheit: Antworten; Nenner: 667; Art: Ergebnis; Vergleich: keiner]' 'Art ist keine'
 pruefe vergleich '- A1. x [Einheit: Antworten; Nenner: 667; Art: Befund; Vergleich: ungleich]' 'Vergleich ist weder'
+pruefe lesart '- A1. Der Gewinn kommt aus dem gemeinsamen Entscheiden. [Einheit: Runden; Nenner: 80; Art: Lesart; Vergleich: keiner]' 'Lesart ohne'
+printf '%s\n' '- A1. Der Gewinn kommt aus der Folge. Andere Lesart: aus der Auswahl der Aufträge. Probe: nicht getrennt, es fehlen die Runden ohne Plätze. [Einheit: Runden; Nenner: 80; Art: Lesart; Vergleich: keiner]' > "$d/lesart-gut.md"
+"$here/vorlage-probe.py" "$d/lesart-gut.md" > /dev/null || { echo "test: Lesart mit anderer Lesart und Probe abgelehnt"; exit 1; }
 printf 'kein Satz\n' > "$d/leer.md"; "$here/vorlage-probe.py" "$d/leer.md" > /dev/null 2>&1; [ $? -eq 2 ] || { echo "test: ohne Aussage muss Exit 2 kommen"; exit 1; }
-echo "vorlage-probe: 7 Proben grün"
+echo "vorlage-probe: 9 Proben grün"
