@@ -880,3 +880,80 @@ Grenzen, Punkt „What the gain consists of“, am Ende:
 > No market price for the work forms here, neither over successive bids within a round nor across rounds; what an iterative format with price discovery would add or cost with language models as bidders is not measured.
 
 Nicht geändert: Titel und Zusammenfassung. Gelesen hat die Sitzung am 12.12.: von Hayek den ersten Absatz über den Nachdruck (das Übrige nicht), von Lahaie und Lubin Zusammenfassung, Einleitung und die zwei zitierten Stellen in Abschnitt 2, von den fünf anderen die Zusammenfassung.
+
+## Teil 23: Der Anfang der Zusammenfassung, Vorlage an den unabhängigen Leser, 12.12.
+
+Anlass: Der Nutzer sagte am 12.12. „Der Abstract startet abprubt“. Die Zusammenfassung begann mit der Behauptung selbst („Whoever allocates scarce model capacity must ask …“), ohne zu sagen, wer hier wem gegenübersteht. Diese Vorlage schlägt einen Anfang vor, der zuerst die Lage nennt, und kürzt dafür an sechs Stellen den Wortlaut, weil die Grenze von 250 Wörtern erreicht ist. Kein Versuch, kein Modellaufruf, keine neue Zahl. Titel und Einleitung bleiben, wie sie sind.
+
+### Bisher
+
+> Whoever allocates scarce model capacity must ask what agents' work is worth, and a language model answers. Mechanism design makes truth the best reply through the payment rule, but agent work is no single item: an order's stages are done whole or not at all, and work sharing a session is cheaper (our repairs and reports cost 38 to 42 % less in one session than two, 14 to 18 % less than one reporting on another task); bids carry a quantity discount. With supplier bids fixed, models state a buyer's orders, told to serve it and the payment rule in words, over 80 rounds. Where a statement is free (list prices) the two stronger of three overstate (292 and 427 of 595 buyers). Where it is the price (pay-as-bid) all understate, to 30 to 67 % of the worth on average. Under the Clarke pivot four models of two providers state true orders in all 2380 cases, three also in 738 repeats; the other rules lose 0.1 to 7.2 % of the surplus. Under discounts the pivot rule can leave a deficit (5 of 40 rounds) that no efficient, voluntary rule can charge to buyers with truth always a best answer. Clearing at list prices avoids it, guarantee intact, at 0.93 % of their surplus. Without that guarantee, on 58 deficit rounds, the strongest model understates at least once in three runs for 2 of 232 buyers under an equal fee and 200 of 228 under a proportional share.
+
+### Vorschlag
+
+> When language-model agents of different owners compete for scarce models, only each owner knows what its work is worth. Whoever allocates must ask, and a language model answers. Mechanism design makes truth the best reply through payments, but agent work is no single item: an order's stages are complements, and work sharing a session is cheaper (our repairs and reports cost 38 to 42 % less in one session than two, 14 to 18 % less than one reporting on another task); bids carry quantity discounts. With supplier bids fixed, models state a buyer's orders, told to serve it and the payment rule in words, over 80 rounds. Where a statement is free (list prices) the two stronger of three overstate (292 and 427 of 595 buyers). Where it is the price (pay-as-bid) all understate, to 30 to 67 % of worth on average. Under the Clarke pivot four models of two providers state true orders in all 2380 cases, three also in 738 repeats; the other rules lose 0.1 to 7.2 % of surplus. Under discounts the pivot rule can leave a deficit (5 of 40 rounds) that no efficient, voluntary rule can charge to buyers with truth always a best answer. Clearing at list prices avoids it, guarantee intact, at 0.93 % of their surplus. Without that guarantee, on 58 deficit rounds, the strongest model understates at least once in three runs for 2 of 232 buyers under an equal fee, 200 of 228 under a proportional share.
+
+### Was sich ändert (aus dem Vergleich Wort für Wort, Skript der Sitzung)
+
+| Nr. | bisher | Vorschlag |
+|---|---|---|
+| 1 | „Whoever allocates scarce model capacity must ask what agents' work is worth, and a language model answers.“ | „When language-model agents of different owners compete for scarce models, only each owner knows what its work is worth. Whoever allocates must ask, and a language model answers.“ |
+| 2 | „through the payment rule“ | „through payments“ |
+| 3 | „an order's stages are done whole or not at all“ | „an order's stages are complements“ |
+| 4 | „bids carry a quantity discount“ | „bids carry quantity discounts“ |
+| 5 | „of the worth on average“ | „of worth on average“ |
+| 6 | „of the surplus“ (bei 0.1 to 7.2 %) | „of surplus“ |
+| 7 | „under an equal fee and 200 of 228“ | „under an equal fee, 200 of 228“ |
+
+### Aussagen
+
+- A236. Der neue erste Satz nennt eine Lage und misst nichts: Er steht mit „When“ und sagt nicht, wie oft oder wie sehr Agenten verschiedener Eigentümer um Modelle konkurrieren. Was er voraussetzt (verschiedene Eigentümer, knappe Modelle, nur der Eigentümer kennt den Wert seiner Arbeit), sind die Annahmen der Börse aus Abschnitt 3 und der erste Absatz der Einleitung („Each owner knows what a finished run is worth to it and what waiting costs it; nobody else does. Whoever allocates the capacity has to ask.“); für die Knappheit steht dort eine offene Quellenangabe (TODO). [Einheit: Runden; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+- A237. Keine Zahl ändert sich: Die Zusammenfassung enthält vorher und nachher dieselben 22 Zahlen in derselben Folge, und jede steht im selben Satz wie bisher; die Versuche dahinter sind die der Teile 14, 16 und 18. Beide Fassungen haben 250 Wörter (gezählt wie bisher, Prozentzeichen als Wort; Grenze 150 bis 250). [Einheit: Meldungen (hier: die 22 Zahlen der Zusammenfassung); Nenner: 22; Art: Probe; Vergleich: gleich (alte und neue Zusammenfassung, dieselben Zahlen in derselben Folge)]
+- A238. Die Kürzungen 2 bis 7 ändern den Sinn nicht. Andere Lesart: „complements“ sagt weniger als „done whole or not at all“ (Ergänzung auch bei teilweiser Erfüllung), „bids carry quantity discounts“ sagt mehr als Abschnitt 3 („A bid may carry a quantity discount“), und „payments“ sagt weniger als „the payment rule“. Probe: Die Einleitung sagt selbst „An order has one or two stages (a repair, then a report on it) and is done whole or not at all, so its stages are complements“; die bisherige Fassung sagte ebenso allgemein „bids carry a quantity discount“; „payments“ ist im nächsten Satz der Zusammenfassung mit „the payment rule in words“ wieder aufgenommen. [Einheit: Meldungen (hier: 6 gekürzte Stellen); Nenner: 6; Art: Lesart; Vergleich: gleich (alte und neue Zusammenfassung, dieselben Sätze)]
+- A239. Aus dem ersten Satz fällt „capacity“: Bisher war „scarce model capacity“ knapp, jetzt sind es „scarce models“. Gemeint ist dasselbe (die Läufe weniger starker Modelle, Einleitung: „runs of the same few strong models, whose capacity is limited at any moment“); das Wort „capacity“ steht in der Zusammenfassung danach nicht mehr. [Einheit: Meldungen (hier: 1 Wort der Zusammenfassung); Nenner: 1; Art: Grenze; Vergleich: keiner]
+
+### Fragen an den Leser
+
+- F1. Beginnt die Zusammenfassung im Vorschlag noch abrupt? Wenn ja: an welcher Stelle (erster Satz, oder der Übergang zu „Mechanism design …“)?
+- F2. Sagt der neue Anfang etwas, das der Artikel nicht trägt (etwa „compete“, „only each owner knows“, „scarce models“)?
+- F3. Ändert eine der Kürzungen 2 bis 7 den Sinn, oder liest sich eine schlechter als bisher?
+- F4. Gibt es einen besseren Anfang in 250 Wörtern, ohne eine Zahl zu ändern oder zu streichen?
+
+## Teil 24: Bericht des Lesers zu Teil 23 und die Aussagen danach, 12.12.
+
+Der Leser (ein Helfer ohne Vorwissen aus der Sitzung) las die Vorlage ganz und im Artikel Kopf, Titel, Zusammenfassung, die Abschnitte 1, 3, 4, 5, 8 und 9; nicht gelesen hat er die Abschnitte 2, 6.3, 6.4, 7.2 und die Anhänge, und er hat keine Zahl gegen Ergebnisdateien geprüft. Er zählte beide Fassungen selbst: je 250 Wörter, je 22 Zahlen in derselben Folge. Nach seinem Bericht änderte die Sitzung den Wortlaut an drei Stellen und legte ihm die Fassung noch einmal vor (N13 bis N17).
+
+| Nr. | Art | Was der Leser fand | Was daraus wurde |
+|---|---|---|---|
+| N1 | in Ordnung | Zahlen und Wortzahl (A237) bestätigt. | bleibt |
+| N2 | Fehler der Vorlage | A237 nannte als Beleg „die Teile 14, 16 und 18“; nach dem Prüfvermerk des Artikels stammen 738, 2 von 232 und 200 von 228 aus Teil 12, die 58 Runden aus den Versuchen 53 und 54. | Verweis gestrichen (A241); die Sitzung hatte ihn nicht an den Teilen geprüft. Im Artikel stand er nie. |
+| N3 | Fehler der Vorlage | A236 nannte „die Annahmen der Börse aus Abschnitt 3“; getragen ist der Satz vom ersten Absatz der Einleitung, „owner“ kommt in Abschnitt 3 nicht vor. | berichtigt (A240) |
+| N4 | sagt anderes als getragen, Sprache | „scarce models“: Knapp ist im Artikel die Kapazität, nicht das Modell; „model“ stand in zwei Sätzen dreimal in drei Rollen. | „scarce model capacity“ wieder im Satz; „language-model“ vor „agents“ entfällt dafür |
+| N5 | Sprache | „only each owner knows“ ist ungewohnt; gleich lang: „each owner alone knows“. | übernommen |
+| N6 | sagt weniger | „complements“ kann der Leser der Zusammenfassung auf die Kosten beziehen (der Artikel nennt „complementarity in cost“ für etwas, das die Börse nicht abbildet); gleich lang: „all-or-nothing“. | übernommen |
+| N7 | in Ordnung, kleiner Verlust | „through payments“: „the payment rule“ steht danach ohne vorherige Nennung. | bleibt |
+| N8 | nicht mehr als bisher | „bids carry quantity discounts“: Abschnitt 3 sagt „may carry“; die alte Fassung war ebenso allgemein. | bleibt |
+| N9 | in Ordnung | „of worth“, „of surplus“. | bleibt |
+| N10 | Sprache, bestand schon | „of their surplus“: Das nächste Bezugswort ist „buyers“, gemeint ist der Überschuss der 40 Runden. | nicht geändert, offen (A243) |
+| N11 | in Ordnung, schwächer | Das Komma statt „and“ im letzten Satz. | bleibt; kein Wort frei |
+| N12 | zu A238 | Für die Kürzungen 2, 4, 5, 6, 7 trifft „ändert den Sinn nicht“ zu, für 3 gilt N6. | A242 |
+| N13 | in Ordnung | Zweite Fassung: 250 Wörter, 22 Zahlen in derselben Folge; mit getrennten Bindestrichen 254 (bisher 252). | A241 |
+| N14 | in Ordnung | Ohne „language-model“ im ersten Satz fehlt nichts, was die bisherige Fassung gab; „language model“ steht in der Zusammenfassung noch einmal, „LLM“ nicht (Titel und Schlüsselwörter tragen es). | bleibt |
+| N15 | in Ordnung | „compete for scarce model capacity“ zieht er seinem „share“ vor; „compete“ steht im Artikel nicht wörtlich, ist unter „When“ getragen. | bleibt |
+| N16 | Hinweis | A239, die Tabelle und die Probe zu „complements“ passen zur zweiten Fassung nicht mehr; „all-or-nothing“ steht im Artikel sonst nicht. | Aussagen neu (A240 bis A243) |
+| N17 | bestand schon | N10 und N11 unverändert. | A243 |
+
+Antworten auf die Fragen: F1 nein, nicht mehr abrupt; nach zwei Sätzen kennt man die Lage. Das erste echte Stocken liegt danach, bei „but agent work is no single item: an order's stages …“ (A243). F2: nur „scarce models“ (N4, behoben). F3: nur „complements“ (N6, behoben). F4: zwei eigene Fassungen; die Sitzung nahm aus der ersten „each owner alone knows“, „scarce model capacity“ und „all-or-nothing“.
+
+### Aussagen, wie sie gelten (ersetzen A236 bis A239)
+
+- A240. Der neue erste Satz nennt eine Lage und misst nichts: Er steht mit „When“ und sagt nicht, wie oft oder wie sehr Agenten verschiedener Eigentümer um Kapazität konkurrieren. Getragen ist er vom ersten Absatz der Einleitung („whose capacity is limited at any moment. Each owner knows what a finished run is worth to it and what waiting costs it; nobody else does. Whoever allocates the capacity has to ask.“), nicht von Abschnitt 3; „compete“ steht im Artikel nicht wörtlich (Abschnitt 5: „so that orders wait for each other“). Für die Knappheit steht in der Einleitung eine offene Quellenangabe (TODO). Die Wartekosten nennt der Satz nicht. [Einheit: Runden; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+- A241. Keine Zahl ändert sich: Die Zusammenfassung enthält vorher und nachher dieselben 22 Zahlen in derselben Folge, jede im selben Satz wie bisher; welcher Versuch welche Zahl trägt, bleibt, wie es der Prüfvermerk des Artikels nennt. Beide Fassungen haben 250 Wörter (durch Leerraum getrennt, Prozentzeichen als Wort; Grenze 150 bis 250), gezählt vom Skript der Sitzung und vom Leser; zählt man Wörter mit Bindestrich getrennt, sind es 254 und vorher 252 (Sitzung und Leser). [Einheit: Meldungen (hier: die 22 Zahlen der Zusammenfassung); Nenner: 22; Art: Probe; Vergleich: gleich (alte und neue Zusammenfassung, dieselben Zahlen in derselben Folge)]
+- A242. Die sechs Kürzungen hinter dem ersten Satz ändern den Sinn nicht: „through payments“, „an order's stages are all-or-nothing“ (bisher „done whole or not at all“), „bids carry quantity discounts“, „of worth“, „of surplus“, Komma statt „and“ im letzten Satz. Andere Lesart: Eine der Kürzungen sagt mehr oder weniger als der Artikel, wie es der Leser für „complements“ in der Vorlage fand (N6). Probe: Der Leser las alle sechs gegen den Artikel (N6 bis N12, N16); „all-or-nothing“ steht für „An order is done whole or not at all“ (Abschnitt 3) und kommt im Artikel sonst nicht vor, „bids carry quantity discounts“ sagt nicht mehr als bisher (Abschnitt 3: „A bid may carry a quantity discount“), „through payments“ und das fehlende „and“ nennt er etwas schwächer, nicht anders. [Einheit: Meldungen (hier: 6 gekürzte Stellen); Nenner: 6; Art: Lesart; Vergleich: gleich (alte und neue Zusammenfassung, dieselben Sätze)]
+- A243. Nicht behoben, weil außerhalb des Anfangs und ohne freie Wörter: Im dritten Satz kommen „order“, „stages“, „session“ und „bids“ ohne Einführung, und das Wort „exchange“ steht in der Zusammenfassung nicht; „told to serve it and the payment rule in words“ liest man zuerst falsch; bei „of their surplus“ ist „buyers“ das nächste Bezugswort, gemeint ist der Überschuss der 40 Runden mit Rabatt. Alle drei Stellen standen so schon vorher. [Einheit: Meldungen (hier: 3 Stellen der Zusammenfassung); Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+
+### Zusammenfassung, wie sie im Artikel steht
+
+> When agents of different owners compete for scarce model capacity, each owner alone knows what its work is worth. Whoever allocates must ask, and a language model answers. Mechanism design makes truth the best reply through payments, but agent work is no single item: an order's stages are all-or-nothing, and work sharing a session is cheaper (our repairs and reports cost 38 to 42 % less in one session than two, 14 to 18 % less than one reporting on another task); bids carry quantity discounts. With supplier bids fixed, models state a buyer's orders, told to serve it and the payment rule in words, over 80 rounds. Where a statement is free (list prices) the two stronger of three overstate (292 and 427 of 595 buyers). Where it is the price (pay-as-bid) all understate, to 30 to 67 % of worth on average. Under the Clarke pivot four models of two providers state true orders in all 2380 cases, three also in 738 repeats; the other rules lose 0.1 to 7.2 % of surplus. Under discounts the pivot rule can leave a deficit (5 of 40 rounds) that no efficient, voluntary rule can charge to buyers with truth always a best answer. Clearing at list prices avoids it, guarantee intact, at 0.93 % of their surplus. Without that guarantee, on 58 deficit rounds, the strongest model understates at least once in three runs for 2 of 232 buyers under an equal fee, 200 of 228 under a proportional share.
+
+Nicht geändert: Titel, Einleitung, alle Zahlen.
