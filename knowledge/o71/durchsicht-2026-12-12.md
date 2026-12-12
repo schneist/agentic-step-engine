@@ -64,3 +64,5 @@ Anlass: Der Nutzer bat am 12.12. um eine Durchsicht („Do a Review If the paper
 ## Stand
 
 Stand bei der Durchsicht: Nichts davon war umgesetzt. Nachtrag 12.12.: Der Nutzer antwortete „All“; alle fünf sind umgesetzt ([Teil 29 und 30 der Gegenprüfung](gegenpruefung-jaamas-wer-zahlt.md), A290 bis A305). Nicht umgesetzt aus R1 bis R31: eine Nummer für die Tabelle in 6.2; R18 und R19, soweit sie die Zusammenfassung betreffen (der Gewinn über die Schlange steht dort nicht, „14 to 18 %“ bleibt); R26 (8 von 11 Quellen nur als Zusammenfassung gelesen). Mehrere Punkte betreffen Stellen, die der Nutzer am 12.12. selbst gewollt hat (price discovery mit Quelle, die Firma als Fall, der Anfang der Zusammenfassung); was gekürzt oder umgestellt wird, entscheidet er.
+
+Nachtrag 12.12., später: Die Zusammenfassung ist auf Wunsch des Nutzers neu geschrieben ([Teil 31 und 32](gegenpruefung-jaamas-wer-zahlt.md)). Von R18 ist damit „14 to 18 % less than one reporting on another task“ aus der Zusammenfassung; „human or model“ bleibt.
