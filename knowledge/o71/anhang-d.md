@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 695374f).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, ec71dcf).
 
 ---
 
@@ -56,3 +56,4 @@ Sessions of the models' own agent loop (Section 3), cost by the tool's own count
 - Versuch 54 (11.12., auction e3470d4): 5670 Aufrufe, 71.88 USD; alle Serien damit 31533 Aufrufe und 410.58 USD (338.70 USD bis Versuch 53). Der Kopf nennt jetzt e3470d4; die Zeile oben „Erzeugt am 11.12. … (auction 7130187 …)“ beschreibt den Stand davor. „written to the cache again in run 2“: aus den Zählern der Rohantworten (`agents/rohdaten/v54.tgz`): in den Cache geschriebene Tokens je Modell 1,30 bis 1,33 Millionen in Lauf 1, 0,72 bis 0,96 Millionen in Lauf 2 und 0,38 bis 0,40 Millionen in Lauf 3 (Versuch 53: 0,38 bis 0,40 Millionen schon in Lauf 2). Die Serie stand von 10:14 bis 11:40 UTC am 5-Stunden-Limit des Kontos; die 2516 abgewiesenen Aufrufe kosteten nichts und zählen nicht mit.
 - Versuch 55 und die Sitzungen (11.12., auction 46c9b0e): Versuch 55 mit 1260 Aufrufen und 37.63 USD, nur opus; alle Serien damit 32793 Aufrufe und 448.21 USD (410.58 USD bis Versuch 54). Neu ist die zweite Tabelle mit den Sitzungen der eigenen Schleife der Modelle (Versuche 20, 31 und 56: 90, 20 und 270 Sitzungen, 7.05, 4.62 und 18.34 USD, zusammen 380 Sitzungen und 30.01 USD), aus den Summen der Auswertungen und im Skript gegen die Angaben im README geprüft. Die 4 Probesitzungen von Versuch 31 (0.78 USD) sind nicht mitgezählt.
 - Versuch 57 (11.12., auction 9c14231): 450 Sitzungen, 30.90 USD nach der Zählung der CLI, in der Tabelle der Sitzungen; alle Sitzungen damit 830 und 60.91 USD (380 und 30.01 USD bis Versuch 56). Aus `round57/verbund57.json`, im Skript gegen die Angabe im README geprüft. Der Kopf nennt jetzt 9c14231.
+- Versuch 58 (12.12., auction ec71dcf): 81 Sitzungen, 6.16 USD nach der Zählung der CLI, in der Tabelle der Sitzungen (ohne die 3 Probesitzungen, 0.26 USD); alle Sitzungen damit 911 und 67.07 USD (830 und 60.91 USD bis Versuch 57). Aus `round58/verbund58.json`, im Skript gegen die Angabe im README geprüft. Der Kopf nennt jetzt ec71dcf.

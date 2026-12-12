@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang E: was das Teilen einer Sitzung spart, über Aufträge und über die Stufen eines Auftrags (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_e.py <datei>` in auction (Zweig `boerse`, 695374f).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_e.py <datei>` in auction (Zweig `boerse`, ec71dcf).
 
 ---
 
@@ -280,7 +280,39 @@ The control session of trial 57 differs from the session on one order in two thi
 |---|---|---|
 | 81 | 0 | 6.16 |
 
-What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one is not excluded. The shares of Table E.26 beyond their sign and order of size: 3 runs a model. "Being there" is the directory, one sentence in the goal and one more released call together. Every session found its opening part in the cache. Otherwise the limits of trial 57 hold.
+Counted after the series, at the request of an independent reader (Tables E.30 to E.32); the series, the arms and the reading are unchanged.
+
+**Table E.30.** The 9 runs one by one.
+
+| bidder | run | `daneben` less `zusammen`, USD | of `zusammen` | `fremd` less `daneben`, USD | of `daneben` |
+|---|---|---|---|---|---|
+| haiku | 1 | 0.001107 | +7.79 % | 0.001773 | +11.58 % |
+| haiku | 2 | 0.000020 | +0.14 % | 0.003320 | +22.58 % |
+| haiku | 3 | 0.001501 | +10.24 % | 0.002517 | +15.58 % |
+| sonnet | 1 | -0.005722 | -2.74 % | 0.051623 | +25.44 % |
+| sonnet | 2 | -0.007799 | -3.91 % | 0.035970 | +18.79 % |
+| sonnet | 3 | 0.002135 | +1.10 % | 0.042246 | +21.56 % |
+| opus | 1 | -0.020059 | -4.44 % | 0.123517 | +28.59 % |
+| opus | 2 | -0.041361 | -9.20 % | 0.054620 | +13.37 % |
+| opus | 3 | 0.000619 | +0.15 % | 0.118850 | +29.07 % |
+
+**Table E.31.** By model: the three runs summed, single sessions with the same repair, turns (not calls of the model; those are the streams of Table E.28), and the length of the goals.
+
+| bidder | the 3 runs summed: `daneben` against `zusammen` | sessions of the same repair with `daneben` dearer than `zusammen` | with `fremd` dearer than `daneben` | turns a session, `daneben` less `zusammen` | `fremd` less `daneben` | characters of the goal for the first task: `zusammen` | `daneben` | `fremd` |
+|---|---|---|---|---|---|---|---|---|
+| haiku | +6.0 % | 7 of 9 | 6 of 9 | +0.67 | +6.56 | 591 | 720 | 781 |
+| sonnet | -1.9 % | 3 of 9 | 9 of 9 | -0.44 | +6.33 | 591 | 720 | 781 |
+| opus | -4.6 % | 1 of 9 | 8 of 9 | -0.44 | +6.56 | 591 | 720 | 781 |
+
+**Table E.32.** A head start from the probe. A probe of one session a model ran the goal of "daneben" on mahnung and ended 18 s before the series began. In run 1 every session wrote more to the cache than the same session in runs 2 and 3, except the three with the probe's goal; we conjecture that they found the block with their goal in the cache. The last four columns add the gap back: no sign turns.
+
+| bidder | tokens written to the cache less output, run 1 less the mean of runs 2 and 3: the session of the probe's goal (`daneben`, mahnung) | the 8 other sessions of the bidder, mean | least | most | gap, tokens | gap at the price charged for a write less a read, USD | run 1, `daneben` less `zusammen`, USD | with the gap added | run 1, `fremd` less `daneben`, USD | with the gap taken off |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | +134.0 | +915.6 | +664.0 | +1130.0 | 781.6 | 0.000148 | 0.001107 | 0.001255 | 0.001773 | 0.001625 |
+| sonnet | +46.0 | +872.8 | +441.5 | +1434.5 | 826.8 | 0.003224 | -0.005722 | -0.002497 | 0.051623 | 0.048398 |
+| opus | -47.5 | +896.0 | +527.5 | +1393.0 | 943.5 | 0.007359 | -0.020059 | -0.012699 | 0.123517 | 0.116157 |
+
+What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one, or one for a single model, is not excluded. For haiku the session with the second project beside it is the dearer one in 3 of 3 runs, for sonnet and opus in 1 of 3 (Tables E.26, E.30 and E.31); 3 runs a model cannot test that, and it stands as a count, not as a finding. The shares of Table E.26: the part of the report has its sign in every run, the part of the second project being there has no steady sign. "Being there" is the directory, one sentence in the goal and one more released call together, for a project the goal calls green and not to be changed; by their closing words 22 of the 27 sessions did not run its tests, 2 ran them (haiku) and 3 do not say (read by hand). What "the report is on the other project" holds: files the session has not read for the repair and a second call of tests; the trial does not part another project from files not read yet. Every session found its opening part in the cache, and in run 1 one session a model found more (Table E.32). Otherwise the limits of trial 57 hold.
 
 ---
 
@@ -292,3 +324,4 @@ What trial 58 does not show. That the second project being there costs nothing: 
 - Nicht geprüft: die Modellversionen; ob der Cache, aus dem die Sitzungen ihren Anfang lasen, von Sitzungen dieser Serie oder von früheren Aufrufen des Kontos stammt.
 - Versuch 57 (11.12., auction 9c14231): Abschnitt E.3 mit den Tabellen E.11 bis E.24 ist neu; der Kopf nennt jetzt 9c14231, die Zeile oben „Erzeugt am 11.12. … (auction 7247560)“ beschreibt den Stand davor. Die Tabellen sind die Zeilen, die `agents/verbund57.py` druckt und gegen das README von Versuch 57 prüft (81 Zeilen mit der Summe); das Skript des Anhangs liest `round57/verbund57.json` und prüft 10 von 10 Läufen und 13.9, 17.6 und 18.4 % gegen die Angabe im README. Zweiter Weg: `round57/zweiter_weg.py` aus `total_cost_usd` allein, und die Skripte des unabhängigen Lesers. Die Aussagen gingen vor dem Text an den Leser ([Teil 15 und 16](gegenpruefung-jaamas-wer-zahlt.md)); geltend sind A172 bis A184; die Tabellen E.21 bis E.24 halten fest, was er gefunden hat. Die Überschrift von E.3 („The order or only the session“) ist die Frage vor der Serie; gemessen ist das eben reparierte Projekt, nicht der Auftrag (A179).
 - Nicht geprüft zu Versuch 57: ob `main_stream_count` die Anfragen ans Modell zählt (Vermutung); was die Berichte der zwei Arme unterscheidet (nicht aufbewahrt); von welchen Sitzungen der warme Cache bei sonnet und opus stammt.
+- Versuch 58 (12.12., auction ec71dcf): Abschnitt E.4 mit den Tabellen E.25 bis E.32 ist neu; der Kopf nennt jetzt ec71dcf. Die Tabellen sind die Zeilen, die `agents/verbund58.py` druckt und gegen das README von Versuch 58 prüft (42 Zeilen); das Skript des Anhangs liest `round58/verbund58.json` und prüft 9 Läufe, 5 gegen 4, 9 von 9 und die zwei Teile je Modell gegen die Angabe im README. Zweiter Weg: `round58/zweiter_weg.py` aus `total_cost_usd` allein, und die Skripte des unabhängigen Lesers ([Teil 17 und 18](gegenpruefung-jaamas-wer-zahlt.md)); geltend sind A195 bis A204. Die Tabellen E.30 bis E.32 halten fest, was der Leser gefunden hat (die Läufe einzeln, das Muster je Modell, der Vorsprung aus der Probe). Im Satz zu Versuch 57 heißt es jetzt „trial 58 (E.4) measures it“ statt „a control with an empty directory was not run“. Die Zählung der Schlussworte (22, 2 und 3 von 27) ist von Hand gelesen, kein Skript druckt sie.

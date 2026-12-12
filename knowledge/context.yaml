@@ -887,6 +887,8 @@ lessons:
   - { id: "L#62", type: lesson, status: recorded, source: "findings.md#L#62", verified: 2026-12-11, title: "Unterschied zweier Arme nach der Frage des Versuchs benannt, Zerlegung unvollständig genannt; Regel in CLAUDE.md" }
   - { id: "L#63", type: lesson, status: recorded, source: "findings.md#L#63", verified: 2026-12-12, title: "limit-fenster zählte Ergebnisse einer Attrappe als Kosten; zählt jetzt nur Ergebnisse mit session_id" }
   - { id: "L#64", type: lesson, status: recorded, source: "findings.md#L#64", verified: 2026-12-12, title: "Nach dem Ja einen anderen Aufbau gestartet als den genannten; Regel in CLAUDE.md" }
+  - { id: "L#65", type: lesson, status: recorded, source: "findings.md#L#65", verified: 2026-12-12, title: "Probe vor der Serie gab einem Arm einen Vorsprung im Cache; Regel in CLAUDE.md" }
+  - { id: "L#66", type: lesson, status: recorded, source: "findings.md#L#66", verified: 2026-12-12, title: "Zusammengelegte Zählung ohne Zählungen je Modell vorgelegt; Regel in CLAUDE.md" }
 evals:
   - id: eval.1
     type: eval
