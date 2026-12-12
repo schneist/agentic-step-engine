@@ -889,6 +889,7 @@ lessons:
   - { id: "L#64", type: lesson, status: recorded, source: "findings.md#L#64", verified: 2026-12-12, title: "Nach dem Ja einen anderen Aufbau gestartet als den genannten; Regel in CLAUDE.md" }
   - { id: "L#65", type: lesson, status: recorded, source: "findings.md#L#65", verified: 2026-12-12, title: "Probe vor der Serie gab einem Arm einen Vorsprung im Cache; Regel in CLAUDE.md" }
   - { id: "L#66", type: lesson, status: recorded, source: "findings.md#L#66", verified: 2026-12-12, title: "Zusammengelegte Zählung ohne Zählungen je Modell vorgelegt; Regel in CLAUDE.md" }
+  - { id: "L#67", type: lesson, status: recorded, source: "findings.md#L#67", verified: 2026-12-12, title: "Lesart einer Zerlegung ohne Gegenprobe vorgelegt; vorlage-probe verlangt andere Lesart und Probe" }
 evals:
   - id: eval.1
     type: eval
