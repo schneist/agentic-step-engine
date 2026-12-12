@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -16,6 +16,10 @@ Eine Aussage der Art Lesart nennt vor dem Block die nächstliegende andere Lesar
 Schlange erklärte den Teil.)
 Ist die Probe „nicht getrennt“, nennt die Aussage auch die Wendung, mit der der vorgeschlagene Text sie als Lesart
 kennzeichnet: Im Text: „…“. (L#68: eine als „nicht getrennt“ markierte Lesart stand in drei Textstellen als Tatsache.)
+Beginnt der geprüfte Text mit der Überschrift eines Berichts („## … Bericht des … Lesers …“), nennt er, was der Leser
+von der Fassung nach seinem Bericht gelesen hat: einen Absatz „Zweites Lesen …“ oder „Zweiter Blick“, oder
+„Vom Leser nicht gelesen: …“ mit dem, was danach noch geändert wurde. (L#70: Zwei Sätze, die beim Einarbeiten eines
+Berichts entstanden, nannten wieder einen Rest nach seiner vermuteten Ursache; nur das zweite Lesen fand sie.)
 Das Werkzeug prüft nicht, ob die Angaben stimmen; es verweigert eine Aussage, bei der sie fehlen. Anlass: Der
 unabhängige Leser fand viermal keine falsche Zahl, aber Aussagen, die mehr sagten, als gezählt war (zuletzt 11,
 Versuch 53): Einheit Antworten statt Käufer, Nenner mit Fällen, die nichts zeigen konnten, Bau als Befund, Ungleiches
@@ -27,6 +31,8 @@ from pathlib import Path
 
 EINHEITEN = ("Antworten", "Käufer", "Runden", "Läufe", "Meldungen", "Aufrufe", "Betrag", "Anteil")
 ARTEN = ("Befund", "Probe", "Rechnung", "Lesart", "Grenze")
+BERICHT = re.compile(r"^## .*Bericht des (\w+ )?Lesers")
+GELESEN = ("Zweites Lesen", "Zweiter Blick", "Vom Leser nicht gelesen:")
 AUSSAGE = re.compile(r"^(- A\d+\.|\d+\.) ")
 BLOCK = re.compile(r"\[Einheit: (?P<einheit>[^;\]]+); Nenner: (?P<nenner>[^;\]]+); Art: (?P<art>[^;\]]+); Vergleich: (?P<vergleich>[^\]]+)\]\s*$")
 
@@ -81,12 +87,16 @@ def main(argv):
         print("vorlage-probe: keine Aussage gefunden (Zeilen „- A<n>.“ oder „<n>.“)", file=sys.stderr)
         return 2
     rot = 0
+    kopf = next((z for z in text.split("\n") if z.startswith("## ")), "")
+    if BERICHT.match(kopf) and not any(g in text for g in GELESEN):
+        rot += 1
+        print("Bericht nennt nicht, was der Leser von der Fassung danach gelesen hat („Zweites Lesen …“ oder „Vom Leser nicht gelesen: …“)")
     for z in aussagen:
         m = maengel(z)
         if m:
             rot += 1
             print(f"{AUSSAGE.match(z).group(1)} {'; '.join(m)}")
-    print(f"vorlage-probe: {len(aussagen)} Aussagen, {rot} ohne vollständigen Block")
+    print(f"vorlage-probe: {len(aussagen)} Aussagen, {rot} Mängel")
     return 1 if rot else 0
 
 
