@@ -27,7 +27,7 @@ def angaben(text):
             continue
         for teil in gruppe.split(";"):
             teil = teil.strip()
-            arxiv = re.search(r"arXiv\s+(\d{4}\.\d{5})", teil)
+            arxiv = re.search(r"arXiv\s+(\d{4}\.\d{4,5})", teil)
             jahr = re.search(r"^(.*?)[\s,(]+((?:19|20)\d{2}[a-z]?)\b", teil)
             marke = re.search(r"\((%s)\)" % "|".join(MARKEN), teil)
             todo = "TODO" in teil

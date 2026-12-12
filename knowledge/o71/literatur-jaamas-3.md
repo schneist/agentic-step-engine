@@ -86,3 +86,14 @@ Von der Sitzung am 12.12. über api.openalex.org abgerufen; ein unabhängiger Le
 | Kagel, J. H., Levin, D. (1993). Independent Private Value Auctions: Bidder Behaviour in First-, Second- and Third-Price Auctions with Varying Numbers of Bidders. *The Economic Journal* 103(419), ab S. 868. | 10.2307/2234706 | **ABS**, nicht zitiert | "In the experiment, bidders do not always satisfy the point predictions of the theory. However, the game theoretic models correctly anticipate, at least directionally, the important effects of the price rule changes." |
 
 Nicht gelesen: eine Übersicht der Laborliteratur zu Zweitpreisauktionen; Li (2017), „Obviously Strategy-Proof Mechanisms“ (aus dem Gedächtnis der Sitzung, ungeprüft, keine Marke).
+
+## Nachtrag 12.12.: die Regel von Smith (zur Durchsicht vom 12.12., R23)
+
+Von der Sitzung am 12.12. abgerufen: die Metadaten über api.crossref.org und api.openalex.org (beide ohne Zusammenfassung), die Zusammenfassung des zweiten Artikels über export.arxiv.org.
+
+| Angabe | DOI | Marke | Gelesen und wörtlich |
+|---|---|---|---|
+| Smith, W. E. (1956). Various optimizers for single-stage production. *Naval Research Logistics Quarterly* 3(1–2), 59–66. | 10.1002/nav.3800030106 | **META** | Nur Titel, Zeitschrift, Band, Seiten. Was der Artikel sagt, ist nicht gelesen; dass die Verhältnisregel aus ihm stammt, steht hier nur nach der Zusammenfassung von Bansal et al. („the well-known Smith's rule“), die den Artikel nicht nennt. An der Quelle zu lesen vor der Einreichung. |
+| Bansal, N., Dürr, C., Thang, N. K., Vásquez, Ó. C. (2013). The local-global conjecture for scheduling with non-linear cost. arXiv 1304.6188 (v5 gelesen; Fundstelle der Zeitschriftenfassung nicht geprüft). | – | **ABS** | "We consider the classical scheduling problem on a single machine, on which we need to schedule sequentially $n$ given jobs. Every job $j$ has a processing time $p_j$ and a priority weight $w_j$, and for a given schedule a completion time $C_j$. In this paper we consider the problem of minimizing the objective value $\sum_j w_j C_j^β$ for some fixed constant $β>0$. […] For $β=1$, the well-known Smith's rule that orders job in the non-increasing order of $w_j/p_j$ give the optimum schedule." |
+
+Die Regel im Artikel (Abschnitt 6.2) ist eine Faustregel nach diesem Muster, nicht die Regel selbst: Die Runden haben 1 oder 3 Plätze, zwei Anbieter, Fristen und Aufträge, die auch ausbleiben können; als Laufzeit zählt die kürzeste des Auftrags bei leerer Schlange.

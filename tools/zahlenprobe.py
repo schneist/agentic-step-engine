@@ -68,7 +68,7 @@ def steht_in(zahl, quelle):
 
 
 def zahlen(text):
-    text = re.sub(r"arXiv\s+\d{4}\.\d{5}", "", text)
+    text = re.sub(r"arXiv\s+\d{4}\.\d{4,5}", "", text)
     text = re.sub(r"\[[^\[\]]*\b(?:19|20)\d{2}[a-z]?\b[^\[\]]*\]", "", text)
     muster = r"(?<![\w.,])\d{1,3}(?:[    ]\d{3})+(?:[.,]\d+)?(?!\w)|(?<![\w.,])\d+(?:[.,]\d+)?(?!\w)"
     return sorted(set(re.findall(muster, text)), key=lambda z: (len(z), z))
