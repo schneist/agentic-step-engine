@@ -891,6 +891,9 @@ lessons:
   - { id: "L#66", type: lesson, status: recorded, source: "findings.md#L#66", verified: 2026-12-12, title: "Zusammengelegte Zählung ohne Zählungen je Modell vorgelegt; Regel in CLAUDE.md" }
   - { id: "L#67", type: lesson, status: recorded, source: "findings.md#L#67", verified: 2026-12-12, title: "Lesart einer Zerlegung ohne Gegenprobe vorgelegt; vorlage-probe verlangt andere Lesart und Probe" }
   - { id: "L#68", type: lesson, status: recorded, source: "findings.md#L#68", verified: 2026-12-12, title: "Nicht getrennte Lesart stand im Text als Tatsache; vorlage-probe verlangt die Wendung im Text" }
+  - { id: "L#69", type: lesson, status: recorded, source: "findings.md#L#69", verified: 2026-12-12, title: "Differenz gerundeter Zahlen im Artikel (1.84 statt 1.85); preisfindung.py rechnet die Zahlen des Absatzes ungerundet und prüft sie mit --artikel" }
+  - { id: "L#70", type: lesson, status: recorded, source: "findings.md#L#70", verified: 2026-12-12, title: "Rest nach vermuteter Ursache benannt beim Einarbeiten eines Berichts; vorlage-probe verlangt im Bericht, was der Leser von der Fassung danach gelesen hat" }
+  - { id: "L#71", type: lesson, status: recorded, source: "findings.md#L#71", verified: 2026-12-12, title: "quellen-probe und zahlenprobe übersahen arXiv-Nummern mit vier Stellen nach dem Punkt" }
 evals:
   - id: eval.1
     type: eval
