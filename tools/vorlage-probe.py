@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -14,6 +14,8 @@ Eine Aussage der Art Lesart nennt vor dem Block die nächstliegende andere Lesar
     … Andere Lesart: <welche>. Probe: <was gerechnet ist und was herauskam, oder „nicht getrennt“ mit dem, was fehlt>.
 (L#67: „gemeinsam statt nacheinander entscheiden“ ging ohne Gegenprobe an den Leser; eine andere Reihenfolge derselben
 Schlange erklärte den Teil.)
+Ist die Probe „nicht getrennt“, nennt die Aussage auch die Wendung, mit der der vorgeschlagene Text sie als Lesart
+kennzeichnet: Im Text: „…“. (L#68: eine als „nicht getrennt“ markierte Lesart stand in drei Textstellen als Tatsache.)
 Das Werkzeug prüft nicht, ob die Angaben stimmen; es verweigert eine Aussage, bei der sie fehlen. Anlass: Der
 unabhängige Leser fand viermal keine falsche Zahl, aber Aussagen, die mehr sagten, als gezählt war (zuletzt 11,
 Versuch 53): Einheit Antworten statt Käufer, Nenner mit Fällen, die nichts zeigen konnten, Bau als Befund, Ungleiches
@@ -42,6 +44,8 @@ def maengel(zeile):
         out.append(f"Art ist keine von {', '.join(ARTEN)}")
     if any(a.strip() == "Lesart" for a in m["art"].split(",")) and not re.search(r"Andere Lesart: .{8,}?\. Probe: .{8,}", zeile[:m.start()]):
         out.append("Lesart ohne „Andere Lesart: …. Probe: …“ vor dem Block")
+    elif any(a.strip() == "Lesart" for a in m["art"].split(",")) and "Probe: nicht getrennt" in zeile[:m.start()] and not re.search(r"Im Text: „[^“]{3,}“", zeile[:m.start()]):
+        out.append("Lesart „nicht getrennt“ ohne „Im Text: „…““ (die Wendung, die sie im Text als Lesart kennzeichnet)")
     v = m["vergleich"].strip()
     if not (v == "keiner" or re.fullmatch(r"(gleich|ungleich) \(.{8,}\)", v)):
         out.append("Vergleich ist weder „keiner“ noch „gleich (…)“ oder „ungleich (…)“ mit beiden Seiten")

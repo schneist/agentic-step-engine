@@ -44,3 +44,25 @@ Der vollständige Bericht mit allen Zitaten, Seitenzahlen und URLs steht wörtli
 ## Nicht geprüft
 
 ScienceDirect und SSRN (Bot-Prüfung); Krishna–Perry ab Theorem 2 und Anhang; McAfee S. 445–446 und ab S. 449; Myerson–Satterthwaite S. 274–281; Levitan–Shubik IER S. 112–122; LaTeX-Vorlage und volle Datenrichtlinie von Springer; keine Bibliotheksanmeldung genutzt.
+
+## Nachtrag 12.12.: Quellen zum Begriff „price discovery“
+
+Von der Sitzung am 12.12. abgerufen (curl über api.openalex.org, api.crossref.org, export.arxiv.org, arxiv.org, doi.org, www.cambridge.org) und gelesen, soweit die Marke sagt; ein unabhängiger Leser rief die Zitate ein zweites Mal ab (Teil 22 der [Gegenprüfung](gegenpruefung-jaamas-wer-zahlt.md)). Kennzeichnung wie oben.
+
+| Angabe | DOI oder arXiv | Marke | Gelesen und wörtlich |
+|---|---|---|---|
+| Hayek, F. A. (1945). The Use of Knowledge in Society. *The American Economic Review* 35, 519–30 (Heft nicht geprüft; Angabe aus der Literaturzeile des Nachdrucks). Gelesen über den gekürzten Nachdruck in *The Economic Nature of the Firm: A Reader*, Cambridge University Press 2009, S. 63–68. | 10.1017/cbo9780511817410.007 (Nachdruck) | **FT** (nur der erste Absatz, wie ihn die Seite des Verlags zeigt) | "the knowledge of the circumstances of which we must make use never exists in concentrated or integrated form but solely as the dispersed bits of incomplete and frequently contradictory knowledge which all the separate individuals possess." |
+| Zwolinski, M., Juarez-Garcia, M. I. (2025). Friedrich Hayek, "The Use of Knowledge in Society". In *Arguing About Political Philosophy*, Routledge, S. 341–348. | 10.4324/9781003527152-33 | **ABS** | "the primary virtue of the price system is epistemic: it rapidly aggregates vast amounts of dynamic, dispersed information, a task that no single mind or central authority can accomplish." |
+| Ausubel, L. M., Cramton, P. (2004). Auctioning Many Divisible Goods. *Journal of the European Economic Association* 2(2–3), 480–493. | 10.1162/154247604323068168 | **ABS** | "With multiple related goods, price discovery is important not only to reduce the winner's curse, but more importantly, to simplify the bidder's decision problem and to facilitate the revelation of preferences in the bids." |
+| Cramton, P. (2011). Simultaneous Ascending Auctions. *Wiley Encyclopedia of Operations Research and Management Science*. | 10.1002/9780470400531.eorms0783 | **ABS** | "Simultaneous sale and ascending bids enable price discovery, which helps bidders build desirable packages of items. Although package bids are not allowed, the auction format does handle mild complementarities well." |
+| Hasbrouck, J. (1995). One Security, Many Markets: Determining the Contributions to Price Discovery. *The Journal of Finance* 50(4), 1175–1199. | 10.1111/j.1540-6261.1995.tb04054.x | **ABS** | "price discovery (the incorporation of new information)" |
+| Bedard, N. C., Goeree, J. K., Louis, P., Zhang, J. (2024). Sealed-bid versus ascending spectrum auctions. *Experimental Economics* 27(2), 299–324. | 10.1007/s10683-023-09805-x | **ABS** | "Value complementarities … undermine the usual logic for superior price discovery in the SMRA." "Moreover, the FPSB exhibits superior price discovery and almost always results in competitive (“core”) prices unlike the SMRA". |
+| Lahaie, S., Lubin, B. Iterative Vickrey Auctions via Linear Programming. | arXiv 2507.03252v2 | **FT** (Zusammenfassung, Abschnitt 1, zwei Stellen in Abschnitt 2) | "Note that VCG payments are not prices: they simply define a charge for each agent based on the selected efficient allocation"; "The resulting auctions combine the transparency of iterative price discovery with the efficiency and incentive properties of the VCG mechanism." |
+
+Nicht im Artikel zitiert:
+
+- Ausubel, L. M., Cramton, P., Milgrom, P. The Clock-Proxy Auction: A Practical Combinatorial Auction Design. In *Combinatorial Auctions*, MIT Press, S. 115–138 (Crossref 2005-12-09; als 2006 zitiert bei Ausubel und Baranov 2017, DOI 10.1111/ecoj.12404). DOI 10.7551/mitpress/9780262033428.003.0006. **ABS**, vermutlich eine Zusammenfassung des Verlags („the logical price discovery of the clock auction“); deshalb nicht benutzt.
+- Cramton, P. (1998). Ascending auctions. *European Economic Review* 42(3–5), 745–756. DOI 10.1016/s0014-2921(97)00122-0. **META**; vermutlich die einschlägigste Quelle für verschlossen gegen aufsteigend, ScienceDirect weist Abrufe ab. Im Browser zu lesen.
+- Vom Leser genannt, von der Sitzung nicht nachgelesen: Parkes, „Iterative Combinatorial Auctions“ (DOI 10.7551/mitpress/9780262033428.003.0003, Verlagszusammenfassung); Huang, Marmolejo-Cossío, Lock, Parkes, arXiv 2501.14625 (Sprachmodelle als Stellvertreter beim Entlocken von Präferenzen in einer iterativen Auktion; benachbarte Arbeit).
+- Wellman, Walsh, Wurman, MacKie-Mason (2001). Auction Protocols for Decentralized Scheduling. *Games and Economic Behavior* 35(1–2), 271–303. DOI 10.1006/game.2000.0822. **META**; naheliegend für den Befund von Versuch 59 (der Gewinn liegt in der Folge auf knappen Plätzen), nicht gelesen.
+
