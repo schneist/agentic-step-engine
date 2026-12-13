@@ -894,6 +894,9 @@ lessons:
   - { id: "L#69", type: lesson, status: recorded, source: "findings.md#L#69", verified: 2026-12-12, title: "Differenz gerundeter Zahlen im Artikel (1.84 statt 1.85); preisfindung.py rechnet die Zahlen des Absatzes ungerundet und prüft sie mit --artikel" }
   - { id: "L#70", type: lesson, status: recorded, source: "findings.md#L#70", verified: 2026-12-12, title: "Rest nach vermuteter Ursache benannt beim Einarbeiten eines Berichts; vorlage-probe verlangt im Bericht, was der Leser von der Fassung danach gelesen hat" }
   - { id: "L#71", type: lesson, status: recorded, source: "findings.md#L#71", verified: 2026-12-12, title: "quellen-probe und zahlenprobe übersahen arXiv-Nummern mit vier Stellen nach dem Punkt" }
+  - { id: "L#72", type: lesson, status: recorded, source: "findings.md#L#72", verified: 2026-12-13, title: "Raster einer anderen Regel als Maß genommen, für wie viele Käufer eine Meldung gewinnt; threshold.py knapp prüft die Suche an Beispiel X, Zählungen heißen untere Schranken" }
+  - { id: "L#73", type: lesson, status: recorded, source: "findings.md#L#73", verified: 2026-12-13, title: "Kosten einer Serie über zwei Fenster zu niedrig geschätzt; limit-fenster nennt bei Exit 1, dass ein Lauf nach dem Fenster wie der erste kostet" }
+  - { id: "L#74", type: lesson, status: recorded, source: "findings.md#L#74", verified: 2026-12-13, title: "Dauer auf mehreren Kernen als Summe durch Kerne; dauer-hochrechnen verlangt mit --kerne den längsten Fall" }
 evals:
   - id: eval.1
     type: eval

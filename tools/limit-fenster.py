@@ -15,6 +15,9 @@ Tokens, nicht USD, und die Sitzung selbst verbraucht mit.
 Gezählt werden nur Antworten des Werkzeugs des Anbieters (mit `session_id`); Ergebnisse einer Attrappe aus Proben
 ohne Modellaufruf haben keine und werden mit ihrer Zahl genannt, nicht summiert (L#63: 501.16 USD gemeldet, als
 das Verzeichnis der Proben von Versuch 58 mit übergeben war; echt waren 0.00 USD).
+Bei Exit 1 nennt es auch, was das Warten kostet (L#73): Ein Lauf, der nach dem Fenster startet, findet den Cache
+des Laufs davor nicht mehr und kostet wie der erste (Versuch 60: Lauf 3, 4 Stunden 30 Minuten nach Lauf 2, 31.47 USD
+wie Lauf 1 mit 31.43; Lauf 2 gleich nach Lauf 1 kostete 20.03).
 """
 import json
 import sys
@@ -60,6 +63,7 @@ def main(argv):
         print(f"limit-fenster: {attrappe} Ergebnisse ohne session_id (Attrappe, kein Modellaufruf) nicht gezählt")
     if summe + neu > grenze:
         print("limit-fenster: über der Grenze; erst nach dem Fenster starten oder den Nutzer mit diesen Zahlen fragen", file=sys.stderr)
+        print("limit-fenster: ein Lauf, der erst nach dem Fenster startet, schreibt den Cache neu; für ihn gilt der Betrag des ersten Laufs, nicht der eines folgenden. Liegt die Summe damit über dem genannten Betrag, den Nutzer fragen (L#73)", file=sys.stderr)
         return 1
     return 0
 

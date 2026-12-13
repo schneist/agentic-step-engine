@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang D: Aufrufe, Kosten und Dauer je Serie (Entwurf, 11. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, ec71dcf).
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt: `python3 agents/anhang_d.py <datei>` in auction (Zweig `boerse`, 260aa89).
 
 ---
 
@@ -30,7 +30,8 @@ Cost is what the provider's command-line tool reported for each call, at list pr
 | 58 more rounds where the pivot rule is short: the fee and the covered rule, three runs | 53 | 5670 | 1.57 | 18.41 | 43.72 | 63.70 | 3 waves (one a run) of 15 side by side, 3233 s in all |
 | The same 58 rounds, both rules in a second wording, three runs | 54 | 5670 | 1.58 | 20.46 | 49.83 | 71.88 | waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it |
 | The same 58 rounds, the covered rule in both wordings side by side, opus, two runs | 55 | 1260 | not asked | not asked | 37.63 | 37.63 | 5 lists of each wording side by side, 1526 s |
-| all | | 32793 | | | | 448.21 | |
+| The same 58 rounds, the Threshold rule beside the covered rule, three runs | 60 | 5670 | 1.92 | 23.40 | 57.61 | 82.93 | 3 waves (one a run) of 15 side by side, 3983 s in all; the third 4.5 hours after the second |
+| all | | 38463 | | | | 531.14 | |
 
 Sessions of the models' own agent loop (Section 3), cost by the tool's own count, which charges a write to the cache at twice the input price:
 
@@ -57,3 +58,4 @@ Sessions of the models' own agent loop (Section 3), cost by the tool's own count
 - Versuch 55 und die Sitzungen (11.12., auction 46c9b0e): Versuch 55 mit 1260 Aufrufen und 37.63 USD, nur opus; alle Serien damit 32793 Aufrufe und 448.21 USD (410.58 USD bis Versuch 54). Neu ist die zweite Tabelle mit den Sitzungen der eigenen Schleife der Modelle (Versuche 20, 31 und 56: 90, 20 und 270 Sitzungen, 7.05, 4.62 und 18.34 USD, zusammen 380 Sitzungen und 30.01 USD), aus den Summen der Auswertungen und im Skript gegen die Angaben im README geprüft. Die 4 Probesitzungen von Versuch 31 (0.78 USD) sind nicht mitgezählt.
 - Versuch 57 (11.12., auction 9c14231): 450 Sitzungen, 30.90 USD nach der Zählung der CLI, in der Tabelle der Sitzungen; alle Sitzungen damit 830 und 60.91 USD (380 und 30.01 USD bis Versuch 56). Aus `round57/verbund57.json`, im Skript gegen die Angabe im README geprüft. Der Kopf nennt jetzt 9c14231.
 - Versuch 58 (12.12., auction ec71dcf): 81 Sitzungen, 6.16 USD nach der Zählung der CLI, in der Tabelle der Sitzungen (ohne die 3 Probesitzungen, 0.26 USD); alle Sitzungen damit 911 und 67.07 USD (830 und 60.91 USD bis Versuch 57). Aus `round58/verbund58.json`, im Skript gegen die Angabe im README geprüft. Der Kopf nennt jetzt ec71dcf.
+- Versuch 60 (13.12., auction 260aa89): 5670 Aufrufe, 82.93 USD (Läufe 31.43, 20.03 und 31.47 USD; Summen von `total_cost_usd` der Ergebnisse); alle Serien damit 38463 Aufrufe und 531.14 USD (32793 und 448.21 USD bis Versuch 55). Aus `round60/serie-<modell>.json`, im Skript gegen die Angabe im README geprüft (`EXPECT`). Dauer 3983 s = 1321 + 1285 + 1377 s aus den Dateien `<name>.dauer`. „cost as much as run 1“: Lauf 3 begann 4.5 Stunden nach Lauf 2 (23:40 und 04:11 UTC); aus den Zählern der Rohantworten: in den Cache geschriebene Tokens 3908259 in Lauf 1, 1157205 in Lauf 2 und 3932698 in Lauf 3, Ausgabe-Tokens 1755566, 1734889 und 1724693.
