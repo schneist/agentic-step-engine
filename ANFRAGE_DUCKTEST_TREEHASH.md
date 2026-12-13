@@ -85,3 +85,5 @@ Grenzen, die ducktest kennen sollte:
   (42, 253 mit 1 übersprungenen, 68). Eine Messung der Zeit nach einem Neustart in ducktest steht aus; sie geht mit
   `bin/ase checkout` auf den Commit dieses Zweigs, sobald der Nutzer zugestimmt hat oder ducktest es vorher probieren
   will.
+
+Nachtrag 13.12.2026: Der Nutzer hat zugestimmt („Ja“). Eingetragen als D#115 und nach `main` gemergt; der Commit von `main` steht im Leitstand (`anfragen/ANFRAGE_DUCKTEST_TREEHASH.md`) und in `git log`. Eine Messung der Zeit nach einem Neustart macht ducktest mit `bin/ase checkout` auf diesen Stand.
