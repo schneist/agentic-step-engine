@@ -1734,7 +1734,7 @@ Der unabhängige Leser (derselbe Helfer wie in Teil 36, ohne den Verlauf der Sit
 - Ä1. Zusammenfassung: Das Ende lautet jetzt im Wortlaut des Lesers „…understated in about half its answers; under the fee capped at stated gains, in over a third, which almost never gained.“ (250 Wörter, 3 Zahlen, 12 Sätze, `tools/jaamas-abstracts.py zaehlen`).
 - Ä2. Einleitung: der Satz im Wortlaut des Lesers, mit seiner Klammer zu sonnet und „Section 4“.
 - Ä3. Schluss: der Satz im Wortlaut des Lesers, mit der Zahl der Gebühr und der dritten Lesart.
-- Ä4. Der Halbsatz zur Warteschlange bleibt aus der Zusammenfassung heraus; die Frage geht an den Nutzer.
+- Ä4. Der Halbsatz zur Warteschlange bleibt aus der Zusammenfassung heraus; die Frage geht an den Nutzer. Antwort des Nutzers am 13.12.: „Out“; er bleibt draußen.
 
 Zweites Lesen: Der Leser bekam die drei Texte nach Ä1 bis Ä3 noch einmal. Zusammenfassung und Schluss: wie gemeint, nichts zu beanstanden. In der Einleitung ließ sich nach der Klammer zu sonnet „5 of its 938 answers“ auf sonnet beziehen; sein Ersatz „5 of the 938 answers of opus“ steht im Text. Vom Leser nicht gelesen: der Entwurf um die drei Stellen nach dem Einsetzen; die Notiz unter der Zusammenfassung, der Kopf des Entwurfs, der Prüfvermerk und der Nachtrag in `findings.md`, die die Sitzung danach angeglichen hat; `tools/jaamas-abstracts.py` (er zählte selbst).
 
