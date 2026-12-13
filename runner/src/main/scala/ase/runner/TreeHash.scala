@@ -3,8 +3,11 @@ package ase.runner
 import ase.core.Canonical
 import cats.effect.IO
 
-import java.nio.file.{Files, LinkOption, Path}
+import java.io.IOException
+import java.nio.file.{FileVisitResult, Files, LinkOption, Path, SimpleFileVisitor}
+import java.nio.file.attribute.BasicFileAttributes
 import java.security.MessageDigest
+import scala.collection.mutable.ListBuffer
 import scala.jdk.CollectionConverters.*
 import scala.util.Using
 
@@ -12,28 +15,41 @@ import scala.util.Using
   * relativ mit „/“. `.git/` bleibt draußen, leere Verzeichnisse zählen nicht, ein Link geht mit dem SHA-256 seines
   * Ziels als Text ein und wird nicht verfolgt. Erkennt einen Stand am Inhalt, ohne git. Die reine Funktion `of`, das
   * Einsammeln am Rand in `collect`.
+  *
+  * `exclude` (D#115): relative Pfade aus `workspaceExclude` der Runner-Konfiguration. Ein Verzeichnis darunter wird
+  * nicht betreten, eine Datei mit diesem Pfad nicht gelesen; beide gehen nicht in den Hash ein. Ohne Eintrag ist der
+  * Hash derselbe wie vorher, und solange keine Datei unter einem ausgeschlossenen Pfad liegt, auch mit.
   */
 object TreeHash:
   def of(entries: List[(String, String)]): String =
     Canonical.sha256Hex(entries.sortBy(_._1).map((path, sha) => s"$sha  $path\n").mkString)
 
-  def collect(dir: Path): IO[String] = IO.blocking {
+  /** Bleibt der relative Pfad (Segmente) außerhalb des Hashs? `.git` überall, sonst ein Eintrag aus exclude, der den
+    * Pfad selbst oder ein Verzeichnis darüber nennt.
+    */
+  def outside(rel: Vector[String], exclude: List[Vector[String]]): Boolean =
+    rel.contains(".git") || exclude.exists(e => e.nonEmpty && rel.startsWith(e))
+
+  def collect(dir: Path, exclude: List[Vector[String]] = Nil): IO[String] = IO.blocking {
     val root = dir.toAbsolutePath.normalize
-    val entries = Using.resource(Files.walk(root)) { s =>
-      s.iterator.asScala
-        .filter(p => p != root && !Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS))
-        .map(p => root.relativize(p))
-        .filterNot(rel => rel.iterator.asScala.exists(_.toString == ".git"))
-        .map { rel =>
-          val p = root.resolve(rel)
-          val sha =
-            if Files.isSymbolicLink(p) then Canonical.sha256Hex(Files.readSymbolicLink(p).toString)
-            else fileSha(p)
-          rel.iterator.asScala.mkString("/") -> sha
-        }
-        .toList
-    }
-    of(entries)
+    val entries = ListBuffer.empty[(String, String)]
+    def rel(p: Path): Vector[String] = root.relativize(p).iterator.asScala.map(_.toString).toVector
+    Files.walkFileTree(
+      root,
+      new SimpleFileVisitor[Path]:
+        override def preVisitDirectory(d: Path, attrs: BasicFileAttributes): FileVisitResult =
+          if d != root && outside(rel(d), exclude) then FileVisitResult.SKIP_SUBTREE else FileVisitResult.CONTINUE
+        override def visitFile(p: Path, attrs: BasicFileAttributes): FileVisitResult =
+          val r = rel(p)
+          if !outside(r, exclude) then
+            val sha =
+              if attrs.isSymbolicLink then Canonical.sha256Hex(Files.readSymbolicLink(p).toString)
+              else fileSha(p)
+            entries += r.mkString("/") -> sha
+          FileVisitResult.CONTINUE
+        override def visitFileFailed(p: Path, e: IOException): FileVisitResult = throw e
+    )
+    of(entries.toList)
   }
 
   private def fileSha(p: Path): String =

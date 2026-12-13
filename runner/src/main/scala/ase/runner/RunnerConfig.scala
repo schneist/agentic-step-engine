@@ -12,8 +12,9 @@ import scala.concurrent.duration.*
   * Skripte im Arbeitsverzeichnis (scripts, D#46). programs: weitere Programme mit Argument-Policy und den Pfaden,
   * deren Code sie ausführen (D#68). bestOfN: Pläne je Runde, über deren Form abgestimmt wird (BestOfN, D#63); 1 heißt
   * ohne Abstimmung. scriptCheck: was ein Skript des Terms auslöst, das im Arbeitsverzeichnis fehlt oder nicht
-  * ausführbar ist, "reject" (Standard) oder "warn" (D#94). Jedes Feld ist optional (sonst der Standard), unbekannte
-  * Felder sind Fehler.
+  * ausführbar ist, "reject" (Standard) oder "warn" (D#94). workspaceExclude: relative Pfade, die der Ausgangsstand
+  * (Tree-Hash, D#78) nicht liest, etwa große, von git ignorierte Daten (D#115). Jedes Feld ist optional (sonst der
+  * Standard), unbekannte Felder sind Fehler.
   */
 final case class RunnerConfig(
     model: ModelConfig,
@@ -22,7 +23,8 @@ final case class RunnerConfig(
     explain: ExplainConfig,
     planRounds: Int,
     bestOfN: Int = 1,
-    scriptCheck: ScriptCheck.Mode = ScriptCheck.Mode.Reject
+    scriptCheck: ScriptCheck.Mode = ScriptCheck.Mode.Reject,
+    workspaceExclude: List[Vector[String]] = Nil
 )
 
 object RunnerConfig:
@@ -36,11 +38,12 @@ object RunnerConfig:
     val d = default
     for
       o <- obj(json, "Konfiguration")
-      _ <- only(o, "Konfiguration", "model", "limits", "nestingLimit", "planRounds", "bestOfN", "explainDenials", "scripts", "programs", "sandbox", "scriptCheck", "unattended")
+      _ <- only(o, "Konfiguration", "model", "limits", "nestingLimit", "planRounds", "bestOfN", "explainDenials", "scripts", "programs", "sandbox", "scriptCheck", "unattended", "workspaceExclude")
       scriptCheck <- o("scriptCheck").fold(d.scriptCheck.asRight[String])(j =>
         j.asString.flatMap(ScriptCheck.Mode.parse).toRight("scriptCheck: erwartet \"reject\" oder \"warn\"")
       )
-      m <-o("model").fold(d.model.asRight[String])(modelConfig(_, d.model))
+      exclude <- o("workspaceExclude").fold(List.empty[Vector[String]].asRight[String])(excludeList)
+      m <- o("model").fold(d.model.asRight[String])(modelConfig(_, d.model))
       e <- o("limits").fold(d.exec.asRight[String])(limits(_, d.exec))
       nesting <- int(o, "nestingLimit", d.check.nestingLimit)
       rounds <- int(o, "planRounds", d.planRounds)
@@ -73,7 +76,8 @@ object RunnerConfig:
       ExplainConfig(denials, Some(sandbox)),
       rounds,
       bestOf,
-      scriptCheck
+      scriptCheck,
+      exclude
     )
 
   /** Sandbox (D#88): false schaltet sie bewusst ab; sonst {"programs": {"aws": {"net": true, "mounts": [{"path":
@@ -157,6 +161,17 @@ object RunnerConfig:
   /** Skripte als "./pfad": sie laufen ohne Argumente (ArgPolicy.script) und führen Workspace-Code aus (D#12). Als
     * {"path": "./pfad", "positional": "Paths"} nehmen sie Pfade, geprüft wie bei ReadFile, nie Flags (D#100).
     */
+  /** workspaceExclude (D#115): Liste relativer Pfade; RelPath schließt .., .git und absolute Pfade aus. Muster gibt es
+    * nicht: ein Eintrag nennt eine Datei oder ein Verzeichnis mit allem darunter.
+    */
+  private def excludeList(json: Json): Either[String, List[Vector[String]]] =
+    json.asArray.toRight("workspaceExclude: erwartet eine Liste von Pfaden").flatMap(_.toList.traverse { j =>
+      j.asString.toRight(s"workspaceExclude: „${j.noSpaces}“ ist kein Text").flatMap(s =>
+        if s.exists("*?[".contains(_)) then Left(s"workspaceExclude: „$s“: Muster gibt es nicht, nur Pfade")
+        else RelPath.parse(s).filterOrElse(_.nonEmpty, "Pfad ist leer").leftMap(e => s"workspaceExclude: „$s“: $e")
+      )
+    })
+
   private def scriptList(json: Json): Either[String, List[ArgPolicy]] =
     // auch in Unterverzeichnissen (D#72); RelPath schließt .., .git und absolute Pfade aus
     def scriptPath(j: Json): Either[String, String] =

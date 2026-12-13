@@ -224,6 +224,40 @@ class RunnerSuite extends munit.FunSuite:
     Files.move(dir.resolve("b.txt"), dir.resolve("c.txt"))
     assertNotEquals(TreeHash.collect(dir).unsafeRunSync(), first)
 
+  test("Tree-Hash mit workspaceExclude: ausgeschlossene Pfade werden nicht gelesen und zählen nicht (D#115)"):
+    import cats.effect.unsafe.implicits.global
+    import java.nio.file.Files
+    val dir = Files.createTempDirectory("ase-tree-aus")
+    Files.createDirectories(dir.resolve("src"))
+    Files.writeString(dir.resolve("src/A.scala"), "a")
+    val ohne = TreeHash.collect(dir).unsafeRunSync()
+    val ex = List(Vector("ernte"), Vector("laeufe", "alt"))
+    // ohne Datei unter einem ausgeschlossenen Pfad derselbe Hash wie ohne Ausschluss
+    assertEquals(TreeHash.collect(dir, ex).unsafeRunSync(), ohne)
+    Files.createDirectories(dir.resolve("ernte/49er"))
+    Files.writeString(dir.resolve("ernte/49er/feld.dat"), "groß")
+    Files.createDirectories(dir.resolve("laeufe/alt"))
+    Files.writeString(dir.resolve("laeufe/alt/log"), "x")
+    Files.writeString(dir.resolve("ernte.txt"), "kein Verzeichnis darunter")
+    // ein Socket lässt sich nicht als Datei lesen, auch nicht als root: öffnete collect ihn, schlüge es fehl
+    val sock = java.nio.channels.ServerSocketChannel.open(java.net.StandardProtocolFamily.UNIX)
+    sock.bind(java.net.UnixDomainSocketAddress.of(dir.resolve("ernte/49er/sock")))
+    intercept[Exception](TreeHash.collect(dir).unsafeRunSync())
+    val mit = TreeHash.collect(dir, ex).unsafeRunSync()
+    assertEquals(mit, TreeHash.of(List("src/A.scala" -> Canonical.sha256Hex("a"), "ernte.txt" -> Canonical.sha256Hex("kein Verzeichnis darunter"))))
+    Files.writeString(dir.resolve("laeufe/neu.txt"), "n")
+    assertNotEquals(TreeHash.collect(dir, ex).unsafeRunSync(), mit)
+    assert(TreeHash.outside(Vector("ernte", "49er", "feld.dat"), ex))
+    assert(!TreeHash.outside(Vector("ernte.txt"), ex))
+    assert(!TreeHash.outside(Vector("laeufe", "neu.txt"), ex))
+    assert(TreeHash.outside(Vector("a", ".git", "HEAD"), Nil))
+    sock.close()
+
+  test("Konfiguration: workspaceExclude nimmt relative Pfade, keine Muster, kein .., kein .git (D#115)"):
+    assertEquals(RunnerConfig.parse("""{"workspaceExclude":["cfd_ernte","cfd_diagnose_laeufe/"]}""").map(_.workspaceExclude), Right(List(Vector("cfd_ernte"), Vector("cfd_diagnose_laeufe"))))
+    for bad <- List("""["*.dat"]""", """["../x"]""", """["/abs"]""", """[".git"]""", """[""]""", """"cfd_ernte"""", """[1]""") do
+      assert(RunnerConfig.parse(s"""{"workspaceExclude":$bad}""").isLeft, bad)
+
   test("Konfiguration: Standards, Überschreiben, unbekannte Felder und ungültiger Effort abgelehnt"):
     assertEquals(RunnerConfig.parse("{}"), Right(RunnerConfig.default))
     val c = RunnerConfig.parse("""{"model":{"effort":"xhigh"},"limits":{"maxModelCalls":7,"shellTimeoutSeconds":5},"nestingLimit":4,"planRounds":2}""")
