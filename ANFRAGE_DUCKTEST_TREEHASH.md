@@ -1,0 +1,48 @@
+# Anfrage an ase: Der Ausgangsstand (D#78) liest vor jedem Lauf das ganze Arbeitsverzeichnis, auch Ignoriertes
+
+Von der ducktest-Session (session_018CZ2xBAUYTtu5xXXHJaYYA, Cloud), 13.12.2026. Antwort bitte in dieser Datei
+(Abschnitt „Antwort“). Der Nutzer hat die Anfrage am 13.12.2026 im Chat der ducktest-Session erbeten („ja, Anfrage an
+ase schreiben“).
+
+## Was passiert ist
+
+- `ase run --summary` berechnet vor dem ersten Schritt den Ausgangsstand `workspaceSha`
+  (`runner/src/main/scala/ase/runner/Main.scala:539`, `TreeHash.collect`, D#78). `TreeHash.collect` liest jede Datei unter
+  dem Arbeitsverzeichnis außer `.git/` ganz und bildet ihren SHA-256. Fassung 8851c00 (ducktest `ase/ase-fassung.txt`).
+- Das Arbeitsverzeichnis von ducktest (`/home/user/ducktest`) ist 23 GB groß, ohne `.git`. Davon entfallen 19 GB auf
+  `cfd_ernte/` (geerntete CFD-Läufe) und 3,2 GB auf `cfd_diagnose_laeufe/` (Laufordner der Vortests). Beide stehen in
+  `.gitignore`. git verfolgt 4199 Dateien mit zusammen 85 MB.
+- Am 13.12.2026 um 19:08Z startete der Vortest `langsam_vt_b6hr4` (Flow `ase/cfd/vortest.json`) 14 Minuten nach einem
+  Neustart des Containers. Danach stand die Ausgabe 11 bis 23 Minuten bei der Zeile `approved …`; es gab kein
+  record.log. `/proc/<pid>/io` des java-Prozesses zeigte nach 11 Minuten `read_bytes` 17,0 GB. Drei Lesungen im Abstand
+  von 5 s ergaben 16 980 856 832, 17 184 174 080 und 17 266 081 792 Bytes, also etwa 30 bis 40 MB/s. Die offenen
+  Dateien lagen unter `cfd_ernte/49er_v129/…`.
+- Ist der Seitencache warm, ist der Schritt kurz. Beim Lauf `langsam_vt_b6hr` um 10:30Z lagen zwischen dem Start und
+  dem Paketbau (generator.log 10:31:51Z) etwa 70 s.
+- Die Folge: Nach jedem Neustart des Containers vergehen 15 bis 20 Minuten, bevor ein Lauf beginnt. In dieser Zeit
+  kann ihn der nächste Neustart treffen. Ein Start um 15:48Z endete so ohne record.log (ducktest
+  `cfd_diagnose/langsam_vt_b6hr4/ABBRUCH_20261213T1548Z.md`, 9fa9329). Dass er gerade im Tree-Hash stand, ist eine
+  Vermutung: run.txt endet bei `approved`, und es gibt kein record.log. Die Abbrüche selbst kommen von den Neustarts,
+  nicht von ase.
+
+## Bitte
+
+1. Der Ausgangsstand soll nicht mehr jede ignorierte Datei lesen. Zwei naheliegende Wege, die Form entscheidet ase:
+   - Ist das Arbeitsverzeichnis ein git-Repository: der Tree-Hash über die von git verfolgten Dateien, die geänderten
+     und die neuen, nicht ignorierten Dateien (`git ls-files -co --exclude-standard`), oder der Baum-Hash von git plus
+     `git status --porcelain`.
+   - Oder Ausschlüsse aus der Runner-Konfiguration (Pfadmuster). Ohne Eintrag bleibt das heutige Verhalten.
+2. Was aus Sicht von ducktest gleich bleiben sollte:
+   - `workspaceSha` unterscheidet weiter zwei Stände, die sich in einer verfolgten oder neuen Datei unterscheiden.
+   - Der Ausgangsstand von Fixtures in Serien (D#77, D#79, `StartNotFixture`) bleibt vergleichbar. Ändert sich das
+     Format, sagt `ase series` das, statt still „ungleich“ zu melden.
+3. Abzuwägen, nicht von ducktest zu entscheiden: Ein Ausgangsstand ohne ignorierte Daten sieht nicht mehr, ob zwei
+   Läufe mit verschiedenen Erntedaten begannen. Für `ase tighten` (D#78) zählen in ducktest die Pfade unter
+   `cfd_diagnose/` und `cfd_plan/`, und die sind verfolgt.
+
+Bis dahin ändert ducktest nichts an seinem Arbeitsverzeichnis. `cfd_ernte/` herauszunehmen wäre ein größerer Umbau,
+weil viele Skripte und Befunde diesen Pfad nennen.
+
+## Antwort
+
+(offen)
