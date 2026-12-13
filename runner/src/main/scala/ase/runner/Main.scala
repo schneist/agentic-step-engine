@@ -368,6 +368,7 @@ object Main extends IOApp:
             (config, _) <- loadConfig(cmd.config)
             envelope <- loadEnvelope(dir.resolve("envelope.json"))
             source <- read(sourcePath)
+            _ <- orFail(seriesExclude(config))
           yield (config, Canonical.sha256Hex(source), Canonical.sha256Hex(Canonical.print(Codec.envelope(envelope))))
       checkSha <- fileSha(dir.resolve("check.sh"))
       fixtureSha <- fixtureSha(fixture)
@@ -402,6 +403,18 @@ object Main extends IOApp:
     * Konfiguration, envelopeSha über die Hüllen der Stufen. Modell, Effort und System-Prompt kommen aus den
     * Konfigurationen der Stufen; sind sie verschieden, ist die Folge keine Serie mit einem Modell (Fehler).
     */
+  /** Eine Serie vergleicht den Ausgangsstand jedes Laufs mit dem Tree-Hash des Fixtures (D#77); mit Ausschlüssen
+    * (workspaceExclude, D#115) wären beide nicht mehr dasselbe Maß. Deshalb lehnt `ase series begin` eine solche
+    * Konfiguration ab, statt später still „anderer Ausgangsstand“ zu melden.
+    */
+  private def seriesExclude(config: RunnerConfig): Either[String, Unit] =
+    Either.cond(
+      config.workspaceExclude.isEmpty,
+      (),
+      s"workspaceExclude (${config.workspaceExclude.map(_.mkString("/")).mkString(", ")}) gilt nur für ase run, nicht für Serien: " +
+        "der Ausgangsstand der Läufe wäre mit dem Tree-Hash des Fixtures nicht vergleichbar (D#115)"
+    )
+
   private def folgeKey(path: Path): IO[(RunnerConfig, String, String)] =
     val file = path.toAbsolutePath.normalize
     val dir = Option(file.getParent).getOrElse(Path.of("").toAbsolutePath)
@@ -416,6 +429,7 @@ object Main extends IOApp:
           envelope <- loadEnvelope(dir.resolve(s.envelope).normalize)
         yield (s.name, cfg, cfgSha, Canonical.sha256Hex(flow), envelope)
       }
+      _ <- stages.traverse_((n, c, _, _, _) => orFail(seriesExclude(c).leftMap(e => s"Stufe $n: $e")))
       models = stages.map((_, c, _, _, _) => (c.model.provider.toString, c.model.model, c.model.effort, Provenance.promptSha(c.check))).distinct
       _ <- orFail(Either.cond(models.size == 1, (), s"Folge: Stufen mit verschiedenem Modell, Effort oder System-Prompt (${stages.map(_._1).mkString(", ")}); als Serie nicht messbar"))
       envelopes = Json.arr(stages.map((n, _, _, _, e) => Json.obj("name" -> Json.fromString(n), "envelope" -> Codec.envelope(e)))*)
@@ -489,7 +503,7 @@ object Main extends IOApp:
     * Links nicht verfolgt.
     */
   private def fixtureSha(dir: Path): IO[String] =
-    IO.blocking(Files.isDirectory(dir)).ifM(IO.blocking(dir.toRealPath()).flatMap(TreeHash.collect), IO.raiseError(Failure(s"$dir: kein Verzeichnis")))
+    IO.blocking(Files.isDirectory(dir)).ifM(IO.blocking(dir.toRealPath()).flatMap(TreeHash.collect(_)), IO.raiseError(Failure(s"$dir: kein Verzeichnis")))
 
   private def fileSha(p: Path): IO[String] =
     IO.blocking(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(p)).map(b => f"${b & 0xff}%02x").mkString)
@@ -541,7 +555,7 @@ object Main extends IOApp:
       file <- orFail(PlanFile.parse(text, config.check.nestingLimit))
       checked <- recheck(file, root, config, sha, cmd.workspace)
       // vor der Freigabe: Gehört die Antwort zu diesem Plan, dieser Frage und diesem Stand des Arbeitsverzeichnisses (D#114)?
-      resuming <- cmd.answer.traverse(resumable(cmd, checked, _))
+      resuming <- cmd.answer.traverse(resumable(cmd, checked, config, _))
       terminal <- IO.blocking(Terminal.stdin)
       // ohne Menschen (--no-ask, oder keine Eingabe vom Terminal) keine Wirkung nach außen ohne Ask davor (D#103)
       open = if cmd.noAsk || !terminal then Effects.unguarded(checked.term, config.check) else Nil
@@ -561,7 +575,7 @@ object Main extends IOApp:
     * Aufzeichnung nicht an einer Frage endet, zu einem anderen Plan gehört oder das Arbeitsverzeichnis sich seit der
     * Frage geändert hat. Die volle Prüfung gegen den freigegebenen Term (Replay) folgt nach der Freigabe.
     */
-  private def resumable(cmd: Command.Run, checked: CheckedTerm, answer: String): IO[Resuming] =
+  private def resumable(cmd: Command.Run, checked: CheckedTerm, config: RunnerConfig, answer: String): IO[Resuming] =
     for
       record <- orFail(cmd.record.toRight("--answer braucht --record"))
       recorded <- read(record).flatMap(t => orFail(RecordLog.parse(t).leftMap(e => s"$record: ${e.message}")))
@@ -576,7 +590,7 @@ object Main extends IOApp:
         case false => IO.raiseError(Failure(refuse(s"die Stand-Datei $standFile fehlt; ohne sie ist nicht prüfbar, ob das Arbeitsverzeichnis noch der Stand der Frage ist")))
         case true  => read(standFile).flatMap(t => orFail(Stand.parse(t).leftMap(e => refuse(s"$standFile: $e"))))
       }
-      tree <- TreeHash.collect(cmd.workspace)
+      tree <- TreeHash.collect(cmd.workspace, config.workspaceExclude)
       _ <- orFail(Stand.check(stand, checked.termHash, pending, tree).leftMap(refuse))
       _ <- IO.println(
         s"\nFortsetzung (D#114): Der Lauf in $record endete am ${stand.time} an Schritt ${pending.at.show} mit der Frage „${pending.question}“.\n" +
@@ -791,7 +805,7 @@ object Main extends IOApp:
         yield (r, at, kept)
       }
       // Ausgangsstand für ase tighten (D#78); nur mit --summary, und ein Fehler beim Lesen lässt das Feld weg
-      start <- cmd.summary.flatTraverse(_ => TreeHash.collect(cmd.workspace).attempt.map(_.toOption))
+      start <- cmd.summary.flatTraverse(_ => TreeHash.collect(cmd.workspace, config.workspaceExclude).attempt.map(_.toOption))
       started <- IO.monotonic
       result <- resumed match
         case None => Execute.local[IO](approved, cmd.workspace, model, ask, config.exec, Some(record)).flatMap(e => orFail(e.leftMap(_.message)))
@@ -812,7 +826,7 @@ object Main extends IOApp:
       // summary.json, die im Arbeitsverzeichnis liegen darf und sonst den Tree-Hash änderte
       _ <- result.events.takeRight(2) match
         case Vector(Event.Asked(askedAt, q, None), Event.End(Outcome.Ask(_), _)) =>
-          (TreeHash.collect(cmd.workspace), IO.realTimeInstant.map(_.truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString)).flatMapN { (tree, now) =>
+          (TreeHash.collect(cmd.workspace, config.workspaceExclude), IO.realTimeInstant.map(_.truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString)).flatMapN { (tree, now) =>
             IO.blocking(Files.writeString(Stand.path(record), Stand(approved.termHash.hex, askedAt.show, q, tree, now).json.spaces2 + "\n", UTF_8)).void
           }
         case _ => IO.unit
