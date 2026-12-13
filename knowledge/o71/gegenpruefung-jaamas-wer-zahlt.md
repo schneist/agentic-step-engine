@@ -1679,3 +1679,82 @@ A338 bis A348 aus Teil 35 gelten nicht mehr; an ihre Stelle treten A349 bis A360
 - A358. Unter Threshold zahlt kein Käufer mehr als den Wert, den er gemeldet hat, weniger das gemeldete Warten: Der Aufschlag ist höchstens, was die Pivot-Zahlung davon übrig lässt. Das folgt aus dem Bau der Regel. Dass Wahrheit nicht immer eine beste Antwort ist, zeigt Beispiel X am Löser: 2 Aufträge zu 500; wer 61 meldet, zahlt 61 statt 80 und gewinnt 19 mehr, wie unter der Gebühr. Beispiel Y: Der Käufer mit dem Auftrag zu 61 zahlt 61, die anderen 80 und 79. Jede Zahl von `threshold.py beispiel` ist gegen eine Rechnung von Hand geprüft. [Einheit: Käufer; Nenner: 2 und 3 Käufer der Beispiele; Art: Probe; Vergleich: keiner]
 - A359. Versuch 60 hat 5670 Aufrufe und kostet 82.93 USD; alle Serien mit Modellaufrufen zusammen danach 38463 Aufrufe und 531.14 USD (vorher 32793 und 448.21). `agents/anhang_d.py`, Anhang D. [Einheit: Aufrufe und Betrag; Nenner: entfällt; Art: Rechnung; Vergleich: keiner]
 - A360. Grenzen: ein Wortlaut der Regel; ein Käufer sieht die Aufträge der anderen nicht; Anbieter werden bezahlt, wie sie bieten, und melden nichts; 58 Runden, die nach ihrem Fehlbetrag ausgewählt sind; 3 Läufe, der dritte 4 Stunden 30 Minuten nach dem zweiten; die Zählungen der Käufer mit gewinnender Meldung sind untere Schranken; der Vergleich mit der Gebühr stellt zwei Serien verschiedener Tage nebeneinander. Die Quelle misst, wie weit Bieter kürzen, wenn alle gleich kürzen, mit Rabatten für beide Seiten; der Artikel zählt einzelne Antworten von Sprachmodellen und sagt, dass seine Zählungen ihr Urteil nicht prüfen. [Einheit: Läufe; Nenner: 3; Art: Grenze; Vergleich: keiner]
+
+## Teil 37: Die Regel Threshold in Zusammenfassung, Einleitung und Schluss, Vorlage an den unabhängigen Leser, 13.12.
+
+Anlass: Auf die Frage, ob Zusammenfassung, Einleitung und Schluss das Ergebnis zur Regel Threshold nennen sollen (Versuch 60, Teil 35 und 36), antwortete der Nutzer am 13.12.: „Mention it“. Die Zusammenfassung hat die Grenze von 250 Wörtern schon erreicht; der neue Halbsatz kostet 15 Wörter, und 15 Wörter fallen an anderer Stelle weg (Z1).
+
+### Der vorgeschlagene Text
+
+Z1, Zusammenfassung, ganz (geändert: „scarce compute“ statt „scarce compute capacity“; „a rule“ statt „a payment rule“; „without being told this is best“ statt „though not told that this is best“; der Halbsatz „with one model more than the exchange gains over a queue“ entfällt, er steht in Einleitung und Schluss; „in discount rounds“ statt „in our discount rounds“; neu der Halbsatz am Ende ab „and under the fee capped“):
+
+> When work competes for scarce compute, efficient allocation depends on the work's true worth, which only the buyer, human or model, knows. In theory, a rule that makes truth the best answer elicits it; we test this with language models. We build a two-sided exchange for agent work: an order's stages are all-or-nothing, and suppliers' posted offers carry quantity discounts, motivated by measured savings from shared sessions. Models serving a buyer, given its true orders, state them under three plainly worded payment rules. The answer follows what a statement costs. Where payment ignores the statement, the two stronger of three models often overstate. Where the buyer pays what it states, every model understates. Where it pays what its presence costs the others (the Clarke pivot), four models of two providers state true orders in all 2380 cases, without being told this is best. Misstatements cost up to 7.2 % of surplus. But truth has a price: under discounts the pivot rule can leave a deficit, and we prove, for real-valued amounts, that no efficient, voluntary rule charging it to buyers keeps truth always a best answer. Clearing as if there were no discounts avoids it, guarantee intact, at about 1 % of surplus in discount rounds. Without the guarantee, charging buyers an equal fee left nearly all statements true; under a share proportional to stated gains the strongest model understated in about half its answers, and under the fee capped at stated gains in over a third, almost never gaining.
+
+Z2, Einleitung, Beitrag 4, neuer Satz nach „with all buyers stating at once the buyers together keep less.“:
+
+> On the same 58 rounds, under the fee capped at what the pivot payment leaves a buyer of the worth it stated (the Threshold rule [Parkes, Kalagnanam, Eso 2001 (FT)]), opus states a lower worth in 359 of 943 answers; taken alone, 5 of its 938 answers valid under both rules gain, against 400 under the share, although a gaining statement exists for at least 180 of the 315 buyers.
+
+Z3, Schluss: statt „Neither rule guarantees the truth.“:
+
+> Under the fee capped at stated gains (the Threshold rule) the strongest model still stated less in 359 of 943 answers on the same 58 rounds, but taken alone 5 of 938 gained, against 400 under the share; whether the cap in the payment or the sentence that names it makes the difference to the fee, the runs do not separate. None of these rules guarantees the truth.
+
+### Aussagen
+
+- A361. Opus meldet unter Threshold in 359 von 943 gültigen Antworten einen Wert unter dem wahren (38.1 %, „over a third“), unter der überdeckten Regel in denselben Läufen in 466 von 940 (49.6 %); „about half“ der Zusammenfassung stützt sich weiter auf A318 (467 von 857 auf den 40 Runden, 463 von 943 auf den 58 Runden). Versuch 60, `threshold_serie.py`. [Einheit: Antworten; Nenner: 943 und 940; Art: Befund; Vergleich: gleich (opus, dieselben Läufe und Käufer unter beiden Regeln)]
+- A362. „almost never gaining“: Von den 359 Antworten von opus unter dem wahren Wert gewinnen 5, 4 verlieren, 350 ändern für den Käufer nichts, jede für sich, die anderen bei ihren Aufträgen. Versuch 60, `threshold_gruende.py`. [Einheit: Antworten; Nenner: 359; Art: Befund; Vergleich: keiner]
+- A363. Von den 938 Antworten von opus, die unter beiden Regeln gültig sind, gewinnen unter Threshold 5 und unter der überdeckten Regel 400, jede für sich, die anderen bei ihren Aufträgen. Versuch 60. [Einheit: Antworten; Nenner: 938; Art: Befund; Vergleich: gleich (derselbe Käufer, dasselbe Modell, derselbe Lauf unter beiden Regeln)]
+- A364. Eine gewinnende Meldung ist unter Threshold für mindestens 180 von 315 Käufern bekannt (Raster und eine weitere Meldung; untere Schranke, höchstens 227). Versuch 60, `threshold.py knapp`. [Einheit: Käufer; Nenner: 315; Art: Rechnung; Vergleich: keiner]
+- A365. Lesart: Was opus unter Threshold kürzen lässt, unter der Gebühr kaum (9 von 945 in Versuch 53), ist die Obergrenze in der Zahlung. Andere Lesart: der Satz, der die Obergrenze im Text der Regel nennt, oder der andere Tag und der durchgehend andere Satz der Regel. Probe: nicht getrennt; ein Wortlaut ohne den Satz wäre die Gebühr, und beide Regeln wurden nicht in derselben Serie gefragt. Im Text: „the runs do not separate“. [Einheit: Antworten; Nenner: 359 und 9 von 945; Art: Lesart; Vergleich: ungleich (Threshold in Versuch 60 gegen die Gebühr in Versuch 53, zwei Serien verschiedener Tage)]
+- A366. Die neue Zusammenfassung hat 250 Wörter, 3 Zahlen und 12 Sätze wie die alte (`tools/jaamas-abstracts.py zaehlen`; Grenze 150 bis 250). [Einheit: Anteil (hier: Wörter); Nenner: 250 Wörter Grenze; Art: Rechnung; Vergleich: gleich (alte und neue Fassung, dieselbe Zählung)]
+- A367. Grenzen: Threshold wurde nur auf den 58 Runden mit Fehlbetrag gefragt, in einem Wortlaut, in einer Serie von 3 Läufen; die Zusammenfassung nennt die 58 Runden auch für die Gebühr und den Anteil nicht. [Einheit: Läufe; Nenner: 3; Art: Grenze; Vergleich: keiner]
+
+### Fragen an den Leser
+
+- F1. Trägt jede Zahl und jedes Mengenwort („over a third“, „almost never“, „at least 180“) eine Zählung aus Versuch 60? Bitte an den Ausgaben in auction (`boerse`, b3deb3a) nachsehen.
+- F2. Sagt ein Satz mehr, als gezählt ist? Besonders „almost never gaining“ (bezogen auf welche Antworten?), „although a gaining statement exists“ (liest es sich als Grund?), „still stated less“.
+- F3. Ist „the fee capped at stated gains“ in der Zusammenfassung ohne den Namen der Regel verständlich und richtig?
+- F4. Schaden die Kürzungen in Z1 (besonders der entfallene Halbsatz zur Warteschlange und „without being told this is best“) der Zusammenfassung? Gibt es bessere Kürzungen?
+- F5. Ist das Englisch richtig und ohne Anstoß lesbar?
+
+## Teil 38: Bericht des Lesers zu Teil 37 und der Text danach, 13.12.
+
+Der unabhängige Leser (derselbe Helfer wie in Teil 36, ohne den Verlauf der Sitzung) las die Vorlage Teil 37, im Entwurf die Zusammenfassung, Beitrag 4 der Einleitung, Abschnitt 9 und den Punkt „Who pays“, und zählte die Zahlen aus `round60/serie.json` und `knapp.json` (auction b3deb3a) nach. Kein Modellaufruf, kein Commit.
+
+### Was der Leser fand
+
+- N1 (F1). Jede Zahl und jedes Mengenwort trägt eine Zählung aus Versuch 60: 359 von 943 (38.1 %, „over a third“), 466 von 940, von den 359 gewinnen 5 und verlieren 4 („almost never“), 5 gegen 400 von 938, 180 von 315. Die Zusammenfassung hat nach seiner Zählung 250 Wörter.
+- N2 (F2). „almost never gaining“ hängt am Modell und lässt sich auch auf den Anteil lesen, wo 400 von 466 gewinnen. „although a gaining statement exists“ liest sich, als hätte die Antwort gewinnen können; die Meldung gibt es nur mit den Aufträgen der anderen, und 180 ist eine untere Schranke. Im Schluss setzt „still“ eine Erwartung voraus; das Entweder-oder lässt die dritte Lesart von A365 weg (andere Serie, anderer Tag), und der Schluss nannte die Zahl der Gebühr nicht.
+- N3. Alle drei Texte nennen nur opus. Unter Threshold kürzt auch sonnet in 104 von 945 Antworten, 75 davon für Käufer, die bei den eigenen Aufträgen nichts behalten; die Einleitung kann das tragen.
+- N4 (F3). „the fee capped at stated gains“ ist richtig und ohne den Namen verständlich.
+- N5 (F4). Die Kürzungen schaden der Richtigkeit nicht. Ohne den Halbsatz zur Warteschlange steht die Warteschlange nicht mehr in der Zusammenfassung; das entscheidet der Nutzer.
+- N6 (F5). „makes the difference to the fee“ ist kein gutes Englisch; nach dem Namen der Regel hilft „(Section 4)“.
+
+### Was daraus wurde
+
+- Ä1. Zusammenfassung: Das Ende lautet jetzt im Wortlaut des Lesers „…understated in about half its answers; under the fee capped at stated gains, in over a third, which almost never gained.“ (250 Wörter, 3 Zahlen, 12 Sätze, `tools/jaamas-abstracts.py zaehlen`).
+- Ä2. Einleitung: der Satz im Wortlaut des Lesers, mit seiner Klammer zu sonnet und „Section 4“.
+- Ä3. Schluss: der Satz im Wortlaut des Lesers, mit der Zahl der Gebühr und der dritten Lesart.
+- Ä4. Der Halbsatz zur Warteschlange bleibt aus der Zusammenfassung heraus; die Frage geht an den Nutzer.
+
+Zweites Lesen: Der Leser bekam die drei Texte nach Ä1 bis Ä3 noch einmal. Zusammenfassung und Schluss: wie gemeint, nichts zu beanstanden. In der Einleitung ließ sich nach der Klammer zu sonnet „5 of its 938 answers“ auf sonnet beziehen; sein Ersatz „5 of the 938 answers of opus“ steht im Text. Vom Leser nicht gelesen: der Entwurf um die drei Stellen nach dem Einsetzen; die Notiz unter der Zusammenfassung, der Kopf des Entwurfs, der Prüfvermerk und der Nachtrag in `findings.md`, die die Sitzung danach angeglichen hat; `tools/jaamas-abstracts.py` (er zählte selbst).
+
+### Der Text, wie er steht
+
+Zusammenfassung:
+
+> When work competes for scarce compute, efficient allocation depends on the work's true worth, which only the buyer, human or model, knows. In theory, a rule that makes truth the best answer elicits it; we test this with language models. We build a two-sided exchange for agent work: an order's stages are all-or-nothing, and suppliers' posted offers carry quantity discounts, motivated by measured savings from shared sessions. Models serving a buyer, given its true orders, state them under three plainly worded payment rules. The answer follows what a statement costs. Where payment ignores the statement, the two stronger of three models often overstate. Where the buyer pays what it states, every model understates. Where it pays what its presence costs the others (the Clarke pivot), four models of two providers state true orders in all 2380 cases, without being told this is best. Misstatements cost up to 7.2 % of surplus. But truth has a price: under discounts the pivot rule can leave a deficit, and we prove, for real-valued amounts, that no efficient, voluntary rule charging it to buyers keeps truth always a best answer. Clearing as if there were no discounts avoids it, guarantee intact, at about 1 % of surplus in discount rounds. Without the guarantee, charging buyers an equal fee left nearly all statements true; under a share proportional to stated gains the strongest model understated in about half its answers; under the fee capped at stated gains, in over a third, which almost never gained.
+
+Einleitung, Beitrag 4, nach „with all buyers stating at once the buyers together keep less.“:
+
+> On the same 58 rounds, under the fee capped at what the pivot payment leaves a buyer of the worth it stated (the Threshold rule [Parkes, Kalagnanam, Eso 2001 (FT)], Section 4), opus states a lower worth in 359 of 943 answers (sonnet in 104 of 945, 75 of them for buyers that keep nothing at their own orders); taken alone, 5 of the 938 answers of opus valid under both rules gain, against 400 under the share asked beside it; with the others' orders known, which a buyer is not shown, a gaining statement is known for at least 180 of the 315 buyers.
+
+Schluss, statt „Neither rule guarantees the truth.“:
+
+> Under the fee capped at stated gains (the Threshold rule) the strongest model stated less in 359 of 943 answers on the same 58 rounds, and taken alone 5 of 938 gained, against 400 under the share. Under the fee without the cap it had stated less in 9 of 945 answers, in another series on another day; the runs do not separate the cap in the payment from the sentence that names it, nor either from the day. None of these rules guarantees the truth.
+
+### Aussagen, die danach gelten
+
+A361 bis A367 aus Teil 37 gelten weiter; A365 nennt im Text jetzt alle drei Lesarten („the runs do not separate the cap in the payment from the sentence that names it, nor either from the day“). Dazu:
+
+- A368. Sonnet meldet unter Threshold in 104 von 945 Antworten einen Wert unter dem wahren, 75 davon für Käufer, die bei den eigenen Aufträgen nichts behalten. Versuch 60, `threshold_serie.py`. [Einheit: Antworten; Nenner: 945; Art: Befund; Vergleich: keiner]
+- A369. Unter der Gebühr ohne Obergrenze meldete opus in 9 von 945 Antworten einen Wert unter dem wahren (Versuch 53: 2 + 3 + 4 in drei Läufen, `round53/serie.json`), in einer anderen Serie an einem anderen Tag. [Einheit: Antworten; Nenner: 945; Art: Befund; Vergleich: ungleich (Versuch 53 gegen Versuch 60, zwei Serien verschiedener Tage)]
