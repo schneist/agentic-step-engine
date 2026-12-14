@@ -389,7 +389,8 @@ object Main extends IOApp:
         m.model,
         m.effort,
         // der System-Prompt hängt nur von der Prüfkonfiguration ab (D#86)
-        Some(Provenance.promptSha(config.check))
+        Some(Provenance.promptSha(config.check)),
+        Option.when(m.sharedSession)("shared")
       )
       // git status --porcelain: zwei Zeichen Status, ein Leerzeichen, dann der Pfad
       dirty = status.linesIterator.map(_.drop(3).trim).filter(_.nonEmpty).toList

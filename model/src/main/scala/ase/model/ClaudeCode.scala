@@ -16,6 +16,9 @@ import scala.concurrent.duration.*
 final class ClaudeCode[F[_]: Temporal](transport: Transport[F], config: ModelConfig, check: CheckConfig)
     extends CallingAdapter[F](transport, config, check):
   protected def request(nestingLimit: Int, user: String): String = ClaudeCode.request(config, system, nestingLimit, user).noSpaces
+  override protected def fillRequest(nestingLimit: Int, user: String): String =
+    val base = ClaudeCode.request(config, system, nestingLimit, user)
+    (if config.sharedSession then base.deepMerge(Json.obj("session" -> Json.True)) else base).noSpaces
   protected def reply(body: String): Either[ModelError, ModelReply] = ClaudeCode.reply(body)
   protected def error(status: Int, body: String): ModelError = ModelError.Status(status, "claude", body.take(500))
 
@@ -63,6 +66,11 @@ object ClaudeCode:
   * Argument; ein zu großes Schema für die Kommandozeile ist Status 413.
   */
 final class ClaudeCodeTransport[F[_]: Sync](executable: String, workDir: Path, timeout: FiniteDuration, env: Map[String, String]) extends Transport[F]:
+  /** Prototyp O#73: die Sitzung, die Fills mit "session": true teilen, sobald ihr erster Aufruf gelang. Eine Instanz
+    * gehört zu einem Lauf; claude findet die Sitzung über ihr Verzeichnis, darum ein festes Verzeichnis je Sitzung.
+    */
+  private val shared = new java.util.concurrent.atomic.AtomicReference[Option[String]](None)
+
   def post(body: String): F[Either[String, HttpReply]] =
     Sync[F].blocking {
       parser.parse(body).toOption.flatMap(_.asObject) match
@@ -70,15 +78,34 @@ final class ClaudeCodeTransport[F[_]: Sync](executable: String, workDir: Path, t
         case Some(o) =>
           def str(k: String): String = o(k).flatMap(_.asString).getOrElse("")
           val schema = o("schema").getOrElse(Json.obj()).noSpaces
-          val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema)
-          CliProcess.run("claude", command, Map("system.txt" -> str("system")), str("prompt"), workDir, timeout, env)
+          val files = Map("system.txt" -> str("system"))
+          if !o("session").flatMap(_.asBoolean).getOrElse(false) then
+            val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema)
+            CliProcess.run("claude", command, files, str("prompt"), workDir, timeout, env)
+          else
+            val (id, session) = shared.get() match
+              case Some(id) => (id, ClaudeCodeTransport.Session.Resume(id))
+              case None =>
+                val id = java.util.UUID.randomUUID().toString
+                (id, ClaudeCodeTransport.Session.Start(id))
+            val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema, Some(session))
+            val reply = CliProcess.run("claude", command, files, str("prompt"), workDir, timeout, env, keep = Some(workDir.resolve(s"sitzung-$id")))
+            if reply.exists(_.status == 200) then shared.set(Some(id))
+            reply
     }
 
 object ClaudeCodeTransport:
   /** Keine Werkzeuge, keine MCP-Server, keine Einstellungen (also keine Hooks und Plugins), keine Sitzung auf der
     * Platte; nur die Antwort im Schema.
     */
-  def args(model: String, effort: String, schema: String): List[String] = List(
+  enum Session:
+    case Start(id: String)
+    case Resume(id: String)
+
+  /** Ohne session wie vor O#73; mit session (Prototyp O#73) bleibt die Sitzung auf der Platte, damit der nächste Fill
+    * sie mit --resume fortsetzt.
+    */
+  def args(model: String, effort: String, schema: String, session: Option[Session] = None): List[String] = List(
     "--print",
     "--output-format",
     "json",
@@ -91,7 +118,11 @@ object ClaudeCodeTransport:
     "--strict-mcp-config",
     "--setting-sources",
     "",
-    "--no-session-persistence",
+  ) ++ (session match
+    case None                   => List("--no-session-persistence")
+    case Some(Session.Start(i))  => List("--session-id", i)
+    case Some(Session.Resume(i)) => List("--resume", i)
+  ) ++ List(
     "--model",
     model,
     "--effort",

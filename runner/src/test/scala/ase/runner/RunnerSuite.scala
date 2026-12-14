@@ -258,6 +258,12 @@ class RunnerSuite extends munit.FunSuite:
     for bad <- List("""["*.dat"]""", """["../x"]""", """["/abs"]""", """[".git"]""", """[""]""", """"cfd_ernte"""", """[1]""") do
       assert(RunnerConfig.parse(s"""{"workspaceExclude":$bad}""").isLeft, bad)
 
+  test("Konfiguration: sharedSession nur mit claudecode, Standard aus (Prototyp O#73)"):
+    assertEquals(RunnerConfig.parse("""{"model":{"provider":"claudecode","sharedSession":true}}""").map(_.model.sharedSession), Right(true))
+    assertEquals(RunnerConfig.parse("""{"model":{"provider":"claudecode"}}""").map(_.model.sharedSession), Right(false))
+    assert(RunnerConfig.parse("""{"model":{"provider":"anthropic","sharedSession":true}}""").left.exists(_.contains("claudecode")))
+    assert(RunnerConfig.parse("""{"model":{"provider":"claudecode","sharedSession":"ja"}}""").isLeft)
+
   test("Konfiguration: Standards, Überschreiben, unbekannte Felder und ungültiger Effort abgelehnt"):
     assertEquals(RunnerConfig.parse("{}"), Right(RunnerConfig.default))
     val c = RunnerConfig.parse("""{"model":{"effort":"xhigh"},"limits":{"maxModelCalls":7,"shellTimeoutSeconds":5},"nestingLimit":4,"planRounds":2}""")

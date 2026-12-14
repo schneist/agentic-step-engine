@@ -93,3 +93,50 @@ class ClaudeCodeSuite extends munit.FunSuite:
     assertEquals(r.map(_.status), Right(200))
     assertEquals(r.map(x => ClaudeCode.reply(x.body)), Right(Right(ModelReply.Answer("""{"term":{"type":"Done","summary":"hallo"}}""", 5L, Some(TokenParts(5, 0, 0, 0))))))
     assertEquals(Files.list(work).count(), 0L)
+
+  test("Argumente mit Sitzung (Prototyp O#73): erst --session-id, dann --resume, nie zugleich --no-session-persistence"):
+    val start = ClaudeCodeTransport.args("m", "high", "{}", Some(ClaudeCodeTransport.Session.Start("abc")))
+    val resume = ClaudeCodeTransport.args("m", "high", "{}", Some(ClaudeCodeTransport.Session.Resume("abc")))
+    assert(start.containsSlice(List("--session-id", "abc")) && !start.contains("--no-session-persistence") && !start.contains("--resume"))
+    assert(resume.containsSlice(List("--resume", "abc")) && !resume.contains("--no-session-persistence") && !resume.contains("--session-id"))
+    assertEquals(start.sliding(2).collectFirst { case List("--tools", v) => v }, Some(""))
+
+  test("Anfrage mit Sitzung: nur Fills tragen session, und nur mit sharedSession"):
+    var bodies = Vector.empty[String]
+    val t: Transport[IO] = b => IO { bodies :+= b; Right(HttpReply(200, None, output("success", false, Some(submission)))) }
+    val env = Envelope(Set(OpKind.ReadFile), ".", 3, 0, Set.empty)
+    val fill = FillRequest("fill-1", "2", 1, "x", env, 2, 5, Vector.empty, Vector.empty)
+    val plan = PlanRequest("plan-1", 1, "aufgabe", root, 5, Vector.empty)
+    def session(b: String) = io.circe.parser.parse(b).toOption.flatMap(_.hcursor.downField("session").as[Boolean].toOption)
+    for (shared, expectFill) <- List(true -> Some(true), false -> None) do
+      bodies = Vector.empty
+      val a = ModelAdapter[IO](t, config.copy(sharedSession = shared), check)
+      runIO(a.plan(plan) >> a.fill(fill))
+      assertEquals(bodies.map(session), Vector(None, expectFill), s"sharedSession=$shared")
+
+  test("Prozess mit Sitzung: zweiter Fill setzt die Sitzung des ersten im selben Verzeichnis fort; ohne Sitzung wie vorher"):
+    assume(Platform.isLinux, s"Fake-Programm als Shell-Skript nur unter Linux, hier ${Platform.current}")
+    // schreibt Argumente und Verzeichnis in ein Protokoll außerhalb des Arbeitsverzeichnisses
+    val log = Files.createTempFile("cc-log", ".txt")
+    val exe = fake(
+      s"""echo "$$(pwd) $$*" >> ${log}
+         |printf '{"type":"result","subtype":"success","is_error":false,"structured_output":{"term":{"type":"Done","summary":"x"}},"usage":{"input_tokens":5}}'
+         |""".stripMargin
+    )
+    val work = Files.createTempDirectory("cc-work")
+    val c = config.copy(endpoint = exe.toString, workDir = work.toString, sharedSession = true)
+    val transport = ClaudeCodeTransport[IO](c)
+    val body = ClaudeCode.request(c, "SYS", 4, "hallo").deepMerge(Json.obj("session" -> Json.True)).noSpaces
+    assertEquals(runIO(transport.post(body)).map(_.status), Right(200))
+    assertEquals(runIO(transport.post(body)).map(_.status), Right(200))
+    assertEquals(runIO(transport.post(ClaudeCode.request(c, "SYS", 4, "hallo").noSpaces)).map(_.status), Right(200))
+    val lines = Files.readAllLines(log).toArray.toList.map(_.toString)
+    assertEquals(lines.size, 3)
+    val id = "--session-id ([0-9a-f-]{36})".r.findFirstMatchIn(lines(0)).map(_.group(1)).getOrElse(fail(lines(0)))
+    assert(lines(1).contains(s"--resume $id") && !lines(1).contains("--session-id"), lines(1))
+    assertEquals(lines(0).takeWhile(_ != ' '), lines(1).takeWhile(_ != ' '))
+    assertEquals(lines(0).takeWhile(_ != ' '), work.resolve(s"sitzung-$id").toString)
+    assert(lines(2).contains("--no-session-persistence") && lines(2).takeWhile(_ != ' ') != lines(0).takeWhile(_ != ' '), lines(2))
+    // das Verzeichnis der Sitzung bleibt, ohne die Dateien der Aufrufe; das des Aufrufs ohne Sitzung geht
+    assertEquals(Files.list(work).toArray.toList.map(_.toString), List(work.resolve(s"sitzung-$id").toString))
+    assertEquals(Files.list(work.resolve(s"sitzung-$id")).count(), 0L)
