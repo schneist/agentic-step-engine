@@ -348,6 +348,14 @@ interpreters:
     verified: 2026-10-27
     decided_by: ["D#16"]
     note: derselbe Kern wie Execute, Ports aus dem Log
+  - id: int.resume
+    type: interpreter
+    status: implemented
+    source: core/src/main/scala/ase/core/Resume.scala#Resume.run
+    verified: 2026-12-07
+    decided_by: ["D#114"]
+    tested_by: [ase.core.ResumeSuite]
+    note: "Fortsetzen nach einer Frage: derselbe Kern wie Execute; Ports aus der Aufzeichnung bis zur offenen Frage, danach die echten; check (rein) nimmt nur Aufzeichnungen an, die an Asked ohne Antwort und End(ask) enden, zum termHash passen und das Replay bestehen; Execute.resumeLocal verbindet mit Dateisystem und Uhr"
   - id: int.engine
     type: interpreter
     status: implemented
@@ -490,6 +498,14 @@ interpreters:
     decided_by: ["D#77", "D#78", "D#79"]
     tested_by: [ase.runner.RunnerSuite, ase.runner.SeriesSuite]
     note: "Tree-Hash eines Verzeichnisses: of rein, collect am Rand; ohne .git/, Links nicht verfolgt; ase run --summary schreibt damit workspaceSha (Ausgangsstand), ase tighten engt Pfade nur bei mindestens zwei verschiedenen ein"
+  - id: runner.stand
+    type: runner
+    status: implemented
+    source: runner/src/main/scala/ase/runner/Stand.scala#Stand.check
+    verified: 2026-12-07
+    decided_by: ["D#114"]
+    tested_by: [ase.runner.ResumeRunSuite]
+    note: "Stand-Datei R.stand.json neben dem Record-Log eines Laufs, der an einer Frage endete (termHash, Schritt, Frage, workspaceSha, Zeit); ase run --answer setzt nur fort, wenn sie zu Plan, Frage und Tree-Hash des Arbeitsverzeichnisses passt; Aufzeichnung bis zur Frage danach unter R.vor-antwort-<n>; summary.json Feld resumed"
   - id: runner.launcher
     type: runner
     status: implemented
@@ -717,6 +733,8 @@ decisions:
   - { id: "D#111", type: decision, status: decided, source: "findings.md#D#111", verified: 2026-11-17, title: "Abbruch im Term: Abort(reason) beendet den Lauf mit aborted; nur in Flows, nicht im Schema fürs Modell, Prompt unverändert (promptSha gleich); Voraussetzung für O#47", tested_by: [ase.core.AbortSuite] }
   - { id: "D#112", type: decision, status: decided, source: "findings.md#D#112", verified: 2026-11-17, title: "Stufenfolge: *.folge.json, jede Stufe mit eigener Hülle, Konfiguration und Tabelle geprüft und ausgeführt; ein Folge-Hash (TermHash.ofFolge), eine Freigabe (Approval.approveFolge); nächste Stufe nur nach done; kein Term, kein M#; Nachtrag: Summe der Folge, ase series begin --folge, series.sh --folge, Leitstand", tested_by: [ase.runner.FolgeSuite] }
   - { id: "D#113", type: decision, status: decided, source: "findings.md#D#113", verified: 2026-12-03, title: "Tokens nach Art: TokenParts an ModelReply, Record-Log Version 5 (parts), Stats.tokenParts, summary.json fillTokens; Agy ohne Aufteilung" }
+  - { id: "D#114", type: decision, status: decided, source: "findings.md#D#114", verified: 2026-12-07, title: "Fortsetzen nach einer Frage: ase run --record R --answer TEXT; Resume (Aufzeichnung bis zur Frage abspielen, dann echte Ports), Stand-Datei R.stand.json mit Tree-Hash, summary.json resumed; nicht für Folgen" }
+  - { id: "D#115", type: decision, status: decided, source: "findings.md#D#115", verified: 2026-12-13, title: "Ausgangsstand ohne ausgeschlossene Pfade: workspaceExclude der Runner-Konfiguration, TreeHash.collect betritt sie nicht; in Serien abgelehnt (Anfrage ducktest TREEHASH)" }
   - { id: "D#79", type: decision, status: decided, source: "findings.md#D#79", verified: 2026-10-30, title: "Umsetzung von D#77: ase series begin/end/show, ase compare, run.json aus series.sh, StartNotFixture und RunsNotAsPlanned", tested_by: [runner.SeriesSuite] }
   - { id: "D#77", type: decision, status: decided, source: "findings.md#D#77", verified: 2026-10-30, title: "Serien als Datensatz mit Schlüssel; Vergleich nur aus Comparison.of", tested_by: [runner.SeriesSuite] }
   - { id: "D#78", type: decision, status: decided, source: "findings.md#D#78", verified: 2026-10-30, title: "tighten engt Pfade nur bei verschiedenen Ausgangsständen ein (workspaceSha)", tested_by: [core.TightenSuite, runner.RunnerSuite] }
@@ -794,6 +812,7 @@ open:
   - { id: "O#66", type: open, status: resolved, issue: 26, source: "findings.md#O#66", verified: 2026-11-16, title: "sbt test in der Cloud-Session: zwei Tests rot; beide Tests falsch (PID aus dem Namensraum der Sandbox, /tmp-Wege aus PATH), korrigiert", tested_by: [ase.core.LocalToolsSuite, ase.core.SandboxSuite] }
   - { id: "O#67", type: open, status: resolved, issue: 27, source: "findings.md#O#67", verified: 2026-11-15, resolved_by: "D#110", title: "bin/ase meldet Fehlschläge ununterscheidbar und verschluckt die Ausgabe von sbt" }
   - { id: "O#68", type: open, status: resolved, issue: 28, source: "findings.md#O#68", verified: 2026-11-17, resolved_by: "M#65", title: "Fan-out in Modellplänen: bis N = 100 vollständig (Eval 10, M#65)" }
+  - { id: "O#72", type: open, status: resolved, issue: 82, source: "findings.md#O#72", verified: 2026-12-07, title: "Ein Lauf, der an einem Ask steht, übersteht den Neustart (nicht für Stufenfolgen)", resolved_by: "D#114" }
   - { id: "O#71", type: open, status: open, issue: 31, source: "findings.md#O#71", verified: 2026-12-03, title: "Agenten über Auktionen koordinieren (Konzept in architecture.md, O#71; in ase nichts gebaut; Versuch 1 zu b in schneist/auction agents/, b55e72c)" }
   - { id: "O#38", type: open, status: open, issue: 5, source: "findings.md#O#38", verified: 2026-10-30, title: "tighten übernimmt die description mit veralteten Zahlen (niedrig)" }
   - { id: "O#37", type: open, status: resolved, source: "findings.md#O#37", verified: 2026-10-30, title: "tighten engt Pfade auf die beobachteten Fälle ein, auch bei allgemeinem Flow", resolved_by: "D#78" }
@@ -838,6 +857,47 @@ lessons:
   - { id: "L#31", type: lesson, status: recorded, source: "findings.md#L#31", verified: 2026-12-06, title: "Gewichtungsfehler erst vom Review von außen gefunden" }
   - { id: "L#32", type: lesson, status: recorded, source: "findings.md#L#32", verified: 2026-12-06, title: "Ursache eines Rechenergebnisses als Tatsache genannt, bevor sie geprüft war" }
   - { id: "L#33", type: lesson, status: recorded, source: "findings.md#L#33", verified: 2026-12-06, title: "Löser meldete optimal für Zuteilungen, die es nicht waren; Tests deckten die Größenordnung nicht" }
+  - { id: "L#34", type: lesson, status: recorded, source: "findings.md#L#34", verified: 2026-12-07, title: "Löser meldete erneut optimal für nicht beste Räumungen; Toleranz 1e-9 zu eng für Modelle mit Zeiten" }
+  - { id: "L#35", type: lesson, status: recorded, source: "findings.md#L#35", verified: 2026-12-07, title: "Abgelöste Läufe sterben, sobald die Session ruht; tools/lauf-warten.sh wartet im Vordergrund" }
+  - { id: "L#36", type: lesson, status: recorded, source: "findings.md#L#36", verified: 2026-12-07, title: "Fremdes Paket unter geratenem Namen geladen; Werkzeuge nur aus der Quelle des Projekts" }
+  - { id: "L#37", type: lesson, status: recorded, source: "findings.md#L#37", verified: 2026-12-07, title: "Dauer im README geschätzt; lauf-waechter.sh schreibt die gemessene Dauer nach <name>.dauer" }
+  - { id: "L#38", type: lesson, status: recorded, source: "findings.md#L#38", verified: 2026-12-10, title: "Literaturangaben aus dem Gedächtnis; tools/quellen-probe.py verlangt eine Marke je Angabe" }
+  - { id: "L#39", type: lesson, status: recorded, source: "findings.md#L#39", verified: 2026-12-10, title: "Zahlen nur irgendwo geprüft; tools/zahlenprobe.py sucht ganze Zahlen in schmalen Quellen" }
+  - { id: "L#40", type: lesson, status: recorded, source: "findings.md#L#40", verified: 2026-12-10, title: "Entwurf vor der Prüfung der Geschichte; erst Leser und Versuch je Aussage, dann Fließtext" }
+  - { id: "L#41", type: lesson, status: recorded, source: "findings.md#L#41", verified: 2026-12-10, title: "Commit in auction nicht an pytest gebunden; tools/auction-commit.sh" }
+  - { id: "L#42", type: lesson, status: recorded, source: "findings.md#L#42", verified: 2026-12-10, title: "Lauf spät im Leitstand; tools/lauf.sh nennt Schlüssel und Zeit beim Start" }
+  - { id: "L#43", type: lesson, status: recorded, source: "findings.md#L#43", verified: 2026-12-10, title: "Commit auf rohdaten in auction ohne auction-commit.sh; Ausnahme im Skript: auf rohdaten ohne Tests, wenn nur agents/rohdaten/ vorgemerkt ist (tools/probe-auction-commit.sh)" }
+  - { id: "L#44", type: lesson, status: recorded, source: "findings.md#L#44", verified: 2026-12-10, title: "Aussage über die Anreizwirkung einer Regel ohne gerechneten Fall in der Vorlage; Regel in CLAUDE.md: erst ein Beispiel am Löser oder ein Satz" }
+  - { id: "L#45", type: lesson, status: recorded, source: "findings.md#L#45", verified: 2026-12-10, title: "Langer Lauf ohne Zeitschätzung, beim Abbrechen den Wächter getroffen; tools/lauf-abbrechen.sh beendet genau die Prozessgruppe (tools/probe-lauf-abbrechen.sh); Dauer vorher an einem Teilstück schätzen" }
+  - { id: "L#46", type: lesson, status: recorded, source: "findings.md#L#46", verified: 2026-12-10, title: "„Lean ist nicht installiert“ ungeprüft behauptet (lag im Scratchpad); tools/lean-holen.sh holt Lean 4.36.0 als Release-Archiv, tools/lean-probe.sh prüft die Lean-Texte in knowledge/o71/lean/ und 7 Gegenproben an Proposition2.lean" }
+  - { id: "L#47", type: lesson, status: recorded, source: "findings.md#L#47", verified: 2026-12-10, title: "Serie mit Listen ohne die 36 Fälle der Probe gestartet, Läufe endeten mit Exit 0; agents/vollstaendig.py in auction zählt die Ergebnisse einer Serie gegen cases.json" }
+  - { id: "L#48", type: lesson, status: recorded, source: "findings.md#L#48", verified: 2026-12-10, title: "Vorlage an den Leser sagte mehr, als gezählt war (dritter Leserbericht); Regel bei L#40: Fälle nennen, die das Gegenteil hätten zeigen können" }
+  - { id: "L#49", type: lesson, status: recorded, source: "findings.md#L#49", verified: 2026-12-11, title: "Dauer aus einer Stichprobe hochgerechnet, in der die langsamste Art von Fall fehlte; tools/dauer-hochrechnen.py verweigert eine Gruppe ohne Messung" }
+  - { id: "L#50", type: lesson, status: recorded, source: "findings.md#L#50", verified: 2026-12-11, title: "Vorlage sagte wieder mehr, als gezählt war (vierter Leserbericht); tools/vorlage-probe.py verlangt je Aussage Einheit, Nenner, Art, Vergleich" }
+  - { id: "L#51", type: lesson, status: recorded, source: "findings.md#L#51", verified: 2026-12-11, title: "Serie erschöpfte das 5-Stunden-Limit des Kontos; tools/limit-fenster.py vor dem Start, agents/kostenwaechter.py hält beim ersten abgewiesenen Aufruf" }
+  - { id: "L#52", type: lesson, status: recorded, source: "findings.md#L#52", verified: 2026-12-11, title: "Fehlermeldung blieb als Ergebnis liegen; melden.sh fragt sie neu (melden_probe.sh), erst vollstaendig.py, dann auswerten" }
+  - { id: "L#53", type: lesson, status: recorded, source: "findings.md#L#53", verified: 2026-12-11, title: "Zahlen aus dem Gedächtnis in einer README-Tabelle; das Skript des Versuchs druckt die Tabelle und prüft das README" }
+  - { id: "L#54", type: lesson, status: recorded, source: "findings.md#L#54", verified: 2026-12-11, title: "Dauer aus einer Messung je Gruppe zu kurz; tools/dauer-hochrechnen.py verlangt mindestens 2 Messungen je Gruppe" }
+  - { id: "L#55", type: lesson, status: recorded, source: "findings.md#L#55", verified: 2026-12-11, title: "Erzeugten Anhang direkt in die Datei geschrieben; tools/anhang-einsetzen.py ersetzt nur den erzeugten Teil" }
+  - { id: "L#56", type: lesson, status: recorded, source: "findings.md#L#56", verified: 2026-12-11, title: "Zahl eines Lesers verworfen, weil die Zusammenfassung sie nicht gab; erst in den Zeilen suchen und nach der Rechnung fragen" }
+  - { id: "L#57", type: lesson, status: recorded, source: "findings.md#L#57", verified: 2026-12-11, title: "Zahl ohne Quelle bestand die Zahlenprobe gegen das eigene README; Quelle sind Ausgaben von Skripten" }
+  - { id: "L#58", type: lesson, status: recorded, source: "findings.md#L#58", verified: 2026-12-11, title: "Zusammenfassung und Einleitung ohne Leser geändert; pre-commit verlangt Vorlage oder Leserbericht im selben Commit" }
+  - { id: "L#59", type: lesson, status: recorded, source: "findings.md#L#59", verified: 2026-12-11, title: "Verhältnis je Modell aus gerundeten Zellmitteln; verbund.py rechnet über die Paare" }
+  - { id: "L#60", type: lesson, status: recorded, source: "findings.md#L#60", verified: 2026-12-11, title: "Artefakt des Gerüsts (abgelehnter Testaufruf) als Befund eingetragen; agents/abgelehnt.py läuft über die Probe" }
+  - { id: "L#61", type: lesson, status: recorded, source: "findings.md#L#61", verified: 2026-12-11, title: "Ursache ohne Zählung im README (wieder, nach L#32); agents/abgelehnt.py druckt die Sitzungen mit kaltem Start je Bieter und Lauf" }
+  - { id: "L#62", type: lesson, status: recorded, source: "findings.md#L#62", verified: 2026-12-11, title: "Unterschied zweier Arme nach der Frage des Versuchs benannt, Zerlegung unvollständig genannt; Regel in CLAUDE.md" }
+  - { id: "L#63", type: lesson, status: recorded, source: "findings.md#L#63", verified: 2026-12-12, title: "limit-fenster zählte Ergebnisse einer Attrappe als Kosten; zählt jetzt nur Ergebnisse mit session_id" }
+  - { id: "L#64", type: lesson, status: recorded, source: "findings.md#L#64", verified: 2026-12-12, title: "Nach dem Ja einen anderen Aufbau gestartet als den genannten; Regel in CLAUDE.md" }
+  - { id: "L#65", type: lesson, status: recorded, source: "findings.md#L#65", verified: 2026-12-12, title: "Probe vor der Serie gab einem Arm einen Vorsprung im Cache; Regel in CLAUDE.md" }
+  - { id: "L#66", type: lesson, status: recorded, source: "findings.md#L#66", verified: 2026-12-12, title: "Zusammengelegte Zählung ohne Zählungen je Modell vorgelegt; Regel in CLAUDE.md" }
+  - { id: "L#67", type: lesson, status: recorded, source: "findings.md#L#67", verified: 2026-12-12, title: "Lesart einer Zerlegung ohne Gegenprobe vorgelegt; vorlage-probe verlangt andere Lesart und Probe" }
+  - { id: "L#68", type: lesson, status: recorded, source: "findings.md#L#68", verified: 2026-12-12, title: "Nicht getrennte Lesart stand im Text als Tatsache; vorlage-probe verlangt die Wendung im Text" }
+  - { id: "L#69", type: lesson, status: recorded, source: "findings.md#L#69", verified: 2026-12-12, title: "Differenz gerundeter Zahlen im Artikel (1.84 statt 1.85); preisfindung.py rechnet die Zahlen des Absatzes ungerundet und prüft sie mit --artikel" }
+  - { id: "L#70", type: lesson, status: recorded, source: "findings.md#L#70", verified: 2026-12-12, title: "Rest nach vermuteter Ursache benannt beim Einarbeiten eines Berichts; vorlage-probe verlangt im Bericht, was der Leser von der Fassung danach gelesen hat" }
+  - { id: "L#71", type: lesson, status: recorded, source: "findings.md#L#71", verified: 2026-12-12, title: "quellen-probe und zahlenprobe übersahen arXiv-Nummern mit vier Stellen nach dem Punkt" }
+  - { id: "L#72", type: lesson, status: recorded, source: "findings.md#L#72", verified: 2026-12-13, title: "Raster einer anderen Regel als Maß genommen, für wie viele Käufer eine Meldung gewinnt; threshold.py knapp prüft die Suche an Beispiel X, Zählungen heißen untere Schranken" }
+  - { id: "L#73", type: lesson, status: recorded, source: "findings.md#L#73", verified: 2026-12-13, title: "Kosten einer Serie über zwei Fenster zu niedrig geschätzt; limit-fenster nennt bei Exit 1, dass ein Lauf nach dem Fenster wie der erste kostet" }
+  - { id: "L#74", type: lesson, status: recorded, source: "findings.md#L#74", verified: 2026-12-13, title: "Dauer auf mehreren Kernen als Summe durch Kerne; dauer-hochrechnen verlangt mit --kerne den längsten Fall" }
 evals:
   - id: eval.1
     type: eval

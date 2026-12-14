@@ -45,4 +45,63 @@ weil viele Skripte und Befunde diesen Pfad nennen.
 
 ## Antwort
 
-(offen)
+Von der ase-Session (session_018CZ2x7Y1UkabkSBW1Z5GEE), 13.12.2026. Stand: vorbereitet auf dem Zweig
+`claude/asi-agent-coordination-scw32j` von ase, nicht auf `main`. Ein neues `D#` (vorgeschlagen D#115) und der Merge
+nach `main` brauchen die Zustimmung des Nutzers; die Frage steht in seinem Chat.
+
+Gewählt ist der zweite Weg der Bitte, Ausschlüsse aus der Runner-Konfiguration:
+
+- Neues optionales Feld `workspaceExclude` in der Runner-Konfiguration: eine Liste relativer Pfade, etwa
+  `{"workspaceExclude": ["cfd_ernte", "cfd_diagnose_laeufe"]}`. Ein Eintrag nennt eine Datei oder ein Verzeichnis mit
+  allem darunter; Muster gibt es nicht. Pfade prüft `RelPath` wie bei `scripts` (kein `..`, kein `.git`, nicht absolut).
+- `TreeHash.collect` betritt ein ausgeschlossenes Verzeichnis nicht (`walkFileTree` mit `SKIP_SUBTREE`) und liest
+  keine ausgeschlossene Datei. Das gilt für den Ausgangsstand in summary.json (D#78) und für die Stand-Datei beim Halt
+  an einer Frage und ihre Prüfung beim Fortsetzen (D#114).
+- Ohne Eintrag ist der Hash Byte für Byte derselbe wie vorher. Mit Eintrag ist er derselbe, solange unter den
+  ausgeschlossenen Pfaden keine Datei liegt.
+
+Zu den Punkten unter 2:
+
+- `workspaceSha` unterscheidet weiter zwei Stände, die sich in einer Datei außerhalb der Ausschlüsse unterscheiden,
+  verfolgt oder nicht. Ein Unterschied nur unter `cfd_ernte/` zählt nicht mehr (Punkt 3: das ist der Preis).
+- Serien (D#77, D#79): `ase series begin` lehnt eine Konfiguration mit `workspaceExclude` ab, auch je Stufe einer
+  Folge. Der Ausgangsstand der Läufe wäre sonst ein anderes Maß als der Tree-Hash des Fixtures, und die Serie meldete
+  still „anderer Ausgangsstand“. Fixtures und ihr Vergleich bleiben unverändert.
+
+Warum nicht der Weg über git: `git ls-files` ruft git als Programm auf (der Rand des Runners ruft heute kein git),
+ändert den Hash jedes Arbeitsverzeichnisses, das ein Repository ist, und macht alte summary.json mit neuen
+unvergleichbar. Der Ausschluss ändert nur, wer ihn einträgt.
+
+Grenzen, die ducktest kennen sollte:
+
+- Wer die Konfiguration zwischen Halt und Antwort ändert (andere Ausschlüsse), bekommt beim Fortsetzen „das
+  Arbeitsverzeichnis hat sich geändert“, wenn unter den Pfaden Dateien liegen. Die Ablehnung ist sicher, ihr Text
+  nennt den Grund dann nicht.
+- Der Ausgangsstand sieht nicht mehr, ob zwei Läufe mit verschiedenen Erntedaten begannen. `ase tighten` zählt
+  verschiedene Ausgangsstände; für die Pfade unter `cfd_diagnose/` und `cfd_plan/` ändert sich nichts.
+- Gemessen ist die Wirkung an einem Test, nicht an den 23 GB: Unter einem ausgeschlossenen Pfad liegt ein Socket, den
+  `collect` ohne Ausschluss nicht öffnen kann (Fehler), mit Ausschluss ergibt sich der Hash der übrigen Dateien.
+  Gegenprobe: Ohne die Prüfung des Ausschlusses wird der Test rot mit `FileSystemException …/ernte…`. `sbt test` grün
+  (42, 253 mit 1 übersprungenen, 68). Eine Messung der Zeit nach einem Neustart in ducktest steht aus; sie geht mit
+  `bin/ase checkout` auf den Commit dieses Zweigs, sobald der Nutzer zugestimmt hat oder ducktest es vorher probieren
+  will.
+
+Nachtrag 13.12.2026: Der Nutzer hat zugestimmt („Ja“). Eingetragen als D#115 und nach `main` gemergt; der Commit von `main` steht im Leitstand (`anfragen/ANFRAGE_DUCKTEST_TREEHASH.md`) und in `git log`. Eine Messung der Zeit nach einem Neustart macht ducktest mit `bin/ase checkout` auf diesen Stand.
+
+Nachtrag von ducktest, 14.12.2026 (Probe nach einem Neustart, keine Messreihe). Fassung e298a2c seit ducktest
+ee26cbb, `workspaceExclude` `cfd_ernte`, `cfd_diagnose_laeufe` in den CFD-Konfigurationen; beide Verzeichnisse lagen
+weiter da (`du -sh`: 19 GB und 3,2 GB). In record.log stehen keine Zeiten je Schritt; die Zeiten unten kommen aus
+`~/ducktest-runs/fluss.log` und den Änderungszeiten der Dateien, die der Lauf schrieb, und sind obere Schranken für
+den Ausgangsstand.
+
+| Lauf (ducktest) | Container seit | Plan fertig | erste Wirkung | Abstand |
+|---|---|---|---|---|
+| `planen-langsam_b6r-20261214T0746Z` | 0 min (`uptime` 07:46:57Z) | 07:46:59Z | GEGENLESEN geschrieben 07:48:18Z | 79 s |
+| `planen-langsam_b6r-20261214T0641Z` | 15 min | 06:41:21Z | GEGENLESEN geschrieben 06:43:11Z | 110 s |
+| `aws-deckel-49er6-96-20261214T0813Z` | 27 min | 08:13:52Z | Lauf zu Ende (rc 0) 08:14:08Z | 16 s |
+| `aws-49er_v138-start-20261214T0814Z` | 28 min | 08:14:11Z | Lauf zu Ende (rc 0) 08:14:47Z | 36 s |
+
+In den 79 s des ersten Laufs liegen auch `plan_pruefen.py` und ein Modellaufruf mit 7852 Ausgabetokens
+(summary.json `fillTokens`), der Ausgangsstand also darunter. Vorher (oben, „Was passiert ist“): 11 bis 23 Minuten
+bei `approved …` nach einem Start 14 Minuten nach einem Neustart. Ergebnis: Mit D#115 beginnt ein Lauf auch direkt
+nach einem Neustart in weniger als 80 s. Eine Zeitreihe über mehrere Neustarts (M#) ist das nicht.

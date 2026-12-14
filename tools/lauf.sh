@@ -15,3 +15,6 @@ rm -f "$dir/$name.fertig"
 setsid nohup bash "$(cd "$(dirname "$0")" && pwd)/lauf-waechter.sh" "$dir/$name.fertig" "$@" < /dev/null > "$dir/$name.log" 2>&1 &
 disown
 echo "lauf: $name gestartet, Log $dir/$name.log, fertig $dir/$name.fertig"
+# der Eintrag im Leitstand gehört zum Start, nicht zum Ende des Wartens (L#42)
+zeit=$(bash "$(cd "$(dirname "$0")" && pwd)/leitstand-zeit.sh" | sed -n 's/^zeit //p')
+echo "lauf: jetzt im Leitstand eintragen, vor dem Warten: laeufe/ase-$name, status laeuft, aktualisiert $zeit"

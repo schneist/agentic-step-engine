@@ -198,7 +198,7 @@ Aus den Reviews nicht übernommen: „`ase run` führt nach einer Korrektur am T
 
 Umkehrkosten, falls e gewählt: mittel. Neues Dateiformat, Execute über eine Liste, Plan-Datei und Record-Log je Stufe, Explain, Serien-Schlüssel. Einzelne Flows bleiben unverändert und behalten ihren Hash. Die Voraussetzung (Abbruch im Term) ist eine eigene Entscheidung mit eigenem M#.
 
-## O#71 Agenten über Auktionen koordinieren (Konzept, offen; Versuche 1 bis 33 gelaufen)
+## O#71 Agenten über Auktionen koordinieren (Konzept, offen; Versuche 1 bis 34 gelaufen)
 
 Stand 2026-12-03: Entwurf, in der Engine nichts gebaut, kein `D#`. Alternative b ist einmal ausprobiert (Abschnitt „Versuch 1“ am Ende). Auftrag des Nutzers: ase soll zwischen Agenten koordinieren und den Preis dafür über die Auktionen aus `schneist/auction` finden; zuerst ein Konzept, die Engine eingeschlossen. Was unten über den heutigen Stand steht, ist im Code oder in den Dateien nachgesehen; was die Vergabe bringt, ist eine Annahme und ungemessen.
 

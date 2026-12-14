@@ -8,16 +8,26 @@ topic: O#71
 
 # O#71: Agentenarbeit per Auktion zuteilen, Wissensstand für einen Fachartikel
 
-Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; angelegt nach Sekundärquellen, die Spezifikation selbst wurde nicht gelesen). Quelle der Zahlen ist `agents/README.md` in `schneist/auction` (Versuche 1 bis 33) und `findings.md` hier (O#71). Dieses Bündel ist eine Zusammenfassung, keine Quelle.
+Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; angelegt nach Sekundärquellen, die Spezifikation selbst wurde nicht gelesen). Quelle der Zahlen ist `agents/README.md` in `schneist/auction` (Versuche 1 bis 34) und `findings.md` hier (O#71). Dieses Bündel ist eine Zusammenfassung, keine Quelle.
 
 - [Forschungsfrage](frage.md)
 - [Versuche und Befunde](versuche.md)
 - [Mechanismen im Vergleich](mechanismen.md)
 - [Effekte beim Model Serving](model-serving.md)
 - [Verwandte Arbeiten](literatur.md)
+- [Literatur für das Ziel JAAMAS: Sprachmodelle als Bieter, Märkte für Rechenzeit, Börsen und Fehlbetrag](literatur-jaamas.md) (Bericht einer Suche vom 7.12.; nur arXiv lesbar, Kennzeichnung je Eintrag)
 - [Harness gegen ein Modell, das den Ablauf selbst macht](harness-gegen-modell.md)
 - [Auswahl der Workflows und Aufgaben](workflow-auswahl.md)
 - [Theorie-Teil (Skizze)](theorie.md)
+- [Gliederung des Artikels für JAAMAS (Entwurf vom 8.12.)](gliederung-jaamas.md)
+- [Textentwurf der Abschnitte 3 bis 6, englisch](entwurf-jaamas-3-6.md) (8.12.; Modell, Zahlungsregeln und Sätze, Versuchsaufbau, Ergebnisse)
+- [Textentwurf: Zusammenfassung, Abschnitte 1, 2, 7 bis 9, Erklärungen, englisch](entwurf-jaamas-1-2-7-9.md) (8.12.)
+- [Gegenprüfung der Entwürfe](gegenpruefung-jaamas.md) (9.12.; vom Artikel zurück zu Sätzen, Versuchen, Code und Daten) und der [Bericht des Helfers als feindlicher Gutachter](gegenpruefung-jaamas-gutachter.md) (wörtlich)
+- [Gegenprüfung: Zieht die Geschichte?](gegenpruefung-jaamas-geschichte.md) (9.12.; unabhängiger Leser, Vorschläge nachgerechnet, Empfehlung)
+- [Entwurf im Rahmen „The Price of Asking“](entwurf-preis-des-fragens.md) (9.12.; ganzer englischer Text, löst die Entwürfe vom 8.12. ab; [Abbildung 1](abbildung-1.svg))
+- [Gegenprüfung: Gesamtnutzen mit Subvention aus einer Steuer](gegenpruefung-jaamas-steuer.md) (9.12.; als Überschrift nein, als Schlussteil ja; Versuch 48: was Geld von außen kauft; Literatur an Quellen geprüft)
+- [Literatur für JAAMAS, zweite Suche: Klassiker, AAMAS, IJCAI, OpenAlex](literatur-jaamas-2.md) (8.12.; Kennzeichnung je Eintrag, vier Punkte selbst nachgeprüft)
+- [Literatur für JAAMAS, dritte Prüfung: Autorenhinweise und vier Volltexte](literatur-jaamas-3.md) (8.12., Recherche im Browser des Nutzers; [Bericht wörtlich](literatur-jaamas-3-bericht.md))
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
 - [Grenzen und offene Punkte](grenzen.md)
 
