@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Auswertung der Serie O#73: je Modell und Arm Läufe, abgenommen, Kosten nach Tarif, Kosten je abgenommenem Lauf,
 Ablehnungen je Tor, nicht bestandene Abnahmen, Fills; dazu je Modell die Paare (Lauf i beider Arme): in wie vielen
-der Arm gemeinsam billiger war, mit exaktem Vorzeichentest, zweiseitig.
-    auswerten.py <serie-verzeichnis>
+der zweite Arm billiger war, mit exaktem Vorzeichentest, zweiseitig.
+    auswerten.py <serie-verzeichnis> [<arm-ohne> <arm-mit>]     Vorgabe: heute gemeinsam (M#66); D#116: heute sitzung
 Liest kosten.tsv (serie.sh) und je Lauf run.json und summary.json. Reihenfolge der Modelle und Arme aus Listen (L#27)."""
 import json, sys
 from math import comb
@@ -18,7 +18,7 @@ def vorzeichentest(k, n):
     m = min(k, n - k)
     return min(1.0, 2 * sum(comb(n, j) for j in range(m + 1)) / 2 ** n)
 
-def main(d):
+def main(d, ARME):
     kosten = {}
     for l in open(d / "kosten.tsv"):
         if l.strip():
@@ -43,17 +43,17 @@ def main(d):
             paare[(m, a)] = dict(laeufe)
     print()
     for m in MODELLE:
-        h, g = paare[(m, "heute")], paare[(m, "gemeinsam")]
+        h, g = paare[(m, ARME[0])], paare[(m, ARME[1])]
         gemeinsame = sorted(set(h) & set(g))
         billiger = sum(g[i] < h[i] for i in gemeinsame)
         gleich = sum(g[i] == h[i] for i in gemeinsame)
         n = len(gemeinsame) - gleich
         sh, sg = sum(h[i] for i in gemeinsame), sum(g[i] for i in gemeinsame)
         ersparnis = f"{100 * (sh - sg) / sh:.1f} %" if sh else "–"
-        print(f"{m}: Paare {len(gemeinsame)}, gemeinsam billiger in {billiger}, gleich {gleich}, Vorzeichentest p = {vorzeichentest(billiger, n):.4f}; "
-              f"Kosten der Paare heute {sh:.4f}, gemeinsam {sg:.4f} USD, Ersparnis {ersparnis}")
+        print(f"{m}: Paare {len(gemeinsame)}, {ARME[1]} billiger in {billiger}, gleich {gleich}, Vorzeichentest p = {vorzeichentest(billiger, n):.4f}; "
+              f"Kosten der Paare {ARME[0]} {sh:.4f}, {ARME[1]} {sg:.4f} USD, Ersparnis {ersparnis}")
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 4):
         sys.exit(__doc__)
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2:4] if len(sys.argv) == 4 else ARME)
