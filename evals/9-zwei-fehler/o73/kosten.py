@@ -15,7 +15,7 @@ def main(a):
         if not p:
             sys.exit(f"{a[1]}: keine fillTokens")
         preise = json.load(open(a[2]))["perMillionTokens"][a[3]]
-        print(f"{a[4]}\t{kosten(p, preise):.4f}\t{p['input']}\t{p['output']}\t{p['cacheWrite']}\t{p['cacheRead']}\t{s.get('modelCalls')}")
+        print(f"{a[4]}\t{kosten(p, preise):.4f}\t{p['input']}\t{p['output']}\t{p['cacheWrite']}\t{p['cacheRead']}\t{s.get('fillCalls')}")
     elif a[:1] == ["pruefe"] and len(a) == 4:
         summe = sum(float(l.split("\t")[1]) for l in open(a[1]) if l.strip())
         print(f"Summe {summe:.4f} USD, Vorsicht {float(a[2]):.2f}, Deckel {float(a[3]):.2f}")
