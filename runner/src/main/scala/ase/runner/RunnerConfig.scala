@@ -119,7 +119,7 @@ object RunnerConfig:
   private def modelConfig(json: Json, fallback: ModelConfig): Either[String, ModelConfig] =
     for
       o <- obj(json, "model")
-      _ <- only(o, "model", "provider", "model", "effort", "maxTokens", "contextTokens", "think", "endpoint", "workDir", "sharedSession")
+      _ <- only(o, "model", "provider", "model", "effort", "maxTokens", "contextTokens", "think", "endpoint", "workDir")
       provider <- o("provider").fold(fallback.provider.asRight[String])(
         _.asString.flatMap(Provider.parse).toRight(s"provider: einer von ${Provider.values.mkString(", ")}")
       )
@@ -132,9 +132,7 @@ object RunnerConfig:
       think <- o("think").fold(d.think.asRight[String])(_.asBoolean.map(Some(_)).toRight("think: erwartet true oder false"))
       endpoint <- str(o, "endpoint", d.endpoint)
       workDir <- str(o, "workDir", d.workDir)
-      shared <- o("sharedSession").fold(false.asRight[String])(_.asBoolean.toRight("sharedSession: erwartet true oder false"))
-      _ <- Either.cond(!shared || provider == Provider.ClaudeCode, (), "sharedSession: nur mit provider claudecode (Prototyp O#73)")
-      config = d.copy(model = name, effort = effort, maxTokens = maxTokens, contextTokens = contextTokens, think = think, endpoint = endpoint, workDir = workDir, sharedSession = shared)
+      config = d.copy(model = name, effort = effort, maxTokens = maxTokens, contextTokens = contextTokens, think = think, endpoint = endpoint, workDir = workDir)
       _ <- ModelConfig.checkEndpoint(config)
     yield config
 

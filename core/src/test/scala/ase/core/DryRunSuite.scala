@@ -128,3 +128,41 @@ class DryRunSuite extends munit.FunSuite:
       Violation.ExistsNotAllowed(Location.root, "a", write.allowedOps).message,
       "FileExists(a) braucht ReadFile oder ListDir in der Hülle; erlaubt sind: WriteFile, Ask."
     )
+
+  // D#116: Sitzungen
+  private val src = Envelope(Set(OpKind.ReadFile), "src/", 3, 0, Set.empty)
+  private val report = Envelope(Set(OpKind.WriteFile), "REPORT.md", 2, 0, Set.empty)
+
+  test("Sitzung (D#116): Löcher derselben Sitzung mit gleicher oder weiterer Sicht angenommen, Hash und Fingerprint ändern sich"):
+    val t = Term.Seq(List(hole(src.copy(session = Some("reparatur"))), hole(src.copy(session = Some("reparatur"))), hole(report)), h)
+    val checked = DryRun.plan(t, root, CheckConfig.default)
+    assert(checked.isRight, checked)
+    val plain = Term.Seq(List(hole(src), hole(src), hole(report)), h)
+    assertNotEquals(TermHash.of(t, root), TermHash.of(plain, root))
+    assertNotEquals(Fingerprint.of(t), Fingerprint.of(plain))
+    // ein späteres Loch mit weiterer Sicht darf beitreten
+    val wider = Term.Seq(List(hole(src.copy(session = Some("a"))), hole(report.copy(scopePrefix = Some("."), session = Some("a")))), h)
+    assert(DryRun.plan(wider, root, CheckConfig.default).isRight)
+
+  test("Sitzung (D#116): ein späteres Loch mit engerer Sicht wird abgelehnt, mit beiden Orten"):
+    val t = Term.Seq(List(hole(src.copy(session = Some("a"))), hole(report.copy(session = Some("a")))), h)
+    assertEquals(
+      violations(t),
+      List(Violation.SessionWidensSight(Location.root.at("steps", 1) / "envelope", "a", "REPORT.md", Location.root.at("steps", 0) / "envelope", "src/"))
+    )
+    // andere Sitzung oder keine: keine Regel zwischen ihnen
+    assertEquals(violations(Term.Seq(List(hole(src.copy(session = Some("a"))), hole(report.copy(session = Some("b")))), h)), Nil)
+    // auch in Zweigen und Wiederholungen
+    val nested = Term.Seq(List(hole(src.copy(session = Some("a"))), Term.If(Pred.LastOutputEmpty, hole(report.copy(session = Some("a"))), Term.Done("x", h), h)), h)
+    assert(violations(nested).exists { case _: Violation.SessionWidensSight => true; case _ => false })
+
+  test("Sitzung (D#116): nur Flows, nie aus dem Modell; Name kurz und ohne Leerraum"):
+    val model = Origin.Model("fill-1")
+    val fromModel = Term.Hole("ziel", src.copy(session = Some("a")), model)
+    assertEquals(
+      DryRun.fill(fromModel, root, CheckConfig.default).left.toOption.map(_.toList),
+      Some(List(Violation.SessionFromModel(Location.root / "envelope" / "session", "a")))
+    )
+    for bad <- List("", "mit leer", "x" * 41) do
+      assert(violations(hole(src.copy(session = Some(bad)))).exists { case _: Violation.IllFormed => true; case _ => false }, bad)
+

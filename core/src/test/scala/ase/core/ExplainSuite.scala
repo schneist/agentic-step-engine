@@ -126,3 +126,9 @@ class ExplainSuite extends munit.FunSuite:
     assertEquals(out.split("\\s+").count(_ == "Wort"), 40)
     val short = Explain.render(checked(Term.Hole("Schreibe R.md.", Envelope(Set(OpKind.WriteFile), "R.md", 1, 0, Set.empty), Origin.Human), root))
     assert(short.contains("1  Hier entscheidet der Agent: „Schreibe R.md.“"), short)
+
+  test("Explain nennt die Sitzung eines Agentenschritts (D#116)"):
+    val e = Envelope(Set(OpKind.ReadFile), "src/", 3, 0, Set.empty, session = Some("reparatur"))
+    assert(Explain.envelopeText(e).endsWith(" · Sitzung reparatur"), Explain.envelopeText(e))
+    assert(!Explain.envelopeText(e.copy(session = None)).contains("Sitzung"))
+

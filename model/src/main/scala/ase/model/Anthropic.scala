@@ -13,7 +13,9 @@ trait PlanModel[F[_]]:
 /** Ein Adapter kann planen und füllen; beide Anbieter teilen Prompts und Wiederholung. */
 trait ModelAdapter[F[_]] extends PlanModel[F] with FillModel[F]
 
-/** Ein Aufruf pro Plan oder Fill, ohne Gesprächsverlauf (D#44). Was ein Versuch davor falsch gemacht hat, steht in
+/** Ein Aufruf pro Plan oder Fill, ohne Gesprächsverlauf (D#44); nur claudecode hält Sitzungen für Löcher mit session
+  * (D#116), die übrigen Anbieter lehnen einen solchen Fill als ModelUnavailable ab, statt ihn ohne Sitzung zu füllen.
+  * Was ein Versuch davor falsch gemacht hat, steht in
   * errors der Anfrage. Wiederholt wird nur bei 429, 5xx und Verbindungsfehlern, mit retry-after oder wachsender
   * Pause; alles andere, was kein Fehlversuch des Modells ist, endet als ModelUnavailable.
   */
@@ -31,10 +33,17 @@ abstract class CallingAdapter[F[_]: Temporal](transport: Transport[F], config: M
 
   def plan(request: PlanRequest): F[ModelReply] = call(this.request(request.nestingLimit, Prompt.plan(request)))
 
-  def fill(request: FillRequest): F[ModelReply] = call(fillRequest(request.nestingLimit, Prompt.fill(request)))
+  def fill(request: FillRequest): F[ModelReply] =
+    request.envelope.session match
+      case Some(name) if !sessions =>
+        Temporal[F].raiseError(ModelUnavailable(ModelError.Endpoint(s"Anbieter ${config.provider} hält keine Sitzung (session „$name“, D#116)")))
+      case _ => call(fillRequest(request.nestingLimit, Prompt.fill(request), request.envelope.session))
 
-  /** Anfrage für einen Fill; ein Anbieter kann sie markieren (Prototyp O#73: gemeinsame Sitzung). */
-  protected def fillRequest(nestingLimit: Int, user: String): String = request(nestingLimit, user)
+  /** Ob der Anbieter Sitzungen hält (D#116). */
+  protected def sessions: Boolean = false
+
+  /** Anfrage für einen Fill; mit Sitzung markiert sie der Anbieter, der Sitzungen hält (D#116). */
+  protected def fillRequest(nestingLimit: Int, user: String, session: Option[String]): String = request(nestingLimit, user)
 
   /** Ohne Ausnahme: für Tests und den Runner, der den Fehler selbst meldet. */
   def attempt(nestingLimit: Int, user: String): F[Either[ModelError, ModelReply]] = send(request(nestingLimit, user))

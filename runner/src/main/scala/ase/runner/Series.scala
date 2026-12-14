@@ -37,9 +37,7 @@ object Series:
       provider: String,
       model: String,
       effort: String,
-      promptSha: Option[String] = None,
-      /** Prototyp O#73: "shared", wenn die Fills eines Laufs eine Sitzung teilen; sonst fehlt das Feld (Schlüssel wie vorher). */
-      session: Option[String] = None
+      promptSha: Option[String] = None
   ):
     def fields: List[(String, String)] = List(
       "kind" -> kind.toString,
@@ -51,7 +49,7 @@ object Series:
       "provider" -> provider,
       "model" -> model,
       "effort" -> effort
-    ) ++ promptSha.map("promptSha" -> _).toList ++ session.map("session" -> _).toList
+    ) ++ promptSha.map("promptSha" -> _).toList
 
     def hash: String = Canonical.sha256Hex(Canonical.print(encodeKey(this)))
 
@@ -481,8 +479,7 @@ object Series:
       model <- str(c, "model")
       effort <- str(c, "effort")
       promptSha <- c.downField("promptSha").focus.traverse(_.asString.toRight("promptSha: erwartet einen Text"))
-      session <- c.downField("session").focus.traverse(_.asString.toRight("session: erwartet einen Text"))
-    yield Key(kind, source, sourceSha, envelopeSha, fixtureSha, checkSha, provider, model, effort, promptSha, session)
+    yield Key(kind, source, sourceSha, envelopeSha, fixtureSha, checkSha, provider, model, effort, promptSha)
 
   private def decodeConditions(c: ACursor): Either[String, Conditions] =
     for

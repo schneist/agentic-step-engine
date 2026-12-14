@@ -16,9 +16,10 @@ import scala.concurrent.duration.*
 final class ClaudeCode[F[_]: Temporal](transport: Transport[F], config: ModelConfig, check: CheckConfig)
     extends CallingAdapter[F](transport, config, check):
   protected def request(nestingLimit: Int, user: String): String = ClaudeCode.request(config, system, nestingLimit, user).noSpaces
-  override protected def fillRequest(nestingLimit: Int, user: String): String =
+  override protected def sessions: Boolean = true
+  override protected def fillRequest(nestingLimit: Int, user: String, session: Option[String]): String =
     val base = ClaudeCode.request(config, system, nestingLimit, user)
-    (if config.sharedSession then base.deepMerge(Json.obj("session" -> Json.True)) else base).noSpaces
+    session.fold(base)(n => base.deepMerge(Json.obj("session" -> Json.fromString(n)))).noSpaces
   protected def reply(body: String): Either[ModelError, ModelReply] = ClaudeCode.reply(body)
   protected def error(status: Int, body: String): ModelError = ModelError.Status(status, "claude", body.take(500))
 
@@ -66,10 +67,11 @@ object ClaudeCode:
   * Argument; ein zu großes Schema für die Kommandozeile ist Status 413.
   */
 final class ClaudeCodeTransport[F[_]: Sync](executable: String, workDir: Path, timeout: FiniteDuration, env: Map[String, String]) extends Transport[F]:
-  /** Prototyp O#73: die Sitzung, die Fills mit "session": true teilen, sobald ihr erster Aufruf gelang. Eine Instanz
-    * gehört zu einem Lauf; claude findet die Sitzung über ihr Verzeichnis, darum ein festes Verzeichnis je Sitzung.
+  /** Sitzungen nach Namen (D#116): Name → ID der Sitzung von claude, sobald ihr erster Aufruf gelang. Eine Instanz
+    * gehört zu einem Prozess von ase; ein Fortsetzen nach einer Frage (D#114) beginnt darum jede Sitzung neu.
+    * claude findet eine Sitzung über ihr Verzeichnis, darum ein festes Verzeichnis je Sitzung.
     */
-  private val shared = new java.util.concurrent.atomic.AtomicReference[Option[String]](None)
+  private val sessions = new java.util.concurrent.ConcurrentHashMap[String, String]()
 
   def post(body: String): F[Either[String, HttpReply]] =
     Sync[F].blocking {
@@ -79,19 +81,20 @@ final class ClaudeCodeTransport[F[_]: Sync](executable: String, workDir: Path, t
           def str(k: String): String = o(k).flatMap(_.asString).getOrElse("")
           val schema = o("schema").getOrElse(Json.obj()).noSpaces
           val files = Map("system.txt" -> str("system"))
-          if !o("session").flatMap(_.asBoolean).getOrElse(false) then
-            val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema)
-            CliProcess.run("claude", command, files, str("prompt"), workDir, timeout, env)
-          else
-            val (id, session) = shared.get() match
-              case Some(id) => (id, ClaudeCodeTransport.Session.Resume(id))
-              case None =>
-                val id = java.util.UUID.randomUUID().toString
-                (id, ClaudeCodeTransport.Session.Start(id))
-            val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema, Some(session))
-            val reply = CliProcess.run("claude", command, files, str("prompt"), workDir, timeout, env, keep = Some(workDir.resolve(s"sitzung-$id")))
-            if reply.exists(_.status == 200) then shared.set(Some(id))
-            reply
+          o("session").flatMap(_.asString) match
+            case None =>
+              val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema)
+              CliProcess.run("claude", command, files, str("prompt"), workDir, timeout, env)
+            case Some(name) =>
+              val (id, session) = Option(sessions.get(name)) match
+                case Some(id) => (id, ClaudeCodeTransport.Session.Resume(id))
+                case None =>
+                  val id = java.util.UUID.randomUUID().toString
+                  (id, ClaudeCodeTransport.Session.Start(id))
+              val command = executable :: ClaudeCodeTransport.args(str("model"), str("effort"), schema, Some(session))
+              val reply = CliProcess.run("claude", command, files, str("prompt"), workDir, timeout, env, keep = Some(workDir.resolve(s"sitzung-$id")))
+              if reply.exists(_.status == 200) then sessions.putIfAbsent(name, id)
+              reply
     }
 
 object ClaudeCodeTransport:
@@ -102,8 +105,8 @@ object ClaudeCodeTransport:
     case Start(id: String)
     case Resume(id: String)
 
-  /** Ohne session wie vor O#73; mit session (Prototyp O#73) bleibt die Sitzung auf der Platte, damit der nächste Fill
-    * sie mit --resume fortsetzt.
+  /** Ohne session wie vor D#116; mit session bleibt die Sitzung auf der Platte, damit der nächste Fill derselben
+    * Sitzung sie mit --resume fortsetzt.
     */
   def args(model: String, effort: String, schema: String, session: Option[Session] = None): List[String] = List(
     "--print",

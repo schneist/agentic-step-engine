@@ -41,6 +41,8 @@ object Attenuation:
     * es gibt eine Argument-Policy, und unter einem engeren pathPrefix als "." nimmt er Pfade an (D#27, D#31), als
     * Argument oder als Wert eines Flags nach Regel Path (D#83).
     */
+  private val SessionName = "[A-Za-z0-9_-]{1,40}".r
+
   def wellFormed(e: Envelope, loc: Location, config: CheckConfig = CheckConfig.default): List[Violation] =
     val root = RelPath.parse(e.pathPrefix).exists(_.isEmpty)
     val unusable = e.shellAllowlist.toList.sortBy(_.show).flatMap { c =>
@@ -57,6 +59,8 @@ object Attenuation:
     }
     val scope = e.scopePrefix.toList.flatMap(s => RelPath.parse(s).left.toOption.map(Violation.InvalidPath(loc / "scopePrefix", s, _)))
     scope ++ (List(
+      // Name einer Sitzung (D#116): kurz, ohne Leerraum, damit Explain und Log ihn eindeutig zeigen
+      Option.when(e.session.exists(n => !SessionName.matches(n)))(s"session „${e.session.getOrElse("")}“: 1 bis 40 Zeichen aus a-z, A-Z, 0-9, - und _"),
       Option.when(e.maxSteps < 1)("maxSteps muss mindestens 1 sein"),
       Option.when(e.allowedOps.isEmpty)("allowedOps ist leer"),
       Option.when(e.maxDepth < 0)("maxDepth darf nicht negativ sein"),

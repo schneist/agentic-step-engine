@@ -44,6 +44,10 @@ enum Violation:
   case ImplicitFlagGiven(loc: Location, cmd: String, flag: String)
   /** Abort kommt nur aus Flows, nie vom Modell (D#111). */
   case AbortFromModel(loc: Location)
+  /** Sitzung an einem Loch aus dem Modell (D#116): nur Flows legen Sitzungen fest. */
+  case SessionFromModel(loc: Location, name: String)
+  /** Ein Loch tritt einer Sitzung bei, sieht aber weniger als ein früheres Loch derselben Sitzung (D#116, D#9). */
+  case SessionWidensSight(loc: Location, name: String, sees: String, earlier: Location, earlierSees: String)
 
   def loc: Location
 
@@ -82,6 +86,10 @@ enum Violation:
       s"Loch ist unlösbar beschränkt: $reason."
     case AbortFromModel(_) =>
       "Abort ist hier nicht erlaubt. Beende mit Done und nenne in der Zusammenfassung, was fehlt."
+    case SessionFromModel(_, name) =>
+      s"session „$name“ ist hier nicht erlaubt: Sitzungen legt nur ein Flow fest. Lass das Feld weg."
+    case SessionWidensSight(_, name, sees, earlier, earlierSees) =>
+      s"Sitzung „$name“: dieses Loch sieht unter $sees, das frühere Loch ${earlier.show} unter $earlierSees; über den Verlauf sähe es mehr, als es darf. Nimm es aus der Sitzung oder gib ihm einen scopePrefix, der $earlierSees umfasst."
     case StepBudgetExceeded(_, worstCase, maxSteps) =>
       s"Im schlechtesten Fall $worstCase Schritte, erlaubt sind $maxSteps. Verkleinere Wiederholungen oder Loch-Budgets."
     case NestingTooDeep(_, nesting, limit) =>

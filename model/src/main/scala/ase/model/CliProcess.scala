@@ -52,7 +52,7 @@ object CliProcess:
       Right(HttpReply(413, None, s"Kommandozeile mit ${command.map(_.length + 3).sum} Zeichen; höchstens $MaxArgs."))
     else
       Files.createDirectories(workDir)
-      // keep (Prototyp O#73): ein festes Verzeichnis, das bleibt; nur die Dateien des Aufrufs gehen danach
+      // keep (D#116): ein festes Verzeichnis je Sitzung, das bleibt; nur die Dateien des Aufrufs gehen danach
       val dir = keep.fold(Files.createTempDirectory(workDir, s"$name-"))(Files.createDirectories(_))
       try
         files.foreach((file, content) => Files.writeString(dir.resolve(file), content, UTF_8))

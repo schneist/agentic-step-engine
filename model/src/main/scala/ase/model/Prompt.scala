@@ -149,7 +149,8 @@ object Prompt:
       else s" Wirkung: ${p.effect.label}" + (if check.unattended.exists(_.allows(p.binary, p.prefixArgs)) then ", ohne Frage erlaubt." else ".")
     s"- $name: Flags ${if flags.isEmpty then "keine" else flags.mkString(" ")}; $positional.$script$effect"
 
-  private def envelopeJson(e: Envelope): String = Codec.envelope(e).spaces2
+  /** Ohne session: der Name ist für die Engine, der Prompt bleibt Zeichen für Zeichen wie vor D#116. */
+  private def envelopeJson(e: Envelope): String = Codec.envelope(e.copy(session = None)).spaces2
 
   private def verified(vs: Vector[String]): String =
     if vs.isEmpty then "" else "\n\n# Abnahme nach dem Durchlauf davor\n" + vs.mkString("\n")

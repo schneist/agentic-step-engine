@@ -1,6 +1,8 @@
 # Entwurf D#116: Agentenschritte in einer Sitzung des Modells (O#73)
 
-Stand 2026-12-14, Entwurf zur Durchsicht durch den Nutzer. Nichts davon ist entschieden; der Prototyp
+**Entschieden als D#116 am 2026-12-14** (Nutzer: „Session name per step, claude CLI first, restart fresh“); was davon abweicht, steht in `findings.md` unter D#116: das Feld liegt in der Hülle des Lochs, nicht am Loch selbst, und Record-Log und Ereignisse bleiben unverändert (kein v6, kein Ereignis für den Neubeginn). Der Text unten ist der Entwurf, wie er vorgelegt wurde.
+
+Stand 2026-12-14, Entwurf zur Durchsicht durch den Nutzer. Damals war nichts davon entschieden; der Prototyp
 (`sharedSession`, 13c2553) liegt nur auf dem Arbeitszweig. Grundlage: M#66 in `findings.md`.
 
 ## Was M#66 zeigt und was nicht

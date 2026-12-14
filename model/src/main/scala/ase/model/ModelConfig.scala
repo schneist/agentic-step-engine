@@ -31,9 +31,7 @@ final case class ModelConfig(
     requestTimeout: FiniteDuration,
     retries: Int,
     backoff: FiniteDuration,
-    workDir: String,
-    /** Prototyp O#73, nicht auf main: Die Fills eines Laufs teilen eine Sitzung des Modells (nur claudecode). */
-    sharedSession: Boolean = false
+    workDir: String
 )
 
 object ModelConfig:

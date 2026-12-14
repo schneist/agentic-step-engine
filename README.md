@@ -321,7 +321,7 @@ Der Preis: Jede Datenabhängigkeit kostet einen Agentenschritt und damit einen M
 ### Hüllen
 
 ```
-Envelope(allowedOps, pathPrefix, maxSteps, maxDepth, shellAllowlist, scopePrefix?)
+Envelope(allowedOps, pathPrefix, maxSteps, maxDepth, shellAllowlist, scopePrefix?, session?)
 AllowedCommand(binary, requiredPrefixArgs)     -- "git" + ["status"], nicht nur "git"
 OpKind ::= ReadFile | ListDir | WriteFile | EditFile | MoveFile | Shell | Ask | Hole
 ```
@@ -331,6 +331,8 @@ OpKind ::= ReadFile | ListDir | WriteFile | EditFile | MoveFile | Shell | Ask | 
 Attenuation heißt: `allowedOps` ist eine Teilmenge der äußeren, jeder Shell-Befehl gleich oder enger (`git status` unter `git`), `pathPrefix` liegt darunter, `maxDepth` ist strikt kleiner, und die Schritte im schlechtesten Fall sind höchstens das `maxSteps` des äußeren Agentenschritts. Ein Fill wird mit einem Decoder gelesen, der nicht erlaubte Operationsarten gar nicht kennt. Pfade, Befehle, Flags und Budget prüft danach der DryRun.
 
 Ein Agentenschritt sieht die Ergebnisse früherer Schritte, deren Pfade unter seinem `pathPrefix` liegen; Ergebnisse ohne Pfad sieht er immer. Mit `scopePrefix` sieht er weiter, als er schreiben darf: Ein Berichtsschritt unter `REPORT.md` mit `"scopePrefix": "."` liest die Ausgaben aller Schritte davor und legt trotzdem nur diese eine Datei an. Auch die Sicht wird nach innen nur enger.
+
+Mit `session` teilen Agentenschritte eines Flows eine Sitzung des Modells (D#116): Der zweite Schritt setzt das Gespräch des ersten fort, statt mit einem leeren Verlauf zu beginnen. Weil er dann auch sieht, was der erste sah, nimmt die Prüfung einen Schritt nur in eine Sitzung auf, wenn seine Sicht die jedes früheren Schritts derselben Sitzung umfasst. Ein Modell kann keine Sitzung setzen; bisher hält nur der Anbieter `claudecode` Sitzungen, ein anderer lehnt den Flow vor der Freigabe ab.
 
 ### Unter der Haube
 

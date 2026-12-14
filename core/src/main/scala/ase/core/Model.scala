@@ -28,7 +28,9 @@ final case class AllowedCommand(binary: String, requiredPrefixArgs: List[String]
   def show: String = (binary :: requiredPrefixArgs).mkString(" ")
 
 /** Hülle eines Lochs: was dort höchstens passieren darf. scopePrefix: unter welchem Pfad das Loch Ergebnisse früherer
-  * Schritte sieht, wenn das weiter sein soll als der pathPrefix, unter dem es liest und ändert (D#69).
+  * Schritte sieht, wenn das weiter sein soll als der pathPrefix, unter dem es liest und ändert (D#69). session: Name
+  * einer Sitzung des Modells, die das Loch mit den Löchern desselben Namens teilt (D#116); nur in Flows, und nur, wenn
+  * seine Sicht die jedes früheren Lochs der Sitzung umfasst.
   */
 final case class Envelope(
     allowedOps: Set[OpKind],
@@ -36,7 +38,8 @@ final case class Envelope(
     maxSteps: Int,
     maxDepth: Int,
     shellAllowlist: Set[AllowedCommand],
-    scopePrefix: Option[String] = None
+    scopePrefix: Option[String] = None,
+    session: Option[String] = None
 ):
   /** Der Pfad, unter dem das Loch frühere Ergebnisse sieht (D#9, D#69). */
   def sees: String = scopePrefix.getOrElse(pathPrefix)

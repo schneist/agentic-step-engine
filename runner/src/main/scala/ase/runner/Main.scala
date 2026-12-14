@@ -306,6 +306,7 @@ object Main extends IOApp:
   private def planFlow(text: String, values: Map[String, String], root: Envelope, config: RunnerConfig): IO[Planned] =
     for
       bound <- orFail(Flow.parse(text, config.check.nestingLimit).flatMap(Flow.bind(_, values, root)).leftMap(_.toString))
+      _ <- orFail(sessionProvider(bound.term, config))
       _ <- orFail(Implicits.check(bound.implicits, config.check))
       checked = Implicits.elaborate(bound.term, bound.implicits, config.check.argPolicies)
         .flatMap(DryRun.plan(_, bound.envelope, config.check, values, bound.implicits))
@@ -389,8 +390,7 @@ object Main extends IOApp:
         m.model,
         m.effort,
         // der System-Prompt hängt nur von der Prüfkonfiguration ab (D#86)
-        Some(Provenance.promptSha(config.check)),
-        Option.when(m.sharedSession)("shared")
+        Some(Provenance.promptSha(config.check))
       )
       // git status --porcelain: zwei Zeichen Status, ein Leerzeichen, dann der Pfad
       dirty = status.linesIterator.map(_.drop(3).trim).filter(_.nonEmpty).toList
@@ -408,6 +408,23 @@ object Main extends IOApp:
     * (workspaceExclude, D#115) wären beide nicht mehr dasselbe Maß. Deshalb lehnt `ase series begin` eine solche
     * Konfiguration ab, statt später still „anderer Ausgangsstand“ zu melden.
     */
+  /** Sitzungen hält bisher nur claudecode (D#116); ein Flow mit session wird mit einem anderen Anbieter vor der Freigabe
+    * abgelehnt, nicht still ohne Sitzung ausgeführt.
+    */
+  private[runner] def sessionProvider(term: Term, config: RunnerConfig): Either[String, Unit] =
+    def names(t: Term): List[String] = t match
+      case Term.Hole(_, e, _, _)        => e.session.toList
+      case Term.Seq(steps, _)           => steps.flatMap(names)
+      case Term.If(_, a, b, _)          => names(a) ++ names(b)
+      case Term.RepeatUntil(b, _, _, _) => names(b)
+      case _                            => Nil
+    val found = names(term).distinct
+    Either.cond(
+      found.isEmpty || config.model.provider == Provider.ClaudeCode,
+      (),
+      s"Sitzungen (${found.mkString(", ")}) hält nur der Anbieter claudecode, nicht ${config.model.provider} (D#116)"
+    )
+
   private def seriesExclude(config: RunnerConfig): Either[String, Unit] =
     Either.cond(
       config.workspaceExclude.isEmpty,
@@ -613,6 +630,7 @@ object Main extends IOApp:
       // die Plan-Datei trägt den elaborierten Term; ase run elaboriert nicht neu, prüft nur die Tabelle (D#87)
       _ <- orFail(Implicits.check(file.implicits, config.check))
       checked <- orFail(DryRun.plan(file.term, file.envelope, config.check, file.params, file.implicits).leftMap(_.toList.map(_.render).mkString("\n")))
+      _ <- orFail(sessionProvider(checked.term, config))
       _ <- IO.println(Explain.render(checked, config.explain))
       // Skripte vor der Freigabe (D#94): reject startet nichts, warn zeigt den Befund und läuft
       problems <- IO.blocking(ScriptCheck.problems(workspace, ScriptCheck.scripts(checked.term)))
