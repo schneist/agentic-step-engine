@@ -9,6 +9,14 @@ if [ -n "$treffer" ] || [ -n "$(git diff --cached --name-only --diff-filter=U)" 
   exit 1
 fi
 
+# L#75: kein Commit, solange ein Lauf aus tools/lauf.sh diesen Klon benutzt (die Serie misst den Stand des Klons).
+# Ein Commit aus einem Lauf selbst (ASE_LAUF=1, gesetzt von tools/lauf-waechter.sh, etwa auction-commit.sh) geht durch.
+if [ "${ASE_LAUF:-}" != 1 ] && [ -x tools/lauf-aktiv.sh ] && ! laeufe=$(tools/lauf-aktiv.sh .); then
+  echo "pre-commit: ein Lauf benutzt diesen Klon, abgelehnt (L#75): $laeufe" >&2
+  echo "Erst das Ende des Laufs abwarten (tools/lauf-warten.sh) oder in einem anderen Klon arbeiten." >&2
+  exit 1
+fi
+
 # L#58: Zusammenfassung und Einleitung des Artikels (O#71) ändern sich nur in einem Commit, der auch eine Vorlage an
 # den unabhängigen Leser oder dessen Bericht ändert (knowledge/o71/gegenpruefung-jaamas*.md). Anlass: Am 11.12. gingen
 # beide zweimal ohne Leser nach main; zwei Leser fanden danach falsche und zu starke Sätze.

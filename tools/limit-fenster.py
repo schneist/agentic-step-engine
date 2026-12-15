@@ -18,6 +18,9 @@ das Verzeichnis der Proben von Versuch 58 mit übergeben war; echt waren 0.00 US
 Bei Exit 1 nennt es auch, was das Warten kostet (L#73): Ein Lauf, der nach dem Fenster startet, findet den Cache
 des Laufs davor nicht mehr und kostet wie der erste (Versuch 60: Lauf 3, 4 Stunden 30 Minuten nach Lauf 2, 31.47 USD
 wie Lauf 1 mit 31.43; Lauf 2 gleich nach Lauf 1 kostete 20.03).
+Serien von ase schreiben kein result.json, sondern eine kosten.tsv (Name, USD, …; evals/9-zwei-fehler/o73/kosten.py);
+deren zweite Spalte zählt mit, wenn die Datei im Fenster geschrieben wurde (L#77: 0.00 USD gemeldet, als im Fenster
+3.66 USD der Serie o73-serie lagen).
 """
 import json
 import sys
@@ -57,6 +60,19 @@ def main(argv):
                     summe += antwort.get("total_cost_usd") or 0
                     zahl += 1
             except (ValueError, OSError):
+                pass
+        for f in Path(a).rglob("kosten.tsv"):
+            try:
+                if f.stat().st_mtime >= seit:
+                    for zeile in f.read_text().splitlines():
+                        spalten = zeile.split("\t")
+                        if len(spalten) > 1:
+                            try:
+                                summe += float(spalten[1])
+                                zahl += 1
+                            except ValueError:
+                                pass
+            except OSError:
                 pass
     print(f"limit-fenster: {summe:.2f} USD in {zahl} Antworten der letzten {stunden:g} Stunden, dazu {neu:.2f} USD neu: {summe + neu:.2f} USD, Grenze {grenze:.2f}")
     if attrappe:
