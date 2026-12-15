@@ -13,7 +13,9 @@ trait PlanModel[F[_]]:
 /** Ein Adapter kann planen und füllen; beide Anbieter teilen Prompts und Wiederholung. */
 trait ModelAdapter[F[_]] extends PlanModel[F] with FillModel[F]
 
-/** Ein Aufruf pro Plan oder Fill, ohne Gesprächsverlauf (D#44). Was ein Versuch davor falsch gemacht hat, steht in
+/** Ein Aufruf pro Plan oder Fill, ohne Gesprächsverlauf (D#44); nur claudecode hält Sitzungen für Löcher mit session
+  * (D#116), die übrigen Anbieter lehnen einen solchen Fill als ModelUnavailable ab, statt ihn ohne Sitzung zu füllen.
+  * Was ein Versuch davor falsch gemacht hat, steht in
   * errors der Anfrage. Wiederholt wird nur bei 429, 5xx und Verbindungsfehlern, mit retry-after oder wachsender
   * Pause; alles andere, was kein Fehlversuch des Modells ist, endet als ModelUnavailable.
   */
@@ -29,14 +31,24 @@ abstract class CallingAdapter[F[_]: Temporal](transport: Transport[F], config: M
   /** Fehlerantwort des Anbieters. */
   protected def error(status: Int, body: String): ModelError
 
-  def plan(request: PlanRequest): F[ModelReply] = call(request.nestingLimit, Prompt.plan(request))
+  def plan(request: PlanRequest): F[ModelReply] = call(this.request(request.nestingLimit, Prompt.plan(request)))
 
-  def fill(request: FillRequest): F[ModelReply] = call(request.nestingLimit, Prompt.fill(request))
+  def fill(request: FillRequest): F[ModelReply] =
+    request.envelope.session match
+      case Some(name) if !sessions =>
+        Temporal[F].raiseError(ModelUnavailable(ModelError.Endpoint(s"Anbieter ${config.provider} hält keine Sitzung (session „$name“, D#116)")))
+      case _ => call(fillRequest(request.nestingLimit, Prompt.fill(request), request.envelope.session))
+
+  /** Ob der Anbieter Sitzungen hält (D#116). */
+  protected def sessions: Boolean = false
+
+  /** Anfrage für einen Fill; mit Sitzung markiert sie der Anbieter, der Sitzungen hält (D#116). */
+  protected def fillRequest(nestingLimit: Int, user: String, session: Option[String]): String = request(nestingLimit, user)
 
   /** Ohne Ausnahme: für Tests und den Runner, der den Fehler selbst meldet. */
-  def attempt(nestingLimit: Int, user: String): F[Either[ModelError, ModelReply]] =
-    val body = request(nestingLimit, user)
+  def attempt(nestingLimit: Int, user: String): F[Either[ModelError, ModelReply]] = send(request(nestingLimit, user))
 
+  private def send(body: String): F[Either[ModelError, ModelReply]] =
     def go(retry: Int): F[Either[ModelError, ModelReply]] =
       transport.post(body).flatMap {
         case Left(reason) =>
@@ -50,8 +62,8 @@ abstract class CallingAdapter[F[_]: Temporal](transport: Transport[F], config: M
 
     go(0)
 
-  private def call(nestingLimit: Int, user: String): F[ModelReply] =
-    attempt(nestingLimit, user).flatMap {
+  private def call(body: String): F[ModelReply] =
+    send(body).flatMap {
       case Right(reply) => Temporal[F].pure(reply)
       case Left(e)      => Temporal[F].raiseError(ModelUnavailable(e))
     }

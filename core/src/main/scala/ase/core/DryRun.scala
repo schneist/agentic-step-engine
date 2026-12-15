@@ -97,9 +97,30 @@ object DryRun:
         val nesting = Term.nesting(term)
         val all = Attenuation.wellFormed(env, envLoc, config).toVector ++
           Option.when(nesting > config.nestingLimit)(Violation.NestingTooDeep(Location.root, nesting, config.nestingLimit)) ++
-          a.violations ++
+          a.violations ++ sessions(term) ++
           Option.when(a.worstCase > env.maxSteps)(Violation.StepBudgetExceeded(Location.root, a.worstCase, env.maxSteps))
         NonEmptyList.fromList(all.toList).toLeft(a)
+
+  /** Löcher mit ihrer Hülle, in der Reihenfolge, in der sie laufen können, mit dem Ort, den die Prüfung ihnen gibt. */
+  private def holes(t: Term, loc: Location): List[(Location, Envelope)] = t match
+    case Term.Hole(_, e, _, _)        => List(loc / "envelope" -> e)
+    case Term.Seq(steps, _)           => steps.zipWithIndex.flatMap((s, i) => holes(s, loc.at("steps", i)))
+    case Term.If(_, a, b, _)          => holes(a, loc / "thenT") ++ holes(b, loc / "elseT")
+    case Term.RepeatUntil(b, _, _, _) => holes(b, loc / "body")
+    case _                            => Nil
+
+  /** D#116: Ein Loch tritt einer Sitzung nur bei, wenn seine Sicht die jedes früheren Lochs derselben Sitzung umfasst;
+    * sonst sähe es über den Verlauf mehr als nach D#9. Ungültige Pfade meldet wellFormed.
+    */
+  private def sessions(term: Term): Vector[Violation] =
+    val members = holes(term, Location.root).flatMap((loc, e) => e.session.map(n => (n, loc, e.sees)))
+    members.zipWithIndex.toVector.flatMap { case ((name, loc, sees), i) =>
+      members.take(i).filter(_._1 == name).flatMap { (_, earlierLoc, earlierSees) =>
+        (RelPath.parse(sees), RelPath.parse(earlierSees)) match
+          case (Right(c), Right(p)) if !p.startsWith(c) => Some(Violation.SessionWidensSight(loc, name, sees, earlierLoc, earlierSees))
+          case _                                        => None
+      }
+    }
 
   private val Output = Shape(exitCode = false, output = true)
   private val NoResult = Shape(exitCode = false, output = false)
@@ -215,9 +236,13 @@ object DryRun:
 
     def think(goal: String, envelope: Envelope, verify: Option[Verify], origin: Origin): Check[StepResult] = ctx =>
       val at = ctx.loc / "envelope"
+      // Sitzungen legt nur ein Flow fest (D#116)
+      val session = origin match
+        case Origin.Model(_) => envelope.session.map(Violation.SessionFromModel(at / "session", _)).toVector
+        case Origin.Human    => Vector.empty
       val v = op(OpKind.Hole, ctx) ++
         Attenuation.wellFormed(envelope, at, ctx.config) ++
-        Attenuation.check(envelope, ctx.env, at, Attenuation.Mode.Hole)
+        Attenuation.check(envelope, ctx.env, at, Attenuation.Mode.Hole) ++ session
       val pass = Steps.add(1L, math.max(envelope.maxSteps, 0).toLong)
       val depth = 1 + math.max(envelope.maxDepth, 0)
       verify match

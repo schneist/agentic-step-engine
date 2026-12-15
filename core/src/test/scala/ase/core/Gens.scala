@@ -35,7 +35,7 @@ object Gens:
     AllowedCommand("sbt", List("test"))
   )
 
-  /** scope: auch Hüllen mit eigener Sicht (D#69); das Schema für Modellantworten kennt scopePrefix nicht. */
+  /** scope: auch Hüllen mit eigener Sicht (D#69) und Sitzung (D#116); das Schema für Modellantworten kennt beide nicht. */
   def anyEnvelope(scope: Boolean): Gen[Envelope] =
     for
       ops <- Gen.someOf(OpKind.values.toList)
@@ -44,7 +44,8 @@ object Gens:
       depth <- Gen.choose(0, 3)
       shell <- Gen.someOf(commands)
       sees <- if scope then Gen.option(Gen.oneOf(".", "src")) else Gen.const(None)
-    yield Envelope(ops.toSet, prefix, steps, depth, shell.toSet, sees)
+      session <- if scope then Gen.option(Gen.oneOf("a", "reparatur")) else Gen.const(None)
+    yield Envelope(ops.toSet, prefix, steps, depth, shell.toSet, sees, session)
 
   def anyPred(level: Int): Gen[Pred] =
     val leaves = Gen.oneOf(

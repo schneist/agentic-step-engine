@@ -93,3 +93,65 @@ class ClaudeCodeSuite extends munit.FunSuite:
     assertEquals(r.map(_.status), Right(200))
     assertEquals(r.map(x => ClaudeCode.reply(x.body)), Right(Right(ModelReply.Answer("""{"term":{"type":"Done","summary":"hallo"}}""", 5L, Some(TokenParts(5, 0, 0, 0))))))
     assertEquals(Files.list(work).count(), 0L)
+
+  test("Argumente mit Sitzung (D#116): erst --session-id, dann --resume, nie zugleich --no-session-persistence"):
+    val start = ClaudeCodeTransport.args("m", "high", "{}", Some(ClaudeCodeTransport.Session.Start("abc")))
+    val resume = ClaudeCodeTransport.args("m", "high", "{}", Some(ClaudeCodeTransport.Session.Resume("abc")))
+    assert(start.containsSlice(List("--session-id", "abc")) && !start.contains("--no-session-persistence") && !start.contains("--resume"))
+    assert(resume.containsSlice(List("--resume", "abc")) && !resume.contains("--no-session-persistence") && !resume.contains("--session-id"))
+    assertEquals(start.sliding(2).collectFirst { case List("--tools", v) => v }, Some(""))
+
+  private val holeEnv = Envelope(Set(OpKind.ReadFile), ".", 3, 0, Set.empty)
+  private def fillAt(e: Envelope) = FillRequest("fill-1", "2", 1, "x", e, 2, 5, Vector.empty, Vector.empty)
+
+  test("Anfrage mit Sitzung (D#116): nur Fills eines Lochs mit session tragen ihren Namen; der Prompt nennt ihn nicht"):
+    var bodies = Vector.empty[String]
+    val t: Transport[IO] = b => IO { bodies :+= b; Right(HttpReply(200, None, output("success", false, Some(submission)))) }
+    val plan = PlanRequest("plan-1", 1, "aufgabe", root, 5, Vector.empty)
+    def field(b: String, k: String) = io.circe.parser.parse(b).toOption.flatMap(_.hcursor.downField(k).as[String].toOption)
+    val a = ModelAdapter[IO](t, config, check)
+    runIO(a.plan(plan) >> a.fill(fillAt(holeEnv.copy(session = Some("reparatur")))) >> a.fill(fillAt(holeEnv)))
+    assertEquals(bodies.map(field(_, "session")), Vector(None, Some("reparatur"), None))
+    assert(!field(bodies(1), "prompt").exists(_.contains("reparatur")))
+    // der Fill-Prompt ist mit und ohne Sitzung Zeichen für Zeichen gleich
+    assertEquals(Prompt.fill(fillAt(holeEnv.copy(session = Some("reparatur")))), Prompt.fill(fillAt(holeEnv)))
+
+  test("Anbieter ohne Sitzungen (D#116): ein Fill mit session endet als ModelUnavailable, ohne Aufruf"):
+    var calls = 0
+    val t: Transport[IO] = _ => IO { calls += 1; Right(HttpReply(200, None, "{}")) }
+    for c <- List(ModelConfig.default, ModelConfig.ollama, ModelConfig.agy) do
+      val r = runIO(ModelAdapter[IO](t, c.copy(backoff = 1.millis), check).fill(fillAt(holeEnv.copy(session = Some("a")))).attempt)
+      assert(r.left.exists { case ModelUnavailable(ModelError.Endpoint(m)) => m.contains("D#116"); case _ => false }, s"${c.provider}: $r")
+    assertEquals(calls, 0)
+
+  test("Prozess mit Sitzungen (D#116): je Name eine Sitzung, fortgesetzt im eigenen Verzeichnis; ohne Namen wie vorher"):
+    assume(Platform.isLinux, s"Fake-Programm als Shell-Skript nur unter Linux, hier ${Platform.current}")
+    // schreibt Verzeichnis und Argumente in ein Protokoll außerhalb des Arbeitsverzeichnisses
+    val log = Files.createTempFile("cc-log", ".txt")
+    val exe = fake(
+      s"""echo "$$(pwd) $$*" >> ${log}
+         |printf '{"type":"result","subtype":"success","is_error":false,"structured_output":{"term":{"type":"Done","summary":"x"}},"usage":{"input_tokens":5}}'
+         |""".stripMargin
+    )
+    val work = Files.createTempDirectory("cc-work")
+    val c = config.copy(endpoint = exe.toString, workDir = work.toString)
+    val transport = ClaudeCodeTransport[IO](c)
+    def body(s: Option[String]) = s.fold(ClaudeCode.request(c, "SYS", 4, "hallo"))(n => ClaudeCode.request(c, "SYS", 4, "hallo").deepMerge(Json.obj("session" -> Json.fromString(n)))).noSpaces
+    for s <- List(Some("a"), Some("b"), Some("a"), None, Some("b")) do assertEquals(runIO(transport.post(body(s))).map(_.status), Right(200))
+    val lines = Files.readAllLines(log).toArray.toList.map(_.toString)
+    def dir(l: String) = l.takeWhile(_ != ' ')
+    def started(l: String) = "--session-id ([0-9a-f-]{36})".r.findFirstMatchIn(l).map(_.group(1)).getOrElse(fail(l))
+    val (a, b) = (started(lines(0)), started(lines(1)))
+    assertNotEquals(a, b)
+    assert(lines(2).contains(s"--resume $a") && !lines(2).contains("--session-id"), lines(2))
+    assert(lines(4).contains(s"--resume $b"), lines(4))
+    assertEquals(List(dir(lines(0)), dir(lines(2))), List(work.resolve(s"sitzung-$a").toString, work.resolve(s"sitzung-$a").toString))
+    assertEquals(List(dir(lines(1)), dir(lines(4))), List(work.resolve(s"sitzung-$b").toString, work.resolve(s"sitzung-$b").toString))
+    assert(lines(3).contains("--no-session-persistence") && !dir(lines(3)).contains("sitzung-"), lines(3))
+    // die Verzeichnisse der Sitzungen bleiben, ohne die Dateien der Aufrufe; das des Aufrufs ohne Sitzung geht
+    assertEquals(Files.list(work).toArray.toList.map(_.toString).sorted, List(work.resolve(s"sitzung-$a").toString, work.resolve(s"sitzung-$b").toString).sorted)
+    assertEquals(Files.list(work.resolve(s"sitzung-$a")).count(), 0L)
+    // ein neuer Transport (neuer Prozess von ase, etwa Fortsetzen nach einer Frage, D#114) beginnt jede Sitzung neu
+    assertEquals(runIO(ClaudeCodeTransport[IO](c).post(body(Some("a")))).map(_.status), Right(200))
+    val again = Files.readAllLines(log).toArray.toList.map(_.toString).last
+    assert(again.contains("--session-id") && !again.contains(a), again)

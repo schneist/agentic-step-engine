@@ -70,8 +70,10 @@ ToTerm: AgentAlg[TermWriter] schreibt Terme; fromTerm[F[_]](t: Term)(alg: AgentA
 =====================================================================
 ENVELOPE (Hülle eines Agentenschritts)
 =====================================================================
-case class Envelope(allowedOps: Set[OpKind], pathPrefix: Path, maxSteps: Int, maxDepth: Int, shellAllowlist: Set[AllowedCommand], scopePrefix: Option[Path])
+case class Envelope(allowedOps: Set[OpKind], pathPrefix: Path, maxSteps: Int, maxDepth: Int, shellAllowlist: Set[AllowedCommand], scopePrefix: Option[Path], session: Option[String])
   -- scopePrefix: unter welchem Pfad der Agentenschritt Ergebnisse früherer Schritte sieht; ohne Angabe der pathPrefix (D#69)
+  -- session: Name einer Sitzung des Modells, die Agentenschritte desselben Namens teilen; nur in Flows, ein späterer
+     Schritt der Sitzung sieht mindestens so viel wie jeder frühere; nur claudecode (D#116)
 case class AllowedCommand(binary: String, requiredPrefixArgs: List[String])  -- "git" + List("status"), nicht nur "git"
 
 Attenuation-Gesetz (als Property-Test):

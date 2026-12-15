@@ -45,13 +45,15 @@ object CliProcess:
       workDir: Path,
       timeout: FiniteDuration,
       env: Map[String, String],
-      grace: FiniteDuration = Grace
+      grace: FiniteDuration = Grace,
+      keep: Option[Path] = None
   ): Either[String, HttpReply] =
     if command.map(_.length + 3).sum > MaxArgs then
       Right(HttpReply(413, None, s"Kommandozeile mit ${command.map(_.length + 3).sum} Zeichen; höchstens $MaxArgs."))
     else
       Files.createDirectories(workDir)
-      val dir = Files.createTempDirectory(workDir, s"$name-")
+      // keep (D#116): ein festes Verzeichnis je Sitzung, das bleibt; nur die Dateien des Aufrufs gehen danach
+      val dir = keep.fold(Files.createTempDirectory(workDir, s"$name-"))(Files.createDirectories(_))
       try
         files.foreach((file, content) => Files.writeString(dir.resolve(file), content, UTF_8))
         Files.writeString(dir.resolve("stdin.txt"), stdin, UTF_8)
@@ -78,9 +80,11 @@ object CliProcess:
       catch case NonFatal(e) => Left(e.getClass.getSimpleName + Option(e.getMessage).fold("")(": " + _))
       finally
         try
-          val paths = Files.walk(dir)
-          try paths.sorted(Comparator.reverseOrder()).forEach(p => Files.deleteIfExists(p))
-          finally paths.close()
+          if keep.nonEmpty then (files.keys ++ List("stdin.txt", "out.json", "err.txt")).foreach(f => Files.deleteIfExists(dir.resolve(f)))
+          else
+            val paths = Files.walk(dir)
+            try paths.sorted(Comparator.reverseOrder()).forEach(p => Files.deleteIfExists(p))
+            finally paths.close()
         catch case NonFatal(_) => ()
 
   /** workDir aus der Konfiguration, sonst ein Unterverzeichnis des temporären Verzeichnisses der JVM. */

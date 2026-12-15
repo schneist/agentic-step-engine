@@ -124,7 +124,8 @@ object Explain:
     val shell = Option.when(e.shellAllowlist.nonEmpty)(s" · shell: ${e.shellAllowlist.toList.map(_.show).sorted.mkString(", ")}")
     val steps = if e.maxSteps == 1 then "1 Schritt" else s"${e.maxSteps} Schritte"
     val scope = e.scopePrefix.fold("")(s => s" · sieht Ergebnisse unter $s")
-    s"darf $ops · unter ${e.pathPrefix}$scope · max $steps · Tiefe ${e.maxDepth}${shell.getOrElse("")}"
+    val session = e.session.fold("")(n => s" · Sitzung $n")
+    s"darf $ops · unter ${e.pathPrefix}$scope · max $steps · Tiefe ${e.maxDepth}${shell.getOrElse("")}$session"
 
   private def interpreter(code: List[Vector[String]], check: CheckConfig, implicits: Implicits): AgentAlg[Out] = new AgentAlg[Out]:
     private def pad(indent: Int): String = "  " * indent

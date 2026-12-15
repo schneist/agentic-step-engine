@@ -1,0 +1,35 @@
+{
+  "model": {
+    "provider": "claudecode",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "endpoint": "claude",
+    "sharedSession": true
+  },
+  "scripts": [
+    "./run-tests.sh"
+  ],
+  "sandbox": {
+    "programs": {
+      "sbt": {
+        "mounts": [
+          {
+            "path": "/opt/sbt"
+          },
+          {
+            "path": "~/.sbt",
+            "write": true
+          },
+          {
+            "path": "~/.ivy2",
+            "write": true
+          },
+          {
+            "path": "~/.cache/coursier",
+            "write": true
+          }
+        ]
+      }
+    }
+  }
+}

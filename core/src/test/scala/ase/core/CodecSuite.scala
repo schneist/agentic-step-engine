@@ -52,3 +52,10 @@ class CodecSuite extends munit.FunSuite:
     val wide = e.copy(scopePrefix = Some("."))
     assertEquals(Codec.decodeEnvelope(Codec.envelope(wide), Location.root), Right(wide))
     assertNotEquals(TermHash.of(Term.Done("x", Origin.Human), wide), TermHash.of(Term.Done("x", Origin.Human), e))
+
+  test("session: nur geschrieben, wenn gesetzt; Roundtrip; geht in den Hash (D#116)"):
+    val e = Envelope(Set(OpKind.ReadFile), "src/", 3, 0, Set.empty)
+    assert(!Codec.envelope(e).noSpaces.contains("session"))
+    val s = e.copy(session = Some("reparatur"))
+    assertEquals(Codec.decodeEnvelope(Codec.envelope(s), Location.root), Right(s))
+    assertNotEquals(TermHash.of(Term.Done("x", Origin.Human), s), TermHash.of(Term.Done("x", Origin.Human), e))
