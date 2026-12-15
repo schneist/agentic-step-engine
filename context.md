@@ -99,6 +99,7 @@ Siehe findings.md, Abschnitt "Offen". Werden beim OK zu Schritt 1 entschieden un
 - **Räumperiode** (O#71, Satz P): Abstand zwischen zwei Räumungen der Börse. Länger heißt mehr Aufträge je Sitzung (Fixanteil gespart) und mehr Warten.
 - **Stand-Datei** (`Stand`, D#114): `R.stand.json` neben dem Record-Log eines Laufs, der an einer Frage endete: termHash, Schritt, Frage, Tree-Hash des Arbeitsverzeichnisses und Zeit. Eine Antwort wird nur angenommen, wenn alles noch stimmt.
 - **Lauf-Log** (`RunLog`): Die Darstellung des Record-Logs für Menschen, im Format des README.
+- **Lauf-Eintrag** (L#75): Datei `<git-dir>/ase-laeufe/<name>` eines Klons, die `tools/lauf.sh` beim Start schreibt; ihre Zeile ist der Pfad der Sperre des Laufs. Solange die Sperre gehalten wird, gilt der Klon als benutzt: pre-commit und der Schreib-Hook lehnen Änderungen ab. `tools/lauf-aktiv.sh` nennt aktive Läufe und entfernt Einträge beendeter.
 - **ToolCheck**: Die reine Prüfung eines Werkzeugaufrufs gegen seine Hülle (Operation, Pfade, Allowlist, Policy). LocalTools ruft sie vor jedem Syscall, Replay vor jedem abgespielten Aufruf (D#32).
 - **Aufruf eines Agentenschritts**: Jede Ausführung eines Hole-Knotens, auch jede in einem weiteren Durchlauf von RepeatUntil; jeder Aufruf hat sein eigenes Budget (D#34).
 - **Mutationsprobe**: Einen behobenen Fehler absichtlich wieder einbauen und prüfen, ob ein Gesetz ihn findet. Belegt, dass ein Gesetz prüft, was sein Name behauptet.

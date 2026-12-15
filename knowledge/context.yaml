@@ -901,6 +901,9 @@ lessons:
   - { id: "L#72", type: lesson, status: recorded, source: "findings.md#L#72", verified: 2026-12-13, title: "Raster einer anderen Regel als Maß genommen, für wie viele Käufer eine Meldung gewinnt; threshold.py knapp prüft die Suche an Beispiel X, Zählungen heißen untere Schranken" }
   - { id: "L#73", type: lesson, status: recorded, source: "findings.md#L#73", verified: 2026-12-13, title: "Kosten einer Serie über zwei Fenster zu niedrig geschätzt; limit-fenster nennt bei Exit 1, dass ein Lauf nach dem Fenster wie der erste kostet" }
   - { id: "L#74", type: lesson, status: recorded, source: "findings.md#L#74", verified: 2026-12-13, title: "Dauer auf mehreren Kernen als Summe durch Kerne; dauer-hochrechnen verlangt mit --kerne den längsten Fall" }
+  - { id: "L#75", type: lesson, status: recorded, source: "findings.md#L#75", verified: 2026-12-15, title: "Während einer Serie in den gemessenen Klon geschrieben; lauf.sh trägt den Lauf im Klon ein, pre-commit und Schreib-Hook sperren bis zum Ende", files: [tools/lauf.sh, tools/lauf-aktiv.sh, tools/lauf-sperre-schreiben.sh, tools/lauf-aktiv-test.sh, .githooks/pre-commit, .claude/settings.json] }
+  - { id: "L#76", type: lesson, status: recorded, source: "findings.md#L#76", verified: 2026-12-15, title: "Prototyp verletzte D#9, die Regel seines offenen Punkts; vor der Messung gegen jede genannte Regel an einem echten Lauf prüfen" }
+  - { id: "L#77", type: lesson, status: recorded, source: "findings.md#L#77", verified: 2026-12-15, title: "limit-fenster zählte ase-Serien nicht; zählt jetzt kosten.tsv im Fenster", files: [tools/limit-fenster.py, tools/limit-fenster-test.sh] }
 evals:
   - id: eval.1
     type: eval
