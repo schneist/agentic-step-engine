@@ -41,3 +41,31 @@ for n, pin, pout in andere:
     c_lo+=kosten(E2,pin,pout,1000); c_hi+=kosten(E2,pin,pout,3000)
 print(f"B: {3*E2+10*(E1+E2)} calls, {b_lo:.2f} to {b_hi:.2f} USD")
 print(f"C: {13*E2} calls, {c_lo:.2f} to {c_hi:.2f} USD")
+
+# Günstigste Stufe je Modell (Preisliste 11./15.12.2026): Claude 5.5 und GPT-6 ohne Batch- und Flex-Preis, global 10 % unter
+# regional; offene Modelle Flex = Batch = halber Preis; Llama 4 Maverick nur Batch (nicht Flex), hier Standard.
+beste = {  # name: (in, out, Stufe)
+ "Claude Haiku 5.5": (0.10, 0.50, "global"), "Claude Sonnet 5.5": (2.0, 10.0, "global"), "Claude Opus 5.5": (4.0, 20.0, "global"),
+ "OpenAI GPT-6 Sol": (2.0, 10.0, "global"), "OpenAI GPT-6 Luna": (0.10, 0.50, "global"),
+ "Amazon Nova Pro": (0.4, 1.6, "flex"), "Amazon Nova 2.0 Lite": (0.15, 1.25, "flex global"),
+ "Meta Llama 4 Maverick": (0.24, 0.97, "standard"), "DeepSeek v3.2": (0.31, 0.925, "flex"),
+ "Qwen3 235B A22B": (0.11, 0.44, "flex"), "Mistral Large 3": (0.25, 0.75, "flex"),
+ "OpenAI gpt-oss-120b": (0.075, 0.30, "flex"), "Google Gemma 3 27B": (0.12, 0.19, "flex"),
+}
+print("\ncheapest tier per model:")
+res = {"A": [0, 0], "B": [0, 0], "C": [0, 0]}
+for n, pin, pout, o1, o2 in claude:
+    bi, bo, stufe = beste[n]
+    e1 = kosten(E1, bi, bo, o1); e2 = kosten(E2, bi, bo, o2)
+    print(f"{n:24} {stufe:12} {e1+e2:8.2f} {1.5*(e1+e2):9.2f}")
+    for k, lo, hi in (("A", e1+e2, 1.5*(e1+e2)), ("B", e2, 1.5*e2), ("C", e2, 1.5*e2)):
+        res[k][0] += lo; res[k][1] += hi
+for n, pin, pout in andere:
+    bi, bo, stufe = beste[n]
+    lo, hi = kosten(E1+E2, bi, bo, 1000), kosten(E1+E2, bi, bo, 3000)
+    c_lo, c_hi = kosten(E2, bi, bo, 1000), kosten(E2, bi, bo, 3000)
+    print(f"{n:24} {stufe:12} {lo:8.2f} {hi:9.2f}")
+    for k, a, b in (("A", lo, hi), ("B", lo, hi), ("C", c_lo, c_hi)):
+        res[k][0] += a; res[k][1] += b
+for k, (lo, hi) in res.items():
+    print(f"package {k}: {lo:.2f} to {hi:.2f} USD")

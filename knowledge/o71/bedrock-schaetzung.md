@@ -50,6 +50,24 @@ total (13 models)           23205    20202   194.86    401.87
 hand check opus E1: 33.55
 B: 38052 calls, 141.29 to 321.52 USD
 C: 20202 calls, 89.38 to 185.07 USD
+
+cheapest tier per model:
+Claude Haiku 5.5         global           3.15      4.73
+Claude Sonnet 5.5        global          30.38     45.57
+Claude Opus 5.5          global          55.34     83.01
+OpenAI GPT-6 Sol         global          40.07    106.85
+OpenAI GPT-6 Luna        global           2.00      5.34
+Amazon Nova Pro          flex             6.68     17.36
+Amazon Nova 2.0 Lite     flex global      4.67     13.02
+Meta Llama 4 Maverick    standard         4.04     10.52
+DeepSeek v3.2            flex             4.12     10.30
+Qwen3 235B A22B          flex             1.84      4.77
+Mistral Large 3          flex             3.34      8.35
+OpenAI gpt-oss-120b      flex             1.25      3.26
+Google Gemma 3 27B       flex             1.04      2.30
+package A: 157.92 to 315.38 USD
+package B: 109.22 to 242.33 USD
+package C: 72.31 to 145.00 USD
 ```
 
 Varianten: A alle 13 Modelle mit E1 und E2; B ohne E1 für die drei Claude-Modelle (Tabelle 1 liegt für sie vor); C nur
@@ -82,3 +100,29 @@ auflisten; ducktest-ase ohne Rolle kein Bedrock). Kennungen aus `bedrock list-fo
 Nova 2 Pro und Gemma 4 stehen in der Preisliste, aber in keiner geprüften Region (us-east-1, us-east-2, us-west-2,
 eu-central-1) in der Modellliste; ersetzt durch Nova Pro und Gemma 3 27B, Schätzung oben neu gerechnet. In
 eu-central-1 gibt es die drei Claude-Modelle, GPT-6 Sol und Luna und Qwen3 235B; die übrigen dort nicht geprüft.
+
+## Nachtrag: günstigster Weg je Modell (16.12.)
+
+Nutzer: „do a check if we are selecting most cost effective way to use these models (batch eg)“. Preise je Stufe aus der
+AWS Price List (Standard, Batch, Flex, Priority; regional und global); Parameter der API aus der aws-CLI der Sitzung
+(botocore 1.43.62: `Converse` hat `serviceTier` mit `priority`, `default`, `flex`, `reserved`; `bedrock` hat
+`CreateModelInvocationJob`).
+
+- **Claude 5.5 und GPT-6 Sol/Luna:** kein Batch- und kein Flex-Preis in der Preisliste; das globale Inferenzprofil
+  (`global.`) kostet 10 % weniger als das regionale (Opus 4.0/20.0 statt 4.4/22.0 USD je Million). Diese fünf machen den
+  größten Teil der Kosten aus.
+- **Offene Modelle:** Flex und Batch je halber Preis (etwa DeepSeek V3.2 0.31/0.925 statt 0.62/1.85). Flex ist ein Feld
+  im Aufruf; Batch braucht einen S3-Eimer, eine Dienstrolle mit PassRole und Aufträge, die bis zu 24 Stunden laufen. Bei
+  gleichem Preis also Flex. Llama 4 Maverick hat Batch, aber kein Flex; Batch spart dort 2 bis 5 USD, den Aufwand nicht
+  wert.
+- **Zwischenspeicher für Eingaben:** lohnt nicht; die Fragen haben etwa 700 Tokens und unterscheiden sich ab der zweiten
+  Zeile (die Aufträge des Käufers stehen vor der Regel), und die Eingabe ist bei den teuren Modellen der kleinere Teil.
+- **Nicht gespart:** Ausgabelänge und Denkaufwand bleiben bei der Vorgabe der Anbieter; sie zu kürzen änderte, was
+  gemessen wird. `maxTokens` wird als Schutz gegen ausufernde Antworten gesetzt (8000; haiku hatte unter pay-as-bid
+  ein 90. Perzentil von 5945) und berichtet.
+- **Global heißt:** Anfragen können in jeder Region der Welt bearbeitet werden. Die Runden sind gezogene Zahlen ohne
+  Personenbezug; wer die Daten in der EU halten will, nimmt `eu-central-1` mit regionalen Preisen und weniger Modellen.
+
+Ergebnis mit der günstigsten Stufe (oben, „cheapest tier“): A 157.92 bis 315.38, B 109.22 bis 242.33, C 72.31 bis 145.00
+USD, gegen 194.86 bis 401.87, 141.29 bis 321.52 und 89.38 bis 185.07 mit Standardpreisen. Ob Flex für jedes Modell
+angenommen wird und ob die Rolle es darf, zeigt erst die Probe.
