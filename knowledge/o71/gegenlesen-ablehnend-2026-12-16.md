@@ -272,3 +272,22 @@ Tags: [V] verified in the draft or Lean text; [H] my own hand calculation, not r
 - No cited paper was consulted; every [M] needs a source check.
 - Whether the program's clearing meets the hypotheses.
 - All [H] items are single hand calculations in simplified one-supplier cases, so review them before relying on this report.
+
+## Nachtrag: Kontrollversuch 61 (16. Dezember)
+
+Nutzer: „control experiment“, dann „Ja, 3 runs, cap 55 USD“. Versuch 61 in auction (`agents/README.md`, Abschnitte
+„Trial 61“; Arme `98c9f4a`, Probe `2b59b11`, Serie `accdd20`, Rohdaten `ff38075`): die 74 Käufer der 30 Runden von
+Versuch 35, fünf Texte für „What you pay“ (Pivot; Pivot mit wirkungslosem Satz über den gemeldeten Wert; doppelter
+Pivot, beste Meldung etwa die Hälfte; halber Pivot, beste etwa das Doppelte; keine Regel), haiku, sonnet, opus, drei
+Läufe, 3330 Aufrufe, 33.50 USD. Ergebnis (aus `kontrolle61.py`):
+
+- opus: unter dem doppelten Pivot Median 50.0 % des Werts, 161 von 220 gültigen nahe der besten Höhe, eigene Aufträge
+  14; unter dem halben Median 200.0 %, 188 von 221, eigene 23; unter Pivot 222 von 222 eigene.
+- haiku: eigene Aufträge in 207 bis 222 von 222 in jedem Arm, auch ohne Regel (221).
+- sonnet: dazwischen (eigene 103 und 86 von 222 unter doppelt und halb).
+- Der wirkungslose Satz über den gemeldeten Wert bewegt kein Modell (222, 221, 222 von 222).
+- Ohne Regel nennen die Modelle die gegebenen Zahlen: 221, 213, 203 von 222.
+
+Für den Punkt 1 des Gutachtens Versuche heißt das: Bei opus folgt die Meldung der Zahlung, auch wo sie die Wahrheit
+nicht zur besten macht; bei haiku ist die wahre Meldung unter Pivot das Abschreiben der gegebenen Zahlen. Nicht
+geprüft: das Modell des zweiten Anbieters; die Runden mit Fehlbetrag der überdeckten Regel.
