@@ -38,18 +38,18 @@ Claude Sonnet 5.5            1785     1554    33.42     50.12
 Claude Opus 5.5              1785     1554    60.87     91.31
 OpenAI GPT-6 Sol             1785     1554    44.07    117.53
 OpenAI GPT-6 Luna            1785     1554     2.20      5.88
-Amazon Nova 2.0 Pro          1785     1554    41.32    114.78
+Amazon Nova Pro              1785     1554    13.36     34.73
 Amazon Nova 2.0 Lite         1785     1554    10.28     28.65
 Meta Llama 4 Maverick        1785     1554     4.04     10.52
 DeepSeek v3.2                1785     1554     8.25     20.60
 Qwen3 235B A22B              1785     1554     3.67      9.55
 Mistral Large 3              1785     1554     6.68     16.70
 OpenAI gpt-oss-120b          1785     1554     2.50      6.51
-Google Gemma 4 31B           1785     1554     1.80      4.47
-total (13 models)           23205    20202   222.59    481.82
+Google Gemma 3 27B           1785     1554     2.04      4.57
+total (13 models)           23205    20202   194.86    401.87
 hand check opus E1: 33.55
-B: 38052 calls, 169.02 to 401.47 USD
-C: 20202 calls, 102.28 to 222.28 USD
+B: 38052 calls, 141.29 to 321.52 USD
+C: 20202 calls, 89.38 to 185.07 USD
 ```
 
 Varianten: A alle 13 Modelle mit E1 und E2; B ohne E1 für die drei Claude-Modelle (Tabelle 1 liegt für sie vor); C nur
@@ -60,3 +60,25 @@ E2 für alle 13.
 Stapelverarbeitung, falls gewünscht), Freischaltung der Modelle im Konto, Wahl der Region (eu-central-1 hat womöglich
 nicht alle Modelle). Ein Aufrufer für die Bedrock-API in auction (`agents/`), mit Kostenwächter und Probe je Arm und
 Modell. Die Aufrufe zählen nicht auf das Limit des Kontos, auf dem die Sitzung läuft.
+
+## Nachtrag: Rechte wirken, Modellkennungen (16.12.)
+
+Nutzer hat S-bedrock ausgeführt („>>> BLOCK S-bedrock OK“). `tools/aws/bedrock-pruefen.sh us-east-1`: fünfmal ok
+(Schlüssel gehört zu ducktest-ase; Rolle angenommen; 101 Modelle mit Textausgabe in us-east-1; Rolle darf S3 nicht
+auflisten; ducktest-ase ohne Rolle kein Bedrock). Kennungen aus `bedrock list-foundation-models` (Rolle, ohne Kosten):
+
+| Modell | Kennung | Aufruf |
+|---|---|---|
+| Claude Haiku / Sonnet / Opus 5.5 | `anthropic.claude-haiku-5-5`, `-sonnet-5-5`, `-opus-5-5` | Inferenzprofil `us.` oder `global.` |
+| GPT-6 Sol / Luna | `openai.gpt-6-sol`, `openai.gpt-6-luna` | Inferenzprofil |
+| Nova Pro / Nova 2 Lite | `amazon.nova-pro-v1:0`, `amazon.nova-2-lite-v1:0` | auf Abruf / Profil |
+| Llama 4 Maverick | `meta.llama4-maverick-17b-instruct-v1:0` | Profil |
+| DeepSeek V3.2 | `deepseek.v3.2` | auf Abruf |
+| Qwen3 235B A22B 2507 | `qwen.qwen3-235b-a22b-2507-v1:0` | auf Abruf, nicht in us-east-1 (us-east-2, us-west-2, eu-central-1) |
+| Mistral Large 3 | `mistral.mistral-large-3-675b-instruct` | auf Abruf |
+| gpt-oss-120b | `openai.gpt-oss-120b-1:0` | auf Abruf |
+| Gemma 3 27B | `google.gemma-3-27b-it` | auf Abruf |
+
+Nova 2 Pro und Gemma 4 stehen in der Preisliste, aber in keiner geprüften Region (us-east-1, us-east-2, us-west-2,
+eu-central-1) in der Modellliste; ersetzt durch Nova Pro und Gemma 3 27B, Schätzung oben neu gerechnet. In
+eu-central-1 gibt es die drei Claude-Modelle, GPT-6 Sol und Luna und Qwen3 235B; die übrigen dort nicht geprüft.

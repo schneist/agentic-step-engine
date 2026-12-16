@@ -11,10 +11,10 @@ claude = [  # name, in $/M, out $/M, Ausgabe E1 (Mittel der drei Regeln), Ausgab
 ]
 andere = [
  ("OpenAI GPT-6 Sol", 2.2, 11.0), ("OpenAI GPT-6 Luna", 0.11, 0.55),
- ("Amazon Nova 2.0 Pro", 1.375, 11.0), ("Amazon Nova 2.0 Lite", 0.33, 2.75),
+ ("Amazon Nova Pro", 0.8, 3.2), ("Amazon Nova 2.0 Lite", 0.33, 2.75),   # Nova 2 Pro nicht in der Modellliste (16.12.)
  ("Meta Llama 4 Maverick", 0.24, 0.97), ("DeepSeek v3.2", 0.62, 1.85),
  ("Qwen3 235B A22B", 0.22, 0.88), ("Mistral Large 3", 0.5, 1.5),
- ("OpenAI gpt-oss-120b", 0.15, 0.6), ("Google Gemma 4 31B", 0.14, 0.4),
+ ("OpenAI gpt-oss-120b", 0.15, 0.6), ("Google Gemma 3 27B", 0.23, 0.38),   # Gemma 4 nicht in der Modellliste
 ]
 def kosten(n, pin, pout, out): return n * (IN * pin + out * pout) / 1e6
 tot_lo = tot_hi = 0
