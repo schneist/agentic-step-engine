@@ -32,8 +32,7 @@ give language-model agents a buyer's true orders and a payment rule in plain wor
 feedback, in a market with posted supply schedules. Where payment ignores the statement, two of three models of one
 provider often overstate orders worth being served; where the buyer pays what it states, all four models understate
 on average. Controls with one provider's models separate two behaviours: when the pivot payment is scaled so
-that half or double the true figures are a best answer, the top tier moves there (median 50 % and 200 %), while the
-lowest tier keeps the given figures; the middle tier lies between. Under the Clarke pivot itself, where the true
+that half or double the true figures are a best answer, the top tier moves there (median 50 % and 200 %; whether by working the payment out or by rescaling stays open), while the lowest tier keeps the given figures; the middle tier lies between. Under the Clarke pivot itself, where the true
 figures are a best answer, both state them (220 and 222 of 222); on 80 larger rounds four models of two providers
 state the true orders in all 2380 cases. In one run, misstatements cost 0.06 to 7.2 % of surplus; between runs it
 varies more. Under quantity discounts the pivot rule can run a deficit; clearing and settling as if there were no
@@ -127,3 +126,17 @@ alle 248 Zahlen in einer Quelle (`tools/zahlenprobe.py`), alle 26 Literaturangab
 Neu gegenüber dem alten Entwurf und von keinem Leser gelesen: Einleitung, Abschnitt 4 „Terms“ und die Fassung von
 Satz 2, Abschnitt 6.2 (Kontrollen), 6.3 (Rückmeldung, Versuch 36), Abschnitt 7 ohne die Regeln um den Fehlbetrag,
 Diskussion, Grenzen und Schluss. Der ganze Entwurf geht an einen neuen unabhängigen Leser.
+
+**Bericht eines neuen unabhängigen Lesers zum ganzen Entwurf** (16.12., zu `8f859b9`): alle geprüften Zahlen stimmen
+(Tabellen 1 bis 5, Versuche 36 bis 38 und 61, freie Preise aus `round45`, Tabellen C.1 und C.2); 15 Punkte, alle
+eingearbeitet. Die wichtigsten: In Einleitung, Abschnitt 4 und 7 fehlte bei Satz 2 „efficient“ (ohne das Wort ist er
+falsch, Pivot zu Listenpreisen sammelt mehr); „cannot be told apart“ sagte mehr als Satz 1 (die Wahrheit ist *eine*
+beste Antwort, andere Meldungen können gleich gut sein; dass opus unter Pivot die Wahrheit nannte, ist gemessen); der
+Fehlbetrag bei Rabatt auf alle Einheiten entsteht nur, wo das Wegnehmen eines Käufers den Anbieter unter die Schwelle
+bringt (von der Sitzung an Schwelle 3 nachgerechnet: Fehlbetrag 60 = 3 · 2 · 10, mit 4 Einheiten 0); „kinds“ in der
+Diskussion; „list prices“ für zwei Regeln; Falle: 141 bis 165 der Abweichungen gewinnen, nicht alle, acht Tage vor den
+Kontrollen; Rückmeldung 365 von 370, nicht „did not move“; Grenzen zu gleichen Modellen je Runde, Einzelabweichung
+gegen wahre Meldungen der anderen, Kontrollen nur auf kleinen Runden. Zusammenfassung Fassung 5: ein Halbsatz „whether
+by working the payment out or by rescaling stays open“ (249 Wörter). Offen und als TODO im Entwurf: Intervalle für die
+Kontrollen, gebündelt nach Käufer; Literatur zu Rechenmärkten und zu verhandelnden Sprachmodellen.
+Vom Leser nicht gelesen: die eingearbeiteten Sätze; sie gehen zum zweiten Lesen.
