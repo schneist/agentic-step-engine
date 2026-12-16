@@ -33,9 +33,9 @@ understate on average. Where it pays what its presence costs the others (the Cla
 providers, state the true orders in all 2380 cases. In controls with one provider's models, scaling the pivot payment
 so that half or double the true figures are a best answer moves the top-tier model there (median 50 % and 200 %);
 the lowest tier keeps the given figures even where other figures are best. In one run, misstatements cost 0.06 to
-7.2 % of surplus by model and rule; between runs it varies more. Under quantity discounts the pivot rule can run a
-deficit; clearing at list prices avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn rounds and 1.0
-to 8.9 % with a session discount measured on short tasks.
+7.2 % of surplus; between runs it varies more. Under quantity discounts the pivot rule can run a
+deficit; clearing at list prices avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn rounds with a
+discount and 1.0 to 8.9 % with a session discount measured on short tasks and assumed worths.
 
 ## Main statements
 
@@ -46,12 +46,12 @@ to 8.9 % with a session discount measured on short tasks.
 - A5. Under the scaled payments opus states a median 50.0 % and 200.0 % of the true worth and its own orders in 14 of 220 and 23 of 221 valid answers, against 222 of 222 under the unscaled pivot rule; where the own orders are not a best statement it states them in 2 of 46 and 0 of 15 answers. [Einheit: Antworten; Nenner: 220, 221, 46 und 15; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben 74 Käufer, drei Läufe, derselbe Tag)]
 - A6. haiku states its own orders in 207 to 222 of 222 answers under each of the five texts, 221 where no rule is described; where the own orders are not a best statement it still states them in 44 of 48 (scaled by 2) and 14 of 15 answers (scaled by 1/2); sonnet does so in 16 of 48 and 4 of 15. [Einheit: Antworten; Nenner: 48 und 15 je Modell; Art: Befund; Vergleich: gleich (dieselben Käufer, drei Läufe, derselbe Tag)]
 - A7. That opus states the scaled figures comes from working out the payment for the round. Andere Lesart: opus applies a general rescaling to the form of the sentence (a factor times something the statement enters only through the decision, so state one over the factor), without working out this round's payment. Probe: nicht getrennt; opus also scales where the own orders stay best (12 own orders in 174 answers and 23 in 206), which fits both readings; a rule whose best answer is not a rescaling, asked beside the scaled rules, would separate them. Im Text: „moves the top-tier model there“. [Einheit: Antworten; Nenner: 174 und 206; Art: Lesart; Vergleich: gleich (dasselbe Modell, dieselben Käufer und Läufe)]
-- A8. Naming the rule does not follow the text: answers of opus carry "vcg", "clarke", "vickrey" or "groves" in 142 of 222 under the pivot rule, 109 of 222 where no rule is described, and 1 and 0 under the scaled payments. [Einheit: Antworten; Nenner: 222 je Arm; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, Läufe und Tag)]
+- A8. Answers of opus name the rule ("vcg", "clarke", "vickrey" or "groves") in 142 of 222 under the pivot rule, 1 and 0 of 222 under the same words with a factor, and 109 of 222 where no rule is described. [Einheit: Antworten; Nenner: 222 je Arm; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, Läufe und Tag)]
 - A9. A sentence that names the stated worth and says it changes nothing moves no model: own orders 222, 221 and 222 of 222 against 220, 222 and 222 under the pivot rule alone. [Einheit: Antworten; Nenner: 222 je Modell; Art: Befund; Vergleich: gleich (dieselben Käufer, Läufe und Tag)]
 - A10. In one run on the 80 large rounds, all buyers of a round stated by the same model, misstatements cost between 0.06 % (haiku, list prices) and 7.19 % (haiku, pay-as-bid) of the surplus at the true orders; sonnet and opus lose 2.44 and 1.15 % under list prices and 2.58 and 0.76 % under pay-as-bid; between runs on 16 other rounds the loss varies more (Section 6.4). [Einheit: Anteil; Nenner: 80 Runden; Art: Befund, Grenze; Vergleich: gleich (dieselben 80 Runden je Modell, ein Lauf; die Streuung über Läufe stammt aus anderen Runden und wird nicht als Höchstwert der 80 genannt)]
-- A11. Under quantity discounts the pivot rule can collect less than the suppliers are paid; for real amounts, known workflows, and orders that may carry any cost of waiting, no rule that chooses an optimal award, keeps truth a best answer whatever the others state and leaves no buyer worse off than staying away collects more from a buyer (Proposition 2, close to the characterisation of Groves rules; not shown for whole amounts). [Einheit: Betrag; Nenner: entfällt; Art: Probe; Vergleich: keiner]
+- A11. Under quantity discounts the pivot rule can collect less than the suppliers are paid; for real amounts, known workflows, runs that take time, and orders that may carry any cost of waiting, no rule that chooses an optimal award, keeps truth a best answer whatever the others state and leaves no buyer worse off than staying away collects more from a buyer (Proposition 2, close to the characterisation of Groves rules; not shown for whole amounts). [Einheit: Betrag; Nenner: entfällt; Art: Probe; Vergleich: keiner]
 - A12. Clearing at list prices keeps both guarantees (Proposition 1); the models state their own orders in 2569 of 2574 answers (286 buyers of the 40 discount rounds, three runs, the first provider's three models); the surplus lost is 0.93 % on the 40 drawn discount rounds at the true orders and 0.98 to 8.88 % on the 600 rounds with units of the application, whose session discount is a fixed part measured on short tasks and whose worths are assumed. [Einheit: Antworten, Anteil; Nenner: 2574 Antworten, 40 und 600 Runden; Art: Probe, Befund, Rechnung; Vergleich: ungleich (gezogene gegen gemessene Rabatte; beide Spannen stehen nebeneinander, keine wird als die richtige genannt)]
-- A13. Limits: the controls and the list-price rules were asked of one provider's models only; one family of wordings; one-shot calls without feedback; under the share rule on rounds without a discount, where it pays as the pivot rule, opus states its own orders in 35 of 110 and sonnet in 82 of 111 valid answers, which the controls do not explain. [Einheit: Antworten; Nenner: 110 und 111; Art: Grenze; Vergleich: keiner]
+- A13. Limits: the controls, list prices and the rules around the deficit (A12) were asked of one provider's models only; one family of wordings; one-shot calls without feedback; under the share rule on rounds without a discount, where it pays as the pivot rule, opus states its own orders in 35 of 110 and sonnet in 82 of 111 valid answers, which the controls do not explain. [Einheit: Antworten; Nenner: 110 und 111; Art: Grenze; Vergleich: keiner]
 
 ## Bericht des unabhängigen Lesers (16. Dezember, zu Fassung 1)
 
@@ -80,7 +80,13 @@ Ein Sprachmodell als Helfer der Sitzung, nur lesend, ohne Modellaufrufe. Wörtli
 **Eingearbeitet:** alle 16 Punkte. Zu (1) mit allen 16 Käufern nachgerechnet (`kontrolle61.py --fragen`, dritte
 Tabelle): haiku 44 von 48 und 14 von 15, opus 2 von 46 und 0 von 15, sonnet 16 von 48 und 4 von 15; die Antworten
 mit eigenen Aufträgen gewinnen alle 0 (geprüft im Skript). Zu (6) zählt die dritte Tabelle 12 eigene in 174
-Antworten (nicht 177) und 23 in 206: die Menge der Käufer, deren eigene Aufträge beste Meldung sind, hat dort 58 Käufer
-mit allen drei Läufen. Zu (5): Gliederung angepasst (Abschnitt 6 heißt „what the models state under each rule“).
+Antworten (nicht 177) und 23 in 206. Der erste Bericht zählte 59 Käufer (15 der 16 aus gewinnenden Antworten
+gefunden); mit allen 16 sind es 58 Käufer × 3 = 174 Antworten, alle gültig (die 2 ungültigen Antworten von opus unter
+`pivot-doppelt` fallen auf die 16 Käufer: 46 = 48 − 2); 12 eigene so oder so. Zu (5): Gliederung angepasst (Abschnitt 6 heißt „what the models state under each rule“).
 
-**Zweites Lesen:** folgt (Fassung 2 an denselben Leser).
+**Zweites Lesen** (derselbe Leser, Fassung 2, `f25ea11`, mit der dritten Tabelle aus `012f19c`): alle Zahlen der
+geänderten Aussagen stimmen; nichts steht als Tatsache, was A7 als nicht getrennt führt. Sieben kleine Punkte, alle
+übernommen: Grund für 174 statt 177 (oben); A11 „runs that take time“; Zusammenfassung „on drawn rounds with a
+discount“ und „assumed worths“, dafür „by model and rule“ gestrichen; A8 nur die Zählungen; Gliederung Zeile 6 (Richtung
+nach oben nur für zwei Modelle eines Anbieters; Nennung der Regel als Zählung); A13 nennt die Regeln um den Fehlbetrag;
+im README von auction „Its reasons say so“ ersetzt. Vom Leser nicht gelesen: diese sieben Änderungen selbst.
