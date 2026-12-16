@@ -1,45 +1,52 @@
 ---
 type: plan
-title: "Gliederung des gekürzten Artikels (Paper 1) nach der Bewertung vom 16.12."
+title: "Gliederung des gekürzten Artikels (Paper 1) nach der Bewertung, den ablehnenden Gutachten und Versuch 61"
 status: draft
 updated: 2026-12-16
 topic: O#71
 ---
 
-# Gliederung Paper 1 (Vorschlag, 16. Dezember)
+# Gliederung Paper 1 (zweite Fassung, 16. Dezember)
 
-Grundlage: [Bewertung von Aufbau und Umfang](bewertung-umfang-2026-12-16.md); Nutzer: „Outline first“. Noch keine
-Änderung am Entwurf. Wortziele ohne Tabellen; heute etwa 13 400 (Zählung des Lesers). Englisch wie der Artikel.
+Grundlage: [Bewertung von Aufbau und Umfang](bewertung-umfang-2026-12-16.md), [ablehnende Gutachten und Versuch
+61](gegenlesen-ablehnend-2026-12-16.md); Nutzer: „Outline first“, „control experiment“, „Ja, update the outline and
+send to reader“. Noch keine Änderung am Entwurf. Wortziele ohne Tabellen; heute etwa 13 400 (Zählung des Lesers).
+Englisch wie der Artikel. Zusammenfassung und Hauptaussagen gehen als Vorlage an den unabhängigen Leser
+([gegenpruefung-jaamas-paper1.md](gegenpruefung-jaamas-paper1.md)).
 
 **Title** unchanged: *The Price of Asking: What LLM Agents Report When Their Words Are Free, Charged, or Pivotal*
 
-**Abstract** (~190 words). Opens: "When AI agents buy computing work on behalf of people, a market can only allocate
-it well if the agents say what the work is worth." Then: the exchange, three rules, the direction of misreports,
-truth under the pivot rule (four models, two providers), the cost of misreports, the deficit under discounts,
-Proposition 2, clearing at list prices. No numbers for fee, share or Threshold.
+**Abstract** (230 words in the draft, the journal allows 150 to 250): see the submission to the reader. Opens with "When AI agents buy computing work on behalf of
+people, …". New against the first outline: the controls of trial 61 (truth follows the payment for the strongest model;
+the smallest repeats the given figures); the cost of misstatements as a range by model; list prices with both ranges;
+Proposition 2 no longer in the abstract.
 
-| § | Section | Words | What stays | What goes (where) |
+| § | Section | Words | What stays or comes in | What goes (where), and the reviewers' fixes |
 |---|---|---|---|---|
-| 1 | Introduction | 900 | motivation, the question, three rules, main finding, 3 contributions | session-savings paragraph (one sentence), queue paragraph, "What we add", contribution 4 cut to one sentence |
-| 2 | Related work | 750 | LLMs as bidders, compute markets, deficit literature | "Inside a firm" (cut), "Price discovery" to one sentence |
-| 3 | The exchange | 450 | stages all-or-nothing, suppliers' offers with discounts | "Why a discount" to ~80 words + pointer to supplement |
-| 4 | Three prices | 700 | three rules, Proposition 1, the deficit, Proposition 2, pivot at list prices | fee, share, Threshold and Examples X, Y (Paper 2) |
-| 5 | Experimental design | 650 | rounds, models, runs, measures, baselines; checks in 60 words | cost to one sentence + supplement; German note removed |
-| 6 | Results: truth follows the price | 1800 | 6.1 three directions + trap + disguised wordings (Table 1), 6.2 cost of misreports vs queue and planner (Figure 1), 6.3 same across models and runs (Table 2), 6.4 tokens (Table 3) | queue decomposition and 13 priority rules, cost of time (supplement); program-call anecdote |
-| 7 | Results: who pays for truth | 1300 | income of the operator, deficit in the application, Table 4 with rows pivot and pivot at list prices; *optional*: one paragraph + one row on the share rule for opus | 58 short rounds, rewordings, side-by-side, Threshold, fee details (Paper 2); outside money (cut) |
-| 8 | Discussion | 500 | rules LLM agents will face; recognising the rule vs deriving the answer | firm paragraph (cut) |
-| 9 | Limitations | 450 | models, wording, drawn rounds, fixed suppliers | repeated caveats of who pays, sessions, queue |
+| 1 | Introduction | 900 | motivation, the question, three rules, main finding with the controls, 3 contributions | session-savings paragraph (one sentence), queue paragraph, "What we add"; contribution 4 one sentence |
+| 2 | Related work | 750 | LLMs as bidders, compute markets, deficit literature; **new: strategyproof cost sharing** (Moulin and Shenker, to be read and marked before citing) | "Inside a firm" (cut), "Price discovery" one sentence |
+| 3 | The market | 450 | buyers' orders all-or-nothing; suppliers post price schedules with discounts; **called "a market with posted supply schedules", not "two-sided exchange"** | "Why a discount" ~80 words + supplement |
+| 4 | Three prices | 750 | **formal definitions**: type space, dominant-strategy truthfulness, ex-post individual rationality, efficiency relative to posted supply; three rules; Proposition 1; the deficit **"can run", with the general condition (sum of marginal costs below total cost)** and both discount schedules defined; Proposition 2 **as a corollary of known results, "for real amounts" at every use**, with free disposal or verifiable orders stated; pivot at list prices **as one rule that keeps both guarantees, not "the best"** | fee, share, Threshold, Examples X and Y (Paper 2) |
+| 5 | Experimental design | 700 | rounds, models (**model ids, the command-line tool and its system text, effort and thinking settings, errors asked again and counted**), runs, measures, baselines; checks in 60 words | cost one sentence + supplement; German note removed |
+| 6 | Results: truth follows the payment | 2000 | 6.1 three directions (Table 1, **up and down for every model, "two of three models of one provider"**); 6.2 **controls (trial 61): scaled pivot, inert sentence, no rule; who works the payment out and who repeats the given figures; how often an answer names the rule** (new Table 2); 6.3 cost of misstatements **as a range by model with the spread over runs**, against queue and planner (Figure 1, **intervals over rounds and runs**); 6.4 runs (Table 3); 6.5 tokens (Table 4) | queue decomposition, 13 priority rules, cost of time (supplement); program-call anecdote |
+| 7 | Results: who pays for truth | 1100 | operator's income; the deficit in the application; Table 5 with pivot and pivot at list prices, **loss 0.93 % on drawn discounts and 0.98 to 8.88 % with the measured fixed part** | 58 short rounds, rewordings, side-by-side, Threshold, fee (Paper 2); outside money (cut); the optional share row (dropped: it would bring a rule back without its definition) |
+| 8 | Discussion | 500 | rules LLM agents will face; **what the controls say about recognising against working out** | firm paragraph (cut) |
+| 9 | Limitations | 500 | one provider in the controls and the free rule; one wording family; drawn rounds; fixed suppliers; **one-shot calls without feedback**; **the share rule on rounds without a discount, where it pays as the pivot rule and opus still states less (35 of 110), not explained by trial 61** | repeated caveats of who pays, sessions, queue |
 | 10 | Conclusion | 200 | the two findings, open questions | the ~15 repeated numbers |
 
-Total about 7 900 words plus tables 1 to 4 and Figure 1.
+Total about 8 080 words plus tables 1 to 5 and Figure 1.
 
-**Appendices in the paper:** A proofs (Example 2 optional), B wording (one full prompt + differences per rule),
-C the application behind Section 7 (C.1 short, C.2 if the share row stays).
+**Appendices in the paper:** A proofs (Example N with free disposal or the assumption stated; Example 2 optional),
+B wording (one full prompt + differences per rule, including the five texts of trial 61), C the application behind
+Section 7 (C.1 short).
 
-**Supplementary material:** rest of B, C.3 to C.5, D (cost and duration), E (sessions), F (queue decomposition).
+**Supplementary material:** rest of B, C.2 to C.5, D (cost and duration), E (sessions), F (queue decomposition).
 
-**Paper 2 (later or workshop):** fee, share, Threshold; trials 53, 54, 55 and 60; the earlier small-round series of
-the covered rule (trials 35, 37, 38). Open there: payment and wording not separated, one model, different days.
+**Paper 2 (later or workshop):** fee, share, Threshold; trials 53, 54, 55 and 60; trials 35, 37, 38 on the covered rule.
+
+**Further measurements that would strengthen Paper 1 (not decided):** the controls of trial 61 for the second
+provider's model (on the user's computer); the free rule for the second provider; a two-level bootstrap for Figure 1
+(no model calls).
 
 **Style rules for the rewrite:** standard terms once (truthful report, unilateral deviation, ex-post individual
 rationality, budget deficit), then plain words; each number once in the results, at most once more in abstract or
@@ -47,4 +54,4 @@ conclusion; no script paths, trial numbers or research history in the main text;
 paragraphs.
 
 **Process:** abstract, title, main statements and contributions go to an independent reader before the rewrite
-(L#40, L#58); new sentences go to a second reading (L#70); no new model calls needed.
+(L#40, L#58); new sentences go to a second reading (L#70).
