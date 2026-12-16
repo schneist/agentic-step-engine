@@ -32,6 +32,27 @@ in auction, keine Änderung an Dateien. Aussagen der Gutachter über Literatur s
 - Nicht nachgeprüft: alle übrigen vom Gutachter selbst gerechneten Zahlen (als „(computed)“ markiert), darunter
   257 und 252 von 595 Antworten mit einem niedrigeren Wert unter „free“, 16.6 % und 11.57 % Verlust, 5109 von 5115.
 
+## Von der Sitzung nachgeprüft (Theorie)
+
+- **„the best rule that stays truthful and needs none“** (Gutachten Theorie, Punkt 4): Der Satz steht so in §7.1
+  („What does money from outside buy?“). Das Gegenbeispiel von der Sitzung von Hand nachgerechnet, nicht am Löser:
+  ein Anbieter, erster Lauf 100, jeder weitere 60 (p = 100, f = 40, die Preisliste aus „The deficit“ in §4), zwei
+  Käufer mit Wert 90. Zu Listenpreisen kostet jeder Lauf 100 > 90: niemand wird bedient, Überschuss 0. Gleiche
+  Kostenanteile (80 je Käufer, wenn beide mindestens 80 melden, sonst 100 für einen allein): beide bedient, Kosten
+  160 gedeckt, Überschuss 180 − 160 = 20; die wahre Meldung 90 ist beste Antwort auf jede Meldung des anderen
+  (meldet der andere unter 80, wäre der Preis 100 > 90). „best“ trägt der Text also nicht.
+- **Kein Verweis auf Kostenteilung** (Punkt 4): im Entwurf samt Anhängen 0 Treffer für „Moulin“, „cost shar“,
+  „Shapley“. Stimmt. Ob die genannte Literatur das aussagt, ist ungeprüft.
+- **Satz 2 ohne Einschränkung** (Punkt 1): Die Zusammenfassung sagt „for real-valued amounts“, §4 „The proof is for
+  real amounts“; Beitrag 4 der Einleitung und §7.1 nennen die Einschränkung nicht; Anhang A: „we have no bound for
+  them and claim none“. Stimmt.
+- **„Saying more costs exactly that much more“** (Punkt 8) steht im Text; §4 definiert die Zahlung unter „charged“
+  als den gemeldeten Wert der erledigten Aufträge. Ob eine höher gemeldete Wartezeit die Zahlung senkt, ist am
+  Programm ungeprüft.
+- **„short 417 in 5 rounds and keeps 9 438“** (Punkt 5) steht so in §7.1. Stimmt.
+- Nicht nachgeprüft: alle übrigen Handrechnungen des Gutachters ([H]), darunter Punkt 3 (freie Verfügung, zweite
+  Identität in Beispiel N) und Punkt 5 (Rabatt auf alle Einheiten), und alle Aussagen über Literatur ([M]).
+
 ## Gutachten Versuche (wörtlich)
 
 **Verdict: major revision, bordering on reject.** Strongest reason: the paper's own data contain a rule that is payoff-identical to pivot, under which the strongest model leaves the truth in about two thirds of answers. So "the answer follows what it costs to give" is not what was measured; "the answer follows how the payment paragraph is worded" fits at least as well.
@@ -144,3 +165,110 @@ Fixable by rewording alone: issues 3, 4, 6, 7, 8 and the denominators of 2.
 
 Verified items are those marked "(computed)" or tied to a file or README section. Everything else is judgement, and the computed counts should be re-checked before they are relied on in any text.
 
+## Gutachten Theorie (wörtlich)
+
+**Verdict: major revision (reject as a theory contribution).** Strongest reason: Proposition 2 is a short corollary of known results, it is not proved for the whole-amount mechanism that was actually run, and its only non-standard step exists because the cost function is non-monotone. Yet the abstract, contribution 4 and §7.1 lean on it without those qualifiers.
+
+Tags: [V] verified in the draft or Lean text; [H] my own hand calculation, not run at the solver; [J] judgement; [M] from memory, unverified.
+
+### Fatal or near-fatal
+
+**1. Proposition 2 does not cover the experiment.**
+- Claim: "So Proposition 2 leaves no efficient rule that charges the buyers and keeps both guarantees" (§7.1); likewise contribution 4 and the conclusion, with no qualifier.
+- [V] The proof needs every λ in [0,1]. The program takes whole amounts and worth ≥ 1, and Remark 3 says "we have no bound for them and claim none". Remark 2 shows the statement is false without waiting costs.
+- [V] So "for real-valued amounts" does real work; only the abstract keeps it.
+- [J] A lattice-path version of Step 1 should give "pivot plus an error of order grid step × number of amounts × range of the coefficient"; I have not proved it.
+- Fix: prove that bound, or write "on the continuous relaxation" at every use, including "the covered rule … Proposition 2 leads one to expect".
+- Paper 1: not fixed; the outline keeps Proposition 2 in the abstract and is silent on whole amounts.
+
+**2. Novelty of Proposition 2.**
+- Claim: "we prove … that no efficient, voluntary rule charging it to buyers keeps truth always a best answer" (Abstract).
+- [V] The type space is a cone with values linear in amounts; Step 1 is an envelope argument on rays.
+- [M] A theorist would say: efficient plus dominant-strategy on a convex domain gives Groves (Holmström); ex-post IR at the worst-off type caps h_b at the infimum of W* over own types; so the pivot is revenue-maximal iff a "null type" exists. That is the ex-post analogue of Krishna–Perry and, I believe, textbook.
+- [V] Remark 4 nearly concedes this; the abstract and contributions do not.
+- Fix: rename it "Corollary (known)", say "we note" instead of "we prove", keep the self-contained proof in the appendix.
+- Paper 1: survives only if demoted.
+
+**3. Step 3, assumption T and Example N are artefacts of a non-monotone cost.**
+- [V] Example N: 1 report costs 100, 2 cost 80.
+- [H] In §5's generator (threshold 2 to 4, 10 to 40 % off every unit) total cost falls at the threshold when the discount exceeds 1/threshold, so this is possible for thresholds 3 and 4.
+- [H] Let the clearing overbuy (free disposal, c̃(q) = min over q′ ≥ q of c(q′)). Then W⁰_b = W_−b; Remark 1's two-line argument suffices; T, Remark 2 and negative pivot payments disappear.
+- [H] Without it, "known workflows" is load-bearing: in Example N, A alone pays 100; with a second worthless order of its own it pays 80; with a second identity it nets 59, below the true cost of 80.
+- [V] Proposition 1(a) in §4 says "any statement"; only Appendix A restricts to amounts.
+- Fix: add free disposal, or state in §4 that the set of orders and identities is verifiable and that (iii) is required of types that would never submit (worth 0, large waiting cost).
+- Paper 1: unchanged.
+
+**4. A false optimality claim and a missing baseline.**
+- Claim: "pivot at list prices, the best rule that stays truthful and needs none" (§7.1).
+- [H] Counterexample: p = 100, f = 40 (Example 1's schedule), two buyers worth 90 each. Pivot at list prices serves nobody, surplus 0. Equal cost shares (80 each if both state ≥ 80, otherwise 100 alone) are dominant-strategy, voluntary, exactly balanced, and give surplus 20.
+- [M] This is the Moulin–Shenker cost-sharing mechanism. That literature (strategyproof cost sharing under submodular costs, budget balance versus efficiency) is the natural frame and is absent ([V] no "Moulin", "Shapley" or "cost shar" in the draft).
+- Fix: delete "best"; write "one such rule, not shown optimal"; add the baseline or the citation.
+- Paper 1: the sentence goes with "outside money (cut)", but list prices remain the sole remedy. I would still reject that framing.
+
+### Major
+
+**5. The deficit is overgeneralised.**
+- Claim: "under quantity discounts the pivot rule runs a deficit, one fixed part of a session" (contribution 4).
+- [V] Example 1 uses an incremental schedule; the 40 rounds use all-units discounts (Remark 1: "of this kind"); §3 defines only the latter.
+- [H] For all-units discount d at threshold k: with n > k unit buyers each pays p − d and the deficit is 0; at n = k each pays p − k·d and the deficit is k(k−1)d, which can exceed total cost.
+- [V] Only 5 of 40 discount rounds are short, and the exchange keeps 9 438 against 417.
+- [J] The deficit belongs to increasing returns (sum of marginal costs below total cost), not to "quantity discounts"; capacity rents offset it.
+- Fix: "can run"; define both schedules; replace "one fixed part" with the general condition.
+- Paper 1: no change planned.
+
+**6. "About 1 %" overclaims by omission.**
+- Claim: "avoids it, guarantee intact, at about 1 % of surplus in discount rounds" (Abstract).
+- [V] The guarantee claim holds: list-price cost ≥ c, so Proposition 1(a) to (c) apply and efficiency is what is lost.
+- [V] 0.93 % is on rounds whose discounts are "drawn, not fitted". With the measured fixed part the loss is 0.98 to 8.88 % (Table C.2), and in 3 of 6 settings it is at least 0.90 per unit of subsidy saved.
+- [V] The rule gives up surplus in all 40 rounds to avoid a shortfall in 5 that the other 35 cover many times ("a matter of cash").
+- [M] Under Bayesian IC and interim IR, an aggregate VCG surplus is the condition for exact balance (Krishna–Perry, as Remark 4 itself describes).
+- Fix: give both ranges and say that ex-post, round-by-round coverage is the requirement being bought.
+- Paper 1: abstract wording open; must carry both ranges.
+
+**7. "Two-sided exchange."**
+- Claim: "We build a two-sided exchange for agent work" (Abstract, keywords).
+- [V] Suppliers are fixed, posted and paid as bid.
+- [J] This is a one-sided allocation with a posted cost function. Myerson–Satterthwaite (which opens the deficit paragraph) is a different source of deficit. Example 2 (Edgeworth cycle) is not the reason for posted supply; the standard alternatives are two-sided VCG or trade reduction. "Efficient" means relative to posted prices, not costs.
+- Fix: "market with posted supply schedules".
+- Paper 1: title and term unchanged.
+
+**8. Free / Charged / Pivotal is one-dimensional.**
+- [V] Pay-as-bid charges stated worth less stated waiting cost, and every done order waits at least one period. So "Saying more costs exactly that much more" is false for the waiting-cost figure: stating more lowers the payment.
+- [V] Under Free the statement can get a buyer served at a loss, and ceilings are an extra difference between rules.
+- [J] "The price of true words … in income" compares the pivot rule with unoptimised shading (haiku 37.1 %), not with equilibrium pay-as-bid.
+
+### Minor
+
+- [V] §4 "on whole amounts a rule can collect one unit more for every order" reads as a bound; it is one example.
+- [V] "Every buyer pays at most its pivot payment" is at the rule's own award; with ties individual payments differ, the deficit bound does not.
+- [V] The Lean satisfiability witness (`beispiel`) has W⁰ = W_−b = 0, so it never exercises Step 3; add Example N.
+- [V] Lean for Proposition 1 encodes the content of (c) as hypothesis `hremove`; it is an arithmetic check only, as the text says.
+- [V] The type space is never defined (is the deadline date stated? how do acceptance rates below 100 % enter v_b? is (b) ex post or in expectation?).
+- [V] "Under the other two rules truth is not a best answer" should read "not always".
+- [M] Missing lines: core-selecting payments (Day–Milgrom; Ausubel–Milgrom), d'Aspremont–Gérard-Varet, false-name bidding (Yokoo et al.), obviously strategy-proof mechanisms (Li), supply-chain and task-dependency auctions (Walsh–Wellman; Babaioff–Nisan), strategy-proofness in the large (Azevedo–Budish), procurement with volume discounts (Davenport–Kalagnanam).
+
+### Tried to break, held
+
+- [V] Step 1: the Riemann-sum bound is correct; g is bounded and monotone.
+- [V] Steps 2 to 4, including the join at zero of waiting-cost and deadline types.
+- [H] Deficit bound: any such rule's deficit is at least (n−1)W* − Σ_b W_−b, independent of tie-breaking.
+- [V] Proposition 1(a) to (c), including places.
+- [H] Arithmetic of Examples X, Y and N; Remark 2 and Remark 3 counterexamples.
+- [H] "A statement can gain only in a round that is short".
+- [V] Lean `proposition2` states the paper's one-buyer bound (over Rat, clearing properties as hypotheses; the sum over buyers is absent, as Remark 5 says).
+
+### The outline (Paper 1)
+
+- Worsens: with Examples X and Y and the three rules gone, Proposition 2 has nothing left to bite on; the optional "share row for opus" would bring back a rule without its definition or example. Drop the row, or move Proposition 2 to Paper 2 and keep one cited sentence.
+- Keeps: issues 1, 2, 3, 5, 7 and 8.
+- Removes: issue 4's sentence and Example 2.
+- Related work at 750 words must still add cost sharing.
+- "Standard terms once" is not enough: §4 needs formal definitions of the type space, dominant-strategy truthfulness, ex-post IR and efficiency relative to posted supply.
+
+### Not checked
+
+- No Lean run, no scripts, no solver; the "7 counter-checks" are unverified.
+- No empirical counts beyond those quoted; Appendices B, D, E, F and C.2 to C.5 unread.
+- No cited paper was consulted; every [M] needs a source check.
+- Whether the program's clearing meets the hypotheses.
+- All [H] items are single hand calculations in simplified one-supplier cases, so review them before relying on this report.
