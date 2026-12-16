@@ -118,3 +118,12 @@ A16 (Lesart, nicht getrennt für freie Preise, für opus durch A5 getrennt) und 
 sagte dasselbe als Tatsache („the controls below do, for opus“); „both state the truth, because …“ gab für haiku einen
 falschen Grund. Zusammenfassung um ein Wort gekürzt („one provider's models“). Vom Leser nicht gelesen: diese drei
 Änderungen selbst.
+
+## Entwurf nach der Gliederung (16. Dezember)
+
+Nutzer: „Ja, schreib den Entwurf nach der Gliederung um“. Der Entwurf steht in [entwurf-paper1.md](entwurf-paper1.md):
+Zusammenfassung wörtlich Fassung 4 oben; Haupttext 7264 Wörter mit Tabellen (`wc -w`, Titel bis vor die Erklärungen);
+alle 248 Zahlen in einer Quelle (`tools/zahlenprobe.py`), alle 26 Literaturangaben mit Marke (`tools/quellen-probe.py`).
+Neu gegenüber dem alten Entwurf und von keinem Leser gelesen: Einleitung, Abschnitt 4 „Terms“ und die Fassung von
+Satz 2, Abschnitt 6.2 (Kontrollen), 6.3 (Rückmeldung, Versuch 36), Abschnitt 7 ohne die Regeln um den Fehlbetrag,
+Diskussion, Grenzen und Schluss. Der ganze Entwurf geht an einen neuen unabhängigen Leser.

@@ -20,12 +20,14 @@ fi
 # L#58: Zusammenfassung und Einleitung des Artikels (O#71) ändern sich nur in einem Commit, der auch eine Vorlage an
 # den unabhängigen Leser oder dessen Bericht ändert (knowledge/o71/gegenpruefung-jaamas*.md). Anlass: Am 11.12. gingen
 # beide zweimal ohne Leser nach main; zwei Leser fanden danach falsche und zu starke Sätze.
-artikel=knowledge/o71/entwurf-preis-des-fragens.md
-if git diff --cached --name-only | grep -qx "$artikel"; then
-  vorn() { git show "$1:$artikel" 2>/dev/null | sed -n '/^## Abstract$/,/^## 2 Related work$/p' | cksum; }
-  if [ "$(vorn HEAD)" != "$(vorn '')" ] && ! git diff --cached --name-only | grep -q '^knowledge/o71/gegenpruefung-jaamas'; then
-    echo "pre-commit: Zusammenfassung oder Einleitung des Artikels geändert, aber keine Vorlage und kein Leserbericht" >&2
-    echo "im selben Commit (knowledge/o71/gegenpruefung-jaamas*.md, L#40, L#58). Abgelehnt." >&2
-    exit 1
+# Seit 16.12. auch für den gekürzten Entwurf von Paper 1 (entwurf-paper1.md).
+for artikel in knowledge/o71/entwurf-preis-des-fragens.md knowledge/o71/entwurf-paper1.md; do
+  if git diff --cached --name-only | grep -qx "$artikel"; then
+    vorn() { git show "$1:$artikel" 2>/dev/null | sed -n '/^## Abstract$/,/^## 2 Related work$/p' | cksum; }
+    if [ "$(vorn HEAD)" != "$(vorn '')" ] && ! git diff --cached --name-only | grep -q '^knowledge/o71/gegenpruefung-jaamas'; then
+      echo "pre-commit: Zusammenfassung oder Einleitung des Artikels geändert, aber keine Vorlage und kein Leserbericht" >&2
+      echo "im selben Commit (knowledge/o71/gegenpruefung-jaamas*.md, L#40, L#58): $artikel. Abgelehnt." >&2
+      exit 1
+    fi
   fi
-fi
+done
