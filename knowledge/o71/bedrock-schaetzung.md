@@ -126,3 +126,34 @@ AWS Price List (Standard, Batch, Flex, Priority; regional und global); Parameter
 Ergebnis mit der günstigsten Stufe (oben, „cheapest tier“): A 157.92 bis 315.38, B 109.22 bis 242.33, C 72.31 bis 145.00
 USD, gegen 194.86 bis 401.87, 141.29 bis 321.52 und 89.38 bis 185.07 mit Standardpreisen. Ob Flex für jedes Modell
 angenommen wird und ob die Rolle es darf, zeigt erst die Probe.
+
+## Nachtrag: nur, was es anderswo nicht gibt (16.12.)
+
+Nutzer: „i do not see the big advantage of running them again in bedrock instead of here. also on harrysole we have
+the possibility to run gemini models in a subscription. so in bedrock i would expect to run the models that add value
+and are not available elsewhere“. Damit drei Wege:
+
+| Weg | Modelle | Kosten |
+|---|---|---|
+| hier, Kommandozeilenwerkzeug | Claude Haiku, Sonnet, Opus 5.5 | im Abonnement; zählt auf das 5-Stunden-Limit (`tools/limit-fenster.py`) |
+| Harrysole, Abonnement | Gemini über `agy` (Versuch 44); OpenAI über `codex` vorbereitet, ungeprüft (`OPENAI_O71_20261210.md` ohne Antwort) | im Abonnement |
+| Bedrock | nur Anbieter, die es auf beiden anderen Wegen nicht gibt | unten |
+
+Bedrock-Auswahl (eine Familie je Anbieter; offene Gewichte, wo es sie gibt, weil die Gutachten offene Modelle
+nannten; ein starkes und ein kleines Ende): xAI Grok 4.7, Moonshot Kimi K2.5, Z.AI GLM 5, DeepSeek V3.2, Qwen3 235B,
+Amazon Nova Pro, Mistral Large 3, Meta Llama 4 Maverick, OpenAI gpt-oss-120b, Google Gemma 3 27B. GPT-6 Sol und Luna
+nur, wenn der Weg über Codex auf Harrysole nicht geht. `bedrock-nur.py`, günstigste gelistete Stufe:
+
+```
+xAI Grok 4.7             standard  closed    29.38    73.46
+Moonshot Kimi K2.5       standard  open      12.02    32.05
+Z.AI GLM 5               standard  open      14.02    35.39
+DeepSeek V3.2            flex      open       4.12    10.30
+Qwen3 235B A22B 2507     flex      open       1.84     4.77
+Amazon Nova Pro          flex      closed     6.68    17.36
+Mistral Large 3          flex      open       3.34     8.35
+Meta Llama 4 Maverick    standard  open       4.04    10.52
+OpenAI gpt-oss-120b      flex      open       1.25     3.26
+Google Gemma 3 27B       flex      open       1.04     2.30
+10 models, E1+E2: 33390 calls, 77.73 to 197.77 USD; E2 only: 15540 calls, 36.18 to 92.04 USD
+```
