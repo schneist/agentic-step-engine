@@ -12,7 +12,7 @@ that works the payment out give the same statement: the truth.
 may read as "the cost of collecting information"; the paper is about how the payment rule shapes what agents report).
 *Target:* Journal of Autonomous Agents and Multi-Agent Systems (JAAMAS).
 
-*Draft abstract.* When AI agents buy computing work for people, a market allocates it by what the agents state the work is worth. We give language-model agents a buyer's true orders and a payment rule in plain words, one call per case without feedback, in a market with posted supply schedules. Where payment ignores the statement, two of three models of one provider often overstate orders worth being served; where the buyer pays what it states, all four models understate on average. Controls with one provider's three models separate two behaviours: when the pivot payment is scaled so that half or double the true figures are a best answer, the top tier moves there (median 50 % and 200 %), while the lowest tier keeps the given figures; the middle tier lies between. Under the Clarke pivot itself, where the true figures are a best answer, both state them (220 and 222 of 222); on 80 larger rounds four models of two providers state the true orders in all 2380 cases. In one run, misstatements cost 0.06 to 7.2 % of surplus; between runs it varies more. Under quantity discounts the pivot rule can run a deficit; clearing and settling as if there were no discounts avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn rounds with a discount and 1.0 to 8.9 % with a session discount measured on short tasks and assumed worths.
+*Draft abstract.* When AI agents buy computing work for people, a market allocates it by what the agents state the work is worth. We give language-model agents a buyer's true orders and a payment rule in plain words, one call per case without feedback, in a market with posted supply schedules. Where payment ignores the statement, two of three models of one provider often overstate orders worth being served; where the buyer pays what it states, all four models understate on average. Controls with one provider's models separate two behaviours: when the pivot payment is scaled so that half or double the true figures are a best answer, the top tier moves there (median 50 % and 200 %), while the lowest tier keeps the given figures; the middle tier lies between. Under the Clarke pivot itself, where the true figures are a best answer, both state them (220 and 222 of 222); on 80 larger rounds four models of two providers state the true orders in all 2380 cases. In one run, misstatements cost 0.06 to 7.2 % of surplus; between runs it varies more. Under quantity discounts the pivot rule can run a deficit; clearing and settling as if there were no discounts avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn rounds with a discount and 1.0 to 8.9 % with a session discount measured on short tasks and assumed worths.
 
 ## Terms
 
@@ -52,8 +52,9 @@ honesty: in the controls below it keeps the given figures under all five texts, 
 lowest (508 and 547 against 51 of 595), and in a pattern: more for orders worth being served, less for the others. This
 fits the reading that they see how a statement moves the allocation without moving the price, while the lowest tier
 keeps the given figures. But taken alone most departures change nothing for the buyer (443 of 508 and 487 of 547); the
-rest gain in 37 and 43 cases and lose in 28 and 17, and sonnet's departures lose in sum. The free rule alone therefore
-does not show that the stronger models aim at the best answer; the controls below do, for opus.
+rest gain in 37 and 43 cases and lose in 28 and 17, and sonnet's departures lose in sum. The free rule alone does not show
+that the stronger models aim at the best answer. Under the scaled pivot payments below opus does move to the best
+figures; whether it works them out or applies a general rescaling is not separated.
 
 **Not these words.** Under two other wordings of the pivotal rule, without its name or textbook phrase (one spells
 out the two sums, one is phrased as an amount owed less a rebate), 1327 of 1331 statements are true (30 small rounds,
@@ -77,7 +78,7 @@ buyers. How often a model states the true figures (of 222 answers; opus 220 and 
 - **Two behaviours.** opus moves to the new best figures (median 50 % and 200 % of the true worth; where the true
   figures are not best it states them in 2 of 46 and 0 of 15 answers). haiku keeps the given figures, also where they
   are not best (44 of 48 and 14 of 15). sonnet lies between (16 of 48 and 4 of 15).
-- **Under the pivotal rule both state the truth**, because there the given figures are a best answer: the statement
+- **Under the pivotal rule both state the truth.** Since there the given figures are a best answer, the statement
   cannot tell the two behaviours apart. The four models stated the truth in 2380 of 2380 cases on the 80 rounds, the
   three in the controls in 664 of 666.
 - Whether opus works out the payment for each round or applies a general rescaling to the form of the rule is not

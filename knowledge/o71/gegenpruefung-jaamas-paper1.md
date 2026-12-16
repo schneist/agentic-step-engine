@@ -31,7 +31,7 @@ When AI agents buy computing work for people, a market allocates it by what the 
 give language-model agents a buyer's true orders and a payment rule in plain words, one call per case without
 feedback, in a market with posted supply schedules. Where payment ignores the statement, two of three models of one
 provider often overstate orders worth being served; where the buyer pays what it states, all four models understate
-on average. Controls with one provider's three models separate two behaviours: when the pivot payment is scaled so
+on average. Controls with one provider's models separate two behaviours: when the pivot payment is scaled so
 that half or double the true figures are a best answer, the top tier moves there (median 50 % and 200 %), while the
 lowest tier keeps the given figures; the middle tier lies between. Under the Clarke pivot itself, where the true
 figures are a best answer, both state them (220 and 222 of 222); on 80 larger rounds four models of two providers
@@ -59,7 +59,7 @@ discounts avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn 
 - A14. Under the pivot rule the agent that keeps the given figures and the agent that moves to the best figures give the same statement, the true orders: in the controls haiku 220 and opus 222 of 222 answers (sonnet 222), in Table 1 each 595 of 595; that the true orders are a best answer there follows from Proposition 1, so keeping them and working the payment out coincide. [Einheit: Antworten; Nenner: 222 je Modell, 595 je Modell; Art: Befund, Probe; Vergleich: ungleich (in den Kontrollen gleich: dieselben Modelle und Käufer unter Pivot und den skalierten Zahlungen, derselbe Tag; Tabelle 1: andere Runden, 80 große, ein Aufruf, ein anderer Tag, nicht mit den Kontrollen verglichen; das Modell des zweiten Anbieters ist nur in Tabelle 1 und wird keinem der beiden Verhalten zugeordnet)]
 
 - A15. Under list prices sonnet and opus depart from the given figures in 508 and 547 of 595 cases, haiku in 51; taken alone (the other buyers stating their own orders) most departures change nothing for the buyer (443, 487 and 47), and the rest gain in 37, 43 and 4 cases and lose in 28, 17 and 0, in sum −4526 (sonnet), +725 (opus) and +724 (haiku) units of worth. [Einheit: Antworten; Nenner: 595 je Modell; Art: Befund; Vergleich: gleich (dieselben 80 Runden und 595 Käufer je Modell, ein Lauf)]
-- A16. That the top tiers depart under list prices reflects strategic capacity (they see that the statement moves the allocation without moving the price), not less honesty. Andere Lesart: they raise or lower statements by a general rule of thumb without checking what it brings the buyer. Probe: nicht getrennt for list prices; the pattern fits both (more stated for orders worth being served, less for the others, A3), and taken alone most departures change nothing for the buyer and sonnet's lose in sum (A15); for opus the scaled payments separate it (A5: 2 of 46 and 0 of 15 own orders where they are not best). Im Text: „fits the reading that“. [Einheit: Antworten; Nenner: 595 je Modell; Art: Lesart; Vergleich: gleich (dieselben Modelle; die Probe aus A5 stammt aus anderen Runden und einem anderen Tag und wird nur für opus herangezogen)]
+- A16. That the top tiers depart under list prices reflects strategic capacity (they see that the statement moves the allocation without moving the price), not less honesty. Andere Lesart: they raise or lower statements by a general rule of thumb without checking what it brings the buyer. Probe: nicht getrennt, also for opus; the pattern fits both (more stated for orders worth being served, less for the others, A3), and taken alone most departures change nothing for the buyer and sonnet's lose in sum (A15); under the scaled payments opus moves to the best figures (A5), but whether by working the payment out or by a general rescaling is not separated (A7), and that is another rule. Im Text: „fits the reading that“. [Einheit: Antworten; Nenner: 595 je Modell; Art: Lesart; Vergleich: gleich (dieselben Modelle; A5 und A7 stammen aus anderen Runden, einem anderen Tag und einer anderen Regel und werden nur als Hinweis genannt)]
 
 ## Bericht des unabhängigen Lesers (16. Dezember, zu Fassung 1)
 
@@ -112,3 +112,9 @@ Streuung über Läufe „on 16 of the 80 rounds“; das Werkzeug des zweiten Anb
 Neu nach dem Hinweis des Nutzers (16.12., Modellstärke unter freien Preisen): A15 (Zählung, `round45/serie.json`) und
 A16 (Lesart, nicht getrennt für freie Preise, für opus durch A5 getrennt) und ein Absatz im Plan. Diese Sätze und die
 Änderungen nach dem dritten Lesen gehen zum vierten Lesen.
+
+**Viertes Lesen** (derselbe Leser, `dd5ffe9`): die 16 Punkte richtig übernommen, A15 nachgezählt (stimmt); drei Punkte,
+übernommen: A16 behauptete für opus eine Trennung, die A7 verneint (jetzt „nicht getrennt, also for opus“); der Plan
+sagte dasselbe als Tatsache („the controls below do, for opus“); „both state the truth, because …“ gab für haiku einen
+falschen Grund. Zusammenfassung um ein Wort gekürzt („one provider's models“). Vom Leser nicht gelesen: diese drei
+Änderungen selbst.
