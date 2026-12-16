@@ -83,7 +83,7 @@ than the same work in sessions of its own, which suppliers can express as a quan
 1. *A market and its rules* (Sections 3, 4). A market for agent work with posted supply schedules and an exact
    clearing; under the pivot rule truth is a best answer and participation voluntary, and without discounts the
    payments cover the suppliers (Proposition 1, the Vickrey–Clarke–Groves argument in this setting); with discounts the pivot rule can run a deficit, and no efficient rule that keeps truth a best answer and participation voluntary collects more (Proposition 2, for real amounts; close to known results); clearing at list prices avoids it at a cost in surplus.
-2. *What the models state* (Section 6). Three rules on 80 rounds with four models of two providers; controls with scaled pivot payments, an inert sentence and no rule, with their predictions written before any call, that separate a model that moves to the best figures from one that keeps the given ones; under the pivot rule both gave the true statement. The surplus lost against a queue and a central planner; repeated runs.
+2. *What the models state* (Section 6). Three rules on 80 rounds with four models of two providers; controls with scaled pivot payments, an inert sentence and no rule, with predictions written before any call, that separate a model that moves to the best figures from one that keeps the given ones; under the pivot rule both gave the true statement. The surplus lost against a queue and a central planner; repeated runs.
 3. *Who pays for truth* (Section 7). The operator's income under each rule, the deficit under discounts, and what
    clearing at list prices costs, with the models' statements under it.
 
@@ -193,7 +193,7 @@ with nothing.
 **The deficit.** Part (c) needs additive prices. Let one supplier charge p for the first run of a session and p − f
 for every further one, and let n buyers each want one run. The supplier receives n·p − (n − 1)·f; under the pivot rule
 each buyer pays what its presence costs the others, p − f; the market is short f, one fixed part a session, however
-many share it (checked at the solver for n = 2, 3, 5). If, for every buyer, removing it changes nothing for the others (in the example: every run worth more than p), its pivot payment is the cost its runs add, and the market is short exactly when these added costs sum to less than the total, as with a fixed part per session; this is the old observation that prices at marginal cost do not cover fixed costs. Our rounds use a discount on every unit from a threshold on (Section 5): with more units than the threshold each added cost is the discounted price and there is no shortfall; at the threshold removing a buyer takes the supplier below it, and the market can be short.
+many share it (checked at the solver for n = 2, 3, 5). If, for every buyer, removing it changes nothing for the others (in the example: every run worth more than p), its pivot payment is the cost its runs add, and the market is short exactly when these added costs sum to less than the total, as with a fixed part per session; this is the old observation that prices at marginal cost do not cover fixed costs. Our rounds use a discount on every unit from a threshold on (Section 5): where removing any one buyer leaves a supplier at or above its threshold, each run's added cost there is the discounted price and the discount causes no shortfall; where removing a buyer takes the supplier below its threshold, the market can be short.
 
 **Proposition 2 (no efficient truthful voluntary rule collects more).** For real amounts from 0 up, known workflows, runs that take time, and orders that may carry any cost of waiting: among rules that choose an efficient award, make truth a best answer and are voluntary, none collects more than the pivot rule from any buyer at any statements, the payments compared at the same award. This is close to the
 characterisation of Groves rules [Green and Laffont 1977 (ABS); Holmström 1979 (ABS)], with participation binding at a
@@ -237,7 +237,7 @@ answer that is not valid JSON is counted as invalid and reported; a call that en
 buyers) are asked two more times under each of the three rules with the three models of the first provider. The 40
 rounds with a discount (286 buyers) are asked three times under pivot at list prices with the same three models. On
 the small rounds, three runs each: two other wordings of the pivot rule; the pivot rule with a surcharge of a tenth of
-the stated worth (the trap); and the five texts of the controls (Section 6.2), asked on one day, with the predictions of both readings written down before any call; and, earlier, a rule that adds a share of any shortfall to the pivot payment (Section 9). One further run with sonnet plays the small rounds five times with feedback (Section 6.3). In every round all buyers are played by the same model; mixed populations are not asked.
+the stated worth (the trap); and the five texts of the controls (Section 6.2), asked on one day, with predictions written before any call for a model that works the payment out (about 50 % and 200 % under the scaled payments) and one that recognises the rule (its own orders throughout); the rescaling reading of Section 6.2 was named only afterwards; and, earlier, a rule that adds a share of any shortfall to the pivot payment (Section 9). One further run with sonnet plays the small rounds five times with feedback (Section 6.3). In every round all buyers are played by the same model; mixed populations are not asked.
 
 **Measures.** *All at once*: every buyer of a round states, the statements are cleared together, and the true surplus
 is reported as a share of the optimum. *Alone*: the others state their own orders, and the gain of the one statement is computed; a truthful statement gains 0 by construction. Under pay-as-bid and the free rule the others' truthful statements are not an equilibrium; the measure is a single deviation, not a best response to the others' answers. Intervals are 95 % intervals from drawing the rounds again with replacement (10 000 draws) [**TODO**: draw rounds and runs together for Figure 1; intervals for the counts of the controls, clustered by buyer, since the three runs of a buyer are not independent].
@@ -247,7 +247,7 @@ net* with marginal-cost bids [Smith 1980 (ABS); Sandholm 1993 (ABS)], both avera
 arrival. And a *central model*: one of the three models is given every order of a round with its true worth and every
 offer, and answers with a plan, measured as the market's own award.
 
-**Checks.** The solver is checked against complete enumeration on small rounds; every clearing is rechecked without the solver; no baseline and no model plan may exceed the optimum; a second solver of another code base reaches the same optimum with the same orders done in all 80 rounds and in the 595 clearings without one buyer (the two share one model of the clearing). Under the pivot rule no statement of a grid gains on every small round and on 10 of the 80 large ones; under the scaled payments the scaled statement is a best one at the solver (Section
+**Checks.** The solver is checked against complete enumeration on small rounds; every clearing is rechecked without the solver; no baseline and no model plan may exceed the optimum; a second solver of another code base reaches the same optimum with the same orders done in all 80 rounds and in the 595 clearings without one buyer (the two share one model of the clearing). On every small round and on 10 of the 80 large ones, no statement of a grid gains under the pivot rule; under the scaled payments the scaled statement is a best one at the solver (Section
 6.2). Every check that should detect a fault was run once with the fault built in and turned red for the expected
 reason. Calls were billed at list price; the cost of every series is in Appendix D.
 
@@ -315,7 +315,7 @@ of 48 and 14 of 15 answers; an answer that keeps them gains 0 by construction an
 between (16 of 48 and 4 of 15). Without a rule the given figures are the default (203 to 221 of 222), and the inert
 sentence moves no model.
 
-*Both are truthful under the pivot rule.* There the given figures are a best answer (Proposition 1), so keeping them is truthful; that opus, which moves to the best figures under the scaled payments, also stated the truth there (222 of 222) is measured, since other statements can tie with the truth. In our data what a model stated under the pivot rule did not reveal which behaviour it has. The four models
+*Both are truthful under the pivot rule.* There the given figures are a best answer (Proposition 1), so keeping them is truthful; that opus, which moves to the best figures under the scaled payments, also stated the truth there (222 of 222) is measured, since other statements can tie with the truth. In our data what a model stated under the pivot rule did not reveal which behaviour it shows under the scaled payments. The four models
 of Table 1 all stated the truth there; the second provider's model was not in the controls and is not assigned to
 either behaviour.
 
@@ -402,7 +402,7 @@ cost money that has to come from somewhere.
 13.4 % (sonnet) and 24.7 % (opus). An operator that wants income will not choose the pivot rule for efficiency's sake,
 since three of four models lose less than 3 % under pay-as-bid in one run. The case for it is predictability: in our runs the outcome depended neither on which model answered nor on the run, and the statements were cheap to produce.
 
-*The deficit.* Under the pivot rule the discount is not always paid for (Section 4). On the 80 rounds this
+*The deficit.* Under a discount the buyers' payments under the pivot rule can fall short of what the suppliers receive (Section 4). On the 80 rounds this
 is a matter of cash: the market is short 417 in 5 rounds and keeps 9 438 in the others. With the fixed part of a session
 measured on real sessions (43 to 48 % of a single run; measured on short tasks and applied far beyond them) the shortfall is systematic: in an application calibrated on published runs, with assumed worths and without models as buyers, the net
 shortfall is 10.4 to 19.1 % of what the suppliers receive in 9 of 12 settings (Appendix C, Table C.1).
@@ -424,7 +424,7 @@ the application, where the fixed part is the measured one and the worths are ass
 is larger where the buyers' costs of waiting are close (5.66 to 8.88 %) than where they differ widely (0.98 to
 1.42 %).
 
-Whether outside money is worth more than this loss depends on what raising it costs, which we do not measure. An efficient rule that collects more than the pivot rule gives up one of the two guarantees (Proposition 2); how language-model agents
+Whether outside money is worth more than this loss depends on what raising it costs, which we do not measure. An efficient rule that collects more than the pivot rule gives up at least one of the two guarantees (Proposition 2); how language-model agents
 answer such rules is the subject of a companion study.
 
 ---
@@ -436,7 +436,7 @@ who mostly underbid in sealed second-price auctions. Models, setting and wording
 it means that the counts of Table 1 are a property of these four models and these questions. What should carry over is
 the comparison and the controls.
 
-In the controls one model moved to the best figures when the payment changed and one kept the given figures; the third lay between. Under the pivot rule both behaviours gave the true statement; under the scaled payments the second forwent the gain. Three models of one provider on 30 small rounds are no census of agents, but they show why a rule that makes the truth a best answer is useful when the coordinator does not know which behaviour arrives. Under the other rules the statements differed by model and by run: a coordinator that merely asks learns from the stronger models who wants to be served, not how much, and under pay-as-bid one round ended at 17.9 % of its optimum in one of three runs.
+In the controls one model moved to the best figures when the payment changed and one kept the given figures; the third lay between. Under the pivot rule both behaviours gave the true statement; under the scaled payments the second forwent the gain. Three models of one provider on 30 small rounds are no census of agents, but they illustrate why a rule that makes the truth a best answer is useful when the coordinator does not know which behaviour arrives. Under the other rules the statements differed by model and by run: a coordinator that merely asks learns from the stronger models mostly whether an order is worth serving, not how much, and under pay-as-bid one round ended at 17.9 % of its optimum in one of three runs.
 
 What the controls leave open is how the top tier reaches the best figures. Its answers to the scaled payments fit both
 working out the payment and rescaling by the form of the sentence, and it names a rule in 109 of 222 answers where none
@@ -473,8 +473,7 @@ it seems: a rule that makes the truth a best answer is robust to it.
 
 What a language-model agent states for a buyer follows the payment rule, and how it follows differs between models:
 in our controls the top tier moved to the best figures when the payment changed, the lowest tier kept the figures it
-was given. Under a rule that makes the truth a best answer the two behaviours gave the same statement: under the Clarke pivot all four models stated the truth in 2380 of 2380 cases, the three of one provider in every repeated run, at a fraction of the
-tokens. Free and charged words cost up to 7.2 % of the surplus in one run on 80 rounds, and the loss varies between runs (on 16 of the rounds up to 11.57 % in one run). The price of true words falls on the one who asks:
+was given. Under the Clarke pivot, where the truth is a best answer, the two behaviours gave the same statement in the controls (220 and 222 of 222), and on the large rounds all four models stated the truth in 2380 of 2380 cases, the three of one provider in every repeated run, at a fraction of the tokens. Free and charged words cost up to 7.2 % of the surplus in one run on 80 rounds, and the loss varies between runs (on 16 of the rounds up to 11.57 % in one run). The price of true words falls on the one who asks:
 in income, and under quantity discounts in a deficit, which clearing at list prices avoids for about 1 % of the
 surplus on drawn rounds and up to 8.9 % in an application with a measured session discount and assumed worths. Open are other providers in the controls, a payment that
 separates working out from rescaling, strategic suppliers, and orders that arrive over time.
@@ -498,7 +497,7 @@ the second provider are on the author's computer [**TODO**: publish or state why
 
 ## Appendices (to be cut from the existing drafts)
 
-- **A** Proofs of Propositions 1 and 2 (the appendices still say "exchange" and "bids"; the questions say "exchange", which stays), Example N ([anhang-a.md](anhang-a.md)); Examples X and Y and the Edgeworth cycle
+- **A** Proofs of Propositions 1 and 2 (the appendices still say "exchange", "bids" and "best response" where the text says "market", "posted schedules" and "best answer"; the questions say "exchange", which stays), Example N ([anhang-a.md](anhang-a.md)); Examples X and Y and the Edgeworth cycle
   move to the companion study.
 - **B** The wording of the questions: one full prompt and the differences per rule, including the five control texts
   ([anhang-b.md](anhang-b.md); the control texts from `agents/melden.py` in auction).

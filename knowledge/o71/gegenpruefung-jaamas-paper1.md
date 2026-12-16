@@ -140,3 +140,12 @@ gegen wahre Meldungen der anderen, Kontrollen nur auf kleinen Runden. Zusammenfa
 by working the payment out or by rescaling stays open“ (249 Wörter). Offen und als TODO im Entwurf: Intervalle für die
 Kontrollen, gebündelt nach Käufer; Literatur zu Rechenmärkten und zu verhandelnden Sprachmodellen.
 Vom Leser nicht gelesen: die eingearbeiteten Sätze; sie gehen zum zweiten Lesen.
+
+**Zweites Lesen des Entwurfs** (derselbe Leser, `27537fb`): 13 der 15 Punkte richtig übernommen, zwei nur teils
+(„show why“ in §8; „best response“ in Anhang A). Vier neue Punkte, alle übernommen: §5 und Beitrag 2 sagten, die
+Vorhersagen „beider Lesarten“ stünden vor jedem Aufruf fest; vorab festgeschrieben waren „works the payment out“ gegen
+„recognises the rule“ (README von auction, Versuch 61), die Lesart „rescaling“ kam erst danach, das steht jetzt so da.
+Der Satz zur Rabattschwelle gilt nur, wo das Wegnehmen eines Käufers den Anbieter an oder über der Schwelle lässt
+(ein Käufer kann mehrere Läufe haben). Der Schluss ordnete die 2380 Fälle den zwei Verhalten zu. Kleinere Wortwahl in
+§5, §6.2, §7, §8 und der Liste der Anhänge. Vom Leser nicht gelesen: diese Änderungen selbst; sie übernehmen seine
+Vorschläge wörtlich.
