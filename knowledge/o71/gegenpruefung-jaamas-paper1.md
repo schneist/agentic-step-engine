@@ -23,19 +23,25 @@ der Satz im README von auction, haiku verliere mit den eigenen Aufträgen, ist b
 
 *The Price of Asking: What LLM Agents Report When Their Words Are Free, Charged, or Pivotal*
 
-## Abstract (draft 2)
+## Abstract (draft 3)
 
-When AI agents buy computing work for people, a market allocates it by what the agents state the work is worth.
-Language-model agents get a buyer's orders and a payment rule in plain words (one call per case, no feedback) in a
-market with posted supply schedules. Where payment ignores the statement, two of three models of one provider often
-overstate orders worth being served and understate the others. Where the buyer pays what it states, all four models
-understate on average. Where it pays what its presence costs the others (the Clarke pivot), the four models, of two
-providers, state the true orders in all 2380 cases. In controls with one provider's models, scaling the pivot payment
-so that half or double the true figures are a best answer moves the top-tier model there (median 50 % and 200 %);
-the lowest tier keeps the given figures even where other figures are best. In one run, misstatements cost 0.06 to
-7.2 % of surplus; between runs it varies more. Under quantity discounts the pivot rule can run a
-deficit; clearing at list prices avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn rounds with a
-discount and 1.0 to 8.9 % with a session discount measured on short tasks and assumed worths.
+Draft 3 after the review by the second provider's model (`gegenlesen-gemini-2026-12-16.md`; user: "Ja, fix the
+handout and rebuild the abstract"): one line from question to result, built on A14.
+
+When AI agents buy computing work for people, a market allocates it by what the agents state the work is worth. We
+give language-model agents a buyer's true orders and a payment rule in plain words; the statements of all buyers of a
+round are cleared together in a market with posted supply schedules (one call per case). Where payment ignores the
+statement, two of three models of one provider often overstate orders worth being served; where the buyer pays what
+it states, all four models understate on average. Controls with one provider's three models show two kinds of agent:
+when the pivot payment is scaled so that half or double the true figures are best, the top tier moves there (median
+50 % and 200 %), while the lowest tier keeps the given figures. Under the Clarke pivot itself, where the true figures
+are a best answer, both kinds state them: the four models, of two providers, state the true orders in all 2380 cases.
+In one run, misstatements cost 0.06 to 7.2 % of surplus; between runs it varies more. Under quantity discounts the
+pivot rule can run a deficit; computing pivot payments at list prices avoids it and keeps truth a best answer, at
+0.9 % of surplus on drawn rounds with a discount and 1.0 to 8.9 % with a session discount measured on short tasks and
+assumed worths.
+
+Draft 2 (after the first reading) is in `8e56c6f`.
 
 ## Main statements
 
@@ -52,6 +58,8 @@ discount and 1.0 to 8.9 % with a session discount measured on short tasks and as
 - A11. Under quantity discounts the pivot rule can collect less than the suppliers are paid; for real amounts, known workflows, runs that take time, and orders that may carry any cost of waiting, no rule that chooses an optimal award, keeps truth a best answer whatever the others state and leaves no buyer worse off than staying away collects more from a buyer (Proposition 2, close to the characterisation of Groves rules; not shown for whole amounts). [Einheit: Betrag; Nenner: entfällt; Art: Probe; Vergleich: keiner]
 - A12. Clearing at list prices keeps both guarantees (Proposition 1); the models state their own orders in 2569 of 2574 answers (286 buyers of the 40 discount rounds, three runs, the first provider's three models); the surplus lost is 0.93 % on the 40 drawn discount rounds at the true orders and 0.98 to 8.88 % on the 600 rounds with units of the application, whose session discount is a fixed part measured on short tasks and whose worths are assumed. [Einheit: Antworten, Anteil; Nenner: 2574 Antworten, 40 und 600 Runden; Art: Probe, Befund, Rechnung; Vergleich: ungleich (gezogene gegen gemessene Rabatte; beide Spannen stehen nebeneinander, keine wird als die richtige genannt)]
 - A13. Limits: the controls, list prices and the rules around the deficit (A12) were asked of one provider's models only; one family of wordings; one-shot calls without feedback; under the share rule on rounds without a discount, where it pays as the pivot rule, opus states its own orders in 35 of 110 and sonnet in 82 of 111 valid answers, which the controls do not explain. [Einheit: Antworten; Nenner: 110 und 111; Art: Grenze; Vergleich: keiner]
+
+- A14. Under the pivot rule the agent that keeps the given figures and the agent that moves to the best figures give the same statement, the true orders: in the controls haiku 220 and opus 222 of 222 answers (sonnet 222), in Table 1 each 595 of 595; that the true orders are a best answer there follows from Proposition 1, so keeping them and working the payment out coincide. [Einheit: Antworten; Nenner: 222 je Modell, 595 je Modell; Art: Befund, Probe; Vergleich: gleich (dieselben Modelle und Käufer unter Pivot und den skalierten Zahlungen, derselbe Tag; das Modell des zweiten Anbieters ist in Tabelle 1, nicht in den Kontrollen, und wird keiner der beiden Arten zugeordnet)]
 
 ## Bericht des unabhängigen Lesers (16. Dezember, zu Fassung 1)
 
