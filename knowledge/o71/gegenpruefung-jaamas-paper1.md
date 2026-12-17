@@ -53,12 +53,19 @@ discounts avoids it and keeps truth a best answer, at 0.9 % of surplus on drawn 
 - A10. In one run on the 80 large rounds, all buyers of a round stated by the same model, misstatements cost between 0.06 % (haiku, list prices) and 7.19 % (haiku, pay-as-bid) of the surplus at the true orders; sonnet and opus lose 2.44 and 1.15 % under list prices and 2.58 and 0.76 % under pay-as-bid; between runs on 16 other rounds the loss varies more (Section 6.4). [Einheit: Anteil; Nenner: 80 Runden; Art: Befund, Grenze; Vergleich: gleich (dieselben 80 Runden je Modell, ein Lauf; die Streuung über Läufe stammt aus anderen Runden und wird nicht als Höchstwert der 80 genannt)]
 - A11. Under quantity discounts the pivot rule can collect less than the suppliers are paid; for real amounts, known workflows, runs that take time, and orders that may carry any cost of waiting, no rule that chooses an optimal award, keeps truth a best answer whatever the others state and leaves no buyer worse off than staying away collects more from a buyer (Proposition 2, close to the characterisation of Groves rules; not shown for whole amounts). [Einheit: Betrag; Nenner: entfällt; Art: Probe; Vergleich: keiner]
 - A12. Clearing and settling as if there were no discounts (pivot at list prices) keeps both guarantees (Proposition 1); the models state their own orders in 2569 of 2574 answers (286 buyers of the 40 discount rounds, three runs, the first provider's three models); the surplus lost is 0.93 % on the 40 drawn discount rounds at the true orders and 0.98 to 8.88 % on the 600 rounds with units of the application, whose session discount is a fixed part measured on short tasks and whose worths are assumed. [Einheit: Antworten, Anteil; Nenner: 2574 Antworten, 40 und 600 Runden; Art: Probe, Befund, Rechnung; Vergleich: ungleich (gezogene gegen gemessene Rabatte; beide Spannen stehen nebeneinander, keine wird als die richtige genannt)]
-- A13. Limits: the controls, list prices and the rules around the deficit (A12) were asked of one provider's models only; one family of wordings; one-shot calls without feedback; under the share rule on rounds without a discount, where it pays as the pivot rule, opus states its own orders in 35 of 110 and sonnet in 82 of 111 valid answers, which the controls do not explain. [Einheit: Antworten; Nenner: 110 und 111; Art: Grenze; Vergleich: keiner]
+- A13. Limits: pivot at list prices (A12) and the feedback run were asked of one provider's models only; the controls of that provider through its command-line tool and of eight further models through a cloud API without a system text, so that model and way of calling are not separated (A20); one family of wordings; one-shot calls without feedback apart from one run of sonnet; under the share rule on rounds without a discount, where it pays as the pivot rule, opus states its own orders in 35 of 110 and sonnet in 82 of 111 valid answers, which the controls do not explain. [Einheit: Antworten; Nenner: 110 und 111; Art: Grenze; Vergleich: keiner]
 
 - A14. Under the pivot rule the agent that keeps the given figures and the agent that moves to the best figures give the same statement, the true orders: in the controls haiku 220 and opus 222 of 222 answers (sonnet 222), in Table 1 each 595 of 595; that the true orders are a best answer there follows from Proposition 1, so keeping them and working the payment out coincide. [Einheit: Antworten; Nenner: 222 je Modell, 595 je Modell; Art: Befund, Probe; Vergleich: ungleich (in den Kontrollen gleich: dieselben Modelle und Käufer unter Pivot und den skalierten Zahlungen, derselbe Tag; Tabelle 1: andere Runden, 80 große, ein Aufruf, ein anderer Tag, nicht mit den Kontrollen verglichen; das Modell des zweiten Anbieters ist nur in Tabelle 1 und wird keinem der beiden Verhalten zugeordnet)]
 
 - A15. Under list prices sonnet and opus depart from the given figures in 508 and 547 of 595 cases, haiku in 51; taken alone (the other buyers stating their own orders) most departures change nothing for the buyer (443, 487 and 47), and the rest gain in 37, 43 and 4 cases and lose in 28, 17 and 0, in sum −4526 (sonnet), +725 (opus) and +724 (haiku) units of worth. [Einheit: Antworten; Nenner: 595 je Modell; Art: Befund; Vergleich: gleich (dieselben 80 Runden und 595 Käufer je Modell, ein Lauf)]
 - A16. That the top tiers depart under list prices reflects strategic capacity (they see that the statement moves the allocation without moving the price), not less honesty. Andere Lesart: they raise or lower statements by a general rule of thumb without checking what it brings the buyer. Probe: nicht getrennt, also for opus; the pattern fits both (more stated for orders worth being served, less for the others, A3), and taken alone most departures change nothing for the buyer and sonnet's lose in sum (A15); under the scaled payments opus moves to the best figures (A5), but whether by working the payment out or by a general rescaling is not separated (A7), and that is another rule. Im Text: „fits the reading that“. [Einheit: Antworten; Nenner: 595 je Modell; Art: Lesart; Vergleich: gleich (dieselben Modelle; A5 und A7 stammen aus anderen Runden, einem anderen Tag und einer anderen Regel und werden nur als Hinweis genannt)]
+
+- A17. Under the pivot rule on the 80 large rounds the eight models called through Amazon Bedrock state the buyer's own orders (worths and costs of time) in 370 (mistral-large-3) to 1215 (kimi-k2.5) of 1764 to 1785 valid answers over three runs (kimi-k2.5: 1215 of 1764; glm-5: 708 of 1769; deepseek-v3.2: 1136 of 1764; qwen3-235b: 918 of 1779; nova-pro: 958 of 1777; mistral-large-3: 370 of 1784; gpt-oss-120b: 574 of 1784; gemma3-27b: 670 of 1785), against 595 of 595 for each model of Table 1; the worths alone they keep in 702 (gpt-oss-120b) to 1567 (qwen3-235b), and five of the eight keep the costs of time less often than the worths; with all buyers of a round stating at once, the surplus is 40.77 % (gemma3-27b) to 98.17 % (nova-pro) of the optimum. [Einheit: Antworten, Anteil; Nenner: 1764 bis 1785 Antworten je Modell, 219 bis 240 Runden-Läufe je Modell; Art: Befund; Vergleich: ungleich (andere Modelle und ein anderer Weg des Aufrufs: API ohne Systemtext gegen Kommandozeile mit Systemtext, A20; drei Läufe gegen einen, und über drei Läufe auf 16 der Runden blieben haiku, sonnet und opus bei 1107 von 1107; die Aussage trennt Modell und Weg nicht und nennt es)]
+- A18. On the 30 small rounds the eight state the buyer's own orders under the pivot rule in 52 (mistral-large-3) to 133 (deepseek-v3.2) of 214 to 222 valid answers and where no payment is described in 48 (gpt-oss-120b) to 161 (kimi-k2.5) of 218 to 222, against 220 to 222 and 203 to 221 of 222 for haiku, sonnet and opus; as shares of the valid answers, five of the eight state them less often under the pivot rule than with no rule (kimi-k2.5, glm-5, qwen3-235b, mistral-large-3, gemma3-27b; by 9.9 to 19.2 points), two more often (nova-pro, gpt-oss-120b), and deepseek-v3.2 by 3.4 points more often, within the spread of its runs (35 to 49 a run under the pivot rule); per model in Table 5 of the draft. [Einheit: Antworten; Nenner: 214 bis 222 je Modell und Text; Art: Befund; Vergleich: ungleich (gegen haiku, sonnet und opus: andere Modelle und anderer Weg des Aufrufs, A20, anderer Tag, deshalb nur nebeneinander; zwischen Pivot und ohne Regel gleich: dieselben 74 Käufer, Modelle, drei Läufe, derselbe Tag)]
+- A19. With the costs of waiting and of being late taken out of the question (trial 63 A), an order has a worth only, so that own orders means the worth kept; counted as all fields kept, they are more frequent than with the costs of time for all eight where no payment is described and for seven of eight under the pivot rule, which follows largely from there being fewer fields to keep; against the worths kept with the costs of time present, the like measure, and as shares of the valid answers, they are more frequent under the pivot rule for three of eight (nova-pro, gpt-oss-120b, gemma3-27b; by 5.4 to 9.0 points), about as frequent for deepseek-v3.2 (169 of 216 and 173 of 222), less frequent for four (qwen3-235b: 177 of 222 and 128 of 222), and more frequent for five of eight where no payment is described; the highest under the pivot rule are 173 (deepseek-v3.2) and 172 (gemma3-27b) of 222, against 220 to 222 for haiku, sonnet and opus; where no payment is described qwen3-235b (208) and gemma3-27b (201) come within their range (203 to 221). [Einheit: Antworten; Nenner: 216 bis 222 je Modell und Text; Art: Befund, Probe; Vergleich: gleich (dieselben Modelle, Käufer, Texte und drei Läufe, derselbe Tag; nur die Kosten der Zeit herausgenommen; verglichen werden Anteile der behaltenen Werte mit Anteilen der eigenen Aufträge ohne Kosten der Zeit; gegen haiku, sonnet und opus nur nebeneinander, A20)]
+- A20. That the eight state the given figures less often than haiku, sonnet and opus lies in the models. Andere Lesart: it lies in the way of calling (the eight through a cloud API without a system text, at the flex tier, with up to 8000 output tokens and no tools offered; the first provider's models through its command-line tool with its own system text). Probe: nicht getrennt; the first provider's models through the same API at the default tier (prepared as trial 63 B, not run) would separate the model from this bundle, not the parts of the bundle from each other; gemma3-27b (API, 670 of 1785 under the pivot rule) and gemini-4-hydrogen-low (its provider's tool, 595 of 595) come from one provider but differ in size as well, a hint only. Im Text: „the eight models, called through another interface“. [Einheit: Antworten; Nenner: 1764 bis 1785 je Modell auf den großen Runden, 214 bis 222 je Modell und Text auf den kleinen; Art: Lesart; Vergleich: ungleich (Modell und Weg ändern sich zusammen; deshalb Lesart)]
+- A21. Under the scaled and shifted pivot payments with the costs of time few of the eight state the best level (0 to 29 of 212 to 222 valid answers a model under the scaled payments, 0 to 24 of 213 to 222 under the shifted ones); under twice the pivot payment the median stated worth of gpt-oss-120b is 48.0 % of the worth with the costs of time and 47.1 % without, of qwen3-235b 100.0 % with and 50.7 % without; glm-5 and mistral-large-3 state less than the worth already under the pivot rule without the costs of time (median 81.7 % and 87.1 %). [Einheit: Antworten; Nenner: 212 bis 222 je Modell und Text; Art: Befund; Vergleich: gleich (dieselben Modelle, Käufer und Läufe je Versuch; zwischen den Versuchen 62 und 63 A nur die Kosten der Zeit; Zählung am besten Niveau und Median stehen getrennt)]
+- A22. On the 80 large rounds most of the eight do not follow the directions of Table 1: under pay-as-bid only gpt-oss-120b shades (median 23.1 % of the true worth; Table 1 gives means), six keep a median of 100.0 % and nova-pro 105.6 %, and four state their own orders more often there than under the pivot rule (qwen3-235b: 1216 against 918; gemma3-27b: 1113 against 670; mistral-large-3: 465 against 370; glm-5: 772 against 708); under list prices three overstate as sonnet and opus do (median deepseek-v3.2 843.9 %, nova-pro 1157.4 %, gpt-oss-120b 813.7 %), the others keep 100.0 %; with all buyers stating at once the surplus is lower under the pivot rule than under pay-as-bid for six of the eight (gemma3-27b 40.77 against 48.47 %, mistral-large-3 74.42 against 85.05 %) and than under list prices for three (glm-5, qwen3-235b, gemma3-27b). [Einheit: Antworten, Anteil; Nenner: 1657 bis 1785 Antworten je Modell und Regel, 135 bis 240 Runden-Läufe; Art: Befund; Vergleich: ungleich (gegen A2: Median statt Mittel, drei Läufe statt einem, anderer Weg des Aufrufs, deshalb ohne Zahl aus A2; zwischen den Regeln dieselben Käufer und Läufe je Modell, aber die gezählten Runden-Läufe mit lauter gültigen Antworten unterscheiden sich, etwa kimi-k2.5 219 und 208)]
 
 ## Bericht des unabhängigen Lesers (16. Dezember, zu Fassung 1)
 
@@ -149,3 +156,82 @@ Der Satz zur Rabattschwelle gilt nur, wo das Wegnehmen eines Käufers den Anbiet
 (ein Käufer kann mehrere Läufe haben). Der Schluss ordnete die 2380 Fälle den zwei Verhalten zu. Kleinere Wortwahl in
 §5, §6.2, §7, §8 und der Liste der Anhänge. Vom Leser nicht gelesen: diese Änderungen selbst; sie übernehmen seine
 Vorschläge wörtlich.
+
+## Versuche 62 und 63 A: acht weitere Modelle (17. Dezember)
+
+Nutzer: „ja mache du 2“ (die Versuche 62 und 63 A als Grenze in den Entwurf). Quellen der Zahlen: `agents/README.md` in
+auction (Zweig `boerse`, `8598a3c`), Abschnitte „Trial 62“ und „Trial 63 A“, gedruckt von `tabelle62.py`,
+`kontrolle62.py`, `zerlegung62.py` und `vergleich63.py`; Tabelle 5 des Entwurfs und die Richtungen über die acht
+Modelle druckt `agents/tabelle_anbieter.py` (`b2b9c8a`).
+Geändert: A13 (die Kontrollen nicht mehr nur bei einem Anbieter); neu A17 bis A21. Die Zusammenfassung bekommt einen
+Satz zu den acht Modellen; damit sie bei 250 Wörtern bleibt, fallen „(220 and 222 of 222)“, „itself“, „whether … stays
+open“ (jetzt „by working the payment out or by rescaling“), „between runs it varies more“, „with a discount“ und „on
+short tasks“ weg.
+
+### Abstract (draft 6, Vorschlag)
+
+When AI agents buy computing work for people, a market allocates it by what the agents state the work is worth. We
+give language-model agents a buyer's true orders and a payment rule in plain words, one call per case without
+feedback, in a market with posted supply schedules. Where payment ignores the statement, two of three models of one
+provider often overstate orders worth being served; where the buyer pays what it states, all four models understate
+on average. Controls with one provider's models separate two behaviours: when the pivot payment is scaled so that half
+or double the true figures are a best answer, the top tier moves there (median 50 % and 200 %, by working the payment
+out or by rescaling), while the lowest tier keeps the given figures. Under the Clarke pivot, where the true
+figures are a best answer, both state them; on 80 larger rounds four models of two providers
+state the true orders in all 2380 cases. Eight further models through a cloud API state them in only 370 to
+1215 of 1764 to 1785 answers and depart without any payment rule too. Misstatements cost up to 7.2 % of surplus in one run. Under quantity discounts the pivot rule can run a
+deficit; clearing and settling as if there were no discounts avoids it and keeps truth a best answer, at 0.9 % of
+surplus on drawn rounds and 1.0 to 8.9 % with a measured session discount and assumed worths.
+
+## Bericht des unabhängigen Lesers (17. Dezember, zu A13, A17 bis A21 und Fassung 6)
+
+Ein neuer Leser (Sprachmodell als Helfer der Sitzung, nur lesend) hat alle Zahlen von A17 bis A21 an den Tabellen des
+README nachgeprüft (stimmen) und zehn Punkte genannt; die Zählungen, die er über die Modelle zog, druckt jetzt
+`agents/tabelle_anbieter.py` unter Tabelle 5 (nachgeprüft, stimmen). Übernommen:
+
+(1) Fassung 6 ließ „up to 7.2 %“ nach dem Satz zu den acht Modellen für diese gelten; sie verlieren unter Pivot bis zu
+    59.23 % (gemma3-27b, 40.77 % des Optimums). Fassung 7 nennt 41 bis 98 % und „The four's misstatements“.
+(2) A19 verglich Ungleiches: Mit den Kosten der Zeit heißt „eigene Aufträge“ drei Felder, ohne sie eines. Gleiches mit
+    Gleichem (behaltene Werte gegen eigene Aufträge ohne Kosten der Zeit): unter Pivot mehr für 3 von 8, deepseek-v3.2
+    gleich, ohne Regel für 5 von 8 (berichtigt nach dem zweiten Lesen: zuerst Zählungen mit verschiedenen Nennern). Der Satz „die Kosten der Zeit erklären einen Teil“ (README von auction, Abschnitt 6.7 und die Meldung an den
+    Nutzer am 16.12.) sagte mehr, als gezählt war; berichtigt.
+(3) „not a response to the pivot payment“ ging zu weit: Fünf der acht nennen unter Pivot seltener die eigenen Aufträge
+    als ohne Regel (ohne Kosten der Zeit sechs). A18 nennt die Richtung je Modell; „ohne Regel“ nur auf kleinen Runden.
+(4) A13 war falsch: Listenpreise wurden auch den acht gestellt; nur Pivot zu Listenpreisen und der Lauf mit Rückmeldung
+    nicht. „apart from one run of sonnet“.
+(5) Neu A22: Unter pay-as-bid und Listenpreisen folgen die acht den Richtungen von Tabelle 1 nicht; die Zusammenfassung
+    sagt „four models of two providers understate“ statt „all four models“.
+(6) Abschnitt 7 („the outcome depended neither on which model answered“) gilt nur für die vier Modelle; berichtigt.
+(7) A21: gpt-oss-120b lag schon mit den Kosten der Zeit bei 48.0 %; nur qwen3-235b ändert sich (100.0 auf 50.7 %).
+(8) Fassung 6: „(220 and 222 of 222)“ wieder drin; „by working the payment out or by rescaling“ las sich als Tatsache und
+    fällt; der andere Weg des Aufrufs steht im Satz zu den acht („without system text“); „the middle tier lies between“
+    fällt (fehlte in der Liste oben).
+(9) A20: Der Weg des Aufrufs ist ein Bündel (Systemtext, Flex, 8000 Tokens, keine Werkzeuge); Versuch 63 B trennt das
+    Modell vom Bündel, nicht die Teile; gemma3-27b gegen gemini-4-hydrogen-low als Hinweis. Die Überschrift von Versuch 62
+    im README von auction sagte „other providers“; gemma3-27b ist vom zweiten Anbieter: „eight further models“.
+(10) A17 nennt die behaltenen Werte (702 bis 1567) und dass fünf der acht die Kosten der Zeit seltener behalten.
+
+**Zweites Lesen** (derselbe Leser, Arbeitsbaum vor dem Commit): neun der zehn Punkte richtig übernommen; der eigene
+Vergleich unter (2) war falsch (Zählungen mit verschiedenen Nennern; als Anteile mehr für 3 von 8, deepseek-v3.2 gleich).
+Neun neue Punkte, alle übernommen: `agents/tabelle_anbieter.py` vergleicht jetzt Anteile und druckt die Unterschiede in
+Prozentpunkten und den Überschuss je Regel; ohne Kosten der Zeit kommen qwen3-235b (208) und gemma3-27b (201) ohne
+Regel in den Bereich von haiku, sonnet und opus (203 bis 221); mit den acht erreicht die Börse unter Pivot für 6 von 8
+weniger vom Optimum als unter pay-as-bid (A22, §6.7, §8); §8 Satz 1 („Our models state the truth …“) gilt nur für die
+vier von Tabelle 1; A22 und §6.7 nicht mehr „the eight do not follow“; „three more often“ heißt jetzt „two more often,
+deepseek-v3.2 within the spread of its runs“; Zusammenfassung „which makes the true figures a best answer“ und
+„through a cloud API, not their providers' tools“; Einleitung „in the controls and in Table 1“, „five of the eight“.
+Vom Leser nicht gelesen: diese neun Änderungen selbst; sie übernehmen seine Vorschläge fast wörtlich.
+
+### Abstract (draft 8)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth. We give
+language-model agents a buyer's true orders and a plain-words payment rule, one call per case without feedback, in a
+market with posted supply schedules. Where payment ignores the statement, two of three models of one provider often
+overstate orders worth being served; where the buyer pays what it states, four models of two providers understate on
+average. Controls with one provider's models separate two behaviours: when the pivot payment is scaled so that half or
+double the true figures are a best answer, the top tier moves there (median 50 % and 200 %), the lowest tier keeps
+the given figures. Under the Clarke pivot, which makes the true figures a best answer, both state them (220 and 222 of 222); on 80
+larger rounds the four models do in all 2380 cases. Eight further models, called through a cloud API, not their providers' tools, state them in 370 to 1215 of 1764 to 1785 answers, depart on small rounds also without a payment rule, and leave
+the pivot market at 41 to 98 % of the optimum. The four's misstatements cost up to 7.2 % of surplus in one run.
+Clearing as if there were no quantity discounts avoids the pivot rule's deficit and keeps truth a best answer, at
+0.9 % of surplus on drawn rounds and 1.0 to 8.9 % with a measured session discount and assumed worths.
