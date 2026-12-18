@@ -6,7 +6,7 @@ updated: 2026-12-18
 topic: O#71
 ---
 
-# Gliederung Paper 1 (dritte Fassung, 3a nach dem Leser, 18. Dezember)
+# Gliederung Paper 1 (dritte Fassung, 3b mit Zerlegung, Warteschlange und Versuch 64, 18. Dezember)
 
 Anlass: Einschätzung der Sitzung vom 18.12. (Story mittel, Experimente sorgfältig aber nicht als Versuchsplan angelegt,
 Form zu lang); Nutzer: „ja“ auf den Vorschlag, eine Gliederung mit neuer Rahmung zu schreiben und an den Leser zu geben.
@@ -32,10 +32,44 @@ bis dahin heißt es „das Modell, wie es aufgerufen wurde“. Die Kontrollen he
 und Zahl der Aufrufe aus einem Nachziehen der Versuche 61 und 62 stammen (unten). Vom Teil „wer zahlt für die Wahrheit“
 gehen Satz 2, Tabelle 6 und die Anwendung in Paper 2; Satz 1, der Satz zum Fehlbetrag und die 417 in 5 Runden bleiben.
 
+## Neu in Fassung 3b: Dringlichkeit als Motivation
+
+Nutzer 18.12.: „schauen ob man damit die story stärken kann insbesondere die motivation das zu betrachten“, dann „ja“
+zum Nachführen. Drei Rechnungen und ein Versuch (auction `ba194b8`, `8fad270`, `bf686a9`, `ddd6290`):
+
+- **Zerlegung des Verlusts** unter Pivot, alle Käufer gleichzeitig: Bei den acht kommt der größere Teil aus den
+  gemeldeten Kosten der Zeit, auf den großen Runden und auf den kleinen, die durchgehend Sekunden nennen (Aussage 7).
+- **Warteschlange auf denselben Runden-Läufen:** Mit sieben der acht erreicht die Pivot-Börse weniger als eine
+  Warteschlange, die nichts fragt (Aussage 8).
+- **Versuch 64, die Kosten der Zeit erklärt:** ändert die Abweichungen für die meisten wenig (Aussage 9).
+- **Prüfung durch einen zweiten Leser (Fable-Agent):** Der Einwand „Einheit der Frage“ trägt kaum (die großen Runden
+  nennen dieselbe Periode in ms und in s, die kleinen fragen in Sekunden; die Kosten fürs Zuspätkommen haben keine
+  Einheit und weichen ebenso ab). Der stärkste verbleibende Einwand ist der Aufbau: Claude denkt vor der Antwort, die
+  acht über Bedrock meist nicht, und „nur JSON“ lässt ihnen keinen Platz. Weitere Angriffspunkte: der Satz „You may
+  state the true figures or any others“ und, bis Versuch 64, dass die Entscheidung das Zuspätkommen nicht nannte.
+
+Damit bekommt der Titel wieder seinen Sinn: Fragen lohnt sich nur, wenn die Antworten taugen. Die Rahmung von 3a bleibt
+(notwendig, nicht hinreichend); die Motivation wird die Dringlichkeit.
+
+**Motivation, Vorschlag für die Einleitung** (Absatz 2 und 4 des Entwurfs; Englisch):
+
+> Model providers ration scarce capacity through a few fixed-price tiers, which leave users little room to say how
+> urgent a request is [Harris et al. (FT)]. A market can do better only if it learns that urgency: what a finished run
+> is worth to its owner and what waiting costs it. Increasingly an agent states both for its owner. Mechanism design
+> tells us how to pay so that the true figures are a best answer; it does not tell us whether a language-model agent
+> will give them. We find that it depends on the model as called. Under the Clarke pivot four models state the true
+> figures almost always. Eight others depart from them, most often by dropping the cost of time to zero, also on
+> questions that give and ask it in seconds and when the question explains it; with them the market reaches less of
+> the optimum than a queue that asks nothing. Asking pays only if the agents answer well: that is the price of asking.
+
+Der Satz „We find that it depends on the model as called“ ist eine Lesart (Aussage 4); er bleibt so vorsichtig, bis der
+Versuchsplan gelaufen ist. „almost always“ steht für 220 bis 222 von 222 und 595 von 595 (Aussage 2, Tabelle 1).
+
 ## Title (Vorschläge)
 
 - *Truth Is a Best Answer, Not the Answer: Testing LLM Agents Under Payment Rules* (der Leser: zutreffend und lesbar)
 - *The Price of Asking* bleibt, Untertitel neu: *Which LLM Agents Follow an Incentive-Compatible Payment Rule*
+- (3b) *The Price of Asking: LLM Agents, Urgency and Incentive-Compatible Payment in a Compute Market*
   („and How to Tell“ erst, wenn der Test beziffert ist)
 
 ## Main statements (Fassung 3a; jede nennt den Versuch, der sie misst, L#40)
@@ -46,6 +80,9 @@ gehen Satz 2, Tabelle 6 und die Anwendung in Paper 2; Satz 1, der Satz zum Fehlb
 4. Which pattern a model shows is a property of the model as called, not of the model alone. Andere Lesart: it is a property of the model alone (or of its capability), and the way of calling and thinking do not matter. Probe: nicht getrennt bis zum Versuchsplan; the split lines up with the way of calling (4 models through their own tool with a system text and thinking, 8 through the API without system text, seven of them answering in 91 to 112 output tokens) and with size; gpt-oss-120b reasons (2754 output tokens a call in the probe) and still departs. Im Text: „we cannot yet say whether“. [Einheit: Antworten; Nenner: 214 bis 222 je Modell und Text; Art: Lesart; Vergleich: ungleich (Modell, Größe, Weg und Denken ändern sich zusammen)]
 5. Under pay-as-bid the four models of Table 1 state less than the worth on average, and of the eight only gpt-oss-120b shades (median 23.1 %); under list prices sonnet and opus state more than the worth for orders worth being served, haiku keeps its own orders in 544 of 595, three of the eight overstate (median 843.9 %, 1157.4 %, 813.7 %), and gemini-4-hydrogen-low in one run states its own orders in 157 of 595 (mean 439.8 % of the worth). [Einheit: Antworten; Nenner: 595 je Modell (Tabelle 1, gemini Listenpreise), 1657 bis 1785 je Modell und Regel (Versuch 62); Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, Mittel gegen Median, verschiedene Wege des Aufrufs; je Modell genannt)]
 6. In one run on the 80 large rounds misstatements of the four models of Table 1 cost up to 7.19 % of the surplus under free and charged words and none under the pivot rule; the eight lose 1.83 to 59.23 % under the pivot rule and 1.97 to 51.53 % under pay-as-bid (three runs). [Einheit: Anteil; Nenner: 80 Runden je Modell und Lauf; Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, verschiedene Wege des Aufrufs; die gezählten Runden-Läufe der acht sind die mit lauter gültigen Antworten)]
+7. Under the pivot rule, with all buyers of a round stating at once, most of the eight's loss comes from the stated costs of time: with only the costs of time misstated 22.50 % of the optimum would be lost on the large rounds and 13.67 % on the small rounds (seconds in question and answer), with only the worths 7.38 % and 8.48 % (both together −3.57 and −2.84, so that the parts add up to 26.32 and 19.31 %); per model the costs of time cost more for seven of eight on the large and six of eight on the small rounds. [Einheit: Anteil; Nenner: 1846 und 704 Runden-Läufe; Art: Befund; Vergleich: gleich (dieselben Runden-Läufe und Antworten, nur ein Feld durch das wahre ersetzt; große und kleine Runden sind verschiedene Runden)]
+8. On the same round-runs the pivot market with the statements of seven of the eight reaches less of the optimum (40.77 to 87.40 %) than a queue that asks nothing (96.19 to 96.42 %); with nova-pro it reaches 98.17 against 96.40 %. [Einheit: Anteil; Nenner: 219 bis 240 Runden-Läufe je Modell; Art: Befund; Vergleich: gleich (dieselben Runden-Läufe; die Warteschlange ist das Mittel über 200 Ankunftsfolgen, ohne Meldungen)]
+9. Explaining the costs of time in the question (lateness named in the goal and in how the exchange decides, the answer's fields explained) changes the departures little for most of the eight: departures from the cost of being late fall by more than 10 points for nova-pro, gemma3-27b and kimi-k2.5 (21.8, 59.3 and 14.9 points), stay within 10 points for qwen3-235b, mistral-large-3 and gpt-oss-120b, and rise for glm-5 and deepseek-v3.2 (13.0 and 15.4 points); own orders stay at most 148 of 219 valid answers. [Einheit: Antworten; Nenner: 93 bis 96 Felder je Modell (Kosten fürs Zuspätkommen), 214 bis 222 Antworten je Modell; Art: Befund; Vergleich: gleich (dieselben 74 Käufer, Modelle, Weg des Aufrufs und drei Läufe; nur drei Sätze geändert; ein anderer Tag)]
 
 Die Zahlen zu gemini-4-hydrogen-low stammen aus der `melden.json` von Harrysole (auction, Zweig
 `harrysole-gemini-o71-20261216`, `agents/round62/gemini/`), von der ase-Sitzung aus den Zeilen nachgezählt (`pivot` 74
@@ -54,7 +91,7 @@ Listenpreisen (157 von 595, Mittel 439.8 %) aus Harrysoles Bericht, nicht nachge
 auswerten` aus `roh.tgz` nachrechnen. Die Verluste der acht (Satz 6) hat die Sitzung am 18.12. aus `round62/large`
 gerechnet; vor dem Text druckt sie `agents/tabelle_anbieter.py`.
 
-## Abstract (Skizze, Fassung 3a, höchstens 200 Wörter, höchstens 5 Zahlen)
+## Abstract (Skizze, Fassung 3a, höchstens 200 Wörter, höchstens 5 Zahlen; 3b: der Satz zur Dringlichkeit unten)
 
 When AI agents buy computing work, a market allocates it by what they state it is worth. Mechanism design makes the
 truth a best answer with the right payment; whether language-model agents then state it has to be measured. We give
@@ -65,6 +102,10 @@ figures under every version of the pivot payment or move to the best figures whe
 through a cloud API state them far less often, also where no payment is described, and leave the pivot market at 41
 to 98 % of the optimum. A rule that makes the truth a best answer is therefore necessary, not sufficient; whether a
 model as called follows it must be measured, and we show how. [Satz zu Weg des Aufrufs und Denken, je nach Versuchsplan.]
+
+3b, statt des Satzes „Eight models called through a cloud API …“: *Eight models called through a cloud API state them far
+less often, most often dropping the cost of waiting or of being late to zero, also when the question explains it; with
+them the market reaches less of the optimum than a queue that asks nothing.*
 
 ## Sections
 
@@ -145,3 +186,6 @@ Versuch 61; 417 in 5 Runden im Entwurf). Übernommen:
 (9) Aussage 6 nennt die acht daneben.
 Paper 2 nur teilweise (Satz 1, Satz zum Fehlbetrag und 417 bleiben); Versuchsplan um b bis d ergänzt.
 Vom Leser nicht gelesen: diese Änderungen selbst (Fassung 3a).
+
+**Fassung 3b** (18.12.): Abschnitt „Neu in Fassung 3b“, Titel 3, Aussagen 7 bis 9, Satz für die Zusammenfassung. Vom
+Leser nicht gelesen: diese Teile und die Änderungen von 3a; sie gehen zum zweiten Lesen.
