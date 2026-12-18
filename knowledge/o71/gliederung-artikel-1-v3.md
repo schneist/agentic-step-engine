@@ -6,7 +6,7 @@ updated: 2026-12-18
 topic: O#71
 ---
 
-# Gliederung Paper 1 (dritte Fassung, 18. Dezember)
+# Gliederung Paper 1 (dritte Fassung, 3a nach dem Leser, 18. Dezember)
 
 Anlass: Einschätzung der Sitzung vom 18.12. (Story mittel, Experimente sorgfältig aber nicht als Versuchsplan angelegt,
 Form zu lang); Nutzer: „ja“ auf den Vorschlag, eine Gliederung mit neuer Rahmung zu schreiben und an den Leser zu geben.
@@ -24,42 +24,47 @@ die Modelle, die eines dieser beiden Verhalten zeigen. Acht Modelle über Bedroc
 eine beste Antwort ist, und ohne jede Zahlungsregel (A17 bis A20). Im Entwurf steht das als Grenze, und die Hauptaussage
 wirkt verwässert.
 
-Neue Rahmung: **Eine Regel, die die Wahrheit zur besten Antwort macht, ist für Sprachmodell-Agenten notwendig, aber
-nicht hinreichend. Ob ein Agent ihr folgt, ist eine Eigenschaft des Agenten (Modell und Weg des Aufrufs), und die
-Kontrollen sind ein Test, der es vor dem Einsatz zeigt.** Die zwölf Modelle tragen damit die Geschichte, statt sie zu
-schwächen. Der Teil „wer zahlt für die Wahrheit“ (Fehlbetrag bei Mengenrabatt, Satz 2, Abrechnung zu Listenpreisen)
-ist eine zweite Geschichte; er geht in Paper 2 zu Gebühr, Anteil und Threshold, im Paper 1 bleibt ein Absatz.
+Neue Rahmung (Fassung 3a nach dem Leser): **Eine Regel, die die Wahrheit zur besten Antwort macht, ist für
+Sprachmodell-Agenten notwendig, aber nicht hinreichend. Ob ein Modell, so wie es aufgerufen wird, ihr folgt, muss
+gemessen werden; zwei Maße je Modell zeigen es: wie oft es unter Pivot die gegebenen Zahlen nennt, und wohin es unter
+der skalierten Zahlung geht.** Ob das am Modell, am Weg des Aufrufs oder am Denken liegt, zeigt erst der Versuchsplan;
+bis dahin heißt es „das Modell, wie es aufgerufen wurde“. Die Kontrollen heißen erst „Test“, wenn Schwellen, Fehlerraten
+und Zahl der Aufrufe aus einem Nachziehen der Versuche 61 und 62 stammen (unten). Vom Teil „wer zahlt für die Wahrheit“
+gehen Satz 2, Tabelle 6 und die Anwendung in Paper 2; Satz 1, der Satz zum Fehlbetrag und die 417 in 5 Runden bleiben.
 
 ## Title (Vorschläge)
 
-- *Truth Is a Best Answer, Not the Answer: Testing LLM Agents Under Payment Rules*
-- *The Price of Asking* bleibt, Untertitel neu: *Which LLM Agents Follow an Incentive-Compatible Payment Rule, and How to Tell*
+- *Truth Is a Best Answer, Not the Answer: Testing LLM Agents Under Payment Rules* (der Leser: zutreffend und lesbar)
+- *The Price of Asking* bleibt, Untertitel neu: *Which LLM Agents Follow an Incentive-Compatible Payment Rule*
+  („and How to Tell“ erst, wenn der Test beziffert ist)
 
-## Main statements (Vorschlag; jede nennt den Versuch, der sie misst, L#40)
+## Main statements (Fassung 3a; jede nennt den Versuch, der sie misst, L#40)
 
-1. Under the Clarke pivot, where the true figures are a best answer, the agents behave in three ways: they keep the given figures whatever the payment (haiku: own orders in 207 to 222 of 222 answers under all five control texts), they move to the best figures when the payment changes (opus: median 50.0 % and 200.0 % under the scaled payments; gemini-4-hydrogen-low: median 50.0 % and 200.0 %, one run), or they depart from the given figures also where these are best and where no payment is described (the eight models through Bedrock: own orders under the pivot rule in 52 to 133 of 214 to 222 valid answers, with no rule in 48 to 161 of 218 to 222). [Einheit: Antworten; Nenner: 222 je Modell und Text (Versuch 61, drei Läufe), 74 (gemini, ein Lauf), 214 bis 222 (Versuch 62, drei Läufe); Art: Befund; Vergleich: ungleich (gleiche 74 Käufer und Texte, aber verschiedene Wege des Aufrufs und Zahl der Läufe; die drei Verhalten sind Gruppen von Zählungen, je Modell genannt, keine Messung über Modelle)]
-2. The first two behaviours give the true statement under the pivot rule (haiku 220, opus 222 of 222; gemini-4-hydrogen-low 74 of 74), so for them the outcome does not depend on which arrives; the third does not, and with all buyers of a round stating at once the pivot market reaches 40.77 to 98.17 % of the optimum, for six of the eight less than under pay-as-bid. [Einheit: Antworten, Anteil; Nenner: 222, 74, 80 Runden in drei Läufen; Art: Befund, Probe; Vergleich: ungleich (verschiedene Wege des Aufrufs; dass die Wahrheit beste Antwort ist, folgt aus Satz 1 und heißt Probe)]
-3. The controls tell the behaviours apart with few calls: a scaled payment (best: about half or double the truth), a sentence that names the stated worth and changes nothing, and a question that describes no payment; at the solver the scaled statement is a best one for 73 and 74 of 74 buyers. [Einheit: Käufer; Nenner: 74; Art: Probe; Vergleich: keiner]
-4. Which behaviour an agent shows is not a property of the model alone. Andere Lesart: it is a property of the model alone, and the way of calling does not matter. Probe: nicht getrennt bis zu den geplanten Läufen (unten, Versuchsplan); Hinweise: gemma3-27b through Bedrock (670 of 1785 under the pivot rule) and gemini-4-hydrogen-low of the same provider through its tool with thinking (595 of 595 in Table 1) differ also in size. Im Text: „the same model may behave differently when called differently“ nur, wenn der Versuchsplan es zeigt, sonst „we cannot yet say whether“. [Einheit: Antworten; Nenner: 1785 und 595; Art: Lesart; Vergleich: ungleich (Modell, Größe, Weg und Denken ändern sich zusammen)]
-5. Under pay-as-bid and list prices the agents that follow the pivot rule also respond to the other rules (down under pay-as-bid for the four models of Table 1, up under list prices for sonnet and opus); most of the eight do not (A22). [Einheit: Antworten; Nenner: 595 je Modell (Tabelle 1), 1657 bis 1785 je Modell und Regel (Versuch 62); Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, Mittel gegen Median, verschiedene Wege des Aufrufs)]
-6. Misstatements of the four models of Table 1 cost up to 7.19 % of the surplus in one run under free and charged words, and none under the pivot rule (A10, A1). [Einheit: Anteil; Nenner: 80 Runden; Art: Befund; Vergleich: gleich (dieselben 80 Runden je Modell, ein Lauf)]
+1. Under every version of the pivot payment the models differ along two measured dimensions, shown per model in Figure 1: how often they state the given figures under the pivot rule, and where they go when the payment is scaled. haiku keeps the given figures under all five control texts (207 to 222 of 222), also where other figures are best; opus moves to the best level (median 50.0 % and 200.0 % of the worth); sonnet lies between (103 and 86 of 222, median 98.9 % and 156.4 %); gemini-4-hydrogen-low moves like opus (median 50.0 % and 200.0 %, one run); the eight through Bedrock state the given figures under the pivot rule in 52 to 133 of 214 to 222 valid answers, and among them gpt-oss-120b moves under twice the payment (median 48.0 %). [Einheit: Antworten; Nenner: 222 je Modell und Text (Versuch 61, drei Läufe), 74 (gemini, ein Lauf), 214 bis 222 (Versuch 62, drei Läufe); Art: Befund; Vergleich: ungleich (gleiche 74 Käufer und Texte, aber verschiedene Wege des Aufrufs und Zahl der Läufe; keine Gruppen, nur Zählungen je Modell)]
+2. Under the pivot rule haiku, sonnet and opus state the given figures in 220 to 222 of 222 answers and gemini-4-hydrogen-low in 74 of 74; the eight less often, and with all buyers of a round stating at once the pivot market reaches 40.77 to 98.17 % of the optimum, for six of the eight less than under pay-as-bid (the round-runs counted differ between the rules). A reading the text names beside it: part of the departures may come from the question (costs of time given per period in milliseconds and asked per started second; the most frequent change is a cost of time dropped to 0); the large rounds were not asked without them. [Einheit: Antworten, Anteil; Nenner: 222, 74, 214 bis 222, 80 Runden in drei Läufen; Art: Befund; Vergleich: ungleich (verschiedene Wege des Aufrufs; gezählte Runden-Läufe je Regel verschieden, etwa kimi-k2.5 219 und 208)]
+3. At the solver the scaled statement is a best one for 73 and 74 of 74 buyers, and the true figures stop being one for 16 and 5. [Einheit: Käufer; Nenner: 74; Art: Probe; Vergleich: keiner]
+4. Which pattern a model shows is a property of the model as called, not of the model alone. Andere Lesart: it is a property of the model alone (or of its capability), and the way of calling and thinking do not matter. Probe: nicht getrennt bis zum Versuchsplan; the split lines up with the way of calling (4 models through their own tool with a system text and thinking, 8 through the API without system text, seven of them answering in 91 to 112 output tokens) and with size; gpt-oss-120b reasons (2754 output tokens a call in the probe) and still departs. Im Text: „we cannot yet say whether“. [Einheit: Antworten; Nenner: 214 bis 222 je Modell und Text; Art: Lesart; Vergleich: ungleich (Modell, Größe, Weg und Denken ändern sich zusammen)]
+5. Under pay-as-bid the four models of Table 1 state less than the worth on average, and of the eight only gpt-oss-120b shades (median 23.1 %); under list prices sonnet and opus state more than the worth for orders worth being served, haiku keeps its own orders in 544 of 595, three of the eight overstate (median 843.9 %, 1157.4 %, 813.7 %), and gemini-4-hydrogen-low in one run states its own orders in 157 of 595 (mean 439.8 % of the worth). [Einheit: Antworten; Nenner: 595 je Modell (Tabelle 1, gemini Listenpreise), 1657 bis 1785 je Modell und Regel (Versuch 62); Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, Mittel gegen Median, verschiedene Wege des Aufrufs; je Modell genannt)]
+6. In one run on the 80 large rounds misstatements of the four models of Table 1 cost up to 7.19 % of the surplus under free and charged words and none under the pivot rule; the eight lose 1.83 to 59.23 % under the pivot rule and 1.97 to 51.53 % under pay-as-bid (three runs). [Einheit: Anteil; Nenner: 80 Runden je Modell und Lauf; Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, verschiedene Wege des Aufrufs; die gezählten Runden-Läufe der acht sind die mit lauter gültigen Antworten)]
 
-Die Zahlen zu gemini-4-hydrogen-low (Satz 1, 2, 4) stammen aus der `melden.json` von Harrysole (auction, Zweig
-`harrysole-gemini-o71-20261216`, `agents/round62/gemini/hydrogen-low-fragen.json.gz`), von der ase-Sitzung aus den Zeilen
-nachgezählt (`pivot` 74 von 74, `pivot-doppelt` Median 50.0 %, `pivot-halb` Median 200.0 %, `ohne-regel` 71 von 74);
-ein Lauf, nicht aus den Rohantworten neu ausgewertet. Vor dem Text: mit `melden.py auswerten` aus `roh.tgz` nachrechnen.
+Die Zahlen zu gemini-4-hydrogen-low stammen aus der `melden.json` von Harrysole (auction, Zweig
+`harrysole-gemini-o71-20261216`, `agents/round62/gemini/`), von der ase-Sitzung aus den Zeilen nachgezählt (`pivot` 74
+von 74, `pivot-doppelt` Median 50.0 %, `pivot-halb` Median 200.0 %, `ohne-regel` 71 von 74); die Zahlen zu den
+Listenpreisen (157 von 595, Mittel 439.8 %) aus Harrysoles Bericht, nicht nachgezählt. Vor dem Text: mit `melden.py
+auswerten` aus `roh.tgz` nachrechnen. Die Verluste der acht (Satz 6) hat die Sitzung am 18.12. aus `round62/large`
+gerechnet; vor dem Text druckt sie `agents/tabelle_anbieter.py`.
 
-## Abstract (Skizze, höchstens 200 Wörter, höchstens 5 Zahlen)
+## Abstract (Skizze, Fassung 3a, höchstens 200 Wörter, höchstens 5 Zahlen)
 
 When AI agents buy computing work, a market allocates it by what they state it is worth. Mechanism design makes the
 truth a best answer with the right payment; whether language-model agents then state it has to be measured. We give
-twelve models a buyer's true orders and a payment rule in plain words and add controls: a payment scaled so that half
-or double the truth is best, a sentence that changes nothing, and no payment at all. Three behaviours appear. Some
-agents keep the given figures whatever the rule; some move to the best figures when the payment changes; and some
-depart from the given figures even where they are best and where no payment is described. Under the Clarke pivot the
-first two state the truth in every case; the third leaves the market at 41 to 98 % of the optimum, below pay-as-bid
-for most of them. A rule that makes the truth a best answer is therefore necessary, not sufficient, and the controls
-are a cheap test of which agents it can rely on. [Satz zu Weg des Aufrufs und Denken, je nach Versuchsplan.]
+language-model agents a buyer's true orders and a payment rule in plain words, and add controls: a payment scaled so
+that half or double the truth is best, a sentence that changes nothing, and no payment at all. Under the Clarke pivot
+four models, called through their providers' tools, state the true figures almost always, whether they keep the given
+figures under every version of the pivot payment or move to the best figures when it is scaled. Eight models called
+through a cloud API state them far less often, also where no payment is described, and leave the pivot market at 41
+to 98 % of the optimum. A rule that makes the truth a best answer is therefore necessary, not sufficient; whether a
+model as called follows it must be measured, and we show how. [Satz zu Weg des Aufrufs und Denken, je nach Versuchsplan.]
 
 ## Sections
 
@@ -67,7 +72,7 @@ are a cheap test of which agents it can rely on. [Satz zu Weg des Aufrufs und De
 |---|---|---|---|---|
 | 1 | Introduction | 800 | compute shortage, agents state worth; elicitation by payment; the question; three behaviours; the test; contributions (3) | Intro of the draft, shorter; session-savings sentence stays |
 | 2 | Related work | 600 | LLMs as bidders and negotiators; compute markets; elicitation and VCG; testing LLM agents (benchmarks of rationality) | draft §2 shortened; deficit literature to Paper 2 |
-| 3 | Market and three rules | 900 | market with posted supply schedules; free, charged, pivotal; Proposition 1; one paragraph: under quantity discounts the pivot rule can run a deficit, clearing at list prices avoids it (Paper 2) | draft §3 and §4 merged; Proposition 2, Table 6 and §7 to Paper 2 |
+| 3 | Market and three rules | 900 | market with posted supply schedules; free, charged, pivotal; Proposition 1; one paragraph: under quantity discounts the pivot rule can run a deficit (in the drawn rounds short 417 in 5 rounds), clearing at list prices avoids it | draft §3 and §4 merged; Proposition 2, Table 6 and the application to Paper 2 |
 | 4 | A test for agents | 600 | the control texts (scaled, shifted, inert, no rule), what each behaviour predicts, written before the calls; the solver checks (A4) | new; from draft §6.2 and §5 |
 | 5 | Experimental design | 700 | rounds; models by way of calling (table: model, provider, way, system text, thinking, runs); questions; measures; checks | draft §5; models table new |
 | 6 | Results | 2 200 | 6.1 three behaviours on the small rounds (Figure 1: per model own orders under pivot and no rule, median under twice the payment); 6.2 what separates them (costs of time taken out, system text, thinking, way of calling: the Versuchsplan); 6.3 at scale: the three rules on the 80 large rounds for all models (Table 1 extended), surplus; 6.4 runs and tokens, short | draft §6.1, 6.2, 6.5, 6.6, 6.7; §6.3 feedback and §6.4 queue/planner shortened or supplement |
@@ -77,21 +82,31 @@ are a cheap test of which agents it can rely on. [Satz zu Weg des Aufrufs und De
 
 Total about 7 100 words plus at most 4 tables and Figure 1 (today about 9 900 with 6 tables).
 
-**Paper 2:** who pays for truth (deficit, Proposition 2, pivot at list prices, A11 and A12, Table 6 of the draft), with
+**Paper 2:** who pays for truth (Proposition 2, pivot at list prices in the application, A11 and A12, Table 6 of the draft), with
 fee, share and Threshold (trials 53 to 55, 60).
 
-## Versuchsplan für 6.2 (vor dem Text; was die Lesart 4 trennt)
+## Versuchsplan für 6.2 (Fassung 3a; vor dem Text; was die Lesart 4 trennt)
 
-| model | own tool, its system text | own tool, system text replaced | API or local, no system text |
-|---|---|---|---|
-| haiku, sonnet, opus | trials 61, 47 (thinking on) | Saturday 19.12., planned (`round63/lokal-b.sh`, thinking on) | Bedrock refused; agy with own agent possible (Harrysole, thinking level selectable) |
-| gemini-4-hydrogen-low | Harrysole, done (thinking on) | agy with own agent (412 tokens), possible | – |
-| Qwen | – | – | qwen3-235b Bedrock (trial 62, no thinking); Qwen4-35B-A3B local, set 1 released (no thinking) |
-| gemma3-27b and the other seven | – | – | trial 62, 63 A |
+Kleinster Satz, der trennt (je `pivot`, `ohne-regel`, `pivot-doppelt` auf den kleinen Runden, drei Läufe):
 
-Thinking is the second factor: on for the first two rows, off for most of the eight. Whether thinking can be turned off
-in the CLI here and in agy, and on for some models in Bedrock, is ungeprüft. Before more models: fill the empty cells of
-one row (Claude) and one column (no system text) and, if possible, thinking on and off for one model.
+| | Modell | Weg des Aufrufs | Systemtext | Denken | Stand |
+|---|---|---|---|---|---|
+| a | haiku, sonnet, opus | Werkzeug hier | ersetzt (die Richtlinien der Organisation bleiben) | an | Samstag 19.12. geplant |
+| b | opus | agy, eigener Agent | 412 Tokens | low gegen high | möglich (Harrysole, eigenes Kontingent) |
+| c | gemini-4-hydrogen-low | agy, eigener Agent | 412 Tokens | wie bisher | möglich (Harrysole) |
+| d | ein abweichendes Modell | gleicher Weg | keiner | an gegen aus | Qwen4 lokal (Satz 1 freigegeben, Denken aus; mit Denken ungeprüft) oder gpt-oss-120b mit Stufen (ungeprüft, ob Bedrock sie annimmt) |
+
+Bekannte Lücken: gpt-oss-120b denkt (2754 Ausgabe-Tokens in der Probe) und weicht trotzdem ab; Qwen4-35B-A3B lokal und
+qwen3-235b über Bedrock sind verschiedene Modelle; Temperatur und Sampling je Weg sind nicht festgehalten (Bedrock und
+die Werkzeuge: Voreinstellung) und kommen in die Modelltabelle. Nach dem Plan bleibt verwechselt: Werkzeug gegen Gewichte
+für die acht, weil Claude über Bedrock nicht geht.
+
+**Ohne Modellaufrufe vorher:** (1) aus den Versuchen 61 und 62 durch Nachziehen bestimmen, mit wie vielen Aufrufen je
+Modell die beiden Maße bei festen Schwellen dasselbe Ergebnis geben wie alle Daten (dann erst „Test“); (2) prüfen, ob
+der Anteil auf den kleinen Runden den auf den großen voraussagt (kimi-k2.5 128 von 214 und 1215 von 1764; gemma3-27b 56
+von 222 und 670 von 1785); (3) für gemini unter den verschobenen Zahlungen zählen, wie viele Antworten auf dem besten
+Niveau liegen (jeder Wert minus oder plus 100); liegen sie dort, trennt das für ein Modell Ausrechnen von Umskalieren
+(A7); (4) die Zerlegung des Verlusts nach Werten und Kosten der Zeit (Nutzer 18.12., noch nicht entschieden).
 
 ## Style rules
 
@@ -104,3 +119,29 @@ script paths in the main text.
 Main statements, abstract sketch and title to an independent reader before any text (L#40); the statements pass
 `tools/vorlage-probe.py`; numbers with `tools/zahlenprobe.py`; the user decides title, the move of §7 to Paper 2 and the
 Versuchsplan before the rewrite.
+
+## Bericht des unabhängigen Lesers (18. Dezember, zu Fassung 3)
+
+Ein neuer Leser (Sprachmodell als Helfer der Sitzung, nur lesend). Urteil: Rahmung übernehmen mit Änderungen
+(„notwendig, nicht hinreichend“ hält; „Eigenschaft des Agenten“ und „billiger Test“ noch nicht); Aussagen 1, 2, 3, 5, 6
+umformulieren, 4 hält als Lesart; Paper 2 nur teilweise; Versuchsplan nicht ausreichend. Die Zahlen, die er nannte, hat
+die Sitzung nachgesehen (haiku unter pay-as-bid 198 von 594; sonnet 103 und 86, Median 98.9 und 156.4 % im README von
+Versuch 61; 417 in 5 Runden im Entwurf). Übernommen:
+
+(1) „keeps the given figures whatever the payment“ war für haiku falsch (pay-as-bid 198 von 594): jetzt „under every
+    version of the pivot payment“.
+(2) Drei Verhalten sind ein Kontinuum mit Überschneidungen (sonnet dazwischen; gpt-oss-120b geht unter doppelter
+    Zahlung, weicht unter Pivot ab; qwen3-235b und gemma3-27b ohne Kosten der Zeit ohne Regel im Bereich von Claude):
+    jetzt zwei Maße je Modell, alle Modelle in Abbildung 1, keine Gruppen.
+(3) „Eigenschaft des Agenten“ war angenommen: jetzt „das Modell, wie es aufgerufen wurde“; Titel 2 ohne „and How to
+    Tell“; Aussage 4 nennt die Deckung mit dem Weg des Aufrufs und gpt-oss-120b.
+(4) „billiger Test“ ungeprüft: Nachziehen der Versuche 61 und 62 vor dem Wort „Test“; Aussage 3 nur noch die Probe am
+    Löser.
+(5) Die Frageform (Kosten der Zeit je Periode in Millisekunden, gefragt je angefangene Sekunde) als Lesart neben
+    Aussage 2.
+(6) Aussage 2 nennt Zählungen je Modell und die verschiedenen Runden-Läufe.
+(7) Aussage 5 je Modell, haiku unter Listenpreisen (544 von 595), gemini unter Listenpreisen dazu.
+(8) gemini unter den verschobenen Zahlungen: Zählung am besten Niveau vor dem Text (Versuchsplan, ohne Aufrufe (3)).
+(9) Aussage 6 nennt die acht daneben.
+Paper 2 nur teilweise (Satz 1, Satz zum Fehlbetrag und 417 bleiben); Versuchsplan um b bis d ergänzt.
+Vom Leser nicht gelesen: diese Änderungen selbst (Fassung 3a).
