@@ -211,3 +211,24 @@ Optimum gewichtet: 17.18 und 8.37, 11.21 und 9.50; der Leser kam nach Runden-Lä
 von der Sitzung: die Wahl der Warteschlange mit den wahren Zahlen (README von auction, Versuch 40, „leave it the most
 … above nothing“) und die Höchstverschiebung in Aussage 9 (15.4 Punkte, deepseek-v3.2; der Leser nannte 15.8, das ist
 nova-pro, das nicht zu den sechs gehört). Vom Leser nicht gelesen: diese Änderungen selbst.
+
+## Nachtrag 18.12.: die drei Rechnungen ohne Modellaufrufe und die Versuche 64 und 65
+
+Nutzer: „Ja“ zu den drei Rechnungen. Ergebnisse in auction (`2439b9c`, README „Three computations without model
+calls“, `agents/masse.py`); noch nicht als Aussagen gefasst und von keinem Leser gelesen:
+
+- **Gemini unter den verschobenen Zahlungen:** gemini-hydrogen-low liegt in 72 und 73 von 74 Antworten auf dem besten
+  Niveau, wie unter den skalierten (65 und 66). Für dieses Modell passt Ausrechnen, nicht Umskalieren nach der Form des
+  Satzes. Für opus bleibt es ungetrennt (nicht gefragt).
+- **Kleine gegen große Runden:** Die kleinen Runden ordnen die acht wie die großen (Spearman 0.95; acht Modelle).
+- **Nachziehen:** Maß 1 (eigene Aufträge unter Pivot, Schwelle 90 %) gibt mit 20 Käufern in mindestens 99.6 % der
+  Ziehungen dasselbe Ergebnis wie alle Daten. Maß 2 (Median unter doppelter Zahlung) ist für gpt-oss-120b und sonnet
+  kein stabiles Etikett (20.2 und 93.2 % mit 74 Käufern) und bleibt eine Beschreibung der Verteilung.
+- **Versuch 64** (Kosten der Zeit erklärt, `ddd6290`) und **Versuch 65** (Platz zum Nachdenken, `fa5410e`): Die
+  Erklärung trägt nur für nova-pro; mit ausgeschriebenem Nachdenken nennt kein Modell der acht unter Pivot mehr als 112
+  von 220 Mal die eigenen Aufträge.
+
+Zum Versuchsplan, nach der Dokumentation der Claude-API (Skill `claude-api`, Stand der Sitzung): Das Denken lässt sich
+bei opus über die API nicht abschalten, bei sonnet nur mit `between_tools`, bei haiku bis Stufe `high`; die Tiefe steuert
+`effort`. „Claude ohne Denken“ gibt es also nur für haiku und sonnet, und nur über eine API (Anthropic oder Bedrock), nicht
+sicher über das Kommandozeilenwerkzeug (dort gibt es `--effort`; ein Schalter für das Denken ist ungeprüft).
