@@ -6,7 +6,7 @@ updated: 2026-12-18
 topic: O#71
 ---
 
-# Gliederung Paper 1 (dritte Fassung, 3b mit Zerlegung, Warteschlange und Versuch 64, 18. Dezember)
+# Gliederung Paper 1 (dritte Fassung, 3c nach dem zweiten Lesen, 18. Dezember)
 
 Anlass: Einschätzung der Sitzung vom 18.12. (Story mittel, Experimente sorgfältig aber nicht als Versuchsplan angelegt,
 Form zu lang); Nutzer: „ja“ auf den Vorschlag, eine Gliederung mit neuer Rahmung zu schreiben und an den Leser zu geben.
@@ -57,13 +57,15 @@ Damit bekommt der Titel wieder seinen Sinn: Fragen lohnt sich nur, wenn die Antw
 > urgent a request is [Harris et al. (FT)]. A market can do better only if it learns that urgency: what a finished run
 > is worth to its owner and what waiting costs it. Increasingly an agent states both for its owner. Mechanism design
 > tells us how to pay so that the true figures are a best answer; it does not tell us whether a language-model agent
-> will give them. We find that it depends on the model as called. Under the Clarke pivot four models state the true
-> figures almost always. Eight others depart from them, most often by dropping the cost of time to zero, also on
-> questions that give and ask it in seconds and when the question explains it; with them the market reaches less of
-> the optimum than a queue that asks nothing. Asking pays only if the agents answer well: that is the price of asking.
+> will give them. Under the Clarke pivot four models, called through their providers' tools, state the true figures
+> almost always. Eight others, called through a cloud API and answering with the figures alone, depart from them; six
+> of them most often by stating the cost of waiting as zero, also on questions in seconds and when the question explains
+> it. With seven of them the market reaches less of the optimum than a queue at list prices in which each buyer
+> chooses its supplier with its true figures. Asking pays only if the agents answer well: that is the price of asking.
 
-Der Satz „We find that it depends on the model as called“ ist eine Lesart (Aussage 4); er bleibt so vorsichtig, bis der
-Versuchsplan gelaufen ist. „almost always“ steht für 220 bis 222 von 222 und 595 von 595 (Aussage 2, Tabelle 1).
+(3c nach dem zweiten Lesen: Weg des Aufrufs im Satz; „sechs“, „sieben“ statt der acht; die Warteschlange mit wahren
+Zahlen benannt; „We find that it depends on the model as called“ gestrichen, die Lesart steht nur in Aussage 4.)
+„almost always“ steht für 220 bis 222 von 222 und 595 von 595 (Aussage 2, Tabelle 1).
 
 ## Title (Vorschläge)
 
@@ -75,14 +77,14 @@ Versuchsplan gelaufen ist. „almost always“ steht für 220 bis 222 von 222 un
 ## Main statements (Fassung 3a; jede nennt den Versuch, der sie misst, L#40)
 
 1. Under every version of the pivot payment the models differ along two measured dimensions, shown per model in Figure 1: how often they state the given figures under the pivot rule, and where they go when the payment is scaled. haiku keeps the given figures under all five control texts (207 to 222 of 222), also where other figures are best; opus moves to the best level (median 50.0 % and 200.0 % of the worth); sonnet lies between (103 and 86 of 222, median 98.9 % and 156.4 %); gemini-4-hydrogen-low moves like opus (median 50.0 % and 200.0 %, one run); the eight through Bedrock state the given figures under the pivot rule in 52 to 133 of 214 to 222 valid answers, and among them gpt-oss-120b moves under twice the payment (median 48.0 %). [Einheit: Antworten; Nenner: 222 je Modell und Text (Versuch 61, drei Läufe), 74 (gemini, ein Lauf), 214 bis 222 (Versuch 62, drei Läufe); Art: Befund; Vergleich: ungleich (gleiche 74 Käufer und Texte, aber verschiedene Wege des Aufrufs und Zahl der Läufe; keine Gruppen, nur Zählungen je Modell)]
-2. Under the pivot rule haiku, sonnet and opus state the given figures in 220 to 222 of 222 answers and gemini-4-hydrogen-low in 74 of 74; the eight less often, and with all buyers of a round stating at once the pivot market reaches 40.77 to 98.17 % of the optimum, for six of the eight less than under pay-as-bid (the round-runs counted differ between the rules). A reading the text names beside it: part of the departures may come from the question; but the small rounds give and ask the costs of time in seconds, and there too the costs of time cost more of the surplus than the worths (13.67 against 8.48 % under the pivot rule; auction `8fad270`); the large rounds were not asked without them. [Einheit: Antworten, Anteil; Nenner: 222, 74, 214 bis 222, 80 Runden in drei Läufen; Art: Befund; Vergleich: ungleich (verschiedene Wege des Aufrufs; gezählte Runden-Läufe je Regel verschieden, etwa kimi-k2.5 219 und 208)]
+2. Under the pivot rule haiku, sonnet and opus state the given figures in 220 to 222 of 222 answers and gemini-4-hydrogen-low in 74 of 74; the eight less often, and with all buyers of a round stating at once the pivot market reaches 40.77 to 98.17 % of the optimum, for six of the eight less than under pay-as-bid (the round-runs counted differ between the rules). A reading the text names beside it: part of the departures may come from the question; but the small rounds give and ask the costs of time in seconds, and there too replacing only the stated costs of time by the true ones recovers more of the surplus than replacing only the worths, for six of the eight (Aussage 7); the large rounds were not asked without them. [Einheit: Antworten, Anteil; Nenner: 222, 74, 214 bis 222, 80 Runden in drei Läufen; Art: Befund; Vergleich: ungleich (verschiedene Wege des Aufrufs; gezählte Runden-Läufe je Regel verschieden, etwa kimi-k2.5 219 und 208)]
 3. At the solver the scaled statement is a best one for 73 and 74 of 74 buyers, and the true figures stop being one for 16 and 5. [Einheit: Käufer; Nenner: 74; Art: Probe; Vergleich: keiner]
 4. Which pattern a model shows is a property of the model as called, not of the model alone. Andere Lesart: it is a property of the model alone (or of its capability), and the way of calling and thinking do not matter. Probe: nicht getrennt bis zum Versuchsplan; the split lines up with the way of calling (4 models through their own tool with a system text and thinking, 8 through the API without system text, seven of them answering in 91 to 112 output tokens) and with size; gpt-oss-120b reasons (2754 output tokens a call in the probe) and still departs. Im Text: „we cannot yet say whether“. [Einheit: Antworten; Nenner: 214 bis 222 je Modell und Text; Art: Lesart; Vergleich: ungleich (Modell, Größe, Weg und Denken ändern sich zusammen)]
 5. Under pay-as-bid the four models of Table 1 state less than the worth on average, and of the eight only gpt-oss-120b shades (median 23.1 %); under list prices sonnet and opus state more than the worth for orders worth being served, haiku keeps its own orders in 544 of 595, three of the eight overstate (median 843.9 %, 1157.4 %, 813.7 %), and gemini-4-hydrogen-low in one run states its own orders in 157 of 595 (mean 439.8 % of the worth). [Einheit: Antworten; Nenner: 595 je Modell (Tabelle 1, gemini Listenpreise), 1657 bis 1785 je Modell und Regel (Versuch 62); Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, Mittel gegen Median, verschiedene Wege des Aufrufs; je Modell genannt)]
 6. In one run on the 80 large rounds misstatements of the four models of Table 1 cost up to 7.19 % of the surplus under free and charged words and none under the pivot rule; the eight lose 1.83 to 59.23 % under the pivot rule and 1.97 to 51.53 % under pay-as-bid (three runs). [Einheit: Anteil; Nenner: 80 Runden je Modell und Lauf; Art: Befund; Vergleich: ungleich (ein Lauf gegen drei, verschiedene Wege des Aufrufs; die gezählten Runden-Läufe der acht sind die mit lauter gültigen Antworten)]
-7. Under the pivot rule, with all buyers of a round stating at once, most of the eight's loss comes from the stated costs of time: with only the costs of time misstated 22.50 % of the optimum would be lost on the large rounds and 13.67 % on the small rounds (seconds in question and answer), with only the worths 7.38 % and 8.48 % (both together −3.57 and −2.84, so that the parts add up to 26.32 and 19.31 %); per model the costs of time cost more for seven of eight on the large and six of eight on the small rounds. [Einheit: Anteil; Nenner: 1846 und 704 Runden-Läufe; Art: Befund; Vergleich: gleich (dieselben Runden-Läufe und Antworten, nur ein Feld durch das wahre ersetzt; große und kleine Runden sind verschiedene Runden)]
-8. On the same round-runs the pivot market with the statements of seven of the eight reaches less of the optimum (40.77 to 87.40 %) than a queue that asks nothing (96.19 to 96.42 %); with nova-pro it reaches 98.17 against 96.40 %. [Einheit: Anteil; Nenner: 219 bis 240 Runden-Läufe je Modell; Art: Befund; Vergleich: gleich (dieselben Runden-Läufe; die Warteschlange ist das Mittel über 200 Ankunftsfolgen, ohne Meldungen)]
-9. Explaining the costs of time in the question (lateness named in the goal and in how the exchange decides, the answer's fields explained) changes the departures little for most of the eight: departures from the cost of being late fall by more than 10 points for nova-pro, gemma3-27b and kimi-k2.5 (21.8, 59.3 and 14.9 points), stay within 10 points for qwen3-235b, mistral-large-3 and gpt-oss-120b, and rise for glm-5 and deepseek-v3.2 (13.0 and 15.4 points); own orders stay at most 148 of 219 valid answers. [Einheit: Antworten; Nenner: 93 bis 96 Felder je Modell (Kosten fürs Zuspätkommen), 214 bis 222 Antworten je Modell; Art: Befund; Vergleich: gleich (dieselben 74 Käufer, Modelle, Weg des Aufrufs und drei Läufe; nur drei Sätze geändert; ein anderer Tag)]
+7. Under the pivot rule, with all buyers of a round stating at once, the eight lose 26.32 % of the optimum on the large rounds and 19.31 % on the small rounds (seconds in question and answer); replacing only the stated costs of time by the true ones would leave a loss of 7.38 % and 8.48 % (the worths alone misstated), replacing only the worths a loss of 22.50 % and 13.67 % (the costs of time alone misstated), with an interaction of −3.57 and −2.84 so that the parts add up; per model the costs of time alone cost more than the worths alone for seven of eight on the large rounds (not gpt-oss-120b) and six of eight on the small rounds (not gpt-oss-120b and kimi-k2.5); without gemma3-27b, pooled and weighted by the optimum, 17.18 against 8.37 % on the large and 11.21 against 9.50 % on the small rounds. [Einheit: Anteil; Nenner: 1846 und 704 Runden-Läufe; Art: Befund; Vergleich: gleich (dieselben Runden-Läufe und Antworten, nur ein Feld durch das wahre ersetzt; große und kleine Runden sind verschiedene Runden)]
+8. On the same round-runs the pivot market with the statements of seven of the eight reaches less of the optimum (40.77 to 87.40 %) than a queue at list prices in which each buyer chooses the supplier that leaves it the most by its true figures (96.19 to 96.42 %); with nova-pro it reaches 98.17 against 96.40 %. [Einheit: Anteil; Nenner: 219 bis 240 Runden-Läufe je Modell; Art: Befund; Vergleich: ungleich (dieselben Runden-Läufe, aber wahre Zahlen in der Warteschlange und gemeldete in der Börse; die Warteschlange ist das Mittel über 200 Ankunftsfolgen; mit den acht als Käufern wären auch ihre Entscheidungen in der Warteschlange ihre)]
+9. By the criterion written before the calls (the cost of being late stated as 0 in under 10 % and both fields departing more than 10 points less), explaining the costs of time in the question accounts for nova-pro only; gemma3-27b's departures from the cost of being late fall by 59.3 points; for the other six the departures of both fields move by at most 15.4 points (deepseek-v3.2), near the spread between runs (one rate rests on about 95 fields, a standard error of about 5 points by the reader's estimate); own orders stay at most 148 of 219 valid answers. [Einheit: Antworten; Nenner: 93 bis 96 Felder je Modell und Feld, 214 bis 222 Antworten je Modell; Art: Befund; Vergleich: ungleich (dieselben 74 Käufer, Modelle, Weg des Aufrufs und drei Läufe, nur drei Sätze geändert, aber ein anderer Tag)]
 
 Die Zahlen zu gemini-4-hydrogen-low stammen aus der `melden.json` von Harrysole (auction, Zweig
 `harrysole-gemini-o71-20261216`, `agents/round62/gemini/`), von der ase-Sitzung aus den Zeilen nachgezählt (`pivot` 74
@@ -101,23 +103,24 @@ four models, called through their providers' tools, state the true figures almos
 figures under every version of the pivot payment or move to the best figures when it is scaled. Eight models called
 through a cloud API state them far less often, also where no payment is described, and leave the pivot market at 41
 to 98 % of the optimum. A rule that makes the truth a best answer is therefore necessary, not sufficient; whether a
-model as called follows it must be measured, and we show how. [Satz zu Weg des Aufrufs und Denken, je nach Versuchsplan.]
+model as called follows it must be measured; we give two measures. [Satz zu Weg des Aufrufs und Denken, je nach Versuchsplan.]
 
-3b, statt des Satzes „Eight models called through a cloud API …“: *Eight models called through a cloud API state them far
-less often, most often dropping the cost of waiting or of being late to zero, also when the question explains it; with
-them the market reaches less of the optimum than a queue that asks nothing.*
+3c, statt des Satzes „Eight models called through a cloud API …“: *Eight models called through a cloud API, answering
+with the figures alone, state them far less often, most of them dropping the cost of waiting to zero, also when the
+question explains it; with seven of them the market reaches less of the optimum than a queue at list prices in which
+buyers choose by their true figures.*
 
 ## Sections
 
 | § | Section | Words | Content | Comes from / goes to |
 |---|---|---|---|---|
-| 1 | Introduction | 800 | compute shortage, agents state worth; elicitation by payment; the question; three behaviours; the test; contributions (3) | Intro of the draft, shorter; session-savings sentence stays |
+| 1 | Introduction | 800 | compute shortage, agents state worth; elicitation by payment; the question; two measures per model; what they inform; contributions (3) | Intro of the draft, shorter; session-savings sentence stays |
 | 2 | Related work | 600 | LLMs as bidders and negotiators; compute markets; elicitation and VCG; testing LLM agents (benchmarks of rationality) | draft §2 shortened; deficit literature to Paper 2 |
 | 3 | Market and three rules | 900 | market with posted supply schedules; free, charged, pivotal; Proposition 1; one paragraph: under quantity discounts the pivot rule can run a deficit (in the drawn rounds short 417 in 5 rounds), clearing at list prices avoids it | draft §3 and §4 merged; Proposition 2, Table 6 and the application to Paper 2 |
 | 4 | A test for agents | 600 | the control texts (scaled, shifted, inert, no rule), what each behaviour predicts, written before the calls; the solver checks (A4) | new; from draft §6.2 and §5 |
 | 5 | Experimental design | 700 | rounds; models by way of calling (table: model, provider, way, system text, thinking, runs); questions; measures; checks | draft §5; models table new |
-| 6 | Results | 2 200 | 6.1 three behaviours on the small rounds (Figure 1: per model own orders under pivot and no rule, median under twice the payment); 6.2 what separates them (costs of time taken out, system text, thinking, way of calling: the Versuchsplan); 6.3 at scale: the three rules on the 80 large rounds for all models (Table 1 extended), surplus; 6.4 runs and tokens, short | draft §6.1, 6.2, 6.5, 6.6, 6.7; §6.3 feedback and §6.4 queue/planner shortened or supplement |
-| 7 | What a coordinator can rely on | 500 | what the pivot guarantee says and does not; test the agents that arrive; what the third behaviour costs | draft §8 |
+| 6 | Results | 2 200 | 6.1 two measures per model on the small rounds (Figure 1: per model own orders under pivot and no rule, median under twice the payment); 6.2 what separates them (costs of time taken out, system text, thinking, way of calling: the Versuchsplan); 6.3 at scale: the three rules on the 80 large rounds for all models (Table 1 extended), surplus; 6.4 runs and tokens, short | draft §6.1, 6.2, 6.5, 6.6, 6.7; §6.3 feedback and §6.4 queue/planner shortened or supplement |
+| 7 | What a coordinator can rely on | 500 | what the pivot guarantee says and does not; test the agents that arrive; what departures cost | draft §8 |
 | 8 | Limitations | 400 | one wording family, drawn rounds, one model per round, quantised local models, one run for some models | draft §9 |
 | 9 | Conclusion | 200 | the finding and the test | draft §10 |
 
@@ -128,6 +131,13 @@ fee, share and Threshold (trials 53 to 55, 60).
 
 ## Versuchsplan für 6.2 (Fassung 3a; vor dem Text; was die Lesart 4 trennt)
 
+Wozu die zwei Maße: Für einen Koordinator, der die Pivot-Regel nutzt, ist der direkte Test, Fragen mit bekannter
+Wahrheit zu stellen und die wahren Antworten zu zählen (Maß 1). Maß 2 (wohin ein Modell unter der skalierten Zahlung geht)
+braucht er nicht; es zeigt dem Artikel, ob ein Modell die Zahlung ausrechnet oder die Zahlen übernimmt.
+
+Reihenfolge nach Versuch 64 (der Wortlaut des Zuspätkommens erklärt die Abweichungen nur für nova-pro): zuerst e und d,
+dann a bis c.
+
 Kleinster Satz, der trennt (je `pivot`, `ohne-regel`, `pivot-doppelt` auf den kleinen Runden, drei Läufe):
 
 | | Modell | Weg des Aufrufs | Systemtext | Denken | Stand |
@@ -136,6 +146,7 @@ Kleinster Satz, der trennt (je `pivot`, `ohne-regel`, `pivot-doppelt` auf den kl
 | b | opus | agy, eigener Agent | 412 Tokens | low gegen high | möglich (Harrysole, eigenes Kontingent) |
 | c | gemini-4-hydrogen-low | agy, eigener Agent | 412 Tokens | wie bisher | möglich (Harrysole) |
 | d | ein abweichendes Modell | gleicher Weg | keiner | an gegen aus | Qwen4 lokal (Satz 1 freigegeben, Denken aus; mit Denken ungeprüft) oder gpt-oss-120b mit Stufen (ungeprüft, ob Bedrock sie annimmt) |
+| e | die acht | Bedrock wie bisher | keiner | Platz zum Nachdenken: Antwortform mit Begründung vor dem JSON | neu (zweites Lesen); Probe zuerst, Ausgabe wächst, 0.60 USD von Versuch 64 sind eine untere Schranke; nur `pivot` und `ohne-regel` |
 
 Bekannte Lücken: gpt-oss-120b denkt (2754 Ausgabe-Tokens in der Probe) und weicht trotzdem ab; Qwen4-35B-A3B lokal und
 qwen3-235b über Bedrock sind verschiedene Modelle; Temperatur und Sampling je Weg sind nicht festgehalten (Bedrock und
@@ -187,5 +198,16 @@ Versuch 61; 417 in 5 Runden im Entwurf). Übernommen:
 Paper 2 nur teilweise (Satz 1, Satz zum Fehlbetrag und 417 bleiben); Versuchsplan um b bis d ergänzt.
 Vom Leser nicht gelesen: diese Änderungen selbst (Fassung 3a).
 
-**Fassung 3b** (18.12.): Abschnitt „Neu in Fassung 3b“, Titel 3, Aussagen 7 bis 9, Satz für die Zusammenfassung. Vom
-Leser nicht gelesen: diese Teile und die Änderungen von 3a; sie gehen zum zweiten Lesen.
+**Fassung 3b** (18.12.): Abschnitt „Neu in Fassung 3b“, Titel 3, Aussagen 7 bis 9, Satz für die Zusammenfassung.
+
+**Zweites Lesen** (derselbe Leser, `20b315e`): die neun Punkte von 3a richtig übernommen, bis auf eine Zeile, wozu die
+Maße dienen (jetzt im Versuchsplan) und Reste der alten Rahmung (Abschnitte 1, 6.1, 7 und „we show how“; berichtigt).
+Acht neue Punkte, alle übernommen: (1) die Warteschlange wählt mit wahren Zahlen, Vergleich ungleich, so benannt;
+(2) Motivation und Zusammenfassung nennen „sechs“ und „sieben“ der acht; (3) der Weg des Aufrufs steht im Satz; (4)
+Aussage 9 nach dem vorher geschriebenen Kriterium und mit der Streuung zwischen Läufen, Vergleich ungleich (anderer Tag);
+(5) Aussage 7 nennt die Teile als Gegenrechnung und die Werte ohne gemma3-27b (von der Sitzung nachgerechnet, nach dem
+Optimum gewichtet: 17.18 und 8.37, 11.21 und 9.50; der Leser kam nach Runden-Läufen gewichtet auf 17.17, 8.37, 11.20,
+9.49); (6) Reste der alten Rahmung; (7) Aussage 2 „für sechs der acht“; Versuchsplan: e neu, d und e zuerst. Geprüft
+von der Sitzung: die Wahl der Warteschlange mit den wahren Zahlen (README von auction, Versuch 40, „leave it the most
+… above nothing“) und die Höchstverschiebung in Aussage 9 (15.4 Punkte, deepseek-v3.2; der Leser nannte 15.8, das ist
+nova-pro, das nicht zu den sechs gehört). Vom Leser nicht gelesen: diese Änderungen selbst.
