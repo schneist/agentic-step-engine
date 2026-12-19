@@ -235,3 +235,105 @@ larger rounds the four models do in all 2380 cases. Eight further models, called
 the pivot market at 41 to 98 % of the optimum. The four's misstatements cost up to 7.2 % of surplus in one run.
 Clearing as if there were no quantity discounts avoids the pivot rule's deficit and keeps truth a best answer, at
 0.9 % of surplus on drawn rounds and 1.0 to 8.9 % with a measured session discount and assumed worths.
+
+
+## Entwurf nach der Gliederung 3e (19. Dezember)
+
+Nutzer 19.12.: „Ja, schreib den Entwurf nach der Gliederung um“. Der Entwurf [entwurf-paper1.md](entwurf-paper1.md) ist
+neu geschrieben; die Fassung davor steht in `d7df6a5`. Titel, Zusammenfassung und Hauptaussagen folgen den Aussagen 1 bis
+16 der [Gliederung, Fassung 3e](gliederung-artikel-1-v3.md), die der unabhängige Leser dreimal gelesen hat (Berichte
+dort; die Änderungen nach dem dritten Lesen und Aussage 16 hat er nicht mehr gesehen). Die Aussagen A1 bis A22 oben
+gehören zur Fassung davor: A11, A12 und der Teil „wer zahlt“ gehen in Paper 2; A13 und A17 bis A22 sind in den Aussagen
+der Gliederung aufgegangen und dort berichtigt (A19 und A21 nach dem zweiten Lesen der Gliederung, A13 um die Richtlinien
+der Organisation ergänzt).
+
+Haupttext 7219 Wörter mit Tabellen (`wc -w` von „Title“ bis vor „Declarations“; Ziel der Gliederung rund 7100), fünf
+Tabellen statt höchstens vier (Tabelle 1 beschreibt nur die Wege des Aufrufs). Tabellen 2 bis 4 druckt
+`agents/tabellen_artikel.py`, Tabelle 5 `agents/zerlegung_verlust.py` (auction); alle 316 Zahlen stehen in einer Quelle
+(`tools/zahlenprobe.py`; 10647 aus dem Bericht von Harrysole zur Grundlast von agy), alle Literaturangaben mit Marke
+(`tools/quellen-probe.py`).
+
+### Abstract (draft 9, 218 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models that reason before answering, called through their providers' tools, state the true
+figures in almost every case, whether they keep the given figures under every version of the payment or move to the
+best figures when it changes. Eight models called through a cloud API state them far less often, most of them
+dropping the cost of waiting to zero; explaining the question or giving room to reason does not close the gap, and
+with seven of them the market reaches less of the optimum than a queue at list prices. Where no payment is described,
+two of the five state less than the worth. A rule that makes the truth a best answer works only if it is stated, and
+even then not for every model as called.
+
+
+## Bericht eines neuen unabhängigen Lesers zum Entwurf (19. Dezember, zu `46fbe9e`)
+
+Ein neuer Leser (Sprachmodell als Helfer der Sitzung, nur lesend). Nachgerechnet und richtig: die Tabellen 2 bis 5, die
+Zählungen der Einleitung und der Abschnitte 6.2 und 6.3. Elf Punkte, alle übernommen; die wichtigsten:
+
+(1) „most of them dropping the cost of waiting to zero“ (Zusammenfassung, Einleitung, Abschnitt 7) sagte mehr, als gezählt
+    ist: Auf den großen Runden melden die acht die Wartekosten in 0.2 bis 67.4 % der Felder als 0, nur gemma3-27b in den
+    meisten. Jetzt: Der größere Teil des Verlusts geht mit falsch gemeldeten Kosten der Zeit; wo ein Modell von den
+    Wartekosten abweicht, ist bei sechs der acht mehr als die Hälfte der Abweichungen eine 0 (von der Sitzung aus der
+    Ausgabe von `zeitfelder.py` nachgerechnet).
+(2) „the five“ stand für Arme, die nur haiku, sonnet und opus hatten (Abschnitte 6.2 und 9).
+(3) „five models that reason before answering“, „weaker“, „strongest“ führten die Lesart 4 als Tatsache; gpt-oss-120b
+    denkt und weicht ab. Die fünf heißen jetzt nur nach dem Weg des Aufrufs; die Zusammenfassung nennt, dass Modell und
+    Weg zusammen wechseln.
+(4) „works only if it is stated“, „has to be stated“, „necessary“: Drei der fünf behalten die Zahlen auch ohne Regel; die
+    zwei anderen stehen auf einem Arm in einem anderen Konto und auf 41 Käufern. Jetzt: „leaving the rule unstated is not
+    safe“ und „not sufficient“; was die niedrigeren Meldungen kosten, ist nicht gemessen.
+(5) Die Warteschlange stand ohne „buyers choose by their true figures“; neu genannt, dass die Börse mit ehrlichen Agenten
+    unter 4 Punkte über ihr liegt.
+(6) „The eight do not follow the three prices“ war zusammengelegt und für gpt-oss-120b falsch; jetzt je Modell.
+(7) Abschnitt 6.2: drei Arme und zwei Proben; der Arm zum Systemtext änderte auch Konto, Tag und Version; „not specific
+    to the fields of time“ durch den Satz des README ersetzt; kimi-k2.5 und glm-5 als nahe an der Streuung.
+(8) Abschnitt 5 nennt jetzt „the market cannot tell“ und das Feld „reason“ der Antwort.
+(9) bis (11) kleinere Punkte und Form: 1107 von 1107 nur für haiku, sonnet, opus; gemini unter Listenpreisen; nova-pro
+    mit 135 Runden-Läufen; Summe und Rest der Zerlegung auf den kleinen Runden; Kagel und Fish gestrichen; Tokens,
+    Rückmeldung und Wiederholungen gekürzt oder ins ergänzende Material.
+
+Haupttext jetzt 7394 Wörter mit Tabellen, 317 Zahlen in den Quellen.
+
+### Abstract (draft 10, 241 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
+case, whether they keep the given figures under every version of the payment or move to the best figures when it
+changes. Eight models called through a cloud API state them far less often, and most of the surplus they lose goes
+with misstated costs of time; explaining the question or giving room to reason does not close the gap, and with seven
+of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
+Where no payment is described, two of the five state less than the worth: leaving the rule unstated is not safe.
+Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
+best answer does not by itself make an agent give it.
+
+**Zweites Lesen** (derselbe Leser, `4f60a58`): zehn der elf Punkte wie gemeint übernommen, Punkt 7 nur teils; neun
+neue Punkte, alle übernommen. Zwei davon waren Fehler, die beim Einarbeiten entstanden: „haiku and gemini-hydrogen-low
+keep their own orders in 544 and 157 of 595“ (157 von 595 sind 26 %; gemini weicht dort wie sonnet und opus ab) und „Our
+five and eight fit that picture“ (sieben der acht senken unter pay-as-bid gerade nicht). Weiter: „most of the surplus
+lost goes with misstated costs of time“ war eine zusammengelegte Aussage über Teile, die sich überschneiden; jetzt überall
+„for seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone“; vier Arme statt
+drei; die Zählung der behaltenen Werte (702 bis 1567) steht jetzt in Abschnitt 6.3; „on these rounds“ bei den 4 Punkten
+über der Warteschlange; „leaving the rule unstated is not safe“ aus der Zusammenfassung gestrichen.
+
+### Abstract (draft 11, 235 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
+case, whether they keep the given figures under every version of the payment or move to the best figures when it
+changes. Eight models called through a cloud API state them far less often; for seven of them misstated costs of time cost
+more surplus than misstated worths; explaining the question or giving room to reason does not close the gap, and with seven
+of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
+Where no payment is described, two of the five state less than the worth.
+Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
+best answer does not by itself make an agent give it.
+
+Vom Leser nicht gelesen: diese neun Änderungen selbst; sie übernehmen seine Vorschläge fast wörtlich.
