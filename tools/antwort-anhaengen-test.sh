@@ -36,7 +36,7 @@ printf 'x\n(von der ase-Cloud-Sitzung)\n' >> "$T/anfrage.md"; cp "$T/anfrage.md"
 if python3 "$here/antwort-anhaengen.py" "$T/a4.md" "$T/abschnitt.md" --platzhalter "(von der ase-Cloud-Sitzung)" 2> /dev/null; then
   rot "doppelter Platzhalter wurde angenommen"
 else ok "doppelter Platzhalter: abgelehnt"; fi
-if python3 - "$here/antwort-anhaengen.py" <<'EOP'
+if python3 -B - "$here/antwort-anhaengen.py" <<'EOP'
 import importlib.util, sys
 spec = importlib.util.spec_from_file_location("a", sys.argv[1]); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 alt = "Satz mit „## Antwort“ darin.\n\n## Antwort\n\n(von der ase-Cloud-Sitzung)\n"
