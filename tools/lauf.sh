@@ -5,6 +5,7 @@
 # Läuft unter demselben Namen schon einer (Sperre <verzeichnis>/<name>.lock), startet nichts: Exit 3.
 # Liegt das aktuelle Verzeichnis in einem Klon, trägt es den Lauf dort unter <git-dir>/ase-laeufe/<name> ein; solange
 # er läuft, lehnen der pre-commit-Hook und der Schreib-Hook (tools/lauf-sperre-schreiben.sh) Änderungen ab (L#75).
+# Der Wächter hält den Rechner bis zum Ende wach, wo es systemd-inhibit gibt, und misst die Schlafzeit (L#83).
 # Exit 0, wenn gestartet; 2 bei falschem Aufruf. Kein sh -c: Programm und Argumente gehen als Liste weiter.
 set -euo pipefail
 [ $# -ge 3 ] || { echo "Aufruf: $0 <name> <verzeichnis> <programm> [argumente …]" >&2; exit 2; }
