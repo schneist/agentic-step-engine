@@ -235,3 +235,37 @@ larger rounds the four models do in all 2380 cases. Eight further models, called
 the pivot market at 41 to 98 % of the optimum. The four's misstatements cost up to 7.2 % of surplus in one run.
 Clearing as if there were no quantity discounts avoids the pivot rule's deficit and keeps truth a best answer, at
 0.9 % of surplus on drawn rounds and 1.0 to 8.9 % with a measured session discount and assumed worths.
+
+
+## Entwurf nach der Gliederung 3e (19. Dezember)
+
+Nutzer 19.12.: „Ja, schreib den Entwurf nach der Gliederung um“. Der Entwurf [entwurf-paper1.md](entwurf-paper1.md) ist
+neu geschrieben; die Fassung davor steht in `d7df6a5`. Titel, Zusammenfassung und Hauptaussagen folgen den Aussagen 1 bis
+16 der [Gliederung, Fassung 3e](gliederung-artikel-1-v3.md), die der unabhängige Leser dreimal gelesen hat (Berichte
+dort; die Änderungen nach dem dritten Lesen und Aussage 16 hat er nicht mehr gesehen). Die Aussagen A1 bis A22 oben
+gehören zur Fassung davor: A11, A12 und der Teil „wer zahlt“ gehen in Paper 2; A13 und A17 bis A22 sind in den Aussagen
+der Gliederung aufgegangen und dort berichtigt (A19 und A21 nach dem zweiten Lesen der Gliederung, A13 um die Richtlinien
+der Organisation ergänzt).
+
+Haupttext 7219 Wörter mit Tabellen (`wc -w` von „Title“ bis vor „Declarations“; Ziel der Gliederung rund 7100), fünf
+Tabellen statt höchstens vier (Tabelle 1 beschreibt nur die Wege des Aufrufs). Tabellen 2 bis 4 druckt
+`agents/tabellen_artikel.py`, Tabelle 5 `agents/zerlegung_verlust.py` (auction); alle 316 Zahlen stehen in einer Quelle
+(`tools/zahlenprobe.py`; 10647 aus dem Bericht von Harrysole zur Grundlast von agy), alle Literaturangaben mit Marke
+(`tools/quellen-probe.py`).
+
+### Abstract (draft 9, 218 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models that reason before answering, called through their providers' tools, state the true
+figures in almost every case, whether they keep the given figures under every version of the payment or move to the
+best figures when it changes. Eight models called through a cloud API state them far less often, most of them
+dropping the cost of waiting to zero; explaining the question or giving room to reason does not close the gap, and
+with seven of them the market reaches less of the optimum than a queue at list prices. Where no payment is described,
+two of the five state less than the worth. A rule that makes the truth a best answer works only if it is stated, and
+even then not for every model as called.
+
+Vom Leser nicht gelesen: der neue Fließtext, die Zusammenfassung Fassung 9 und der Titel; sie gehen an einen neuen
+unabhängigen Leser.
