@@ -267,5 +267,49 @@ with seven of them the market reaches less of the optimum than a queue at list p
 two of the five state less than the worth. A rule that makes the truth a best answer works only if it is stated, and
 even then not for every model as called.
 
-Vom Leser nicht gelesen: der neue Fließtext, die Zusammenfassung Fassung 9 und der Titel; sie gehen an einen neuen
-unabhängigen Leser.
+
+## Bericht eines neuen unabhängigen Lesers zum Entwurf (19. Dezember, zu `46fbe9e`)
+
+Ein neuer Leser (Sprachmodell als Helfer der Sitzung, nur lesend). Nachgerechnet und richtig: die Tabellen 2 bis 5, die
+Zählungen der Einleitung und der Abschnitte 6.2 und 6.3. Elf Punkte, alle übernommen; die wichtigsten:
+
+(1) „most of them dropping the cost of waiting to zero“ (Zusammenfassung, Einleitung, Abschnitt 7) sagte mehr, als gezählt
+    ist: Auf den großen Runden melden die acht die Wartekosten in 0.2 bis 67.4 % der Felder als 0, nur gemma3-27b in den
+    meisten. Jetzt: Der größere Teil des Verlusts geht mit falsch gemeldeten Kosten der Zeit; wo ein Modell von den
+    Wartekosten abweicht, ist bei sechs der acht mehr als die Hälfte der Abweichungen eine 0 (von der Sitzung aus der
+    Ausgabe von `zeitfelder.py` nachgerechnet).
+(2) „the five“ stand für Arme, die nur haiku, sonnet und opus hatten (Abschnitte 6.2 und 9).
+(3) „five models that reason before answering“, „weaker“, „strongest“ führten die Lesart 4 als Tatsache; gpt-oss-120b
+    denkt und weicht ab. Die fünf heißen jetzt nur nach dem Weg des Aufrufs; die Zusammenfassung nennt, dass Modell und
+    Weg zusammen wechseln.
+(4) „works only if it is stated“, „has to be stated“, „necessary“: Drei der fünf behalten die Zahlen auch ohne Regel; die
+    zwei anderen stehen auf einem Arm in einem anderen Konto und auf 41 Käufern. Jetzt: „leaving the rule unstated is not
+    safe“ und „not sufficient“; was die niedrigeren Meldungen kosten, ist nicht gemessen.
+(5) Die Warteschlange stand ohne „buyers choose by their true figures“; neu genannt, dass die Börse mit ehrlichen Agenten
+    unter 4 Punkte über ihr liegt.
+(6) „The eight do not follow the three prices“ war zusammengelegt und für gpt-oss-120b falsch; jetzt je Modell.
+(7) Abschnitt 6.2: drei Arme und zwei Proben; der Arm zum Systemtext änderte auch Konto, Tag und Version; „not specific
+    to the fields of time“ durch den Satz des README ersetzt; kimi-k2.5 und glm-5 als nahe an der Streuung.
+(8) Abschnitt 5 nennt jetzt „the market cannot tell“ und das Feld „reason“ der Antwort.
+(9) bis (11) kleinere Punkte und Form: 1107 von 1107 nur für haiku, sonnet, opus; gemini unter Listenpreisen; nova-pro
+    mit 135 Runden-Läufen; Summe und Rest der Zerlegung auf den kleinen Runden; Kagel und Fish gestrichen; Tokens,
+    Rückmeldung und Wiederholungen gekürzt oder ins ergänzende Material.
+
+Haupttext jetzt 7394 Wörter mit Tabellen, 317 Zahlen in den Quellen.
+
+### Abstract (draft 10, 241 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
+case, whether they keep the given figures under every version of the payment or move to the best figures when it
+changes. Eight models called through a cloud API state them far less often, and most of the surplus they lose goes
+with misstated costs of time; explaining the question or giving room to reason does not close the gap, and with seven
+of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
+Where no payment is described, two of the five state less than the worth: leaving the rule unstated is not safe.
+Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
+best answer does not by itself make an agent give it.
+
+Vom Leser nicht gelesen: die eingearbeiteten Sätze und die Zusammenfassung Fassung 10; sie gehen zum zweiten Lesen.
