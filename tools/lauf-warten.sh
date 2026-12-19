@@ -14,7 +14,8 @@ ende=$(( $(date +%s) + max ))
 while :; do
   if [ -f "$fertig" ]; then
     rc=$(cat "$fertig"); dauer=$(cat "$dir/$name.dauer" 2> /dev/null || echo "?")
-    echo "lauf-warten: $name fertig, Exit $rc, Dauer $dauer s"; exit "$rc"
+    schlaf=$(cat "$dir/$name.schlaf" 2> /dev/null || echo 0); [ "$schlaf" = 0 ] && schlaf= || schlaf=" (davon $schlaf s Ruhezustand)"
+    echo "lauf-warten: $name fertig, Exit $rc, Dauer $dauer s$schlaf"; exit "$rc"
   fi
   # hält niemand mehr die Sperre, ist der Wächter beendet worden (Neustart des Containers)
   if ( exec 8> "$lock"; flock -n 8 ); then
