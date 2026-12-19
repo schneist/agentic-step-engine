@@ -904,6 +904,11 @@ lessons:
   - { id: "L#75", type: lesson, status: recorded, source: "findings.md#L#75", verified: 2026-12-15, title: "Während einer Serie in den gemessenen Klon geschrieben; lauf.sh trägt den Lauf im Klon ein, pre-commit und Schreib-Hook sperren bis zum Ende", files: [tools/lauf.sh, tools/lauf-aktiv.sh, tools/lauf-sperre-schreiben.sh, tools/lauf-aktiv-test.sh, .githooks/pre-commit, .claude/settings.json] }
   - { id: "L#76", type: lesson, status: recorded, source: "findings.md#L#76", verified: 2026-12-15, title: "Prototyp verletzte D#9, die Regel seines offenen Punkts; vor der Messung gegen jede genannte Regel an einem echten Lauf prüfen" }
   - { id: "L#77", type: lesson, status: recorded, source: "findings.md#L#77", verified: 2026-12-15, title: "limit-fenster zählte ase-Serien nicht; zählt jetzt kosten.tsv im Fenster", files: [tools/limit-fenster.py, tools/limit-fenster-test.sh] }
+  - { id: "L#78", type: lesson, status: recorded, source: "findings.md#L#78", verified: 2026-12-19, title: "Deutungen im README als Aussagen mit Block durch vorlage-probe, bevor sie im Chat stehen", files: [CLAUDE.md, tools/vorlage-probe.py] }
+  - { id: "L#79", type: lesson, status: recorded, source: "findings.md#L#79", verified: 2026-12-19, title: "Kostenwächter legt den Ordner der Serie selbst an", files: [auction:agents/kostenwaechter.py] }
+  - { id: "L#80", type: lesson, status: recorded, source: "findings.md#L#80", verified: 2026-12-19, title: "Antworten in Anfragedateien nur mit tools/antwort-anhaengen.py", files: [tools/antwort-anhaengen.py] }
+  - { id: "L#81", type: lesson, status: recorded, source: "findings.md#L#81", verified: 2026-12-19, title: "Sitzungszweig nur mit tools/zweig-auf-main.sh auf main setzen", files: [tools/zweig-auf-main.sh] }
+  - { id: "L#82", type: lesson, status: recorded, source: "findings.md#L#82", verified: 2026-12-19, title: "Was vor der Frage steht, je Weg des Aufrufs messen und nennen", files: [CLAUDE.md, auction:agents/round63/wirkung_systemtext.sh] }
 evals:
   - id: eval.1
     type: eval
