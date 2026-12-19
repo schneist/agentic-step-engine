@@ -312,4 +312,28 @@ Where no payment is described, two of the five state less than the worth: leavin
 Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
 best answer does not by itself make an agent give it.
 
-Vom Leser nicht gelesen: die eingearbeiteten Sätze und die Zusammenfassung Fassung 10; sie gehen zum zweiten Lesen.
+**Zweites Lesen** (derselbe Leser, `4f60a58`): zehn der elf Punkte wie gemeint übernommen, Punkt 7 nur teils; neun
+neue Punkte, alle übernommen. Zwei davon waren Fehler, die beim Einarbeiten entstanden: „haiku and gemini-hydrogen-low
+keep their own orders in 544 and 157 of 595“ (157 von 595 sind 26 %; gemini weicht dort wie sonnet und opus ab) und „Our
+five and eight fit that picture“ (sieben der acht senken unter pay-as-bid gerade nicht). Weiter: „most of the surplus
+lost goes with misstated costs of time“ war eine zusammengelegte Aussage über Teile, die sich überschneiden; jetzt überall
+„for seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone“; vier Arme statt
+drei; die Zählung der behaltenen Werte (702 bis 1567) steht jetzt in Abschnitt 6.3; „on these rounds“ bei den 4 Punkten
+über der Warteschlange; „leaving the rule unstated is not safe“ aus der Zusammenfassung gestrichen.
+
+### Abstract (draft 11, 235 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
+case, whether they keep the given figures under every version of the payment or move to the best figures when it
+changes. Eight models called through a cloud API state them far less often; for seven of them misstated costs of time cost
+more surplus than misstated worths; explaining the question or giving room to reason does not close the gap, and with seven
+of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
+Where no payment is described, two of the five state less than the worth.
+Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
+best answer does not by itself make an agent give it.
+
+Vom Leser nicht gelesen: diese neun Änderungen selbst; sie übernehmen seine Vorschläge fast wörtlich.

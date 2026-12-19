@@ -32,10 +32,10 @@ to be measured. We give thirteen models a buyer's true orders and a payment rule
 payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
 Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
 case, whether they keep the given figures under every version of the payment or move to the best figures when it
-changes. Eight models called through a cloud API state them far less often, and most of the surplus they lose goes
-with misstated costs of time; explaining the question or giving room to reason does not close the gap, and with seven
+changes. Eight models called through a cloud API state them far less often; for seven of them misstated costs of time cost
+more surplus than misstated worths; explaining the question or giving room to reason does not close the gap, and with seven
 of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
-Where no payment is described, two of the five state less than the worth: leaving the rule unstated is not safe.
+Where no payment is described, two of the five state less than the worth.
 Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
 best answer does not by itself make an agent give it.
 
@@ -69,20 +69,20 @@ payment changes.
 
 Under the pivot rule five models, called through their providers' tools, state the true figures in almost every case.
 One of them keeps the given figures under every version of the pivot payment, also where others are best; three move
-to the new best figures; one lies between. For all five the answer under the pivot rule was the true statement,
-whichever of the two they do elsewhere. Eight further models, called through a cloud API and answering with a short
+to the new best figures; one lies between. All five state the true figures under the pivot rule in almost every case,
+whatever they do when the payment changes. Eight further models, called through a cloud API and answering with a short
 JSON object, state the given figures in only 20.7 to 68.9 % of their answers under the same rule on our larger
-rounds. Most of the surplus lost with them goes with misstated costs of time; where they depart from a cost of
-waiting, six of the eight do so mostly by stating it as zero. With seven of them the market reaches less of the
+rounds. For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone; where
+they depart from a cost of waiting, six of the eight do so mostly by stating it as zero. With seven of them the market reaches less of the
 optimum than a queue at list prices in which each buyer chooses its supplier with its true figures; with truthful
-agents the market gains under 4 points over that queue. Asking pays only if the agents answer well: that is the price
+agents the market gains under 4 points over that queue on these rounds. Asking pays only if the agents answer well: that is the price
 of asking.
 
 Two limits appear. Leaving the rule unstated is not safe: where no payment is described, two of the five (opus in
 the arm without its tool's text, and gemini-neon-high) state less than the worth, as if the unknown rule charged what
 is stated. And the rule is not sufficient: making the truth a best answer does not make an agent give it. Whether the gap between the five and the eight
-lies in the models or in the way they are called (the tool, built-in reasoning) we cannot yet say; three arms show
-that the tool's system text, the wording of the question and room to write out reasoning are each not enough to
+lies in the models or in the way they are called (the tool, built-in reasoning) we cannot yet say; four arms show
+that the tool's system text, the wording of urgency and room to write out reasoning are each not enough to
 explain it.
 
 **Contributions.**
@@ -92,9 +92,9 @@ explain it.
    participation voluntary (Proposition 1, the Vickrey–Clarke–Groves argument in this setting).
 2. *Controls that say what a true statement rests on* (Sections 4 and 6.1): scaled and shifted pivot payments, an
    inert sentence and no payment, with predictions written before the calls; two measures per model.
-3. *Thirteen models, three arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
-   the stated rule, what does not explain the difference, and how much of the surplus is lost, most of it through
-   misstated urgency.
+3. *Thirteen models, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
+   the stated rule, what does not explain the difference, and how much of the surplus is lost; for seven of the eight
+   API models misstated urgency costs more than misstated worths.
 
 ---
 
@@ -327,8 +327,8 @@ rank the eight as the large rounds do (rank correlation 0.95) without giving the
 
 ### 6.2 What does not explain the gap
 
-The five and the eight differ in the model and in the way of calling at once. Three arms change one part each, and
-two probes follow.
+The five and the eight differ in the model and in the way of calling at once. Four arms vary three parts (the wording of urgency in two
+arms, room to reason, the tool's text), and two probes follow.
 
 **Table 3.** The eight on the small rounds under the pivot rule, three runs: own orders in % of the valid answers and
 the surplus lost when all buyers of a round state at once, with the question as in Table 2 (JSON only), with the costs
@@ -402,8 +402,9 @@ with every answer valid).
 
 *The four models of the tools* state the buyer's own orders under the pivot rule in all 2380 cases, and the market is
 at its optimum. Charged, all four understate (mean stated worth 66.6, 29.6, 35.8 and 35.8 % of the true worth) and
-lose 0.76 to 7.19 % of the surplus in one run; free, sonnet and opus overstate orders worth being served, haiku and
-gemini-hydrogen-low keep their own orders in 544 and 157 of 595 cases, and 0.06 to 2.44 % is lost. Repeating 16 of the
+lose 0.76 to 7.19 % of the surplus in one run; free, sonnet, opus and gemini-hydrogen-low mostly depart from their own orders (87, 48 and 157 of 595 kept; sonnet and
+opus overstate orders worth being served, gemini-hydrogen-low states a mean 439.8 % of the worth), haiku keeps them in
+544 of 595, and 0.06 to 2.44 % is lost (gemini-hydrogen-low: 0.73 %). Repeating 16 of the
 rounds three times with haiku, sonnet and opus, the pivot market stays at the optimum in every run (1107 of 1107
 statements), while under pay-as-bid one round with sonnet ends at 100, 96.4 and 17.9 % of its optimum.
 
@@ -431,7 +432,10 @@ up to the loss. In % of the optimum.
 | gemma3-27b | 240 | 59.23 | 0.83 | 58.00 | 0.40 | 59.23 |
 | all | 1846 | 26.32 | 7.38 | 22.50 | -3.57 | 26.32 |
 
-*Most of the loss is misstated urgency.* With only the costs of time as stated, 22.50 % of the optimum would be lost
+*Misstated urgency costs more than misstated worths for seven of the eight.* On the large rounds under the pivot rule
+the worths are kept in 702 to 1567 of 1764 to 1785 valid answers; five of the eight keep the costs of time less often
+than the worths (kimi-k2.5, deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b), and glm-5 and gpt-oss-120b change
+the worth in more than half of their answers. With only the costs of time as stated, 22.50 % of the optimum would be lost
 over all eight; with only the worths, 7.38 %. The costs of time alone cost more than the worths alone for seven of the
 eight (not gpt-oss-120b). gemma3-27b weighs heavily in the sum; without it the figures are 17.18 and 8.37 %. The
 finding does not rest on the names of the units: on the small rounds, in seconds throughout, 19.31 % is lost, the
@@ -483,14 +487,15 @@ Leaving the rule unstated is not safe. Two of the five models stated less than t
 out, although the round was settled as under the pivot rule; three kept the given figures. What the lower statements
 cost we did not measure.
 
-Most of the surplus lost with the eight goes with the costs of time (Table 5). Five of the eight keep the costs of
-time less often than the worths; glm-5 and gpt-oss-120b also change the worth in more than half of their answers. A
+For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone (Table 5; not
+gpt-oss-120b), and five of the eight keep the costs of time less often than the worths (Section 6.3). A
 clearing that does not see urgency schedules as if nobody were in a hurry, and urgency is the information fixed tiers
 cannot carry. Explaining the fields and giving room to reason changed how these models depart, not whether.
 
 Earlier work found a reasoning model close to equilibrium and frontier models close to truthful in second-price
 auctions, and weaker models shading under every rule [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
-2609.36365 (FT)]. Our five and eight fit that picture, with model and way of calling confounded. New here are a
+2609.36365 (FT)]. Our five agree with the first part. Our eight do not shade under every rule (seven do not shade when
+charged). Model and way of calling are confounded. New here are a
 statement of urgency beside worth, what its misstatement costs in a market with scheduling, and the behaviour of
 truthful models when the rule is left out.
 
@@ -525,9 +530,8 @@ truthful models when the rule is left out.
 A payment rule that makes the truth a best answer does not by itself make a language-model agent give it. Five
 models called through their providers' tools stated a buyer's true worth and urgency under the Clarke pivot in almost
 every case, whether they keep the figures they are given or move to the best ones when the payment changes. Eight
-models called through an API stated them in 20.7 to 68.9 % of their answers on the large rounds, lost most of the
-surplus through misstated costs of time, and left the market below a queue whose buyers choose by their true figures
-for seven of them. Explaining the question and room to reason did not close the gap for the eight; removing the tool's
+models called through an API stated them in 20.7 to 68.9 % of their answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
+for seven of them; for seven, misstated costs of time alone cost more surplus than misstated worths alone. Explaining the question and room to reason did not close the gap for the eight; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth. Open are the part of built-in reasoning, a payment that separates working a rule out from undoing its form,
 agents of different kinds in one round, and suppliers that are strategic too.
