@@ -337,3 +337,44 @@ Model and way of calling vary together, and we cannot yet say which carries the 
 best answer does not by itself make an agent give it.
 
 Vom Leser nicht gelesen: diese neun Änderungen selbst; sie übernehmen seine Vorschläge fast wörtlich.
+
+## Qwen4 lokal und kleine agy-Serie (19. Dezember)
+
+Nutzer 19.12.: „Ja“. Zwei Ergebnisse von Harrysole (Aussagen 17 und 18 der Gliederung): Tabelle 2 um drei Zeilen
+ergänzt (`agents/tabellen_artikel.py`), Tabelle 1 um Qwen4-35B-A3B, Abschnitt 6.2 um einen Absatz und einen Satz,
+Abschnitt 8 um einen Halbsatz; Zusammenfassung und Einleitung: „thirteen“ wird „fourteen“.
+
+### Abstract (draft 12)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give fourteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
+case, whether they keep the given figures under every version of the payment or move to the best figures when it
+changes. Eight models called through a cloud API state them far less often; for seven of them misstated costs of time cost
+more surplus than misstated worths; explaining the question or giving room to reason does not close the gap, and with seven
+of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
+Where no payment is described, two of the five state less than the worth.
+Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
+best answer does not by itself make an agent give it.
+
+**Lesen** (Leser des Entwurfs, `a8eb7bc`): sieben Punkte, alle übernommen (Bericht in der Gliederung, Fassung 3f).
+Zusammenfassung: „thirteen models, and a fourteenth run locally as a check on the way of calling“.
+
+### Abstract (draft 13, 248 Wörter)
+
+When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
+Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
+to be measured. We give thirteen models, and a fourteenth run locally as a check on the way of calling, a buyer's true orders and a payment rule in plain words, and add controls: a
+payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
+Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
+case, whether they keep the given figures under every version of the payment or move to the best figures when it
+changes. Eight models called through a cloud API state them far less often; for seven of them misstated costs of time cost
+more surplus than misstated worths; explaining the question or giving room to reason does not close the gap, and with seven
+of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
+Where no payment is described, two of the five state less than the worth.
+Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
+best answer does not by itself make an agent give it.
+
+Vom Leser nicht gelesen: diese Änderungen selbst.

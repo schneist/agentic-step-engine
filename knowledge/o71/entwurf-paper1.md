@@ -28,7 +28,7 @@ Harrysole. Literaturmarken wie bisher (FT, ABS, META, SNIP, SEK; `tools/quellen-
 
 When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
 Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
-to be measured. We give thirteen models a buyer's true orders and a payment rule in plain words, and add controls: a
+to be measured. We give thirteen models, and a fourteenth run locally as a check on the way of calling, a buyer's true orders and a payment rule in plain words, and add controls: a
 payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
 Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
 case, whether they keep the given figures under every version of the payment or move to the best figures when it
@@ -92,7 +92,7 @@ explain it.
    participation voluntary (Proposition 1, the Vickrey–Clarke–Groves argument in this setting).
 2. *Controls that say what a true statement rests on* (Sections 4 and 6.1): scaled and shifted pivot payments, an
    inert sentence and no payment, with predictions written before the calls; two measures per model.
-3. *Thirteen models, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
+3. *Thirteen models and a local check, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
    the stated rule, what does not explain the difference, and how much of the surplus is lost; for seven of the eight
    API models misstated urgency costs more than misstated worths.
 
@@ -232,19 +232,22 @@ The wording is in Appendix B.
 
 **Models and ways of calling.**
 
-**Table 1.** The thirteen models and how they were called.
+**Table 1.** The fourteen models and the ways they were called.
 
 | models | called through | text before the question | reasoning before the answer | runs |
 |---|---|---|---|---|
 | haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none | none reported for seven; gpt-oss-120b reasons | 3 |
+| Qwen4-35B-A3B (quantised, Q4_K_M) | locally, llama.cpp on the author's computer, CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment) |
+| opus and sonnet at their low level | the second provider's tool with an agent definition of its own | about 1100 input tokens a call | built in | 1 (the 37 buyers of the small rounds without a discount; pivot, no payment, twice the payment) |
 
 The stored answers of the first provider name the models without a date; which snapshot served a call is not
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
 not ours; they include a rule against helping to create misleading content. The arm without them ran in another
 account of the same provider, on another day and with a later version of the tool. The eight were called with up to 8000 output tokens at the platform's flex tier.
-Sampling settings were the defaults of each way [**TODO**: name them where the tools report them].
+Sampling settings were the defaults of each way [**TODO**: name them where the tools report them], except for
+Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run.
 
 **Arms on the gap** (small rounds, three runs, under the pivot rule; all but the explained question also with no
 payment described): for the eight, the costs of time
@@ -272,8 +275,9 @@ expected reason. The cost of every series is in the supplementary material.
 
 ### 6.1 Two measures per model
 
-**Table 2.** The small rounds (74 buyers; three runs, the second provider's models one run, gemini-neon-high on the 41
-buyers it reached). Own orders of the valid
+**Table 2.** The small rounds (74 buyers; three runs; the second provider's models one run, gemini-neon-high on the 41
+buyers it reached; opus-low and sonnet-low in the second tool one run on the 37 buyers of the rounds without a
+discount; "–" not asked). Own orders of the valid
 answers under the pivot rule and where no payment is described; median stated worth, in % of the true worth, under
 twice and under half the pivot payment (best: about 50 and about 200).
 
@@ -295,9 +299,13 @@ twice and under half the pivot payment (best: about 50 and about 200).
 | mistral-large-3 | API | 52 of 222 | 91 of 222 | 96.8 | 100.0 |
 | gpt-oss-120b | API | 72 of 222 | 48 of 222 | 48.0 | 100.0 |
 | gemma3-27b | API | 56 of 222 | 78 of 222 | 100.0 | 100.0 |
+| Qwen4-35B-A3B | locally, no text, no reasoning | 195 of 221 | 205 of 221 | 100.0 | – |
+| opus-low | second tool, own agent | 37 of 37 | 35 of 37 | 50.0 | – |
+| sonnet-low | second tool, own agent | 37 of 37 | 37 of 37 | 100.0 | – |
 
 *Under the pivot rule* the five models of the two providers' tools state the given figures in every answer but two
 (haiku 220 of 222 with the tool's text). The eight state them in 52 to 133 of 214 to 222 valid answers.
+Qwen4-35B-A3B, run locally without a system text and without reasoning, states them in 195 of 221 (Section 6.2).
 
 *When the payment changes*, haiku keeps the given figures: its own orders in 207 to 222 of 222 answers under all five
 control texts, and where they are not a best statement still in 44 of 48 and 14 of 15 answers. opus moves to the best
@@ -321,8 +329,9 @@ measured. What a model states under the pivot rule did not reveal which of the t
 
 *Few answers suffice for the first measure with these models.* Twenty buyers drawn from a model's answers under the
 pivot rule give the label of all its data (own orders in at least 90 % of the answers) in at least 99.6 % of 10 000
-draws, for each of the eleven models with three runs; the gap between the models is wide and the threshold was set
-after seeing it, so this shows stable labels for these models, not error rates near the threshold. The small rounds
+draws, for each of the eleven models we drew from; the gap between the models is wide and the threshold was set
+after seeing it, so this shows stable labels for these models, not error rates near the threshold. Qwen4-35B-A3B,
+not among the eleven, lies at 88.2 %, just under that line; the labels do not cover such a case. The small rounds
 rank the eight as the large rounds do (rank correlation 0.95) without giving their level (up to 12.9 points apart).
 
 ### 6.2 What does not explain the gap
@@ -372,11 +381,25 @@ the arm also changed the account, the day and the version of the tool.
 before the answer (opus 531 instead of 602 reasoning tokens over 3 calls) and state the true figures in 9 of 9
 answers; in the second provider's tool, with an agent definition of its own (3276 to 3311 input tokens over three
 calls), opus and sonnet at their lowest and highest levels do so under the pivot rule and with no payment described in
-8 of 8. None of our ways switches reasoning off for them.
+8 of 8. A small series in that tool at the low level (one run, the 37 buyers of the rounds without a discount) gives
+37 of 37 own orders under the pivot rule for both; under twice the payment opus moves (median 50.0 %, own orders in 1
+of 37) and sonnet keeps the given figures (34 of 37, against 103 of 222 in its own tool; tool, level, runs and rounds
+differ). None of our ways switches reasoning off for them.
+
+*A model without system text and without reasoning.* Qwen4-35B-A3B, run locally in a quantised version (Q4_K_M) with
+no system text, reasoning switched off and the same JSON-only questions, states the buyer's own orders under the
+pivot rule in 195 of 221 valid answers (88.2 %), with no payment described in 205 of 221 (92.8 %) and under twice the
+payment in 185 of 220 (84.1 %; median 100.0 % of the worth; haiku 207 of 222); it was not asked the other control
+texts, and how often it keeps the given figures where they are not best is not counted. The eight through the cloud
+API did so under the pivot rule in 23.4 to 61.6 % (Table 3). It is another model than qwen3-235b of the eight, in
+another version and with other settings. So a model can lack both a system text and reasoning and still state the
+given figures in most answers; read this way, their absence is not sufficient to explain the low counts of the
+eight. That this model simply keeps given figures whatever the payment is not separated, and neither reading says
+why the eight depart.
 
 Each arm shows that one part is not sufficient to explain the gap, in one direction only: the eight were never given
-a system text, seven of them report no reasoning (gpt-oss-120b reasons and still departs), and the five never ran
-without reasoning. Open are built-in reasoning, the tools themselves (wrapping, sampling), and the models. We
+a system text, seven of them report no reasoning (gpt-oss-120b reasons and still departs), the five never ran
+without reasoning, and a fourteenth model without text and reasoning states the given figures in most answers. Open are built-in reasoning, the tools themselves (wrapping, sampling), and the models. We
 therefore speak of a model *as called*.
 
 ### 6.3 At scale: three prices and what misstatements cost
@@ -469,7 +492,9 @@ costs of time. It fits the reading that the two models answer an unknown payment
 general caution without any assumption about the payment is not excluded, and reading the answers' reasons, or asking
 which payment the agent assumes, would separate the two. Whether the organisation's guidelines, with their rule
 against misleading content, kept opus nearer the given figures in the first trials (203) is not separated either: the
-tool's text and the guidelines went together.
+tool's text and the guidelines went together. In the second tool, at the low level, opus kept the given figures with
+no payment described in 35 of 37 answers; that arm differs in tool, level, runs and rounds, so nothing about the 127
+follows from it.
 
 ---
 
@@ -505,7 +530,8 @@ truthful models when the rule is left out.
 
 - **Model and way of calling are not separated.** The five were called through tools with built-in reasoning; seven of
   the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five or
-  gives the eight a tool. The organisation's guidelines in the first trials of haiku, sonnet and opus are a second
+  gives the eight a tool; Qwen4-35B-A3B without text and reasoning is one further model, quantised, with its own
+  sampling settings. The organisation's guidelines in the first trials of haiku, sonnet and opus are a second
   text we did not write; under the pivot rule removing them changed nothing.
 - **What truthful means here.** The agent is given the true figures, and a truthful statement returns them. Eliciting
   figures an agent has to form itself is another question.
@@ -547,8 +573,8 @@ wants it.]
 
 **Data availability.** The market, the experiment scripts, the rounds and the result files are in the repository
 `schneist/auction` (branch `boerse`, Apache 2.0), to be made public with the submission [**TODO**: link, tagged
-release]. The raw answers are on the branch `rohdaten`, one archive per trial [**TODO**: move the answers collected on
-the author's computer there].
+release]. The raw answers are on the branch `rohdaten`, one archive per trial, those collected on the author's computer in
+one archive of their own.
 
 **Funding, competing interests; information sheet.** [**TODO**]
 
