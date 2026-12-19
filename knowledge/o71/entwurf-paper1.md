@@ -260,8 +260,8 @@ the statements are cleared together, and the true surplus is reported as a share
 in which every answer is valid. A truthful statement cannot lose under the pivot rule; a departure can only tie or
 lose. *Baseline*: a queue that serves each order as it arrives at list prices, each buyer choosing the supplier that
 leaves it the most by its true figures, averaged over 200 drawn sequences of arrival. Intervals over rounds and runs
-are still to be drawn [**TODO**: bootstrap clustered by buyer for Tables 2 and 3; by round and run for Table 4 and
-Figure 1].
+are still to be drawn for the tables [**TODO**: bootstrap clustered by buyer for Tables 2 and 3; by round for Table 4];
+Figure 1 draws the rounds again with replacement.
 
 **Checks.** The solver is checked against complete enumeration on small rounds; every clearing is rechecked without
 the solver; a second solver of another code base reaches the same optimum on all 80 large rounds. In the round-runs in
@@ -476,8 +476,15 @@ their true figures, and what these agents would choose in a queue is not measure
 agents that answer like these seven, a market that asks does worse than a queue whose buyers choose by their true
 figures.
 
-**Figure 1** [**TODO**: draw]: per model as called, the share of own orders under the pivot rule (small and large
-rounds) against the surplus reached, with intervals.
+![Figure 1](abbildung-1-paper1.svg)
+
+**Figure 1.** Per model as called: the share of answers with the buyer's own orders under the pivot rule (x) against the
+true surplus when every buyer of a round states at once, as a share of the optimum (y); (a) the 30 small rounds, (b) the
+80 large rounds. Lines: 95 % intervals from 2000 draws of the rounds with replacement. The dot at the upper right stands
+for 10 arms in (a), at 99.1 to 100.0 % and 100.0 % (haiku, sonnet and opus with and without the tool's text,
+gemini-hydrogen-low, gemini-neon-high on 17 rounds, opus-low and sonnet-low in a second tool on 15 rounds), and for 4 in
+(b). Dashed in (b): the queue at list prices, buyers choosing by their true figures, 96.24 % over the 80 rounds. Colour:
+the way of calling. Drawn by `agents/abbildung1_neu.py` in auction, which checks every point against Tables 2 to 4.
 
 ### 6.4 Where no payment is described
 
