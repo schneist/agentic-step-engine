@@ -4,6 +4,7 @@
 # 1. bubblewrap, wenn bwrap fehlt (apt-get; die Sandbox-Tests brauchen es)
 # 2. ~/.sbt/repositories mit Spiegeln von Maven Central, wenn die Datei fehlt (repo.scala-sbt.org ist gesperrt)
 # 3. sbt 1.10.7 als Release-Archiv nach <verzeichnis>/sbt, wenn dort keines liegt
+# 4. die Hooks von ase im Projekt der Sitzung (tools/sitzung-hooks.sh, L#85)
 # Danach: ASE_SBT=<verzeichnis>/sbt/bin/sbt tools/sbt-cloud.sh … (sbt-cloud.sh nutzt die Spiegel, wenn die Datei da ist).
 # Exit 1, sobald ein Schritt scheitert.
 set -euo pipefail
@@ -27,3 +28,4 @@ if [ ! -x "$ziel/sbt/bin/sbt" ]; then
 fi
 [ -x "$ziel/sbt/bin/sbt" ] || { echo "cloud-setup: kein sbt unter $ziel/sbt" >&2; exit 1; }
 echo "sbt: $ziel/sbt/bin/sbt"
+"$(cd "$(dirname "$0")" && pwd)/sitzung-hooks.sh"
