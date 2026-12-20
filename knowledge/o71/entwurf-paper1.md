@@ -240,6 +240,7 @@ The wording is in Appendix B.
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none | none reported for seven; gpt-oss-120b reasons | 3 |
 | Qwen4-35B-A3B (quantised, Q4_K_M) | locally, llama.cpp on the author's computer, CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment) |
+| gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B | none | none | 3 (small rounds; pivot) |
 | opus and sonnet at their low level | the second provider's tool with an agent definition of its own | about 1100 input tokens a call | built in | 1 (the 37 buyers of the small rounds without a discount; pivot, no payment, twice the payment) |
 
 The stored answers of the first provider name the models without a date; which snapshot served a call is not
@@ -247,7 +248,9 @@ recorded. The organisation's guidelines are set by the administrator of the acco
 not ours; they include a rule against helping to create misleading content. The arm without them ran in another
 account of the same provider, on another day and with a later version of the tool. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way [**TODO**: name them where the tools report them], except for
-Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run.
+Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run;
+and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
+8000 output tokens, seed = run.
 
 **Arms on the gap** (small rounds, three runs, under the pivot rule; all but the explained question also with no
 payment described): for the eight, the costs of time
@@ -337,7 +340,7 @@ rank the eight as the large rounds do (rank correlation 0.95) without giving the
 ### 6.2 What does not explain the gap
 
 The five and the eight differ in the model and in the way of calling at once. Four arms vary three parts (the wording of urgency in two
-arms, room to reason, the tool's text), and two probes follow.
+arms, room to reason, the tool's text), and three further paragraphs report probes.
 
 **Table 3.** The eight on the small rounds under the pivot rule, three runs: own orders in % of the valid answers and
 the surplus lost when all buyers of a round state at once, with the question as in Table 2 (JSON only), with the costs
@@ -397,9 +400,23 @@ given figures in most answers; read this way, their absence is not sufficient to
 eight. That this model simply keeps given figures whatever the payment is not separated, and neither reading says
 why the eight depart.
 
+*The same model in two ways.* gemma3-27b, one of the eight, was also run locally through the same program as
+Qwen4-35B-A3B (llama.cpp, CPU only, no system text), with its own sampling settings, under the pivot rule on the same
+74 buyers and questions, three runs. It states the buyer's own orders in 86 of 222 valid answers, against 56 of 222
+through the cloud API: 13.51 points more, with a 95 % interval of 4.50 to 22.07 from drawing the buyers again, and
+more often both without and with a supplier's discount (34 against 24 and 52 against 32 of 111). With all buyers
+stating at once the market reaches 64.91 % of the optimum locally and 67.78 % through the API (90 round-runs each;
+the interval of this difference is not drawn). The two ways differ in the quantised weights against whatever the
+platform serves, in the sampling settings (the platform's are not reported), in the interface and in the day, all at
+once; which of them moves the count is not separated. Even the upper end of the interval (22.07 points) lies below
+the distance between Qwen4-35B-A3B and the nearest of the eight, deepseek-v3.2 (195 of 221 against 133 of 216, 88.24
+against 61.57 %, 26.66 points); read this way, the way of calling does not account for all of that distance, unless it
+acts on Qwen4-35B-A3B more strongly than on gemma3-27b, which one model in two ways cannot exclude.
+
 Each arm shows that one part is not sufficient to explain the gap, in one direction only: the eight were never given
 a system text, seven of them report no reasoning (gpt-oss-120b reasons and still departs), the five never ran
-without reasoning, and a fourteenth model without text and reasoning states the given figures in most answers. Open are built-in reasoning, the tools themselves (wrapping, sampling), and the models. We
+without reasoning, a fourteenth model without text and reasoning states the given figures in most answers, and one of
+the eight, run locally, states them 13.51 points more often than through the API but still in only 86 of 222. Open are built-in reasoning, the tools themselves (wrapping, sampling), and the models. We
 therefore speak of a model *as called*.
 
 ### 6.3 At scale: three prices and what misstatements cost
@@ -538,7 +555,8 @@ truthful models when the rule is left out.
 - **Model and way of calling are not separated.** The five were called through tools with built-in reasoning; seven of
   the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five or
   gives the eight a tool; Qwen4-35B-A3B without text and reasoning is one further model, quantised, with its own
-  sampling settings. The organisation's guidelines in the first trials of haiku, sonnet and opus are a second
+  sampling settings; gemma3-27b is the only one of the eight also called in a
+  second way (Section 6.2). The organisation's guidelines in the first trials of haiku, sonnet and opus are a second
   text we did not write; under the pivot rule removing them changed nothing.
 - **What truthful means here.** The agent is given the true figures, and a truthful statement returns them. Eliciting
   figures an agent has to form itself is another question.

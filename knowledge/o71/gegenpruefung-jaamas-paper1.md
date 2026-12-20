@@ -378,3 +378,36 @@ Model and way of calling vary together, and we cannot yet say which carries the 
 best answer does not by itself make an agent give it.
 
 Vom Leser nicht gelesen: diese Änderungen selbst.
+
+## gemma3-27b auf zwei Wegen (20. Dezember)
+
+Nutzer 20.12.: „Ja, trag den gemma-Befund ein“. Ergebnis von Harrysole (ase `LLAMA_O71_20261217.md`, `96aa2da`; auction
+`56fc09f`), aus den Rohantworten nachgezählt; Zahlen aus `agents/vergleich_gemma.py` (auction `0f0e679`, README-Abschnitt
+„Trial 62 on Harrysole: gemma3-27b locally“). Entwurf: Tabelle 1 um eine Zeile, die Sampling-Werte um einen Halbsatz,
+Abschnitt 6.2 um den Absatz „The same model in two ways“, Abschnitt 8 um einen Halbsatz. Zusammenfassung und Einleitung
+unverändert.
+
+- A23. gemma3-27b states the buyer's own orders under the pivot rule in 86 of 222 valid answers when run locally (quantised, temperature 1.0, top_p 0.95, top_k 64) and in 56 of 222 through the cloud API, 13.51 points more with a 95 % interval of 4.50 to 22.07 from drawing the 74 buyers again, and more often in both groups of rounds (34 against 24, 52 against 32 of 111); with all buyers stating at once 64.91 against 67.78 % of the optimum. [Einheit: Antworten, Anteil; Nenner: 222 Antworten und 90 Runden-Läufe je Weg; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, Fragen und drei Läufe; der Weg unterscheidet sich in Fassung, Sampling, Schnittstelle und Tag zugleich)]
+- A24. Read this way, the way of calling does not account for all of the distance between Qwen4-35B-A3B and the eight, since it moves gemma3-27b by 13.51 points (95 % interval up to 22.07, A23), even the upper end less than the distance to the nearest of the eight, deepseek-v3.2 (195 of 221 against 133 of 216, 88.24 against 61.57 %, 26.66 points). Andere Lesart: the way acts on different models with different strength, and on Qwen4-35B-A3B more than on gemma3-27b; the two local runs also differ in their sampling settings. Probe: nicht getrennt; es fehlt Qwen4-35B-A3B über eine Cloud-API oder ein zweites der acht lokal. Im Text: „read this way“. [Einheit: Anteil; Nenner: 222, 221 und 216 Antworten; Art: Lesart; Vergleich: ungleich (verschiedene Modelle, nur eines auf zwei Wegen; deshalb Lesart)]
+
+### Bericht des unabhängigen Lesers (20. Dezember, zu A23, A24 und den neuen Sätzen)
+
+Gelesen: Tabelle-1-Zeile, Sampling-Halbsatz, Absatz „The same model in two ways“, Halbsatz in Abschnitt 8, A23 und A24,
+gegen `vergleich_gemma.py`, `tabellen_artikel.py tab2`, README und den Bericht von Harrysole. Alle Zahlen stimmen oder sind
+richtig gerechnet. Mängel und was daraus wurde:
+
+(1) „the only model called in two ways“ war falsch (opus und sonnet liefen auch über zwei Werkzeuge): jetzt „the only one
+of the eight also called in a second way“. (2) „run locally as Qwen4-35B-A3B was“ behauptete zu viel Gleichheit (andere
+Sampling-Werte): jetzt „through the same program … with its own sampling settings“, und in der anderen Lesart von A24.
+(3) Die Lesart rechnete mit dem Schätzwert gegen qwen3-235b: jetzt die obere Grenze des Intervalls (22.07) gegen das nächste
+der acht, deepseek-v3.2 (26.66 Punkte, aus den Zählungen gerechnet). (4) Kein Intervall beim Marktergebnis: jetzt „the
+interval of this difference is not drawn“. (5) „both groups of rounds“ war nicht eingeführt: jetzt ohne und mit Rabatt.
+(6) „the version“ war unklar: jetzt Gewichte, Sampling, Schnittstelle und Tag. (7) „its provider's own code“: jetzt „the
+model developer's reference code“. (8) Zählungen neben den Anteilen, damit 38.74 % nicht wie ein Kopierfehler aussieht:
+jetzt mit Zählungen. (9) „two probes follow“ und der Schluss von 6.2: jetzt „three probes“ und ein Satz zu gemma3-27b.
+
+Zweites Lesen (derselbe Leser, 20. Dezember): alle neun behoben, 26.66 aus den Zählungen nachgerechnet. Noch vier:
+(1) „at most 22.07“ in A24 und README-Aussage 4: ein Intervall ist keine Schranke; jetzt „13.51 points (95 % interval up to
+22.07)“. (2) A24 beginnt jetzt mit „Read this way“. (3) „three probes follow“ ließ sich verschieden zählen: jetzt „three
+further paragraphs report probes“. (4) Der Schluss von 6.2 nennt jetzt die lokale Zählung („but still in only 86 of 222“).
+Vom Leser nicht gelesen: diese vier Änderungen selbst.
