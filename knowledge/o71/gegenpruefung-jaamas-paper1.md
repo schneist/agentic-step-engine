@@ -524,3 +524,46 @@ Zweites Lesen (derselbe Leser, 20. Dezember): 10 behoben, (1) und (5) teilweise 
 dem Token-Satz: jetzt „counts and token medians from …“. (C) Der alte Halbsatz in Abschnitt 8 „removing them changed
 nothing“ sagte mehr als gezählt: jetzt die Zählungen (A36). Außerdem die Nenner für opus in 6.5 ausgeschrieben.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen und A36.
+
+## Qwen4-35B-A3B in den großen Runden (20. Dezember)
+
+Nutzer 20.12.: „Ja“ (nachzählen, README, Tabelle 4 und Abbildung 1b, Leser, PDF). Ergebnis von Harrysole (ase
+`LLAMA_O71_20261217.md`, Antwort zu Nachtrag 3, `ad23fcb`; auction `cfe4eab`); eigene Aufträge hier auf zweitem Weg aus
+den Rohantworten gezählt (`agents/zweitweg_gross.py`, Gegenprobe rot), der Überschuss aus Harrysoles Auswertung, hier
+nicht nachgerechnet. Zahlen aus `tabellen_artikel.py tab4`, `abbildung1_neu.py` und `abstand_qwen4.py` (auction
+`0e9bf4b` und danach, README-Abschnitt „Qwen4-35B-A3B in the 80 large rounds“, vorlage-probe 0 Mängel). Entwurf:
+Tabelle 1 eine Zelle, Tabelle 4 Zeile und Unterschrift, Abschnitt 6.3 der Absatz „A model run locally“, Abschnitt 6.2
+der Schluss des Absatzes „The same model in two ways“, Abbildung 1 (Punkt in b, Unterschrift), Abschnitt 8 zwei Punkte.
+Zusammenfassung und Einleitung unverändert. A24 gilt damit nur für die kleinen Runden (A41).
+
+- A37. Under the pivot rule on the 80 large rounds Qwen4-35B-A3B states the buyer's own orders in 479 of 588 valid answers (81.5 %), one run; 7 of 595 answers are not valid. [Einheit: Antworten; Nenner: 588 gültige von 595; Art: Befund; Vergleich: keiner]
+- A38. That is more than any of the eight on the same rounds (kimi-k2.5 1215 of 1764, 68.9 %, the highest) and less than haiku, sonnet, opus and gemini-hydrogen-low (595 of 595 each). [Einheit: Anteil; Nenner: gültige Antworten je Modell (588, die acht 1764 bis 1785, die vier 595); Art: Befund; Vergleich: ungleich (Weg, Läufe: einer gegen drei bei den acht, andere Tage)]
+- A39. With all buyers of a round stating at once it reaches 94.19 % of the optimum (95 % interval 91.49 to 96.70) over the 73 of 80 round-runs with every answer valid; the eight 40.77 to 98.17 %, and the queue at list prices with true figures (96.24 %) lies inside the interval. [Einheit: Anteil; Nenner: 73 Runden-Läufe (die acht 219 bis 240); Art: Befund; Vergleich: ungleich (Weg, Läufe, Runden-Läufe mit lauter gültigen Antworten)]
+- A40. On the small rounds it stated its own orders in 195 of 221 in three runs; the large rounds are other rounds with more buyers, so the two shares do not show a change of the model. [Einheit: Anteil; Nenner: 221 und 588 gültige Antworten; Art: Grenze; Vergleich: ungleich (andere Runden, drei Läufe gegen einen)]
+- A41. On the large rounds the distance to the nearest of the eight (kimi-k2.5) is 12.59 points and no longer above the interval of gemma3-27b in two ways (4.50 to 22.07, small rounds); on the small rounds it is 26.66 points, above it; the reading that the way of calling does not account for all of the distance is supported on the small rounds only. [Einheit: Anteil; Nenner: gültige Antworten (588 und 1764, klein 221 und 216); Art: Grenze; Vergleich: ungleich (andere Runden, ein Lauf gegen drei, das Intervall eines Modells aus den kleinen Runden)]
+
+### Bericht des unabhängigen Lesers (20. Dezember, zu A37 bis A40 und den neuen Sätzen)
+
+Gelesen: der Diff von Entwurf und Abbildung, Abschnitte 6.2 und 6.3, Tabelle 4, die Unterschrift von Abbildung 1 und
+Abschnitt 8, gegen `tab4`, die Punkte von `abbildung1_neu.py` und den README-Abschnitt; Zahlenprobe ohne Fehlstelle.
+Neun Punkte; was daraus wurde:
+
+(1) Wichtigster Punkt: Die Lesart in 6.2 (der Weg erklärt den Abstand zu den acht nicht ganz) rechnete mit dem Abstand
+auf den kleinen Runden; auf den großen sind es 12.59 Punkte, innerhalb des Intervalls von gemma3-27b. Jetzt druckt
+`abstand_qwen4.py` beide Abstände, 6.2 sagt „On the small rounds“, 6.3 nennt die Einschränkung (A41). (2) Der Vergleich
+mit den kleinen Runden fehlte: jetzt A40 im Text. (3) Weg und Tag des Vergleichs mit den acht: jetzt „through the cloud
+API“ und „on another day“. (4) „lies inside that interval“ war mehrdeutig, Nenner fehlten: jetzt „inside the interval of
+Qwen4-35B-A3B“, „over all 80 rounds“, „219 to 240 round-runs“. (5) Tabelle 4: eigener Satz, „–: not asked“. (6) „One run
+on the large rounds for the five“ war falsch (vier): jetzt „the four models of the tools“; „Intervals still to be drawn“
+jetzt mit „except for the pivot columns (Figure 1)“. (7) „thirteen models“ in Zusammenfassung und Beitrag 3: nicht
+geändert (durch den neuen Text nicht falsch). (8) Unterschrift von Abbildung 1: jetzt „one run, the eight three“; die
+Beschriftung wurde hier gerendert und angesehen. (9) „the same 595 questions“ und der Stromausfall in Abschnitt 8
+ergänzt; ob der Seed nach dem Neustart derselbe war, ist ungeprüft.
+
+Zweites Lesen (derselbe Leser, 20. Dezember): 7 behoben, (7) und (9) teilweise. Neu: (N1) „holds on the small rounds
+only“ sagte mehr als gezeigt: jetzt „is supported on the small rounds only, and on the large rounds the counts do not
+separate it“, ebenso README-Aussage 5. (N2) 6.2 nannte nicht, woher das Intervall stammt: jetzt mit 12.59 und „no longer
+above that interval“. (N3) Abstand und Intervall sind verschiedene Größen: jetzt „the difference of one model on the
+small rounds“. (N4) A24 hier galt ohne Einschränkung: jetzt der Hinweis oben. (N5) Abschnitt 8 nennt jetzt, dass der
+Vergleich von gemma3-27b nur die kleinen Runden betrifft.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen und A41.
