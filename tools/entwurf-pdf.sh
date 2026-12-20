@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# PDF eines Entwurfs zum Gegenlesen (L#87: das PDF vom 20.12. trug im Seitenkopf noch „draft of 19 December … after two
+# independent readings“, aus einer Vorlage im Scratchpad mit fest eingetragenem Datum).
+#   tools/entwurf-pdf.sh <entwurf.md> <ziel.pdf> "<lesestand>"
+# Der Kopf (erste Zeile des PDF und Seitenkopf) kommt aus git und der Uhr: Datum von heute, Zweig und Commit, dazu der
+# Lesestand in Worten (etwa "Section 6.5 read twice by an independent reader"). Verweigert einen Entwurf mit nicht
+# committeten Änderungen, damit der Commit im Kopf stimmt. Titel aus dem Abschnitt "## Title", Text ab "## Abstract";
+# Bilder aus dem Ordner des Entwurfs. Braucht pandoc und node mit playwright.
+# Exit 0 mit dem PDF; 1, wenn ein Schritt scheitert; 2 bei falschem Aufruf.
+set -uo pipefail
+[ $# -eq 3 ] && [ -n "$3" ] || { echo "Aufruf: $0 <entwurf.md> <ziel.pdf> \"<lesestand>\"" >&2; exit 2; }
+hier=$(cd "$(dirname "$0")" && pwd); md=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); ziel=$2; lesestand=$3
+[ -f "$md" ] || { echo "entwurf-pdf: keine Datei: $1" >&2; exit 2; }
+cd "$(dirname "$md")" || exit 1
+git diff --quiet HEAD -- "$md" || { echo "entwurf-pdf: $1 hat nicht committete Änderungen; erst committen (der Kopf nennt den Commit)" >&2; exit 1; }
+sha=$(git rev-parse --short HEAD) && zweig=$(git symbolic-ref --short -q HEAD || echo detached) || exit 1
+titel=$(awk '/^## Title/{f=1;next} f&&NF{gsub(/^\*|\*$/,"");print;exit}' "$md")
+[ -n "$titel" ] || { echo "entwurf-pdf: kein Abschnitt '## Title' mit Titel" >&2; exit 1; }
+grep -q '^## Abstract' "$md" || { echo "entwurf-pdf: kein Abschnitt '## Abstract'" >&2; exit 1; }
+datum=$(LC_ALL=C date -u +"%-d %B %Y")
+kurz=${titel%%:*}
+kopf="$kurz: draft of $datum ($zweig $sha)"
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+cp -r "$(dirname "$md")"/*.svg "$(dirname "$md")"/*.png "$tmp"/ 2> /dev/null
+{ echo "# $titel"; echo; echo "*Draft of $datum ($zweig $sha). $lesestand. Open points are marked TODO.*"; echo
+  sed -n '/^## Abstract/,$p' "$md" | sed -E 's/^!\[[^]]*\]\(([^)]+)\)/![](\1)/'; } > "$tmp/paper.md"
+cp "$hier/entwurf-pdf.css" "$tmp/style.css"
+(cd "$tmp" && pandoc paper.md -s --css style.css --embed-resources --metadata title="$kurz" -o paper.html) || { echo "entwurf-pdf: pandoc gescheitert" >&2; exit 1; }
+node "$hier/entwurf-pdf.js" "$tmp/paper.html" "$tmp/out.pdf" "$kopf" || { echo "entwurf-pdf: Druck gescheitert" >&2; exit 1; }
+mkdir -p "$(dirname "$ziel")" && cp "$tmp/out.pdf" "$ziel" || exit 1
+echo "entwurf-pdf: $ziel ($kopf)"
