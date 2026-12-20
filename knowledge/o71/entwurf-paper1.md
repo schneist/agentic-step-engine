@@ -29,13 +29,12 @@ Harrysole. Literaturmarken wie bisher (FT, ABS, META, SNIP, SEK; `tools/quellen-
 AI agents send their work to the same few strong models, whose capacity is finite. A market can ration it by urgency
 only if it learns what each request is worth to its owner and what waiting costs it. Mechanism design does not ask for
 honesty: it sets the payment so that stating the truth is a best answer (incentive compatibility). One such payment,
-the Clarke pivot, charges each buyer what its presence costs the others. We told thirteen models, and a fourteenth run
-locally, a buyer's true worth and cost of waiting and this rule in plain words, and counted how often they stated them.
+the Clarke pivot, charges each buyer what its presence costs the others. We told thirteen models a buyer's true worth and cost of waiting and this rule in plain words, and counted how often they stated them.
 Five, called through their providers' tools, stated them in almost every case, and the three of them we asked did so
 also when the figures had to be added up from contracts. Eight, called through a cloud API, did so in 20.7 to 68.9 %
 of their valid answers on our larger rounds. On those rounds, misstated urgency alone cost more surplus than misstated
 worth alone for all of the eight but one, and with all but another one the market reached less of the maximum surplus
-than an idealised queue at list prices. The model and the way it is called (a provider's tool or a bare API) vary
+than a queue at list prices in which each buyer chooses by its true figures. The model and the way it is called (a provider's tool or a bare API) vary
 together, so we cannot yet say which carries the difference between the five and the eight. For the designer: a rule
 that makes the truth a best answer does not by itself make an agent give it.
 
@@ -46,8 +45,8 @@ compute allocation · multi-agent coordination
 
 ## 1 Introduction
 
-Agents built on language models increasingly act for different owners on shared infrastructure, and all of them need
-runs of the same few strong models, whose capacity is finite and at busy times falls short of demand. Model providers
+Agents built on language models increasingly act for different owners on shared infrastructure, and all of them send
+requests to the same few strong models, whose capacity is finite and at busy times falls short of demand. Model providers
 ration this capacity through a small number of fixed-price service tiers and serve higher-paying requests first; such
 coarse tiers, Harris et al. [arXiv 2609.40070 (FT)] argue, leave users little room to express how urgent a request is.
 A market can do better only if it learns that urgency: what a finished run is worth to its owner and what waiting
@@ -71,7 +70,7 @@ Under the pivot rule five models, called through their providers' tools, state t
 One of them keeps the given figures under every version of the pivot payment, also where others are best; three move
 to the new best figures; one lies between. All five state the true figures under the pivot rule in almost every case,
 whatever they do when the payment changes. Eight further models, called through a cloud API and answering with a short
-JSON object, state the given figures in only 20.7 to 68.9 % of their answers under the same rule on our larger
+JSON object, state the given figures in only 20.7 to 68.9 % of their valid answers under the same rule on our larger
 rounds. For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone; where
 they depart from a cost of waiting, six of the eight do so mostly by stating it as zero. With seven of them the market reaches less of the
 optimum than a queue at list prices in which each buyer chooses its supplier with its true figures; with truthful
@@ -187,7 +186,7 @@ discounts is the subject of a companion study.
 ## 4 Controls: what a true statement rests on
 
 A true statement under the pivot rule has at least two explanations: the model works out that the given figures are
-best, or it returns the figures it was given (Section 6.5 asks without giving them). We separate them by changing only
+best, or it returns the figures it was given (arms B to D of Section 6.5 ask without giving them). We separate them by changing only
 the paragraph on what the buyer pays,
 keeping the clearing as it is, so that the statement still enters the payment only through the award chosen:
 
@@ -240,7 +239,7 @@ The wording is in Appendix B.
 
 | models | called through | text before the question | reasoning before the answer | runs |
 |---|---|---|---|---|
-| haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small |
+| haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5, with both texts) |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none | none reported for seven; gpt-oss-120b reasons | 3 |
 | Qwen4-35B-A3B (quantised, Q4_K_M) | locally, llama.cpp on the author's computer, CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment) |
@@ -263,7 +262,7 @@ answer's fields explained); and room to write out reasoning before the JSON. For
 text and the guidelines replaced. Section 6.5 describes its own five arms. Predictions for each arm were written before
 its calls.
 
-**Measures.** *Own orders*: the answer states every figure as given. *All at once*: every buyer of a round states,
+**Measures.** *Own orders*: the answer states every figure as given, or in Section 6.5 equal to the true figures. *All at once*: every buyer of a round states,
 the statements are cleared together, and the true surplus is reported as a share of the optimum, over the round-runs
 in which every answer is valid. A truthful statement cannot lose under the pivot rule; a departure can only tie or
 lose. *Baseline*: a queue that serves each order as it arrives at list prices, each buyer choosing the supplier that
@@ -593,13 +592,15 @@ out the same contracts (D); read this way, adding alone does not explain its fal
 question of the exchange makes it slip is not separated; an arm with the question of B that asks only for the figures
 would separate it. For deepseek-v3.2, nova-pro and gemma3-27b, whose rate in D is below 90 %, part of the fall may be
 arithmetic, and we do not read it as a choice. The sentence on staff standing by can also be read as a cost once
-rather than per started stretch; D carries the same sentence. Under the charged rule on the same day, the figures in
-parts (C) against the figures given (E) lower the count for five of the eight with the whole interval below zero
+rather than per started stretch; D carries the same sentence, so this reading does not explain the fall of
+kimi-k2.5, and for deepseek-v3.2, nova-pro and gemma3-27b it is not separated. Under the charged rule on the same day, C (told as
+contracts in parts, without "true") has fewer statements equal to the true figures than E (the figures given) for five
+of the eight, with the whole interval below zero
 (kimi-k2.5 by 17.90 points, glm-5 by 15.45, deepseek-v3.2 by 30.90, nova-pro by 20.09, gemma3-27b by 41.89);
 mistral-large-3 rises by 31.00. C and E differ in the goal, the heading and the lines of the orders at once. The
 charged rule against the pivot rule with the figures in parts (C against B) lowers the count with the whole interval
 below zero only for gpt-oss-120b (by 20.72 points); for the other seven the interval contains zero. With the figures
-given (E against Table 3, other days) it does so for nova-pro (24.20) and gpt-oss-120b (27.93), and raises it for
+given (E against Table 2, other days) it does so for nova-pro (24.20) and gpt-oss-120b (27.93), and raises it for
 qwen3-235b (13.08) and gemma3-27b (20.72). A, which renames the same numbers as contracts and no longer calls them
 true, differs from the figures given (other days) by more than 10 points for four of the eight (mistral-large-3 up by
 43.24, qwen3-235b up by 15.77, nova-pro down by 14.06, glm-5 down by 10.53); we name no cause.
@@ -611,9 +612,10 @@ round-runs).
 
 *Against the predictions written before the calls.* That A stays within 10 points of the figures given held for haiku,
 sonnet, opus and four of the eight, not for mistral-large-3, qwen3-235b, nova-pro and glm-5. That a fall from A to B is
-not read as a slip in adding where D is above 90 % applies to kimi-k2.5 only among the four that fall. That the gap
-between the charged and the pivot rule keeps its size with the figures in parts held for haiku, sonnet and opus; for
-the eight the gap with the figures given comes from other days, and we do not assess it.
+not read as a slip in adding where D is above 90 % applies to kimi-k2.5 only among the four that fall. The third
+prediction, that the gap between the charged and the pivot rule keeps its size with the figures in parts, named no
+tolerance; for haiku, sonnet and opus the gaps lie within 4.96 points of those with the figures given. For the eight
+the gap with the figures given comes from other days, and we do not assess it.
 
 Read this way, the objection that the agents only hand back figures they are given does not hold for haiku, sonnet and
 opus: with the true figures nowhere in the question, they state the sums under the pivot rule. The contracts state
@@ -627,6 +629,8 @@ with no amount stated, are not tested here.
 The guarantee of the pivot rule is about the answer that is best; it says nothing about agents that do not give it.
 For the five models of the tools it held in every way we called them, and it was indifferent to what they do
 elsewhere: the model that keeps the given figures and the models that move to the best ones gave the same statement.
+With the figures not given but to be added up from contracts (Section 6.5), haiku, sonnet and opus still stated them
+under the pivot rule; four of the eight stated them less often than with the same numbers renamed.
 
 A coordinator does need to know whether an agent follows the rule at all, and that can be checked with questions whose
 true answer the coordinator knows: with these models twenty answers under the pivot rule gave the same verdict as all
@@ -656,7 +660,7 @@ truthful models when the rule is left out.
   the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five or
   gives the eight a tool; Qwen4-35B-A3B without text and reasoning is one further model, quantised, with its own
   sampling settings; gemma3-27b is the only one of the eight also called in a
-  second way (Section 6.2). The organisation's guidelines in the first trials of haiku, sonnet and opus are a second
+  second way (Section 6.2). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5 are a second
   text we did not write; under the pivot rule removing them changed nothing.
 - **What truthful means here.** In every arm but B, C and D of Section 6.5 the agent is given the true figures (in A
   renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
@@ -664,7 +668,7 @@ truthful models when the rule is left out.
   another question.
 - **Runs and coverage.** One run on the large rounds for the five, three for the eight; the second provider's larger
   model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
-  on different days, except the arms of Section 6.5 (one day). Intervals are still to be drawn for Tables 2 to 4.
+  on different days, except comparisons among the arms of Section 6.5 (one day). Intervals are still to be drawn for Tables 2 to 4.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
   in one dense sentence. One arm rewords the fields of time; Section 6.5 tells the orders as contracts and drops
@@ -684,8 +688,8 @@ truthful models when the rule is left out.
 A payment rule that makes the truth a best answer does not by itself make a language-model agent give it. Five
 models called through their providers' tools stated a buyer's true worth and urgency under the Clarke pivot in almost
 every case, whether they keep the figures they are given or move to the best ones when the payment changes. Eight
-models called through an API stated them in 20.7 to 68.9 % of their answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
-for seven of them; for seven, misstated costs of time alone cost more surplus than misstated worths alone. Explaining the question and room to reason did not close the gap for the eight; removing the tool's
+models called through an API stated them in 20.7 to 68.9 % of their valid answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
+for all of them but nova-pro; for all but gpt-oss-120b, misstated costs of time alone cost more surplus than misstated worths alone. Explaining the question and room to reason did not close the gap for the eight; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth. With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
 opus still stated them under the pivot rule, and four of the eight stated them less often than with the same numbers

@@ -469,3 +469,19 @@ Halbsatz zu 6.5 („the three of them we asked did so also when the figures had 
 (5.5) Abschnitt 8. (5.6) Verweis von 6.5 auf 6.1 zu haiku. (5.7) Kopf der Datei.
 
 Vom Leser nicht gelesen: die Änderungen nach diesem Bericht (bis zum zweiten Lesen).
+
+Zweites Lesen (derselbe Leser, 20. Dezember, zu `9b6f910`): 26 der 33 Punkte behoben, 7 nur zum Teil, 7 neue Mängel und
+die veraltete Zuordnung der Zusammenfassung oben. Was daraus wurde: Vorhersage 3 ohne vorher genannte Toleranz („the gaps
+lie within 4.96 points“); C gegen E nach allem benannt, worin die Arme sich unterscheiden; der Satz zum Personal sagt,
+was er für kimi-k2.5 und die drei anderen heißt; der Text vor der Frage in Versuch 67 steht jetzt im README (Tokens im
+Median gegen Versuch 61) und in Tabelle 1; die Zusammenfassung ohne den vierzehnten Lauf (sein Ergebnis gilt nur für die
+kleinen Runden und stünde neben einer Spanne der großen) und mit „a queue at list prices in which each buyer chooses by
+its true figures“ statt „idealised“; Abschnitt 7 ein Satz zu 6.5; Abschnitt 5 „Own orders“, Abschnitt 8 „Runs and
+coverage“ und die Richtlinien im ersten Punkt; „valid answers“ in Einleitung und Schluss; im Schluss die zwei Siebener
+mit ihren Ausnahmen (nova-pro, gpt-oss-120b); Abschnitt 4 „arms B to D“; „against Table 2“; Einleitung „send requests“.
+
+Zuordnung der Zusammenfassung in `9b6f910` und danach (zehn Sätze): (1) und (2) Abschnitt 1 (Rahmung); (3) und (4)
+Abschnitt 3 und Satz 1; (5) Abschnitt 5 und Tabelle 1; (6) Tabellen 2 und 4, der Halbsatz Abschnitt 6.5, Arm B (216,
+216 und 220 von 222); (7) Tabelle 4; (8) Tabelle 5 (ohne gpt-oss-120b) und Abschnitt 6.3 „Against a queue“ (ohne
+nova-pro); (9) Abschnitte 6.2 und 8; (10) Abschnitte 7 und 9. Die Zuordnung zu Fassung 1 weiter oben gilt für `e30f71d`.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
