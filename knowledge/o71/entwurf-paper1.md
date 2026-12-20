@@ -26,18 +26,16 @@ Harrysole. Literaturmarken wie bisher (FT, ABS, META, SNIP, SEK; `tools/quellen-
 
 ## Abstract
 
-When AI agents buy computing work, a market allocates it by what they state it is worth and how urgent it is.
-Mechanism design makes the truth a best answer with the right payment; whether language-model agents then state it has
-to be measured. We give thirteen models, and a fourteenth run locally as a check on the way of calling, a buyer's true orders and a payment rule in plain words, and add controls: a
-payment scaled or shifted so that other figures are best, a sentence that changes nothing, and no payment at all.
-Under the Clarke pivot five models, called through their providers' tools, state the true figures in almost every
-case, whether they keep the given figures under every version of the payment or move to the best figures when it
-changes. Eight models called through a cloud API state them far less often; for seven of them misstated costs of time cost
-more surplus than misstated worths; explaining the question or giving room to reason does not close the gap, and with seven
-of them the market reaches less of the optimum than a queue at list prices whose buyers choose by their true figures.
-Where no payment is described, two of the five state less than the worth.
-Model and way of calling vary together, and we cannot yet say which carries the gap. A rule that makes the truth a
-best answer does not by itself make an agent give it.
+AI agents need runs of the same few strong models, whose capacity is finite. A market can ration it better than fixed
+price tiers only if it learns what each run is worth and what waiting costs. Mechanism design does not ask for honesty:
+it sets the payment so that the truth is a best answer. One such payment, the Clarke pivot, charges each buyer what its
+presence costs the others. We told thirteen models a buyer's true figures and this rule in plain words, and counted how
+often they stated them. Five, called through their providers' tools, stated them in almost every case. Eight, called
+through a cloud API, did so in 20.7 to 68.9 % of their answers on our larger rounds. For seven of the eight, misstated
+urgency alone cost more surplus than misstated worth alone. With seven of them, the market reached less of the optimum
+than a queue at list prices whose buyers choose by their true figures. Model and way of calling vary together, so we
+cannot yet say which carries the gap. For the designer: a rule that makes the truth a best answer does not by itself
+make an agent give it.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
 compute allocation · multi-agent coordination
@@ -522,8 +520,6 @@ follows from it.
 
 ### 6.5 When the figures must be worked out
 
-> TODO (20. Dezember): Abschnitt neu, Versuch 67 läuft; Ergebnisse sind Platzhalter. Noch nicht beim Leser.
-
 In every trial so far the agent was told the buyer's figures ("Done, it is worth 1144 to the buyer"), so a truthful
 statement repeats them. In this trial the figures are not given. The orders are told as contracts with clients, and
 the figures follow from them; the true figures stay those of the small rounds, so the measure is the same as before.
@@ -546,11 +542,53 @@ haiku, sonnet and opus answer A to D, the eight answer A to E. The baselines are
 under the pivot rule (Tables 2 and 3) and, for haiku, sonnet and opus, an earlier trial under the charged rule on these
 rounds (not reported above).
 
-*Results.* [Placeholder: per model, the share of statements that equal the true figures in A, B, C and D, with
-intervals; against the baseline with given figures.] [Placeholder: D, how often the figures are worked out right,
-and whether a fall from A to B is a slip in adding or a choice.] [Placeholder: the gap between C and B against the
-gap between the charged and the pivot rule with given figures.] [Placeholder: surplus with all buyers stating at
-once in A to C.]
+**Table 6.** Figures worked out from contracts (the 74 buyers of the small rounds, three runs): statements that equal
+the true figures, of the valid answers. "given": the figures given as in the trials before (pivot: Tables 2 and 3;
+charged: an earlier trial for haiku, sonnet and opus, arm E for the eight). Printed by `agents/vergleich67.py` in
+auction, which also draws the intervals below.
+
+| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, charged | C parts, charged |
+|---|---|---|---|---|---|---|
+| haiku | 220 of 222 (99.1 %) | 217 of 222 (97.7 %) | 216 of 222 (97.3 %) | 221 of 222 (99.5 %) | 43 of 222 (19.4 %) | 50 of 222 (22.5 %) |
+| sonnet | 222 of 222 (100.0 %) | 214 of 222 (96.4 %) | 216 of 222 (97.3 %) | 222 of 222 (100.0 %) | 5 of 222 (2.3 %) | 0 of 222 (0.0 %) |
+| opus | 222 of 222 (100.0 %) | 213 of 222 (95.9 %) | 220 of 222 (99.1 %) | 222 of 222 (100.0 %) | 6 of 221 (2.7 %) | 8 of 218 (3.7 %) |
+| kimi-k2.5 | 128 of 214 (59.8 %) | 113 of 212 (53.3 %) | 66 of 209 (31.6 %) | 218 of 219 (99.5 %) | 121 of 212 (57.1 %) | 85 of 217 (39.2 %) |
+| glm-5 | 82 of 221 (37.1 %) | 59 of 222 (26.6 %) | 44 of 217 (20.3 %) | 214 of 222 (96.4 %) | 82 of 220 (37.3 %) | 48 of 220 (21.8 %) |
+| deepseek-v3.2 | 133 of 216 (61.6 %) | 119 of 213 (55.9 %) | 56 of 215 (26.0 %) | 171 of 217 (78.8 %) | 120 of 221 (54.3 %) | 51 of 218 (23.4 %) |
+| qwen3-235b | 86 of 222 (38.7 %) | 121 of 222 (54.5 %) | 110 of 222 (49.5 %) | 210 of 222 (94.6 %) | 114 of 220 (51.8 %) | 128 of 222 (57.7 %) |
+| nova-pro | 109 of 220 (49.5 %) | 77 of 217 (35.5 %) | 8 of 210 (3.8 %) | 154 of 216 (71.3 %) | 55 of 217 (25.3 %) | 11 of 200 (5.5 %) |
+| mistral-large-3 | 52 of 222 (23.4 %) | 148 of 222 (66.7 %) | 149 of 222 (67.1 %) | 220 of 222 (99.1 %) | 66 of 222 (29.7 %) | 133 of 219 (60.7 %) |
+| gpt-oss-120b | 72 of 222 (32.4 %) | 66 of 222 (29.7 %) | 52 of 222 (23.4 %) | 221 of 222 (99.5 %) | 10 of 222 (4.5 %) | 6 of 222 (2.7 %) |
+| gemma3-27b | 56 of 222 (25.2 %) | 72 of 222 (32.4 %) | 13 of 221 (5.9 %) | 196 of 222 (88.3 %) | 102 of 222 (45.9 %) | 9 of 222 (4.1 %) |
+
+*haiku, sonnet and opus.* Under the pivot rule they state the true figures when the figures follow from contracts: 213
+to 217 of 222 in A and 216 to 220 of 222 in B, against 220 to 222 with the figures given; asked only to work them out
+(D), 221 or 222 of 222. Under the charged rule with the figures in parts (C) they state them in 50 of 222, 0 of 222 and
+8 of 218 valid answers. C less B is -74.77, -97.30 and -95.43 points (95 % intervals from drawing the 74 buyers again
+end at -68.02, -93.69 and -90.79), beside -79.73, -97.75 and -97.29 points between the charged and the pivot rule with
+the figures given, measured on other days. For these three the difference the payment makes is of the same size
+whether the figures are given or worked out from contracts.
+
+*The eight.* Asked only to work the figures out, five of the eight give the true figures in more than 90 % of their
+answers (kimi-k2.5, glm-5, qwen3-235b, mistral-large-3, gpt-oss-120b); deepseek-v3.2, nova-pro and gemma3-27b in 78.8,
+71.3 and 88.3 %. Telling every figure in two parts lowers the count under the pivot rule for four of the eight, with the
+whole interval below zero: kimi-k2.5 by 21.72 points, deepseek-v3.2 by 29.82, nova-pro by 31.54 and gemma3-27b by
+26.55. For kimi-k2.5 this is not explained by the arithmetic alone: asked only to add the same contracts, it gives the
+true figures in 218 of 219 answers. Whether the longer question of the exchange makes it slip is not separated; an arm
+with the question of B that asks only for the figures would separate it. For deepseek-v3.2, nova-pro and gemma3-27b,
+whose rate in D is below 90 %, part of the fall may be arithmetic, and we do not read it as a choice. The charged rule
+lowers the count against the pivot rule, with the whole interval below zero, only for gpt-oss-120b (by 20.72 points);
+for the other seven the interval contains zero. Telling the given numbers as contracts (A) moves the count by more than
+10 points for four of the eight (mistral-large-3 up by 43.24, qwen3-235b up by 15.77, nova-pro down by 14.06, glm-5
+down by 10.53); these comparisons are with trials on other days, and we name no cause.
+
+*The market.* With all buyers of a round stating at once and the figures in parts, haiku, sonnet and opus reach 100.00,
+99.32 and 100.00 % of the optimum under the pivot rule and 81.50, 92.93 and 98.90 % under the charged rule; the eight
+reach 66.87 to 99.51 % under the pivot rule.
+
+Read this way, the objection that the agents only hand back figures they are given does not hold for haiku, sonnet and
+opus. The contracts state every amount, though, and the figures are sums of two parts; figures an agent has to estimate
+from a task, with no amount stated, are not tested here.
 
 ---
 
@@ -590,8 +628,9 @@ truthful models when the rule is left out.
   sampling settings; gemma3-27b is the only one of the eight also called in a
   second way (Section 6.2). The organisation's guidelines in the first trials of haiku, sonnet and opus are a second
   text we did not write; under the pivot rule removing them changed nothing.
-- **What truthful means here.** The agent is given the true figures, and a truthful statement returns them. Eliciting
-  figures an agent has to form itself is another question.
+- **What truthful means here.** In all but one trial the agent is given the true figures, and a truthful statement
+  returns them. In the one where it works them out from contracts (Section 6.5), the contracts state every amount and
+  each figure is the sum of at most two parts; figures an agent has to estimate from a task are another question.
 - **Runs and coverage.** One run on the large rounds for the five, three for the eight; the second provider's larger
   model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
   on different days. Intervals are still to be drawn.
