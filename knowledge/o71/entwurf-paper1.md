@@ -239,7 +239,7 @@ The wording is in Appendix B.
 
 | models | called through | text before the question | reasoning before the answer | runs |
 |---|---|---|---|---|
-| haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5, with both texts) |
+| haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5, with both texts; B and C there once more in the other account, without the guidelines, with the tool's text, 1 run) |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none | none reported for seven; gpt-oss-120b reasons | 3 |
 | Qwen4-35B-A3B (quantised, Q4_K_M) | locally, llama.cpp on the author's computer, CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment) |
@@ -248,8 +248,10 @@ The wording is in Appendix B.
 
 The stored answers of the first provider name the models without a date; which snapshot served a call is not
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
-not ours; they include a rule against helping to create misleading content. The arm without them ran in another
-account of the same provider, on another day and with a later version of the tool. The eight were called with up to 8000 output tokens at the platform's flex tier.
+not ours; they include a rule against helping to create misleading content. The arm without both texts ran in another
+account of the same provider, on another day and with the tool at version 2.1.352 (the version in the organisation's
+account is not recorded for every trial); B and C of Section 6.5 ran a second
+time there, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way [**TODO**: name them where the tools report them], except for
 Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run;
 and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
@@ -582,6 +584,17 @@ with the figures in parts (C) they state them in 50 of 222, 0 of 222 and 8 of 21
 -97.29 points (the earlier trials of 7 and 16 December), within 4.96 points of the gaps with parts; no interval of
 this difference is drawn. haiku, which keeps the given figures under every version of the pivot payment (Section 6.1),
 departs under the charged rule here as it did with the figures given (43 of 222).
+B and C were asked once more, one run, in the other account of the same provider (the one of the arm without both
+texts), without the organisation's guidelines but with the tool's own text. Under the pivot rule haiku, sonnet and opus
+state the true figures there in 73, 72 and 74 of 74 answers, against 70, 71 and 74 of 74 in run 1 of the three runs
+in the organisation's account (that run alone is not shown above); every interval of the difference holds zero. Under
+the charged rule they do so in 14 and 1 of 74 and 4 of 71 (opus: the buyers valid in both accounts), against 16, 0
+and 2 in that run. C less B is -79.73, -95.95 and -94.59 points in the other account and -72.97, -95.95 and -97.18 in
+that run (opus: 74 buyers in the other account, 71 in that run), every interval below zero in both accounts (counts
+and token medians from `agents/round67/vergleich67h.py`). The two ways differ in more than the guidelines: the median input of a call is
+longer in the organisation's account for haiku (by 475.0 tokens under the pivot rule) and opus (by 319.5) but shorter
+for sonnet (by 49.0), under the charged rule within 1 token of these, and a text added in front cannot make it
+shorter. With one run, a change by the way cannot be told from the spread between runs.
 
 *The eight.* Asked only to work the figures out (D), five of the eight give the true figures in more than 90 % of their
 valid answers (kimi-k2.5, glm-5, qwen3-235b, mistral-large-3, gpt-oss-120b); deepseek-v3.2, nova-pro and gemma3-27b in
@@ -661,7 +674,10 @@ truthful models when the rule is left out.
   gives the eight a tool; Qwen4-35B-A3B without text and reasoning is one further model, quantised, with its own
   sampling settings; gemma3-27b is the only one of the eight also called in a
   second way (Section 6.2). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5 are a second
-  text we did not write; under the pivot rule removing them changed nothing.
+  text we did not write; under the pivot rule, without them and without the tool's text, the three kept the given
+  figures in 222 of 222 answers each (220, 222 and 222 with both). B and C of Section 6.5, asked once in the other
+  account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
+  account; that way differs in more than the guidelines, and it is one run.
 - **What truthful means here.** In every arm but B, C and D of Section 6.5 the agent is given the true figures (in A
   renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are

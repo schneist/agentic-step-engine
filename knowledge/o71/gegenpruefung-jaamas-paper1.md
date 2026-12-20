@@ -485,3 +485,42 @@ Abschnitt 3 und Satz 1; (5) Abschnitt 5 und Tabelle 1; (6) Tabellen 2 und 4, der
 216 und 220 von 222); (7) Tabelle 4; (8) Tabelle 5 (ohne gpt-oss-120b) und Abschnitt 6.3 „Against a queue“ (ohne
 nova-pro); (9) Abschnitte 6.2 und 8; (10) Abschnitte 7 und 9. Die Zuordnung zu Fassung 1 weiter oben gilt für `e30f71d`.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
+
+## Versuch 67 B und C im anderen Konto (20. Dezember)
+
+Nutzer 20.12.: „Ja, schreib den Nachtrag für Harrysole“ und „Ja bitte“ (eintragen). Ergebnis von Harrysole (ase
+`CLAUDE_O71_20261218.md`, Antwort zu Nachtrag 2, `9021c98`; auction `c26bae5`), hier nachgezählt; Zahlen aus
+`agents/round67/vergleich67h.py` (auction `5269508`, README-Abschnitt „Trial 67 B and C on Harrysole“, vorlage-probe 0
+Mängel). Entwurf: Abschnitt 6.5 ein Absatz nach „haiku, sonnet and opus“, Tabelle 1 eine Zelle, die Notiz unter
+Tabelle 1, Abschnitt 8 ein Satz und der alte Halbsatz „removing them changed nothing“. Zusammenfassung und Einleitung
+unverändert.
+
+- A33. In the other account, without the organisation's guidelines and with the tool's own text, haiku, sonnet and opus state the true figures under the pivot rule with the figures in parts (B) in 73, 72 and 74 of 74 answers, against 70, 71 and 74 of 74 in run 1 of the organisation's account; every interval of the difference holds zero. [Einheit: Antworten; Nenner: 74 Käufer je Modell; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI und Richtlinien der Organisation; dieselben 74 Fragen)]
+- A34. Under the charged rule (C) they do so there in 14 and 1 of 74 and 4 of 71, against 16, 0 and 2 in that run; C less B is -79.73, -95.95 and -94.59 points there and -72.97, -95.95 and -97.18 in that run, every interval below zero in both accounts. [Einheit: Antworten (Zählung) und Anteil (C weniger B in Prozentpunkten); Nenner: 74 Käufer je Modell, opus 71 in beiden Konten bei der Zählung unter C und 71 in der Cloud bei C weniger B; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI und Richtlinien der Organisation; dieselben 74 Fragen)]
+- A35. The two ways differ in more than the guidelines: the median input of a call is longer in the organisation's account for haiku (475.0 tokens under the pivot rule) and opus (319.5) but shorter for sonnet (49.0), under the charged rule within 1 token of these. [Einheit: Aufrufe (Median der Eingabe-Tokens); Nenner: 74 Aufrufe je Modell und Regel; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI und Richtlinien der Organisation)]
+- A36. Under the pivot rule with the figures given, without the guidelines and without the tool's text, the three keep the given figures in 222 of 222 answers each, against 220, 222 and 222 with both. [Einheit: Antworten; Nenner: 222 je Modell; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI, Text der CLI und Richtlinien der Organisation; dieselben Fragen, andere Tage)]
+
+### Bericht des unabhängigen Lesers (20. Dezember, zu A33 bis A35 und den neuen Sätzen)
+
+Gelesen: der ganze Diff (Zelle und Notiz in Tabelle 1, Absatz in 6.5, Satz in Abschnitt 8), 6.5 von Tabelle 6 bis „The
+eight“, der Absatz „The tool's text“, gegen die Ausgabe von `vergleich67h.py` und die README-Abschnitte zu Versuch 67.
+Ein Sachfehler und elf Punkte zur Wortwahl und zum Vergleich; was daraus wurde:
+
+(1) Die Token-Mediane druckte kein Skript: jetzt druckt sie `vergleich67h.py` (auction `5269508`). (2) „4 of 74“ für opus
+war falsch: jetzt „4 of 71“. (3) „the first run above“ verwies auf Zahlen, die oben nicht stehen (dort drei Läufe): jetzt
+„run 1 of the three runs … (that run alone is not shown above)“. (4) Nenner von C weniger B für opus fehlten: jetzt 74
+und 71. (5) opus unter pivot gleich in allen 74: nicht ergänzt (kein Fehler, nur möglich). (6) Die Regel stand nur beim ersten
+Token-Wert: jetzt „under the charged rule within 1 token of these“. (7) „first account“, „second account“ nicht
+eingeführt: jetzt „the organisation's account“ und „the other account … (the one of the arm without both texts)“. (8) Der
+Skriptpfad stand hinter „version of the tool“: jetzt bei den Zahlen. (9) „on both sides“: jetzt „in both accounts“. (10)
+Der Schlusssatz war schwer lesbar: jetzt „With one run, a change by the way cannot be told from the spread between runs.“
+(11) Die Notiz unter Tabelle 1 kannte nur einen Arm ohne Richtlinien: jetzt beide. (12) Abschnitt 8 „there too“: jetzt „as
+in the organisation's account“. „a later version of the tool“ für diesen Lauf gestrichen: die Fassung im Konto der
+Organisation am Tag der Cloud-Serie ist nicht festgehalten.
+
+Zweites Lesen (derselbe Leser, 20. Dezember): 10 behoben, (1) und (5) teilweise ((1) war noch nicht committet; jetzt in
+`5269508`). Neu: (A) „later version“ auch für den Arm ohne beide Texte unbelegt: jetzt „with the tool at version 2.1.352
+(the version in the organisation's account is not recorded for every trial)“. (B) Die Klammer mit dem Skript stand vor
+dem Token-Satz: jetzt „counts and token medians from …“. (C) Der alte Halbsatz in Abschnitt 8 „removing them changed
+nothing“ sagte mehr als gezählt: jetzt die Zählungen (A36). Außerdem die Nenner für opus in 6.5 ausgeschrieben.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen und A36.
