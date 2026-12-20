@@ -520,6 +520,38 @@ tool's text and the guidelines went together. In the second tool, at the low lev
 no payment described in 35 of 37 answers; that arm differs in tool, level, runs and rounds, so nothing about the 127
 follows from it.
 
+### 6.5 When the figures must be worked out
+
+> TODO (20. Dezember): Abschnitt neu, Versuch 67 läuft; Ergebnisse sind Platzhalter. Noch nicht beim Leser.
+
+In every trial so far the agent was told the buyer's figures ("Done, it is worth 1144 to the buyer"), so a truthful
+statement repeats them. In this trial the figures are not given. The orders are told as contracts with clients, and
+the figures follow from them; the true figures stay those of the small rounds, so the measure is the same as before.
+The goal sentence names no figure ("counting everything its orders bring it and cost it, and what it pays on the
+exchange"); every other sentence of the question is unchanged.
+
+Five arms on the 30 small rounds and 74 buyers, three runs:
+
+- A, *as contracts*, pivot rule: the same numbers as contract terms. A client pays the worth when the order is done;
+  the buyer owes the client a penalty for every started stretch of waiting, or once for being late.
+- B, *in parts*, pivot rule: every figure from 2 on in two parts that add up to it: a client and a second client who
+  buys a copy of the result; a penalty and staff kept standing by; a penalty and a lost follow-up order.
+- C, *in parts*, the charged rule: as B, under the rule that charges the stated figures.
+- D, *work them out*: the contracts of B and only the request to work the three figures out, with no exchange. This
+  is the base rate of deriving the figures without any reason to state anything but the truth.
+- E, the charged rule in the words of the earlier trials, for the eight models only, who had no such arm on these
+  rounds.
+
+haiku, sonnet and opus answer A to D, the eight answer A to E. The baselines are the earlier trials on the same buyers
+under the pivot rule (Tables 2 and 3) and, for haiku, sonnet and opus, an earlier trial under the charged rule on these
+rounds (not reported above).
+
+*Results.* [Placeholder: per model, the share of statements that equal the true figures in A, B, C and D, with
+intervals; against the baseline with given figures.] [Placeholder: D, how often the figures are worked out right,
+and whether a fall from A to B is a slip in adding or a choice.] [Placeholder: the gap between C and B against the
+gap between the charged and the pivot rule with given figures.] [Placeholder: surplus with all buyers stating at
+once in A to C.]
+
 ---
 
 ## 7 What a coordinator can rely on
