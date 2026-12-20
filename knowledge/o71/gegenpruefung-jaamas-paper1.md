@@ -411,3 +411,77 @@ Zweites Lesen (derselbe Leser, 20. Dezember): alle neun behoben, 26.66 aus den Z
 22.07)“. (2) A24 beginnt jetzt mit „Read this way“. (3) „three probes follow“ ließ sich verschieden zählen: jetzt „three
 further paragraphs report probes“. (4) Der Schluss von 6.2 nennt jetzt die lokale Zählung („but still in only 86 of 222“).
 Vom Leser nicht gelesen: diese vier Änderungen selbst.
+
+## Versuch 67 und neue Zusammenfassung (20. Dezember)
+
+Nutzer 20.12.: „Ja machen wir Stufe 1“ (Versuch 67), „Ja, Fassung 1 nehmen und 6.5 eintragen“. Zahlen aus
+`agents/vergleich67.py` (auction `d289646`, README-Abschnitt „Trial 67: the buyer's figures from contracts, eleven
+models, three runs“, vorlage-probe 0 Mängel). Entwurf: Abschnitt 6.5 mit Tabelle 6 und den Ergebnissen, Abschnitt 8
+der Punkt „What truthful means here“, die Zusammenfassung neu (Fassung 1 eines Fable-Agenten, Diagnose: „unverständlich
+und langweilig“). Die Zusammenfassung nennt Versuch 67 nicht; jeder ihrer Sätze trägt sich auf den Entwurf: (1) und (2)
+Abschnitt 1, erster Absatz (Rahmung, kein Befund); (3) Abschnitte 1 und 3; (4) Abschnitt 3 und Satz 1; (5) Abschnitt 5
+und Tabelle 1; (6) Tabellen 2 und 4; (7) Tabelle 4, „20.7 to 68.9 %“ wie in Abschnitt 1 und 9; (8) Tabelle 5 und
+Abschnitt 6.3 (ohne gpt-oss-120b); (9) Abschnitt 6.3 „Against a queue“ (ohne nova-pro; eine andere Sieben als in (8));
+(10) Abschnitte 6.2 und 8; (11) Abschnitte 7 und 9. Weggefallen gegenüber der alten Fassung: der lokale vierzehnte Lauf,
+die Kontrollen, „explaining … room to reason“ und der Fall ohne Zahlung.
+
+- A25. haiku, sonnet and opus state the true figures under the pivot rule when the figures follow from contracts: 213 to 217 of 222 in A, 216 to 220 of 222 in B, against 220 to 222 with the figures given; in D 221 or 222 of 222. [Einheit: Antworten; Nenner: 222 je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer und drei Läufe; die Grundlinie, Versuch 61, an einem anderen Tag)]
+- A26. Under the charged rule with the figures in parts they state them in 50 of 222, 0 of 222 and 8 of 218 valid answers; C less B is -74.77, -97.30 and -95.43 points, beside -79.73, -97.75 and -97.29 between the charged and the pivot rule with the figures given. [Einheit: Antworten; Nenner: 222 je Modell (opus 218 gültige in C); Art: Befund; Vergleich: ungleich (C gegen B gleich: dieselben Käufer, Läufe und derselbe Tag; die Lücke mit vorgegebenen Zahlen aus den Versuchen 35 und 61 an anderen Tagen, deshalb nur danebengestellt)]
+- A27. Asked only to work the figures out, five of the eight give the true figures in more than 90 % of their valid answers, deepseek-v3.2, nova-pro and gemma3-27b in 78.8, 71.3 and 88.3 %; telling every figure in two parts lowers the count under the pivot rule with the whole interval below zero for kimi-k2.5 (21.72 points), deepseek-v3.2 (29.82), nova-pro (31.54) and gemma3-27b (26.55), and for the other four the interval reaches zero. [Einheit: Antworten; Nenner: 216 bis 222 gültige je Modell in D, 74 Käufer (nova-pro 73) in A und B; Art: Befund; Vergleich: gleich (dieselben Käufer, Läufe und derselbe Tag; A und B unterscheiden sich nur darin, dass jede Zahl in zwei Teilen steht)]
+- A28. For kimi-k2.5 the fall from A to B is not explained by the arithmetic alone: asked only to add the same contracts, it gives the true figures in 218 of 219 answers. Andere Lesart: kimi-k2.5 adds right when the question asks only for that, and slips when the same sums stand inside the longer question of the exchange. Probe: nicht getrennt; es fehlt ein Arm mit der Frage von B, der nur nach den Zahlen fragt. Im Text: „not explained by the arithmetic alone“. [Einheit: Antworten; Nenner: 219 gültige in D, 74 Käufer in A und B; Art: Lesart; Vergleich: ungleich (D und B unterscheiden sich in der ganzen Frage, deshalb Lesart)]
+- A29. With the figures in parts (C against B, same day) the charged rule lowers the count of the eight against the pivot rule with the whole interval below zero only for gpt-oss-120b (20.72 points); A, which renames the same numbers as contracts and no longer calls them true, differs from the figures given by more than 10 points for mistral-large-3 (up 43.24), qwen3-235b (up 15.77), nova-pro (down 14.06) and glm-5 (down 10.53). [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72 in C gegen B), drei Läufe; Art: Befund; Vergleich: ungleich (C gegen B gleich, derselbe Tag; A gegen die Grundlinie an verschiedenen Tagen, deshalb ohne Ursache)]
+- A30. With all buyers stating at once and the figures in parts, haiku, sonnet and opus reach 100.00, 99.32 and 100.00 % of the optimum under the pivot rule and 81.50, 92.93 and 98.90 % under the charged rule; the eight 66.87 to 99.51 % under the pivot rule. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Modell (opus in C 86, die acht in B 77 bis 90); Art: Befund; Vergleich: gleich (dieselben Runden und Läufe)]
+- A31. Read this way, the objection that the agents only hand back figures they are given does not hold for haiku, sonnet and opus: with the true figures nowhere in the question (B), they state the sums under the pivot rule in 216, 216 and 220 of 222. Andere Lesart: the contracts are an easy translation (every amount stated, at most two parts to add), and figures an agent has to estimate from a task would show something else. Probe: nicht getrennt; es fehlt ein Arm mit Aufgaben, in denen kein Betrag genannt ist. Im Text: „Read this way“. [Einheit: Antworten; Nenner: 222 je Modell und Arm; Art: Lesart; Vergleich: ungleich (Verträge mit genannten Beträgen gegen vorgegebene Zahlen, nur eine Art von Vertrag; deshalb Lesart)]
+- A32. Under the charged rule on the same day, the figures in parts (C) against the figures given (E) lower the count with the whole interval below zero for five of the eight (kimi-k2.5 17.90, glm-5 15.45, deepseek-v3.2 30.90, nova-pro 20.09, gemma3-27b 41.89 points); mistral-large-3 rises by 31.00; for qwen3-235b and gpt-oss-120b the interval contains zero. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72), drei Läufe; Art: Befund; Vergleich: ungleich (derselbe Tag und dieselben Käufer, aber C und E unterscheiden sich in Ziel, Überschrift und den Zeilen der Aufträge zugleich; deshalb nach diesen Unterschieden benannt, ohne Ursache)]
+
+### Bericht des unabhängigen Lesers (20. Dezember, zu `e30f71d`: Zusammenfassung, 6.5, Tabelle 6, Abschnitt 8)
+
+Gelesen: der ganze Entwurf ohne Abschnitt 2, Erklärungen und Anhänge, gegen `vergleich67.py`, die beiden README-Abschnitte
+zu Versuch 67, `melden.py` und erzeugte Fragen. Alle Zahlen stimmen oder sind richtig gerechnet. 33 Punkte; was daraus
+wurde:
+
+Zahlen: (1.1) Differenzen sind nach Käufern gepaart (nova-pro 31.54 statt 31.67 aus der Tabelle): steht jetzt in der
+Unterschrift von Tabelle 6. (1.2) Nenner beim Marktergebnis ergänzt. (1.3) Abschnitte 5 und 8: Intervalle fehlen nur
+noch für Tabellen 2 bis 4. (1.4) README Aussage 7: Versuch 62 lief am 16.12., berichtigt.
+
+Mehr gesagt als gezählt: (2.1) „of the same size“ ersetzt durch „within 4.96 points … no interval of this difference is
+drawn“. (2.2) der Satz zur zahlenden Regel gilt jetzt nur für C gegen B; E gegen Tabelle 3 daneben, als andere Tage.
+(2.3) A heißt nach allem, worin es sich unterscheidet („renames … no longer calls them true“), auch in A29 und README
+Aussage 7. (2.4) kimi-k2.5 als Lesart („read this way, adding alone does not explain“), D als „work out“. (2.5) Die
+Lesart stützt sich auf B (die wahren Zahlen stehen nirgends in der Frage), auch in A31. (2.6) sonnet und opus fallen in
+A wenig, aber mit Intervall ohne null: ergänzt. (2.7) Ein Absatz zu den drei Vorhersagen. (2.8) Der Satz zum Personal
+kann als einmalige Kosten gelesen werden: ein Satz, ohne Zählung je Feld. (2.9) „valid answers“ in 6.5 und in der
+Zusammenfassung. (2.10) C gegen E (derselbe Tag) jetzt gerechnet (`vergleich67.py`, README Aussage 10, A32) und in 6.5.
+
+Fragen: (3.1) Was sich ändert (Ziel, Überschrift, Aufträge; in C die Regel; D eigene Frage). (3.2) D fragt nach dem
+Wert und, wo es einen gibt, den Kosten des Wartens oder der Verspätung. (3.3) Teile ganzzahlig, der zweite ein Fünftel
+bis die Hälfte; A ohne etwas zu rechnen. (3.4) haiku, sonnet, opus mit dem Text des Werkzeugs und den Richtlinien,
+Grundlinie die Zeile „with the tool's text“ von Tabelle 2. (3.5) Tage in der Unterschrift von Tabelle 6.
+
+Zusammenfassung: (4.1) „and a fourteenth run locally“. (4.2) die zwei Siebener als „all of the eight but one“ und
+„all but another one“, auf den großen Runden. (4.3) „better than fixed price tiers“ gestrichen; „ration it by urgency
+only if“. (4.4) „an idealised queue“. (4.5) „requests“, „worth and cost of waiting“, „(incentive compatibility)“,
+„maximum surplus“, „the difference between the five and the eight“, „a provider's tool or a bare API“. (4.6) ein
+Halbsatz zu 6.5 („the three of them we asked did so also when the figures had to be added up from contracts“).
+(4.7) Einleitung: Beitrag 4; Schluss: ein Satz zu 6.5 und „figures an agent has to estimate from a task“ unter „Open“.
+
+Übriger Entwurf: (5.1) Abschnitt 5, „Questions“ und „Arms on the gap“. (5.2) Abschnitt 4 verweist auf 6.5. (5.3) bis
+(5.5) Abschnitt 8. (5.6) Verweis von 6.5 auf 6.1 zu haiku. (5.7) Kopf der Datei.
+
+Vom Leser nicht gelesen: die Änderungen nach diesem Bericht (bis zum zweiten Lesen).
+
+Zweites Lesen (derselbe Leser, 20. Dezember, zu `9b6f910`): 26 der 33 Punkte behoben, 7 nur zum Teil, 7 neue Mängel und
+die veraltete Zuordnung der Zusammenfassung oben. Was daraus wurde: Vorhersage 3 ohne vorher genannte Toleranz („the gaps
+lie within 4.96 points“); C gegen E nach allem benannt, worin die Arme sich unterscheiden; der Satz zum Personal sagt,
+was er für kimi-k2.5 und die drei anderen heißt; der Text vor der Frage in Versuch 67 steht jetzt im README (Tokens im
+Median gegen Versuch 61) und in Tabelle 1; die Zusammenfassung ohne den vierzehnten Lauf (sein Ergebnis gilt nur für die
+kleinen Runden und stünde neben einer Spanne der großen) und mit „a queue at list prices in which each buyer chooses by
+its true figures“ statt „idealised“; Abschnitt 7 ein Satz zu 6.5; Abschnitt 5 „Own orders“, Abschnitt 8 „Runs and
+coverage“ und die Richtlinien im ersten Punkt; „valid answers“ in Einleitung und Schluss; im Schluss die zwei Siebener
+mit ihren Ausnahmen (nova-pro, gpt-oss-120b); Abschnitt 4 „arms B to D“; „against Table 2“; Einleitung „send requests“.
+
+Zuordnung der Zusammenfassung in `9b6f910` und danach (zehn Sätze): (1) und (2) Abschnitt 1 (Rahmung); (3) und (4)
+Abschnitt 3 und Satz 1; (5) Abschnitt 5 und Tabelle 1; (6) Tabellen 2 und 4, der Halbsatz Abschnitt 6.5, Arm B (216,
+216 und 220 von 222); (7) Tabelle 4; (8) Tabelle 5 (ohne gpt-oss-120b) und Abschnitt 6.3 „Against a queue“ (ohne
+nova-pro); (9) Abschnitte 6.2 und 8; (10) Abschnitte 7 und 9. Die Zuordnung zu Fassung 1 weiter oben gilt für `e30f71d`.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
