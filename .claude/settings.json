@@ -4,7 +4,19 @@
       {
         "matcher": "Write|Edit|NotebookEdit",
         "hooks": [
-          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/tools/lauf-sperre-schreiben.sh" }
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/lauf-sperre-schreiben.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-artifacts__db_write|ArtifactData",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/leitstand-zeit-pruefen.sh"
+          }
         ]
       }
     ]
