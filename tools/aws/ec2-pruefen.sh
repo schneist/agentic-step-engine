@@ -3,8 +3,8 @@
 # Spot- und On-Demand-Lage für g6.xlarge und g6e.xlarge, billigste Stelle zuerst (wie spotpreise.json in ducktest,
 # über mehrere Regionen), dazu die CPU-Typen (llama.cpp nur auf dem Prozessor, wie auf Harrysole) und je Region, wie
 # viel vCPU Spot schon belegt ist: von ducktest (alles ohne Tag Projekt=auction) und von auction. ducktest teilt sich das
-# Kontingent der Standard-Familie je Region mit uns; frei für auction ist Kontingent − belegt − 32 vCPU Reserve für
-# ducktest (zwei c7a.4xlarge). Legt das Profil ducktest-ec2 an (Rolle ducktest-ase-ec2, Quelle ducktest-ase).
+# Kontingent der Standard-Familie je Region mit uns; frei für auction ist Kontingent − belegt − 16 vCPU Reserve für
+# ducktest (eine Maschine; Nutzer 21.12.: „Reserve auf 16 senken“). Legt das Profil ducktest-ec2 an (Rolle ducktest-ase-ec2, Quelle ducktest-ase).
 #   tools/aws/ec2-pruefen.sh [REGIONEN]      Vorgabe wie in S-ec2.sh
 # Es entstehen keine Kosten: gestartet wird nur mit --dry-run (AWS prüft die Rechte und startet nichts).
 # Der Schlüssel kommt aus DUCKTEST_ASE_KEY_ID und DUCKTEST_ASE_SECRET; er wird nur nach ~/.aws/credentials geschrieben
@@ -88,7 +88,7 @@ for typ in ("c7a.4xlarge", "m7a.4xlarge", "c7a.8xlarge"):
         if t2 == typ:
             r = zone[:-1]
             try:
-                frei = int(float(kont[r].get("L-34B43A08", "0")) - sum(belegt[r]) - 32)
+                frei = int(float(kont[r].get("L-34B43A08", "0")) - sum(belegt[r]) - 16)
             except ValueError:
                 frei = "?"
             print(f"  {p:.4f}  {zone:16} {kont[r].get('L-34B43A08', '?'):>6}  {belegt[r][0]:>3}/{belegt[r][1]:<3} {frei!s:>4}  {zeit}")
