@@ -635,3 +635,36 @@ zusätzlich belegt. Neu: (13) Versuchsnummern kennt der Entwurf sonst nicht: jet
 arms but those named in Section 8“ in §5. (14) Doppelung mit „Runs and coverage“: der Satz gestrichen. (15) „all“ jetzt
 „these arms“, „room to write out reasoning“ wie in §5, das Modell zu „smaller in one“ (haiku unter Listenpreis) genannt.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
+
+## Qwen4-35B-A3B in den großen Runden auf EC2 (21. Dezember)
+
+Nutzer 21.12.: „Ja, Qwen4 große Runden in README und Tabelle 4“. Serie auf EC2 (pivot, pay-as-bid, Listenpreis, ein
+Lauf; auction README „Qwen4-35B-A3B in the 80 large rounds on EC2“, `24a4e7e`, vorlage-probe 0 Mängel). Entwurf: Tabelle 4
+die Zeile von EC2 mit Unterschrift, Tabelle 1 eine Zelle, 6.3 „A model run locally“ neu gefasst, 6.2 ein Satz,
+Abbildung 1b (Punkt von EC2), Abschnitt 8 zwei Stellen. Zusammenfassung und Einleitung unverändert. Ersetzt A37 bis A39
+und A41 in ihren Zahlen für die großen Runden (Harrysole bleibt als zweiter Lauf unter pivot).
+
+- A45. On EC2 Qwen4-35B-A3B states its own orders in 491 of 588 valid answers under pivot, 440 of 590 under pay-as-bid and 438 of 588 under list prices, median stated worth 100.0 % under each rule; on Harrysole 479 of 588 under pivot. [Einheit: Antworten; Nenner: 588, 590 und 588 gültige Antworten auf EC2, 588 auf Harrysole; Art: Befund; Vergleich: ungleich (Harrysole: andere Maschine, anderer Tag; sonst dieselben Fragen und Einstellungen)]
+- A46. With all buyers at once the market reaches 92.92, 90.82 and 94.90 % of the optimum (pivot, pay-as-bid, list prices) over 73, 75 and 73 round-runs; the queue (96.24 %) lies inside the pivot interval 86.58 to 97.31. [Einheit: Anteil; Nenner: 73, 75 und 73 Runden-Läufe; Art: Befund; Vergleich: ungleich (die Warteschlange über alle 80 Runden)]
+- A47. The distance to kimi-k2.5 on the large rounds is 14.63 points on EC2 and 12.59 on Harrysole, both inside the interval of gemma3-27b in two ways; in a probe of 8 questions the same program, settings and seed gave no identical answer text on the two machines. [Einheit: Anteil (Abstand in Prozentpunkten) und Antworten (8 Fragen); Nenner: 588 und 1764 gültige Antworten, 8 Fragen; Art: Grenze; Vergleich: ungleich (zwei Maschinen, das Intervall aus den kleinen Runden)]
+- A48. Under pay-as-bid and list prices Qwen4-35B-A3B keeps its own orders in 440 of 590 and 438 of 588 (median 100.0 %), while the four models of the tools under pay-as-bid keep them in 198 of 594, 1, 4 and 7 of 595; read this way, its 491 of 588 under the pivot rule is not shown to come from the rule rather than from keeping the figures given. Andere Lesart: it reads the pivot rule and states the figures for that reason, and keeps them under the other rules for another reason. Probe: nicht getrennt; es fehlen auf den großen Runden die verschobenen Arme (doppelte oder halbe Zahlung) für Qwen4. Im Text: „read this way“. [Einheit: Antworten; Nenner: 588, 590 und 588 gültige Antworten, die vier je 594 oder 595; Art: Lesart; Vergleich: ungleich (andere Modelle, andere Wege)]
+
+### Bericht des unabhängigen Lesers (21. Dezember, zu A45 bis A47)
+
+Gelesen: der Diff, alle Stellen zu Qwen4, Abstract und Beiträge, 6.2, 6.3 mit Tabelle 4, Abbildung 1, §7 (Ende), §8,
+Datenverfügbarkeit, A45 bis A47, die README-Abschnitte; `tab4`, `abstand_qwen4.py`, `abbildung1_neu.py` ausgeführt. Alle
+Zahlen stimmen. Was daraus wurde: (1) zwei Maschinen, nicht eine: jetzt „rented machines of one type“. (2) „locally“
+für EC2 irreführend: jetzt „self-hosted“ in Tabelle 1, 6.3, Beitrag 3 und §8. (3) §8 Vorhersagen: „the self-hosted runs“
+schließt EC2 ein. (4) Wichtigster Punkt: unter pay-as-bid und Listenpreis behält Qwen4 die Zahlen fast so oft wie unter
+pivot (Median 100.0 %), anders als die vier der Werkzeuge: jetzt als Lesart in 6.3 (A48). (5) 6.2: „second run“ jetzt
+„the run on the author's computer; one run against the three of kimi-k2.5, on other days“; 6.3 wieder „another day
+than the eight“. (6) Unterschrift Tabelle 4 mit Zuordnung der Runden-Läufe; „pivot interval“. (7) §8: die Streuung
+zwischen Läufen auf einer Maschine bleibt ungemessen, jetzt wieder genannt. (8) Ungültige je Regel (7, 5, 7) jetzt
+genannt. (9) Datenverfügbarkeit: Rohantworten von EC2 noch nicht im Zweig `rohdaten`: offen, dem Nutzer genannt.
+Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen).
+Zweites Lesen (derselbe Leser, 21. Dezember): 1 bis 6 und 8 behoben, 7 teilweise (die Probe 5 von 8 und Versuch 68
++1.40 nicht aufgenommen), 9 offen. Neu: (A) „nearly as often“ wertete ohne Zahl: jetzt „8.93 and 9.01 points less
+often“ (gerechnet). (B) Tabelle 1, gemma3-27b erbte „rented machines“: jetzt „on the author's computer“. (C) Bezug nach dem
+eingeschobenen Satz: der Vergleich mit den acht steht jetzt vor der Lesart, „it did so“ ausgeschrieben. Die Regel der drei
+Antworten am Kontextende (pivot) steht jetzt im README.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
