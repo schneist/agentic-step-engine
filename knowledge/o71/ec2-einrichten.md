@@ -1,0 +1,73 @@
+---
+type: runbook
+title: "EC2 mit GPU für die lokalen Modelle von Paper 1 einrichten (Ersatz für Harrysole)"
+status: draft
+updated: 2026-12-21
+topic: O#71
+---
+
+# EC2 mit GPU einrichten (21. Dezember)
+
+Nutzer 21.12.: „Harrysole läuft nicht mehr, wie viel würden die ausstehenden Experimente auf AWS kosten“, „Ja, bereite
+die EC2-Richtlinie vor“, „benutze wie in ducktest die billigste Region“. Muster: [bedrock-einrichten.md](bedrock-einrichten.md)
+(Block in der CloudShell als Administrator, Rolle nur für ducktest-ase, Wirkung mit dem Schlüssel prüfen).
+
+## Was auf EC2 laufen soll
+
+Nur, was ein Modell mit offenen Gewichten lokal braucht; Claude ist auf Bedrock für das Konto nicht freigeschaltet
+(17.12.), Gemini gibt es auf AWS nicht, und Qwen4-35B-A3B steht nicht in der Preisliste von Bedrock (AmazonBedrock,
+us-east-1, Stand 11.12.; dort nur Qwen3).
+
+| Lauf | Aufrufe | obere Grenze beim Tempo von Harrysole (nur CPU), g6.xlarge On-Demand us-east-1 0.8048 USD/h |
+|---|---|---|
+| Qwen4-35B-A3B, große Runden, pay-as-bid und Listenpreis (Tabelle 4, „–“) | 1190 | 26.62 h, 21.42 USD |
+| gemma3-27b lokal, große Runden, pivot (trennt den Weg auf den großen Runden, A41) | 595 | 45.68 h, 36.77 USD |
+
+Preise aus der AWS-Preisliste (`pricing.us-east-1.amazonaws.com`, AmazonEC2 us-east-1, EffectiveDate 2026-12-01,
+Linux, ohne vorinstallierte Software, On-Demand): g6.xlarge 0.8048, g6.2xlarge 0.9776, g5.xlarge 1.006, g6e.xlarge
+1.861 USD je Stunde. Spot-Preise stehen dort nicht; `ec2-pruefen.sh` liest sie, sobald die Rolle besteht. Auf einer GPU
+dürfte jeder Aufruf viel schneller sein (Vermutung, nicht gemessen); die Probe misst es (L#20).
+
+## Einrichten (einmal, Administrator)
+
+1. AWS CloudShell als Administrator, `tools/aws/S-ec2.sh` hochladen und ausführen:
+   `bash S-ec2.sh [REGIONEN] [BUDGET_USD] [E-MAIL]` (Vorgabe für REGIONEN: eu-central-1, eu-west-1, eu-north-1,
+   us-east-1, us-east-2, us-west-2). Erwartet: die Sids, je Region Sicherheitsgruppe `auction-llm` und die Kontingente
+   für G-Instanzen, fünf Zeilen Simulation wie erwartet, `>>> BLOCK S-ec2 OK`. Weicht die Simulation ab, endet der Block
+   mit `NICHT OK` und Exit 1.
+2. **Kontingente:** Bei 0 (häufig bei neuen Konten) in Service Quotas, EC2, für die Regionen mit dem billigsten Spot-Preis
+   „All G and VT Spot Instance Requests“ auf mindestens 4 vCPU anheben lassen (g6.xlarge und g6e.xlarge haben je 4).
+3. **Wirkung prüfen** in der Sitzung: `tools/aws/ec2-pruefen.sh` (keine Kosten; Starten nur mit `--dry-run`). Erwartet:
+   Schlüssel, Rolle, Spot-Preise je Zone billigste zuerst mit Kontingent, Image, Sicherheitsgruppe, Trockenlauf erlaubt
+   für Spot g6.xlarge mit Tag, abgelehnt für p5.48xlarge und ohne Tag, ducktest-ase ohne Rolle kein EC2.
+
+Geprüft am 21.12. nur mit einem Ersatz der aws-CLI (Ablauf, gültiges JSON aller Richtlinien, Sortierung der Spot-Preise;
+Gegenproben: eine abweichende Simulation endet mit `NICHT OK`, ein erlaubter p5-Trockenlauf mit `FEHLER` und Exit 1).
+Gegen AWS noch nicht: Vor dem Block lehnt AWS für ducktest-ase jede EC2-Abfrage ab (21.12., DescribeInstanceTypes und
+DescribeSpotPriceHistory: UnauthorizedOperation).
+
+## Region (Abweichung von ducktest)
+
+ducktest bleibt in eu-central-1, weil dort Bucket, Rolle, Kontingent und Startvorlage liegen, und nimmt beim Start die
+billigste Zone (`cfd_49er_v2_uebergabe.md`, Punkt 6; `ase/cfd/spotpreise.json`). Hier gilt die Rolle in mehreren
+Regionen, und `ec2-pruefen.sh` sortiert alle Zonen dieser Regionen nach Spot-Preis. Was das kostet: das Kontingent muss
+in der gewählten Region stehen; Ergebnisse gehen nach `s3://ducktest-cfd-<konto>/auction-ec2/aus/` (eu-central-1),
+wenige Kilobyte, Transfer vernachlässigbar.
+
+## Betrieb (je Lauf, später)
+
+Die Maschine hat keinen Zugang von außen (kein SSH, kein SSM): Ihr Startskript holt Code und Fragen aus
+`auction-ec2/ein/`, lädt die Gewichte, startet llama.cpp, fragt, legt die `result.json` nach `auction-ec2/aus/` und
+beendet sich selbst (Abschaltung mit Beenden, fester Höchstzeit). Die Sitzung startet und beendet nur Rechner mit Tag
+`Projekt=auction`. Vor jeder Serie: Probe mit wenigen Aufrufen, Hochrechnung, Betrag, Arme, Läufe und Vergleich beim
+Nutzer (L#20, L#64), `ASE_KOSTEN`.
+
+## Offen
+
+- **Gewichte:** gemma3-27b verlangt bei Hugging Face eine Anmeldung (Harrysole, `LLAMA_O71_20261217.md`); dafür braucht
+  die Maschine ein Token, das nicht in git und nicht im Chat steht. Qwen4-35B-A3B: Quelle wie auf Harrysole.
+- **Ob Qwen4-35B-A3B (Q4_K_M) mit Kontext 8192 in 24 GB passt**; sonst g6e.xlarge.
+- **Neuer Unterschied:** GPU statt CPU ist ein weiterer Unterschied des Wegs (Rechenreihenfolge, Build). Für Qwen4 unter
+  pay-as-bid und Listenpreis wäre der Vergleich mit seinem pivot auf Harrysole ungleich; sauberer ist pivot auf der GPU
+  einmal mitzufragen (weitere 595 Aufrufe).
+- Das Startskript der Maschine selbst (nach dem Block, mit Probe).
