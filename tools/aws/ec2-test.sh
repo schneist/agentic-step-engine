@@ -48,9 +48,9 @@ pruef "Startskript mit Name, Bucket und 600 min" 'grep -q "^NAME=lauf2; B=duckte
 pruef "Spot, Beenden beim Abschalten, Tags Projekt/Lauf, Zone, Instanzrolle" \
   'r=$(grep run-instances "$t/calls.txt"); [[ $r == *MarketType=spot* && $r == *"--instance-initiated-shutdown-behavior terminate"* && $r == *Key=Projekt,Value=auction* && $r == *Key=Lauf,Value=lauf2* && $r == *AvailabilityZone=eu-north-1c* && $r == *ducktest-ase-ec2-instanz* ]]'
 DA=1 ASE_KOSTEN=test bash "$L" start lauf2 eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > /dev/null 2>&1; pruef "zweite Maschine desselben Namens: abgelehnt" '[ $? = 1 ]'
-BELEGT="c7a.4xlarge c7a.4xlarge c7a.4xlarge" ASE_KOSTEN=test bash "$L" start lauf3 eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > /dev/null 2>&1
-pruef "Kontingent: 96 − 48 belegt − 32 Reserve = 16 frei, m7a passt" '[ $? = 0 ]'
-BELEGT="c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge" ASE_KOSTEN=test bash "$L" start lauf4 eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > /dev/null 2>&1
+BELEGT="c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge" ASE_KOSTEN=test bash "$L" start lauf3 eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > /dev/null 2>&1
+pruef "Kontingent: 96 − 64 belegt − 16 Reserve = 16 frei, m7a passt" '[ $? = 0 ]'
+BELEGT="c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge" ASE_KOSTEN=test bash "$L" start lauf4 eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > /dev/null 2>&1
 pruef "Kontingent: 0 frei, abgelehnt" '[ $? = 1 ]'
 ASE_KOSTEN=test bash "$L" start lauf5 eu-north-1 eu-north-1c p5.48xlarge 600 "$t/e.tgz" > /dev/null 2>&1; pruef "fremder Typ: abgelehnt (Exit 2)" '[ $? = 2 ]'
 exit $fehler

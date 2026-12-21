@@ -6,7 +6,7 @@
 #   ec2-lauf.sh holen   NAME ZIEL                                   aus/NAME/ nach ZIEL
 #   ec2-lauf.sh beenden NAME REGION                                 beendet die Maschinen mit Lauf=NAME
 # Sperren beim Start: keine zweite Maschine mit demselben NAME (wie A3 in ducktest); Platz im Spot-Kontingent der
-# Standard-Familie nach Abzug von ducktest und 32 vCPU Reserve (knowledge/o71/ec2-einrichten.md) bzw. im G-Kontingent.
+# Standard-Familie nach Abzug von ducktest und 16 vCPU Reserve (knowledge/o71/ec2-einrichten.md) bzw. im G-Kontingent.
 # Image: Amazon Deep Learning Base (Ubuntu 24.04, SSM-Parameter von AWS); Platte 120 GB gp3, mit der Maschine gelöscht.
 # Exit 0 ok; 1 abgelehnt oder gescheitert; 2 Aufruf.
 set -uo pipefail
@@ -42,10 +42,10 @@ def vcpu(t):
     m = re.search(r"(\d*)xlarge", t); return 4 * (int(m.group(1)) if m and m.group(1) else 1) if m else 2
 g = [t for t in bel if t.startswith(("g", "vt"))]; s = [t for t in bel if not t.startswith(("g", "vt", "p", "inf", "trn", "f", "x"))]
 used = sum(vcpu(t) for t in (g if q == "L-3819A6DF" else s))
-print(int(kont - used - (0 if q == "L-3819A6DF" else 32)))
+print(int(kont - used - (0 if q == "L-3819A6DF" else 16)))
 PY
 ) || exit 1
-  [ "$frei" -ge "$n" ] || { echo "Kontingent $q in $R: frei $frei vCPU, gebraucht $n (Reserve für ducktest 32): nichts gestartet" >&2; exit 1; }
+  [ "$frei" -ge "$n" ] || { echo "Kontingent $q in $R: frei $frei vCPU, gebraucht $n (Reserve für ducktest 16): nichts gestartet" >&2; exit 1; }
   ami=$($P --region "$R" ssm get-parameter --name /aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-ubuntu-24.04/latest/ami-id \
         --query Parameter.Value --output text) || exit 1
   sg=$($P --region "$R" ec2 describe-security-groups --filters Name=group-name,Values=auction-llm --query 'SecurityGroups[0].GroupId' --output text) || exit 1

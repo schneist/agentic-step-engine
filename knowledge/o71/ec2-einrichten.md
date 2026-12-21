@@ -71,7 +71,8 @@ USD je Stunde; beide Läufe beim Tempo von Harrysole 9.75, 11.32 und 19.57 USD (
 **Rücksicht auf ducktest:** Das Kontingent der Standard-Familie gilt je Region für das ganze Konto, und ducktest startet
 Spot-Maschinen derselben Familie in der billigsten Zone (am 21.12. ein c7a.4xlarge in eu-north-1, `ducktest-49er6`).
 Regeln für auction:
-1. Frei für auction ist je Region Kontingent − belegt (ducktest und auction) − 32 vCPU Reserve für ducktest;
+1. Frei für auction ist je Region Kontingent − belegt (ducktest und auction) − 16 vCPU Reserve für ducktest (bis 21.12. 32; Nutzer: „Reserve auf 16 senken“, nachdem ducktest
+   meldete, dass es mit v150 und v151 32 vCPU belegt und 64 für die andere Sitzung frei sieht);
    `ec2-pruefen.sh` druckt es. Gestartet wird nur, was darin Platz hat.
 2. Wo ducktest läuft, nimmt auction einen anderen Typ (m7a statt c7a), damit nicht beide um denselben Spot-Pool
    konkurrieren; ein Einzug trifft dann nicht beide zugleich.
@@ -93,7 +94,7 @@ Einstellungen (`configs/llama/*.json`, 4 Threads); für Tempo mehrere Server auf
 - `tools/aws/ec2-maschine.sh`: Startskript der Maschine (Höchstzeit, Eingabe aus `ein/<name>/eingabe.tgz`, `start.sh`,
   alle 5 Minuten und am Ende nach `aus/<name>/`, `fertig.txt` mit dem Exit, dann Abschalten = Beenden).
 - `tools/aws/ec2-lauf.sh start|stand|holen|beenden`: Start nur mit `ASE_KOSTEN`, Sperre gegen eine zweite Maschine
-  desselben Namens, Platz im Kontingent nach Abzug von ducktest und 32 vCPU Reserve; Spot, Image Amazon Deep Learning
+  desselben Namens, Platz im Kontingent nach Abzug von ducktest und 16 vCPU Reserve; Spot, Image Amazon Deep Learning
   Base Ubuntu 24.04 (SSM-Parameter), Platte 120 GB gp3, Tags `Projekt`, `Lauf`, `Name`.
 - auction `agents/ec2/eingabe-llama.sh` und `agents/ec2/auftrag-llama.sh`: die Eingabe für ein Modell mit llama.cpp wie
   auf Harrysole und der Auftrag auf der Maschine (auction `4a10920`).
