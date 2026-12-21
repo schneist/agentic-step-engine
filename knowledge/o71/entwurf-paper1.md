@@ -261,8 +261,8 @@ and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defau
 payment described): for the eight, the costs of time
 taken out of the question; the costs of time explained (lateness named in the goal and in how the market decides, the
 answer's fields explained); and room to write out reasoning before the JSON. For haiku, sonnet and opus, the tool's
-text and the guidelines replaced. Section 6.5 describes its own five arms. Predictions for each arm were written before
-its calls.
+text and the guidelines replaced. Section 6.5 describes its own five arms. Predictions were written before the calls for all arms but those named
+in Section 8.
 
 **Measures.** *Own orders*: the answer states every figure as given, or in Section 6.5 equal to the true figures. *All at once*: every buyer of a round states,
 the statements are cleared together, and the true surplus is reported as a share of the optimum, over the round-runs
@@ -702,6 +702,23 @@ truthful models when the rule is left out.
   a power failure stopped it at 360 of 595, and the same script asked the other 235), three for the eight; the second provider's larger
   model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
   on different days, except comparisons among the arms of Section 6.5 (one day). Intervals are still to be drawn for Tables 2 to 4, except for the pivot columns (Figure 1).
+- **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
+  rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
+  intervals drawn so far hold the runs of a buyer or round fixed (Figure 1 draws rounds; Sections 6.2 and 6.5 draw
+  buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
+  one run they contain none. Of the large rounds, 16 were asked three times with haiku, sonnet and opus (Table 1): under the pivot rule every statement in every run was the
+  buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
+  standard deviation from redrawing the rounds of run 1 was at least as large as that between the three runs in four
+  of six cases, smaller in one (haiku under list prices, 0.06 against 0.09 points) and much smaller for sonnet under pay-as-bid (1.29 against
+  3.12 points); three runs give a rough standard deviation only. For Qwen4-35B-A3B the spread between runs is not
+  measured.
+- **Predictions written before the calls, not registered outside.** The predictions of every arm were written in the
+  experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
+  else), except for the comparison of one model in two ways, the local runs, the runs at a low level of reasoning and
+  the repetition in the other account, which had none. Two arms of Section 6.2 (the costs of time
+  explained, room to write out reasoning) answer objections of reviews of earlier drafts, and Section 6.5 an objection we expected;
+  these arms were designed after the results they qualify were known. Thresholds such as 10 points are our choice, not
+  derived from a power analysis, and the 90 % threshold of Section 6.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
   in one dense sentence. One arm rewords the fields of time; Section 6.5 tells the orders as contracts and drops
