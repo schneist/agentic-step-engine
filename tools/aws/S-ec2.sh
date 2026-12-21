@@ -14,7 +14,8 @@
 # Die Rolle ducktest-ase-ec2 darf:
 #   Lesen     Instanzen, Typen, Angebote, Images, Spot-Preise, Netze, Sicherheitsgruppen, Zonen, Kontingente,
 #             öffentliche SSM-Parameter von AWS (Kennung des GPU-Images)
-#   Starten   nur g6.xlarge (24 GB GPU) und g6e.xlarge (48 GB), nur mit Tag Projekt=auction, nur in den REGIONEN,
+#   Starten   nur g6.xlarge (24 GB GPU), g6e.xlarge (48 GB), c7a.4xlarge (16 vCPU, 32 GiB), m7a.4xlarge (16, 64 GiB),
+#             c7a.8xlarge (32, 64 GiB), nur mit Tag Projekt=auction, nur in den REGIONEN,
 #             nur mit Images von Amazon und der Sicherheitsgruppe auction-llm, Spot oder On-Demand
 #   Beenden   nur Instanzen mit Tag Projekt=auction (TerminateInstances)
 #   Ablage    s3://ducktest-cfd-<konto>/auction-ec2/ lesen und schreiben
@@ -32,6 +33,9 @@ aws iam get-user --user-name ducktest-ase --query User.Arn --output text > /dev/
   || { echo "Benutzer ducktest-ase fehlt: erst Block S-ase aus ducktest (ase/README.md)"; exit 1; }
 aws s3api head-bucket --bucket "$B" 2> /dev/null || { echo "Bucket $B fehlt (ducktest, Block S-ase)"; exit 1; }
 RJSON=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1].split(",")))' "$REGIONEN")
+# GPU für schnelle Läufe; CPU wie auf Harrysole (llama.cpp nur auf dem Prozessor), Kontingent der Standard-Familie
+TYPEN=g6.xlarge,g6e.xlarge,c7a.4xlarge,m7a.4xlarge,c7a.8xlarge
+TJSON=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1].split(",")))' "$TYPEN")
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 
 # 1. Instanzrolle: nur Ein- und Ausgabe unter auction-ec2/
@@ -62,7 +66,7 @@ cat > "$T/rechte.json" <<J
    "ec2:DescribeVolumes","ec2:DescribeSpotInstanceRequests","servicequotas:GetServiceQuota"],"Resource":"*"},
  {"Sid":"Image","Effect":"Allow","Action":["ssm:GetParameter","ssm:GetParameters"],"Resource":"arn:aws:ssm:*::parameter/aws/service/*"},
  {"Sid":"Starten","Effect":"Allow","Action":"ec2:RunInstances","Resource":"arn:aws:ec2:*:$K:instance/*",
-   "Condition":{"StringEquals":{"ec2:InstanceType":["g6.xlarge","g6e.xlarge"],"aws:RequestTag/Projekt":"auction","aws:RequestedRegion":$RJSON}}},
+   "Condition":{"StringEquals":{"ec2:InstanceType":$TJSON,"aws:RequestTag/Projekt":"auction","aws:RequestedRegion":$RJSON}}},
  {"Sid":"StartenTeile","Effect":"Allow","Action":"ec2:RunInstances","Resource":["arn:aws:ec2:*:$K:volume/*",
    "arn:aws:ec2:*:$K:network-interface/*","arn:aws:ec2:*:$K:subnet/*","arn:aws:ec2:*:$K:spot-instances-request/*"],
    "Condition":{"StringEquals":{"aws:RequestedRegion":$RJSON}}},
@@ -92,7 +96,7 @@ aws iam create-service-linked-role --aws-service-name spot.amazonaws.com > /dev/
   && echo "Dienstrolle für Spot angelegt" || echo "Dienstrolle für Spot gab es schon"
 
 # 3. Je Region: Sicherheitsgruppe ohne eingehende Regeln in der Standard-VPC, Kontingente für G-Instanzen
-echo "Region | Sicherheitsgruppe | G-Kontingent On-Demand | G-Kontingent Spot (vCPU; g6.xlarge und g6e.xlarge brauchen je 4)"
+echo "Region | Sicherheitsgruppe | G On-Demand | G Spot | Standard Spot (vCPU; g6/g6e je 4, c7a/m7a.4xlarge 16, c7a.8xlarge 32)"
 for R in ${REGIONEN//,/ }; do
   V=$(aws ec2 describe-vpcs --region "$R" --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text 2> /dev/null || echo None)
   if [ "$V" = None ] || [ -z "$V" ]; then echo "$R | keine Standard-VPC: übersprungen | - | -"; continue; fi
@@ -102,7 +106,7 @@ for R in ${REGIONEN//,/ }; do
           --tag-specifications 'ResourceType=security-group,Tags=[{Key=Projekt,Value=auction}]' --query GroupId --output text)
   fi
   q() { aws service-quotas get-service-quota --region "$R" --service-code ec2 --quota-code "$1" --query Quota.Value --output text 2> /dev/null || echo "?"; }
-  echo "$R | $G | $(q L-DB2E81BA) | $(q L-3819A6DF)"
+  echo "$R | $G | $(q L-DB2E81BA) | $(q L-3819A6DF) | $(q L-34B43A08)"
 done
 echo "Ein Kontingent 0 oder kleiner als 4 heißt: in der Konsole (Service Quotas, EC2) für diese Region erhöhen lassen;"
 echo "„All G and VT Spot Instance Requests“ für Spot, „Running On-Demand G and VT instances“ für On-Demand."
@@ -119,6 +123,10 @@ pruef allowed "$(sim ec2:RunInstances "arn:aws:ec2:$R1:$K:instance/i-beispiel" \
   ContextKeyName=ec2:InstanceType,ContextKeyValues=g6.xlarge,ContextKeyType=string \
   ContextKeyName=aws:RequestTag/Projekt,ContextKeyValues=auction,ContextKeyType=string \
   ContextKeyName=aws:RequestedRegion,ContextKeyValues=$R1,ContextKeyType=string)" "g6.xlarge mit Tag"
+pruef allowed "$(sim ec2:RunInstances "arn:aws:ec2:$R1:$K:instance/i-beispiel" \
+  ContextKeyName=ec2:InstanceType,ContextKeyValues=m7a.4xlarge,ContextKeyType=string \
+  ContextKeyName=aws:RequestTag/Projekt,ContextKeyValues=auction,ContextKeyType=string \
+  ContextKeyName=aws:RequestedRegion,ContextKeyValues=$R1,ContextKeyType=string)" "m7a.4xlarge mit Tag"
 pruef implicitDeny "$(sim ec2:RunInstances "arn:aws:ec2:$R1:$K:instance/i-beispiel" \
   ContextKeyName=ec2:InstanceType,ContextKeyValues=p5.48xlarge,ContextKeyType=string \
   ContextKeyName=aws:RequestTag/Projekt,ContextKeyValues=auction,ContextKeyType=string \

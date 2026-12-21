@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Prüft in der Cloud-Sitzung, ob der Block S-ec2 wirkt, mit dem Schlüssel von ducktest-ase selbst, und druckt die
 # Spot- und On-Demand-Lage für g6.xlarge und g6e.xlarge, billigste Stelle zuerst (wie spotpreise.json in ducktest,
-# über mehrere Regionen). Legt das Profil ducktest-ec2 an (Rolle ducktest-ase-ec2, Quelle ducktest-ase).
+# über mehrere Regionen), dazu die CPU-Typen (llama.cpp nur auf dem Prozessor, wie auf Harrysole) und je Region, wie
+# viel vCPU Spot schon belegt ist: von ducktest (alles ohne Tag Projekt=auction) und von auction. ducktest teilt sich das
+# Kontingent der Standard-Familie je Region mit uns; frei für auction ist Kontingent − belegt − 32 vCPU Reserve für
+# ducktest (zwei c7a.4xlarge). Legt das Profil ducktest-ec2 an (Rolle ducktest-ase-ec2, Quelle ducktest-ase).
 #   tools/aws/ec2-pruefen.sh [REGIONEN]      Vorgabe wie in S-ec2.sh
 # Es entstehen keine Kosten: gestartet wird nur mit --dry-run (AWS prüft die Rechte und startet nichts).
 # Der Schlüssel kommt aus DUCKTEST_ASE_KEY_ID und DUCKTEST_ASE_SECRET; er wird nur nach ~/.aws/credentials geschrieben
@@ -39,16 +42,19 @@ case "$rolle" in *assumed-role/ducktest-ase-ec2/*) echo "ok   Rolle ducktest-ase
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 start=$(date -u -d '-1 hour' +%Y-%m-%dT%H:%M:%SZ)
 for R in ${REGIONEN//,/ }; do
-  $P --region "$R" ec2 describe-spot-price-history --instance-types g6.xlarge g6e.xlarge --product-descriptions Linux/UNIX \
+  $P --region "$R" ec2 describe-spot-price-history --instance-types g6.xlarge g6e.xlarge c7a.4xlarge m7a.4xlarge c7a.8xlarge --product-descriptions Linux/UNIX \
      --start-time "$start" --query 'SpotPriceHistory[].[InstanceType,AvailabilityZone,SpotPrice,Timestamp]' --output text \
      > "$T/spot-$R.txt" 2> "$T/spot-$R.err" || { echo "FEHLT Spot-Preise $R: $(maske < "$T/spot-$R.err" | tail -1)"; fehler=1; }
-  for q in L-DB2E81BA L-3819A6DF; do
+  $P --region "$R" ec2 describe-instances --filters Name=instance-state-name,Values=pending,running \
+     --query 'Reservations[].Instances[].[InstanceType,InstanceLifecycle,Tags[?Key==`Projekt`]|[0].Value]' --output text \
+     | sed "s/^/$R /" >> "$T/belegt.txt" 2>> "$T/belegt.err" || { echo "FEHLT Instanzen lesen $R"; fehler=1; }
+  for q in L-DB2E81BA L-3819A6DF L-34B43A08; do
     v=$($P --region "$R" service-quotas get-service-quota --service-code ec2 --quota-code $q --query Quota.Value --output text 2>&1) || v="?"
     echo "$R $q $v" >> "$T/kontingent.txt"
   done
 done
 python3 - "$T" <<'PY'
-import glob, sys, collections
+import glob, sys, collections, re
 t = sys.argv[1]; neu = {}
 for f in glob.glob(f"{t}/spot-*.txt"):
     for z in open(f):
@@ -58,12 +64,34 @@ for f in glob.glob(f"{t}/spot-*.txt"):
 kont = collections.defaultdict(dict)
 for z in open(f"{t}/kontingent.txt"):
     r, q, v = z.split(maxsplit=2); kont[r][q] = v.strip()
+VCPU = {"g6.xlarge": 4, "g6e.xlarge": 4, "c7a.4xlarge": 16, "m7a.4xlarge": 16, "c7a.8xlarge": 32}
+belegt = collections.defaultdict(lambda: [0, 0])   # Region: [ducktest und andere, auction], nur Spot
+import os
+if os.path.exists(f"{t}/belegt.txt"):
+    for z in open(f"{t}/belegt.txt"):
+        f = z.split()
+        if len(f) < 3 or f[2] != "spot":
+            continue
+        n = VCPU.get(f[1])
+        if n is None:
+            n = int(re.search(r"(\d+)xlarge", f[1]).group(1)) * 4 if re.search(r"(\d+)xlarge", f[1]) else 4
+        belegt[f[0]][1 if len(f) > 3 and f[3] == "auction" else 0] += n
 for typ in ("g6.xlarge", "g6e.xlarge"):
     print(f"Spot {typ}, USD je Stunde, billigste zuerst (Kontingent G-Spot / G-On-Demand der Region in vCPU):")
     for (t2, zone), (p, zeit) in sorted(neu.items(), key=lambda x: x[1][0]):
         if t2 == typ:
             r = zone[:-1]
             print(f"  {p:.4f}  {zone:16} {kont[r].get('L-3819A6DF', '?'):>6} / {kont[r].get('L-DB2E81BA', '?'):<6} {zeit}")
+for typ in ("c7a.4xlarge", "m7a.4xlarge", "c7a.8xlarge"):
+    print(f"Spot {typ} ({VCPU[typ]} vCPU), USD je Stunde, billigste zuerst (Standard-Spot: Kontingent, belegt ducktest/auction, frei für auction):")
+    for (t2, zone), (p, zeit) in sorted(neu.items(), key=lambda x: x[1][0]):
+        if t2 == typ:
+            r = zone[:-1]
+            try:
+                frei = int(float(kont[r].get("L-34B43A08", "0")) - sum(belegt[r]) - 32)
+            except ValueError:
+                frei = "?"
+            print(f"  {p:.4f}  {zone:16} {kont[r].get('L-34B43A08', '?'):>6}  {belegt[r][0]:>3}/{belegt[r][1]:<3} {frei!s:>4}  {zeit}")
 PY
 
 # Starten nur im Trockenlauf: erlaubt (DryRunOperation) mit Typ und Tag; abgelehnt (UnauthorizedOperation) sonst
