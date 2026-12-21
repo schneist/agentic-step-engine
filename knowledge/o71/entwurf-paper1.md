@@ -82,7 +82,7 @@ the arm without its tool's text, and gemini-neon-high) state less than the worth
 is stated. And the rule is not sufficient: making the truth a best answer does not make an agent give it. Whether the gap between the five and the eight
 lies in the models or in the way they are called (the tool, built-in reasoning) we cannot yet say; four arms show
 that the tool's system text, the wording of urgency and room to write out reasoning are each not enough to
-explain it.
+explain it; the three arms on the eight ran on the small rounds only.
 
 **Contributions.**
 
@@ -92,7 +92,7 @@ explain it.
 2. *Controls that say what a true statement rests on* (Sections 4 and 6.1): scaled and shifted pivot payments, an
    inert sentence and no payment, with predictions written before the calls; two measures per model.
 3. *Thirteen models and a local check, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
-   the stated rule, what does not explain the difference, and how much of the surplus is lost; for seven of the eight
+   the stated rule, what does not explain the difference (the arms on the eight and the comparison of one model in two ways ran on the small rounds only), and how much of the surplus is lost; for seven of the eight
    API models misstated urgency costs more than misstated worths.
 4. *Figures from contracts* (Section 6.5): the true figures nowhere in the question, only contracts whose amounts add
    up to them, with a base rate of working them out and the charged rule beside the pivot rule.
@@ -672,7 +672,7 @@ cost we did not measure.
 For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone (Table 5; not
 gpt-oss-120b), and five of the eight keep the costs of time less often than the worths (Section 6.3). A
 clearing that does not see urgency schedules as if nobody were in a hurry, and urgency is the information fixed tiers
-cannot carry. Explaining the fields and giving room to reason changed how these models depart, not whether.
+cannot carry. On the small rounds, explaining the fields and giving room to reason changed how these models depart, not whether.
 
 Earlier work found a reasoning model close to equilibrium and frontier models close to truthful in second-price
 auctions, and weaker models shading under every rule [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
@@ -722,7 +722,7 @@ A payment rule that makes the truth a best answer does not by itself make a lang
 models called through their providers' tools stated a buyer's true worth and urgency under the Clarke pivot in almost
 every case, whether they keep the figures they are given or move to the best ones when the payment changes. Eight
 models called through an API stated them in 20.7 to 68.9 % of their valid answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
-for all of them but nova-pro; for all but gpt-oss-120b, misstated costs of time alone cost more surplus than misstated worths alone. Explaining the question and room to reason did not close the gap for the eight; removing the tool's
+for all of them but nova-pro; for all but gpt-oss-120b, misstated costs of time alone cost more surplus than misstated worths alone. On the small rounds, explaining the question and room to reason did not close the gap for the eight; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth. With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
 opus still stated them under the pivot rule, and four of the eight stated them less often than with the same numbers

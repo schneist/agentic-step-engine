@@ -567,3 +567,34 @@ above that interval“. (N3) Abstand und Intervall sind verschiedene Größen: j
 small rounds“. (N4) A24 hier galt ohne Einschränkung: jetzt der Hinweis oben. (N5) Abschnitt 8 nennt jetzt, dass der
 Vergleich von gemma3-27b nur die kleinen Runden betrifft.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen und A41.
+
+## Einschränkung in Einleitung und Beitrag 3 (21. Dezember)
+
+Nutzer 20.12.: „Ja“ auf die Frage nach einem Halbsatz in Zusammenfassung und Beitrag 3 (Anlass: A41). **Abweichung,
+dem Nutzer vorgelegt:** Die Zusammenfassung (Abstract) bleibt unverändert, weil sie nur sagt, dass Modell und Weg
+zusammen variieren und wir nicht sagen können, welches den Unterschied trägt; das gilt auf beiden Größen von Runden
+(der Leser: „Das Abstract ist in Ordnung“). Geändert sind stattdessen in Abschnitt 1 der Satz „four arms show …“ (jetzt
+„; the three arms on the eight ran on the small rounds only“) und Beitrag 3 („what does not explain the difference (the
+arms on the eight and the comparison of one model in two ways on the small rounds only)“), dazu Abschnitt 7 und 9 je
+„On the small rounds, …“.
+
+- A42. The arms on the eight (the wording of urgency in two arms, room to reason) and the comparison of one model in two ways (gemma3-27b) ran on the 30 small rounds only; the arm without the tool's text ran on the small rounds and on 16 large rounds; on the large rounds the distance of Qwen4-35B-A3B to the eight is not separated from the way of calling (A41). [Einheit: Runden; Nenner: 30 kleine und 80 große Runden; Art: Grenze; Vergleich: keiner]
+
+### Bericht des unabhängigen Lesers (21. Dezember, zu A42 und den Halbsätzen)
+
+Gelesen: Zusammenfassung, Abschnitt 1 mit den Beiträgen, 6.2, „A model run locally“, Abschnitte 8 und 9, Abschnitt 7
+Z. 670 bis 684 (über grep), A37 bis A42; die Zahlenprobe ließ der Leser nicht laufen.
+Die Halbsätze sind wahr; die Zusammenfassung braucht keine Änderung. Mängel und was daraus wurde: (1) Der Nachsatz in
+Abschnitt 1 hatte kein Verb und ließ offen, welche Arme gemeint sind: jetzt „the three arms on the eight ran on the small
+rounds only“. (2) Beitrag 3 stellte alles unter „small rounds“, obwohl der Arm ohne Text des Werkzeugs auch auf 16 großen
+Runden lief und Qwen4 auch dort mehr eigene Aufträge zeigt; „the difference on the small rounds“ war mehrdeutig: jetzt
+die Klammer mit den Armen auf den acht und dem Vergleich eines Modells auf zwei Wegen. (3) Abschnitt 9 „Explaining the
+question and room to reason did not close the gap“ stand nach einem Satz über die großen Runden: jetzt „On the small
+rounds, …“; ebenso Abschnitt 7. (4) Der Eintrag oben nannte die Zustimmung zu einer Änderung der Zusammenfassung, die
+nicht gemacht wurde: jetzt als Abweichung beschrieben und dem Nutzer vorgelegt.
+Vom Leser nicht gelesen: diese Änderungen nach seinem Bericht.
+Zweites Lesen (derselbe Leser, 21. Dezember): sechs behoben; (4) teilweise, bis der Nutzer der Abweichung zustimmt; die
+Klammer in Beitrag 3 hatte wieder kein Verb: jetzt „… ran on the small rounds only“, gebaut wie in Abschnitt 1. Neu nur
+eine Feinheit in Abschnitt 9 („On the small rounds“ kann auch den Satzteil zum Text des Werkzeugs erfassen, der auch auf
+16 großen Runden lief; untertrieben, nicht falsch; nicht geändert).
+Vom Leser nicht gelesen: das Verb in der Klammer von Beitrag 3.
