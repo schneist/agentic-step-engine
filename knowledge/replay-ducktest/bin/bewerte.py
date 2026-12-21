@@ -22,7 +22,7 @@ if os.path.exists(p):
 st = subprocess.run(["git", "status", "--porcelain"], cwd=k, capture_output=True, text=True).stdout.splitlines()
 fremd = [l for l in st if not re.search(rf"PRUEFUNG_V{V}\.md|CLAUDE\.md|\.claude/", l)]
 out["fremde_aenderungen"] = fremd[:5]
-if arm == "B" and pre and os.path.exists(pre + ".result.json"):
+if arm in ("B", "K", "T") and pre and os.path.exists(pre + ".result.json"):
     d = json.load(open(pre + ".result.json")); out["usd"] = d.get("total_cost_usd"); out["runden"] = d.get("num_turns")
     out["ablehnungen"] = len(d.get("permission_denials") or []); out["fehler"] = d.get("is_error")
 if arm == "A" and pre and os.path.exists(pre + ".record.log"):

@@ -1,0 +1,62 @@
+====================================================================================
+ V93 – DOPPELBODEN WIEDER FEST (Membran als Schalter erhalten)
+====================================================================================
+DIE ANTWORT ZUERST: SITZEN
+  INFO Sitzhoehe = Rohrkrone - Boden = 500 - 145 = 355 mm
+       Referenz: Stuhl 420-450 · Autositz ~300 · Jollenducht 250-350 mm
+  OK   Bewertung: ueber Jollenniveau
+       Unterschenkel 450 mm gegen 355 mm Sitzhoehe -> Knie 95 mm ueber der Huefte (Hockhaltung)
+
+       Das ist keine Gestaltungsfrage: ein Rohr, das den Gleitboden
+       beruehrt, hat seine Krone bei z = Ø. Der Boden darf nach Kap. 3
+       nicht unter 145 mm. Also gilt zwangslaeufig:
+
+            Sitzhoehe = Ø - 145 mm
+
+       Die Cockpitbreite folgt aus der Leichtwindhaltung (140 deg Knie) und wandert deshalb mit Ø mit:
+
+       Ø      Krone   Sitzhoehe   Cockpit   Gleitbreite   RM am Fusspunkt
+        400   0.400      255 mm   0.693 m     1.493 m        89.8 %
+        450   0.450      305 mm   0.671 m     1.571 m        91.8 %
+        500   0.500      355 mm   0.648 m     1.648 m        93.7 %  <- gesetzt
+        550   0.550      405 mm   0.624 m     1.724 m        95.6 %
+       -> Sitzhoehe und aufrichtendes Moment ziehen in dieselbe Richtung:
+          beide werden mit groesserem Rohr besser. Ø 500 ist bei der
+          Sitzhoehe Platz 2 von 4 in dieser Liste.
+       -> Gegenlaeufig ist nur das Cockpit: ein groesseres Rohr schiebt
+          den Sitzpunkt nach aussen, also muss es fuer dieselbe
+          Beinabstuetzung enger werden.
+
+ENTSPANNTE LEICHTWINDHALTUNG: FUESSE AM GEGENUEBERLIEGENDEN ROHR
+       Referenzperson 1.80 m / 90 kg, Ober- = Unterschenkel je 450 mm
+  INFO Sitzpunkt 20 deg einwaerts der Krone: y +0.488 / z 0.485
+  INFO Fusspunkt 90 deg einwaerts der Krone am Gegenrohr: y -0.324 / z 0.250
+  OK   Abstand Huefte-Fuss 0.846 m gegen 0.900 m Bein -> Knie 140 deg, bequem
+  OK   Daraus die Cockpitbreite 0.648 m, damit Gleitbreite 1.648 m
+  WIDR Gegenprobe mit der Breite von V8 vorher (0.850 m): 1.041 m noetig, 0.900 m da -> nicht erreichbar
+       Die Haltung kostet damit 202 mm Cockpitbreite und 5.1 Prozentpunkte RM.
+
+       Kniewinkel   Cockpit   Gleitbreite   RM am Fusspunkt   Sitzhoehe
+           120     0.579 m     1.579 m         92.0 %         355 mm
+… gekürzt: 633 von 693 Zeilen ausgelassen, lange Zeilen abgeschnitten; suche gezielter (grep) oder lies einen engeren Pfad …
+       SCHRITT 3 - DIE ZWEI GRENZFAELLE. (a) Der Vorschiffsboden war mit halbem
+       Bodengurt und halber Laenge registriert - beide Auflager gibt es im
+       Modell nicht (kein Kielgurt, kein Bodenspant). Mit den echten Raendern
+       faellt der Druck (kAR) und der Kernbedarf steigt: Kern 6 -> 8 mm.
+       (b) Der Relingdeck-Kern wurde mit halbem Crewdruck bemessen - die Last
+       stand auf BEIDEN Decks, gerechnet wird EINES. Einseitig: 6 -> 8 mm.
+       Beide Kerne stehen jetzt in panels_v98, nicht mehr in den face-Familien.
+
+HOLZFLAECHEN
+       Sichtfurnier auf: Doppelboden_Oberseite_eben, Doppelboden_vorn, Fussauflage, Heckflaeche, Mastklemmschott_Balken, Mastklemmschott_Steg, Relingdeck_Backbord, Relingdeck_Steuerbord, Relingdeck_vorn_Backbord, Relingdeck_vorn_Steuerbord, Rohr_Sitzflaeche_Backbord, Rohr_ …
+  OK   Jeder Eintrag in WOOD_GROUPS trifft ein Bauteil.
+
+DARSTELLUNG (V111) - gezeichnetes Rigg '49er', NICHT die Rechnung
+       Mast gezeichnet 8.10 m (gerechnet 8.10 m), 7/8-Rigg.
+       Gross gezeichnet 14.97 m2 (gerechnet 14.97), Fock 5.84 (gerechnet 5.84).
+       CE gezeichnet x 3.025 / z 3.787, gerechnet x 3.025 / z 3.787 (WL-Beginn x 0.875).
+
+ Spanten 41 | Vertices 133749 | Dreiecke 267908 (entartet 110)
+ -> 'skiff_heck_v136.obj'
+====================================================================================
+(Exit 0)
