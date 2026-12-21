@@ -91,7 +91,7 @@ explain it; the three arms on the eight ran on the small rounds only.
    participation voluntary (Proposition 1, the Vickrey–Clarke–Groves argument in this setting).
 2. *Controls that say what a true statement rests on* (Sections 4 and 6.1): scaled and shifted pivot payments, an
    inert sentence and no payment, with predictions written before the calls; two measures per model.
-3. *Thirteen models and a local check, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
+3. *Thirteen models and a self-hosted check, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
    the stated rule, what does not explain the difference (the arms on the eight and the comparison of one model in two ways ran on the small rounds only), and how much of the surplus is lost; for seven of the eight
    API models misstated urgency costs more than misstated worths.
 4. *Figures from contracts* (Section 6.5): the true figures nowhere in the question, only contracts whose amounts add
@@ -242,8 +242,8 @@ The wording is in Appendix B.
 | haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5, with both texts; B and C there once more in the other account, without the guidelines, with the tool's text, 1 run) |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none | none reported for seven; gpt-oss-120b reasons | 3 |
-| Qwen4-35B-A3B (quantised, Q4_K_M) | locally, llama.cpp on the author's computer, CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds (pivot) |
-| gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B | none | none | 3 (small rounds; pivot) |
+| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer |
+| gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B, on the author's computer | none | none | 3 (small rounds; pivot) |
 | opus and sonnet at their low level | the second provider's tool with an agent definition of its own | about 1100 input tokens a call | built in | 1 (the 37 buyers of the small rounds without a discount; pivot, no payment, twice the payment) |
 
 The stored answers of the first provider name the models without a date; which snapshot served a call is not
@@ -418,7 +418,8 @@ once; which of them moves the count is not separated. On the small rounds even t
 points) lies below the distance between Qwen4-35B-A3B and the nearest of the eight, deepseek-v3.2 (195 of 221 against
 133 of 216, 88.24 against 61.57 %, 26.66 points); read this way, the way of calling does not account for all of that
 distance, unless it acts on Qwen4-35B-A3B more strongly than on gemma3-27b, which one model in two ways cannot exclude.
-On the large rounds the distance is 12.59 points and no longer above that interval (Section 6.3).
+On the large rounds the distance is 14.63 points (12.59 in the run on the author's computer; one run against the three
+of kimi-k2.5, on other days) and no longer above that interval (Section 6.3).
 
 Each arm shows that one part is not sufficient to explain the gap, in one direction only: the eight were never given
 a system text, seven of them report no reasoning (gpt-oss-120b reasons and still departs), the five never ran
@@ -430,8 +431,8 @@ therefore speak of a model *as called*.
 
 **Table 4.** The 80 large rounds (595 buyers). Own orders of the valid answers under each rule, and the true surplus
 as a share of the optimum when all buyers of a round state at once (nova-pro under list prices: 135 of 240 round-runs
-with every answer valid). Qwen4-35B-A3B was asked under the pivot rule only, in one run (–: not asked); its surplus
-is over the 73 of 80 round-runs with every answer valid. Printed by `agents/tabellen_artikel.py tab4` in auction.
+with every answer valid). Qwen4-35B-A3B: one run on rented machines (EC2); its surplus is over
+73, 75 and 73 of 80 round-runs with every answer valid (pivot, pay-as-bid, list prices). Printed by `agents/tabellen_artikel.py tab4` in auction.
 
 | model | runs | pivot: own orders | pay-as-bid: own orders | list prices: own orders | surplus, % of optimum: pivot | pay-as-bid | list prices |
 |---|---|---|---|---|---|---|---|
@@ -447,7 +448,7 @@ is over the 73 of 80 round-runs with every answer valid. Printed by `agents/tabe
 | mistral-large-3 | 3 | 370 of 1784 | 465 of 1785 | 681 of 1783 | 74.42 | 85.05 | 66.04 |
 | gpt-oss-120b | 3 | 574 of 1784 | 161 of 1784 | 67 of 1785 | 67.26 | 64.73 | 65.56 |
 | gemma3-27b | 3 | 670 of 1785 | 1113 of 1784 | 1201 of 1785 | 40.77 | 48.47 | 80.03 |
-| Qwen4-35B-A3B | 1 | 479 of 588 | – | – | 94.19 | – | – |
+| Qwen4-35B-A3B | 1 | 491 of 588 | 440 of 590 | 438 of 588 | 92.92 | 90.82 | 94.90 |
 
 *The four models of the tools* state the buyer's own orders under the pivot rule in all 2380 cases, and the market is
 at its optimum. Charged, all four understate (mean stated worth 66.6, 29.6, 35.8 and 35.8 % of the true worth) and
@@ -464,18 +465,27 @@ list prices three overstate as sonnet and opus do (deepseek-v3.2, nova-pro, gpt-
 813.7 %). With all buyers stating at once the pivot market reaches 40.77 to 98.17 % of the optimum, for six of the
 eight less than under pay-as-bid; the round-runs counted differ between the rules.
 
-*A model run locally.* Qwen4-35B-A3B, with the settings of the small rounds (quantised, no system text, reasoning
-switched off), was asked the same 595 questions under the pivot rule only, in one run on another day. It states the
-buyer's own orders in 479 of 588 valid answers (81.5 %; 7 of 595 not valid), more than any of the eight in their three
-runs through the cloud API (the highest, kimi-k2.5, 1215 of 1764, 68.9 %) and less than the four models of the tools
-(595 of 595 each). On the small rounds it did so in 195 of 221 in three runs; these are other rounds with more buyers,
-so the two shares do not show a change of the model. With all buyers stating at once the market reaches 94.19 % of the
-optimum over the 73 round-runs with every answer valid (95 % interval 91.49 to 96.70 from drawing the rounds again);
-the eight reach 40.77 to 98.17 % (219 to 240 round-runs), and the queue at list prices with true figures (96.24 %,
-over all 80 rounds) lies inside the interval of Qwen4-35B-A3B. The distance to kimi-k2.5 is 12.59 points and no longer
-above the interval of gemma3-27b in two ways (4.50 to 22.07, the difference of one model on the small rounds, Section
-6.2); the reading there, that the way of calling does not account for all of the distance, is supported on the small
-rounds only, and on the large rounds the counts do not separate it (`agents/abstand_qwen4.py`).
+*A self-hosted model.* Qwen4-35B-A3B, with the settings of the small rounds (quantised, no system text, reasoning
+switched off), was asked the same 595 questions under all three rules, in one run on rented machines of one type (EC2, CPU only,
+the same program, another day than the eight), and under the pivot rule once more on the author's computer. On the
+rented machines it states the
+buyer's own orders in 491 of 588 valid answers under the pivot rule (83.5 %), 440 of 590 under pay-as-bid (74.6 %) and
+438 of 588 under list prices (74.5 %), with a median stated worth of 100.0 % under each rule (7, 5 and 7 answers not valid; three of those
+under the pivot rule ran to the limit of the context); on the author's computer 479 of 588 under the pivot rule. The
+491 of 588 under the pivot rule are more than any of the eight in their three runs through the cloud API (the highest,
+kimi-k2.5, 1215 of 1764, 68.9 %) and less than the four models of the tools (595 of 595 each). Under pay-as-bid and
+list prices it keeps the given figures 8.93 and 9.01 points less often than under the pivot rule, unlike the four
+models of the tools under pay-as-bid (198 of 594, 1, 4 and 7 of 595); read this way, its count under the pivot rule is
+not shown to come from the rule rather than from keeping the figures given, as on the small rounds (Section 6.2). On the small rounds it stated its own orders under the pivot rule in 195 of 221 in
+three runs; these are other rounds with more buyers, so the two
+shares do not show a change of the model. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 %
+(pay-as-bid) and 94.90 % (list prices) of the optimum over the 73, 75 and 73 round-runs with every answer valid
+(pivot: 95 % interval 86.58 to 97.31 from drawing the rounds again); the eight reach 40.77 to 98.17 % under the pivot
+rule (219 to 240 round-runs), and the queue at list prices with true figures (96.24 %, over all 80 rounds) lies inside
+the pivot interval of Qwen4-35B-A3B. The distance to kimi-k2.5 is 14.63 points (12.59 in the run on the author's computer)
+and no longer above the interval of gemma3-27b in two ways (4.50 to 22.07, the difference of one model on the small
+rounds, Section 6.2); the reading there, that the way of calling does not account for all of the distance, is
+supported on the small rounds only, and on the large rounds the counts do not separate it (`agents/abstand_qwen4.py`).
 
 **Table 5.** Where the loss of the eight under the pivot rule comes from (large rounds, all buyers at once, the 1846
 round-runs with every answer valid). Each round-run is cleared again with only the stated worths and the true costs of
@@ -519,7 +529,7 @@ figures.
 
 **Figure 1.** Per model as called: the share of answers with the buyer's own orders under the pivot rule (x) against the
 true surplus when every buyer of a round states at once, as a share of the optimum (y); (a) the 30 small rounds, (b) the
-80 large rounds (Qwen4-35B-A3B one run, the eight three; Table 1). Lines: 95 % intervals from 2000 draws of the rounds with replacement. The dot at the upper right stands
+80 large rounds (Qwen4-35B-A3B one run on rented machines, the eight three; Table 1). Lines: 95 % intervals from 2000 draws of the rounds with replacement. The dot at the upper right stands
 for 10 arms in (a), at 99.1 to 100.0 % and 100.0 % (haiku, sonnet and opus with and without the tool's text,
 gemini-hydrogen-low, gemini-neon-high on 17 rounds, opus-low and sonnet-low in a second tool on 15 rounds), and for 4 in
 (b). Dashed in (b): the queue at list prices, buyers choosing by their true figures, 96.24 % over the 80 rounds. Colour:
@@ -698,8 +708,9 @@ truthful models when the rule is left out.
   renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are
   another question.
-- **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (pivot only;
-  a power failure stopped it at 360 of 595, and the same script asked the other 235), three for the eight; the second provider's larger
+- **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (on rented
+  machines; the second run under the pivot rule, on the author's computer, was stopped by a power failure at 360 of 595,
+  and the same script asked the other 235), three for the eight; the second provider's larger
   model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
   on different days, except comparisons among the arms of Section 6.5 (one day). Intervals are still to be drawn for Tables 2 to 4, except for the pivot columns (Figure 1).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
@@ -710,11 +721,12 @@ truthful models when the rule is left out.
   buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
   standard deviation from redrawing the rounds of run 1 was at least as large as that between the three runs in four
   of six cases, smaller in one (haiku under list prices, 0.06 against 0.09 points) and much smaller for sonnet under pay-as-bid (1.29 against
-  3.12 points); three runs give a rough standard deviation only. For Qwen4-35B-A3B the spread between runs is not
-  measured.
+  3.12 points); three runs give a rough standard deviation only. For Qwen4-35B-A3B two runs under the pivot rule on two
+  machines and days give 491 and 479 of 588 own orders, so the spread between runs on one machine is not measured; the same program, settings and seed gave no identical answer text on the
+  two machines in a probe of 8 questions.
 - **Predictions written before the calls, not registered outside.** The predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
-  else), except for the comparison of one model in two ways, the local runs, the runs at a low level of reasoning and
+  else), except for the comparison of one model in two ways, the self-hosted runs, the runs at a low level of reasoning and
   the repetition in the other account, which had none. Two arms of Section 6.2 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, and Section 6.5 an objection we expected;
   these arms were designed after the results they qualify were known. Thresholds such as 10 points are our choice, not
