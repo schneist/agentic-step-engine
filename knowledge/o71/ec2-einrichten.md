@@ -43,8 +43,13 @@ dürfte jeder Aufruf viel schneller sein (Vermutung, nicht gemessen); die Probe 
 
 Geprüft am 21.12. nur mit einem Ersatz der aws-CLI (Ablauf, gültiges JSON aller Richtlinien, Sortierung der Spot-Preise;
 Gegenproben: eine abweichende Simulation endet mit `NICHT OK`, ein erlaubter p5-Trockenlauf mit `FEHLER` und Exit 1).
-Gegen AWS noch nicht: Vor dem Block lehnt AWS für ducktest-ase jede EC2-Abfrage ab (21.12., DescribeInstanceTypes und
-DescribeSpotPriceHistory: UnauthorizedOperation).
+**Gegen AWS am 21.12.** (Nutzer: `>>> BLOCK S-ec2 OK`): `ec2-pruefen.sh` acht Zeilen `ok`, Exit 0. Die erste Fassung
+meldete „ducktest-ase darf EC2 ohne Rolle“: Die Gegenprobe las Instanzen, und das darf ducktest-ase schon aus ducktest
+(Block S-ase, `ec2:DescribeInstances`); jetzt prüft sie, dass ducktest-ase ohne Rolle nicht starten darf. Spot zu der
+Zeit am billigsten: g6.xlarge eu-north-1b 0.3501, g6e.xlarge eu-north-1a 0.9306 USD je Stunde (Sicherheitsgruppe dort
+vorhanden). **Kontingent für G-Instanzen in allen sechs Regionen 0** (Spot und On-Demand): vor dem ersten Start in der
+gewählten Region auf mindestens 4 vCPU anheben lassen. Obere Grenze der Tabelle oben mit 0.3501 statt 0.8048: 9.32 und
+15.99, zusammen 25.31 USD.
 
 ## Region (Abweichung von ducktest)
 

@@ -81,6 +81,9 @@ probe() { # erwartet name typ tag
 probe DryRunOperation "Spot g6.xlarge mit Tag: erlaubt (Trockenlauf)" g6.xlarge mit
 probe UnauthorizedOperation "p5.48xlarge: abgelehnt" p5.48xlarge mit
 probe UnauthorizedOperation "g6.xlarge ohne Tag: abgelehnt" g6.xlarge ohne
-if $AWS --profile ducktest-ase --region "$R1" ec2 describe-instances > /dev/null 2>&1; then
-  echo "FEHLER ducktest-ase darf EC2 ohne Rolle"; fehler=1; else echo "ok   ducktest-ase ohne Rolle: kein EC2"; fi
+# Gegenprobe: ducktest-ase selbst darf nicht starten (Lesen darf es schon aus ducktest, Block S-ase: DescribeInstances)
+a=$($AWS --profile ducktest-ase --region "$R1" ec2 run-instances --dry-run --image-id "$ami" --instance-type g6.xlarge \
+    --security-group-ids "$sg" --tag-specifications 'ResourceType=instance,Tags=[{Key=Projekt,Value=auction}]' 2>&1)
+case "$a" in *UnauthorizedOperation*) echo "ok   ducktest-ase ohne Rolle: darf nicht starten";;
+  *) echo "FEHLER ducktest-ase ohne Rolle: $(echo "$a" | maske | tail -1)"; fehler=1;; esac
 exit $fehler
