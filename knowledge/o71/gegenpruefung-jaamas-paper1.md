@@ -598,3 +598,40 @@ Klammer in Beitrag 3 hatte wieder kein Verb: jetzt „… ran on the small round
 eine Feinheit in Abschnitt 9 („On the small rounds“ kann auch den Satzteil zum Text des Werkzeugs erfassen, der auch auf
 16 großen Runden lief; untertrieben, nicht falsch; nicht geändert).
 Vom Leser nicht gelesen: das Verb in der Klammer von Beitrag 3.
+
+## Abhängigkeit, wenige Läufe, keine Vorregistrierung (21. Dezember)
+
+Nutzer 21.12.: „Ja, Statistik und Vorregistrierung in §8 einarbeiten“ (nach den Einwänden 4 und 8 der unabhängigen
+Fassung, `storyline-unabhaengig-fable.md`). Entwurf: Abschnitt 8, zwei neue Punkte. Zusammenfassung und Einleitung
+unverändert. Quellen: README von auction, Versuch 47 (drei Läufe auf 16 großen Runden, Absatz „Does an interval over
+rounds from one run see this?“), Abschnitt 5 des Entwurfs (Intervalle), die Abschnitte „prepared“ der Versuche im README.
+
+- A43. A model's 222 answers in three runs on the small rounds come from 74 buyers in 30 rounds; the intervals drawn so far hold the runs of a buyer or round fixed (Figure 1 rounds, Sections 6.2 and 6.5 buyers); the four models of the tools and Qwen4-35B-A3B ran once on the large rounds; on 16 large rounds with three runs of haiku, sonnet and opus, 1107 of 1107 statements under pivot were own orders, and the standard deviation from redrawing the rounds of run 1 was at least as large as that between runs in four of six cases, smaller in one (0.06 against 0.09) and much smaller for sonnet under pay-as-bid (1.29 against 3.12 points). [Einheit: Antworten und Anteil (Standardabweichung in Prozentpunkten); Nenner: 222 Antworten je Modell, 6 Fälle (drei Modelle, zwei Regeln); Art: Grenze; Vergleich: gleich (dieselben 16 Runden, Lauf 1 gegen drei Läufe)]
+- A44. The predictions of every arm (trials 61 to 65 and 67 in the log) were written in the experiment log under version control before its calls, except one model in two ways, the local runs, the low level of reasoning and the repetition in the other account had none; two arms of Section 6.2 answer reviews of earlier drafts and Section 6.5 an expected objection, all designed after the results they qualify were known; 10 points and the 90 % threshold of Section 6.1 are set, the latter after seeing the data. [Einheit: Läufe (gezählt werden Arme, mit und ohne Vorhersage); Nenner: die Arme der Versuche 61 bis 67 und der Läufe auf Harrysole; Art: Grenze; Vergleich: keiner]
+
+### Bericht des unabhängigen Lesers (21. Dezember, zu A43 und A44)
+
+Gelesen: der Diff, A43 und A44, §5, Ausschnitte aus 6.1 bis 6.5 und Tabelle 1, Versuch 47 im README von auction, die
+Abschnitte „prepared“ von 64, 65 und 67 mit `git log` und Zeitstempeln in `rohdaten`, die Ziehungen in
+`abbildung1_neu.py`, `vergleich67.py`, `vergleich_gemma.py`. Was daraus wurde: (1) Die Zahlen von Versuch 47 stimmen;
+jetzt mit Bezeichnung, was was ist, und „three runs give a rough standard deviation only“. (2) „covered“ und „about
+matched“ verglichen Standardabweichungen wie Intervalle: jetzt „at least as large“, „smaller in one (0.06 against 0.09)“.
+(3) Die Intervalle der Tabellen 2 bis 4 fehlen noch: jetzt „the intervals drawn so far“. (4) „reflect the spread
+between buyers or rounds, not that between repeated calls“ war statistisch ungenau: jetzt „hold the runs … fixed and
+cover the variation between repeated calls only as far as it shows within what is drawn; with one run they contain
+none“. (5) Qwen4-35B-A3B lief auf den großen Runden auch nur einmal: jetzt genannt, die Streuung zwischen Läufen nicht
+gemessen. (6) Käufer einer Runde hängen zusammen, 6.2 und 6.5 ziehen Käufer: jetzt genannt. (7) „222 answers“ nur bei drei
+Läufen: jetzt „in three runs“. (8) Vorhersagen vor den Aufrufen: für 64, 65 und 67 an Commits und Rohdaten belegt (64:
+Commit 17 s vor der ersten Antwort der Probe). (9) „The predictions of each arm“ war überzeichnet, ebenso in §5: Für
+gemma3-27b lokal, Qwen4 lokal, opus-low und sonnet-low und B/C im anderen Konto fand der Leser keine; jetzt „trials 61 to
+65 and 67“ und die Arme ohne Vorhersage genannt, auch in §5. (10) „after readers' objections“ galt für 6.2, für 6.5 war
+es ein erwarteter Einwand: jetzt so, und „all were designed after the results they qualify were known“. (11) Die Schwelle
+von 90 % in 6.1 wurde nach den Daten gesetzt: jetzt genannt. (12) Einheit in A44: angepasst. Nicht übernommen: die 6.1-
+Ziehung „one of three runs each“ (betrifft nicht die Intervalle des Satzes).
+Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen).
+Zweites Lesen (derselbe Leser, 21. Dezember): alle zwölf behoben, (3) und (12) teilweise ((3) bewusst; (12) die Einheit
+nennt jetzt, dass Arme gezählt werden, das Werkzeug verlangt eines seiner Wörter). Vorhersagen von 61 und 62 an Commits
+zusätzlich belegt. Neu: (13) Versuchsnummern kennt der Entwurf sonst nicht: jetzt „every arm … except …“ in §8 und „all
+arms but those named in Section 8“ in §5. (14) Doppelung mit „Runs and coverage“: der Satz gestrichen. (15) „all“ jetzt
+„these arms“, „room to write out reasoning“ wie in §5, das Modell zu „smaller in one“ (haiku unter Listenpreis) genannt.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
