@@ -88,6 +88,18 @@ nur CPU (`-dev none`), 4 Threads, Build `b13435-0c93da0d7` in jeder Antwort; die
 Einstellungen (`configs/llama/*.json`, 4 Threads); für Tempo mehrere Server auf einer Maschine, die sich die Datei
 über mmap teilen. Prozessor (Zen 4 statt Zen 1) bleibt ein Unterschied.
 
+## Werkzeuge für einen Lauf (21. Dezember)
+
+- `tools/aws/ec2-maschine.sh`: Startskript der Maschine (Höchstzeit, Eingabe aus `ein/<name>/eingabe.tgz`, `start.sh`,
+  alle 5 Minuten und am Ende nach `aus/<name>/`, `fertig.txt` mit dem Exit, dann Abschalten = Beenden).
+- `tools/aws/ec2-lauf.sh start|stand|holen|beenden`: Start nur mit `ASE_KOSTEN`, Sperre gegen eine zweite Maschine
+  desselben Namens, Platz im Kontingent nach Abzug von ducktest und 32 vCPU Reserve; Spot, Image Amazon Deep Learning
+  Base Ubuntu 24.04 (SSM-Parameter), Platte 120 GB gp3, Tags `Projekt`, `Lauf`, `Name`.
+- auction `agents/ec2/eingabe-llama.sh` und `agents/ec2/auftrag-llama.sh`: die Eingabe für ein Modell mit llama.cpp wie
+  auf Harrysole und der Auftrag auf der Maschine (auction `4a10920`).
+- Tests ohne AWS: `tools/aws/ec2-test.sh` (13 ok; Gegenprobe mit abgeschalteter Prüfung des Kontingents rot) und auction
+  `agents/ec2/auftrag_test.sh` (7 ok; Gegenprobe rot). Gegen AWS noch nicht gestartet.
+
 ## Betrieb (je Lauf, später)
 
 Die Maschine hat keinen Zugang von außen (kein SSH, kein SSM): Ihr Startskript holt Code und Fragen aus
