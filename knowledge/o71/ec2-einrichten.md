@@ -59,6 +59,25 @@ Regionen, und `ec2-pruefen.sh` sortiert alle Zonen dieser Regionen nach Spot-Pre
 in der gewählten Region stehen; Ergebnisse gehen nach `s3://ducktest-cfd-<konto>/auction-ec2/aus/` (eu-central-1),
 wenige Kilobyte, Transfer vernachlässigbar.
 
+## CPU statt GPU, und ducktest (21. Dezember)
+
+Nutzer: „können wir auch eine Maschine aus der Familie sinnvoll nehmen“ (Standard-Familie, Kontingent schon da), „ja
+bitte erweitern, ducktest wird aber konkurrieren um Kapazität“. Die Rolle darf jetzt auch c7a.4xlarge (16 vCPU,
+32 GiB), m7a.4xlarge (16, 64 GiB) und c7a.8xlarge (32, 64 GiB) starten. CPU ist der Weg von Harrysole (llama.cpp nur auf
+dem Prozessor); der Unterschied GPU gegen CPU entfällt. Kontingent Standard-Spot am 21.12.: 96 vCPU in allen sechs
+Regionen. Spot gerade: c7a.4xlarge eu-north-1b 0.1348, m7a.4xlarge eu-north-1c 0.1566, c7a.8xlarge eu-north-1c 0.2707
+USD je Stunde; beide Läufe beim Tempo von Harrysole 9.75, 11.32 und 19.57 USD (Vermutung zum Tempo; die Probe misst es).
+
+**Rücksicht auf ducktest:** Das Kontingent der Standard-Familie gilt je Region für das ganze Konto, und ducktest startet
+Spot-Maschinen derselben Familie in der billigsten Zone (am 21.12. ein c7a.4xlarge in eu-north-1, `ducktest-49er6`).
+Regeln für auction:
+1. Frei für auction ist je Region Kontingent − belegt (ducktest und auction) − 32 vCPU Reserve für ducktest;
+   `ec2-pruefen.sh` druckt es. Gestartet wird nur, was darin Platz hat.
+2. Wo ducktest läuft, nimmt auction einen anderen Typ (m7a statt c7a), damit nicht beide um denselben Spot-Pool
+   konkurrieren; ein Einzug trifft dann nicht beide zugleich.
+3. auction beendet nur Rechner mit `Projekt=auction` (die Rolle kann nichts anderes).
+4. Vor jedem Start `ec2-pruefen.sh` neu; die Belegung kann sich ändern.
+
 ## Betrieb (je Lauf, später)
 
 Die Maschine hat keinen Zugang von außen (kein SSH, kein SSM): Ihr Startskript holt Code und Fragen aus
