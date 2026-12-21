@@ -43,7 +43,7 @@ Tabelle: `auswertung.txt`, gedruckt von `python3 bin/auswerten.py ergebnisse.jso
 
 Kosten: B aus `total_cost_usd` von `claude --print`. A nach Tarif aus den Tokens des Fills im Record-Log
 (Eingabe 4, Ausgabe 20, Cache lesen 0.20 USD/MTok; Cache schreiben 8 USD/MTok angenommen, steht nicht in der
-Tarif-Tabelle), also obere Schätzung.
+Tarif-Tabelle). Der Tarif 8 trifft die gemessenen Kosten von B (Probe in `zerlegung.txt`: 0.733 gegen 0.733 USD).
 
 Die zwei Läufe aus R, die als „C1 genannt“ zählen (R-B-4, R-B-5), nennen die Zeile „Schwerttrunk_Backbord verletzt
 Regel 'self'“ unter den offenen „!!“-Zeilen. C1 steckt in allen vier Varianten; über alle 40 Berichte zählt
@@ -52,3 +52,15 @@ die Zeile „WIDR Grenze 1.60 x eingehalten: 1.85 x“ zitieren 2 Berichte aus A
 einen Widerspruch (nachgelesen in beiden).
 
 Rohdaten (Klone, Record-Logs, Ergebnisse von `claude --print`) lagen im Scratchpad der Session und sind nicht im Repo.
+
+## Zerlegung der Kosten
+
+Gedruckt von `python3 bin/zerlegung.py tokens.tsv` (Ausgabe `zerlegung.txt`); `tokens.tsv` hat je Lauf die Tokens nach
+Art, einmal aus den Rohdaten gezogen mit `bin/zerlegung.py --aus-laeufen`. Gegenprobe der Rechnung: Tarif 8 auf die
+Tokens von B ergibt 0.733 USD, `total_cost_usd` im Mittel 0.733 USD; mit Tarif 5 wären es 0.575 USD.
+
+1. Ein Lauf in Arm B kostet im Mittel 2.83-mal so viel wie in Arm A (0.733 gegen 0.259 USD), bei gleichem Urteil in 20 von 20 Läufen je Arm. Im Chat stand zuerst „etwa 2.7“, im Kopf gerechnet (L#24). [Einheit: Betrag; Nenner: 20 Läufe je Arm; Art: Befund; Vergleich: ungleich (A nach Tarif aus Tokens, B gemessen; der Tarif trifft B auf drei Stellen)]
+2. Von den 0.473 USD, die B im Mittel mehr kostet, entfallen 0.331 auf Cache schreiben, 0.091 auf Cache lesen und 0.052 auf Ausgabe (Eingabe 0.000; Summe 0.473). [Einheit: Betrag; Nenner: 20 Läufe je Arm; Art: Rechnung; Vergleich: gleich (Tarif 8 auf beiden Armen, Mittel über dieselbe Serie)]
+3. B liest im Mittel 9.81-mal so viele Tokens aus dem Cache wie A und schreibt 4.73-mal so viele hinein; die Ausgabe ist 1.32-mal so groß. A ist ein Modellaufruf, B im Mittel 15.6 Runden (11 bis 22). [Einheit: Anteil; Nenner: 20 Läufe je Arm; Art: Befund; Vergleich: gleich (dieselben Varianten und Klone in beiden Armen)]
+4. Vermutlich treibt die Schleife von B die Kosten: Jede Runde schickt den ganzen bisherigen Verlauf erneut (Systemtext von Claude Code, Werkzeuge, alle Ausgaben voll gelesen), im Mittel 35884 Tokens je Runde; A bekommt jede Ausgabe einmal, gekürzt auf Anfang und Ende (16 kB: `maxBytesPerStep = 16 * 1024` in `core/src/main/scala/ase/core/Ports.scala:36`, in `~/ase-cloud/ase.json` nicht überschrieben). Andere Lesart: nicht die Zahl der Runden, sondern die ungekürzten Ausgaben treiben die Kosten. Probe: nicht getrennt; es fehlt ein Arm B mit Ausgaben auf 16 kB gekürzt und einer mit fester kleiner Rundenzahl. Im Text: „vermutlich“. [Einheit: Betrag; Nenner: 20 Läufe je Arm; Art: Lesart; Vergleich: ungleich (die Arme unterscheiden sich in Rundenzahl, Kürzung und Systemtext zugleich)]
+5. Die Kosten kaufen auch Befund: C1 (Schwerttrunk-Zeile) nennt B in 5 von 20 Berichten, A in 0 von 20 (`c1_alle.txt`). Vermutlich hängt das an der Kürzung, die die Mitte der Ausgabe von gen_heck auslässt. Andere Lesart: B fragt anders oder der Systemtext lenkt anders. Probe: nicht getrennt; es fehlt derselbe Arm A ohne Kürzung. Im Text: „vermutlich“. [Einheit: Läufe; Nenner: 20 Läufe je Arm; Art: Befund, Lesart; Vergleich: ungleich (Arme unterscheiden sich in Kürzung, Systemtext und Werkzeugen zugleich)]
