@@ -916,6 +916,11 @@ lessons:
   - { id: "L#87", type: lesson, status: recorded, source: "findings.md#L#87", verified: 2026-12-20, title: "PDF eines Entwurfs nur mit tools/entwurf-pdf.sh, Kopf aus git", files: [tools/entwurf-pdf.sh, tools/entwurf-pdf.js, tools/entwurf-pdf.css, CLAUDE.md] }
   - { id: "L#88", type: lesson, status: recorded, source: "findings.md#L#88", verified: 2026-12-20, title: "auction-commit.sh committet nicht auf einem Zweig hinter origin", files: [tools/auction-commit.sh, CLAUDE.md] }
   - { id: "L#89", type: lesson, status: recorded, source: "findings.md#L#89", verified: 2026-12-20, title: "Neuer Abschnitt nur aus Aussagen, die vorlage-probe bestanden haben", files: [.claude/skills/veroeffentlichung/SKILL.md] }
+  - { id: "L#96", type: lesson, status: recorded, source: "findings.md#L#96", verified: 2026-12-21, title: "Betrag je Lauf aus dem teuersten Lauf, nie aus dem Mittel", files: [tools/kosten-aus-laeufen.py, CLAUDE.md] }
+  - { id: "L#97", type: lesson, status: recorded, source: "findings.md#L#97", verified: 2026-12-21, title: "EC2-Start: Kontingent prüfen und starten unter Sperre", files: [tools/aws/ec2-lauf.sh, tools/aws/ec2-test.sh] }
+  - { id: "L#98", type: lesson, status: recorded, source: "findings.md#L#98", verified: 2026-12-21, title: "auswerten: Exit 3 für ungültige Antworten, Exit 1 nur Fehler", files: [CLAUDE.md] }
+  - { id: "L#99", type: lesson, status: recorded, source: "findings.md#L#99", verified: 2026-12-21, title: "serie-llama.sh WEITER=1 dockt an laufende Maschinen an" }
+  - { id: "L#100", type: lesson, status: recorded, source: "findings.md#L#100", verified: 2026-12-21, title: "Leitstand-Zeit vorausgeraten: Hook greift, keine neue Folge" }
 evals:
   - id: eval.1
     type: eval
