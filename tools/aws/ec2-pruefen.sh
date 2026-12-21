@@ -107,6 +107,7 @@ probe() { # erwartet name typ tag
   case "$a" in *"$1"*) echo "ok   $2";; *) echo "FEHLER $2: $(echo "$a" | maske | tail -1)"; fehler=1;; esac
 }
 probe DryRunOperation "Spot g6.xlarge mit Tag: erlaubt (Trockenlauf)" g6.xlarge mit
+probe DryRunOperation "Spot m7a.4xlarge mit Tag: erlaubt (Trockenlauf)" m7a.4xlarge mit
 probe UnauthorizedOperation "p5.48xlarge: abgelehnt" p5.48xlarge mit
 probe UnauthorizedOperation "g6.xlarge ohne Tag: abgelehnt" g6.xlarge ohne
 # Gegenprobe: ducktest-ase selbst darf nicht starten (Lesen darf es schon aus ducktest, Block S-ase: DescribeInstances)

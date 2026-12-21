@@ -78,6 +78,16 @@ Regeln für auction:
 3. auction beendet nur Rechner mit `Projekt=auction` (die Rolle kann nichts anderes).
 4. Vor jedem Start `ec2-pruefen.sh` neu; die Belegung kann sich ändern.
 
+Block mit CPU-Typen vom Nutzer ausgeführt (21.12., `>>> BLOCK S-ec2 OK`); `ec2-pruefen.sh` jetzt mit Trockenlauf Spot
+m7a.4xlarge: neun Zeilen `ok`.
+
+**Für das Startskript, aus dem Bericht von Harrysole** (`LLAMA_O71_20261217.md`): Rechner AMD Ryzen 5 PRO 2400G, 29 GiB
+RAM; llama.cpp Release `b13435` von GitHub (`llama-b13435-bin-ubuntu-vulkan-x64.tar.gz`, sha256 gegen GitHub geprüft),
+nur CPU (`-dev none`), 4 Threads, Build `b13435-0c93da0d7` in jeder Antwort; die Qwen4-Datei ist 30.63 GiB groß
+(größer als der RAM dort). Darum m7a.4xlarge (64 GiB): das Modell liegt ganz im RAM. Gleiches Programm, gleiche
+Einstellungen (`configs/llama/*.json`, 4 Threads); für Tempo mehrere Server auf einer Maschine, die sich die Datei
+über mmap teilen. Prozessor (Zen 4 statt Zen 1) bleibt ein Unterschied.
+
 ## Betrieb (je Lauf, später)
 
 Die Maschine hat keinen Zugang von außen (kein SSH, kein SSM): Ihr Startskript holt Code und Fragen aus
