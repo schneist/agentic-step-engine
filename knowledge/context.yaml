@@ -947,6 +947,12 @@ lessons:
   - { id: "L#107", type: lesson, status: recorded, source: "findings.md#L#107", verified: 2026-12-22, title: "„Nicht erreichbar“ ohne Blick auf den Aufwand; Regel in CLAUDE.md" }
   - { id: "L#108", type: lesson, status: recorded, source: "findings.md#L#108", verified: 2026-12-22, title: "Gegenprobe aus falschem Grund rot (wieder L#25); tools/gegenprobe.sh --grund ist Pflicht" }
   - { id: "L#109", type: lesson, status: recorded, source: "findings.md#L#109", verified: 2026-12-22, title: "tools/auction-commit.sh: Tests in drei Gruppen zugleich, gezählt gegen die gesammelten (69 s)" }
+  - { id: "L#110", type: lesson, status: recorded, source: "findings.md#L#110", verified: 2026-12-22, title: "tools/kuerzungsprobe.py: verlorene Einschränkungen beim Kürzen" }
+  - { id: "L#111", type: lesson, status: recorded, source: "findings.md#L#111", verified: 2026-12-22, title: "agents/saetze_artikel.py: Zahlen in Sätzen des Artikels aus den Daten geprüft" }
+  - { id: "L#112", type: lesson, status: recorded, source: "findings.md#L#112", verified: 2026-12-22, title: "kuerzungsprobe.py --neu: neue Sätze mit only, every, none brauchen eine Zählung" }
+  - { id: "L#113", type: lesson, status: recorded, source: "findings.md#L#113", verified: 2026-12-22, title: "Skill veroeffentlichung: ein Gegenbeispiel rechnet beide Meldungen am Löser" }
+  - { id: "L#114", type: lesson, status: recorded, source: "findings.md#L#114", verified: 2026-12-22, title: "quellen-probe.py --belege: zu jeder ABS-Angabe der tragende Satz" }
+  - { id: "L#115", type: lesson, status: recorded, source: "findings.md#L#115", verified: 2026-12-22, title: "tools/zweig-stand.sh: neue Commits auf den Zweigen anderer Sitzungen" }
 evals:
   - id: eval.1
     type: eval
