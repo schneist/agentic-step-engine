@@ -935,7 +935,10 @@ agents of different kinds in one round, and suppliers that are strategic too.
 `schneist/auction` (branch `boerse`, Apache 2.0) [**TODO**: tagged release]. The raw answers are on its branch `rohdaten`,
 one archive per trial, those collected on the author's computer in one archive of their own.
 
-**Funding, competing interests.** [**TODO**]
+**Funding.** This work received no funding. The author paid for the model calls and the rented machines; the organisation in
+whose account part of the trials ran (Section 5) did not pay for them.
+
+**Competing interests.** The author has no competing interests to declare that are relevant to the content of this article.
 
 ## Appendices (to be cut from the existing drafts)
 
