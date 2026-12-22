@@ -842,3 +842,70 @@ ist nicht gemessen; „repair“ nur für die sieben. (f) Abschnitt 9 nennt jetz
 Zusammenfassung drei Stellen geschärft. Nicht umgesetzt: die strengeren Intervalle für A70 (sein Skript: alle sechs Urteile
 bleiben bei 8 und 24 Vergleichen), weil sie hier kein Skript druckt.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen (fast alle in seinem Wortlaut).
+
+## Abgleich mit dem Gutachten: 6.2 gekürzt, Anhang A, kleine Stellen (22. Dezember)
+
+Nutzer 22.12.: „Ja, Fehler beheben, 6.2 kürzen, Anhang A übernehmen und PDF erzeugen“. Grundlage: [abgleich-gutachten.md](abgleich-gutachten.md)
+der Review-Sitzung. Abschnitt 6.2 hat ohne Tabellen etwa die halbe Länge; was herausfiel, steht in
+[zusatz-paper1.md](zusatz-paper1.md) (S1 bis S3), geprüft: Jede Zahl des alten Abschnitts steht im Entwurf oder dort, außer
+92.8 % (205 von 221 steht weiter da). „near the spread between runs“ ist gestrichen, weil die Streuung nirgends beziffert war. Einleitung: ein
+doppelter Satz weg. 3 und 4: Annahmen in Proposition 1, Verweise auf die Folgerung in Anhang A.3. 6.4, 7, 9: Einschränkungen zu
+„two of the five“ und zur Pivot-Regel; 9 nennt das vierzehnte Modell. Zusammenfassung unverändert: Der Vorschlag, dort den Satz zur
+Warteschlange durch das vierzehnte Modell zu ersetzen, ist nicht übernommen, weil der Satz den ersten Einwand des Lesers vom
+22.12. beantwortet. Offen: Anbieter beim Namen nennen.
+
+### Bericht des Lesers zu Anhang A, 6.2 und den kleinen Stellen (22. Dezember, Fassung `7d2dbe7`)
+
+Ein unabhängiger Leser (Helfer ohne Verlauf) mit eigenen Skripten am Löser und an kleinen Märkten. Beweise in A.2 und A.3: kein Fehler; Zahlen von
+6.2 und S1 bis S3: alle richtig zugeordnet. Befunde und was daraus wurde:
+
+1. „opus only without its tool's text“ falsch: mit dem Text sind es 19 von 222, ohne 95 (nachgezählt, `agents/kontrollen_genau.py` in auction). Berichtigt in 1, 7 und 9.
+2. Bemerkungen zu A.3: Unter halber Zahlung gilt die Folgerung im Programm genau; unter doppelter kostet das Runden einen Käufer 6, nicht 1. Neu geschrieben.
+3. Aufschlag: 7 von 74 Käufern haben einen Auftrag unter 101, dort trägt die Folgerung nicht; am Löser bleibt die Meldung die beste (74 von 74). Steht jetzt in A.3 mit Gegenbeispiel.
+4. A.1 beschrieb einen anderen Markt (Frist je Zeitraum, Abnahmequote). Berichtigt: Frist kostet einmal, keine Quote.
+5. Annahme „known workflows“ zu schwach: Unter Rabatt lohnt ein erfundener Auftrag (100 gegen 80). Jetzt „known orders“, auch in Proposition 1.
+6. 6.2: der Teil der ersten Vorhersage zu Qwen4-35B-A3B, der hielt, fehlte. Ergänzt.
+7. 6.2: fünf Einschränkungen beim Kürzen verloren (Rückgang der eigenen Aufträge, Länge der Antworten, „both“ ist nicht die Summe, kein Mehr an Überschuss bei gemma3-27b, gpt-oss-120b denkt). Ergänzt.
+8. 6.2: nächstes Modell auf den großen Runden ist kimi-k2.5, nicht deepseek-v3.2. Beim Namen genannt.
+9. v_b stand für wahr und gemeldet. Jetzt v_b und v̂_b.
+10. Eröffnung von 6.2 zählte die Arme falsch. Neu.
+11. S1 hielt „the counts“ nicht. Tabellen S1 und S2 (`agents/zusatz_tabellen.py`).
+12. Abschnitt 4: „a best statement“, die anderen melden wahr, 6 und 2 unter den verschobenen Zahlungen. Ergänzt.
+13. Abschnitt 7: Die Garantie „held in almost every answer“ verwechselt Regel und Modell. Berichtigt.
+14. Kleinere Wendungen: übernommen.
+
+Aus der Rechnung für S2 bestätigt: 3 öfter, 1 etwa gleich, 4 seltener.
+
+Zweites Lesen (Fassung `649bab3`, nur die geänderten Sätze): Punkte 1 bis 10 und 12 bis 14 erledigt; acht Änderungen, alle übernommen. Die wichtigste
+berichtigt den ersten Bericht: Das Gegenbeispiel unter dem Aufschlag zeigte nichts, weil dort keine Meldung den Auftrag
+unerledigt lässt; mit Wartekosten zeigt es die Aussage (−71 gegen 0, am Löser geprüft). Neu ist Tabelle S3 mit den Intervallen des gekreuzten Arms. Vom Leser nicht
+gelesen: die Sätze aus diesen acht Änderungen und Tabelle S3.
+
+## Menschen in Auktionen, frühere Arbeit, Informationsblatt (22. Dezember)
+
+Nutzer 22.12.: „Ja“ auf die Frage, das Informationsblatt zu prüfen und zu übernehmen, den Absatz über Menschen (Abschnitt 2) und den Hinweis auf die
+Arbeit von 2011 (Abschnitt 3) einzubauen. Vorschläge der Review-Sitzung (`da322e7`, `9ba6f8c`), beide Absätze zu einem verbunden. Zusammenfassungen selbst in OpenAlex
+gelesen; Volltexte von Kagel et al., Li, Scheffel et al. und Bichler et al. 2013 sind von hier nicht zugänglich. Informationsblatt, Fragen 1, 2 und 4 geändert: „gives a
+designer a way to test an agent“ gestrichen (der Artikel nennt es ausdrücklich noch keinen Test), der nachträgliche Vergleich und die Warteschlange genannt, frühere
+Arbeit unter Frage 4 abgegrenzt.
+
+Drittes Lesen (Fassung `0bcf63c`): die acht Punkte des zweiten Berichts erledigt; zehn Änderungen, alle übernommen. Im Entwurf: Absatz heißt „People in auctions“, weil
+zwei der Arbeiten Formate ohne Wahrheit als beste Antwort prüfen; der Satz zu Li sagt nur, was die Zusammenfassung sagt; Abschnitt 3 nennt die Dissertation (Abschnitt 3.1.2
+gelesen), deren Sprache das Programm umsetzt. Im Informationsblatt: öffentliche Entwürfe offengelegt, Zahlen zu den drei Belegen, zwei zu starke Sätze ersetzt.
+Vom Leser nicht gelesen: die Sätze aus diesen zehn Änderungen.
+
+## gemini-neon-high: 387 statt 285 von 518 Fragen (22. Dezember)
+
+Harrysole hat bis zum Ende des Wochenlimits weitergefragt (auction `873a6f4`); die 285 alten Zeilen stehen unverändert darin. Nutzer 22.12.: „Ja, trag die Gemini-Zahlen ein“.
+Ersetzt in Einleitung, Tabellen 1 und 2, Bildunterschrift 1, Abschnitten 6.1, 6.4, 7, 8, 9, Tabelle C.1 und im Informationsblatt: Pivot-Regel 56 von 56 (vorher 41 von 41), ohne beschriebene
+Zahlung 10 von 55 (9 von 41), Median 53.9 % (58.2 %), beste Stufe 54 und 55 von 55 (41 von 41 zweimal) und 55 von 55 zweimal (40 von 40 zweimal). Die Aussagen bleiben;
+Abbildung 1 neu gezeichnet, gleich. Nur Zahlen geändert, nicht neu vom Leser gelesen.
+
+### Zahlen in Sätzen gegen die Daten (22. Dezember, L#111)
+
+`agents/saetze_artikel.py` (auction) rechnet 38 Wendungen des Entwurfs und 4 des Informationsblatts aus den Daten: alle standen richtig da. Ein Satz in 6.4 war mehrdeutig:
+„called in these same ways … in every answer“ gilt nicht für haiku mit dem Text des Werkzeugs (220 von 222). Jetzt „called in the ways just counted“; gezählt vom selben Skript (K-fb5b0d). Nicht neu gelesen.
+
+### Literaturliste (22. Dezember)
+
+Letzte Seiten zu Groves und Kagel, vier Erscheinungsorte und die Tagung EC '26 ergänzt; Belege in [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 22.12. Kein Satz im Text geändert.

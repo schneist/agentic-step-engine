@@ -15,3 +15,4 @@ table { font-size: 7.6pt; width: 100%; }
 th, td { padding: 2px 4px; }
 h1.title { display: none; }
 img { max-width: 100%; height: auto; display: block; margin: 6pt auto; page-break-inside: avoid; }
+sub { line-height: 0; }

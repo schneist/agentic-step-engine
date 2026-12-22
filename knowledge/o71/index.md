@@ -31,6 +31,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
 - [Gutachten zu Paper 1 (Fable-Agent, 22.12.)](gutachten-fable-2026-12-22.md): Bericht wörtlich, Nachprüfung, Rahmen des Nutzers, Plan bis Jahresende
 - [Zuarbeit zu Paper 1: Abschnitt 2 und Literaturliste](abschnitt2-paper1.md) (22.12.; Vergleiche mit Zhou et al. und Gemp et al., Verbundvorteil und Cache; eingebaut in den Entwurf)
+- [Anhang A](anhang-a-paper1.md) (Beweis von Proposition 1 und Folgerung zu den Kontrollen, nachgezählt von `folgerung-probe.py`) und [ergänzendes Material](zusatz-paper1.md) (S1 bis S3 zu Abschnitt 6.2) zu Paper 1; [Informationsblatt für JAAMAS](infoblatt-jaamas.md); [Belege zu den ABS-Quellen](quellen-belege.md); [Abgleich mit dem Gutachten](abgleich-gutachten.md) der Review-Sitzung
 - [Anhang B](anhang-b-paper1.md) (Wortlaut aller Fragen, erzeugt von `anhang-b-paper1.py`) und [Anhang C](anhang-c-paper1.md) (Intervalle, erzeugt von `anhang-c-paper1.py`) zu Paper 1
 - [anhang-a-paper1.md](anhang-a-paper1.md): Anhang A zu Paper 1, Vorschlag: Beweis von Proposition 1 und Folgerung zu den Kontrollzahlungen (Probe: `folgerung-probe.py`)
 - [infoblatt-jaamas.md](infoblatt-jaamas.md): Informationsblatt für die Einreichung, Vorschlag, mit den Fragen der Zeitschrift

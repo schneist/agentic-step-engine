@@ -32,7 +32,7 @@ C.9 to Section 6.3. Only Table C.6 is adjusted for several comparisons.
 | sonnet | text replaced | 100.0 (100.0 to 100.0) | 98.2 (96.4 to 99.6) | – | – |
 | opus | text replaced | 100.0 (100.0 to 100.0) | 57.2 (48.9 to 65.2) | – | – |
 | gemini-hydrogen-low | second tool | 100.0 (100.0 to 100.0) | 95.9 (91.2 to 100.0) | 50.0 (50.0 to 50.0) | 200.0 (200.0 to 200.0) |
-| gemini-neon-high | second tool | 100.0 (100.0 to 100.0) | 22.0 (10.6 to 33.3) | 50.0 (49.9 to 50.0) | 200.0 (200.0 to 200.0) |
+| gemini-neon-high | second tool | 100.0 (100.0 to 100.0) | 18.2 (9.1 to 27.8) | 50.0 (50.0 to 50.0) | 200.0 (200.0 to 200.0) |
 | kimi-k2.5 | API | 59.8 (51.1 to 68.3) | 72.9 (68.2 to 77.5) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) |
 | glm-5 | API | 37.1 (30.1 to 44.3) | 51.4 (44.0 to 58.4) | 100.0 (92.1 to 100.0) | 100.0 (94.7 to 100.0) |
 | deepseek-v3.2 | API | 61.6 (54.0 to 69.0) | 58.2 (52.0 to 64.3) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) |
