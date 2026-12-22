@@ -9,3 +9,4 @@ record/
 *.iml
 .claude/worktrees/
 .ase-lock
+__pycache__/
