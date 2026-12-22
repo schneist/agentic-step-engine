@@ -824,6 +824,7 @@ open:
   - { id: "O#68", type: open, status: resolved, issue: 28, source: "findings.md#O#68", verified: 2026-11-17, resolved_by: "M#65", title: "Fan-out in Modellplänen: bis N = 100 vollständig (Eval 10, M#65)" }
   - { id: "O#72", type: open, status: resolved, issue: 82, source: "findings.md#O#72", verified: 2026-12-07, title: "Ein Lauf, der an einem Ask steht, übersteht den Neustart (nicht für Stufenfolgen)", resolved_by: "D#114" }
   - { id: "O#73", type: open, status: resolved, issue: 154, source: "findings.md#O#73", verified: 2026-12-14, title: "Zusammengehörige Agentenschritte in einer Sitzung des Modells füllen (Anlass: Ersparnis gemeinsamer Sitzungen in O#71, Anhang E; in ase ungemessen)", measurements: ["M#66", "M#67"], resolved_by: "D#116", note: "Prototyp sharedSession (13c2553) durch D#116 ersetzt; offen bis zur Messung der Form; M#66: Erfolg gleich, billiger um 22.0/46.2/12.7 % (haiku/sonnet/opus), nur sonnet getrennt vom Zufall" }
+  - { id: "O#75", type: open, status: open, issue: 200, source: "findings.md#O#75", verified: 2026-12-22, title: "Abnahme eines Lochs (verify) nach jeder Runde statt erst am Ende (aus L#106; nichts gebaut)" }
   - { id: "O#74", type: open, status: open, issue: 155, source: "findings.md#O#74", verified: 2026-12-14, title: "Stufenfolge mit verschiedenen Modellen je Stufe als Serie messen (Series.Key mit Belegung je Stufe)" }
   - { id: "O#71", type: open, status: open, issue: 31, source: "findings.md#O#71", verified: 2026-12-03, title: "Agenten über Auktionen koordinieren (Konzept in architecture.md, O#71; in ase nichts gebaut; Versuch 1 zu b in schneist/auction agents/, b55e72c)" }
   - { id: "O#38", type: open, status: open, issue: 5, source: "findings.md#O#38", verified: 2026-10-30, title: "tighten übernimmt die description mit veralteten Zahlen (niedrig)" }
@@ -941,10 +942,10 @@ lessons:
   - { id: "L#103", type: lesson, status: recorded, source: "findings.md#L#103", verified: 2026-12-22, title: "limit-fenster doppelt und ohne Stream; eine Regel für alle Formen, jedes Ergebnis einmal", files: [tools/limit-fenster.py, tools/limit-fenster-test.sh, CLAUDE.md] }
   - { id: "L#104", type: lesson, status: recorded, source: "findings.md#L#104", verified: 2026-12-22, title: "Nachricht an ducktest abgewiesen, Leitstand ohne Werkzeug; kein zweiter Versuch, Zeile an den Nutzer", files: [CLAUDE.md] }
   - { id: "L#105", type: lesson, status: recorded, source: "findings.md#L#105", verified: 2026-12-22, title: "Flow mit Agentenschritt vor der bezahlten Probe einmal ohne Modell laufen lassen; Folge für alle Flows vorgeschlagen" }
-  - { id: "L#106", type: lesson, status: recorded, source: "findings.md#L#106", verified: 2026-12-22, title: "Richtige Antwort verloren, weil Done fehlte; Abnahme nach jeder Runde als O# vorgeschlagen" }
-  - { id: "L#107", type: lesson, status: recorded, source: "findings.md#L#107", verified: 2026-12-22, title: "„Nicht erreichbar“ ohne Blick auf den Aufwand; Regel vorgeschlagen" }
-  - { id: "L#108", type: lesson, status: recorded, source: "findings.md#L#108", verified: 2026-12-22, title: "Gegenprobe aus falschem Grund rot (wieder L#25); gegenprobe.sh --grund vorgeschlagen" }
-  - { id: "L#109", type: lesson, status: recorded, source: "findings.md#L#109", verified: 2026-12-22, title: "auction-commit: Tests in drei Gruppen zugleich vorgeschlagen (62 s gemessen)" }
+  - { id: "L#106", type: lesson, status: recorded, source: "findings.md#L#106", verified: 2026-12-22, title: "Richtige Antwort verloren, weil Done fehlte; O#75" }
+  - { id: "L#107", type: lesson, status: recorded, source: "findings.md#L#107", verified: 2026-12-22, title: "„Nicht erreichbar“ ohne Blick auf den Aufwand; Regel in CLAUDE.md" }
+  - { id: "L#108", type: lesson, status: recorded, source: "findings.md#L#108", verified: 2026-12-22, title: "Gegenprobe aus falschem Grund rot (wieder L#25); tools/gegenprobe.sh --grund ist Pflicht" }
+  - { id: "L#109", type: lesson, status: recorded, source: "findings.md#L#109", verified: 2026-12-22, title: "tools/auction-commit.sh: Tests in drei Gruppen zugleich, gezählt gegen die gesammelten (69 s)" }
 evals:
   - id: eval.1
     type: eval
