@@ -117,7 +117,7 @@ INTERPRETER (alle über AgentAlg)
   Ohne Pfadargument berührt ein Aufruf das Arbeitsverzeichnis "." (D#27); kombinierte Kurz-Flags (-rn) sind erlaubt, wenn jedes einzelne erlaubt ist.
   Das AdversarialFill-Gesetz gilt für Syscalls der Engine, nicht für Kindprozesse erlaubter Programme.
   ListDir (D#61): breitenweise über eine Warteschlange, je Verzeichnis nach Namen sortiert, Einträge als Pfade unter dem angefragten Pfad, Verzeichnisse mit "/"; Symlinks gezeigt, nicht verfolgt; Verzeichnisse namens .git gezeigt, nicht betreten; höchstens 2000 Einträge, dann ein Hinweis. touched ist das angefragte Verzeichnis.
-  Große Ausgaben: maxBytesPerStep aus der Runner-Konfiguration. Execute liest nicht die ganze Datei in den Heap; Marshalling liefert Ausschnitt (erste/letzte n Zeilen, Gesamtzeilen) mit Hinweis, gezielter zu suchen.
+  Große Ausgaben: maxBytesPerStep aus der Runner-Konfiguration. Execute liest nicht die ganze Datei in den Heap; Marshalling liefert Ausschnitt (erste/letzte n Zeilen, Gesamtzeilen) mit Hinweis, gezielter zu suchen. Zeilen aus der Mitte, die nach Leerraum mit „!!“ beginnen, bleiben stehen: höchstens 40, nur solange der Ausschnitt in maxBytesPerStep passt; der Hinweis nennt ihre Zahl (D#118).
   think: Modelladapter (Fill) mit Ziel, Hülle, Scope-Kontext → Teilterm → DryRun gegen die Hülle des Agentenschritts (CheckedFill) → erst bei ok rekursiv ausführen, ohne erneute Nutzer-Freigabe (D#6). Tiefe mitzählen.
   Laufzeitfehler im Teilterm (D#15): Fehler als Handlungsanweisung ans Modell, neuer Fill mit dem Fehler im Scope; Gelaufenes bleibt gelaufen; zählt gegen Versuche und das Schrittbudget des Agentenschritts. Versuche erschöpft → Lauf endet mit Outcome aborted.
   Outcome eines Laufs: done | ask | aborted.

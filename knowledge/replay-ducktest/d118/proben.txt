@@ -1,0 +1,8 @@
+alt: Gesamturteil: Kette sauber. A Fills 1, 0.5806 USD nach Tarif, 614 s; Zeilen mit Schwerttrunk 0
+   gen_heck: 629 von 689 Zeilen ausgelassen, lange Zeilen abgeschnitten
+   gen_heck: 633 von 693 Zeilen ausgelassen, lange Zeilen abgeschnitten
+neu: Gesamturteil: Kette sauber. A Fills 1, 0.6155 USD nach Tarif, 623 s; Zeilen mit Schwerttrunk 2
+   gen_heck: 619 von 689 Zeilen ausgelassen, lange Zeilen abgeschnitten; Zeilen mit „!!“ daraus: alle 10 folgen
+   gen_heck: 623 von 693 Zeilen ausgelassen, lange Zeilen abgeschnitten; Zeilen mit „!!“ daraus: alle 10 folgen
+Proben zusammen 1.20 USD
+Serie 40 Laeufe: 11.42 USD; Deckel mit Reserve 1.5: 17.13 USD; ganz ohne Cache 24.62 USD
