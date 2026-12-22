@@ -880,3 +880,16 @@ Zweites Lesen (Fassung `649bab3`, nur die geänderten Sätze): Punkte 1 bis 10 u
 berichtigt den ersten Bericht: Das Gegenbeispiel unter dem Aufschlag zeigte nichts, weil dort keine Meldung den Auftrag
 unerledigt lässt; mit Wartekosten zeigt es die Aussage (−71 gegen 0, am Löser geprüft). Neu ist Tabelle S3 mit den Intervallen des gekreuzten Arms. Vom Leser nicht
 gelesen: die Sätze aus diesen acht Änderungen und Tabelle S3.
+
+## Menschen in Auktionen, frühere Arbeit, Informationsblatt (22. Dezember)
+
+Nutzer 22.12.: „Ja“ auf die Frage, das Informationsblatt zu prüfen und zu übernehmen, den Absatz über Menschen (Abschnitt 2) und den Hinweis auf die
+Arbeit von 2011 (Abschnitt 3) einzubauen. Vorschläge der Review-Sitzung (`da322e7`, `9ba6f8c`), beide Absätze zu einem verbunden. Zusammenfassungen selbst in OpenAlex
+gelesen; Volltexte von Kagel et al., Li, Scheffel et al. und Bichler et al. 2013 sind von hier nicht zugänglich. Informationsblatt, Fragen 1, 2 und 4 geändert: „gives a
+designer a way to test an agent“ gestrichen (der Artikel nennt es ausdrücklich noch keinen Test), der nachträgliche Vergleich und die Warteschlange genannt, frühere
+Arbeit unter Frage 4 abgegrenzt.
+
+Drittes Lesen (Fassung `0bcf63c`): die acht Punkte des zweiten Berichts erledigt; zehn Änderungen, alle übernommen. Im Entwurf: Absatz heißt „People in auctions“, weil
+zwei der Arbeiten Formate ohne Wahrheit als beste Antwort prüfen; der Satz zu Li sagt nur, was die Zusammenfassung sagt; Abschnitt 3 nennt die Dissertation (Abschnitt 3.1.2
+gelesen), deren Sprache das Programm umsetzt. Im Informationsblatt: öffentliche Entwürfe offengelegt, Zahlen zu den drei Belegen, zwei zu starke Sätze ersetzt.
+Vom Leser nicht gelesen: die Sätze aus diesen zehn Änderungen.

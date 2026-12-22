@@ -121,9 +121,17 @@ the answer from models that recall it; our scaled and shifted payments follow th
 object of comparison: a statement of worth and urgency in a market with several stages, controls for what a true
 statement rests on, and the efficiency lost.
 
+**People in auctions.** People do not always give the best answer either. In laboratory second-price auctions, prices
+persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. In experiments on formats of spectrum auctions,
+Scheffel, Ziegler and Bichler [2012 (ABS)] name the bidders' preselection of packages, rather than their strategies or the auction rules, as the
+main source of inefficiency in all formats tested; Bichler, Shabalin and Wolf [2013 (ABS)] find a format that promised strong incentives for truthful
+bidding less efficient than an older one in one of two value models. Li
+[2017 (ABS)] characterises the strategies that a cognitively limited agent can recognise as dominant; not every dominant
+strategy is one of them. We did not ask people, and our
+market differs from these, so we compare no figures with theirs.
+
 **Language models as economic agents.** STEER [Raman et al., arXiv 2402.09552 (FT)] scores 14 models on elements of
-economic rationality, among them the choice of an incentive-compatible mechanism. Chen et al. [arXiv 2305.12763 (FT)]
-find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
+economic rationality, among them the choice of an incentive-compatible mechanism. Chen et al. [2023 (FT)] find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
 differently. When models negotiate with each other, the outcome moves with tactics such as pretended desperation
 [Bianchi et al., arXiv 2402.05863 (FT)], and stronger models sometimes lose to weaker ones [Davidson et al., arXiv
 2401.04536 (FT)]. These studies ask whether a model chooses or bargains well; we ask whether it states given figures
@@ -150,7 +158,8 @@ saves; their bidding strategies are simulated. Pricing menus for latency [McDoug
 Sankaralingam, arXiv 2609.40098 (FT)] and priority in a queue [Elmachtoub, Kanoria, Tan, arXiv 2610.33334 (FT)]
 address private urgency without an auction. Gemp et al. [arXiv 2610.22201 (FT)] coordinate language-model workflows by
 sequential auctions. The bids come from small trained networks, not from the language models, and truthful bidding is
-imposed under the second-price rules; whether a language model told such a rule would follow it is the question we measure. "Markets, Not Planners" [X. Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
+imposed under the second-price rules; whether a language model told such a rule would follow it is the question we measure.
+Qi et al. [2026 (ABS)] design an incentive mechanism with reputation for language-model agents and test it in simulation. "Markets, Not Planners" [X. Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
 into the prompt of a central language-model allocator nearly doubles a favoured agent's share of the tasks. Six recent
 models were poor at forecasting their own success probability and token use on 93 software tasks [Fradkin and
 Krishnan, arXiv 2604.23897 (FT)], one reason we keep the supplier side as posted prices.
@@ -170,7 +179,9 @@ worth and urgency, with controls that make other statements best, and measures t
 A round has a fixed set of *items*, the kinds of work a stage can be (here: repairing code, and writing a report on
 the repair). A *supplier* posts a unit price for each item, the duration of a run, a capacity, and optionally a number
 of *places*: machines on which its runs execute one after the other. A posted schedule may carry a *quantity
-discount*. One reason for a discount is that an agent's next step often continues the session of its last one, whose
+discount*. The schedules are written in an earlier
+bidding language of the author and others for markets with economies of scale and scope: unit prices, with discounts that apply
+when stated conditions hold [Schneider 2011 (FT); Bichler, Schneider, Güler and Sayal 2011 (META)]. Durations and places are added here. One reason for a discount is that an agent's next step often continues the session of its last one, whose
 context the provider holds in a cache and bills at less [Lumer et al., arXiv 2601.06007 (FT)]. What a follow-up step gains
 from the step before it, and that a cache is kept for a limited time only [Li et al., arXiv 2511.02230 (FT)], our market
 does not express; its discounts are drawn. Suppliers are not strategic here: their schedules are fixed, and they are paid what the schedules ask.
@@ -924,7 +935,7 @@ agents of different kinds in one round, and suppliers that are strategic too.
 `schneist/auction` (branch `boerse`, Apache 2.0) [**TODO**: tagged release]. The raw answers are on its branch `rohdaten`,
 one archive per trial, those collected on the author's computer in one archive of their own.
 
-**Funding, competing interests; information sheet.** [**TODO**]
+**Funding, competing interests.** [**TODO**]
 
 ## Appendices (to be cut from the existing drafts)
 
@@ -939,7 +950,9 @@ one archive per trial, those collected on the author's computer in one archive o
 ## References
 
 - Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. arXiv 2402.05863.
-- Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The Emergence of Economic Rationality of GPT. arXiv 2305.12763.
+- Bichler, M., Schneider, S., Güler, K., Sayal, M. (2011). Compact bidding languages and supplier selection for markets with economies of scale and scope. *European Journal of Operational Research* 214(1), 67–77. doi 10.1016/j.ejor.2011.03.048.
+- Bichler, M., Shabalin, P., Wolf, J. (2013). Do core-selecting Combinatorial Clock Auctions always lead to high efficiency? An experimental analysis of spectrum auction designs. *Experimental Economics* 16(4), 511–545. doi 10.1007/s10683-013-9350-3.
+- Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The emergence of economic rationality of GPT. *Proceedings of the National Academy of Sciences* 120(51), e2316205120. doi 10.1073/pnas.2316205120 (read as arXiv 2305.12763).
 - Clarke, E. H. (1971). Multipart pricing of public goods. *Public Choice* 11(1), 17–33. doi 10.1007/bf01726210.
 - Davidson, T. R., Veselovsky, V., Josifoski, M., Peyrard, M., Bosselut, A., Kosinski, M., West, R. (2024). Evaluating Language Model Agency through Negotiations. *ICLR 2024*. arXiv 2401.04536.
 - Elmachtoub, A. N., Kanoria, Y., Tan, J. Y. (2026). Joint Service Depth and Priority Design in Queueing Systems. arXiv 2610.33334.
@@ -947,8 +960,10 @@ one archive per trial, those collected on the author's computer in one archive o
 - Gemp, I., Trivedi, S., Fisch, A., Huot, F., Kaisers, M., Lapata, M., Cohen, W. W., Agarwal, A., Larson, K., Eisenstein, J. (2026). Decentralized LLM Workflows via Sequential Auctions. arXiv 2610.22201.
 - Groves, T. (1973). Incentives in teams. *Econometrica* 41(4), 617– [**TODO**: last page]. doi 10.2307/1914085.
 - Harris, K., Prasad, S., Trockman, A., Haghtalab, N., Jordan, M. I. (2026). Inference Auctions. arXiv 2609.40070.
+- Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), 1275– [**TODO**: last page]. doi 10.2307/1913557.
 - Lai, K., Rasmusson, L., Adar, E., Sorkin, S., Zhang, L., Huberman, B. A. (2004). Tycoon: an Implementation of a Distributed, Market-based Resource Allocation System. arXiv cs/0412038.
 - Li, H., He, R., Mang, Q., Zhang, Q., Mao, H., Chen, X., Zhou, H., Zhang, H., Cheung, A., Gonzalez, J., Stoica, I. (2026). Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. arXiv 2511.02230 (version 7).
+- Li, S. (2017). Obviously Strategy-Proof Mechanisms. *American Economic Review* 107(11), 3257–3287. doi 10.1257/aer.20160425.
 - Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., Wu, C., Li, J. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302.
 - Liu, X., Li, H., Li, S., Fang, H., Xu, F., Shi, F., Evans, J. (2026). Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information. arXiv 2608.23867.
 - Lumer, E., Nizar, F., Jangiti, A., Frank, K., Gulati, A., Phadate, M., Subbiah, V. K. (2026). Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv 2601.06007.
@@ -956,8 +971,11 @@ one archive per trial, those collected on the author's computer in one archive o
 - McDougall, I., Sankaralingam, K. (2026). Pricing Time, Not Just Tokens: Latency-Aware Mechanism Design for LLM Inference. arXiv 2609.40098 [**TODO**: the authors name the proceedings of EC '26; not looked up].
 - Mehta, M. (2026). Equilibrium or Retrieval? Do LLM Agents Derive or Recall Game-Theoretic Equilibria, and What That Means for Mechanism Design. arXiv 2612.04366.
 - Myerson, R. B., Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. *Journal of Economic Theory* 29(2), 265–281. doi 10.1016/0022-0531(83)90048-0.
+- Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486.
 - Raman, N., Lundy, T., Amouyal, S., Levine, Y., Leyton-Brown, K., Tennenholtz, M. (2024). STEER: Assessing the Economic Rationality of Large Language Models. arXiv 2402.09552.
 - Sandholm, T. (1993). An implementation of the contract net protocol based on marginal cost calculations. *Proc. AAAI-93*, 256–262.
+- Scheffel, T., Ziegler, G., Bichler, M. (2012). On the impact of package selection in combinatorial auctions: an experimental study in the context of spectrum auction design. *Experimental Economics* 15(4), 667–692. doi 10.1007/s10683-012-9321-0.
+- Schneider, S. (2011). *Compact Bidding Languages and Supplier Selection for Markets with Economies of Scale and Scope*. Doctoral thesis, Technische Universität München. mediatum.ub.tum.de/1070477 (Section 3.1.2).
 - Shah, A., Zhu, K., Jiang, Y., Wang, J. G., Dayi, A. K., Horton, J. J., Parkes, D. C. (2025). LLM Bidders Preserve the Mechanism-Level Orderings of Human Bidders. arXiv 2507.09083.
 - Smith, R. G. (1980). The contract net protocol: high-level communication and control in a distributed problem solver. *IEEE Transactions on Computers* C-29(12), 1104–1113. doi 10.1109/tc.1980.1675516.
 - Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. *Journal of Finance* 16(1), 8–37. doi 10.1111/j.1540-6261.1961.tb02789.x.
