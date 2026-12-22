@@ -33,6 +33,14 @@ for a in "${anhaenge[@]}"; do
   [ -s "$tmp/anhang.md" ] || { echo "entwurf-pdf: kein Abschnitt '## Appendix' oder '## Supplementary' in $a" >&2; exit 1; }
   { echo; cat "$tmp/anhang.md"; } >> "$tmp/paper.md"
 done
+# Tiefgestelltes (v_b, W_−b, Σ_{a≠b}) außerhalb von Code: pandoc liest zwei „_“ einer Formelzeile sonst als Kursivschrift.
+python3 - "$tmp/paper.md" <<'PY' || exit 1
+import re, sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+s = re.sub("(`[^`\n]*`)|(?<=[vpWScΣ\u0302])_(−?[a-z]\\b|\\{[^}\n]+\\})", lambda m: m[1] or f"<sub>{m[2].strip('{}')}</sub>", s)
+open(p, "w", encoding="utf-8").write(s)
+PY
 cp "$hier/entwurf-pdf.css" "$tmp/style.css"
 (cd "$tmp" && pandoc paper.md -s --css style.css --embed-resources --metadata title="$kurz" -o paper.html) || { echo "entwurf-pdf: pandoc gescheitert" >&2; exit 1; }
 node "$hier/entwurf-pdf.js" "$tmp/paper.html" "$tmp/out.pdf" "$kopf" || { echo "entwurf-pdf: Druck gescheitert" >&2; exit 1; }

@@ -55,8 +55,8 @@ The arithmetic of the three proofs is checked in Lean 4 (`knowledge/o71/lean/Boe
 
 **Corollary.** Under the assumptions of A.1, whatever the others state:
 
-- (a) if the buyer pays k times the pivot payment, k > 0, stating every amount divided by k is a best statement;
-- (b) if the buyer pays the pivot payment and a for each of its orders done, and every worth is at least a, stating every worth less a, with the costs of time unchanged, is a best statement. A negative a is a rebate, and the best worths are then higher by its size.
+- \(a\) if the buyer pays k times the pivot payment, k > 0, stating every amount divided by k is a best statement;
+- \(b\) if the buyer pays the pivot payment and a for each of its orders done, and every worth is at least a, stating every worth less a, with the costs of time unchanged, is a best statement. A negative a is a rebate, and the best worths are then higher by its size.
 
 *Proof.* The pivot payment is W_−b − S_−b(x) at the award x (A.1), and W_−b does not depend on b's statement. (a) The buyer's utility is v_b(x) − k·(W_−b − S_−b(x)) = k·[v_b(x)/k + S_−b(x)] − k·W_−b. The bracket is the clearing's objective when b states v_b/k, which is what dividing every amount by k gives, since v_b is linear in the amounts. The clearing then maximises it over all feasible awards, and no other statement leads to a larger one. (b) With n(x) the number of b's orders done in x, the utility is [v_b(x) − a·n(x) + S_−b(x)] − W_−b, and v_b(x) − a·n(x) is b's value when every worth is lower by a. ∎
 
