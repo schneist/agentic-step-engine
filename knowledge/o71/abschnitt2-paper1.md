@@ -157,11 +157,20 @@ Neuer Absatz nach „Language models as bidders“:
 
 Neuheitsaussage (ersetzt den Satz mit dem TODO):
 
-> To our knowledge, from a search of arXiv, AAMAS 2023 to 2026 and IJCAI 2023 to 2025 that did not cover the EC
-> proceedings, no published work puts language-model agents under a free, a charged and a pivotal price of a statement of
+> To our knowledge, from a search of arXiv, AAMAS 2023 to 2026, IJCAI 2023 to 2025 and the titles and abstracts of
+> EC 2023 to 2025 (not EC 2026), no published work puts language-model agents under a free, a charged and a pivotal price of a statement of
 > worth and urgency, with controls that make other statements best, and measures the efficiency lost.
 
 „across ways of calling“ ist gestrichen: Modell und Weg sind nicht getrennt (Rahmen vom 22.12.).
+
+Suche in den EC-Bänden (22.12., `knowledge/o71/ec-suche.py`, OpenAlex): 564 Arbeiten, 25 mit einem Wort zu Sprachmodellen
+oder KI in Titel oder Zusammenfassung (2023: 160 und 1; 2024: 203 und 10; 2025: 201 und 14). Die 25 Titel sind gelesen,
+dazu die Zusammenfassungen der 8 nächsten; keine davon beschreibt Sprachmodelle, die unter verschiedenen Zahlungsregeln
+melden. Am nächsten: „Large Language Models as Simulated Economic Agents“ (2024, 10.1145/3670865.3673513), „Can LLMs
+Mimic Human-Like Mental Accounting and Behavioral Biases?“ (2024, 10.1145/3670865.3673632) und „Latent Neural Coupling
+of Risk and Time Preferences in LLMs“ (2025, 10.1145/3736252.3742588), alle zu wirtschaftlichem Verhalten ohne
+Mechanismus. Eine Arbeit ohne eines der Suchwörter fände die Suche nicht. Der Band 2026 war in Crossref und OpenAlex
+nicht zu finden; er steht darum im Satz als nicht durchsucht.
 
 ## Belege
 
@@ -194,11 +203,11 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 - Elmachtoub, A. N., Kanoria, Y., Tan, J. Y. (2026). Joint Service Depth and Priority Design in Queueing Systems. arXiv 2610.33334.
 - Fradkin, A., Krishnan, R. (2026). MarketBench: Evaluating AI Agents as Market Participants. arXiv 2604.23897.
 - Gemp, I., Trivedi, S., Fisch, A., Huot, F., Kaisers, M., Lapata, M., Cohen, W. W., Agarwal, A., Larson, K., Eisenstein, J. (2026). Decentralized LLM Workflows via Sequential Auctions. arXiv 2610.22201.
-- Groves, T. (1973). Incentives in teams. *Econometrica* 41(4), 617– (letzte Seite **TODO**, in OpenAlex nicht angegeben). doi 10.2307/1914085.
+- Groves, T. (1973). Incentives in teams. *Econometrica* 41(4), 617 (letzte Seite weder in OpenAlex noch in Crossref; auf der Seite des Verlags nachzusehen). doi 10.2307/1914085.
 - Harris, K., Prasad, S., Trockman, A., Haghtalab, N., Jordan, M. I. (2026). Inference Auctions. arXiv 2609.40070.
 - Lai, K., Rasmusson, L., Adar, E., Sorkin, S., Zhang, L., Huberman, B. A. (2004). Tycoon: an Implementation of a Distributed, Market-based Resource Allocation System. arXiv cs/0412038.
 - Li, H., He, R., Mang, Q., Zhang, Q., Mao, H., Chen, X., Zhou, H., Zhang, H., Cheung, A., Gonzalez, J., Stoica, I. (2026). Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. arXiv 2511.02230 (Fassung 7).
-- Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., et al. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302. (**TODO** alle Namen)
+- Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., Wu, C., Li, J. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302.
 - Liu, X., Li, H., Li, S., Fang, H., Xu, F., Shi, F., Evans, J. (2026). Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information. arXiv 2608.23867.
 - Lumer, E., Nizar, F., Jangiti, A., Frank, K., Gulati, A., Phadate, M., Subbiah, V. K. (2026). Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv 2601.06007.
 - Mahajan, K., Balasubramanian, A., Singhvi, A., Venkataraman, S., Akella, A., Phanishayee, A., Chawla, S. (2019). Themis: Fair and Efficient GPU Cluster Scheduling. arXiv 1907.01484.
@@ -213,7 +222,7 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 - Wellman, M. P. (1993). A market-oriented programming environment and its application to distributed multicommodity flow problems. *Journal of Artificial Intelligence Research* 1, 1–23. doi 10.1613/jair.2.
 - Wolski, R., Plank, J. S., Brevik, J., Bryan, T. (2001). Analyzing Market-Based Resource Allocation Strategies for the Computational Grid. *International Journal of High Performance Computing Applications* 15(3), 258–281. doi 10.1177/109434200101500305.
 - Zhou, J., Zhang, Z., Xu, X., Wu, J. (2026). Strategic Calibration in LLM Multi-Agent Systems: Audited Pivot Scoring for Truthful Elicitation. arXiv 2610.33728.
-- Zhou, R., Li, Z., Wu, C., Huang, Z. (2016). An Efficient Cloud Market Mechanism for Computing Jobs With Soft Deadlines. *IEEE/ACM Transactions on Networking* 25(2), 793–805. doi 10.1109/tnet.2016.2609844 (online 2016; Jahr des Bands **TODO**).
+- Zhou, R., Li, Z., Wu, C., Huang, Z. (2017). An Efficient Cloud Market Mechanism for Computing Jobs With Soft Deadlines. *IEEE/ACM Transactions on Networking* 25(2), 793–805. doi 10.1109/tnet.2016.2609844 (Heft vom April 2017 nach Crossref, online 2016; der Text verweist mit „2016“, anzugleichen).
 - Zhu, K., Shah, A., Parkes, D. (2026). Engineering Simplicity: Simple Mechanism Interfaces Steer LLM Agents. arXiv 2609.36365.
 
 ## Entscheidungen des Nutzers, 22. Dezember

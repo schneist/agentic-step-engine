@@ -32,6 +32,8 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Gutachten zu Paper 1 (Fable-Agent, 22.12.)](gutachten-fable-2026-12-22.md): Bericht wörtlich, Nachprüfung, Rahmen des Nutzers, Plan bis Jahresende
 - [Zuarbeit zu Paper 1: Abschnitt 2 und Literaturliste](abschnitt2-paper1.md) (22.12.; Vergleiche mit Zhou et al. und Gemp et al., Verbundvorteil und Cache; vom Leser nicht gelesen)
 - [anhang-b-paper1.md](anhang-b-paper1.md): Anhang B zu Paper 1, Vorschlag: Wortlaut aller Fragen des Entwurfs mit Kontrollen, Zeitkosten und Verträgen, erzeugt von `anhang-b-paper1.py`, 3487 Fragen mit den gesendeten verglichen
+- [anhang-a-paper1.md](anhang-a-paper1.md): Anhang A zu Paper 1, Vorschlag: Beweis von Proposition 1 und Folgerung zu den Kontrollzahlungen (Probe: `folgerung-probe.py`)
+- [infoblatt-jaamas.md](infoblatt-jaamas.md): Informationsblatt für die Einreichung, Vorschlag; Wortlaut der Fragen noch zu vergleichen
 - [harrysole-ohne-texte.sh](harrysole-ohne-texte.sh): Wiederholung von haiku, sonnet und opus ohne Systemtext und Richtlinien auf Harrysole; Auftrag in `CLAUDE_O71_20261222.md`, vom Nutzer am 22.12. freigegeben
 - [Grenzen und offene Punkte](grenzen.md)
 
