@@ -47,6 +47,60 @@ Was das heißt:
 5. Übernehmen: Intervalle, die abhängige Antworten zusammen ziehen (dort je Anfrage, hier je Runde), und ein Satz, dass
    unser „keine Zahlung beschrieben“ und der wirkungslose Satz Kontrollen sind, aber keine wiederholte neutrale Frage.
 
+## Vergleich mit Gemp et al., arXiv 2610.22201
+
+Ganz gelesen (28 Seiten, 15.10.2026). Der Entwurf nennt die Arbeit in einem Satz ohne den wichtigsten Unterschied.
+
+| | Gemp et al. | Paper 1 |
+|---|---|---|
+| Frage | Trägt ein Markt mehrstufige Aufgaben, und bleibt er für die Agenten lohnend? | Melden Modelle wahr, wenn die Regel es lohnt, und was kostet es, wenn nicht? |
+| Wer bietet | ein kleines trainiertes Netz je Agent; das Sprachmodell macht nur die Arbeit | das Sprachmodell, dem die Regel in Worten gesagt wird |
+| Gehandelt | der Zwischenstand der Aufgabe, von Agent zu Agent | Läufe für den ganzen Auftrag eines Käufers |
+| Wahre Gebote | bei den Zweitpreisregeln vorgegeben („we enforce truthful bidding“) | gemessen |
+| Regeln | Erstpreis, Zweitpreis, Zweitpreis ohne Zuschuss (CCV) | Clarke-Pivot, pay-as-bid, Listenpreise |
+| Dringlichkeit, Reihenfolge auf Maschinen, Rabatte | keine | Wartekosten, Frist, Plätze, Mengenrabatt in 40 der 80 großen Runden |
+| Aufgaben | wirklich ausgeführt | dem Modell beschrieben, nicht ausgeführt |
+| Maß | Erfolg, Kosten, Gewinne | wahre Meldungen, verlorener Überschuss |
+
+Folge: Die Hauptaussage bleibt unberührt. „Workflows von Agenten in einer Auktion“ ist nicht neu.
+
+## Verbundvorteil und Cache
+
+Anlass: Nutzer 22.12.: gemeint ist der Cache der Modelle, der die Fehlerkorrektur und Folgeaufgaben, die auf dem letzten
+Schritt aufbauen, billiger macht. Der Folgeschritt setzt den Kontext des vorigen fort; der Anbieter hält ihn im Cache und
+berechnet ihn beim Lesen billiger. Zwei eigene Messungen treffen das:
+
+1. Folgeaufgabe (Versuch 57, [Anhang E](anhang-e.md), E.3): Eine Sitzung, die nach der Reparatur über dasselbe Projekt berichtet, kostet 13.9 % (haiku), 17.6 % (sonnet) und 18.4 % (opus) weniger als eine, die danach über ein anderes berichtet, in 10 von 10 Läufen je Modell. [Einheit: Läufe; Nenner: 10 Läufe je Modell; Art: Befund; Vergleich: ungleich (Bericht über dasselbe gegen ein anderes Projekt, dasselbe Modell, dieselben Läufe; der Beginn jeder Sitzung lag bis auf 24 Sitzungen von haiku im Cache)]
+2. Aufteilung dazu: 70 % (haiku), 62 % (sonnet) und 62 % (opus) des Unterschieds sind Tokens, die in den Cache geschrieben oder daraus gelesen werden, 30, 38 und 38 % sind Ausgabe (`verbund-cache-anteil.py`, aus gerundeten Beträgen). [Einheit: Anteil; Nenner: der Unterschied aus Aussage 1, Mittel über 10 Läufe je Modell; Art: Rechnung; Vergleich: ungleich (dieselben zwei Arme wie Aussage 1, Cache warm)]
+3. Fehlerkorrektur in ase (M#67, `findings.md`): Ursache und Reparatur in einer Sitzung statt in einzelnen Aufrufen ohne Verlauf, mit genau einer nicht bestandenen Abnahme und Korrektur je Lauf: haiku 17.9 % billiger (9 von 10 Paaren, p = 0.0215), sonnet 27.3 % (8 von 10, p = 0.1094), opus 4.7 % (6 von 10, p = 0.7539). Getrennt vom Zufall ist nur haiku; der Anteil der Korrektur allein ist nicht gemessen. [Einheit: Läufe; Nenner: 10 Paare je Modell; Art: Befund; Vergleich: ungleich (Sitzung gegen Aufrufe ohne Verlauf, dasselbe Modell, abwechselnd; System-Prompt beider Arme im Cache)]
+4. Der Vorteil hängt an der fortgesetzten Sitzung: Ein frischer Bericht nach der Reparatur, im selben Verzeichnis, kostet nur 10.3 % (haiku), 1.3 % (sonnet) und 1.8 % (opus) der ganzen Ersparnis weniger als ein Bericht allein, bei haiku mit Läufen, deren Cache kalt war (Tabelle E.15). [Einheit: Betrag; Nenner: 10 Läufe je Modell; Art: Rechnung; Vergleich: ungleich (Bericht nach der Reparatur gegen Bericht allein, dasselbe Modell, Cache bei haiku in 2 Läufen kalt)]
+5. Der Cache trägt den größeren Teil des Verbundvorteils. Andere Lesart: Das Modell liest weniger neu ein und schreibt weniger, auch ohne Preisnachlass des Cache. Probe: nicht getrennt; es fehlt dieselbe Serie ohne Cache. Im Text: „a split of the bill, not a cause“. [Einheit: Läufe; Nenner: 10 Läufe je Modell; Art: Lesart; Vergleich: ungleich (dieselben zwei Arme wie Aussage 1, Cache warm)]
+
+Was daraus folgt:
+
+- **Verbindung zur Dringlichkeit (Überlegung, nicht gemessen).** Der Cache verfällt. Wer den Folgeschritt später oder bei
+  einem anderen Anbieter ausführt, verliert den Vorteil. Warten kostet dann nicht nur den Käufer etwas, sondern macht
+  auch die Arbeit teurer. In unserem Markt fehlt beides. Continuum (Li et al.) zeigt die technische Seite: Pausen
+  zwischen den Schritten lassen den Cache verloren gehen, darum hält es ihn für eine begrenzte Zeit fest.
+- Neu ist der Cache in einer Auktion nicht. Harris et al. planen so, dass gemeinsame Anfänge im Cache bleiben, mit
+  VCG-Zahlungen; IEMAS rechnet den Cache mehrzügiger Gespräche in eine Zuordnung mit Clarke-Pivot-Zahlung ein. In beiden
+  schreibt kein Sprachmodell das Gebot.
+- Unser Markt kennt nur den Mengenrabatt. Ein Nachlass für den Folgeschritt beim selben Anbieter, der nach einer Zeit
+  verfällt, wäre eine Änderung der Gebotssprache und des Lösers in auction; sie fragt den Nutzer, Aufwand nicht geprüft.
+  Bis dahin ist der Verbundvorteil Motiv und Grenze, kein Ergebnis.
+
+Vorschlag für Abschnitt 3 (englisch), nach dem Satz zum Mengenrabatt:
+
+> *Why a discount.* An agent's next step often builds on its last one: it corrects a failed attempt, or reports on what it
+> has just done. If it continues the same session, the provider still holds the earlier context in a cache and charges less
+> for it; on agent sessions prompt caching has been measured to cut the bill by 41 to 80 % [Lumer et al., arXiv 2601.06007
+> (FT)]. In our own sessions on three small repair tasks, one session that repairs a task and reports on it cost 38.4 to
+> 42.4 % less than two sessions. Reporting on the project just repaired, rather than on another one, made the session 13.9
+> to 18.4 % cheaper; 62 to 70 % of that difference is input written to or read from the cache and the rest is output, a split of the
+> bill, not a cause (Appendix E). A quantity discount expresses what any two runs share. It does not express what a
+> follow-up step gains from the step before it, nor that a cache is kept for a limited time only
+> [Li et al., arXiv 2511.02230 (FT)]; our market leaves both out, and its discounts are drawn, not fitted to these sessions.
+
 ## Trifft die Hauptaussage: arXiv 2608.14613
 
 Albayaydh und Zhao, „Do LLM Agents Negotiate Rationally?“ (Juli 2026). Die Zusammenfassung schließt: „mechanism-level
@@ -74,6 +128,13 @@ Nach dem Satz über die klassischen Formen:
 > auctions GPUs among training jobs with a mechanism that gives truthful bids an incentive, for the sake of fair finish
 > times. Closest to our orders, Zhou et al. [2016 (ABS)] let a cloud user bid a worth, a preferred finish time and a
 > penalty for finishing late, in a truthful online auction. In none of them does a language model write the bid.
+
+Statt des Satzes über Gemp et al., und direkt nach Harris et al.:
+
+> Liu et al. [arXiv 2603.17302 (FT)] assign requests to agents with Clarke pivot payments and count what a warm cache
+> saves; their bidding strategies are simulated. Gemp et al. [arXiv 2610.22201 (FT)] coordinate language-model workflows by
+> sequential auctions. The bids come from small trained networks, not from the language models, and truthful bidding is
+> imposed under the second-price rules; whether a language model told such a rule would follow it is the question we measure.
 
 Neuer Absatz nach „Language models as bidders“:
 
@@ -113,8 +174,12 @@ Neuheitsaussage (ersetzt den Satz mit dem TODO):
 | Bianchi et al. | Zusammenfassung: „by pretending to be desolate and desperate, LLMs can improve their payoffs by 20%“ |
 | Davidson et al. | Zusammenfassung: „even the most powerful models sometimes ‚lose‘ to weaker opponents“ |
 | Zhou et al., arXiv 2610.33728 | Tabelle 1 (ohne Hilfe), Tabelle 2 (mit Tabelle der Nutzen), Anhang „Tool-assisted LLM reporting“ (was das Modell sieht) und „RQ2“ („controlled mechanism analyses rather than evidence of unaided LLM behavior“) |
+| Gemp et al. | Abschnitt 3.5: „The reinforcement learning process solely trains a lightweight MLP for each agent“; „For Vickrey and CCV, we enforce truthful bidding“ |
+| Liu et al., arXiv 2603.17302 (IEMAS) | Zusammenfassung: „a VCG-based bipartite matching mechanism“, „explicitly leveraging KV cache-affinity“; Abschnitt 5.4: „We simulate four agent bidding“ strategies. In Teilen gelesen, Beweise nicht geprüft |
+| Lumer et al. | Zusammenfassung: „prompt caching reduces API costs by 41-80%“, „over 500 agent sessions“ |
+| Li et al., arXiv 2511.02230 (Continuum) | Zusammenfassung: „introducing pauses that prevent effective KV reuse across turns“, „When the TTL expires, the KV cache can be automatically evicted“. Anfang gelesen |
 
-Nur bemerkt, nicht im Text: arXiv 2603.17302 (IEMAS, VCG-Zuordnung von Anfragen, Anfang gelesen).
+
 
 ## Literaturliste
 
@@ -130,7 +195,10 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 - Groves, T. (1973). Incentives in teams. *Econometrica* 41(4), 617– (letzte Seite **TODO**, in OpenAlex nicht angegeben). doi 10.2307/1914085.
 - Harris, K., Prasad, S., Trockman, A., Haghtalab, N., Jordan, M. I. (2026). Inference Auctions. arXiv 2609.40070.
 - Lai, K., Rasmusson, L., Adar, E., Sorkin, S., Zhang, L., Huberman, B. A. (2004). Tycoon: an Implementation of a Distributed, Market-based Resource Allocation System. arXiv cs/0412038.
+- Li, H., He, R., Mang, Q., Zhang, Q., Mao, H., Chen, X., Zhou, H., Zhang, H., Cheung, A., Gonzalez, J., Stoica, I. (2026). Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. arXiv 2511.02230 (Fassung 7).
+- Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., et al. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302. (**TODO** alle Namen)
 - Liu, X., Li, H., Li, S., Fang, H., Xu, F., Shi, F., Evans, J. (2026). Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information. arXiv 2608.23867.
+- Lumer, E., Nizar, F., Jangiti, A., Frank, K., Gulati, A., Phadate, M., Subbiah, V. K. (2026). Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv 2601.06007.
 - Mahajan, K., Balasubramanian, A., Singhvi, A., Venkataraman, S., Akella, A., Phanishayee, A., Chawla, S. (2019). Themis: Fair and Efficient GPU Cluster Scheduling. arXiv 1907.01484.
 - McDougall, I., Sankaralingam, K. (2026). Pricing Time, Not Just Tokens: Latency-Aware Mechanism Design for LLM Inference. arXiv 2609.40098 (nach Angabe der Autoren in den Proceedings der EC'26; dort nicht nachgesehen).
 - Mehta, M. (2026). Equilibrium or Retrieval? Do LLM Agents Derive or Recall Game-Theoretic Equilibria, and What That Means for Mechanism Design. arXiv 2612.04366.
