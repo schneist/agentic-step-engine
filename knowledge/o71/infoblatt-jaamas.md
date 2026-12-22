@@ -15,8 +15,11 @@ Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne
 **Vor der Einreichung nötig:**
 
 1. Die vier Fragen stehen im Wortlaut der Zeitschrift (vom Nutzer kopiert, 22.12.). Dazu gehören drei Vorgaben: „We are the first to have done X“ reicht nicht ohne die Bedeutung von X; Belege nur mit den wichtigsten Ergebnissen und ihren Folgen; verwandte Arbeiten möglichst mit Zeitschriften, „Don’t rely only on a conference proceedings“.
-   Aus demselben Text, „Submission of a manuscript implies“: nicht vorher veröffentlicht, nirgends sonst eingereicht, und die Veröffentlichung ist gebilligt „by all co-authors, if any, as well as by the responsible authorities – tacitly or explicitly – at the institute where the work has been carried out“. Ob das hier eine Zustimmung braucht, klärt der Nutzer vor der Einreichung.
+   Aus demselben Text, „Submission of a manuscript implies“: nicht vorher veröffentlicht, nirgends sonst eingereicht, und die Veröffentlichung ist gebilligt „by all co-authors, if any, as well as by the responsible authorities – tacitly or explicitly – at the institute where the work has been carried out“. Eine Zustimmung ist hier nicht nötig (Nutzer, 22.12.).
 2. Nach der Harrysole-Serie noch einmal an Zusammenfassung und Einleitung angleichen.
+3. Entscheiden, ob die früheren Entwürfe öffentlich bleiben (Nutzer 22.12.: agentic-step-engine bleibt öffentlich, „schauen wir nochmal wenn Artikel fertig“). Danach den Satz dazu in Antwort 4 angleichen.
+4. Eigene Prüfung von Zahlen und Quellen durch den Autor, wenn der Artikel fertig ist (Nutzer, 22.12.). Erst danach den Satz dazu in Abschnitt 5 des Entwurfs einsetzen.
+5. Den Nutzer an die Volltexte erinnern (Nutzer, 22.12.: „erinnern später“): Kagel et al. 1987, Li 2017, Scheffel et al. 2012, Bichler et al. 2013. Danach die Sätze in Abschnitt 2 und hier unter Frage 3 daran prüfen und die Marken ABS ersetzen.
 
 ---
 
@@ -70,5 +73,6 @@ No part of this paper has been published. The suppliers' price schedules use an 
 | 1445 von 1447 | Summe über Tabelle 2 ohne die beiden Zeilen mit niedriger Stufe (22.12., Skript in der Sitzung: 220 + 222 × 5 + 74 + 41 von 222 × 6 + 74 + 41) |
 | Fünf Modelle; 2380; 20,7 bis 68,9 %; Punkte je Regel; Warteschlange | Entwurf, Zusammenfassung, Tabellen 2, 4 und 4b, C.7 |
 | J. Zhou et al., Gemp et al. (FT) | [abschnitt2-paper1.md](abschnitt2-paper1.md), Belege |
+| Antwort 4: der Artikel von 2011 enthält weder Käufer mit Dringlichkeit noch Versuche mit Sprachmodellen | Nutzer, 22.12.; in der Dissertation gesucht und nichts gefunden |
 | Antwort 4: noch nichts veröffentlicht | Nutzer, 22.12.; ein späterer Vorabdruck auf arXiv wäre dort zu nennen |
 | Shah et al., Zhu et al. | [entwurf-paper1.md](entwurf-paper1.md), Abschnitt 2; hier nicht neu gelesen |
