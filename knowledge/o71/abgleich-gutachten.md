@@ -79,3 +79,11 @@ Gelesen: Titel bis Anhangsliste, S1 bis S3 und das Informationsblatt; Anhang A n
 5. **6.3 kürzen:** Der Absatz „A self-hosted model“ wiederholt Zahlen aus Tabelle 4 und Abschnitt 6.2. Im Text genügen 83.5 %, 92.92 % mit Intervall und dass die Zählung nicht zeigt, ob das Modell der Regel folgt; der Rest ins ergänzende Material.
 
 Die Sätze unter 3 und 4 hat kein unabhängiger Leser gelesen.
+
+### Nachtrag zu 2, Finanzierung (Nutzer 22.12.)
+
+Auf die Frage, wer das Konto bezahlt hat, in dem ein Teil der Versuche lief, wählte der Nutzer: „Nobody paid extra for the trials, because they ran on an account the organisation already provides.“ „did not pay for them“ verschweigt das. Vorschlag für den Absatz:
+
+> **Funding.** This work received no external funding. Part of the trials (Section 5) ran in an account that an organisation provides and that permits private use; they caused no extra charge. The author paid for all other model calls and for the rented machines.
+
+„permits private use“: Nutzer 22.12. („für private Nutzung vorgegeben“). Der Satz bleibt auch nach der Harrysole-Serie richtig, solange der Artikel Ergebnisse aus diesem Konto nennt; sonst fällt er weg.
