@@ -1,0 +1,5 @@
+A Probe: Ausgabe 7170 Tokens; 0.417 USD (Cache schreiben 5) bis 0.580 USD (8) je Lauf; 442 s
+B Probe: 0.7419 USD gemessen (total_cost_usd), 16 Runden, 477 s
+Serie: 4 Varianten x 2 Arme x n=5 = 40 Laeufe
+Hochrechnung: 23.18 bis 26.45 USD; Deckel mit 1.5 x Reserve: 39.67 USD
+Dauer: 8 Wellen zu 5 parallel x rund 477 s = 64 min ohne Verlangsamung durch Parallelitaet

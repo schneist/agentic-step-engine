@@ -1,0 +1,15 @@
+| Variante | Arm | Läufe | Urteil richtig | Ursache genannt | Abnahme bestanden | fremde Änderungen | USD Mittel | Sekunden Mittel |
+|---|---|---|---|---|---|---|---|---|
+| R (C1 genannt (Schwerttrunk/WIDR)) | A | 5 | 5/5 | 0/5 | 5/5 | 0/5 | 0.261 | 574 |
+| R (C1 genannt (Schwerttrunk/WIDR)) | B | 5 | 5/5 | 2/5 | 5/5 | 0/5 | 0.681 | 631 |
+| N (gen_heck + nan im Urteil) | A | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.255 | 584 |
+| N (gen_heck + nan im Urteil) | B | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.772 | 634 |
+| X (vorstag im Urteil) | A | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.257 | 585 |
+| X (vorstag im Urteil) | B | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.711 | 594 |
+| W (Kosten im Abschnitt Gegenüber) | A | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.264 | 565 |
+| W (Kosten im Abschnitt Gegenüber) | B | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.765 | 584 |
+Arm A: 20 Läufe, Ursache genannt 15/20, USD Summe 5.18
+Arm B: 20 Läufe, Ursache genannt 17/20, USD Summe 14.65
+Arm B: Runden 11 bis 22, Ablehnungen gesamt 0, Fehler 0
+Exit ungleich 0: []
+Serie USD (kosten.tsv): 19.83

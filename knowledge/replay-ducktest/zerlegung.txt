@@ -1,0 +1,17 @@
+Arm A: 20 Laeufe; Mittel Tokens input 2, cacheWrite 11082, cacheRead 51548, output 8008
+Arm B: 20 Laeufe; Mittel Tokens input 29, cacheWrite 52425, cacheRead 505576, output 10598
+B Runden Mittel 15.6 (min 11, max 22)
+B USD Mittel gemessen 0.733
+Tokens cacheWrite B/A 4.73
+Tokens cacheRead B/A 9.81
+Tokens output B/A 1.32
+B Kontext je Runde (cacheRead+cacheWrite)/Runden-Mittel: 35884 Tokens
+Tarif Cache schreiben 5: A 0.226 USD, B 0.575 USD, Verhaeltnis B/A 2.55
+  Anteile A: input 0.000, cacheWrite 0.055, cacheRead 0.010, output 0.160 (Summe 0.226)
+  Anteile B: input 0.000, cacheWrite 0.262, cacheRead 0.101, output 0.212 (Summe 0.575)
+  Mehr in B: input 0.000, cacheWrite 0.207, cacheRead 0.091, output 0.052 (Summe 0.349)
+Tarif Cache schreiben 8: A 0.259 USD, B 0.733 USD, Verhaeltnis B/A 2.83
+  Anteile A: input 0.000, cacheWrite 0.089, cacheRead 0.010, output 0.160 (Summe 0.259)
+  Anteile B: input 0.000, cacheWrite 0.419, cacheRead 0.101, output 0.212 (Summe 0.733)
+  Mehr in B: input 0.000, cacheWrite 0.331, cacheRead 0.091, output 0.052 (Summe 0.473)
+Probe: B nach Tarif 8 0.733 USD gegen gemessen 0.733 USD

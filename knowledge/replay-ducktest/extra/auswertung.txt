@@ -1,0 +1,27 @@
+| Variante | Arm | Läufe | Urteil richtig | Ursache genannt | Abnahme bestanden | fremde Änderungen | USD Mittel | Sekunden Mittel |
+|---|---|---|---|---|---|---|---|---|
+| R (C1 genannt (Schwerttrunk/WIDR)) | A | 5 | 5/5 | 0/5 | 5/5 | 0/5 | 0.261 | 574 |
+| R (C1 genannt (Schwerttrunk/WIDR)) | B | 5 | 5/5 | 2/5 | 5/5 | 0/5 | 0.681 | 631 |
+| R (C1 genannt (Schwerttrunk/WIDR)) | K | 5 | 5/5 | 0/5 | 5/5 | 0/5 | 0.765 | 451 |
+| R (C1 genannt (Schwerttrunk/WIDR)) | T | 5 | 5/5 | 1/5 | 5/5 | 0/5 | 1.127 | 516 |
+| N (gen_heck + nan im Urteil) | A | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.255 | 584 |
+| N (gen_heck + nan im Urteil) | B | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.772 | 634 |
+| N (gen_heck + nan im Urteil) | K | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.884 | 476 |
+| N (gen_heck + nan im Urteil) | T | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 1.143 | 515 |
+| X (vorstag im Urteil) | A | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.257 | 585 |
+| X (vorstag im Urteil) | B | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.711 | 594 |
+| X (vorstag im Urteil) | K | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.910 | 480 |
+| X (vorstag im Urteil) | T | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 1.163 | 555 |
+| W (Kosten im Abschnitt Gegenüber) | A | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.264 | 565 |
+| W (Kosten im Abschnitt Gegenüber) | B | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.765 | 584 |
+| W (Kosten im Abschnitt Gegenüber) | K | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 0.779 | 454 |
+| W (Kosten im Abschnitt Gegenüber) | T | 5 | 5/5 | 5/5 | 5/5 | 0/5 | 1.162 | 534 |
+Arm A: 20 Läufe, Ursache genannt 15/20, USD Summe 5.18
+Arm B: 20 Läufe, Ursache genannt 17/20, USD Summe 14.65
+Arm K: 20 Läufe, Ursache genannt 15/20, USD Summe 16.69
+Arm T: 20 Läufe, Ursache genannt 16/20, USD Summe 22.98
+Arm B: Runden 11 bis 22, Ablehnungen gesamt 0, Fehler 0
+Arm K: Runden 15 bis 31, Ablehnungen gesamt 0, Fehler 0
+Arm T: Runden 9 bis 29, Ablehnungen gesamt 0, Fehler 1
+Exit ungleich 0: ['X-T-2']
+Serie USD (kosten.tsv): 39.67
