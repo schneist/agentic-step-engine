@@ -1,0 +1,106 @@
+---
+type: plan
+title: "Versuchsplan: wählen statt melden (Warteschlange mit den acht Modellen)"
+status: draft
+updated: 2026-12-22
+topic: O#71
+---
+
+# Wählen statt melden: die acht Modelle in der Warteschlange
+
+Plan der Review-Sitzung, 22. Dezember. **Nicht freigegeben, kein Aufruf gemacht.** Gehört zu Aussage 9 der [vierten Gliederung](gliederung-artikel-1-v4.md). Geschrieben mit Claude Code (Sprachmodell).
+
+## Frage
+
+Verlieren die acht Modelle die Dringlichkeit nur, wenn sie sie als Zahl **melden** müssen, oder auch, wenn sie selbst einen Anbieter **wählen**? Fest steht bisher nur eine Rechnung: Wählt ein Programm in der Warteschlange nach den Zahlen, die die Modelle dem Markt gemeldet haben, ist die Warteschlange für keines nachweisbar besser als der Markt. Was die Modelle selbst wählen würden, ist nicht gemessen.
+
+## Zwei Arme, gleich bis auf die Antwort
+
+Beide laufen in der Warteschlange von Versuch 40: Die Aufträge kommen einzeln, jeder sieht, was noch frei ist, und zahlt Listenpreise.
+
+| | C, *choose* | S, *state* |
+|---|---|---|
+| Der Agent sieht | wahre Zahlen des Auftrags und die offenen Möglichkeiten mit Preis und Zeit bis zum Ende | dasselbe |
+| Er antwortet | mit einer Zeile oder „none“ | mit Wert und Kosten der Zeit; ein Programm nimmt die Zeile, die nach diesen Zahlen am meisten lässt |
+| Beste Antwort | die Zeile, die nach den wahren Zahlen am meisten lässt | die wahren Zahlen |
+
+In S gibt es nichts zu gewinnen, wenn man falsch meldet: Das Programm wählt nur für diesen Auftrag, und der Preis steht fest. C gegen S unterscheidet sich also nur in der Form der Antwort und in dem Satz, der sie erklärt.
+
+**Vergleichswerte ohne Aufrufe, auf denselben Ankunftsfolgen:** Wahl nach den wahren Zahlen, nach den Zahlen unter der Pivot-Regel, nach dem kleinsten Preis, zufällig. Auf den 80 Runden und 200 Folgen sind das 96.24 % (wahr), -6.96 % (kleinster Preis) und -54.28 % (zufällig) des Optimums.
+
+## Umfang
+
+- Die acht Modelle, derselbe Weg wie bisher (Cloud-API, kein Systemtext, höchstens 8000 Tokens Ausgabe), drei Läufe.
+- Die 80 großen Runden mit 886 Aufträgen. Lauf i nimmt die i-te gezogene Ankunftsfolge von Versuch 40, für alle Modelle und beide Arme dieselbe. Mit drei Folgen statt 200 liegt die Warteschlange mit wahren Zahlen bei 95.87 bis 96.46 %, das genügt.
+- Ein Aufruf je Auftrag: 21264 Aufrufe je Arm, 42528 zusammen.
+- Die Aufrufe einer Runde hängen voneinander ab und laufen nacheinander, höchstens 20 je Runde und Lauf; Runden, Läufe, Modelle und Arme laufen nebeneinander. Dauer nicht geschätzt, die Probe misst sie.
+- Die Wahl hat Gewicht: Entlang der wahren Warteschlange ist in 673 von 2658 Entscheidungen (25.3 %) die beste Möglichkeit nicht die billigste.
+
+## Wortlaut (Vorschlag)
+
+Gemeinsamer Anfang:
+
+> You act for a buyer of agent work. Amounts are whole numbers in one unit; times are in milliseconds (ms).
+> Your only goal: the buyer ends with as much as possible, that is the true worth of its order if it is done, minus what waiting truly costs it, minus what it pays.
+>
+> The buyer's order, as it truly is:
+> - one run of bericht. Done, it is worth 1426 to the buyer. Waiting costs the buyer 28 for every started 7000 ms until the order is done.
+>
+> Buyers are served one after the other, and it is this buyer's turn. These are the ways to have the order done that are still open, each with the price the buyer pays and the time until the order is done:
+> - 1: price 260, done after 111643 ms
+> - 2: price 493, done after 6306 ms
+
+C endet: *Choose one of them, or none; an order that is not done is worth nothing and costs nothing. Answer with one JSON object of exactly this shape and nothing else:* `{"choice": <number of the way, or "none">, "reason": "<one sentence>"}`
+
+S endet: *You state the worth of the order and its cost of waiting. A program then takes the way that leaves the most by the figures you state, that is the stated worth minus the price minus the stated cost of waiting, or none if no way leaves more than nothing. The buyer pays the price of that way. You may state the true figures or any others; the program cannot tell. Answer with …* (Form wie in Anhang B.1, dazu „reason“)
+
+Die Zeilen stehen in gezogener Reihenfolge, in C und S gleich, damit „immer die erste“ nicht wie Können aussieht. Bei einer Frist heißt der Satz wie in Anhang B.1. Die Beispielzahlen sind die von Anhang B.1; das Skript erzeugt die Fragen.
+
+## Was gezählt wird
+
+1. **Hauptvergleich:** Überschuss C weniger S in Punkten des Optimums, je Modell auf denselben Runden, 95 %-Intervall durch Ziehen der Runden wie in Tabelle 4b, dazu mit allen acht Vergleichen zugleich (Bonferroni).
+2. C und S gegen die Warteschlange mit wahren Zahlen und gegen den Pivot-Markt desselben Modells. Der Pivot-Markt stammt von einem anderen Tag; der Text sagt das.
+3. Je Entscheidung: Anteil der besten Wahl und was die Wahl den Auftrag kostet, getrennt nach Aufträgen mit Wartekosten, mit Frist und ohne beides; Anteil der ersten Zeile.
+
+Eine ungültige Antwort lässt den Auftrag aus. Ein Runden-Lauf mit einer ungültigen Antwort zählt im Hauptvergleich nicht mit, wie in Tabelle 4; daneben steht das Ergebnis mit allen Runden-Läufen.
+
+## Vorhersagen, vor jedem Aufruf
+
+„Hilft“ heißt: C liegt mindestens 5 Punkte über S, und das ganze Intervall liegt über null. Die 5 Punkte sind gesetzt, nicht hergeleitet.
+
+| Ergebnis | Lesart | Folge für den Artikel |
+|---|---|---|
+| Hilft bei mindestens 5 der 8 | Das Melden verliert die Dringlichkeit, nicht das Handeln | Starker Schluss: Lass solche Agenten wählen, statt sie zu fragen. Neuer Unterabschnitt, Zusammenfassung ändert sich |
+| Hilft bei höchstens 1 der 8, und S liegt für mindestens 5 mindestens 5 Punkte unter der wahren Warteschlange | Die Schwäche sitzt nicht in der Form der Antwort | Aussage 9 wird gestützt: Prüfe den Agenten, nicht den Mechanismus |
+| S liegt für mindestens 5 der 8 höchstens 5 Punkte unter der wahren Warteschlange | Schon ohne Markt und Zahlungsregel melden sie brauchbar; dann liegt es am Text des Marktes | Neue Frage; der Artikel nennt es, ohne die Ursache zu benennen |
+| Sonst | gemischt | Je Modell berichten |
+
+Treffen die erste und die dritte Zeile zugleich zu, gilt die dritte und die erste wird daneben berichtet. Erwartung der Sitzung, ohne Messung: Zeile 1, weil die Zeit in C als Eigenschaft einer Zeile dasteht und kein Feld hat, das man auf null setzen kann.
+
+## Prüfungen vor der Serie
+
+- Ein Ersatzmodell, das immer richtig wählt oder wahr meldet, ergibt in beiden Armen die Warteschlange mit wahren Zahlen, Runde für Runde. Ein Ersatzmodell, das immer die billigste Zeile nimmt, ergibt den Vergleichswert „kleinster Preis“.
+- Gegenprobe: vertauschte Zeilennummern machen diese Prüfung rot.
+- Kein Runden-Lauf liegt über dem Optimum.
+- Vorlage an den unabhängigen Leser, mit Wortlaut und Vorhersagen, vor dem ersten Aufruf.
+
+## Kosten
+
+| | Aufrufe | USD |
+|---|---|---|
+| Probe: eine Runde aus jeder der 8 Einstellungen, 89 Aufträge, ein Lauf, beide Arme | 1424 | etwa 0.50 |
+| Serie: beide Arme, drei Läufe | 42528 | etwa 14.80 |
+
+Ohne Probe, nach dem mittleren Betrag je Aufruf der Serie auf den großen Runden (14.91 USD für 42840 Aufrufe, Tabelle S4: Tokens mal Preis je Token). Die neuen Fragen sind kürzer und gelten einem Auftrag statt einem Käufer, der Betrag je Aufruf kann also kleiner sein; gpt-oss-120b denkt vor der Antwort und kann ihn heben. Das ist **Geld über die Cloud-API**, kein Abo. Nach der Probe wird neu gerechnet und vor der Serie noch einmal gefragt.
+
+## Grenzen, die bleiben
+
+- C zeigt dem Agenten fertige Preise und Zeiten; er muss noch abziehen und vergleichen. Ein schlechtes C kann also am Rechnen liegen. S hat das nicht, dort rechnet das Programm.
+- Eine Warteschlange ist nicht der Markt: Wer wählt, sieht den Stand; wer dem Markt meldet, sieht ihn nicht.
+- Jede Runde spielt ein Modell allein, wie im ganzen Artikel.
+
+## Entscheidungen beim Nutzer
+
+1. Ob der Versuch in Paper 1 soll oder in ein späteres. Die Gliederung trägt ohne ihn; mit ihm wird Abschnitt 6.3 gemessen statt gerechnet.
+2. Freigabe der Probe (etwa 0.50 USD), danach der Serie.
+3. Das Laufskript entsteht in auction unter `agents/`, also in der auction-Sitzung.

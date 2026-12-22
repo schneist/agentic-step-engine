@@ -38,6 +38,9 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [vergleich-menschen-bichler.md](vergleich-menschen-bichler.md): Laborversuche mit Menschen um Bichler, Absatz für Paper 1 und zwei Wege zu einem direkten Vergleich
 - [abgleich-gutachten.md](abgleich-gutachten.md): Entwurf Paper 1 (cedb85f) gegen das Gutachten vom 22.12., offene Punkte mit Vorschlägen
 - [harrysole-ohne-texte.sh](harrysole-ohne-texte.sh): Wiederholung von haiku, sonnet und opus ohne Systemtext und Richtlinien auf Harrysole; Auftrag in `CLAUDE_O71_20261222.md`, vom Nutzer am 22.12. freigegeben
+- [gliederung-artikel-1-v4.md](gliederung-artikel-1-v4.md): vierte Gliederung zu Paper 1, Vorschlag vom 22.12.: Geschichte, Zusammenfassung, Hauptaussagen, Umbau der Abschnitte
+- [versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md): Versuchsplan, die acht Modelle in der Warteschlange, wählen gegen melden; nicht freigegeben
+- [warteschlange-gemeldet.py](warteschlange-gemeldet.py): Warteschlange von Versuch 40 mit den gemeldeten statt den wahren Zahlen, ohne Modellaufruf
 - [Grenzen und offene Punkte](grenzen.md)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
