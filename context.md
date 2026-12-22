@@ -202,6 +202,7 @@ Siehe findings.md, Abschnitt "Offen". Werden beim OK zu Schritt 1 entschieden un
 - **Abgelehnter Aufruf** (O#71, L#60, `agents/abgelehnt.py` in auction): Ein Werkzeugaufruf, den das Gerüst einer Sitzung nicht freigegeben hat (Feld `permission_denials` im Ergebnis der CLI). Kostet einen Zug und kann eine Prüfung aus einem Grund scheitern lassen, der beim Gerüst liegt, nicht beim Modell; vor einer Serie über die Probe zu zählen.
 - **Limit-Fenster** (L#51, `tools/limit-fenster.py`): die letzten 5 Stunden, über die das Konto die Aufrufe der Serien und die Sitzung selbst gegen sein Limit zählt.
 - **Kostenwächter** (`agents/kostenwaechter.py` in auction, seit Versuch 50 im Scratchpad, seit Versuch 54 im Repository): summiert die Kosten einer laufenden Serie und beendet ihre Läufe an der genannten Grenze oder beim ersten Aufruf, den das Limit des Kontos abweist.
+- **Ersatzmodell** (L#105, `tools/ersatzmodell.py`): ein Dienst auf dem eigenen Rechner, der sich wie Ollama meldet und vorgegebene Antworten liefert. Prüft einen Flow mit Agentenschritt bis zum Ende, ohne Modell und ohne Kosten; über die Güte eines Modells sagt er nichts.
 
 ## 8. Warum
 
