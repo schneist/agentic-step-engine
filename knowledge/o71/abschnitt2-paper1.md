@@ -86,8 +86,10 @@ Was daraus folgt:
   VCG-Zahlungen; IEMAS rechnet den Cache mehrzügiger Gespräche in eine Zuordnung mit Clarke-Pivot-Zahlung ein. In beiden
   schreibt kein Sprachmodell das Gebot.
 - Unser Markt kennt nur den Mengenrabatt. Ein Nachlass für den Folgeschritt beim selben Anbieter, der nach einer Zeit
-  verfällt, wäre eine Änderung der Gebotssprache und des Lösers in auction; sie fragt den Nutzer, Aufwand nicht geprüft.
-  Bis dahin ist der Verbundvorteil Motiv und Grenze, kein Ergebnis.
+  verfällt, wäre eine Änderung der Gebotssprache und des Lösers in auction; Aufwand nicht geprüft.
+- **Entschieden (Nutzer 22.12.: „Ja, Cache nur als Motiv, verfallender Nachlass ins zweite Paper“):** In Paper 1 ist der
+  Cache Motiv und Grenze, kein Ergebnis. Der verfallende Nachlass für Folgeschritte gehört in Paper 2. Die Änderung in
+  auction und bezahlte Läufe dafür sind damit nicht freigegeben; sie fragen den Nutzer einzeln.
 
 Vorschlag für Abschnitt 3 (englisch), nach dem Satz zum Mengenrabatt:
 
