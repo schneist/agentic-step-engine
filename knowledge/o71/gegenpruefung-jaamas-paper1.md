@@ -893,3 +893,10 @@ Drittes Lesen (Fassung `0bcf63c`): die acht Punkte des zweiten Berichts erledigt
 zwei der Arbeiten Formate ohne Wahrheit als beste Antwort prüfen; der Satz zu Li sagt nur, was die Zusammenfassung sagt; Abschnitt 3 nennt die Dissertation (Abschnitt 3.1.2
 gelesen), deren Sprache das Programm umsetzt. Im Informationsblatt: öffentliche Entwürfe offengelegt, Zahlen zu den drei Belegen, zwei zu starke Sätze ersetzt.
 Vom Leser nicht gelesen: die Sätze aus diesen zehn Änderungen.
+
+## gemini-neon-high: 387 statt 285 von 518 Fragen (22. Dezember)
+
+Harrysole hat bis zum Ende des Wochenlimits weitergefragt (auction `873a6f4`); die 285 alten Zeilen stehen unverändert darin. Nutzer 22.12.: „Ja, trag die Gemini-Zahlen ein“.
+Ersetzt in Einleitung, Tabellen 1 und 2, Bildunterschrift 1, Abschnitten 6.1, 6.4, 7, 8, 9, Tabelle C.1 und im Informationsblatt: Pivot-Regel 56 von 56 (vorher 41 von 41), ohne beschriebene
+Zahlung 10 von 55 (9 von 41), Median 53.9 % (58.2 %), beste Stufe 54 und 55 von 55 (41 von 41 zweimal) und 55 von 55 zweimal (40 von 40 zweimal). Die Aussagen bleiben;
+Abbildung 1 neu gezeichnet, gleich. Nur Zahlen geändert, nicht neu vom Leser gelesen.

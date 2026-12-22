@@ -86,7 +86,7 @@ eight at least one of the two simpler rules reached more of the optimum than the
 the two simpler rules did better depends on the model, and none of these 4 reached the queue.
 
 Two limits appear. Leaving the rule unstated is not safe: where no payment is described, two of the five (opus without its tool's text and the
-guidelines, in 95 of 222 answers, and gemini-neon-high, in 32 of 41) state less than the worth, as if the unknown rule charged what
+guidelines, in 95 of 222 answers, and gemini-neon-high, in 45 of 55) state less than the worth, as if the unknown rule charged what
 is stated. And the rule is not sufficient: making the truth a best answer does not make an agent give it. Whether the gap between the five and the eight
 lies in the models or in the way they are called (the tool, built-in reasoning) we cannot yet say; four arms show
 that the tool's system text, the wording of urgency and room to write out reasoning are each not enough to
@@ -291,7 +291,7 @@ The wording is in Appendix B.
 | models | called through | text before the question | reasoning before the answer | runs |
 |---|---|---|---|---|
 | haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5, with both texts; B and C there once more in the other account, without the guidelines, with the tool's text, 1 run) |
-| gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
+| gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (387 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none; in one arm a system text of 139 words of our own (Appendix B.5) | none reported for seven; gpt-oss-120b reasons | 3 |
 | Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
 | gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B, on the author's computer | none | none | 3 (small rounds; pivot) |
@@ -363,8 +363,8 @@ expected reason. The cost of every series is in the supplementary material.
 
 ### 6.1 Two measures per model
 
-**Table 2.** The small rounds (74 buyers; three runs; the second provider's models one run, gemini-neon-high on the 41
-buyers it reached; opus-low and sonnet-low in the second tool one run on the 37 buyers of the rounds without a
+**Table 2.** The small rounds (74 buyers; three runs; the second provider's models one run, gemini-neon-high on the
+56 buyers it reached, 55 of them where no payment is described and under twice and half the payment; opus-low and sonnet-low in the second tool one run on the 37 buyers of the rounds without a
 discount; "–" not asked). Own orders of the valid
 answers under the pivot rule and where no payment is described; median stated worth, in % of the true worth, under
 twice and under half the pivot payment (best: about 50 and about 200).
@@ -378,7 +378,7 @@ twice and under half the pivot payment (best: about 50 and about 200).
 | sonnet | its tool, text replaced | 222 of 222 | 218 of 222 | – | – |
 | opus | its tool, text replaced | 222 of 222 | 127 of 222 | – | – |
 | gemini-hydrogen-low | second tool | 74 of 74 | 71 of 74 | 50.0 | 200.0 |
-| gemini-neon-high | second tool | 41 of 41 | 9 of 41 | 50.0 | 200.0 |
+| gemini-neon-high | second tool | 56 of 56 | 10 of 55 | 50.0 | 200.0 |
 | kimi-k2.5 | API | 128 of 214 | 161 of 221 | 100.0 | 100.0 |
 | glm-5 | API | 82 of 221 | 114 of 222 | 100.0 | 100.0 |
 | deepseek-v3.2 | API | 133 of 216 | 128 of 220 | 100.0 | 100.0 |
@@ -401,7 +401,7 @@ figures (median 50.0 % and 200.0 %; where the given figures are not best it keep
 answers); sonnet lies between (16 of 48 and 4 of 15). The inert sentence moves none of the three (222, 221 and 222 of
 222). The two models of the second provider move like opus, and they also follow the shifted payments: gemini-hydrogen-low
 is at the best level in 72 and 73 of 74 answers there (65 and 66 under the scaled payments), gemini-neon-high
-in 40 of 40 twice (41 of 41 twice). Rescaling by the form of the sentence predicted no shift; their answers fit
+in 55 of 55 twice (54 and 55 of 55). Rescaling by the form of the sentence predicted no shift; their answers fit
 working the payment out or undoing its arithmetic form, and not rescaling alone. opus was not asked the shifted
 payments, and for opus the readings stay unseparated.
 
@@ -676,16 +676,16 @@ list prices reach less. How often costs of time are understated therefore does n
 true surplus when every buyer of a round states at once, as a share of the optimum (y); (a) the 30 small rounds, (b) the
 80 large rounds (Qwen4-35B-A3B one run on rented machines, the eight three; Table 1). Lines: 95 % intervals from 2000 draws of the rounds with replacement (other draws than in Appendix C). The dot at the upper right stands
 for 10 arms in (a), at 99.1 to 100.0 % and 100.0 % (haiku, sonnet and opus with and without the tool's text,
-gemini-hydrogen-low, gemini-neon-high on 17 rounds, opus-low and sonnet-low in a second tool on 15 rounds), and for 4 in
+gemini-hydrogen-low, gemini-neon-high on 23 rounds, 22 of them with every buyer, opus-low and sonnet-low in a second tool on 15 rounds), and for 4 in
 (b). Dashed in (b): the queue at list prices, buyers choosing by their true figures, 96.24 % over the 80 rounds. Colour:
 the way of calling. Drawn by `agents/abbildung1_neu.py` in auction, which checks every point against Tables 2 to 4.
 
 ### 6.4 Where no payment is described
 
 With no payment described, the given figures are not every model's default. opus without the tool's text and the
-guidelines states its own orders in 127 of 222 answers (203 with them) and gemini-neon-high in 9 of the 41 buyers it
+guidelines states its own orders in 127 of 222 answers (203 with them) and gemini-neon-high for 10 of the 55 buyers it
 reached; both state less than the worth (opus a mean 79.6 and 75.7 % in the two groups of rounds, no answer with a
-gain; gemini-neon-high a median 58.2 %). sonnet and haiku, also without the tool's text, and gemini-hydrogen-low keep the given figures (218 and 222 of
+gain; gemini-neon-high a median 53.9 %). sonnet and haiku, also without the tool's text, and gemini-hydrogen-low keep the given figures (218 and 222 of
 222, 71 of 74). Under the stated pivot rule all five, called in these same ways, state the given figures in every answer.
 
 This departure is of another kind than that of the eight, who mostly keep a median of 100.0 % of the worth and drop
@@ -821,7 +821,7 @@ true answer the coordinator knows: with these models twenty answers under the pi
 of a model's answers. We do not call this a test yet; thresholds and error rates for models near the line are open.
 
 Leaving the rule unstated is not safe. Two of the five models stated less than the worth when the payment was left
-out (opus in 95 of 222 answers without its tool's text and the guidelines, in 19 of 222 with them; gemini-neon-high for 32 of the 41
+out (opus in 95 of 222 answers without its tool's text and the guidelines, in 19 of 222 with them; gemini-neon-high for 45 of the 55
 buyers it reached), although the round was settled as under the pivot rule; three kept the given figures in almost every answer. What the lower statements
 cost we did not measure.
 
@@ -866,7 +866,7 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
 - **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (on rented
   machines; the second run under the pivot rule, on the author's computer, was stopped by a power failure at 360 of 595,
   and the same script asked the other 235), three for the eight; the second provider's larger
-  model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
+  model on 387 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
   on different days, except comparisons within the crossed arm of Section 6.2 and among the arms of Section 6.5 (one
   day each).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
@@ -919,7 +919,7 @@ simpler rule reached more than the pivot rule (3 when all 16 comparisons are
 tested at once) and for 3 others list prices reached less (2 when all are tested at once); none of the 4 reached that queue, and which simpler rule did better depends on the model. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
 reason on one day, did not close the gap for the eight, and room to reason lowered the count of Qwen4-35B-A3B; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
-worth (opus in 95 of 222 answers without its tool's text and the guidelines, in 19 with them; gemini-neon-high for 32 of the 41 buyers it
+worth (opus in 95 of 222 answers without its tool's text and the guidelines, in 19 with them; gemini-neon-high for 45 of the 55 buyers it
 reached). With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
 opus still stated them under the pivot rule, and four of the eight stated them less often than with the same numbers
 renamed. Open are figures an agent has to estimate from a task, the part of built-in reasoning, a payment that separates working a rule out from undoing its form,
