@@ -221,7 +221,8 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 - **Hauptaussage angenommen:** „Eine Regel, die Wahrheit belohnt, macht Agenten nicht von selbst ehrlich. Bei 4 von 8 Modellen brachte eine einfachere Regel mehr, welche, hängt vom Modell ab.“ Im Text steht dabei, dass 3 der 8 bleiben, wenn alle 16 Vergleiche zugleich geprüft werden (auction 98414d9, `agents/intervalle.py`, Aussagen 1 und 2). Titel, Hauptaussage und Zusammenfassung gehen trotzdem zuerst an den unabhängigen Leser.
 - **Repositories:** ase und auction sind gewollt öffentlich. Der Punkt „auction öffentlich machen“ ist damit erledigt.
 - **KI-Nutzung:** Wortlaut angenommen (Abschnitt unten).
-- **Offen beim Nutzer:** Finanzierung und Interessenkonflikte; ob der Zusatz zur eigenen Prüfung zutrifft.
+- **Finanzierung und Interessenkonflikte:** Nutzer: „Keine Finanzierung, selbst bezahlt, keine Interessenkonflikte“ (Text unten).
+- **Offen beim Nutzer:** ob der Zusatz zur eigenen Prüfung zutrifft; wie die Angabe „selbst bezahlt“ zum Konto der Organisation passt.
 
 ## Erklärung zur KI-Nutzung (22. Dezember, Wortlaut vom Nutzer angenommen)
 
@@ -236,3 +237,15 @@ Nur wenn es bei der Einreichung zutrifft, vor dem letzten Satz:
 > The author checked the statements and figures of the article against the scripts and the result files, and the cited passages against their sources.
 
 Verweis am Ende: „**Use of language models.** See Section 5.“ Nicht vom unabhängigen Leser gelesen; der Entwurf ist nicht geändert.
+
+## Finanzierung und Interessenkonflikte (22. Dezember, nach Angabe des Nutzers)
+
+> **Funding.** This research received no external funding. The costs of the work were borne by the author.
+>
+> **Competing interests.** The author has no competing interests to declare that are relevant to the content of this article.
+
+**Vor dem Einbau zu klären:** Laut Entwurf (Abschnitt 5) lief ein Teil der Versuche über das Konto einer Organisation. Hat sie diese Aufrufe bezahlt, stimmt der zweite Satz zur Finanzierung nicht; dann lautet er:
+
+> The costs of the work were borne by the author, except for the calls made through an account provided by an organisation (Section 5), which had no role in the design, the analysis or the decision to publish.
+
+Der letzte Halbsatz nur, wenn er zutrifft.
