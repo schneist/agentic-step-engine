@@ -909,3 +909,41 @@ Abbildung 1 neu gezeichnet, gleich. Nur Zahlen geändert, nicht neu vom Leser ge
 ### Literaturliste (22. Dezember)
 
 Letzte Seiten zu Groves und Kagel, vier Erscheinungsorte und die Tagung EC '26 ergänzt; Belege in [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 22.12. Kein Satz im Text geändert.
+
+## Zweites Lesen durch die Sitzung „Activities review“ (22. Dezember, abends)
+
+Bericht: `abgleich-gutachten.md` auf dem Zweig `claude/magical-babbage-20unyy` (`6af4f4d`, Finanzierung `6beaba4`). Nutzer 22.12.: „Ja, Absatz übernehmen und die vier Punkte umsetzen“.
+
+1. **Ergänzendes Material:** S4 (Aufrufe und Kosten jeder Serie, `agents/kosten_artikel.py`, gegen die Rohdaten gezählt) ist neu. Dauer, Warteschlange, Wiederholungen, Tokens und Lauf mit Rückmeldung sind aus der Anhangsliste gestrichen (K-739496): Der Text verweist nirgends darauf.
+2. **Finanzierung:** Absatz nach der Antwort des Nutzers; „and that permits private use“ aus dem Vorschlag weggelassen (Nutzer: ja).
+3. **Abschnitt 7:** Satz zu den sieben auf drei eingeschränkt (A90, A93).
+4. **Schluss:** Bewegung einzelner Modelle in beide Richtungen ergänzt (A91).
+5. **6.3:** Absatz zum selbst betriebenen Modell gekürzt, der alte Wortlaut steht ganz in S5.
+
+### Aussagen zu den neuen Sätzen
+
+- A90. Von den sieben, die einen Wert unter pay-as-bid etwa so oft untertreiben wie unter der Pivot-Regel, tun es unter der Pivot-Regel drei in 15.1 bis 44.2 % der gültigen Antworten (kimi-k2.5, glm-5, mistral-large-3) und vier in höchstens 7.1 % (deepseek-v3.2, qwen3-235b, nova-pro, gemma3-27b; 3.1 bis 7.1 %). [Einheit: Anteil der Antworten; Nenner: gültige Antworten je Modell, drei Läufe, 80 große Runden; Art: Befund; Vergleich: gleich (dieselben Fragen, Tabelle C.9)]
+- A93. Diese drei nennen unter beiden Regeln im Median 100.0 % des Werts. [Einheit: Anteil am wahren Wert; Nenner: 1749 bis 1785 gültige Antworten je Modell und Regel, drei Läufe; Art: Befund; Vergleich: gleich (dieselben Fragen)]
+- A94. Qwen4-35B-A3B fällt mit dem Systemtext um 15.79 und mit Raum zum Überlegen um 32.63 Punkte, beide Intervalle unter null. [Einheit: Anteil eigener Aufträge, Prozentpunkte; Nenner: 74 Käufer, drei Läufe; Art: Befund; Vergleich: gleich (ein Tag, Tabelle S3)]
+- A91. Der Systemtext allein bewegt den Anteil eigener Aufträge von gemma3-27b um +34.23 Punkte, bei den anderen sieben um höchstens 17.65 nach oben oder unten; Raum zum Überlegen allein bewegt nova-pro um -36.82. [Einheit: Anteil eigener Aufträge, Prozentpunkte; Nenner: 74 Käufer je Modell, drei Läufe; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, Tabelle S3)]
+- A92. Die Serien des Artikels haben zusammen 204.0 USD Listenpreis (haiku, sonnet, opus), 41.3 USD nach dem Preis je Token (die acht) und etwa 3.7 USD für gemietete Maschinen. [Einheit: Betrag in USD; Nenner: 16374, 89016 und 3561 Aufrufe; Art: Probe; Vergleich: keiner]
+
+### Bericht des unabhängigen Lesers zu diesen Sätzen, und was daraus wurde
+
+| Fund | geprüft an | Folge |
+|---|---|---|
+| S4 ohne die Serie vom 7.12. (Tabelle 6, pay-as-bid) und mit 222 nicht verwendeten Fragen von hydrogen-low | `vergleich67.py`, `round35/serie.json` (666 Aufrufe, 10.61 USD) | beides berichtigt |
+| 7: „weaker models shading under every rule“ sagt mehr als die Quelle; „does not fit it“ ohne Grundlage | Volltext 2609.36365: GPT-4o 0.82 bis 0.88 des Werts unter erstem, zweitem, drittem Preis; Listenpreise kommen nicht vor | Satz zur Quelle (auch in Abschnitt 2) und zu den drei neu; „does not fit it“ gestrichen |
+| 6.3: Warteschlange über 80, Markt über 73 Runden | Tabelle C.7 | Abstand auf denselben 73 Runden |
+| 6.3: „distance to the eight“ ungenau | 6.2 | „nearest of the eight“, Verweis auf S5 in 6.2 |
+| Schluss: nur eine Richtung genannt | Tabelle S3 | beide Richtungen, beide Teile für Qwen4-35B-A3B |
+| S4: Beschriftung des anderen Kontos, zwei Aufrufe ohne Antwort | `kosten_artikel.py --raw` | ergänzt |
+| Finanzierung: „no extra charge“ sagt nicht, wem | – | nicht geändert: Wortlaut vom Nutzer bestätigt; ihm vorgelegt |
+
+Zweites Lesen der geänderten Sätze (22.12.): keine Zahl falsch, drei Wendungen geändert (GPT-4o mit Häufigkeit und zwei weitere Modelle der Quelle, „on average“, eindeutiger Bezug im Schluss). Diese drei Wendungen hat er vorgeschlagen, nach dem Einsetzen aber nicht noch einmal gelesen. Nicht geprüft hat er Shah et al., Rechnungen und Preise je Token.
+
+### Antworten zur Kürzungsprobe
+
+Steht im Wortlaut in S5: K-b3c65a, K-6226a3, K-3c8ff4, K-4eb715, K-eea451, K-216d22, K-519858, K-9e4343, K-b6ad70, K-22e0a7.
+Neue Sätze: K-27b4a2, K-b1a311 und K-0300bb zählt `kosten_artikel.py --check` (jede Serie, 23 Zeilen); K-ea7b3e drei Regeln in Tabelle 4; K-6e6f70, K-e0a623 und K-a1c4b1 bis auf den Verweis und „nearest“ unverändert aus der alten Fassung, `agents/abstand_qwen4.py` (große Runden: 14.63 und 12.59 Punkte, beide im Intervall 4.50 bis 22.07);
+K-053d01 und K-2a29b6 A73, Tabelle C.9, acht von acht; K-455280, K-598480 und K-cfee11 Angaben des Nutzers.

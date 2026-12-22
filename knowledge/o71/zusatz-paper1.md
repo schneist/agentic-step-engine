@@ -8,7 +8,7 @@ topic: O#71
 
 # Ergänzendes Material zu Paper 1
 
-Zu [entwurf-paper1.md](entwurf-paper1.md). S1 bis S3 standen bis 22.12. in Abschnitt 6.2 des Entwurfs (Fassung `cedb85f`) und sind von dort übernommen; gestrichen ist nur „near the spread between runs“, weil die Streuung nirgends beziffert war. Kosten, Dauer, Warteschlange, Wiederholungen und der Lauf mit Rückmeldung fehlen hier noch.
+Zu [entwurf-paper1.md](entwurf-paper1.md). S1 bis S3 standen bis 22.12. in Abschnitt 6.2 des Entwurfs (Fassung `cedb85f`) und sind von dort übernommen; gestrichen ist nur „near the spread between runs“, weil die Streuung nirgends beziffert war. S4 druckt `agents/kosten_artikel.py` in auction (`--check` prüft, dass die Tabelle so hier steht); S5 stand bis 22.12. in Abschnitt 6.3 (Fassung `98dd8e6`). Dauer, Warteschlange, Wiederholungen und der Lauf mit Rückmeldung waren in der Anhangsliste genannt, im Text aber nirgends gebraucht; der Hinweis darauf ist gestrichen.
 
 ---
 
@@ -128,3 +128,65 @@ calling"), at least five of the eight would rise by more than 20 points from the
 at least one would reach 90 %; for Qwen4-35B-A3B a change of more than 10 points. If the models carried it ("model"), none
 would reach 90 % and their order would hold in every cell (rank correlation at least 0.8). The first prediction failed in both
 parts for the eight and held for Qwen4-35B-A3B, downward; of the second, the part on 90 % held and the order did not.
+
+### S4 Calls and cost of every series (to Section 5)
+
+**Table S4.** The series whose answers are used in the article; "the eight" are the eight models called through the cloud API.
+Costs of haiku, sonnet and opus are the list price that their tool reports for a call; it measures use and is not a bill. Costs of the eight are tokens times the platform's
+price per token (flex tier), not compared with the bill. Rented
+machines: machine hours times 0.1566 USD, disks not counted. Probes before a series are not counted. Printed by
+`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 13 series
+of the first account and the cloud platform (two calls of the crossed arm ended without an answer).
+
+| series | models | calls | cost, USD |
+|---|---|---|---|
+| Large rounds: pivot, pay-as-bid (Table 4) | haiku, sonnet, opus | 3570 | 53.12 |
+| Large rounds: list prices (Table 4) | haiku, sonnet, opus | 1785 | 29.24 |
+| 16 large rounds, runs 2 and 3, three rules | haiku, sonnet, opus | 2214 | 28.53 |
+| Small rounds: five texts (Table 2) | haiku, sonnet, opus | 3330 | 33.50 |
+| Tool's text and guidelines replaced, in the other account (Section 6.2) | haiku, sonnet, opus | 1701 | 13.78 |
+| Small rounds: pay-as-bid (Table 6) | haiku, sonnet, opus | 666 | 10.61 |
+| Section 6.5: arms A to D | haiku, sonnet, opus | 2664 | 26.01 |
+| Section 6.5: arms B and C in the other account | haiku, sonnet, opus | 444 | 9.15 |
+| Small rounds: seven texts | the eight | 12432 | 4.55 |
+| Large rounds: three rules (Table 4) | the eight | 42840 | 14.91 |
+| Costs of time taken out | the eight | 5328 | 1.60 |
+| Costs of time explained | the eight | 1776 | 0.60 |
+| Room to reason | the eight | 3552 | 5.24 |
+| Section 6.5: arms A to E | the eight | 8880 | 3.21 |
+| System text and room to reason crossed | the eight | 14208 | 11.19 |
+| Small and large rounds | gemini-hydrogen-low | 2303 | not reported (subscription) |
+| Small rounds | gemini-neon-high | 387 | not reported (subscription) |
+| Small rounds, a second tool | opus and sonnet at their low level | 222 | not reported (subscription) |
+| Small rounds, author's computer | Qwen4-35B-A3B | 666 | own computer |
+| Large rounds, author's computer: pivot | Qwen4-35B-A3B | 595 | own computer |
+| Small rounds, author's computer: pivot | gemma3-27b | 222 | own computer |
+| Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
+| System text and room to reason crossed, rented machines | Qwen4-35B-A3B | 1776 | about 2.2 |
+| **sum, list price** | | 16374 | 204.0 |
+| **sum, the platform's price per token** | | 89016 | 41.3 |
+| **sum, rented machines** | | 3561 | about 3.7 |
+
+### S5 A self-hosted model on the large rounds (to Section 6.3)
+
+*A self-hosted model.* Qwen4-35B-A3B, with the settings of the small rounds (quantised, no system text, reasoning
+switched off), was asked the same 595 questions under all three rules, in one run on rented machines of one type (EC2, CPU only,
+the same program, another day than the eight), and under the pivot rule once more on the author's computer. On the
+rented machines it states the
+buyer's own orders in 491 of 588 valid answers under the pivot rule (83.5 %), 440 of 590 under pay-as-bid (74.6 %) and
+438 of 588 under list prices (74.5 %), with a median stated worth of 100.0 % under each rule (7, 5 and 7 answers not valid; three of those
+under the pivot rule ran to the limit of the context); on the author's computer 479 of 588 under the pivot rule. The
+491 of 588 under the pivot rule are more than any of the eight in their three runs through the cloud API (the highest,
+kimi-k2.5, 1215 of 1764, 68.9 %) and less than the four models of the tools (595 of 595 each). Under pay-as-bid and
+list prices it keeps the given figures 8.93 and 9.01 points less often than under the pivot rule, unlike the four
+models of the tools under pay-as-bid (198 of 594, 1, 4 and 7 of 595); read this way, its count under the pivot rule is
+not shown to come from the rule rather than from keeping the figures given, as on the small rounds (Section 6.2). On the small rounds it stated its own orders under the pivot rule in 195 of 221 in
+three runs; these are other rounds with more buyers, so the two
+shares do not show a change of the model. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 %
+(pay-as-bid) and 94.90 % (list prices) of the optimum over the 73, 75 and 73 round-runs with every answer valid
+(pivot: 95 % interval 86.53 to 97.33 from drawing the rounds again); the eight reach 40.77 to 98.17 % under the pivot
+rule (219 to 240 round-runs), and the queue at list prices with true figures (96.24 %, over all 80 rounds) lies inside
+the pivot interval of Qwen4-35B-A3B. The distance to kimi-k2.5 is 14.63 points (12.59 in the run on the author's computer)
+and no longer above the interval of gemma3-27b in two ways (4.50 to 22.07, the difference of one model on the small
+rounds, Section 6.2); the reading there, that the way of calling does not account for all of the distance, is
+supported on the small rounds only, and on the large rounds the counts do not separate it (`agents/abstand_qwen4.py`).

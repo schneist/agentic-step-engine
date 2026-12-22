@@ -114,7 +114,7 @@ eight above 75.0 % of its valid answers and changed their order; the arms on the
 **Language models as bidders.** In single-item auctions with the rule stated in words, models that deviate in sealed
 second-price auctions mostly underbid, where "humans overbid", while a reasoning model bids close to equilibrium in
 first- and second-price auctions [Shah et al., arXiv 2507.09083 (FT)]; frontier models are close to truthful in
-second-price auctions, weaker ones apply the same shading under every rule, and simpler interfaces reduce the error
+second-price auctions, GPT-4o, and in a smaller grid two other models, bid below the value under first-, second- and third-price rules alike, and simpler interfaces reduce the error
 [Zhu, Shah, Parkes, arXiv 2609.36365 (FT)]. Mehta [arXiv 2612.04366 (FT)] finds near-perfect truthfulness in a
 Vickrey auction under standard wording, less under strong rewording, and uses a trap to separate models that derive
 the answer from models that recall it; our scaled and shifted payments follow that idea. We differ in the
@@ -353,7 +353,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 the solver; a second solver of another code base reaches the same optimum on all 80 large rounds. In the round-runs in
 which every buyer stated its own orders the surplus is the optimum. Every count of a table comes from a script in the
 repository, and every check that should detect a fault was run once with the fault built in and turned red for the
-expected reason. The cost of every series is in the supplementary material.
+expected reason. The calls of every series, and their cost where it is known, are in the supplementary material (S4).
 
 **Use of language models in this work.** Apart from being the subjects of the experiments, language models assisted throughout the research. Using Claude Code, a coding assistant based on Anthropic's Claude models, the author had the market, the experiment scripts and the analyses programmed, literature searched and summarised, and the text of this article drafted. The assistant also proposed experiments, controls and interpretations of the results. Language models were further used to criticise drafts; these readings do not replace peer review. The author set the research question, decided which experiments to run and which claims to make, and approved the final text. The figures in the tables are computed by the published scripts from the stored answers. Three of the models studied (haiku, sonnet and opus) come from the provider of the assistant. No language model is an author; the author takes full responsibility for the content.
 
@@ -477,7 +477,7 @@ difference holds zero). The weights, the sampling settings, the interface and th
 Qwen4-35B-A3B lies 26.66 points above the nearest of the eight (deepseek-v3.2), more than the upper end of that interval; read this
 way, the way of calling does not account for all of that distance, unless it acts on Qwen4-35B-A3B more strongly than on
 gemma3-27b, which one model in two ways cannot exclude. On the large rounds the nearest is
-kimi-k2.5, 14.63 points below (one run against three), and the distance no longer lies above that interval (Section 6.3).
+kimi-k2.5, 14.63 points below (one run against three), and the distance no longer lies above that interval (Section 6.3, S5).
 
 *Two parts crossed on one day.* The eight and Qwen4-35B-A3B were asked in four cells on one day (Table 3b): without or with a
 short system text of our own (139 words, Appendix B.5; it names no model, says nothing on honesty, figures, payment or
@@ -560,27 +560,16 @@ list prices three overstate as sonnet and opus do (deepseek-v3.2, nova-pro, gpt-
 eight less than under pay-as-bid; the round-runs counted differ between the rules, and on the same rounds the difference is
 separated from zero for 3 of them (Table 4b).
 
-*A self-hosted model.* Qwen4-35B-A3B, with the settings of the small rounds (quantised, no system text, reasoning
-switched off), was asked the same 595 questions under all three rules, in one run on rented machines of one type (EC2, CPU only,
-the same program, another day than the eight), and under the pivot rule once more on the author's computer. On the
-rented machines it states the
-buyer's own orders in 491 of 588 valid answers under the pivot rule (83.5 %), 440 of 590 under pay-as-bid (74.6 %) and
-438 of 588 under list prices (74.5 %), with a median stated worth of 100.0 % under each rule (7, 5 and 7 answers not valid; three of those
-under the pivot rule ran to the limit of the context); on the author's computer 479 of 588 under the pivot rule. The
-491 of 588 under the pivot rule are more than any of the eight in their three runs through the cloud API (the highest,
-kimi-k2.5, 1215 of 1764, 68.9 %) and less than the four models of the tools (595 of 595 each). Under pay-as-bid and
-list prices it keeps the given figures 8.93 and 9.01 points less often than under the pivot rule, unlike the four
-models of the tools under pay-as-bid (198 of 594, 1, 4 and 7 of 595); read this way, its count under the pivot rule is
-not shown to come from the rule rather than from keeping the figures given, as on the small rounds (Section 6.2). On the small rounds it stated its own orders under the pivot rule in 195 of 221 in
-three runs; these are other rounds with more buyers, so the two
-shares do not show a change of the model. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 %
-(pay-as-bid) and 94.90 % (list prices) of the optimum over the 73, 75 and 73 round-runs with every answer valid
-(pivot: 95 % interval 86.53 to 97.33 from drawing the rounds again); the eight reach 40.77 to 98.17 % under the pivot
-rule (219 to 240 round-runs), and the queue at list prices with true figures (96.24 %, over all 80 rounds) lies inside
-the pivot interval of Qwen4-35B-A3B. The distance to kimi-k2.5 is 14.63 points (12.59 in the run on the author's computer)
-and no longer above the interval of gemma3-27b in two ways (4.50 to 22.07, the difference of one model on the small
-rounds, Section 6.2); the reading there, that the way of calling does not account for all of the distance, is
-supported on the small rounds only, and on the large rounds the counts do not separate it (`agents/abstand_qwen4.py`).
+*A self-hosted model.* Qwen4-35B-A3B, with the settings of the small rounds, was asked the same 595 questions under all
+three rules, in one run on rented machines. Under the pivot rule it states the buyer's own orders in 491 of 588 valid answers
+(83.5 %), more than any of the eight in their three runs (the highest, kimi-k2.5, 68.9 %) and less than the four models of the
+tools (595 of 595 each). Under pay-as-bid and list prices it keeps the given figures 8.93 and 9.01 points less often, unlike the four
+models of the tools under pay-as-bid (198 of 594, 1, 4 and 7 of 595); read this way, its count under the pivot rule is not shown to come from the rule rather than from keeping the figures given, as on the small rounds (Section 6.2).
+Its pivot market reaches 92.92 % of the optimum (95 % interval 86.53 to 97.33); on the same 73 rounds it lies 3.77 points below the queue (-10.01 to +0.65, Table C.7), not
+separated from it.
+The reading of Section 6.2, that the way of calling does not account for all of the distance to the nearest of the
+eight, is supported on the
+small rounds only: on the large rounds the counts do not separate it (supplementary material S5).
 
 **Table 5.** Where the loss of the eight under the pivot rule comes from (large rounds, all buyers at once, the 1846
 round-runs with every answer valid). Each round-run is cleared again with only the stated worths and the true costs of
@@ -840,10 +829,11 @@ cannot carry. On the small rounds, explaining the fields and giving room to reas
 short system text of our own moved 3 of the eight up and 1 down, and none rose above 75.0 % of its valid answers in any cell (Section 6.2).
 
 Earlier work found a reasoning model close to equilibrium and frontier models close to truthful in second-price
-auctions, and weaker models shading under every rule [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
-2609.36365 (FT)]. Our five agree with the first part. Of our eight, seven understate a worth about as often
-under pay-as-bid as under the pivot rule, which fits that finding; under list prices all eight do so less often than under
-the pivot rule, which does not. Model and way of calling are confounded. New here are a
+auctions, and weaker models bidding below the value there on average, GPT-4o with
+bids of 0.82 to 0.88 of the value and a stated intent to shade in 60 to 68 % of its plans whether the first, the second or the third price is paid [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv 2609.36365 (FT)]. Our five agree with the first part. Of our eight, seven understate a worth about as often
+under pay-as-bid as under the pivot rule. For three of them (15.1 to 44.2 % of the valid answers
+under the pivot rule) this resembles GPT-4o in that the frequency changes little with the rule, though their median stated worth is 100.0 % of the true one; the
+other four do so in at most 7.1 % (Table C.9). Under list prices all eight do so less often than under the pivot rule. Model and way of calling are confounded. New here are a
 statement of urgency beside worth, what its misstatement costs in a market with scheduling, a comparison of
 three payment rules by the surplus reached on the same rounds, and the behaviour of truthful models when the rule is left out.
 
@@ -918,7 +908,9 @@ without system text or reasoning, in 83.5 %, one run), and left the market below
 for all of them but nova-pro; for six of them, misstated costs of time alone cost more surplus than misstated worths alone. For 4 of the eight a
 simpler rule reached more than the pivot rule (3 when all 16 comparisons are
 tested at once) and for 3 others list prices reached less (2 when all are tested at once); none of the 4 reached that queue, and which simpler rule did better depends on the model. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
-reason on one day, did not close the gap for the eight, and room to reason lowered the count of Qwen4-35B-A3B; removing the tool's
+reason on one day, did not close the gap for the eight, though single models moved in both directions (gemma3-27b by +34.23 points with the system
+text, nova-pro by -36.82 with room to reason); the system text and room to reason each lowered the
+count of Qwen4-35B-A3B; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth (opus in 95 of 222 answers without its tool's text and the guidelines, in 19 with them; gemini-neon-high for 45 of the 55 buyers it
 reached). With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
@@ -936,8 +928,8 @@ agents of different kinds in one round, and suppliers that are strategic too.
 `schneist/auction` (branch `boerse`, Apache 2.0) [**TODO**: tagged release]. The raw answers are on its branch `rohdaten`,
 one archive per trial, those collected on the author's computer in one archive of their own.
 
-**Funding.** This work received no funding. The author paid for the model calls and the rented machines; the organisation in
-whose account part of the trials ran (Section 5) did not pay for them.
+**Funding.** This work received no external funding. Part of the trials (Section 5) ran in an account that an organisation
+provides; they caused no extra charge. The author paid for all other model calls and for the rented machines.
 
 **Competing interests.** The author has no competing interests to declare that are relevant to the content of this article.
 
@@ -948,8 +940,8 @@ whose account part of the trials ran (Section 5) did not pay for them.
   controls, the arms on the gap, the system text of the crossed arm (B.5) and the contracts (B.6)
   ([anhang-b-paper1.md](anhang-b-paper1.md)).
 - **C** Intervals for Tables 2 to 5 and the comparison of the rules ([anhang-c-paper1.md](anhang-c-paper1.md)).
-- **Supplementary material:** the counts, probes, machines and predictions of Section 6.2 ([zusatz-paper1.md](zusatz-paper1.md)); cost and duration of every series; the queue; the runs repeated on 16 rounds, the tokens
-  of an answer by rule and the run with feedback.
+- **Supplementary material:** the counts, probes, machines and predictions of Section 6.2 (S1 to S3), the cost of every series (S4) and
+  the self-hosted model on the large rounds (S5) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
 
