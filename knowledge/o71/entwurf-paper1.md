@@ -28,18 +28,18 @@ Stand 22.12.: Intervalle, Tabelle 4b, Abschnitt 2, Literaturliste, Anhang B und 
 
 ## Abstract
 
-Agents built on language models compete for the limited capacity of a few strong models. A market can ration it by urgency
-only if it learns what each request is worth to its owner and what waiting costs. Under some payment rules the truth is a
-best answer; one, the Clarke pivot, charges each buyer what its presence costs the others. We gave thirteen models a
-buyer's true figures, explained this rule in words, and asked what they state. Five, called through their providers'
-tools, stated the true figures in almost always. Eight, called through a cloud API, did so in 20.7 to 68.9 % of their
-valid answers on larger rounds; for six of them,
-misstated costs of time cost more surplus than misstated worths. We also asked these eight under two simpler rules, paying what one states and fixed list prices, with one model playing
-all buyers. In a comparison added after the first results, at least one simpler rule reached
-more surplus than the pivot rule for 4 of the eight (3 with all 16 comparisons tested at once); for 3 others list
-prices reached less (then 2). None of these 4 reached a queue whose buyers choose by their true figures. Model and way of
-calling vary together, so which separates the five from the eight is open. A rule that makes the truth a best
-answer does not by itself make an agent give it, and which simpler rule does better depends on the model.
+Agents built on language models compete for the limited capacity of a few strong models. A market can ration it by
+urgency only if it learns what each request is worth to its owner and what waiting costs. Under some payment rules the
+truth is a best answer; one, the Clarke pivot, charges each buyer what its presence costs the others. We gave thirteen
+models a buyer's true figures, explained this rule in words, and asked what they state. Five, called through their
+providers' tools, almost always stated the true figures. Eight, called through a cloud API, did so in 20.7 to 68.9 %
+of their valid answers on larger rounds; for six of them, misstated costs of time cost more surplus than misstated
+worths. We also asked these eight under two simpler rules, paying what one states and fixed list prices, with one
+model playing all buyers. In a comparison added after the first results, at least one simpler rule reached more
+surplus than the pivot rule for 4 of the eight (3 with all 16 comparisons tested at once); for 3 others list prices
+reached less (then 2). None of these 4 reached a queue whose buyers choose by their true figures. Model and way of
+calling vary together, so which separates the five from the eight is open. A rule that makes the truth a best answer
+does not by itself make an agent give it, and which simpler rule does better depends on the model.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
 compute allocation · multi-agent coordination

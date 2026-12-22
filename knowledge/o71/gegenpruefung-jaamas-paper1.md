@@ -831,4 +831,4 @@ A59 bis A66 gelten mit „reaches“ statt „leaves“; A62 ist Folge aus A63; 
 - A72. All 4 understate a cost of time less often under list prices than under the pivot rule (gemma3-27b 13.1 against 48.6 %, qwen3-235b 10.1 against 39.4, glm-5 16.7 against 32.4, mistral-large-3 24.5 against 56.3), and mistral-large-3 does not gain under list prices. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
 - A73. Under pay-as-bid 7 of the eight understate a worth within 5.5 points of the pivot rule, gpt-oss-120b 27.9 points more often; under list prices all eight do it less often than under the pivot rule. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
 
-Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen).
+Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen, zum Stand nach `df0de3d`).
