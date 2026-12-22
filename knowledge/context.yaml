@@ -441,7 +441,7 @@ interpreters:
     verified: 2026-12-22
     decided_by: ["D#117"]
     tested_by: [ase.model.BedrockSuite, ase.model.SigV4Suite, ase.runner.RunnerSuite]
-    note: "Converse ohne Werkzeug, Schema im System-Prompt; Signatur SigV4 von Hand (SigV4.scala), Vergleichswerte aus tools/aws/sigv4-vergleich.py; Zugang aus der Umgebung, befristet über tools/aws/bedrock-zugang.py; Konfiguration evals/runner-bedrock.json. Am echten Endpunkt bisher nur abgelehnte Aufrufe"
+    note: "Converse ohne Werkzeug, Schema im System-Prompt; Signatur SigV4 von Hand (SigV4.scala), Vergleichswerte aus tools/aws/sigv4-vergleich.py; Zugang aus der Umgebung, befristet über tools/aws/bedrock-zugang.py; Konfiguration evals/runner-bedrock.json. Probe evals/bedrock-probe.sh am 22.12.: 6 von 8 Modellen mit geprüftem Plan zu Eval 1, keiner ausgeführt"
   - id: adapter.cliProcess
     type: adapter
     status: implemented
