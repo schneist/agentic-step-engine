@@ -116,6 +116,7 @@ Stand: Schritte 1 bis 3 gebaut (`772f5a4`): Gebot des Auftraggebers, `workflows`
 5. Erste Anwendung rechnen und vorlegen.
 6. Ausbau B (Reihenfolge am knappen Anbieter) als eigener Schritt mit eigener Rückfrage.
 7. Räumen in Folge (zugestimmt 2026-12-07, gebaut in auction `98a4981` auf `boerse`): Eine Kapazität mit Plätzen kann `busyUntil` nennen, je Platz die Millisekunden ab Rundenbeginn, bis er frei ist; `exchange.busy_after` rechnet das aus einer Räumung für die nächste. Rabatte eines Anbieters zählen je Räumung. Seit `139265f` wird jede Räumung zweimal gelöst (L#34).
+8. Gebots-Flow (zugestimmt 2026-12-22, auf `boerse`): Stufe 1 ohne Modell gebaut (auction `ebcfcfc`). `ase/order.flow.json` rechnet das Gebot eines Käufers aus seinen Verträgen (`derive-order`), prüft, bestätigt und legt es für `close-orders` ab. Probe `agents/gebotsflow.py`: 74 von 74 Käufern der kleinen Runden über ase, alle Gebote gleich den wahren, 30 von 30 Runden geräumt und abgerechnet, 0 Modellaufrufe. Stufe 2 (ein Agentenschritt bestimmt das Gebot aus den Verträgen in Sätzen, am selben Tag verglichen mit dem direkten Aufruf) ist nicht gebaut; der Betrag wird vorher genannt.
 
 Jeder Schritt endet mit grünen Tests, Gegenprobe und Vorlage; Merge nach `main` in auction nur nach „ja“, weil Gebotssprache, Löser und Tests betroffen sind.
 
