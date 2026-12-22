@@ -139,6 +139,9 @@ Total about 7 100 words plus at most 4 tables and Figure 1 (today about 9 900 wi
 **Paper 2:** who pays for truth (Proposition 2, pivot at list prices in the application, A11 and A12, Table 6 of the draft), with
 fee, share and Threshold (trials 53 to 55, 60).
 
+**Paper 2, dazu (Nutzer 22.12.):** ein Nachlass für den Folgeschritt beim selben Anbieter, der mit dem Cache verfällt;
+in Paper 1 bleibt der Cache Motiv ([Zuarbeit](abschnitt2-paper1.md), „Verbundvorteil und Cache“).
+
 ## Versuchsplan für 6.2 (Fassung 3a; vor dem Text; was die Lesart 4 trennt)
 
 Wozu die zwei Maße: Für einen Koordinator, der die Pivot-Regel nutzt, ist der direkte Test, Fragen mit bekannter

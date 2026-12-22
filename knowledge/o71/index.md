@@ -29,6 +29,9 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Literatur für JAAMAS, zweite Suche: Klassiker, AAMAS, IJCAI, OpenAlex](literatur-jaamas-2.md) (8.12.; Kennzeichnung je Eintrag, vier Punkte selbst nachgeprüft)
 - [Literatur für JAAMAS, dritte Prüfung: Autorenhinweise und vier Volltexte](literatur-jaamas-3.md) (8.12., Recherche im Browser des Nutzers; [Bericht wörtlich](literatur-jaamas-3-bericht.md))
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
+- [Gutachten zu Paper 1 (Fable-Agent, 22.12.)](gutachten-fable-2026-12-22.md): Bericht wörtlich, Nachprüfung, Rahmen des Nutzers, Plan bis Jahresende
+- [Zuarbeit zu Paper 1: Abschnitt 2 und Literaturliste](abschnitt2-paper1.md) (22.12.; Vergleiche mit Zhou et al. und Gemp et al., Verbundvorteil und Cache; eingebaut in den Entwurf)
+- [Anhang B](anhang-b-paper1.md) (Wortlaut aller Fragen, erzeugt von `anhang-b-paper1.py`) und [Anhang C](anhang-c-paper1.md) (Intervalle, erzeugt von `anhang-c-paper1.py`) zu Paper 1
 - [Grenzen und offene Punkte](grenzen.md)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
