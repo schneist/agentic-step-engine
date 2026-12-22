@@ -16,11 +16,11 @@ Zu [entwurf-paper1.md](entwurf-paper1.md), seit 22.12. statt [anhang-a.md](anhan
 
 ### A.1 Setting
 
-The suppliers' bids and the statements of the other buyers are fixed throughout. A buyer b has orders. An order has a *workflow* and *amounts*: a worth and, optionally, a cost of waiting for every started period until the order is done, or a deadline with a cost, paid once, of being done later. In this appendix amounts are real numbers from 0; the program takes whole amounts and a worth of at least 1 (A.3).
+The suppliers' bids and the statements of the other buyers are fixed throughout. A buyer b has orders. An order has a *workflow* and *amounts*: a worth and, optionally, a cost of waiting for every started period until the order is done, or a deadline and a cost, paid once, if the order is done after it. In this appendix amounts are real numbers from 0; the program takes whole amounts and a worth of at least 1 (A.3).
 
-One assumption is used throughout. *Known orders:* how many orders a buyer has, and which workflows they have, is known; a buyer states only amounts. Under a discount the number matters: if a supplier asks 100 for one report and 80 for two, a buyer alone with one order worth 500 pays 100 under the pivot rule, and 80 if it adds a second order that it does not have, stated at 1 (computed at the solver, `agents/kontrollen_genau.py`).
+Two assumptions are used throughout. *Exact clearing:* the award chosen maximises the stated surplus exactly. *Known orders:* how many orders a buyer has, and which workflows they have, is known; a buyer states only amounts. Under a discount the number matters: if a supplier asks 100 for one report and 80 for two, a buyer alone with one order worth 500 pays 100 under the pivot rule, and 80 if it adds a second order that it does not have, stated at 1 (computed at the solver, `agents/kontrollen_genau.py`).
 
-F is the set of feasible awards given the workflows of b's orders; it does not depend on b's amounts, since a deadline costs and does not forbid. The clearing is taken to be exactly optimal. For x in F,
+F is the set of feasible awards given the workflows of b's orders; it does not depend on b's amounts, since a deadline costs and does not forbid. For x in F,
 
 - v_b(x) is the true worth of b's orders done in x less their true costs of waiting and of being late at the times in x, and v̂_b(x) is the same with the amounts b states. Both are linear in the amounts.
 - S_−b(x) = Σ_{a≠b} v̂_a(x) − c(x) is the stated surplus of the others.
@@ -64,9 +64,9 @@ Four remarks, with counts at the solver for the 74 buyers of the small rounds, t
 
 First, "a best statement" does not mean the only one: the true figures can be a best statement too, wherever they lead to an equally good award. They stop being one for 16 buyers under twice the payment, 5 under half of it, 6 under the surcharge of 100 and 2 under the rebate.
 
-Second, the program takes whole amounts. Doubling them is exact, and rounding half the payment down does not change which statements are best: utilities are then v_b(x) − p_b/2 rounded up, which does not fall as v_b(x) − p_b/2 rises. So under half the payment the corollary holds in the program as it stands (74 of 74). Halving an odd amount is not exact, and the loss can exceed one unit, since a cost of waiting of 1 becomes 0 for every period: the halved statement is a best one for 73 of 74 buyers, and the other keeps 385 with it instead of 391.
+Second, the program takes whole amounts. Doubling them is exact, and a statement that is best without rounding half the payment down is still best with it: utilities are then v_b(x) − p_b/2 rounded up, and this does not fall as v_b(x) − p_b/2 rises. So under half the payment the corollary holds in the program as it stands (74 of 74). Halving an odd amount is not exact, and the loss can exceed one unit, since a cost of waiting of 1 becomes 0 for every period: the halved statement is a best one for 73 of 74 buyers, and the other keeps 385 with it instead of 391.
 
-Third, the program takes a worth of at least 1, so under the surcharge (b) needs every worth to be at least 101. For 7 of the 74 buyers one order is worth less, and we state it at 1. At the solver that is still a best statement for all of them (74 of 74 in all, under the rebate as well), but not by the corollary, and under a discount it can fail: with the supplier of A.1, another buyer's order worth 500 and b's worth 10, b's order stated at 1 is done, and b ends at −70 where staying away leaves 0.
+Third, the program takes a worth of at least 1, so under the surcharge (b) needs every worth to be at least 101. For 7 of the 74 buyers one order is worth less, and we state it at 1. At the solver that is still a best statement for all of them (74 of 74 in all, under the rebate as well), but not by the corollary, and under a discount it can fail: with the supplier of A.1, another buyer's order worth 500 and b's order worth 10 with a cost of waiting of 1 for the one period it takes, stating 1 and 1 gets the order done and leaves b −71, while a stated cost of waiting of 22 leaves it undone and b at 0.
 
 Fourth, the control payments lack a guarantee the pivot rule has: under twice the payment, or with a surcharge, a truthful buyer can pay more than its orders are worth to it. They are instruments of the experiment, not proposals for a market.
 
@@ -76,6 +76,6 @@ Fourth, the control payments lack a guarantee the pivot rule has: under twice th
 
 - A.1 und A.2: Text aus `anhang-a.md`; geändert sind die im Kopf genannten Stellen und, nach dem Leser vom 22.12., die Beschreibung der Aufträge (Frist kostet einmal, keine Abnahmequote), die Annahme „known orders“ und die Trennung von v_b (wahr) und v̂_b (gemeldet). Die Annahme „runs take time“ kommt in den Beweisen (a) bis (c) nicht vor.
 - A.3: `python3 knowledge/o71/folgerung-probe.py` zählt 150 erfundene Fälle mit je 701 Meldungen nach (Beträge so gewählt, dass die Hälfte ganz ist und jeder Wert über dem Aufschlag liegt); keine Meldung übertrifft die der Folgerung. Gegenprobe mit `tools/gegenprobe.sh`: Meldet der Käufer unter doppelter Zahlung die wahren Zahlen statt der Hälfte, wird es rot. Das prüft die Rechnung, nicht das Programm der Börse; dafür stehen die Zählungen am Löser.
-- 73 von 74 und 74 von 74: `agents/README.md` in auction (Versuch 61, „one off by rounding“) und Abschnitt 4 des Entwurfs; hier nicht neu gerechnet. Dort sind die Meldungen der anderen die wahren.
+- 73 von 74 und 74 von 74: zuerst auf einem Raster (`melden.py`, Versuch 61), jetzt ohne Raster nachgerechnet (nächster Punkt). Die Meldungen der anderen sind dort die wahren.
 - A.3 ist nicht in Lean.
 - A.3 am Löser: `agents/kontrollen_genau.py` in auction (Schranke aus der Räumung statt eines Rasters; der Leser hatte dieselben Zahlen aus einem eigenen Skript).

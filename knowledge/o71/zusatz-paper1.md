@@ -38,10 +38,10 @@ with the costs of time explained.
 | gemma3-27b | 93.3 | 80.8 | 83.3 | 24.0 | 62.5 | 22.9 |
 
 *The costs of time taken out.* The worths are kept more often than with the costs of time in the question by three of the
-eight, about as often by one and less often by four.
+eight, about as often (within 2 points) by one and less often by four.
 
-**Table S2.** Valid answers that keep every worth, small rounds, pivot rule, three runs. Without costs of time an order is
-its worth, so own orders and worths kept are the same.
+**Table S2.** Valid answers that keep every worth, small rounds, pivot rule, three runs. Without costs of time an order states
+only a worth, so own orders and worths kept are the same. Differences from the unrounded shares.
 
 | model | worths kept with the costs of time in the question | own orders without them | difference, points |
 |---|---|---|---|
@@ -77,7 +77,8 @@ given figures where they are not best is not counted. It is another model than q
 and with other settings.
 
 *gemma3-27b in two ways.* llama.cpp, CPU only, no system text, its own sampling settings, the same 74 buyers and questions,
-three runs. Under the pivot rule the local run states the buyer's own orders in 86 of 222 answers, the cloud API in 56 of 222, and more often both without and with a supplier's discount (34 against
+three runs. Under the pivot rule the buyer's own orders are stated in 86 of 222 answers in the local run
+and in 56 of 222 through the cloud API; the local count is higher both without and with a supplier's discount (34 against
 24 and 52 against 32 of 111). With all buyers stating at once the market reaches 64.91 % of the optimum locally and 67.78 %
 through the API (90 round-runs each; the difference, with each round counted once, is -2.87 points, -9.59 to +3.36 from
 drawing the rounds again). The two ways differ in the quantised weights against whatever the platform serves, in the
@@ -97,6 +98,22 @@ within 7.73 points of the JSON-only column of Table 3 for each of the eight, and
 points of the room-to-reason column, below the 10 points we had allowed for other days. Between those days the order of the
 eight holds (rank correlation 0.90 and 0.95). Within the day the rank correlation with the cell with neither is 0.69 with the
 system text, 0.28 with room to reason and 0.48 with both.
+
+**Table S3.** The crossed arm: own orders in points against the cell with neither, paired by buyer over the buyers valid in
+both cells, with 95 % intervals from drawing rounds again. Of the eight, 3 rise and 1 falls with the system text, 2 and 4 with
+room to reason, 2 and 2 with both; for the others the interval includes zero.
+
+| model | buyers | system text | room to reason | both |
+|---|---|---|---|---|
+| kimi-k2.5 | 74 | +3.52 (-6.16 to +12.52) | -21.86 (-32.34 to -11.91) | -25.46 (-33.22 to -17.62) |
+| glm-5 | 74 | -3.05 (-11.98 to +6.14) | +20.48 (+13.82 to +27.10) | +3.47 (-6.40 to +14.04) |
+| deepseek-v3.2 | 74 | +17.65 (+9.26 to +26.16) | -12.00 (-20.62 to -2.85) | +7.69 (+1.40 to +14.64) |
+| qwen3-235b | 73 | +7.66 (+1.32 to +14.55) | +25.94 (+12.81 to +38.72) | +38.47 (+26.99 to +49.25) |
+| nova-pro | 74 | +9.84 (-0.22 to +19.88) | -36.82 (-46.26 to -27.55) | -2.32 (-13.24 to +9.42) |
+| mistral-large-3 | 74 | -17.12 (-24.07 to -9.91) | -9.64 (-16.23 to -3.28) | -11.46 (-20.96 to -2.98) |
+| gpt-oss-120b | 74 | -7.66 (-15.58 to +0.00) | -5.59 (-13.08 to +2.46) | -4.95 (-13.70 to +3.56) |
+| gemma3-27b | 74 | +34.23 (+25.68 to +42.47) | +1.80 (-7.46 to +10.95) | +8.11 (-0.43 to +17.13) |
+| Qwen4-35B-A3B | 74 | -15.79 (-23.00 to -9.22) | -32.63 (-40.09 to -25.46) | -40.10 (-46.81 to -32.56) |
 
 *Single models.* With the system text mistral-large-3 falls by 17.12 points; with room to reason qwen3-235b rises by 25.94.
 From the cell with neither to the cell with both qwen3-235b rises by 38.47 points paired by buyer (36.0 % of 222 answers

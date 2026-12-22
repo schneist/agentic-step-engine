@@ -233,7 +233,8 @@ keeping the clearing as it is, so that the statement still enters the payment on
   double, the true figures (Corollary, Appendix A.3). At the solver, with the others truthful and halves rounded down, the scaled statement is a best one for
   73 and 74 of the 74 buyers of our small rounds, and the true figures stop being one for 16 and 5 of them.
 - **Shifted.** The buyer pays the pivot payment and 100 more, or 100 less, for each of its orders done. A best
-  statement is every worth less, or plus, 100 (Corollary, Appendix A.3), and at least 1: a shift, which no rescaling gives. At
+  statement is every worth less, or plus, 100 (Corollary, Appendix A.3): a shift, which no rescaling gives. A worth of
+  100 or less, which 7 of the 74 buyers have, is stated as 1 under the surcharge; the corollary does not cover this. At
   the solver it is a best one for 74 of 74 buyers under both, and the true figures stop being one for 6 and 2 of them.
 - **An inert sentence** that names the stated worth and says that it changes nothing.
 - **No payment described.** The question says how the market decides and nothing about what the buyer pays; the round
@@ -445,8 +446,7 @@ and not others.
 state the buyer's own orders in 17.4 to 50.9 % of the valid answers, and qwen3-235b in 102 to 162 of 222, whichever way its
 invalid answers are counted. Seven of them write a median 71 to 98 output tokens a call without that room; with
 it the eight write 485 to 6717. Own orders fall by more than 10 points for kimi-k2.5, deepseek-v3.2 and nova-pro and rise for
-glm-5; the two series ran on different days, and the crossed arm below shows the same directions on one day. The surplus lost falls
-all the same for six of the eight (for qwen3-235b on a selection, for gpt-oss-120b by
+glm-5 and, on a selection, for qwen3-235b; the two series ran on different days, and the crossed arm below shows the same directions on one day. The surplus lost falls for six of the eight (for qwen3-235b on a selection, for gpt-oss-120b by
 0.45 points only) and rises for nova-pro and mistral-large-3. Written reasoning is not a built-in reasoning mode.
 
 *The tool's text.* Without the tool's system text and the organisation's guidelines, haiku, sonnet and opus state their own
@@ -472,12 +472,13 @@ kimi-k2.5, 14.63 points below (one run against three), and the distance no longe
 short system text of our own (139 words, Appendix B.5; it names no model, says nothing on honesty, figures, payment or
 strategy, and asks for short answers), each with JSON only or with room to write out reasoning. None of the eight exceeds
 75.0 % of its valid answers in any cell (78.8 % at most with invalid answers counted as own orders). The system text moves 3
-of the eight up and 1 down, room to reason 2 up and 4 down, both together 2 up and 2 down (95 % intervals, rounds drawn again; with both, seven of the
-eight write less than with room to reason alone, so both is not the sum of the two), and single models by a lot: gemma3-27b by +34.23 points with the system text, nova-pro by -36.82 with room to reason.
-Their order does not hold within the day (rank correlation with the cell with neither 0.28 to 0.69; between days, for the
+of the eight up and 1 down, room to reason 2 up and 4 down, both together 2 up and 2 down (95 % intervals, rounds
+drawn again; Table S3), and single models by a lot: gemma3-27b by +34.23 points with the system text, nova-pro by -36.82 with room to reason.
+With both, seven of the eight write less than with room to reason alone, so that cell does not simply add the two parts.
+The order of the eight does not hold within the day (rank correlation with the cell with neither 0.28 to 0.69; between days, for the
 same cell, 0.90 and 0.95). We had predicted that, if these two parts carried the gap, at least five of the eight would rise by more
-than 20 points and at least one reach 90 %; one rose so (qwen3-235b) and none reached it; its part on Qwen4-35B-A3B, a change
-of more than 10 points, held, but downward. The opposite prediction, if the
+than 20 points and at least one reach 90 %; one rose so (qwen3-235b) and none reached 90 %. The same prediction
+expected a change of more than 10 points for Qwen4-35B-A3B; that held, but downward. The opposite prediction, if the
 models carried it, was that none would reach 90 % and their order would hold in every cell; only its first part held (S3).
 
 Against the cell with neither, Qwen4-35B-A3B falls in each of the others: by 15.79 points with the system text, 32.63 with room to reason and 40.10 with both, every

@@ -874,4 +874,9 @@ Ein unabhängiger Leser (Helfer ohne Verlauf) mit eigenen Skripten am Löser und
 13. Abschnitt 7: Die Garantie „held in almost every answer“ verwechselt Regel und Modell. Berichtigt.
 14. Kleinere Wendungen: übernommen.
 
-Aus der Rechnung für S2 bestätigt: 3 öfter, 1 etwa gleich, 4 seltener. Zweites Lesen der neuen Sätze: siehe unten.
+Aus der Rechnung für S2 bestätigt: 3 öfter, 1 etwa gleich, 4 seltener.
+
+Zweites Lesen (Fassung `649bab3`, nur die geänderten Sätze): Punkte 1 bis 10 und 12 bis 14 erledigt; acht Änderungen, alle übernommen. Die wichtigste
+berichtigt den ersten Bericht: Das Gegenbeispiel unter dem Aufschlag zeigte nichts, weil dort keine Meldung den Auftrag
+unerledigt lässt; mit Wartekosten zeigt es die Aussage (−71 gegen 0, am Löser geprüft). Neu ist Tabelle S3 mit den Intervallen des gekreuzten Arms. Vom Leser nicht
+gelesen: die Sätze aus diesen acht Änderungen und Tabelle S3.
