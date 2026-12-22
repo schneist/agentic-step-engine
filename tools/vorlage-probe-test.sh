@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Probe für tools/vorlage-probe.py (L#50, L#67, L#68, L#70, L#102): eine vollständige Vorlage besteht, jede Art von Lücke wird genannt.
+# Probe für tools/vorlage-probe.py (L#50, L#67, L#68, L#70, L#95, L#102): eine vollständige Vorlage besteht, jede Art von Lücke wird genannt.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT
 gut='- A1. Opus gewinnt in 154 von 254 Antworten. [Einheit: Antworten; Nenner: 254; Art: Befund; Vergleich: gleich (opus, drei Läufe, dieselben 85 Käufer, Maß gewinnt)]'
@@ -17,6 +17,12 @@ pruefe art '- A1. x [Einheit: Antworten; Nenner: 667; Art: Ergebnis; Vergleich: 
 pruefe vergleich '- A1. x [Einheit: Antworten; Nenner: 667; Art: Befund; Vergleich: ungleich]' 'Vergleich ist weder'
 pruefe lesart '- A1. Der Gewinn kommt aus dem gemeinsamen Entscheiden. [Einheit: Runden; Nenner: 80; Art: Lesart; Vergleich: keiner]' 'Lesart ohne'
 pruefe getrennt '- A1. Der Gewinn kommt aus der Folge. Andere Lesart: aus der Auswahl der Aufträge. Probe: nicht getrennt, es fehlen die Runden ohne Plätze. [Einheit: Runden; Nenner: 80; Art: Lesart; Vergleich: keiner]' 'ohne „Im Text'
+mkdir -p "$d/v" "$d/w"; block='[Einheit: Läufe; Nenner: 40; Art: Befund; Vergleich: keiner]'
+printf '%s\n' "1. Den Widerspruch nennt kein einziger Lauf. $block" > "$d/v/README.md"; out=$("$here/vorlage-probe.py" "$d/v/README.md" 2>&1); rc=$?
+[ "$rc" -eq 1 ] || { echo "test alle: Exit $rc statt 1: $out"; exit 1; }
+case "$out" in *"„kein einziger Lauf“ ohne das Skript"*) ;; *) echo "test alle: Meldung fehlt: $out"; exit 1;; esac
+printf '%s\n' "1. Den Widerspruch nennt kein Lauf (\`c1_alle.py\`). $block" "2. B nennt ihn in 2 von 40 Läufen. $block" > "$d/w/README.md"
+"$here/vorlage-probe.py" "$d/w/README.md" > /dev/null || { echo "test: Aussage über alle Läufe mit Skript abgelehnt"; exit 1; }
 pruefe cache '- A1. B kostet 0.733 USD je Lauf, A 0.259 USD. [Einheit: Betrag; Nenner: 20 Läufe je Arm; Art: Befund; Vergleich: gleich (dieselben Varianten, je 5 Läufe)]' 'Kostenvergleich ohne'
 printf '%s\n' '- A1. B kostet in Lauf 1 0.688 USD, A 0.590 USD. [Einheit: Betrag; Nenner: 4 Läufe je Arm; Art: Befund; Vergleich: gleich (dieselben Varianten, je Lauf 1)]' '- A2. A zahlt 12 mehr. [Einheit: Betrag; Nenner: 58; Art: Befund; Vergleich: gleich (dieselben Runden unter beiden Regeln)]' > "$d/cache-gut.md"
 "$here/vorlage-probe.py" "$d/cache-gut.md" > /dev/null || { echo "test: Kostenvergleich mit Lauf 1 oder Betrag ohne Kosten abgelehnt"; exit 1; }
@@ -28,4 +34,4 @@ case "$out" in *"Bericht nennt nicht"*) ;; *) echo "test bericht: Meldung fehlt:
 printf '## Teil 2: Bericht des unabhängigen Lesers zu Teil 1\n\nVom Leser nicht gelesen: der letzte Satz.\n\n%s\n' "$gut" > "$d/bericht-gut.md"
 "$here/vorlage-probe.py" "$d/bericht-gut.md" > /dev/null || { echo "test: Bericht mit Angabe abgelehnt"; exit 1; }
 printf 'kein Satz\n' > "$d/leer.md"; "$here/vorlage-probe.py" "$d/leer.md" > /dev/null 2>&1; [ $? -eq 2 ] || { echo "test: ohne Aussage muss Exit 2 kommen"; exit 1; }
-echo "vorlage-probe: 14 Proben grün"
+echo "vorlage-probe: 16 Proben grün"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#102).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -24,6 +24,9 @@ Vergleicht eine Aussage der Einheit Betrag Kosten von Aufrufen (nennt USD oder T
 Vergleich, was der Cache tut: Er nennt „Lauf 1“ (oder „erster Lauf“) oder „Cache“. (L#102: „B kostet 2.83-mal so viel wie
 A“ galt für eine Serie; ab Lauf 2 las A seinen gleichen Text aus dem Cache, für den ersten Lauf waren es 1.17. Die Kosten
 von Lauf 1 je Arm druckt tools/kosten-erster-lauf.py.)
+In einer README.md nennt ein Befund über „kein“, „alle“ oder „jeder“ Lauf (Bericht, Antwort, Sitzung, Aufruf; auch englisch)
+in Backticks das Skript, das über alle zählt, oder dessen Ausgabe. (L#95: „nennt kein Lauf“ war nur an einer von vier
+Varianten gezählt; über alle 40 Berichte waren es zwei.) Ob das Skript wirklich über alle zählt, prüft der Schreibende.
 Das Werkzeug prüft nicht, ob die Angaben stimmen; es verweigert eine Aussage, bei der sie fehlen. Anlass: Der
 unabhängige Leser fand viermal keine falsche Zahl, aber Aussagen, die mehr sagten, als gezählt war (zuletzt 11,
 Versuch 53): Einheit Antworten statt Käufer, Nenner mit Fällen, die nichts zeigen konnten, Bau als Befund, Ungleiches
@@ -38,10 +41,13 @@ ARTEN = ("Befund", "Probe", "Rechnung", "Lesart", "Grenze")
 BERICHT = re.compile(r"^## .*Bericht des (\w+ )?Lesers")
 GELESEN = ("Zweites Lesen", "Zweiter Blick", "Vom Leser nicht gelesen:")
 AUSSAGE = re.compile(r"^(- A\d+\.|\d+\.) ")
+DINGE = r"(?:Lauf|Laufs|Läufen?|Berichte?n?|Antwort(?:en)?|Sitzung(?:en)?|Aufrufe?n?|runs?|reports?|answers?|sessions?|calls?)"
+ALLE = re.compile(r"\b(?:kein(?:e[rnms]?)?|alle[rnms]?|jede[rnms]?|no|none|all|every|each)\b(?:\W+\w+){0,3}?\W+" + DINGE + r"\b", re.I)
+SKRIPT = re.compile(r"`[^`]*\.(?:py|sh|js|txt|tsv|jsonl?)\b[^`]*`")
 BLOCK = re.compile(r"\[Einheit: (?P<einheit>[^;\]]+); Nenner: (?P<nenner>[^;\]]+); Art: (?P<art>[^;\]]+); Vergleich: (?P<vergleich>[^\]]+)\]\s*$")
 
 
-def maengel(zeile):
+def maengel(zeile, readme=False):
     m = BLOCK.search(zeile)
     if not m:
         return ["Block [Einheit: …; Nenner: …; Art: …; Vergleich: …] fehlt am Ende"]
@@ -56,6 +62,9 @@ def maengel(zeile):
         out.append("Lesart ohne „Andere Lesart: …. Probe: …“ vor dem Block")
     elif any(a.strip() == "Lesart" for a in m["art"].split(",")) and "Probe: nicht getrennt" in zeile[:m.start()] and not re.search(r"Im Text: „[^“]{3,}“", zeile[:m.start()]):
         out.append("Lesart „nicht getrennt“ ohne „Im Text: „…““ (die Wendung, die sie im Text als Lesart kennzeichnet)")
+    alle = ALLE.search(zeile[:m.start()])
+    if readme and alle and "Befund" in m["art"] and not SKRIPT.search(zeile[:m.start()]):
+        out.append(f"„{alle.group(0)}“ ohne das Skript, das über alle zählt (in Backticks)")
     v = m["vergleich"].strip()
     if not (v == "keiner" or re.fullmatch(r"(gleich|ungleich) \(.{8,}\)", v)):
         out.append("Vergleich ist weder „keiner“ noch „gleich (…)“ oder „ungleich (…)“ mit beiden Seiten")
@@ -98,7 +107,7 @@ def main(argv):
         rot += 1
         print("Bericht nennt nicht, was der Leser von der Fassung danach gelesen hat („Zweites Lesen …“ oder „Vom Leser nicht gelesen: …“)")
     for z in aussagen:
-        m = maengel(z)
+        m = maengel(z, Path(args[0]).name == "README.md")
         if m:
             rot += 1
             print(f"{AUSSAGE.match(z).group(1)} {'; '.join(m)}")
