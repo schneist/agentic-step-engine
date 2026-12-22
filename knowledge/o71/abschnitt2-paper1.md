@@ -215,3 +215,9 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 - Zhou, J., Zhang, Z., Xu, X., Wu, J. (2026). Strategic Calibration in LLM Multi-Agent Systems: Audited Pivot Scoring for Truthful Elicitation. arXiv 2610.33728.
 - Zhou, R., Li, Z., Wu, C., Huang, Z. (2016). An Efficient Cloud Market Mechanism for Computing Jobs With Soft Deadlines. *IEEE/ACM Transactions on Networking* 25(2), 793–805. doi 10.1109/tnet.2016.2609844 (online 2016; Jahr des Bands **TODO**).
 - Zhu, K., Shah, A., Parkes, D. (2026). Engineering Simplicity: Simple Mechanism Interfaces Steer LLM Agents. arXiv 2609.36365.
+
+## Entscheidungen des Nutzers, 22. Dezember
+
+- **Hauptaussage angenommen:** „Eine Regel, die Wahrheit belohnt, macht Agenten nicht von selbst ehrlich. Bei 4 von 8 Modellen brachte eine einfachere Regel mehr, welche, hängt vom Modell ab.“ Im Text steht dabei, dass 3 der 8 bleiben, wenn alle 16 Vergleiche zugleich geprüft werden (auction 98414d9, `agents/intervalle.py`, Aussagen 1 und 2). Titel, Hauptaussage und Zusammenfassung gehen trotzdem zuerst an den unabhängigen Leser.
+- **Repositories:** ase und auction sind gewollt öffentlich. Der Punkt „auction öffentlich machen“ ist damit erledigt.
+- **Offen beim Nutzer:** Finanzierung und Interessenkonflikte, Wortlaut zur KI-Nutzung.
