@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang C zu Paper 1: Intervalle
 
-Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `be6acd7`), eingesetzt mit `tools/anhang-einsetzen.py`.
+Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `09dc684`), eingesetzt mit `tools/anhang-einsetzen.py`.
 
 ---
 

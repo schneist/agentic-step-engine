@@ -828,7 +828,17 @@ A59 bis A66 gelten mit „reaches“ statt „leaves“; A62 ist Folge aus A63; 
 - A69. Under each of the three rules 7 of the eight stay below the queue; nova-pro is above it under the pivot rule and pay-as-bid and below it under list prices. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: ungleich (in der Warteschlange wählen die Käufer nach ihren wahren Zahlen)]
 - A70. Which simpler rule does better depends on the model: list prices reach more than pay-as-bid for qwen3-235b (+17.69) and gemma3-27b (+31.20) and less for kimi-k2.5, deepseek-v3.2, nova-pro and mistral-large-3, intervals without zero; glm-5 and gpt-oss-120b are not separated. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
 - A71. The better simpler rule of each of the 4 models is ahead of the pivot rule in each of the 3 runs. [Einheit: Anteil am Optimum, je Lauf; Nenner: 4 Modelle, 3 Läufe; Art: Befund; Vergleich: gleich (dasselbe Modell, derselbe Lauf, dieselben Runden)]
-- A72. All 4 understate a cost of time less often under list prices than under the pivot rule (gemma3-27b 13.1 against 48.6 %, qwen3-235b 10.1 against 39.4, glm-5 16.7 against 32.4, mistral-large-3 24.5 against 56.3), and mistral-large-3 does not gain under list prices. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
+- A72. Under list prices 6 of the eight understate a cost of time less often than under the pivot rule: the 4 of A59 and also deepseek-v3.2 (16.0 against 24.3 %) and nova-pro (8.0 against 9.3), for which list prices reach less. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
 - A73. Under pay-as-bid 7 of the eight understate a worth within 5.5 points of the pivot rule, gpt-oss-120b 27.9 points more often; under list prices all eight do it less often than under the pivot rule. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
 
-Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen, zum Stand nach `df0de3d`).
+Zweites Lesen (derselbe Leser, 22. Dezember, zu `90c2dd4`; gelesen: die Diffs des Entwurfs, von Anhang C und von
+`intervalle.py`, dieser Teil; gerechnet: `intervalle.py` in beiden Lesarten und ein eigenes Skript für A70, haiku gegen die
+Warteschlange und Tabelle C.9; nicht gelesen: Abschnitt 2 gegen die Quellen, die Suche in den EC-Bänden, das neue README
+in auction): 1, 3 bis 6, 9 bis 18, 20, 21 und 25 behoben. Was daraus wurde: (a) A72 nannte nur die 4, für die es passte; der
+Rückgang steht bei 6 der acht: Absatz und A72 berichtigt. (b) Der Satz, was der Überschuss zählt, war falsch (Gewinn der
+Lieferanten ist nicht darin): berichtigt nach Abschnitt 3. (c) die zwei nicht getrennten Modelle genannt. (d) Bezug von
+„them“ geklärt, haiku unter pay-as-bid unter der Warteschlange ergänzt. (e) Abschnitt 7: wie viele Runden die Probe braucht,
+ist nicht gemessen; „repair“ nur für die sieben. (f) Abschnitt 9 nennt jetzt beide Richtungen. (g) bis (j) Wortlaut. In der
+Zusammenfassung drei Stellen geschärft. Nicht umgesetzt: die strengeren Intervalle für A70 (sein Skript: alle sechs Urteile
+bleiben bei 8 und 24 Vergleichen), weil sie hier kein Skript druckt.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen (fast alle in seinem Wortlaut).

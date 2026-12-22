@@ -32,14 +32,14 @@ Agents built on language models compete for the limited capacity of a few strong
 urgency only if it learns what each request is worth to its owner and what waiting costs. Under some payment rules the
 truth is a best answer; one, the Clarke pivot, charges each buyer what its presence costs the others. We gave thirteen
 models a buyer's true figures, explained this rule in words, and asked what they state. Five, called through their
-providers' tools, almost always stated the true figures. Eight, called through a cloud API, did so in 20.7 to 68.9 %
-of their valid answers on larger rounds; for six of them, misstated costs of time cost more surplus than misstated
-worths. We also asked these eight under two simpler rules, paying what one states and fixed list prices, with one
-model playing all buyers. In a comparison added after the first results, at least one simpler rule reached more
-surplus than the pivot rule for 4 of the eight (3 with all 16 comparisons tested at once); for 3 others list prices
-reached less (then 2). None of these 4 reached a queue whose buyers choose by their true figures. Model and way of
-calling vary together, so which separates the five from the eight is open. A rule that makes the truth a best answer
-does not by itself make an agent give it, and which simpler rule does better depends on the model.
+providers' tools, almost always stated them. Eight, called through a cloud API, did so in 20.7 to 68.9 % of their
+valid answers on larger rounds; for six of them, misstated costs of time alone cost more surplus than misstated worths
+alone. We also asked these eight under two simpler rules, paying what one states and fixed list prices, with one model
+playing all buyers. In a comparison added after the first results, at least one simpler rule reached more surplus than
+the pivot rule for 4 of the eight (3 with all 16 comparisons tested at once); for 3 others list prices reached less (2
+so tested). The 4 stayed below a queue whose buyers choose by their true figures. Model and way of calling vary
+together, so which separates the five from the eight is open. A rule that makes the truth a best answer does not by
+itself make an agent give it, and which simpler rule does better depends on the model.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
 compute allocation · multi-agent coordination
@@ -81,7 +81,7 @@ optimum than a queue at list prices in which each buyer chooses its supplier wit
 agents the market gains under 4 points over that queue on these rounds. Asking pays only if the agents answer well: that is the price
 of asking.
 
-A simpler rule can then do better, and need not. In a comparison we added after these results were known, for 4 of the
+With such agents a simpler rule can do better than the pivot rule, but does not always. In a comparison we added after these results were known, for 4 of the
 eight at least one of the two simpler rules reached more of the optimum than the pivot rule on the same rounds (3 when all
 16 comparisons are tested at once), and for 3 others list prices reached less (2 when all are tested at once). Which of
 the two simpler rules did better depends on the model, and none of these 4 reached the queue.
@@ -307,8 +307,9 @@ in Section 8.
 
 **Measures.** *Own orders*: the answer states every figure as given, or in Section 6.5 equal to the true figures. *All at once*: every buyer of a round states,
 the statements are cleared together, and the true surplus is reported as a share of the optimum, over the *round-runs*
-(one round in one run) in which every answer is valid. The surplus is what the round is worth to buyers, exchange and
-suppliers together; payments only move it between them, so a higher figure does not say that the buyers are better off. A truthful statement cannot lose under the pivot rule; a departure can only tie or
+(one round in one run) in which every answer is valid. The surplus is the true worth of the orders done, less their true
+costs of time and less what the suppliers are paid: what the buyers and the exchange keep together. What the buyers pay
+only moves it between them, so a higher figure does not say that the buyers are better off. A truthful statement cannot lose under the pivot rule; a departure can only tie or
 lose. *Baseline*: a queue that serves each order as it arrives at list prices, each buyer choosing the supplier that
 leaves it the most by its true figures, averaged over 200 drawn sequences of arrival.
 
@@ -316,7 +317,7 @@ leaves it the most by its true figures, averaged over 200 drawn sequences of arr
 again with replacement. The answers and runs of a round stay together, because its buyers share suppliers and setting.
 Figure 1 and the crossed arm of Section 6.2 also draw rounds; the other intervals of Sections 6.2 and 6.5 draw buyers.
 
-**Comparing the rules.** Table 4b compares the rules for one model on the same rounds: the surplus under pay-as-bid and under
+**Comparing the rules.** Table 4b compares the rules for each model on the same rounds: the surplus under pay-as-bid and under
 list prices less that under the pivot rule. It uses the rounds that have a round-run with every answer valid under both
 rules, and a round counts once, with the mean of its valid runs. For the eight, all three rules were asked in one series. We
 decided on this comparison after the results of Table 4 were known. Because each of the eight has two chances to show a
@@ -684,18 +685,19 @@ each of the 4 is ahead of the pivot rule in each of the 3 runs (Table C.8). Ever
 others (kimi-k2.5, deepseek-v3.2, nova-pro; for kimi-k2.5 and nova-pro also with all 16 at once). Pay-as-bid reaches more for 3 and
 is not shown to reach less for any of the eight. Against each other, list prices reach more than pay-as-bid for qwen3-235b and
 gemma3-27b (by 17.69 and 31.20 points) and less for kimi-k2.5, deepseek-v3.2, nova-pro and mistral-large-3, with the
-whole interval on one side (Table C.8). For Qwen4-35B-A3B both intervals of Table 4b hold zero. The four models of the
+whole interval on one side (Table C.8); for glm-5 and gpt-oss-120b the interval holds zero. For Qwen4-35B-A3B both intervals of Table 4b hold zero. The four models of the
 tools state the true orders under the pivot rule, so no rule can reach more there; under the other two they lose 0.06 to 7.19 %.
 
-*No rule brings them to the queue.* For none of these 4 does the better simpler rule reach the queue whose buyers
-choose by their true figures: qwen3-235b stays 4.88 points below it under list prices, glm-5 13.51 and gemma3-27b 16.21,
+*The queue stays ahead.* For none of the 4 models with which a simpler rule reached more does the better simpler rule reach the
+queue whose buyers choose by their true figures: qwen3-235b stays 4.88 points below it under list prices, glm-5 13.51 and gemma3-27b 16.21,
 and mistral-large-3 11.18 under pay-as-bid, each with the whole interval below zero. Seven of the eight stay below the
-queue under each of the three rules; nova-pro stays below it under list prices only (Table C.7).
+queue under each of the three rules; nova-pro stays below it under list prices only (Table
+C.7). Of the four models of the tools, haiku, at the optimum under the pivot rule, falls below the queue under pay-as-bid
+(-3.43 points, -6.30 to -1.08).
 
-Why a simpler rule reaches more with some of these models is not measured. What goes with it is that all 4 understate a
-cost of time less often under list prices than under the pivot rule (gemma3-27b in 13.1 against 48.6 % of its valid
-answers, qwen3-235b 10.1 against 39.4, glm-5 16.7 against 32.4, mistral-large-3 24.5 against 56.3; Table C.9); but
-mistral-large-3 does not gain under list prices, so this alone does not account for the difference.
+Why a simpler rule reaches more with some of these models is not measured. Under list prices six of the eight understate a
+cost of time less often than under the pivot rule (Table C.9): the 4 above, and also deepseek-v3.2 and nova-pro, for which
+list prices reach less. How often costs of time are understated therefore does not account for the difference by itself.
 
 ![Figure 1](abbildung-1-paper1.svg)
 
@@ -851,11 +853,12 @@ Leaving the rule unstated is not safe. Two of the five models stated less than t
 out, although the round was settled as under the pivot rule; three kept the given figures. What the lower statements
 cost we did not measure.
 
-The choice of the rule should follow the agents, not only the theorem. The pivot rule does not reach the most surplus with
-every agent: with four of the eight a simpler rule did better, and list prices did better with some models and worse with
+Which rule reaches the most surplus depends on the agents as well as on the theorem. The pivot rule does not reach the most
+with every agent: with four of the eight a simpler rule did better, and list prices did better with some models and worse with
 others (Section 6.3). A coordinator who knows which models answer can ask them under each rule, on rounds whose
-true figures it knows, before choosing one. With the agents that failed under the pivot rule, changing the rule did not repair the
-market: a queue whose buyers choose by their true figures stayed ahead for seven of the eight under every rule.
+true figures it knows, before choosing one. How many rounds that takes is not measured; for gpt-oss-120b, 80 rounds and three runs
+separated neither simpler rule from the pivot rule. For seven of the eight, changing the rule did not repair the market: under
+every rule it stayed below a queue whose buyers choose by their true figures.
 
 For six of the eight, misstated costs of time alone cost more surplus than misstated worths alone, with the interval of
 the difference above zero (Table 5, Table C.5), and five of the eight keep the costs of time less often than the worths (Section 6.3). A
@@ -866,7 +869,8 @@ short system text of our own moved 3 of the eight up and 1 down, and none rose a
 Earlier work found a reasoning model close to equilibrium and frontier models close to truthful in second-price
 auctions, and weaker models shading under every rule [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
 2609.36365 (FT)]. Our five agree with the first part. Of our eight, seven understate a worth about as often
-when they pay what they state as under the pivot rule, and all eight do it less often under list prices. Model and way of calling are confounded. New here are a
+under pay-as-bid as under the pivot rule, which fits that finding; under list prices all eight do so less often than under
+the pivot rule, which does not. Model and way of calling are confounded. New here are a
 statement of urgency beside worth, what its misstatement costs in a market with scheduling, a comparison of
 three payment rules by the surplus reached on the same rounds, and the behaviour of truthful models when the rule is left out.
 
@@ -918,7 +922,7 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
   in one dense sentence. One arm rewords the fields of time; Section 6.5 tells the orders as contracts and drops
   "true" from the goal and the heading. A short system text with nothing on payment, alone, moved the counts of the eight
   by up to 34.23 points (Section 6.2); their counts elsewhere come from one framing, without a system text.
-- **Comparing the rules.** The comparison was decided on after Table 4 was known, and its intervals hold the three runs fixed;
+- **Comparing the rules.** The intervals hold the three runs fixed;
   the lower limits of glm-5 under list prices and of qwen3-235b and gemma3-27b under pay-as-bid lie within 1 point of zero.
   List prices come with ceilings of our choice; other ceilings may give other losses.
 - **Self-play.** Every round is played by copies of one model; what a few departing agents cost among truthful ones is
@@ -938,8 +942,8 @@ models called through their providers' tools stated a buyer's true worth and urg
 every case, whether they keep the figures they are given or move to the best ones when the payment changes. Eight
 models called through an API stated them in 20.7 to 68.9 % of their valid answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
 for all of them but nova-pro; for six of them, misstated costs of time alone cost more surplus than misstated worths alone. For 4 of the eight a
-simpler rule reached more than the pivot rule (3 when all 16 comparisons are tested at once), though none of the 4 reached that
-queue, and which simpler rule did better depends on the model. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
+simpler rule reached more than the pivot rule (3 when all 16 comparisons are
+tested at once) and for 3 others list prices reached less (2 when all are tested at once); none of the 4 reached that queue, and which simpler rule did better depends on the model. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
 reason on one day, did not close the gap for the eight, and room to reason lowered the count of Qwen4-35B-A3B; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth. With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
