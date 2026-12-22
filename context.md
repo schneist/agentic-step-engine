@@ -103,7 +103,7 @@ Siehe findings.md, Abschnitt "Offen". Werden beim OK zu Schritt 1 entschieden un
 - **ToolCheck**: Die reine Prüfung eines Werkzeugaufrufs gegen seine Hülle (Operation, Pfade, Allowlist, Policy). LocalTools ruft sie vor jedem Syscall, Replay vor jedem abgespielten Aufruf (D#32).
 - **Aufruf eines Agentenschritts**: Jede Ausführung eines Hole-Knotens, auch jede in einem weiteren Durchlauf von RepeatUntil; jeder Aufruf hat sein eigenes Budget (D#34).
 - **Mutationsprobe**: Einen behobenen Fehler absichtlich wieder einbauen und prüfen, ob ein Gesetz ihn findet. Belegt, dass ein Gesetz prüft, was sein Name behauptet.
-- **Ausschnitt** (`Excerpt`): Gekürzte Ausgabe für das Modell: erste und letzte Zeilen, Gesamtzahl, Hinweis.
+- **Ausschnitt** (`Excerpt`): Gekürzte Ausgabe für das Modell: erste und letzte Zeilen, Gesamtzahl, Hinweis; dazu Zeilen aus der Mitte, die mit „!!“ beginnen (D#118).
 - **Golden-Test**: Ein Test, der eine Ausgabe Zeichen für Zeichen mit einer festgehaltenen vergleicht (Explain für red-test).
 - **CAS** (Compare-and-Swap): `EditFile` ersetzt nur, wenn `expectedOld` genau einmal vorkommt.
 - **Modelladapter** (`Anthropic`): Plan (`PlanModel`) und Fill (`FillModel`) über die Messages API, ein Aufruf pro Anfrage, ein Werkzeug submit_term (D#44).
@@ -489,6 +489,10 @@ Abgelehnt wird alles, was nicht eindeutig ist. Eine Aufzeichnung, die mitten im 
 ### Warum Agentenschritte eine Sitzung teilen dürfen, aber nur auf Ansage im Flow (D#116)
 
 Jeder Agentenschritt begann bisher mit einem leeren Verlauf. Das ist einfach zu prüfen, kostet aber, wenn zwei Schritte an derselben Sache arbeiten: Der zweite bekommt alles noch einmal. In O#71 kostete eine gemeinsame Sitzung für Reparatur und Bericht je Modell 38.4 bis 42.4 % weniger, in ase (M#66) bei gleichem Erfolg 12.7 bis 46.2 %. Eine Sitzung ist aber auch Sicht: Wer den Verlauf erbt, sieht, was die Schritte davor sahen. Der Prototyp hat genau das übersehen; der Berichtsschritt von Eval 9 sah Quelltext, den er nach D#9 nicht sieht. Darum steht die Sitzung in der Hülle neben dem scopePrefix, und die Prüfung lässt einen Schritt nur beitreten, wenn er ohnehin mindestens so viel sehen darf; den Verlauf nach Sicht zu filtern ginge bei claudecode nicht, weil die CLI ihn hält. Nur Flows setzen Sitzungen, damit der Mensch sie vor der Freigabe sieht und der Hash sie deckt; ein Modell, das sich selbst Gedächtnis zwischen Schritten verschafft, wäre ein Datenfluss, den niemand freigegeben hat. Ein Anbieter ohne Sitzung lehnt ab, statt still ohne zu laufen, weil eine Messung sonst eine andere Form misst, als der Flow sagt.
+
+### Warum die Kürzung Zeilen mit „!!“ stehen lässt (D#118)
+
+Die Kürzung zeigt Anfang und Ende, weil dort meist steht, was ein Programm tut und wie es ausging. Eine Warnung steht, wo sie anfällt. In der Prüfkette von ducktest lag sie in der Mitte von 693 Zeilen; das Modell sollte sie nennen und konnte nicht wissen, dass es sie gibt. Der Hinweis, gezielter zu suchen, hilft einem Berichtsschritt nicht, der nur schreiben darf. Mehr zu zeigen hätte jede große Ausgabe teurer gemacht, und eine höhere Grenze verschiebt nur, wo die Mitte beginnt. „!!“ am Zeilenanfang setzt das Programm selbst; ase muss nicht raten, was wichtig ist. Muster in der Konfiguration wären allgemeiner, aber eine Stellschraube mehr, die jemand vergessen kann; dafür fehlt bisher ein zweiter Fall. Der Preis: Ein Programm kann mit „!!“ Platz im Ausschnitt beanspruchen. Darum gibt es eine Höchstzahl und die Grenze in Bytes, und der Hinweis sagt, wenn nicht alle folgen. Die Zeilen bleiben Ausgabe eines Programms wie jede andere und weiten keine Hülle.
 
 ### Warum Bedrock ein eigener Anbieter ohne SDK und ohne Werkzeug ist (D#117)
 

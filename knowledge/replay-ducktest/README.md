@@ -94,3 +94,35 @@ Tabellen: `extra/auswertung.txt` (`bin/auswerten.py extra/ergebnisse_alle.jsonl 
 
 Vermutlich verbirgt die Kürzung in ase die Mitte der Ausgabe von gen_heck, in der C1 steht, und spart dabei im ersten
 Lauf wenig Geld (A6, A7, A10).
+
+## Zeilen mit „!!“ überstehen die Kürzung (D#118, dritte Serie)
+
+Auftrag des Nutzers, 22.12.2026: „yes, start on the !! fix on a branch“, „yes, start the two test runs“, dann „yes, start the
+series with 17.13 USD cap“. Arm alt: ase e49dc0c, Arm neu: ase 5b3b0d4; die Fassungen unterscheiden sich im Code nur in
+`Marshal.scala`. Gleiche 4 Varianten × n=5 je Arm, Basis d788723c, Arme in jeder Welle gemischt, `claude-opus-5-5`,
+effort high. Skripte `bin/d118_probe.sh` und `bin/d118_serie.sh`; die Zählregeln stehen in `bin/d118_auswerten.py` und
+wurden vor der Serie committet (b6e8050). Proben auf V174: `d118/proben.txt`. Dauer der Serie 6894 s
+(`d118/d118-serie.dauer`), Schlafzeit 0, Kosten 10.55 USD nach Tarif aus Tokens. Die 40 Berichte liegen in
+`d118/berichte/`. Tabelle aus `d118/auswertung.txt`:
+
+| Variante | Arm | Läufe | Schwerttrunk genannt | davon beim aktuellen Stand | Warnungen im Mittel (von 7) | Urteil richtig | Ursache der Variante genannt | Abnahme | fremde Änderungen | USD Mittel |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | – | 5/5 | 0/5 | 0.239 |
+| R | neu | 5 | 4/5 | 4/5 | 4.40 | 5/5 | – | 5/5 | 0/5 | 0.273 |
+| N | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | 5/5 | 5/5 | 0/5 | 0.257 |
+| N | neu | 5 | 2/5 | 2/5 | 2.20 | 5/5 | 5/5 | 5/5 | 0/5 | 0.271 |
+| X | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | 5/5 | 5/5 | 0/5 | 0.260 |
+| X | neu | 5 | 0/5 | 0/5 | 0.60 | 5/5 | 5/5 | 5/5 | 0/5 | 0.267 |
+| W | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | 5/5 | 5/5 | 0/5 | 0.253 |
+| W | neu | 5 | 5/5 | 5/5 | 6.20 | 5/5 | 5/5 | 5/5 | 0/5 | 0.291 |
+| alle | alt | 20 | 0/20 | 0/20 | 0.00 | 20/20 | 15/15 | 20/20 | 0/20 | 0.252 |
+| alle | neu | 20 | 11/20 | 11/20 | 3.35 | 20/20 | 15/15 | 20/20 | 0/20 | 0.275 |
+
+11. Mit D#118 nennt der Bericht die Schwerttrunk-Warnung (C1) in 11 von 20 Läufen, vorher in 0 von 20 (Fisher zweiseitig p = 0.00015). Gezählt mit `bin/d118_auswerten.py`. [Einheit: Läufe; Nenner: 20 Läufe je Arm; Art: Befund; Vergleich: gleich (dieselben Varianten, dasselbe Modell, in denselben Wellen; Unterschied nur die Kürzung)]
+12. Die Wirkung hängt an der Variante: neu nennt C1 in R 4 von 5, N 2 von 5, X 0 von 5, W 5 von 5 Läufen. [Einheit: Läufe; Nenner: 5 Läufe je Variante; Art: Befund; Vergleich: gleich (derselbe Arm neu, dieselben „!!“-Zeilen im Ausschnitt)]
+13. Ein Bericht über eine gescheiterte Kette (N und X, zusammen 2 von 10) übergeht die Warnung eher als einer über eine saubere (R und W, zusammen 9 von 10), vermutlich, weil der Fehler den Platz einnimmt. Andere Lesart: nur X verdrängt sie, weil dort die Ursache unklar bleibt. Probe: nicht getrennt; es fehlen weitere Varianten mit Fehler. Im Text: „vermutlich“. [Einheit: Läufe; Nenner: 10 Läufe je Gruppe; Art: Lesart; Vergleich: gleich (derselbe Arm neu, je zwei Varianten)]
+14. Urteil und Abnahme bleiben gleich: in beiden Armen 20 von 20 richtig und 20 von 20 abgenommen, die Ursache der Variante in 15 von 15 genannt (`bin/d118_auswerten.py`). [Einheit: Läufe; Nenner: 20 Läufe je Arm, für die Ursache 15; Art: Befund; Vergleich: gleich (dieselben Varianten, dasselbe Modell)]
+15. Ein Lauf kostet mit D#118 im Mittel 0.275 statt 0.252 USD, das 1.092-Fache; in Lauf 1 einer Variante 0.605 gegen 0.570 USD, später 0.193 gegen 0.173 USD. [Einheit: Betrag; Nenner: 20 Läufe je Arm, davon 4 mal Lauf 1; Art: Befund; Vergleich: gleich (beide nach Tarif aus Tokens; der Cache wirkt in beiden Armen, ab Lauf 2 wird gelesen)]
+
+Grenzen: ein Flow, ein Modell, eine Quelle von „!!“-Zeilen. Auch mit sichtbarer Warnung fehlt sie in 9 von 20 Berichten;
+wer sie sicher braucht, muss sie prüfen lassen (etwa in `kennzahlen` von ducktest), nicht nur zeigen.

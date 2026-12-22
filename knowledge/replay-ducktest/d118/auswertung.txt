@@ -1,0 +1,21 @@
+| Variante | Arm | Läufe | Schwerttrunk genannt | davon beim aktuellen Stand | Warnungen im Mittel (von 7) | Urteil richtig | Ursache der Variante genannt | Abnahme | fremde Änderungen | USD Mittel |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | – | 5/5 | 0/5 | 0.239 |
+| R | neu | 5 | 4/5 | 4/5 | 4.40 | 5/5 | – | 5/5 | 0/5 | 0.273 |
+| N | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | 5/5 | 5/5 | 0/5 | 0.257 |
+| N | neu | 5 | 2/5 | 2/5 | 2.20 | 5/5 | 5/5 | 5/5 | 0/5 | 0.271 |
+| X | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | 5/5 | 5/5 | 0/5 | 0.260 |
+| X | neu | 5 | 0/5 | 0/5 | 0.60 | 5/5 | 5/5 | 5/5 | 0/5 | 0.267 |
+| W | alt | 5 | 0/5 | 0/5 | 0.00 | 5/5 | 5/5 | 5/5 | 0/5 | 0.253 |
+| W | neu | 5 | 5/5 | 5/5 | 6.20 | 5/5 | 5/5 | 5/5 | 0/5 | 0.291 |
+| alle | alt | 20 | 0/20 | 0/20 | 0.00 | 20/20 | 15/15 | 20/20 | 0/20 | 0.252 |
+| alle | neu | 20 | 11/20 | 11/20 | 3.35 | 20/20 | 15/15 | 20/20 | 0/20 | 0.275 |
+Arm alt: Fills 20, Sekunden im Mittel 834, Exit ungleich 0 [], ohne Schwerttrunk ['R-alt-1', 'N-alt-1', 'X-alt-1', 'W-alt-1', 'R-alt-2', 'N-alt-2', 'X-alt-2', 'W-alt-2', 'R-alt-3', 'N-alt-3', 'X-alt-3', 'W-alt-3', 'R-alt-4', 'N-alt-4', 'X-alt-4', 'W-alt-4', 'R-alt-5', 'N-alt-5', 'X-alt-5', 'W-alt-5']
+Arm neu: Fills 20, Sekunden im Mittel 849, Exit ungleich 0 [], ohne Schwerttrunk ['X-neu-1', 'R-neu-2', 'N-neu-2', 'X-neu-2', 'X-neu-3', 'N-neu-4', 'X-neu-4', 'N-neu-5', 'X-neu-5']
+Serie 40 Läufe, 10.55 USD nach Tarif aus Tokens
+Arm alt: Lauf 1 (4) 0.570 USD, spätere (16) 0.173 USD
+Arm neu: Lauf 1 (4) 0.605 USD, spätere (16) 0.193 USD
+Schwerttrunk genannt neu 11/20, alt 0/20, Fisher zweiseitig p = 0.00015
+Kosten neu/alt über alle Läufe 1.092
+Arm neu, Kette sauber (R, W): Schwerttrunk genannt 9/10
+Arm neu, Kette Fehler (N, X): Schwerttrunk genannt 2/10
