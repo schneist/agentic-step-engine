@@ -1,7 +1,7 @@
 package ase.runner
 
 import ase.core.*
-import ase.model.{ModelConfig, Provider}
+import ase.model.{Bedrock, ModelConfig, Provider}
 import cats.syntax.all.*
 import io.circe.{Json, JsonObject}
 import io.circe.parser
@@ -119,7 +119,7 @@ object RunnerConfig:
   private def modelConfig(json: Json, fallback: ModelConfig): Either[String, ModelConfig] =
     for
       o <- obj(json, "model")
-      _ <- only(o, "model", "provider", "model", "effort", "maxTokens", "contextTokens", "think", "endpoint", "workDir")
+      _ <- only(o, "model", "provider", "model", "effort", "maxTokens", "contextTokens", "think", "endpoint", "workDir", "serviceTier")
       provider <- o("provider").fold(fallback.provider.asRight[String])(
         _.asString.flatMap(Provider.parse).toRight(s"provider: einer von ${Provider.values.mkString(", ")}")
       )
@@ -132,7 +132,14 @@ object RunnerConfig:
       think <- o("think").fold(d.think.asRight[String])(_.asBoolean.map(Some(_)).toRight("think: erwartet true oder false"))
       endpoint <- str(o, "endpoint", d.endpoint)
       workDir <- str(o, "workDir", d.workDir)
-      config = d.copy(model = name, effort = effort, maxTokens = maxTokens, contextTokens = contextTokens, think = think, endpoint = endpoint, workDir = workDir)
+      serviceTier <- str(o, "serviceTier", d.serviceTier)
+      _ <- Either.cond(o("serviceTier").isEmpty || provider == Provider.Bedrock, (), "serviceTier gibt es nur bei provider bedrock (D#117)")
+      _ <- Either.cond(
+        o("serviceTier").isEmpty || Bedrock.serviceTiers(serviceTier),
+        (),
+        s"serviceTier „$serviceTier“ ist keiner von ${Bedrock.serviceTiers.toList.sorted.mkString(", ")}"
+      )
+      config = d.copy(model = name, effort = effort, maxTokens = maxTokens, contextTokens = contextTokens, think = think, endpoint = endpoint, workDir = workDir, serviceTier = serviceTier)
       _ <- ModelConfig.checkEndpoint(config)
     yield config
 

@@ -142,6 +142,7 @@ MODELLADAPTER (model)
 - Plan-Prompt: feste Schritte, wo sie bekannt sind, Löcher, wo Daten entscheiden; Lesen vor dem Loch (D#51, D#53); ein fester Done-Text am Ende behauptet nur, was feste Schritte davor geprüft haben, sonst Programm, If und Ask (D#85).
 - Ungültiges JSON, fehlender submit_term-Aufruf oder DryRun-Verstoß: Fehler als Text zurück, max 3 Versuche, dann Abbruch mit Begründung.
 - API-Key aus Umgebungsvariable.
+- Bedrock (D#117): Converse ohne Werkzeug, Schema im System-Prompt; Signatur mit dem Zugang aus den AWS-Variablen; endpoint nur ein Rechner von Bedrock.
 
 =====================================================================
 RUNNER

@@ -86,3 +86,4 @@ object ModelAdapter:
       case Provider.Ollama    => Ollama[F](transport, config, check)
       case Provider.Agy       => Agy[F](transport, config, check)
       case Provider.ClaudeCode => ClaudeCode[F](transport, config, check)
+      case Provider.Bedrock    => Bedrock[F](transport, config, check)

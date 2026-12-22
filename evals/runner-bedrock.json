@@ -1,0 +1,13 @@
+{
+  "model": {
+    "provider": "bedrock",
+    "model": "moonshotai.kimi-k2.5",
+    "endpoint": "https://bedrock-runtime.us-east-1.amazonaws.com",
+    "serviceTier": "flex",
+    "maxTokens": 8000
+  },
+  "nestingLimit": 3,
+  "scripts": [
+    "./run-tests.sh"
+  ]
+}
