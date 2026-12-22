@@ -290,6 +290,15 @@ class RunnerSuite extends munit.FunSuite:
     assert(RunnerConfig.parse("""{"model":{"think":"ja"}}""").isLeft)
     val a = RunnerConfig.parse("""{"model":{"provider":"agy","endpoint":"/mnt/c/agy.exe","workDir":"/mnt/c/tmp"}}""").fold(fail(_), identity)
     assertEquals((a.model.provider, a.model.model, a.model.endpoint, a.model.workDir), (Provider.Agy, "gemini-3.8-flash-medium", "/mnt/c/agy.exe", "/mnt/c/tmp"))
+    // Bedrock (D#117): Region im endpoint, serviceTier nur dort
+    val b = RunnerConfig
+      .parse("""{"model":{"provider":"bedrock","model":"qwen.qwen3-235b-a22b-2507-v1:0","endpoint":"https://bedrock-runtime.us-east-2.amazonaws.com","serviceTier":"flex"}}""")
+      .fold(fail(_), identity)
+    assertEquals((b.model.provider, b.model.model, b.model.serviceTier, b.model.maxTokens), (Provider.Bedrock, "qwen.qwen3-235b-a22b-2507-v1:0", "flex", 8000))
+    assertEquals(RunnerConfig.parse("""{"model":{"provider":"bedrock"}}""").map(_.model.serviceTier), Right(""))
+    assert(RunnerConfig.parse("""{"model":{"provider":"bedrock","serviceTier":"billig"}}""").left.exists(_.contains("flex")))
+    assert(RunnerConfig.parse("""{"model":{"serviceTier":"flex"}}""").left.exists(_.contains("bedrock")))
+    assert(RunnerConfig.parse("""{"model":{"provider":"bedrock","endpoint":"https://example.com"}}""").left.exists(_.contains("bedrock-runtime")))
     val s = RunnerConfig.parse("""{"scripts":["./run-tests.sh"]}""").fold(fail(_), identity)
     assertEquals(s.check.argPolicies, CheckConfig.default.argPolicies :+ ArgPolicy.script("./run-tests.sh"))
     List("run-tests.sh", "./..", "../x.sh", "./a/../../x.sh", "./.git/hooks/x", "./").foreach(bad => assert(RunnerConfig.parse(s"""{"scripts":["$bad"]}""").isLeft, bad))
