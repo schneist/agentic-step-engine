@@ -276,6 +276,17 @@ leaves it the most by its true figures, averaged over 200 drawn sequences of arr
 are still to be drawn for Tables 2 to 4 [**TODO**: bootstrap clustered by buyer for Tables 2 and 3; by round for Table
 4]; Figure 1 draws the rounds again with replacement, and the differences of Section 6.5 draw the buyers again.
 
+**Reading the answers.** We read an answer from its first brace to its last (with room to reason, from the marker ANSWER: on). A model that writes a formula or a draft in
+braces before its final JSON object is therefore counted as invalid, although that object names every order. We noticed
+this only after the results were known, so the tables keep the reading they were made with. If the last whole JSON
+object is read instead, 390 of the 73198 answers in the 35 series where anything changes become valid, 158 of
+them from kimi-k2.5 and 151 from deepseek-v3.2. No share or value of the eight in Tables 2 to 6 then moves by more than
+2.40 points. Their own orders on the large rounds under the pivot rule run from 20.7 to 68.5 % instead of 68.9 %, and their order changes in one column (Table 3, the
+loss with the costs of time explained). One finding weakens: in the crossed arm of Section 6.2 the fall of deepseek-v3.2 with room to
+reason is −9.56 points with an interval of −18.72 to 0.00, against −12.00 (−20.62 to −2.85), so that 3 instead of 4 of
+the eight fall there. How many of the eight stay below the queue, leave less surplus under the pivot rule than under
+pay-as-bid, and lose more by the costs of time than by the worths does not change (`agents/nachlesen_tabelle.py`).
+
 **Checks.** The solver is checked against complete enumeration on small rounds; every clearing is rechecked without
 the solver; a second solver of another code base reaches the same optimum on all 80 large rounds. In the round-runs in
 which every buyer stated its own orders the surplus is the optimum. Every count of a table comes from a script in the
