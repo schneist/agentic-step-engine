@@ -842,3 +842,41 @@ ist nicht gemessen; „repair“ nur für die sieben. (f) Abschnitt 9 nennt jetz
 Zusammenfassung drei Stellen geschärft. Nicht umgesetzt: die strengeren Intervalle für A70 (sein Skript: alle sechs Urteile
 bleiben bei 8 und 24 Vergleichen), weil sie hier kein Skript druckt.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen (fast alle in seinem Wortlaut).
+
+## Abgleich mit dem Gutachten: 6.2 gekürzt, Anhang A, kleine Stellen (22. Dezember)
+
+Nutzer 22.12.: „Ja, Fehler beheben, 6.2 kürzen, Anhang A übernehmen und PDF erzeugen“. Grundlage: [abgleich-gutachten.md](abgleich-gutachten.md)
+der Review-Sitzung. Abschnitt 6.2 hat ohne Tabellen etwa die halbe Länge; was herausfiel, steht in
+[zusatz-paper1.md](zusatz-paper1.md) (S1 bis S3), geprüft: Jede Zahl des alten Abschnitts steht im Entwurf oder dort, außer
+92.8 % (205 von 221 steht weiter da). „near the spread between runs“ ist gestrichen, weil die Streuung nirgends beziffert war. Einleitung: ein
+doppelter Satz weg. 3 und 4: Annahmen in Proposition 1, Verweise auf die Folgerung in Anhang A.3. 6.4, 7, 9: Einschränkungen zu
+„two of the five“ und zur Pivot-Regel; 9 nennt das vierzehnte Modell. Zusammenfassung unverändert: Der Vorschlag, dort den Satz zur
+Warteschlange durch das vierzehnte Modell zu ersetzen, ist nicht übernommen, weil der Satz den ersten Einwand des Lesers vom
+22.12. beantwortet. Offen: Anbieter beim Namen nennen.
+
+### Bericht des Lesers zu Anhang A, 6.2 und den kleinen Stellen (22. Dezember, Fassung `7d2dbe7`)
+
+Ein unabhängiger Leser (Helfer ohne Verlauf) mit eigenen Skripten am Löser und an kleinen Märkten. Beweise in A.2 und A.3: kein Fehler; Zahlen von
+6.2 und S1 bis S3: alle richtig zugeordnet. Befunde und was daraus wurde:
+
+1. „opus only without its tool's text“ falsch: mit dem Text sind es 19 von 222, ohne 95 (nachgezählt, `agents/kontrollen_genau.py` in auction). Berichtigt in 1, 7 und 9.
+2. Bemerkungen zu A.3: Unter halber Zahlung gilt die Folgerung im Programm genau; unter doppelter kostet das Runden einen Käufer 6, nicht 1. Neu geschrieben.
+3. Aufschlag: 7 von 74 Käufern haben einen Auftrag unter 101, dort trägt die Folgerung nicht; am Löser bleibt die Meldung die beste (74 von 74). Steht jetzt in A.3 mit Gegenbeispiel.
+4. A.1 beschrieb einen anderen Markt (Frist je Zeitraum, Abnahmequote). Berichtigt: Frist kostet einmal, keine Quote.
+5. Annahme „known workflows“ zu schwach: Unter Rabatt lohnt ein erfundener Auftrag (100 gegen 80). Jetzt „known orders“, auch in Proposition 1.
+6. 6.2: der Teil der ersten Vorhersage zu Qwen4-35B-A3B, der hielt, fehlte. Ergänzt.
+7. 6.2: fünf Einschränkungen beim Kürzen verloren (Rückgang der eigenen Aufträge, Länge der Antworten, „both“ ist nicht die Summe, kein Mehr an Überschuss bei gemma3-27b, gpt-oss-120b denkt). Ergänzt.
+8. 6.2: nächstes Modell auf den großen Runden ist kimi-k2.5, nicht deepseek-v3.2. Beim Namen genannt.
+9. v_b stand für wahr und gemeldet. Jetzt v_b und v̂_b.
+10. Eröffnung von 6.2 zählte die Arme falsch. Neu.
+11. S1 hielt „the counts“ nicht. Tabellen S1 und S2 (`agents/zusatz_tabellen.py`).
+12. Abschnitt 4: „a best statement“, die anderen melden wahr, 6 und 2 unter den verschobenen Zahlungen. Ergänzt.
+13. Abschnitt 7: Die Garantie „held in almost every answer“ verwechselt Regel und Modell. Berichtigt.
+14. Kleinere Wendungen: übernommen.
+
+Aus der Rechnung für S2 bestätigt: 3 öfter, 1 etwa gleich, 4 seltener.
+
+Zweites Lesen (Fassung `649bab3`, nur die geänderten Sätze): Punkte 1 bis 10 und 12 bis 14 erledigt; acht Änderungen, alle übernommen. Die wichtigste
+berichtigt den ersten Bericht: Das Gegenbeispiel unter dem Aufschlag zeigte nichts, weil dort keine Meldung den Auftrag
+unerledigt lässt; mit Wartekosten zeigt es die Aussage (−71 gegen 0, am Löser geprüft). Neu ist Tabelle S3 mit den Intervallen des gekreuzten Arms. Vom Leser nicht
+gelesen: die Sätze aus diesen acht Änderungen und Tabelle S3.
