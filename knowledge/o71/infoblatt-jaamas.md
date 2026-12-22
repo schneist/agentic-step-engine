@@ -17,6 +17,7 @@ Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne
 1. Die vier Fragen stehen im Wortlaut der Zeitschrift (vom Nutzer kopiert, 22.12.). Dazu gehören drei Vorgaben: „We are the first to have done X“ reicht nicht ohne die Bedeutung von X; Belege nur mit den wichtigsten Ergebnissen und ihren Folgen; verwandte Arbeiten möglichst mit Zeitschriften, „Don’t rely only on a conference proceedings“.
    Aus demselben Text, „Submission of a manuscript implies“: nicht vorher veröffentlicht, nirgends sonst eingereicht, und die Veröffentlichung ist gebilligt „by all co-authors, if any, as well as by the responsible authorities – tacitly or explicitly – at the institute where the work has been carried out“. Ob das hier eine Zustimmung braucht, klärt der Nutzer vor der Einreichung.
 2. Nach der Harrysole-Serie noch einmal an Zusammenfassung und Einleitung angleichen.
+3. Entscheiden, ob die früheren Entwürfe öffentlich bleiben (Nutzer 22.12.: agentic-step-engine bleibt öffentlich, „schauen wir nochmal wenn Artikel fertig“). Danach den Satz dazu in Antwort 4 angleichen.
 
 ---
 
