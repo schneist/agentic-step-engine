@@ -13,13 +13,39 @@ Von der Review-Sitzung, für die auction-Sitzung, die den Entwurf ändert. Erset
 Suche am 22.12. über arXiv und OpenAlex; FT heißt: PDF von arXiv, die einschlägigen Teile gelesen, nicht jede Seite.
 Nicht gesucht: die Bände der EC. Darum ist die Neuheitsaussage unten enger gefasst.
 
-## Wichtigster Fund
+## Wichtigster Fund: Vergleich mit arXiv 2610.33728
 
-Zhou et al. (arXiv 2610.33728, 24.10.2026) stand seit dem 8.12. in [literatur-jaamas-2.md](literatur-jaamas-2.md), fehlt
-aber im Entwurf. Dort tragen Sprachmodell-Agenten eine Clarke-Pivot-Zahlung. Unterschiede, am Text gelesen: Gemeldet
-wird eine Zuversicht, nicht Wert und Dringlichkeit; die Zahlung ist mit Ausgleich, Stichproben und einer Bewertungsregel
-verbunden; unter ihr melden die Modelle mit einem Werkzeug, das den Nutzen je Meldung ausrechnet. Die Pivot-Zahlung
-ohne Bewertungsregel („Pivot-only“) rechnet dort ein Optimierer, nach den gelesenen Teilen kein Modell. Ein Gutachter wird danach fragen.
+Zhou, Zhang, Xu, Wu, „Strategic Calibration in LLM Multi-Agent Systems“ (24.10.2026). Stand seit dem 8.12. in
+[literatur-jaamas-2.md](literatur-jaamas-2.md), fehlt im Entwurf. Text und Anhang gelesen, die Beweise nicht nachgerechnet.
+
+| | Zhou et al. | Paper 1 |
+|---|---|---|
+| Frage | Wie baut man eine Regel, unter der Agenten ihre Zuversicht wahr melden? | Melden Modelle wahr, wenn die Regel es zur besten Antwort macht, und was kostet es, wenn nicht? |
+| Gemeldet | eine Wahrscheinlichkeit in [0, 1] | Wert und Zeitkosten von Aufträgen |
+| Bezugsgröße | die vorher erfragte Zuversicht des Modells („an agent-local proxy rather than observable truth“) | die vorgegebenen wahren Zahlen |
+| Zuteilung | die 2 höchsten von 6 Meldungen | Räumung mit Aufträgen, Anbietern, Plätzen und Reihenfolge |
+| Zahlung | Ausgleich, Prüfung in Stichproben, Pivot-Zahlung und Bewertungsregel (APSM) | Pivot-Zahlung allein, gegen pay-as-bid und Listenpreise |
+| Modelle | 3 (Qwen3-8B, Qwen3-4B, DeepSeek-V4-Pro), gemischt | 14, je Runde Kopien eines Modells |
+| Ohne Rechenhilfe gefragt | nur neutral, ohne Zahlung und mit unpassender Bewertungsregel; **nie mit Pivot-Zahlung** | alle drei Regeln und die Kontrollen |
+| Mit Rechenhilfe | Tabelle mit dem erwarteten Nutzen jeder Meldung, dazu Zuversicht und Meldungen der anderen | keine |
+| Pivot-Zahlung ohne Bewertungsregel | nur mit Optimierer | der Kern der Arbeit, mit Modellen |
+| Ergebnis | ohne Zahlung Zuversicht +0.218 (95 % 0.196 bis 0.249); mit Tabelle Abweichung 0.014 (APSM), 0.007 (CPS, ohne Pivot), 0.325 (unpassende Regel) | fünf fast immer wahr, acht in 20.7 bis 68.9 % der gültigen Antworten der großen Runden |
+| Maß des Schadens | Güte der Suche und Diagnose, vor allem im Optimierer | verlorener Überschuss mit Meldungen der Modelle |
+| Unsicherheit | Intervalle, über Anfragen gezogen | für Tabelle 2 bis 4 offen |
+
+Was das heißt:
+
+1. Die Neuheit bleibt, enger: Dort hat kein Modell eine Pivot-Zahlung bekommen, deren Folgen es selbst ausrechnen musste.
+   „Erste Arbeit mit Sprachmodellen unter einer Pivot-Zahlung“ wäre dagegen falsch.
+2. Die Ergebnisse passen zusammen, sind aber nicht in Zahlen vergleichbar: Kostet die Meldung nichts, übertreiben Modelle
+   (dort die Zuversicht, hier etwa sonnet und opus den Wert unter Listenpreisen).
+3. Dort folgen die Modelle der Regel ohne Pivot-Zahlung genauer: gleiche Zuteilung in 92.5 gegen 85.5 % der Anfragen
+   (Unterschied −7.0 Punkte, 95 % −12.5 bis −1.5). Beide Regeln machen die Wahrheit zur besten Antwort. Das stützt „die
+   einfachere Regel wird besser befolgt“, nicht „schlechter als pay-as-bid“.
+4. Lesart für unsere acht: Ihnen könnte das Ausrechnen fehlen. Dort halfen Tabelle und passende Regel zusammen; die Tabelle
+   allein half nicht (0.325). Ob sie unseren acht hülfe, ist nicht gemessen: ein Arm mit Nutzentabelle, nach dieser Fassung.
+5. Übernehmen: Intervalle, die abhängige Antworten zusammen ziehen (dort je Anfrage, hier je Runde), und ein Satz, dass
+   unser „keine Zahlung beschrieben“ und der wirkungslose Satz Kontrollen sind, aber keine wiederholte neutrale Frage.
 
 ## Trifft die Hauptaussage: arXiv 2608.14613
 
@@ -59,10 +85,12 @@ Neuer Absatz nach „Language models as bidders“:
 > 2401.04536 (FT)]. These studies ask whether a model chooses or bargains well; we ask whether it states given figures
 > truly when the payment makes that a best answer.
 >
-> Nearest to our question, Zhou et al. [arXiv 2610.33728 (FT)] charge language-model agents a Clarke pivot payment for the
-> confidence they report, together with a compensation and a proper score. Without help the models inflate their
-> confidence when it decides who is selected; with a tool that returns the expected utility of each possible report, the
-> distortion nearly vanishes. Our agents state worth and urgency, are told the payment rule in words, and get no such tool.
+> Nearest to our question, Zhou et al. [arXiv 2610.33728 (FT)] study agents that report a confidence which decides who is
+> selected. Asked without help, the models inflate it. Given their reference confidence, the competing reports and a table
+> of the expected utility of each possible report, they come close to the truth under two compensated scoring rules, one
+> with a Clarke pivot charge and one without; the rule without the charge is followed slightly more exactly. The pivot
+> charge without a score is evaluated with an optimiser only. Our agents state worth and urgency, are told the payment rule
+> in words, and work out for themselves what it implies.
 
 Neuheitsaussage (ersetzt den Satz mit dem TODO):
 
@@ -84,7 +112,7 @@ Neuheitsaussage (ersetzt den Satz mit dem TODO):
 | Chen et al. | Einleitung: „the level of rationality drops significantly when we employ a different price framing“ |
 | Bianchi et al. | Zusammenfassung: „by pretending to be desolate and desperate, LLMs can improve their payoffs by 20%“ |
 | Davidson et al. | Zusammenfassung: „even the most powerful models sometimes ‚lose‘ to weaker opponents“ |
-| Zhou et al., arXiv 2610.33728 | Tabelle 1 (ohne Werkzeug, „Selection-only“: Zuversicht +0.218) und Tabelle 2 (mit Werkzeug: RefDev 0.325 unter „Matched-Brier“, 0.014 unter der Regel mit Pivot, 0.007 unter einer Regel ohne Pivot). Der Rückgang ist also nicht der Pivot-Zahlung zuzuschreiben. |
+| Zhou et al., arXiv 2610.33728 | Tabelle 1 (ohne Hilfe), Tabelle 2 (mit Tabelle der Nutzen), Anhang „Tool-assisted LLM reporting“ (was das Modell sieht) und „RQ2“ („controlled mechanism analyses rather than evidence of unaided LLM behavior“) |
 
 Nur bemerkt, nicht im Text: arXiv 2603.17302 (IEMAS, VCG-Zuordnung von Anfragen, Anfang gelesen).
 
