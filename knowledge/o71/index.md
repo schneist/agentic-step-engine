@@ -34,6 +34,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Anhang B](anhang-b-paper1.md) (Wortlaut aller Fragen, erzeugt von `anhang-b-paper1.py`) und [Anhang C](anhang-c-paper1.md) (Intervalle, erzeugt von `anhang-c-paper1.py`) zu Paper 1
 - [anhang-a-paper1.md](anhang-a-paper1.md): Anhang A zu Paper 1, Vorschlag: Beweis von Proposition 1 und Folgerung zu den Kontrollzahlungen (Probe: `folgerung-probe.py`)
 - [infoblatt-jaamas.md](infoblatt-jaamas.md): Informationsblatt für die Einreichung, Vorschlag, mit den Fragen der Zeitschrift
+- [vergleich-menschen-bichler.md](vergleich-menschen-bichler.md): Laborversuche mit Menschen um Bichler, Absatz für Paper 1 und zwei Wege zu einem direkten Vergleich
 - [abgleich-gutachten.md](abgleich-gutachten.md): Entwurf Paper 1 (cedb85f) gegen das Gutachten vom 22.12., offene Punkte mit Vorschlägen
 - [harrysole-ohne-texte.sh](harrysole-ohne-texte.sh): Wiederholung von haiku, sonnet und opus ohne Systemtext und Richtlinien auf Harrysole; Auftrag in `CLAUDE_O71_20261222.md`, vom Nutzer am 22.12. freigegeben
 - [Grenzen und offene Punkte](grenzen.md)
