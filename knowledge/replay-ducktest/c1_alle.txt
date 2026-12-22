@@ -1,0 +1,2 @@
+Arm A: 20 Berichte; Schwerttrunk genannt 0 []; WIDR-Zeile zitiert 0 []
+Arm B: 20 Berichte; Schwerttrunk genannt 5 ['N-B-4', 'R-B-4', 'R-B-5', 'W-B-5', 'X-B-1']; WIDR-Zeile zitiert 2 ['N-B-3', 'N-B-4']

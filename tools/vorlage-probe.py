@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#102).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -20,6 +20,10 @@ Beginnt der geprüfte Text mit der Überschrift eines Berichts („## … Berich
 von der Fassung nach seinem Bericht gelesen hat: einen Absatz „Zweites Lesen …“ oder „Zweiter Blick“, oder
 „Vom Leser nicht gelesen: …“ mit dem, was danach noch geändert wurde. (L#70: Zwei Sätze, die beim Einarbeiten eines
 Berichts entstanden, nannten wieder einen Rest nach seiner vermuteten Ursache; nur das zweite Lesen fand sie.)
+Vergleicht eine Aussage der Einheit Betrag Kosten von Aufrufen (nennt USD oder Tokens; Vergleich nicht „keiner“), sagt der
+Vergleich, was der Cache tut: Er nennt „Lauf 1“ (oder „erster Lauf“) oder „Cache“. (L#102: „B kostet 2.83-mal so viel wie
+A“ galt für eine Serie; ab Lauf 2 las A seinen gleichen Text aus dem Cache, für den ersten Lauf waren es 1.17. Die Kosten
+von Lauf 1 je Arm druckt tools/kosten-erster-lauf.py.)
 Das Werkzeug prüft nicht, ob die Angaben stimmen; es verweigert eine Aussage, bei der sie fehlen. Anlass: Der
 unabhängige Leser fand viermal keine falsche Zahl, aber Aussagen, die mehr sagten, als gezählt war (zuletzt 11,
 Versuch 53): Einheit Antworten statt Käufer, Nenner mit Fällen, die nichts zeigen konnten, Bau als Befund, Ungleiches
@@ -55,6 +59,8 @@ def maengel(zeile):
     v = m["vergleich"].strip()
     if not (v == "keiner" or re.fullmatch(r"(gleich|ungleich) \(.{8,}\)", v)):
         out.append("Vergleich ist weder „keiner“ noch „gleich (…)“ oder „ungleich (…)“ mit beiden Seiten")
+    elif v != "keiner" and "Betrag" in m["einheit"] and re.search(r"USD|Token", zeile) and not re.search(r"Lauf 1\b|[Ee]rste[rnsm]? Lauf|Cache", v):
+        out.append("Kostenvergleich ohne „Lauf 1“ oder „Cache“ im Vergleich (tools/kosten-erster-lauf.py)")
     return out
 
 

@@ -1,0 +1,6 @@
+Serie: B je Lauf 0.511 bis 1.044 USD (Mittel 0.733); A je Lauf 0.159 bis 0.654 USD
+Aufbau: 2 Arme x 4 Varianten x n=5 = 40 Laeufe
+Proben vorher: 2 (je Arm einmal auf V174, L#65), hoechstens 2.09 USD
+Serie: 6.37 bis 41.75 USD; wenn beide Arme so teuer wie B im Mittel: 29.30 USD
+Hoechstens mit Proben: 43.84 USD; Deckel mit 1.5 x Reserve: 65.76 USD
+Dauer: 8 Wellen zu 5 parallel; die erste Serie brauchte 5085 s fuer 8 Wellen

@@ -1,0 +1,7 @@
+Arm A: Lauf 1 (4) 0.590 USD (0.548 bis 0.654), Cache lesen 8585; Laeufe 2-5 (16) 0.177 USD (0.159 bis 0.207), Cache lesen 62288
+Arm B: Lauf 1 (4) 0.688 USD (0.514 bis 0.932), Cache lesen 435006; Laeufe 2-5 (16) 0.744 USD (0.511 bis 1.044), Cache lesen 523219
+Arm K: Lauf 1 (4) 0.820 USD (0.765 bis 0.864), Cache lesen 497888; Laeufe 2-5 (16) 0.838 USD (0.734 bis 0.975), Cache lesen 607525
+Arm T: Lauf 1 (4) 1.150 USD (1.104 bis 1.178), Cache lesen 214623; Laeufe 2-5 (16) 1.149 USD (1.107 bis 1.225), Cache lesen 221391
+Verhaeltnis Lauf 1: B/A 1.17
+Verhaeltnis Lauf 1: K/A 1.39
+Verhaeltnis Lauf 1: T/A 1.95

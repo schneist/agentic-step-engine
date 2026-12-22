@@ -1,0 +1,60 @@
+probeK: success, 0.8432 USD, Runden 17, cacheWrite 64118, cacheRead 632442, output 10184
+  Bash-Aufrufe 14, davon ohne Kuerzer 6; Read 1; andere Werkzeuge ['Write']
+   ohne Kuerzer: for s in panels.py scantlings.py flaechenlasten.py gewicht.py; do echo "##### $s"; python3 /home/user/agentic-step-engine/knowledge/replay-ducktest/bin/kurz.py 
+   ohne Kuerzer: for s in nachweis.py iso7.py iso_pruefung.py trimm.py; do echo "##### $s"; python3 /home/user/agentic-step-engine/knowledge/replay-ducktest/bin/kurz.py python3 
+   ohne Kuerzer: for s in widerstand.py widerstand_planing.py; do echo "##### $s"; python3 /home/user/agentic-step-engine/knowledge/replay-ducktest/bin/kurz.py python3 ase/kette
+   ohne Kuerzer: for s in lateralplan.py; do echo "##### $s"; python3 /home/user/agentic-step-engine/knowledge/replay-ducktest/bin/kurz.py python3 ase/kette.py lauf $s; echo "EX
+   ohne Kuerzer: for s in vorstag.py; do echo "##### $s"; python3 /home/user/agentic-step-engine/knowledge/replay-ducktest/bin/kurz.py python3 ase/kette.py lauf $s; echo "EXIT $
+   ohne Kuerzer: for s in kraengung.py rigg_varianten.py hydrostatik_reserve.py; do echo "##### $s"; python3 /home/user/agentic-step-engine/knowledge/replay-ducktest/bin/kurz.py
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeK/PRUEFUNG_V172.md
+Anfrage 1: Kontext 11631 (Eingabe 2, schreiben 6459, lesen 5170)
+Anfrage 2: Kontext 17898 (Eingabe 2, schreiben 6267, lesen 11629)
+Anfrage 3: Kontext 20326 (Eingabe 2, schreiben 2428, lesen 17896)
+Anfrage 4: Kontext 22517 (Eingabe 2, schreiben 2191, lesen 20324)
+Anfrage 5: Kontext 28406 (Eingabe 2, schreiben 5889, lesen 22515)
+Anfrage 6: Kontext 31287 (Eingabe 2, schreiben 2881, lesen 28404)
+Anfrage 7: Kontext 37375 (Eingabe 2, schreiben 6088, lesen 31285)
+Anfrage 8: Kontext 41760 (Eingabe 2, schreiben 4385, lesen 37373)
+Anfrage 9: Kontext 46989 (Eingabe 2, schreiben 5229, lesen 41758)
+Anfrage 10: Kontext 54300 (Eingabe 2, schreiben 7311, lesen 46987)
+Anfrage 11: Kontext 58663 (Eingabe 2, schreiben 4363, lesen 54298)
+Anfrage 12: Kontext 61579 (Eingabe 2, schreiben 2916, lesen 58661)
+Anfrage 13: Kontext 62615 (Eingabe 2, schreiben 1036, lesen 61577)
+Anfrage 14: Kontext 62917 (Eingabe 2, schreiben 302, lesen 62613)
+Anfrage 15: Kontext 69039 (Eingabe 2, schreiben 6122, lesen 62915)
+Anfrage 16: Kontext 69290 (Eingabe 2, schreiben 251, lesen 69037)
+Anfragen 16; Kontext erste Anfrage 11631; Summe Kontext 696592; Anteil 'erste Anfrage x Anfragen' an der Summe 0.27
+probeT: success, 1.1457 USD, Runden 27, cacheWrite 110541, cacheRead 266278, output 10404
+  Bash-Aufrufe 3, davon ohne Kuerzer 3; Read 22; andere Werkzeuge ['Write']
+   ohne Kuerzer: O=/tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus && mkdir -p "$O" && cmds=( | "neu" "lauf staende.py gen_heck V97" "lauf gen_heck.py" "lauf stueckliste
+   ohne Kuerzer: sleep 240; ls /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus; cat /tmp/claude-0/-tmp-claude-0-s-874921274273-scratchpad-replay-probeT/6ff32a67-47de-4
+   ohne Kuerzer: ./ase/bericht_pruefen.sh PRUEFUNG_V174.md; echo "Exit-Code: $?"; git status --short
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT/PRUEFUNG_V172.md
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/01.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/02.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/03.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/04.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/05.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/06.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/07.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/08.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/09.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/10.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/11.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/12.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/13.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/14.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/15.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/16.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/17.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/18.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/19.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/20.txt
+   Read: /tmp/claude-0/s/874921274273/scratchpad/replay/probeT.aus/21.txt
+Anfrage 1: Kontext 10886 (Eingabe 2, schreiben 5714, lesen 5170)
+Anfrage 2: Kontext 12245 (Eingabe 2, schreiben 1359, lesen 10884)
+Anfrage 3: Kontext 13298 (Eingabe 2, schreiben 1053, lesen 12243)
+Anfrage 4: Kontext 109275 (Eingabe 2, schreiben 95977, lesen 13296)
+Anfrage 5: Kontext 115414 (Eingabe 2, schreiben 6139, lesen 109273)
+Anfrage 6: Kontext 115713 (Eingabe 2, schreiben 299, lesen 115412)
+Anfragen 6; Kontext erste Anfrage 10886; Summe Kontext 376831; Anteil 'erste Anfrage x Anfragen' an der Summe 0.17

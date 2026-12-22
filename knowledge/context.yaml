@@ -916,11 +916,21 @@ lessons:
   - { id: "L#87", type: lesson, status: recorded, source: "findings.md#L#87", verified: 2026-12-20, title: "PDF eines Entwurfs nur mit tools/entwurf-pdf.sh, Kopf aus git", files: [tools/entwurf-pdf.sh, tools/entwurf-pdf.js, tools/entwurf-pdf.css, CLAUDE.md] }
   - { id: "L#88", type: lesson, status: recorded, source: "findings.md#L#88", verified: 2026-12-20, title: "auction-commit.sh committet nicht auf einem Zweig hinter origin", files: [tools/auction-commit.sh, CLAUDE.md] }
   - { id: "L#89", type: lesson, status: recorded, source: "findings.md#L#89", verified: 2026-12-20, title: "Neuer Abschnitt nur aus Aussagen, die vorlage-probe bestanden haben", files: [.claude/skills/veroeffentlichung/SKILL.md] }
+  - { id: "L#90", type: lesson, status: recorded, source: "findings.md#L#90", verified: 2026-12-21, title: "Pfade in Anfragen gegen den Commit prüfen (pfadprobe vorgeschlagen)" }
+  - { id: "L#91", type: lesson, status: recorded, source: "findings.md#L#91", verified: 2026-12-21, title: "Einrichtskript zog unbestellt Laufdaten aus S3; Anfrage an ducktest vorgeschlagen" }
+  - { id: "L#92", type: lesson, status: recorded, source: "findings.md#L#92", verified: 2026-12-21, title: "Betrag nennt seine Grundlage und Abrechnung" }
+  - { id: "L#93", type: lesson, status: recorded, source: "findings.md#L#93", verified: 2026-12-21, title: "Schätzung vor Proben heißt ohne Probe und rechnet den Vorspann je Aufruf ein" }
+  - { id: "L#94", type: lesson, status: recorded, source: "findings.md#L#94", verified: 2026-12-21, title: "Eingebaute Fehler einer Serie ohne Modell prüfen, bevor nach dem Betrag gefragt wird" }
+  - { id: "L#95", type: lesson, status: recorded, source: "findings.md#L#95", verified: 2026-12-21, title: "Aussagen über alle Läufe aus einer Zählung über alle Läufe" }
   - { id: "L#96", type: lesson, status: recorded, source: "findings.md#L#96", verified: 2026-12-21, title: "Betrag je Lauf aus dem teuersten Lauf, nie aus dem Mittel", files: [tools/kosten-aus-laeufen.py, CLAUDE.md] }
   - { id: "L#97", type: lesson, status: recorded, source: "findings.md#L#97", verified: 2026-12-21, title: "EC2-Start: Kontingent prüfen und starten unter Sperre", files: [tools/aws/ec2-lauf.sh, tools/aws/ec2-test.sh] }
   - { id: "L#98", type: lesson, status: recorded, source: "findings.md#L#98", verified: 2026-12-21, title: "auswerten: Exit 3 für ungültige Antworten, Exit 1 nur Fehler", files: [CLAUDE.md] }
   - { id: "L#99", type: lesson, status: recorded, source: "findings.md#L#99", verified: 2026-12-21, title: "serie-llama.sh WEITER=1 dockt an laufende Maschinen an" }
   - { id: "L#100", type: lesson, status: recorded, source: "findings.md#L#100", verified: 2026-12-21, title: "Leitstand-Zeit vorausgeraten: Hook greift, keine neue Folge" }
+  - { id: "L#101", type: lesson, status: recorded, source: "findings.md#L#101", verified: 2026-12-22, title: "Verhältnis im Chat im Kopf gerechnet; Stop-Hook chat-zahlenprobe prüft jede Antwort", files: [.claude/settings.json, tools/chat-zahlenprobe.py, tools/chat-zahlenprobe-test.sh, tools/sitzung-hooks.sh, CLAUDE.md] }
+  - { id: "L#102", type: lesson, status: recorded, source: "findings.md#L#102", verified: 2026-12-22, title: "Kostenverhältnis zweier Arme vom Cache verzerrt; vorlage-probe verlangt Lauf 1 oder Cache", files: [tools/vorlage-probe.py, tools/kosten-erster-lauf.py, tools/kosten-erster-lauf-test.sh, CLAUDE.md] }
+  - { id: "L#103", type: lesson, status: recorded, source: "findings.md#L#103", verified: 2026-12-22, title: "limit-fenster doppelt und ohne Stream; eine Regel für alle Formen, jedes Ergebnis einmal", files: [tools/limit-fenster.py, tools/limit-fenster-test.sh, CLAUDE.md] }
+  - { id: "L#104", type: lesson, status: recorded, source: "findings.md#L#104", verified: 2026-12-22, title: "Nachricht an ducktest abgewiesen, Leitstand ohne Werkzeug; kein zweiter Versuch, Zeile an den Nutzer", files: [CLAUDE.md] }
 evals:
   - id: eval.1
     type: eval
