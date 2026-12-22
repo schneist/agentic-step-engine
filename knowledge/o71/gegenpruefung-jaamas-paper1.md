@@ -793,8 +793,42 @@ six of the eight API models misstated costs of time cost more than misstated wor
 - A61. For 3 others list prices leave less than the pivot rule (kimi-k2.5 -15.82, deepseek-v3.2 -15.58, nova-pro -40.46), with all 16 at once for 2 (kimi-k2.5, nova-pro); pay-as-bid leaves less with the interval below zero for 0 of the eight; for gpt-oss-120b both intervals hold zero. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
 - A62. For the four models of the tools on these rounds (haiku, sonnet, opus, gemini-hydrogen-low) both simpler rules leave less than the pivot rule, all 8 intervals below zero, from -7.19 to -0.06 points. [Einheit: Anteil am Optimum, je Modell; Nenner: 4 Modelle, 79 oder 80 Runden, ein Lauf; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
 - A63. That the pivot rule leaves 100.00 % with these four follows from their statements being the true orders in 2380 of 2380 cases: at the true orders the clearing is the optimum, so no other rule can leave more. [Einheit: Meldungen; Nenner: 2380; Art: Probe; Vergleich: keiner]
-- A64. Misstated costs of time alone cost more than misstated worths alone for 6 of the eight with the interval above zero, less for gpt-oss-120b, and for nova-pro the interval holds zero (+0.36, -0.47 to +1.54). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 1846 Läufe von Runden; Art: Befund; Vergleich: gleich (dieselben Läufe, zwei Teile des Verlusts)]
+- A64. Misstated costs of time alone cost more than misstated worths alone for 6 of the eight with the interval above zero, less for gpt-oss-120b, and for nova-pro the interval holds zero (+0.36, -0.46 to +1.54). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 1846 Läufe von Runden; Art: Befund; Vergleich: gleich (dieselben Läufe, zwei Teile des Verlusts)]
 - A65. For 7 of the eight the pivot market stays below the queue with the interval below zero (-9.66 to -55.47 points), and for nova-pro it lies above it (+1.94). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 80 Runden; Art: Befund; Vergleich: ungleich (in der Warteschlange wählen die Käufer nach ihren wahren Zahlen; im Text genannt)]
 - A66. Which rule leaves more depends on the model: list prices leave more than the pivot rule for 3 of the eight and less for 3, called the same way with the same questions. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: gleich (derselbe Weg des Aufrufs, dieselben Fragen und Runden)]
 - A67. The comparison of the rules was decided after the results of Table 4 were known; the answers are held fixed when the rounds are drawn again, three runs a model; one family of wordings; why a simpler rule leaves more is not measured. [Einheit: Läufe; Nenner: 3 je Modell; Art: Grenze; Vergleich: keiner]
 
+### Bericht eines neuen unabhängigen Lesers (22. Dezember, zu `98f0f27`: Titel, Zusammenfassung 14, Einleitung, A59 bis A67)
+
+Gelesen: dieser Teil, der ganze Entwurf (bis auf wenige Zeilen in 6.4 und 6.5), Anhang B und C, `intervalle.py`; der
+Abschnitt zu den Intervallen im auction README. Nachgerechnet mit einem eigenen Skript: alle 24 Differenzen aus Tabelle 4b
+für die acht und die vier Modelle der Werkzeuge, dieselben Punkte, dieselben Urteile. Nicht gelesen: Anhang A, die zitierten
+Arbeiten, die Rohantworten, der Löser, die Zahlen aus 6.1, 6.2 und 6.5 gegen ihre Skripte. Was daraus wurde:
+(1) Der stärkste Einwand fehlte: Auch die bessere einfachere Regel lässt die 4 Modelle unter der Warteschlange. Jetzt
+gerechnet (`intervalle.py`, queue; auction `be6acd7`), in Zusammenfassung, Einleitung, 6.3, 7 und 9. (2) „hängt vom Modell
+ab“ ist für Listenpreise gezeigt, nicht für pay-as-bid gegen Pivot; jetzt „which simpler rule does better“ mit dem Vergleich
+Listenpreise gegen pay-as-bid (A70). (3) Bei den vier Modellen der Werkzeuge kann keine Regel mehr erreichen: jetzt als Folge
+gesagt, nicht als Befund; aus Zusammenfassung und Einleitung gestrichen. (4) „left more surplus“ missverständlich: jetzt
+„reached more“, und Abschnitt 5 sagt, was gezählt wird. (5) Obergrenzen bei Listenpreisen: Abschnitt 3, Tabelle 4b, 8.
+(6) „nach den Ergebnissen beschlossen“ jetzt auch in Zusammenfassung, Einleitung und 6.3. (7) Untere Grenzen nahe null: in 8;
+die Läufe einzeln: Tabelle C.8 (A71). (8) Seltener zu niedrig gemeldete Zeitkosten bei Listenpreisen: Tabelle C.9, 6.3 (A72).
+(9) −0.47 ist −0.46: berichtigt (Übertragungsfehler, A64). (10) keine weiteren falschen Zahlen. (11), (12) nova-pro als
+Auswahl und der Unterschied zu Tabelle 4: in der Unterschrift. (13) „rewards the truth“: der Text sagt „makes the truth a best
+answer“. (14) Titel: sein Vorschlag (a). (15) Zusammenfassung: seine Fassung, gekürzt, mit den Zeitkosten und der
+Warteschlange. (16) Reste von „seven of the eight“ und das fehlende Intervall für gemma3-27b auf zwei Wegen: erledigt.
+(17), (19) Abschnitt 7 neu, 9 kürzer. (18) „do not shade when charged“ stand auf Medianen: jetzt gezählt (A73). (20) Begriffe:
+„costs of time“ und „round-run“ erklärt, nach Abschnitt 3 heißen die Regeln list prices, pay-as-bid und pivot rule (die
+gedruckte Tabelle 6 sagt noch „charged“, die Unterschrift erklärt es). (21), (22) Abschnitte 5 und 2. (25) Anhang C.
+Nicht umgesetzt: (23) wer die Zahlen und Quellen geprüft hat, wartet auf die Bestätigung des Nutzers; (24) offene TODO;
+gepoolte Werte über die acht und die Aufteilung nach Rabatt (nicht nötig für die Aussagen).
+
+A59 bis A66 gelten mit „reaches“ statt „leaves“; A62 ist Folge aus A63; in A64 lautet die untere Grenze −0.46.
+
+- A68. For none of the 4 models of A59 does the better simpler rule reach the queue: qwen3-235b -4.88 (list prices), glm-5 -13.51 (list prices), gemma3-27b -16.21 (list prices), mistral-large-3 -11.18 (pay-as-bid), every interval below zero. [Einheit: Anteil am Optimum, je Modell; Nenner: 4 Modelle, 80 Runden; Art: Befund; Vergleich: ungleich (in der Warteschlange wählen die Käufer nach ihren wahren Zahlen; im Text genannt)]
+- A69. Under each of the three rules 7 of the eight stay below the queue; nova-pro is above it under the pivot rule and pay-as-bid and below it under list prices. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: ungleich (in der Warteschlange wählen die Käufer nach ihren wahren Zahlen)]
+- A70. Which simpler rule does better depends on the model: list prices reach more than pay-as-bid for qwen3-235b (+17.69) and gemma3-27b (+31.20) and less for kimi-k2.5, deepseek-v3.2, nova-pro and mistral-large-3, intervals without zero; glm-5 and gpt-oss-120b are not separated. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+- A71. The better simpler rule of each of the 4 models is ahead of the pivot rule in each of the 3 runs. [Einheit: Anteil am Optimum, je Lauf; Nenner: 4 Modelle, 3 Läufe; Art: Befund; Vergleich: gleich (dasselbe Modell, derselbe Lauf, dieselben Runden)]
+- A72. All 4 understate a cost of time less often under list prices than under the pivot rule (gemma3-27b 13.1 against 48.6 %, qwen3-235b 10.1 against 39.4, glm-5 16.7 against 32.4, mistral-large-3 24.5 against 56.3), and mistral-large-3 does not gain under list prices. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
+- A73. Under pay-as-bid 7 of the eight understate a worth within 5.5 points of the pivot rule, gpt-oss-120b 27.9 points more often; under list prices all eight do it less often than under the pivot rule. [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
+
+Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen).

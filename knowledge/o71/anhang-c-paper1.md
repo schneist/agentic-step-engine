@@ -1,6 +1,6 @@
 ---
 type: draft
-title: "Anhang C zu Paper 1 „The Price of Asking“: Intervalle zu Tabelle 2 bis 5 (englisch)"
+title: "Anhang C zu Paper 1 „The Price of Asking“: Intervalle zu Tabelle 2 bis 5 und Regelvergleich (englisch)"
 status: draft
 updated: 2026-12-22
 topic: O#71
@@ -8,17 +8,18 @@ topic: O#71
 
 # Anhang C zu Paper 1: Intervalle
 
-Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `98414d9`), eingesetzt mit `tools/anhang-einsetzen.py`.
+Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `be6acd7`), eingesetzt mit `tools/anhang-einsetzen.py`.
 
 ---
 
-## Appendix C: intervals for Tables 2 to 5
+## Appendix C: intervals for Tables 2 to 5 and the comparison of the rules
 
 The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
-could not differ.
+could not differ. Tables C.1 to C.5 belong to Tables 2, 3, 3b, 4 and 5 of the text, Table C.6 to Table 4b, and Tables C.7 to
+C.9 to Section 6.3. Only Table C.6 is adjusted for several comparisons.
 
 **Table C.1.** Table 2 with intervals: the small rounds.
 
@@ -44,7 +45,7 @@ could not differ.
 | opus-low | second tool, own agent | 100.0 (100.0 to 100.0) | 94.6 (87.1 to 100.0) | 50.0 (50.0 to 50.0) | – |
 | sonnet-low | second tool, own agent | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) | – |
 
-**Table C.2.** Table 3 with intervals: the eight on the small rounds under the pivot rule.
+**Table C.2.** Table 3 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a selection: 60 of its 222 answers there are invalid.
 
 | model | own orders, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
 |---|---|---|---|---|---|---|
@@ -57,7 +58,7 @@ could not differ.
 | gpt-oss-120b | 32.4 (26.0 to 39.4) | 38.7 (32.4 to 45.1) | 34.2 (27.0 to 42.2) | 27.98 (18.95 to 38.43) | 30.86 (24.85 to 37.59) | 27.53 (19.03 to 37.31) |
 | gemma3-27b | 25.2 (17.4 to 33.3) | 35.6 (26.0 to 46.0) | 24.9 (19.2 to 30.5) | 32.22 (13.08 to 58.20) | 27.18 (8.45 to 53.03) | 15.96 (10.42 to 22.36) |
 
-**Table C.3.** Table 3b with intervals: own orders in the four cells of the crossed arm.
+**Table C.3.** Table 3b with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table 3b).
 
 | model | own orders, %: neither | system text | room to reason | both |
 |---|---|---|---|---|
@@ -103,7 +104,7 @@ could not differ.
 | gemma3-27b | 59.23 (42.35 to 80.07) | 0.83 (0.47 to 1.22) | 58.00 (40.37 to 80.62) | +57.18 (+39.50 to +79.81) | above zero |
 | all | 26.32 (21.06 to 32.94) | 7.38 (6.80 to 8.00) | 22.50 (16.55 to 29.79) | +15.11 (+9.14 to +22.39) | above zero |
 
-**Table C.6.** The 16 differences of the eight in Table 4b, with intervals that hold all at once in 95 % (Bonferroni).
+**Table C.6.** The 16 differences of the eight in Table 4b, with intervals that hold all at once in 95 % (Bonferroni: each at the level 1 - 0.05/16). The four models of the tools are not among them, because the sign of their differences is fixed (Table 4b), nor is Qwen4-35B-A3B, the check outside the eight.
 
 | model | pay-as-bid less pivot, 16 at once | list prices less pivot, 16 at once |
 |---|---|---|
@@ -116,23 +117,49 @@ could not differ.
 | gpt-oss-120b | -20.77 to +8.02: zero inside | -26.09 to +12.95: zero inside |
 | gemma3-27b | -3.49 to +21.00: zero inside | +20.85 to +62.18: above zero |
 
-**Table C.7.** The surplus under the pivot rule less that of the queue, on the same rounds.
+**Table C.7.** To Section 6.3: the surplus under each rule less that of the queue, on the same rounds, each round counted once.
 
-| model | pivot less queue, points | rounds | interval |
-|---|---|---|---|
-| haiku | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| sonnet | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| opus | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| gemini-hydrogen-low | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| kimi-k2.5 | -9.66 (-13.75 to -6.00) | 80 | below zero |
-| glm-5 | -21.91 (-31.64 to -14.00) | 80 | below zero |
-| deepseek-v3.2 | -14.86 (-22.61 to -8.32) | 80 | below zero |
-| qwen3-235b | -27.18 (-43.50 to -15.40) | 80 | below zero |
-| nova-pro | +1.94 (+0.43 to +3.47) | 80 | above zero |
-| mistral-large-3 | -21.72 (-30.03 to -14.71) | 80 | below zero |
-| gpt-oss-120b | -28.97 (-32.65 to -25.42) | 80 | below zero |
-| gemma3-27b | -55.47 (-76.25 to -38.66) | 80 | below zero |
-| Qwen4-35B-A3B | -3.77 (-10.01 to +0.65) | 73 | zero inside |
+| model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |
+|---|---|---|---|---|---|---|
+| haiku | +3.76 (+2.63 to +5.06) | 80 | -3.43 (-6.30 to -1.08) | 79 | +3.70 (+2.61 to +4.95) | 80 |
+| sonnet | +3.76 (+2.63 to +5.06) | 80 | +1.19 (+0.01 to +2.34) | 80 | +1.33 (+0.06 to +2.49) | 80 |
+| opus | +3.76 (+2.63 to +5.06) | 80 | +3.01 (+1.87 to +4.26) | 80 | +2.62 (+1.37 to +3.89) | 80 |
+| gemini-hydrogen-low | +3.76 (+2.63 to +5.06) | 80 | +2.89 (+1.79 to +4.09) | 80 | +3.03 (+2.12 to +4.04) | 80 |
+| kimi-k2.5 | -9.66 (-13.75 to -6.00) | 80 | -6.39 (-9.88 to -3.16) | 80 | -25.48 (-41.08 to -14.67) | 80 |
+| glm-5 | -21.91 (-31.64 to -14.00) | 80 | -19.90 (-29.73 to -12.27) | 80 | -13.51 (-18.35 to -9.59) | 80 |
+| deepseek-v3.2 | -14.86 (-22.61 to -8.32) | 80 | -14.28 (-20.07 to -9.37) | 80 | -30.45 (-48.57 to -18.15) | 80 |
+| qwen3-235b | -27.18 (-43.50 to -15.40) | 80 | -22.80 (-37.74 to -11.99) | 79 | -4.88 (-7.49 to -2.60) | 80 |
+| nova-pro | +1.94 (+0.43 to +3.47) | 80 | +1.77 (+0.17 to +3.29) | 80 | -38.51 (-51.04 to -27.75) | 69 |
+| mistral-large-3 | -21.72 (-30.03 to -14.71) | 80 | -11.18 (-16.29 to -6.86) | 80 | -30.41 (-47.43 to -17.45) | 80 |
+| gpt-oss-120b | -28.97 (-32.65 to -25.42) | 80 | -31.39 (-43.12 to -23.76) | 80 | -30.67 (-45.59 to -19.66) | 80 |
+| gemma3-27b | -55.47 (-76.25 to -38.66) | 80 | -47.40 (-64.35 to -32.75) | 80 | -16.21 (-26.12 to -8.97) | 80 |
+| Qwen4-35B-A3B | -3.77 (-10.01 to +0.65) | 73 | -5.38 (-13.75 to +0.27) | 75 | -1.07 (-3.29 to +0.94) | 73 |
+
+**Table C.8.** To Section 6.3: the differences of Table 4b in each run alone, and list prices less pay-as-bid over all runs with its interval.
+
+| model | pay-as-bid less pivot: run 1 | run 2 | run 3 | list prices less pivot: run 1 | run 2 | run 3 | list prices less pay-as-bid, all runs |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | +3.94 | +3.69 | +1.26 | -13.95 | -14.38 | -22.98 | -19.09 (-34.62 to -8.24) |
+| glm-5 | -0.27 | +11.87 | -6.63 | +5.43 | +9.61 | +3.72 | +6.39 (-1.33 to +16.10) |
+| deepseek-v3.2 | +2.73 | -8.04 | +3.87 | -18.71 | -6.35 | -13.65 | -16.17 (-32.75 to -5.25) |
+| qwen3-235b | +3.94 | +3.78 | +9.77 | +21.19 | +26.45 | +22.71 | +17.69 (+6.92 to +32.31) |
+| nova-pro | +0.25 | -0.41 | -0.22 | -41.16 | -36.30 | -33.33 | -40.46 (-52.97 to -29.84) |
+| mistral-large-3 | +7.49 | +12.51 | +11.97 | -6.13 | -5.39 | -14.86 | -19.23 (-33.19 to -8.39) |
+| gpt-oss-120b | -7.92 | -1.41 | +1.93 | -0.79 | -6.12 | +1.54 | +0.72 (-12.58 to +11.66) |
+| gemma3-27b | +10.20 | +4.60 | +9.62 | +32.99 | +44.93 | +39.87 | +31.20 (+19.67 to +43.82) |
+
+**Table C.9.** To Section 6.3: valid answers that understate a cost of time or a worth of at least one order.
+
+| model | a cost of time understated, % of valid answers: pivot | pay-as-bid | list prices | a worth understated: pivot | pay-as-bid | list prices |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 17.7 | 22.4 | 22.1 | 15.1 | 20.3 | 5.0 |
+| glm-5 | 32.4 | 29.0 | 16.7 | 37.4 | 31.9 | 11.6 |
+| deepseek-v3.2 | 24.3 | 26.3 | 16.0 | 6.9 | 8.1 | 1.6 |
+| qwen3-235b | 39.4 | 23.1 | 10.1 | 5.8 | 1.6 | 0.4 |
+| nova-pro | 9.3 | 5.6 | 8.0 | 7.1 | 4.1 | 0.2 |
+| mistral-large-3 | 56.3 | 50.3 | 24.5 | 44.2 | 46.4 | 2.5 |
+| gpt-oss-120b | 31.2 | 60.0 | 47.8 | 50.4 | 78.3 | 35.1 |
+| gemma3-27b | 48.6 | 30.1 | 13.1 | 3.1 | 0.1 | 0.2 |
 
 ---
 
