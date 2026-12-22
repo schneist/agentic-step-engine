@@ -880,3 +880,11 @@ Zweites Lesen (Fassung `649bab3`, nur die geänderten Sätze): Punkte 1 bis 10 u
 berichtigt den ersten Bericht: Das Gegenbeispiel unter dem Aufschlag zeigte nichts, weil dort keine Meldung den Auftrag
 unerledigt lässt; mit Wartekosten zeigt es die Aussage (−71 gegen 0, am Löser geprüft). Neu ist Tabelle S3 mit den Intervallen des gekreuzten Arms. Vom Leser nicht
 gelesen: die Sätze aus diesen acht Änderungen und Tabelle S3.
+
+## Menschen in Auktionen, frühere Arbeit, Informationsblatt (22. Dezember)
+
+Nutzer 22.12.: „Ja“ auf die Frage, das Informationsblatt zu prüfen und zu übernehmen, den Absatz über Menschen (Abschnitt 2) und den Hinweis auf die
+Arbeit von 2011 (Abschnitt 3) einzubauen. Vorschläge der Review-Sitzung (`da322e7`, `9ba6f8c`), beide Absätze zu einem verbunden. Zusammenfassungen selbst in OpenAlex
+gelesen; Volltexte von Kagel et al., Li, Scheffel et al. und Bichler et al. 2013 sind von hier nicht zugänglich. Informationsblatt, Fragen 1, 2 und 4 geändert: „gives a
+designer a way to test an agent“ gestrichen (der Artikel nennt es ausdrücklich noch keinen Test), der nachträgliche Vergleich und die Warteschlange genannt, frühere
+Arbeit unter Frage 4 abgegrenzt.

@@ -172,6 +172,17 @@ of Risk and Time Preferences in LLMs“ (2025, 10.1145/3736252.3742588), alle zu
 Mechanismus. Eine Arbeit ohne eines der Suchwörter fände die Suche nicht. Der Band 2026 war in Crossref und OpenAlex
 nicht zu finden; er steht darum im Satz als nicht durchsucht.
 
+Nachtrag 22.12. für Abschnitt 2, weil das Informationsblatt nach Zeitschriften fragt (alle drei nur als Zusammenfassung gelesen, ABS; im Entwurf am 22.12. zu einem Absatz mit Scheffel et al. 2012 und Bichler et al. 2013 verbunden, der dort maßgeblich ist):
+
+> People do not always play a dominant strategy either: in the laboratory, prices in second-price auctions persistently
+> exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. Why they miss it has been studied as a property of the mechanism: Li [2017 (ABS)] calls a strategy
+> obviously dominant if a cognitively limited agent can recognise it as such. For language-model agents, Qi et al. [2026
+> (ABS)] design an incentive mechanism with reputation and test it in simulation.
+
+- Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), ab S. 1275. doi 10.2307/1913557.
+- Li, S. (2017). Obviously Strategy-Proof Mechanisms. *American Economic Review* 107(11), 3257–3287. doi 10.1257/aer.20160425.
+- Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486.
+
 ## Belege
 
 | Aussage | Stelle in der Quelle |
@@ -197,7 +208,7 @@ nicht zu finden; er steht darum im Satz als nicht durchsucht.
 Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaamas-2.md](literatur-jaamas-2.md).
 
 - Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. arXiv 2402.05863.
-- Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The Emergence of Economic Rationality of GPT. arXiv 2305.12763.
+- Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The emergence of economic rationality of GPT. *PNAS* 120(51), e2316205120. doi 10.1073/pnas.2316205120 (gelesen als arXiv 2305.12763).
 - Clarke, E. H. (1971). Multipart pricing of public goods. *Public Choice* 11(1), 17–33. doi 10.1007/bf01726210.
 - Davidson, T. R., Veselovsky, V., Josifoski, M., Peyrard, M., Bosselut, A., Kosinski, M., West, R. (2024). Evaluating Language Model Agency through Negotiations. *ICLR 2024*. arXiv 2401.04536.
 - Elmachtoub, A. N., Kanoria, Y., Tan, J. Y. (2026). Joint Service Depth and Priority Design in Queueing Systems. arXiv 2610.33334.
