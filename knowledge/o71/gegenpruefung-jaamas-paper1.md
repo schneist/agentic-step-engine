@@ -905,3 +905,7 @@ Abbildung 1 neu gezeichnet, gleich. Nur Zahlen geändert, nicht neu vom Leser ge
 
 `agents/saetze_artikel.py` (auction) rechnet 38 Wendungen des Entwurfs und 4 des Informationsblatts aus den Daten: alle standen richtig da. Ein Satz in 6.4 war mehrdeutig:
 „called in these same ways … in every answer“ gilt nicht für haiku mit dem Text des Werkzeugs (220 von 222). Jetzt „called in the ways just counted“; gezählt vom selben Skript (K-fb5b0d). Nicht neu gelesen.
+
+### Literaturliste (22. Dezember)
+
+Letzte Seiten zu Groves und Kagel, vier Erscheinungsorte und die Tagung EC '26 ergänzt; Belege in [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 22.12. Kein Satz im Text geändert.

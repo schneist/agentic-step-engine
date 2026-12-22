@@ -72,7 +72,7 @@ Anlass: Hinweis des Nutzers vom 12.12., auch in einer Firma sei Kapazität knapp
 
 | Angabe | DOI oder arXiv | Marke | Gelesen und wörtlich |
 |---|---|---|---|
-| Groves, T. (1973). Incentives in Teams. *Econometrica* 41(4), ab S. 617 (letzte Seite in keiner der beiden Antworten). | 10.2307/1914085 | **ABS** | "Considered is a conglomerate-type organization consisting of a set of semi-autonomous subunits that are coordinated by the organization's head. The head's incentive problem is to choose a set of employee compensation rules that will induce his subunit managers to communicate accurate information and take optimal decisions." und "An extended example of a resource allocation model is discussed and the optimal incentive structure is interpreted in terms of prices charged by the head for resources allocated to the subunits." |
+| Groves, T. (1973). Incentives in Teams. *Econometrica* 41(4), 617–631. | 10.2307/1914085 | **ABS** | "Considered is a conglomerate-type organization consisting of a set of semi-autonomous subunits that are coordinated by the organization's head. The head's incentive problem is to choose a set of employee compensation rules that will induce his subunit managers to communicate accurate information and take optimal decisions." und "An extended example of a resource allocation model is discussed and the optimal incentive structure is interpreted in terms of prices charged by the head for resources allocated to the subunits." |
 | Groves, T., Loeb, M. P. (1979). Incentives in a Divisionalized Firm. *Management Science* 25(3), 221–230. | 10.1287/mnsc.25.3.221 | **ABS** | "the manager is evaluated on the basis of his division's realized profits less the reported impact of the change in coordinating decisions (resulting from his message) on the profits of the other divisions. It is shown that with this evaluation measure, a division manager is best off communicating truthfully, regardless of the messages of all others." |
 | Stokely, M., Winget, J., Keyes, E., Grimes, C., Yolken, B. (2009). Using a Market Economy to Provision Compute Resources Across Planet-wide Clusters. *2009 IEEE International Symposium on Parallel & Distributed Processing* (IPDPS), 1–8. | 10.1109/IPDPS.2009.5160966; gelesen in der arXiv-Fassung 2503.17691 (eingereicht 2025, dort mit dieser DOI und Fundstelle) | **FT** (Zusammenfassung ganz, Volltext in Teilen über Suche; nicht die IEEE-Fassung) | Zusammenfassung: "These ideas were implemented in an experimental resource market at Google." Volltext: "Engineering teams were given budget dollars and allowed to buy, sell, and trade resources with each other as well as the company itself. These transactions were priced by running periodic clock auctions"; "in the case of our experiments, these were taken as distinct engineering teams within the company". Die Wörter "truthful", "incentive compat" und "strategy-proof" kommen im Text nicht vor (Suche der Sitzung): Die Arbeit belegt die Lage, nicht eine Regel, unter der Wahrheit beste Antwort ist. |
 
@@ -82,7 +82,7 @@ Von der Sitzung am 12.12. über api.openalex.org abgerufen; ein unabhängiger Le
 
 | Angabe | DOI | Marke | Gelesen und wörtlich |
 |---|---|---|---|
-| Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), ab S. 1275. | 10.2307/1913557 | **ABS** | "Bidding theory precisely organizes English auction outcomes after a brief initial learning period. The dominant strategy equilibrium does not organize second-price auctions nearly as well, as market prices persistently exceed predicted prices." |
+| Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), 1275–1304. | 10.2307/1913557 | **ABS** | "Bidding theory precisely organizes English auction outcomes after a brief initial learning period. The dominant strategy equilibrium does not organize second-price auctions nearly as well, as market prices persistently exceed predicted prices." |
 | Kagel, J. H., Levin, D. (1993). Independent Private Value Auctions: Bidder Behaviour in First-, Second- and Third-Price Auctions with Varying Numbers of Bidders. *The Economic Journal* 103(419), ab S. 868. | 10.2307/2234706 | **ABS**, nicht zitiert | "In the experiment, bidders do not always satisfy the point predictions of the theory. However, the game theoretic models correctly anticipate, at least directionally, the important effects of the price rule changes." |
 
 Nicht gelesen: eine Übersicht der Laborliteratur zu Zweitpreisauktionen; Li (2017), „Obviously Strategy-Proof Mechanisms“ (aus dem Gedächtnis der Sitzung, ungeprüft, keine Marke).
@@ -136,3 +136,31 @@ Der Nutzer hat am 12.12. `econwpa.ub.uni-muenchen.de`, `ijcai.org` und `cramton.
 Die überdeckte Regel als Regel Fractional (gerechnet, nicht aus der Quelle): Bei Parkes et al. zahlt ein Agent sein Gebot abzüglich eines Rabatts, und die Rabatte summieren sich zum Überschuss V der Räumung; Fractional gibt jedem den gleichen Bruchteil seines Vickrey-Rabatts. Die überdeckte Regel verlangt die Pivot-Zahlung und dazu vom Fehlbetrag D den Anteil, der dem Vickrey-Rabatt des Käufers entspricht (gemeldeter Wert abzüglich Pivot-Zahlung). Mit der Summe S der Vickrey-Rabatte der Käufer und Anbietern, die erhalten, was sie bieten, ist D = S − V; der Rabatt eines Käufers ist dann sein Vickrey-Rabatt mal (1 − D/S) = V/S. Das ist Fractional mit dem Bruchteil V/S, nur für die Käufer. Zwei Proben: Tabelle 2 der Quelle (Vickrey-Rabatte 36, 36 und 11, Überschuss 36) gibt mit dem Bruchteil 36/83 die Zahlungen −25.6, −20.6 und 46.2 der Spalte „Frac“; Beispiel X des Artikels (zwei Aufträge zu 500, Kosten 160, Pivot-Zahlung je 60) gibt Fehlbetrag 40, Überschuss 840, Vickrey-Rabatte je 440 und nach beiden Formeln die Zahlung 80.
 
 Nicht gelesen bleiben damit 14 Angaben hinter Bezahlschranke und 2 ohne Fundstelle (Liste oben); der Eintrag Cramton 2011 selbst ist nur in der Zusammenfassung gelesen.
+
+## Nachtrag 22.12.: Lücken der Literaturliste (Nutzer: „Schließ noch die Literaturlücken“)
+
+**Letzte Seiten.** Crossref und OpenAlex führen nur die erste Seite. Geprüft auf zwei Wegen: Literaturlisten zitierender Aufsätze in Crossref und der Anfang des nächsten Aufsatzes im selben Heft (Crossref, alle Einträge des Hefts).
+
+| Aufsatz | in Literaturlisten | nächster Aufsatz beginnt | eingetragen |
+| --- | --- | --- | --- |
+| Groves 1973 | 631 (8-mal), 663 (5-mal) | 633 | 617–631 |
+| Kagel, Harstad, Levin 1987 | 1304 (23-mal), 304 (einmal) | 1305 | 1275–1304 |
+
+663 ist ausgeschlossen: In demselben Heft beginnen bis dahin schon drei weitere Aufsätze (633, 643, 657).
+
+**Die übrigen Einträge.** 15 Einträge mit DOI stimmen mit Crossref in Seiten, Band, Heft, Jahr und erstem Autor überein, 19 arXiv-Nummern mit arXiv in Titel und Autoren; Sandholm 1993 (256–262) mit OpenAlex.
+Vier Arbeiten, die nur als arXiv genannt waren, sind auch in einem Band erschienen und jetzt so eingetragen; gelesen ist weiter die arXiv-Fassung:
+
+| Arbeit | erschienen | Beleg |
+| --- | --- | --- |
+| Tycoon | Multiagent and Grid Systems 1(3), 169–182, 2005 | Crossref; dort 5 Autoren, S. Sorkin steht nur in der arXiv-Fassung |
+| Themis | NSDI 20, 289–304 | OpenAlex; Websuche zur Seite von USENIX (SNIP) |
+| STEER | ICML 2024, PMLR 235, 42026–42047 | OpenAlex; Websuche zur Seite von PMLR (SNIP) |
+| NegotiationArena | ICML 2024, PMLR 235, 3935–3951 | nur Websuche zur Seite von PMLR (SNIP) |
+
+**McDougall und Sankaralingam, EC '26.** Der Kommentar bei arXiv nennt den Tagungsband; die Websuche (SNIP) findet die Arbeit in der Liste der angenommenen Arbeiten und im Programm auf ec26.sigecom.org. Seiten und DOI des Bands nicht gefunden.
+
+**EC 2026 als Suchraum.** Die Seite ist von hier nicht erreichbar, nur über die Websuche, und die sagt selbst, ihre Liste sei wohl unvollständig. Sie nennt 10 Titel zu Sprachmodellen oder Agenten. Davon gelesen (Zusammenfassung bei arXiv, ABS):
+EconEvals (2503.18825), Automated Social Science (2404.11794), General Social Agents (2508.17407, nur der Anfang), Information Design with Large Language Models (2509.25565, nur der Anfang). Automated Social Science lässt Sprachmodelle in einer offenen, steigenden Auktion bieten und findet Preise nahe am zweithöchsten Wert (Stellen im Volltext gesucht);
+keine der vier vergleicht nach dem Gelesenen Zahlungsregeln für eine Angabe von Wert und Dringlichkeit. Nicht gelesen: Dynamic Learning and Optimal Advertising Mechanism for LLM Platforms, How Well Do LLMs Predict Human Behavior?, AI Agents for Inventory Control, Black-Box Auditing. Schon bekannt: Algorithmic Collusion (2404.00806) und McDougall.
+Der Satz in Abschnitt 2 bleibt deshalb bei „(not EC 2026)“.
