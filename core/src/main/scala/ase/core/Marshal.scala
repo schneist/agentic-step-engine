@@ -74,7 +74,9 @@ object Marshal:
     e.result
 
   /** Ausschnitt großer Ausgaben, ohne alles im Speicher zu halten: erst der volle Text bis maxBytes, danach nur die
-    * ersten und letzten Zeilen (jede auf eine Länge begrenzt) und die Zeilenzahl. Wird nur am Rand benutzt.
+    * ersten und letzten Zeilen (jede auf eine Länge begrenzt) und die Zeilenzahl. Zeilen aus der Mitte, die mit
+    * „!!“ beginnen (nach Leerraum), bleiben stehen (D#118): höchstens Excerpt.MaxMarked, und nur, solange der Ausschnitt
+    * in maxBytes passt; er geht vor dem Modell noch einmal durch dieselbe Kürzung. Wird nur am Rand benutzt.
     */
   final class Excerpt(maxBytes: Int, headLines: Int, tailLines: Int):
     private val lineCap = math.max(80, maxBytes / math.max(1, headLines + tailLines))
@@ -86,6 +88,8 @@ object Marshal:
     private val current = new StringBuilder
     private var completed = 0L
     private var cutLines = false
+    private var marked = Vector.empty[String]
+    private var markedSeen = 0L
 
     private def width(c: Char): Int = if c < 0x80 then 1 else if c < 0x800 then 2 else 3
 
@@ -100,7 +104,11 @@ object Marshal:
       if head.size < headLines then head = head :+ cap(line)
       else
         tail.enqueue(cap(line))
-        if tail.size > tailLines then tail.dequeue()
+        if tail.size > tailLines then
+          val dropped = tail.dequeue()
+          if Excerpt.isMarked(dropped) then
+            markedSeen += 1
+            if marked.size < Excerpt.MaxMarked then marked = marked :+ dropped
 
     def add(chunk: Array[Char], n: Int): Unit =
       var i = 0
@@ -132,13 +140,39 @@ object Marshal:
       else
         val last = Option.when(current.nonEmpty)(cap(current.toString)).toList
         val total = completed + last.size
-        val shownTail = (tail.toList ++ last).takeRight(math.max(tailLines, 1))
-        val omitted = math.max(0L, total - head.size - shownTail.size)
+        val (late, shownTail) =
+          val rest = tail.toList ++ last
+          rest.splitAt(rest.size - math.max(tailLines, 1))
+        val lateMarked = late.filter(Excerpt.isMarked)
+        val seen = markedSeen + lateMarked.size
+        val room = maxBytes - maxBytes / 16 - Excerpt.NoteBytes - (head ++ shownTail).map(size).sum
+        val candidates = (marked ++ lateMarked).take(Excerpt.MaxMarked)
+        val kept = candidates.take(candidates.map(size).scanLeft(0L)(_ + _).tail.takeWhile(_ <= room).size)
+        val omitted = math.max(0L, total - head.size - shownTail.size - kept.size)
+        val markedNote =
+          if seen == 0 then ""
+          else if kept.size == seen then s"; Zeilen mit „${Excerpt.Mark}“ daraus: alle $seen folgen"
+          else s"; Zeilen mit „${Excerpt.Mark}“ daraus: ${kept.size} von $seen folgen"
         val note =
           s"… gekürzt: $omitted von $total Zeilen ausgelassen" +
             (if cutLines then ", lange Zeilen abgeschnitten" else "") +
+            markedNote +
             "; suche gezielter (grep) oder lies einen engeren Pfad …"
-        Excerpt.Result((head ++ (note :: shownTail)).mkString("\n"), total, truncated = true)
+        val middle = if kept.isEmpty then Vector(note) else note +: kept :+ "…"
+        Excerpt.Result((head ++ middle ++ shownTail).mkString("\n"), total, truncated = true)
+
+    private def size(line: String): Long = line.iterator.map(width(_).toLong).sum + 1
 
   object Excerpt:
+    /** Beginn einer Zeile, die ein Programm selbst als Warnung kennzeichnet. */
+    val Mark = "!!"
+
+    /** So viele Zeilen mit Mark aus der Mitte höchstens. */
+    val MaxMarked = 40
+
+    /** Platz für die Hinweiszeile. */
+    private val NoteBytes = 256
+
+    private def isMarked(line: String): Boolean = line.stripLeading.startsWith(Mark)
+
     final case class Result(text: String, lines: Long, truncated: Boolean)
