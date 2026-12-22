@@ -13,6 +13,8 @@ Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne
 **Vor der Einreichung nötig:**
 
 1. **Die vier Fragen sind aus dem Gedächtnis geschrieben, nicht aus der Quelle.** Die Seite mit den Hinweisen lässt sich aus der Cloud-Sitzung nicht öffnen (sie leitet auf `idp.springer.com` um, das hier nicht freigegeben ist). Der Nutzer vergleicht den Wortlaut im Browser: `link.springer.com/journal/10458/submission-guidelines`, Abschnitt „Information Sheet“.
+   Stand 22.12.: Der Nutzer hat das Ende des Abschnitts kopiert; es sind die Fragen 3 bis 6 für *viewpoint papers*. Die Liste für Forschungsartikel steht weiter oben und fehlt noch. Frage 6 dort („Have you published parts of your paper before? If so, give details …“) stützt unsere Frage 4, belegt sie aber nicht.
+   Aus demselben Text, „Submission of a manuscript implies“: nicht vorher veröffentlicht, nirgends sonst eingereicht, und die Veröffentlichung ist gebilligt „by all co-authors, if any, as well as by the responsible authorities – tacitly or explicitly – at the institute where the work has been carried out“. Ob das hier eine Zustimmung braucht, klärt der Nutzer vor der Einreichung.
 2. Das Blatt folgt der angenommenen Hauptaussage (22.12.) und wird nach Zusammenfassung und Einleitung noch einmal angeglichen. Die Aussagen gehen mit der Vorlage an den unabhängigen Leser.
 
 ---
