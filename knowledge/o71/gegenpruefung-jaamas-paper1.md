@@ -842,3 +842,14 @@ ist nicht gemessen; „repair“ nur für die sieben. (f) Abschnitt 9 nennt jetz
 Zusammenfassung drei Stellen geschärft. Nicht umgesetzt: die strengeren Intervalle für A70 (sein Skript: alle sechs Urteile
 bleiben bei 8 und 24 Vergleichen), weil sie hier kein Skript druckt.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen (fast alle in seinem Wortlaut).
+
+## Abgleich mit dem Gutachten: 6.2 gekürzt, Anhang A, kleine Stellen (22. Dezember)
+
+Nutzer 22.12.: „Ja, Fehler beheben, 6.2 kürzen, Anhang A übernehmen und PDF erzeugen“. Grundlage: [abgleich-gutachten.md](abgleich-gutachten.md)
+der Review-Sitzung. Abschnitt 6.2 hat ohne Tabellen etwa die halbe Länge; was herausfiel, steht in
+[zusatz-paper1.md](zusatz-paper1.md) (S1 bis S3), geprüft: Jede Zahl des alten Abschnitts steht im Entwurf oder dort, außer
+92.8 % (205 von 221 steht weiter da). „near the spread between runs“ ist gestrichen, weil die Streuung nirgends beziffert war. Einleitung: ein
+doppelter Satz weg. 3 und 4: Annahmen in Proposition 1, Verweise auf die Folgerung in Anhang A.3. 6.4, 7, 9: Einschränkungen zu
+„two of the five“ und zur Pivot-Regel; 9 nennt das vierzehnte Modell. Zusammenfassung unverändert: Der Vorschlag, dort den Satz zur
+Warteschlange durch das vierzehnte Modell zu ersetzen, ist nicht übernommen, weil der Satz den ersten Einwand des Lesers vom
+22.12. beantwortet. Offen: Anbieter beim Namen nennen. Vom Leser nicht gelesen: diese Änderungen (bis zum nächsten Lesen).

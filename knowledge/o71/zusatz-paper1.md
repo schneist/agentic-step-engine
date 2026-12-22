@@ -1,0 +1,78 @@
+---
+type: draft
+title: "Ergänzendes Material zu Paper 1 „The Price of Asking“ (englisch)"
+status: draft
+updated: 2026-12-22
+topic: O#71
+---
+
+# Ergänzendes Material zu Paper 1
+
+Zu [entwurf-paper1.md](entwurf-paper1.md). S1 bis S3 standen bis 22.12. in Abschnitt 6.2 des Entwurfs (Fassung `cedb85f`) und sind von dort übernommen; gestrichen ist nur „near the spread between runs“, weil die Streuung nirgends beziffert war. Kosten, Dauer, Warteschlange, Wiederholungen und der Lauf mit Rückmeldung fehlen hier noch.
+
+---
+
+## Supplementary material
+
+### S1 The arms and probes on one part (to Section 6.2)
+
+*The wording of urgency.* With the costs of time explained, gemma3-27b's departures from the cost of being late fall by 59.3
+points; for the six models other than gemma3-27b and nova-pro the departures from both fields of time move by at most 15.4 points.
+
+*Room to reason.* With written reasoning before the answer the eight write a median 485 to 6717 output tokens a call under
+the pivot rule, where seven of them wrote 71 to 98 before (gpt-oss-120b already reasoned: 2474 and 2599). The share of own
+orders falls by 30.1 points for nova-pro, 19.8 for deepseek-v3.2 and 13.7 for kimi-k2.5 and rises by 13.8 for glm-5; the two
+series ran on different days. The departures change kind: gemma3-27b states the cost of waiting as 0 in 7.6 % of its fields
+instead of 63.3 %, and kimi-k2.5 departs from it in 65.0 % instead of 23.0 %.
+
+*Two probes on reasoning and the tool* (single calls). Asked for low effort, haiku, sonnet and opus still reason
+before the answer (opus 531 instead of 602 reasoning tokens over 3 calls) and state the true figures in 9 of 9
+answers; in the second provider's tool, with an agent definition of its own (3276 to 3311 input tokens over three
+calls), opus and sonnet at their lowest and highest levels do so under the pivot rule and with no payment described in
+8 of 8. A small series in that tool at the low level (one run, the 37 buyers of the rounds without a discount) gives
+37 of 37 own orders under the pivot rule for both; under twice the payment opus moves (median 50.0 %, own orders in 1
+of 37) and sonnet keeps the given figures (34 of 37, against 103 of 222 in its own tool; tool, level, runs and rounds
+differ). None of our ways switches reasoning off for them.
+
+### S2 Two models run locally (to Section 6.2)
+
+*Qwen4-35B-A3B.* Quantised as Q4_K_M. Under twice the payment it states the buyer's own orders in 185 of 220 valid answers
+(84.1 %; median 100.0 % of the worth; haiku 207 of 222). It was not asked the other control texts, and how often it keeps the
+given figures where they are not best is not counted. It is another model than qwen3-235b of the eight, in another version
+and with other settings.
+
+*gemma3-27b in two ways.* llama.cpp, CPU only, no system text, its own sampling settings, the same 74 buyers and questions,
+three runs. The local run states the buyer's own orders more often both without and with a supplier's discount (34 against
+24 and 52 against 32 of 111). With all buyers stating at once the market reaches 64.91 % of the optimum locally and 67.78 %
+through the API (90 round-runs each; the difference, with each round counted once, is -2.87 points, -9.59 to +3.36 from
+drawing the rounds again). The two ways differ in the quantised weights against whatever the platform serves, in the
+sampling settings (the platform's are not reported), in the interface and in the day. The nearest of the eight to
+Qwen4-35B-A3B on the small rounds is deepseek-v3.2 (195 of 221 against 133 of 216, 88.24 against 61.57 %). On the large rounds
+the distance to kimi-k2.5 is 14.63 points, 12.59 in the run on the author's computer (one run against three, on other days).
+
+### S3 The two parts crossed on one day (to Table 3b)
+
+*Cells and machines.* For the eight the four cells ran at the same time. On the rented machines each machine asked the two
+cells of one system text; one machine was replaced during the series. In the cell with neither, two machines (a rented one
+and the author's computer) differ by 1.40 points, so, read this way, the machine does not account for the falls of
+Qwen4-35B-A3B in the cells with the system text.
+
+*Against the earlier series.* The cells without the text repeat earlier series: paired by buyer, the cell with neither lies
+within 7.73 points of the JSON-only column of Table 3 for each of the eight, and the cell with room to reason within 7.01
+points of the room-to-reason column, below the 10 points we had allowed for other days. Between those days the order of the
+eight holds (rank correlation 0.90 and 0.95). Within the day the rank correlation with the cell with neither is 0.69 with the
+system text, 0.28 with room to reason and 0.48 with both.
+
+*Single models.* With the system text mistral-large-3 falls by 17.12 points; with room to reason qwen3-235b rises by 25.94.
+From the cell with neither to the cell with both qwen3-235b rises by 38.47 points paired by buyer (36.0 % of 222 answers
+against 63.5 % or 78.8 % of 222, whichever way its 34 invalid answers are counted). It writes a median 973 output tokens a
+call with both against 5107 with room to reason alone, and has 34 invalid answers against 58; how much of its rise comes from
+the shorter reasoning is not separated. With both, the median output tokens a call are lower than with room to reason alone
+for seven of the eight; Qwen4-35B-A3B writes longer (600 against 495). With no payment described Qwen4-35B-A3B falls in the
+same order of cells (91.0, 86.0, 55.5 and 39.3 %).
+
+*Predictions written before the calls.* If a system text and written reasoning carried the gap (in the log: "way of
+calling"), at least five of the eight would rise by more than 20 points from the cell with neither to the cell with both, and
+at least one would reach 90 %; for Qwen4-35B-A3B a change of more than 10 points. If the models carried it ("model"), none
+would reach 90 % and their order would hold in every cell (rank correlation at least 0.8). The first prediction failed in both
+parts for the eight and held for Qwen4-35B-A3B, downward; of the second, the part on 90 % held and the order did not.
