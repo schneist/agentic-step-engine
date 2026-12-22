@@ -2,8 +2,9 @@
 # Commit in einem Klon von auction, gebunden an das Ergebnis der Tests (L#28, L#41).
 #   tools/auction-commit.sh <klon> <nachrichtendatei>
 # Lässt im Klon `python3 -m pytest -q` laufen und committet das Vorgemerkte (git add vorher) nur, wenn pytest mit 0
-# endet, seine Ergebniszeile „passed“ nennt und weder „failed“ noch „error“; davor prüft der pre-commit dieses
-# Repositories das Vorgemerkte auf Konfliktmarker (L#7). Pusht nicht.
+# endet, weder „failed“ noch „error“ nennt und so viele Tests liefen, wie es sammelt; mit mindestens 4 Kernen (ASE_KERNE)
+# in drei Gruppen zugleich (L#109). Danach prüft der pre-commit dieses Repositories das Vorgemerkte auf Konfliktmarker
+# (L#7). Pusht nicht.
 # Ausnahme (L#43, Nutzer 2026-12-10): Auf dem Zweig `rohdaten` committet es ohne Tests, wenn alles Vorgemerkte unter
 # agents/rohdaten/ liegt (Archive der Rohantworten, die nie gemergt werden und über die die Tests nichts sagen).
 # Exit 0 nach dem Commit; 1, wenn Tests oder Hook scheitern (nichts committet); 2 bei falschem Aufruf oder wenn
@@ -36,12 +37,25 @@ if [ "$(git symbolic-ref --short -q HEAD)" = rohdaten ] && ! git diff --cached -
   git commit -q -F "$msg" || { echo "auction-commit: git commit gescheitert" >&2; exit 1; }
   echo "auction-commit: $(git log --oneline -1)"; exit 0
 fi
-out=$(python3 -m pytest -q 2>&1); rc=$?
-zeile=$(printf '%s\n' "$out" | tail -1)
-echo "pytest: $zeile"
-if [ "$rc" -ne 0 ] || ! printf '%s' "$zeile" | grep -qE '[0-9]+ passed' || printf '%s' "$zeile" | grep -qE 'failed|error'; then
-  printf '%s\n' "$out" | tail -15 >&2
-  echo "auction-commit: Tests nicht grün (Exit $rc), nichts committet" >&2
+# L#109: drei Gruppen zugleich statt eines Prozesses. Zusammen sind sie jeder Test: die Gruppen teilen sich die Datei mit den
+# längsten Tests nach Namen (-k X, -k "not X") und den Rest (--ignore); gezählt wird gegen --collect-only.
+lang=tests/test_benders.py; teil=gap_setting; kerne=${ASE_KERNE:-$(nproc)}
+tmp=$(mktemp -d) || exit 2; trap 'rm -rf "$tmp"' EXIT
+gruppe() { python3 -m pytest -q -p no:cacheprovider "${@:2}" > "$tmp/$1" 2>&1; echo $? > "$tmp/$1.rc"; }
+if [ -f "$lang" ] && [ "$kerne" -ge 4 ]; then
+  gruppe 1 "$lang" -k "$teil" & gruppe 2 "$lang" -k "not $teil" & gruppe 3 --ignore="$lang" & wait
+else gruppe 1; fi
+soll=$(python3 -m pytest --collect-only -q -p no:cacheprovider 2> /dev/null | sed -n 's/^\([0-9][0-9]*\) tests\{0,1\} collected.*/\1/p')
+ist=0; gut=1
+for f in "$tmp"/?; do
+  rc=$(cat "$f.rc" 2> /dev/null || echo 1); zeile=$(tail -1 "$f"); echo "pytest: $zeile"
+  for z in $(printf '%s' "$zeile" | grep -oE '(^|[ ,])[0-9]+ (passed|skipped|xfailed|xpassed)' | grep -oE '[0-9]+'); do ist=$((ist + z)); done
+  # Exit 5: die Auswahl trifft keinen Test; ob einer fehlt, sagt die Zählung unten
+  if { [ "$rc" -ne 0 ] && [ "$rc" -ne 5 ]; } || printf '%s' "$zeile" | grep -qE 'failed|error'; then gut=0; tail -15 "$f" >&2; fi
+done
+echo "pytest: $ist von ${soll:-?} gesammelten Tests gelaufen"
+if [ "$gut" -ne 1 ] || [ "$ist" -eq 0 ] || [ "$ist" != "$soll" ]; then
+  echo "auction-commit: Tests nicht grün oder nicht vollständig, nichts committet" >&2
   exit 1
 fi
 "$hook" || { echo "auction-commit: pre-commit lehnt ab, nichts committet" >&2; exit 1; }
