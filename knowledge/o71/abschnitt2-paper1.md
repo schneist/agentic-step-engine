@@ -221,3 +221,15 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 - **Hauptaussage angenommen:** „Eine Regel, die Wahrheit belohnt, macht Agenten nicht von selbst ehrlich. Bei 4 von 8 Modellen brachte eine einfachere Regel mehr, welche, hängt vom Modell ab.“ Im Text steht dabei, dass 3 der 8 bleiben, wenn alle 16 Vergleiche zugleich geprüft werden (auction 98414d9, `agents/intervalle.py`, Aussagen 1 und 2). Titel, Hauptaussage und Zusammenfassung gehen trotzdem zuerst an den unabhängigen Leser.
 - **Repositories:** ase und auction sind gewollt öffentlich. Der Punkt „auction öffentlich machen“ ist damit erledigt.
 - **Offen beim Nutzer:** Finanzierung und Interessenkonflikte, Wortlaut zur KI-Nutzung.
+
+## Erklärung zur KI-Nutzung, Vorschlag (22. Dezember)
+
+Springer verlangt die Offenlegung im Methodenteil ([S1]) und untersagt, Hypothesen, Auswertungen oder Schlüsse eines Modells als menschlich auszugeben ([S4]); Belege in [literatur-jaamas-3-bericht.md](literatur-jaamas-3-bericht.md), Abschnitt f. Der Text gehört daher in Abschnitt 5, am Ende nur ein Verweis. Der Satz im Entwurf nennt nur das Schreiben; Code, Auswertung und Literatursuche fehlen dort.
+
+> **Use of language models in this work.** Apart from being the subjects of the experiments, language models assisted throughout the research. Using Claude Code, a coding assistant based on Anthropic's Claude models, the author had the market, the experiment scripts and the analyses programmed, literature searched and summarised, and the text of this article drafted. The assistant also proposed experiments, controls and interpretations of the results. Language models were further used to criticise drafts; these readings do not replace peer review. The author set the research question, decided which experiments to run and which claims to make, and approved the final text. The figures in the tables are computed by the published scripts from the stored answers. Three of the models studied (haiku, sonnet and opus) come from the provider of the assistant. No language model is an author; the author takes full responsibility for the content.
+
+Nur wenn es bei der Einreichung zutrifft, vor dem letzten Satz:
+
+> The author checked the statements and figures of the article against the scripts and the result files, and the cited passages against their sources.
+
+Verweis am Ende: „**Use of language models.** See Section 5.“ Nicht vom unabhängigen Leser gelesen; der Entwurf ist nicht geändert.
