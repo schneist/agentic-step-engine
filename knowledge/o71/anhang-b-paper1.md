@@ -1,20 +1,18 @@
 ---
 type: draft
-title: "Anhang B zu Paper 1 „The Price of Asking“: Wortlaut der Fragen, Vorschlag (englisch)"
+title: "Anhang B zu Paper 1 „The Price of Asking“: Wortlaut der Fragen (englisch)"
 status: draft
 updated: 2026-12-22
 topic: O#71
 ---
 
-# Anhang B zu Paper 1: Wortlaut der Fragen (Vorschlag, 22. Dezember)
+# Anhang B zu Paper 1: Wortlaut der Fragen (22. Dezember)
 
-Vorschlag für [entwurf-paper1.md](entwurf-paper1.md), soll dort [anhang-b.md](anhang-b.md) ablösen; der alte Anhang gehört zum früheren Entwurf. Der Entwurf selbst ist nicht geändert. Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-b-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, 98414d9; braucht dessen `requirements.txt`), eingesetzt mit `tools/anhang-einsetzen.py`.
+Zu [entwurf-paper1.md](entwurf-paper1.md), seit 22.12. statt [anhang-b.md](anhang-b.md); der alte Anhang gehört zum früheren Entwurf. Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-b-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, 98414d9; braucht dessen `requirements.txt`), eingesetzt mit `tools/anhang-einsetzen.py`.
 
 **Neu gegenüber dem alten Anhang:** die 6 Kontrolltexte aus Abschnitt 4, die erklärten und die herausgenommenen Zeitkosten, die Verträge (Arme A bis E aus Abschnitt 6.5), der eine Satz des Agenten im zweiten Werkzeug, eine ganze Frage der kleinen Runden.
 
 **Weggelassen, weil Paper 1 sie nicht berichtet:** Pivot zu Listenpreisen, Gebühr, gedeckte Regel, Falle, die zwei umschriebenen Pivot-Texte und das zentrale Modell. Sie bleiben in `anhang-b.md`; die Zahlungsregeln braucht das zweite Paper.
-
-**Im Entwurf anzupassen, wenn der Vorschlag übernommen wird:** die Zeile zu Anhang B unter „Appendices“ (B.3a heißt jetzt B.4, der Verweis auf die fehlenden erklärten Zeitkosten entfällt). Die Verweise auf B.5 stimmen weiter.
 
 ---
 
@@ -237,6 +235,6 @@ Only the paragraph "What you pay" changes (Section 4).
 
 - Alle 3487 Fragen der Versuche 42, 45, 61 bis 65 und 67 neu gebaut und Byte für Byte mit den gesendeten Fragedateien in den Archiven auf `rohdaten` verglichen: 0 Abweichungen (Ausgabe des Skripts). Der alte Anhang verglich 7 Fragen.
 - Gegenprobe (`tools/gegenprobe.sh`): ein geändertes Wort im Text der doppelten Zahlung wird rot („questions are not as they were sent“).
-- Nicht verglichen: die Fragen von Versuch 68, dessen Archiv nicht auf `rohdaten` liegt; der Systemtext ist über seine SHA-256 geprüft. Ebenso nicht die Kopien der Fragen auf dem Rechner des Autors.
+- Versuch 68 (seit 22.12. als `v68.tgz` auf `rohdaten`, `edd0838`): Seine Fragen sind dieselben Dateien wie die der Versuche 62 und 65 (`diff -r`, kein Unterschied); der Systemtext ist über seine SHA-256 geprüft. Nicht verglichen: die Kopien der Fragen auf dem Rechner des Autors.
 - Nicht enthalten: die Texte der Werkzeuge und die KI-Richtlinien der Organisation, die vor manchen Fragen standen. Sie sind nicht unsere Texte; Tabelle 1 nennt sie.
 - Noch nicht vom unabhängigen Leser gelesen: die verbindenden Sätze.
