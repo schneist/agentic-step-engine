@@ -686,7 +686,8 @@ With no payment described, the given figures are not every model's default. opus
 guidelines states its own orders in 127 of 222 answers (203 with them) and gemini-neon-high for 10 of the 55 buyers it
 reached; both state less than the worth (opus a mean 79.6 and 75.7 % in the two groups of rounds, no answer with a
 gain; gemini-neon-high a median 53.9 %). sonnet and haiku, also without the tool's text, and gemini-hydrogen-low keep the given figures (218 and 222 of
-222, 71 of 74). Under the stated pivot rule all five, called in these same ways, state the given figures in every answer.
+222, 71 of 74). Under the stated pivot rule all five, called in the ways just
+counted, state the given figures in every answer.
 
 This departure is of another kind than that of the eight, who mostly keep a median of 100.0 % of the worth and drop
 costs of time. It fits the reading that the two models answer an unknown payment as if it charged what is stated;
