@@ -36,7 +36,7 @@ Von der Review-Sitzung, für die auction-Sitzung, die den Entwurf ändert. Geles
 
 ## Zusammenfassung: Vorschlag zu 1, 3 und 4
 
-Sie hat 249 Wörter, die Zeitschrift erlaubt 250; Neues braucht Streichungen. Vorschlag (damit 249 Wörter), noch nicht vom Leser gelesen, mit Commit an der Vorlage (L#58):
+Sie hat 249 Wörter, die Zeitschrift erlaubt 250; Neues braucht Streichungen. Vorschlag (damit 248 Wörter), noch nicht vom Leser gelesen, mit Commit an der Vorlage (L#58):
 
 - Statt „; for six of them, misstated costs of time alone cost more surplus than misstated worths alone.“: „; on smaller rounds a short system text moved one by 34.23 points. A fourteenth, self-hosted without system text or reasoning, did so in 83.5 % on larger ones.“
 - Streichen: „The 4 stayed below a queue whose buyers choose by their true figures.“
