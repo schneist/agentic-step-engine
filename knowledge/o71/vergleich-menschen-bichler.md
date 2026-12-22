@@ -54,3 +54,5 @@ Empfehlung: Paper 1 bekommt nur den Absatz; Weg 1 zuerst, als eigene Arbeit nach
 ## Folge für die Einreichung
 
 Als früherer Betreuer und Mitautor kommt Martin Bichler nicht als vorgeschlagener Gutachter in Frage. Als fachkundiger Leser vor der Einreichung wäre er naheliegend; dann gehört er in die Danksagung, wenn er zustimmt.
+
+**Geparkt (Nutzer 22.12.):** Anfrage an Bichler (Gegenlesen, Anleitung und Daten von 2015, Datenpaket von 2026), weil vor dem neuen Jahr keine Antwort zu erwarten ist. Wieder aufnehmen im Januar 2027 mit der ersten vollständigen Fassung von Paper 1. Die beiden Ergänzungen für Paper 1 hängen nicht daran.
