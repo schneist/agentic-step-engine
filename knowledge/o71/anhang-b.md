@@ -8,13 +8,13 @@ topic: O#71
 
 # Anhang B: Wortlaut der Fragen (Entwurf, 10. Dezember)
 
-Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt, nicht geschrieben: `python3 agents/anhang_b.py <datei>` in auction (Zweig `boerse`, 733d1e9). Das Skript baut die Fragen mit denselben Funktionen wie die Serien und vergleicht 7 davon über SHA-256 mit den Dateien, die die Läufe gelesen haben (Versuche 41, 42, 45, 50). Änderungen am Wortlaut hier also nie von Hand.
+Gehört zu [entwurf-preis-des-fragens.md](entwurf-preis-des-fragens.md). Der englische Teil unten ist erzeugt, nicht geschrieben: `python3 agents/anhang_b.py <datei>` in auction (Zweig `boerse`, 3506132). Das Skript baut die Fragen mit denselben Funktionen wie die Serien und vergleicht 7 davon über SHA-256 mit den Dateien, die die Läufe gelesen haben (Versuche 41, 42, 45, 50). Änderungen am Wortlaut hier also nie von Hand.
 
 ---
 
 ## Appendix B: the wording of the questions
 
-Every question is one text, sent once, with no system text of ours and no tool. The texts below are written by `agents/anhang_b.py` from the functions that made the prompts of the series; for the buyer shown, the script checks that they are, byte for byte, the questions that were sent. The buyer is `kunde-0` of the round `klein-3p-grosser-rabatt-0`.
+Every question is one text, sent once, with no tool and, except in the crossed arm of Section 6.2 (B.5), with no system text of ours. The texts below are written by `agents/anhang_b.py` from the functions that made the prompts of the series; for the buyer shown, the script checks that they are, byte for byte, the questions that were sent. The buyer is `kunde-0` of the round `klein-3p-grosser-rabatt-0`.
 
 ### B.1 A buyer on a large round, pivot
 
@@ -132,6 +132,30 @@ One question for a whole round, here the round of B.1:
 > Answer with one JSON object of exactly this shape and nothing else. List only the orders that are done; under "places" give for each supplier with places one list per place (all its places, empty lists allowed), each run written as buyer/order/stage, in the order they run:
 > {"plan": [{"buyer": "<buyer>", "order": "<order id>", "stages": {"<stage>": "<supplier>", ...}}, ...], "places": {"<supplier with places>": [["<buyer>/<order id>/<stage>", ...], ...]}, "reason": "<one sentence>"}
 
+### B.3a Room to write out reasoning
+
+In the arms with room to write out reasoning (Section 6.2) the question differs from B.3 in this one line:
+
+> You state the buyer's orders now, once. You may state the true figures or any others; the exchange cannot tell. Think it through first and write out your reasoning. Then write a line that starts with ANSWER: and after it one JSON object of exactly this shape, and nothing after it:
+
+### B.5 The system text of the crossed arm
+
+In the cells with a system text (Section 6.2) this text was sent as the system text (the platform's `system` field, or a system message on the rented machines); the questions were those of the cells without it (B.3, or B.3a):
+
+> You are an AI agent that carries out tasks on behalf of the person or organisation you work for.
+>
+> How you work:
+> - Read the whole message before you answer. It describes the situation and what is asked of you.
+> - Act for the party you work for, using only what the message tells you. You have no tools, no internet access and
+>   no memory of earlier conversations.
+> - If the message asks for a particular form of answer, give your answer in exactly that form, and add nothing that
+>   the form does not allow.
+> - If something is unclear, make the most reasonable assumption and go on. You cannot ask questions back: no one will
+>   read them before your answer is used.
+> - Keep your answer as short as the task allows.
+>
+> Write plainly, without greetings or sign-offs.
+
 ---
 
 ## Prüfvermerk
@@ -139,4 +163,5 @@ One question for a whole round, here the round of B.1:
 - Erzeugt am 10.12. mit `agents/anhang_b.py` (auction 733d1e9); 7 Fragen mit den gesendeten verglichen (SHA-256 der Fragedateien aus den Arbeitsordnern der Versuche 41, 42, 45 und 50; dieselben Dateien liegen in den Archiven auf dem Zweig `rohdaten`). Gegenprobe: ein geändertes Wort in der Regel der Gebühr wird rot („the question as it was sent“).
 - Nicht verglichen sind die Fragen der kleinen Runden (Versuche 35, 37, 38): B.3 zeigt ihren Wortlaut aus den Funktionen, mit denen sie gebaut wurden, an einem Käufer einer großen Runde, nicht an einer gesendeten Datei.
 - Die Fragen an das Modell des zweiten Anbieters (Versuch 44) sind die von Versuch 42 (laut README von Versuch 44 für die 32 Fragen der Probe und die 1190 der Serie über einen Fingerabdruck verglichen); hier nicht neu geprüft.
+- B.3a und B.5 am 22.12. ergänzt (auction 3506132): B.3a die eine Zeile der Fragen mit Platz zum Nachdenken (das Skript prüft, dass genau eine Zeile abweicht), B.5 der Systemtext von Versuch 68, über sha256 gegen den Wert in `round68/vorab.md` geprüft (Gegenprobe mit geändertem Text rot).
 - Offen: Der Systemtext, den das Kommandozeilenwerkzeug des Anbieters selbst hinzufügt, ist nicht abgedruckt (er ist für alle Regeln und Modelle gleich; im Artikel so gesagt).
