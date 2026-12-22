@@ -36,6 +36,7 @@ Multi-agent systems allocate tasks and resources by mechanisms whose guarantees 
 
 *In journals:*
 
+- *Kagel, Harstad and Levin (1987), Information impact and allocation rules in auctions with affiliated private values: a laboratory study, Econometrica 55(6), from p. 1275.* In the laboratory the dominant strategy did not describe people's bids in second-price auctions well: prices persistently exceeded the predicted ones. We ask the corresponding question of language-model agents, in a market with urgency and scheduling, and add controls for why a statement is true.
 - *Chen, Liu, Shan and Zhong (2023), The emergence of economic rationality of GPT, PNAS 120(51), e2316205120.* GPT's budget choices are largely consistent with utility maximisation, but sensitive to how the choice is worded. We ask the next question for mechanism design: whether a model states given figures truly when the payment makes that a best answer.
 - *Li (2017), Obviously strategy-proof mechanisms, American Economic Review 107(11), 3257–3287.* It characterises the mechanisms whose dominant strategy a cognitively limited agent can recognise. We measure how often language models give the dominant answer under a rule that is stated in words, and what the market loses when they do not.
 - *R. Zhou, Li, Wu and Huang (2017), An efficient cloud market mechanism for computing jobs with soft deadlines, IEEE/ACM Transactions on Networking 25(2), 793–805.* Users bid a worth, a preferred finish time and a penalty for lateness in a truthful online auction. Our orders are close to theirs; our question is whether a language model that writes the bid follows the truthful rule.
@@ -59,6 +60,7 @@ No. The market program, the raw answers and the working notes are in public repo
 |---|---|
 | 4 von 8, 3 von 8, 3 von 8 bei Listenpreisen, vier Modelle der Werkzeuge | auction 98414d9, `agents/README.md`, `agents/intervalle.py`, Aussagen 1 bis 4 |
 | 80 Runden, 595 Käufer; 74 Käufer, 30 Runden; Kontrollen | [entwurf-paper1.md](entwurf-paper1.md), Abschnitte 4, 5 und 8 |
+| Kagel et al. | [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 12.12. (ABS); fehlt ebenfalls im Entwurf |
 | Chen et al., Li, R. Zhou et al., Qi et al. | Daten und Zusammenfassungen aus OpenAlex und Crossref, 22.12.; Li und Qi et al. nur die Zusammenfassung (ABS). Beide stehen noch nicht im Entwurf und sollten vor der Einreichung ganz gelesen werden |
 | J. Zhou et al., Gemp et al. (FT) | [abschnitt2-paper1.md](abschnitt2-paper1.md), Belege |
 | Antwort 4: noch nichts veröffentlicht | Nutzer, 22.12.; ein späterer Vorabdruck auf arXiv wäre dort zu nennen |

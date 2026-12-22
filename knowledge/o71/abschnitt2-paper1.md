@@ -172,12 +172,14 @@ of Risk and Time Preferences in LLMs“ (2025, 10.1145/3736252.3742588), alle zu
 Mechanismus. Eine Arbeit ohne eines der Suchwörter fände die Suche nicht. Der Band 2026 war in Crossref und OpenAlex
 nicht zu finden; er steht darum im Satz als nicht durchsucht.
 
-Nachtrag 22.12. für Abschnitt 2, weil das Informationsblatt nach Zeitschriften fragt (beide nur als Zusammenfassung gelesen, ABS):
+Nachtrag 22.12. für Abschnitt 2, weil das Informationsblatt nach Zeitschriften fragt (alle drei nur als Zusammenfassung gelesen, ABS):
 
-> Why people miss a dominant strategy has been studied as a property of the mechanism: Li [2017 (ABS)] calls a strategy
+> People do not always play a dominant strategy either: in the laboratory, prices in second-price auctions persistently
+> exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. Why they miss it has been studied as a property of the mechanism: Li [2017 (ABS)] calls a strategy
 > obviously dominant if a cognitively limited agent can recognise it as such. For language-model agents, Qi et al. [2026
 > (ABS)] design an incentive mechanism with reputation and test it in simulation.
 
+- Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), ab S. 1275. doi 10.2307/1913557.
 - Li, S. (2017). Obviously Strategy-Proof Mechanisms. *American Economic Review* 107(11), 3257–3287. doi 10.1257/aer.20160425.
 - Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486.
 
