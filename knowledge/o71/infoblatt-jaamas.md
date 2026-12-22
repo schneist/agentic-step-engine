@@ -39,7 +39,7 @@ Multi-agent systems allocate tasks and resources by mechanisms whose guarantees 
 
 **4. Have parts of the paper been published before?**
 
-No. The market program, the raw answers and the working notes are in public repositories. [**Zu bestätigen vom Nutzer.** Ein Vorabdruck auf arXiv wäre hier zu nennen.]
+No. The market program, the raw answers and the working notes are in public repositories.
 
 ---
 
@@ -50,4 +50,5 @@ No. The market program, the raw answers and the working notes are in public repo
 | 4 von 8, 3 von 8, 3 von 8 bei Listenpreisen, vier Modelle der Werkzeuge | auction 98414d9, `agents/README.md`, `agents/intervalle.py`, Aussagen 1 bis 4 |
 | 80 Runden, 595 Käufer; 74 Käufer, 30 Runden; Kontrollen | [entwurf-paper1.md](entwurf-paper1.md), Abschnitte 4, 5 und 8 |
 | Zhou et al., Gemp et al. (FT) | [abschnitt2-paper1.md](abschnitt2-paper1.md), Belege |
+| Antwort 4: noch nichts veröffentlicht | Nutzer, 22.12.; ein späterer Vorabdruck auf arXiv wäre dort zu nennen |
 | Shah et al., Zhu et al. | [entwurf-paper1.md](entwurf-paper1.md), Abschnitt 2; hier nicht neu gelesen |
