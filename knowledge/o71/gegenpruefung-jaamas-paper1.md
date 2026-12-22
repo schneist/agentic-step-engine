@@ -668,3 +668,73 @@ often“ (gerechnet). (B) Tabelle 1, gemma3-27b erbte „rented machines“: jet
 eingeschobenen Satz: der Vergleich mit den acht steht jetzt vor der Lesart, „it did so“ ausgeschrieben. Die Regel der drei
 Antworten am Kontextende (pivot) steht jetzt im README.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
+
+## Versuch 68: neutraler Systemtext und Platz zum Nachdenken gekreuzt (22. Dezember)
+
+Nutzer 22.12.: „Ja, Versuch 68 in den Entwurf“. Vorhersagen vor den Aufrufen in auction `agents/round68/vorab.md`
+(`6329295`); Serie und Aussagen im auction README „Trial 68: system text and room to reason, crossed“ (Aussagen 1 bis 7,
+vorlage-probe 0 Mängel). Tabelle 3b aus `tabellen_artikel.py tab3b` (zweiter Weg: die Zählungen des README). Entwurf:
+6.2 ein neuer Absatz „Two parts crossed on one day“ mit Tabelle 3b, die Einleitung von 6.2 und der Absatz „Each arm
+shows“; Einleitung ein Halbsatz und Beitrag 3 („five arms“); Tabelle 1 zwei Zellen; Abschnitt 5 ein Satz; §7 ein Halbsatz;
+§8 vier Stellen; §9 ein Satz. Zusammenfassung unverändert.
+
+- A49. The repeated cells hold: for each of the eight the cell with neither lies within 7.73 points of trial 62 and the cell with room to reason within 7.01 points of trial 65; Qwen4-35B-A3B in the cell with neither lies 1.40 points from its run on Harrysole. [Einheit: Anteil; Nenner: 74 Käufer je Modell; Art: Befund; Vergleich: ungleich (anderer Tag, für Qwen4 andere Maschine; dieselben Fragen)]
+- A50. From the cell with neither to the cell with both, 1 of the 8 rises by more than 20 points (qwen3-235b, +38.47), and none of the 8 reaches 90 % own orders under pivot in any of the 4 cells. [Einheit: Anteil; Nenner: 74 Käufer je Modell, vier Zellen; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, Zellen paarweise je Käufer)]
+- A51. The order of the eight does not stay: rank correlation with the cell with neither 0.69 (system text), 0.28 (room to reason) and 0.48 (both); the system text alone moves gemma3-27b by +34.23 and mistral-large-3 by -17.12 points, room to reason nova-pro by -36.82 and qwen3-235b by +25.94. [Einheit: Anteil; Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
+- A52. Qwen4-35B-A3B, 89.6 % own orders with neither, falls with the system text (-15.79 points), with room to reason (-32.63) and with both (-40.10), every interval below zero; with no payment described 91.0, 86.0, 55.5 and 39.3 % in the same cells. [Einheit: Anteil; Nenner: 74 Käufer, Texte pivot und ohne-regel; Art: Befund; Vergleich: ungleich (a1 und a3 auf einer anderen Maschine als a0, siehe A58; a2 auf derselben; ein Tag, dieselben Fragen)]
+- A53. Against the predictions written before the calls: under "way" at least 5 of 8 up by more than 20 points and 1 at 90 % predicted, 1 and none came; under "model" none at 90 % predicted and came, rank correlation at least 0.8 predicted, 0.69, 0.28 and 0.48 came. [Einheit: Anteil; Nenner: 8 Modelle, je 74 Käufer, vier Zellen; Art: Befund; Vergleich: gleich (Vorhersage vor den Aufrufen gegen diese Serie)]
+- A54. Read this way, these two parts of the way of calling do not carry the gap for the eight: with them, alone or together, none of the eight exceeds 75.0 % of its valid answers, and they lower the count of Qwen4-35B-A3B. Andere Lesart: the tool's own text or built-in reasoning differ from these two and could still carry the gap. Probe: nicht getrennt; es fehlen haiku, sonnet und opus ohne Werkzeug oder die acht mit dem Text des Werkzeugs. Im Text: „Read this way“. [Einheit: Anteil; Nenner: 8 Modelle und Qwen4, je 74 Käufer; Art: Lesart; Vergleich: ungleich (die fünf in früheren Versuchen, anderer Weg)]
+
+### Bericht des unabhängigen Lesers (22. Dezember, zu A49 bis A54 und den neuen Sätzen)
+
+Gelesen: beide Diffs, Abstract und Einleitung, §5, Tabelle 2 und Ende 6.1, 6.2 ganz, §7, §8, §9, A49 bis A54, im auction
+README die Abschnitte zu Versuch 68, `round68/vorab.md`, `round68/systemtext.txt`; `tab3b` und `tab3` ausgeführt. Nicht
+gelesen: §2 bis §4, 6.3 bis 6.5, Anhang B, `vergleich68.py`, die Rohdaten. Alle Zahlen stimmen; Tabelle 3b steht wie
+gedruckt. Was daraus wurde:
+(1) „within 7.73 points of its count in Table 3“: am Tabellenvergleich 7.8 für nova-pro; jetzt „paired by buyer“ und
+„below the 10 points we had allowed“. (2) Vorhersagen genauer: „at least one“, „in every cell“, die für Qwen4 (mehr als
+10 Punkte, eingetroffen, nach unten) jetzt genannt. (3) Die Lesart hieß „way of calling“; jetzt „if a system text and
+written reasoning carried the gap“ (L#62). (4) „near 90 %“ unbestimmt: jetzt „none above 75.0 %“ (höchste Zelle), auch
+mit den ungültigen als eigene Gebote unter 90 (A57); „a neutral system text“ jetzt „this system text“, im übrigen Text
+„a short system text of our own“. (5) Qwen4: a1 und a3 liefen auf einer anderen Maschine: A52 berichtigt, im Text
+genannt, als Lesart mit dem Anker 1.40 (A58); §9 nennt nur noch das Nachdenken (dieselbe Maschine). (6) „some up and
+others down“ jetzt mit Zählung je Zelle (A55). (7) Einleitung brachte nur den einen Befund: jetzt „and changed their
+order“. (8) §8: „the weakness named in a review of the design“ ohne Beleg, jetzt „the confound of model and way of
+calling“; „the self-hosted runs … had none“ jetzt „the earlier self-hosted runs“; welche Intervalle Runden und welche
+Käufer ziehen, berichtigt; die 1.40 als Unterschied zweier Maschinen, nicht als Streuung; „second way“ für gemma3-27b
+jetzt „second interface“; Qwen4 „without and with the short text and written reasoning“. (9) Anhang B: der Systemtext
+fehlte und B sagte „no system text of ours“: jetzt B.5, erzeugt von `anhang_b.py` mit Prüfung der sha256 (Gegenprobe
+rot mit geändertem Text). (10) Begriffe: Tabelle 3b „through the cloud platform“, Qwen4 beim Namen. (11) §9 „alone or
+crossed“ hing an allen dreien: berichtigt. (12) Tabelle 1, Qwen4: „switched off (room to write out reasoning in one
+arm)“. (13) Zellen jetzt im ersten Satz eingeführt. (14) Unterschrift: qwen3-235b auch mit beidem eine Auswahl; gepaart
+über die in beiden Zellen gültigen Käufer. (15) Grundlinie der Rangfolge zwischen Tagen 0.90 und 0.95 (A56) jetzt im
+Text. (16) Der Text ist nicht „neutral“: er verlangt kurze Antworten, und mit beidem sind die Ausgabetokens bei 7 der 8
+niedriger als mit Nachdenken allein (A57): jetzt im Text und in Abschnitt 5. (17) Empfindlichkeit gegen die Rahmung jetzt
+in §8 „One family of wordings“. Nicht umgesetzt: die Art der Abweichung von Qwen4 (Wert oder Zeitkosten) ist nicht
+gezählt; die Nummer „3b“ bleibt bis zur Einreichung; die Größe des Werkzeugtexts (etwa 4300 Tokens) steht nicht im
+Entwurf, weil sie hier nicht nachgeprüft ist; ob Qwen4 a0 und a2 gemischt oder nacheinander fragte, ist nicht geprüft
+(im Text nur „the cells run at the same time“).
+
+- A55. With the system text 3 of the eight state their own orders more often and 1 less often, and for 4 the interval includes zero (bounds included); with room to reason 2, 4 and 2; with both 2, 2 and 4. [Einheit: Anteil (gezählt: Modelle nach ihrem Intervall); Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, Zellen paarweise je Käufer)]
+- A56. Between days the order of the eight holds on the same questions (Spearman 0.90 trial 62 against a0, 0.95 trial 65 against a2); within the day it is 0.69, 0.28 and 0.48. [Einheit: Anteil (Rangkorrelation der Anteile); Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: ungleich (zwischen Tagen dieselbe Zelle, an einem Tag verschiedene Zellen)]
+- A57. With both, the median output tokens a call under pivot are lower than with room to reason alone for 7 of the 8 (Qwen4 not); the system text ends with "Keep your answer as short as the task allows"; the highest share of the eight in any cell is 75.0 % (qwen3-235b with both; 63.5 or 78.8 % of 222 with its 34 invalid answers counted as departures or as own orders). [Einheit: Aufrufe (Median der Ausgabetokens je Aufruf) und Anteil; Nenner: 8 Modelle, gültige Antworten unter pivot, und 222 Antworten; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
+- A58. For Qwen4-35B-A3B the cells with the system text ran on another machine than a0 and a2; they ran on other machines of the same type (one replaced during the series); in the cell with neither two machines differ by 1.40 points; read this way, the machine does not account for the falls of 15.79 and 40.10 points; the fall with room to reason (32.63) lies on one machine. Andere Lesart: the machine of a1 and a3 differs from that of a0 by more than the two machines of the anchor. Probe: nicht getrennt; es fehlt a1 auf der Maschine von a0. Im Text: „read this way“. [Einheit: Anteil; Nenner: 74 Käufer; Art: Lesart; Vergleich: ungleich (andere Maschine; der Anker vergleicht zwei andere Maschinen)]
+Vom Leser nicht gelesen: diese Änderungen (bis zum zweiten Lesen).
+Zweites Lesen (derselbe Leser, 22. Dezember; gelesen: beide Diffs, die Ausgabe von `vergleich68.py`, der erzeugte
+Anhang B in Kopf, B.3 und B.5; nicht gelesen: 6.2 im Ganzen neu, §2 bis 4, 6.3 bis 6.5, Rohdaten): 1 bis 4, 8a bis 8c,
+9 bis 12 und 14 bis 21 behoben; teilweise oder neu, und was daraus wurde: (N1) „none exceeds 75.0 %“ neben 78.8 %:
+jetzt überall „of its valid answers“, in 6.2 mit „78.8 % at most with invalid answers counted as own orders“. (N2)
+„about as often“ für ein Intervall mit null (L#66): jetzt „the interval includes zero“, auch A55. (N3) „Neither
+prediction held in full“: jetzt „The first prediction failed in both parts; of the second, the part on 90 % held and
+the order did not.“ (N4) Hinter „Read this way“ standen Befunde: die Lesart jetzt ausgesprochen („these two parts of
+the way of calling do not carry the gap for the eight“), A54 und README Aussage 5 angeglichen. (N5) die Maschinen
+(eine ersetzt): Text, A58, README 11. (N6) Der Text endet nicht mit der Regel zur Kürze: „its last rule“. (N7) „cells
+run at the same time“ jetzt nur für die acht; auf EC2 „each machine asked the two cells of one system text“. (N8)
+qwen3-235b kürzer und mit weniger ungültigen Antworten: jetzt im Text, „how much of its rise comes from the shorter
+reasoning is not separated“ (README Aussage 13, Lesart); Qwen4 schreibt mit beidem länger: im Text. (N9) „The largest
+moves“ ohne Skript: jetzt „Among the moves“. (N10) Anhang B: B.3a (die Zeile mit Platz zum Nachdenken) und B.5
+eingesetzt, die Liste der Anhänge angeglichen; die Fassung „costs of time explained“ fehlt in B weiter (genannt).
+(N11) „alone“ in §8. (N12) die Namen der Vorhersagen im Protokoll in Klammern. Offen: 8d/8e (Reihenfolge der Zellen
+auf EC2 und ob die letzten 36 Antworten von Qwen4 noch am 21.12. kamen; im README „one day“, nicht aus den Logs
+geprüft), 19 (Grund der ungültigen Antworten in Versuch 68), 24 (Tabelle 5 und die Rahmung), 25, 26.
+Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.

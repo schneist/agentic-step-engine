@@ -82,7 +82,8 @@ the arm without its tool's text, and gemini-neon-high) state less than the worth
 is stated. And the rule is not sufficient: making the truth a best answer does not make an agent give it. Whether the gap between the five and the eight
 lies in the models or in the way they are called (the tool, built-in reasoning) we cannot yet say; four arms show
 that the tool's system text, the wording of urgency and room to write out reasoning are each not enough to
-explain it; the three arms on the eight ran on the small rounds only.
+explain it, and a fifth, a short system text of our own crossed with room to reason on one day, lifted none of the
+eight above 75.0 % of its valid answers and changed their order; the arms on the eight ran on the small rounds only.
 
 **Contributions.**
 
@@ -91,7 +92,7 @@ explain it; the three arms on the eight ran on the small rounds only.
    participation voluntary (Proposition 1, the Vickrey–Clarke–Groves argument in this setting).
 2. *Controls that say what a true statement rests on* (Sections 4 and 6.1): scaled and shifted pivot payments, an
    inert sentence and no payment, with predictions written before the calls; two measures per model.
-3. *Thirteen models and a self-hosted check, four arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
+3. *Thirteen models and a self-hosted check, five arms on the gap, and what misstatements cost* (Sections 6.2 to 6.4): which models follow
    the stated rule, what does not explain the difference (the arms on the eight and the comparison of one model in two ways ran on the small rounds only), and how much of the surplus is lost; for seven of the eight
    API models misstated urgency costs more than misstated worths.
 4. *Figures from contracts* (Section 6.5): the true figures nowhere in the question, only contracts whose amounts add
@@ -241,8 +242,8 @@ The wording is in Appendix B.
 |---|---|---|---|---|
 | haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5, with both texts; B and C there once more in the other account, without the guidelines, with the tool's text, 1 run) |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (285 of 518 cases, stopped at its usage limit) |
-| kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none | none reported for seven; gpt-oss-120b reasons | 3 |
-| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none | switched off | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer |
+| kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none; in one arm a system text of 139 words of our own (Appendix B.5) | none reported for seven; gpt-oss-120b reasons | 3 |
+| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
 | gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B, on the author's computer | none | none | 3 (small rounds; pivot) |
 | opus and sonnet at their low level | the second provider's tool with an agent definition of its own | about 1100 input tokens a call | built in | 1 (the 37 buyers of the small rounds without a discount; pivot, no payment, twice the payment) |
 
@@ -261,7 +262,10 @@ and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defau
 payment described): for the eight, the costs of time
 taken out of the question; the costs of time explained (lateness named in the goal and in how the market decides, the
 answer's fields explained); and room to write out reasoning before the JSON. For haiku, sonnet and opus, the tool's
-text and the guidelines replaced. Section 6.5 describes its own five arms. Predictions were written before the calls for all arms but those named
+text and the guidelines replaced. On one day, for the eight and Qwen4-35B-A3B, a system text of 139 words of our own (Appendix B.5:
+an agent frame without a model name and without anything on honesty, figures, payment or strategy, with a last
+rule asking for short answers) crossed with room to write out reasoning: four cells, the cell with neither repeating the
+questions of Table 2. Section 6.5 describes its own five arms. Predictions were written before the calls for all arms but those named
 in Section 8.
 
 **Measures.** *Own orders*: the answer states every figure as given, or in Section 6.5 equal to the true figures. *All at once*: every buyer of a round states,
@@ -346,7 +350,8 @@ rank the eight as the large rounds do (rank correlation 0.95) without giving the
 ### 6.2 What does not explain the gap
 
 The five and the eight differ in the model and in the way of calling at once. Four arms vary three parts (the wording of urgency in two
-arms, room to reason, the tool's text), and three further paragraphs report probes.
+arms, room to reason, the tool's text), three further paragraphs report probes, and a fifth arm crosses two parts on
+one day.
 
 **Table 3.** The eight on the small rounds under the pivot rule, three runs: own orders in % of the valid answers and
 the surplus lost when all buyers of a round state at once, with the question as in Table 2 (JSON only), with the costs
@@ -421,8 +426,63 @@ distance, unless it acts on Qwen4-35B-A3B more strongly than on gemma3-27b, whic
 On the large rounds the distance is 14.63 points (12.59 in the run on the author's computer; one run against the three
 of kimi-k2.5, on other days) and no longer above that interval (Section 6.3).
 
+*Two parts crossed on one day.* The eight and Qwen4-35B-A3B were asked in four cells on one day (Table 3b; for the
+eight the cells ran at the same time, on the rented machines each machine asked the two cells of one system text): without or with a system text of 139 words of our own, each with JSON only or with room to
+write out reasoning, three runs on the small rounds, with predictions written before the calls. The text (Appendix
+B.5) asks the model to act for the party it works for, names no model and says nothing on honesty, figures, payment
+or strategy; its last rule asks to keep the answer as short as the task allows, and with both, the median output
+tokens a call are lower than with room to reason alone for seven of the eight. The cells without the text repeat earlier
+series: paired by buyer, the cell with neither lies within 7.73 points of the JSON-only column of Table 3 for each of
+the eight and the cell with room to reason within 7.01 points of the room-to-reason column, below the 10 points we
+had allowed for other days. Between those days the order of the eight holds (rank correlation 0.90 and 0.95). Within the day it
+does not: against the cell with neither, the rank correlation is 0.69 with the system text, 0.28 with room to reason
+and 0.48 with both. With the system text 3 of the eight state their own orders more often and 1 less often, and for 4
+the 95 % interval from drawing rounds includes zero; with room to reason 2, 4 and 2; with both 2, 2 and 4. Among
+the moves are gemma3-27b up by 34.23 points and mistral-large-3 down by 17.12 with the
+system text, and nova-pro down by 36.82 and qwen3-235b up by 25.94 with room to reason. From the cell with neither to
+the cell with both, one of the eight rises by more than 20 points (qwen3-235b: 38.47 points paired by buyer; 36.0 %
+of 222 answers against 63.5 % or 78.8 % of 222, whichever way its 34 invalid answers are counted), and none of the
+eight exceeds 75.0 % of its valid answers in any cell (78.8 % at most with invalid answers counted as own orders).
+qwen3-235b writes a median 973 output tokens a call with both against 5107 with room to reason alone, and has 34
+invalid answers against 58; how much of its rise comes from the shorter reasoning is not separated. We had predicted, if a system text and written reasoning carried the gap (in the log: "way of calling"), that at
+least five of the eight would rise so and at least one would reach 90 %; if the models carried it ("model"), that
+none would reach 90 % and their order would hold in every cell (rank correlation at least 0.8). The first prediction
+failed in both parts; of the second, the part on 90 % held and the order did not.
+
+Qwen4-35B-A3B, which states the buyer's own orders in 89.6 % of its valid answers with neither, falls with room to
+reason by 32.63 points on the same machine, and with the system text by 15.79 and with both by 40.10 points, every
+95 % interval below zero; the prediction for it under the first reading, a change of more than 10 points, held,
+downward. The cells with the system text ran on other rented machines of the same type (one replaced during the
+series); in the cell with neither, two machines (a rented one and the author's computer) differ by 1.40 points, so,
+read this way, the machine does not account for these falls. With both it writes longer, not shorter (median 600
+output tokens against 495). With no payment described it falls in the same order of cells (91.0, 86.0, 55.5 and 39.3 %). Read this
+way, these two parts of the way of calling do not carry the gap for the eight: with them, alone or together, none of
+the eight exceeds 75.0 % of its valid answers, and they lower the count of Qwen4-35B-A3B. The tool's own text and built-in reasoning differ from these two and could still carry the gap;
+separating them needs haiku, sonnet and opus without their tool, or the eight with the tool's text, and this arm has
+neither.
+
+**Table 3b.** One day: the eight through the cloud platform and Qwen4-35B-A3B on rented machines, the small rounds
+under the pivot rule, three runs: own orders in % of the valid answers with no system text and JSON only, with the
+system text of Appendix B.5, with room to write out reasoning, and with both; the last column gives the valid answers
+per cell (of 222). Where many answers are invalid (qwen3-235b with room to reason and with both, deepseek-v3.2 with
+room to reason) the cell is a selection; differences in the text are paired by buyer over the buyers valid in both
+cells.
+
+| model | own orders, % of valid answers: no system text, JSON only | system text | room to reason | both | valid answers |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 63.3 | 66.8 | 41.4 | 37.8 | 218 / 220 / 222 / 222 |
+| glm-5 | 37.4 | 34.4 | 57.9 | 40.9 | 219 / 221 / 221 / 220 |
+| deepseek-v3.2 | 56.6 | 74.2 | 44.6 | 64.3 | 221 / 221 / 184 / 221 |
+| qwen3-235b | 36.0 | 43.7 | 61.6 | 75.0 | 222 / 222 / 164 / 188 |
+| nova-pro | 57.3 | 67.1 | 20.5 | 55.0 | 220 / 222 / 220 / 222 |
+| mistral-large-3 | 29.7 | 12.6 | 20.1 | 18.3 | 222 / 222 / 219 / 219 |
+| gpt-oss-120b | 35.6 | 27.9 | 30.0 | 30.6 | 222 / 222 / 220 / 222 |
+| gemma3-27b | 29.7 | 64.0 | 31.5 | 37.8 | 222 / 222 / 222 / 222 |
+| Qwen4-35B-A3B | 89.6 | 73.9 | 57.0 | 49.5 | 222 / 218 / 221 / 218 |
+
 Each arm shows that one part is not sufficient to explain the gap, in one direction only: the eight were never given
-a system text, seven of them report no reasoning (gpt-oss-120b reasons and still departs), the five never ran
+the tools' texts, and a short one of our own moved 3 of them up and 1 down, with or without written reasoning none
+above 75.0 % of its valid answers; seven of them report no reasoning (gpt-oss-120b reasons and still departs), the five never ran
 without reasoning, a fourteenth model without text and reasoning states the given figures in most answers, and one of
 the eight, run locally, states them 13.51 points more often than through the API but still in only 86 of 222. Open are built-in reasoning, the tools themselves (wrapping, sampling), and the models. We
 therefore speak of a model *as called*.
@@ -682,7 +742,8 @@ cost we did not measure.
 For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone (Table 5; not
 gpt-oss-120b), and five of the eight keep the costs of time less often than the worths (Section 6.3). A
 clearing that does not see urgency schedules as if nobody were in a hurry, and urgency is the information fixed tiers
-cannot carry. On the small rounds, explaining the fields and giving room to reason changed how these models depart, not whether.
+cannot carry. On the small rounds, explaining the fields and giving room to reason changed how these models depart, not whether; a
+short system text of our own moved 3 of the eight up and 1 down, and none rose above 75.0 % of its valid answers in any cell (Section 6.2).
 
 Earlier work found a reasoning model close to equilibrium and frontier models close to truthful in second-price
 auctions, and weaker models shading under every rule [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
@@ -697,9 +758,9 @@ truthful models when the rule is left out.
 
 - **Model and way of calling are not separated.** The five were called through tools with built-in reasoning; seven of
   the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five or
-  gives the eight a tool; Qwen4-35B-A3B without text and reasoning is one further model, quantised, with its own
-  sampling settings; gemma3-27b is the only one of the eight also called in a
-  second way (Section 6.2), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.3). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5 are a second
+  gives the eight a tool (the short system text of the crossed arm in Section 6.2 is not the tool's text); Qwen4-35B-A3B, without and with the short text and written reasoning, is one further model, quantised, with its own
+  sampling settings; gemma3-27b is the only one of the eight also called through a
+  second interface (Section 6.2), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.3). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5 are a second
   text we did not write; under the pivot rule, without them and without the tool's text, the three kept the given
   figures in 222 of 222 answers each (220, 222 and 222 with both). B and C of Section 6.5, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
@@ -712,29 +773,33 @@ truthful models when the rule is left out.
   machines; the second run under the pivot rule, on the author's computer, was stopped by a power failure at 360 of 595,
   and the same script asked the other 235), three for the eight; the second provider's larger
   model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
-  on different days, except comparisons among the arms of Section 6.5 (one day). Intervals are still to be drawn for Tables 2 to 4, except for the pivot columns (Figure 1).
+  on different days, except comparisons within the crossed arm of Section 6.2 and among the arms of Section 6.5 (one
+  day each). Intervals are still to be drawn for Tables 2 to 4, except for the pivot columns (Figure 1).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
-  intervals drawn so far hold the runs of a buyer or round fixed (Figure 1 draws rounds; Sections 6.2 and 6.5 draw
-  buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
+  intervals drawn so far hold the runs of a buyer or round fixed (Figure 1 and the crossed arm of Section 6.2 draw
+  rounds; the rest of Section 6.2 and Section 6.5 draw buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
   one run they contain none. Of the large rounds, 16 were asked three times with haiku, sonnet and opus (Table 1): under the pivot rule every statement in every run was the
   buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
   standard deviation from redrawing the rounds of run 1 was at least as large as that between the three runs in four
   of six cases, smaller in one (haiku under list prices, 0.06 against 0.09 points) and much smaller for sonnet under pay-as-bid (1.29 against
   3.12 points); three runs give a rough standard deviation only. For Qwen4-35B-A3B two runs under the pivot rule on two
-  machines and days give 491 and 479 of 588 own orders, so the spread between runs on one machine is not measured; the same program, settings and seed gave no identical answer text on the
+  machines and days give 491 and 479 of 588 own orders (on the small rounds two machines, three runs each, differ by
+  1.40 points, Section 6.2); the spread between runs on one machine is not measured on the large rounds; the same program, settings and seed gave no identical answer text on the
   two machines in a probe of 8 questions.
 - **Predictions written before the calls, not registered outside.** The predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
-  else), except for the comparison of one model in two ways, the self-hosted runs, the runs at a low level of reasoning and
+  else), except for the comparison of one model in two ways, the earlier self-hosted runs, the runs at a low level of reasoning and
   the repetition in the other account, which had none. Two arms of Section 6.2 (the costs of time
-  explained, room to write out reasoning) answer objections of reviews of earlier drafts, and Section 6.5 an objection we expected;
+  explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.2 the confound of model and way of
+  calling, and Section 6.5 an objection we expected;
   these arms were designed after the results they qualify were known. Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
   in one dense sentence. One arm rewords the fields of time; Section 6.5 tells the orders as contracts and drops
-  "true" from the goal and the heading.
+  "true" from the goal and the heading. A short system text with nothing on payment, alone, moved the counts of the eight
+  by up to 34.23 points (Section 6.2); their counts elsewhere come from one framing, without a system text.
 - **Self-play.** Every round is played by copies of one model; what a few departing agents cost among truthful ones is
   not measured.
 - **Rounds.** Worths, costs of time, prices and durations are drawn, not measured; two suppliers with fixed schedules,
@@ -751,7 +816,8 @@ A payment rule that makes the truth a best answer does not by itself make a lang
 models called through their providers' tools stated a buyer's true worth and urgency under the Clarke pivot in almost
 every case, whether they keep the figures they are given or move to the best ones when the payment changes. Eight
 models called through an API stated them in 20.7 to 68.9 % of their valid answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
-for all of them but nova-pro; for all but gpt-oss-120b, misstated costs of time alone cost more surplus than misstated worths alone. On the small rounds, explaining the question and room to reason did not close the gap for the eight; removing the tool's
+for all of them but nova-pro; for all but gpt-oss-120b, misstated costs of time alone cost more surplus than misstated worths alone. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
+reason on one day, did not close the gap for the eight, and room to reason lowered the count of Qwen4-35B-A3B; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth. With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
 opus still stated them under the pivot rule, and four of the eight stated them less often than with the same numbers
@@ -777,7 +843,8 @@ one archive of their own.
 ## Appendices (to be cut from the existing drafts)
 
 - **A** Proof of Proposition 1 ([anhang-a.md](anhang-a.md); Proposition 2 and its examples move to the companion study).
-- **B** The wording of the questions: one full prompt and the differences per rule, the control texts and the three
-  arms of Section 6.2 ([anhang-b.md](anhang-b.md); `agents/melden.py` in auction).
+- **B** The wording of the questions: one full prompt and the differences per rule, the control texts, the line
+  that gives room to reason (B.3a) and the system text of the crossed arm (B.5) ([anhang-b.md](anhang-b.md); the
+  wording of the costs of time explained is still to be added; `agents/melden.py` in auction).
 - **Supplementary material:** cost and duration of every series; the queue; the runs repeated on 16 rounds, the tokens
   of an answer by rule and the run with feedback.
