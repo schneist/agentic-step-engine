@@ -208,7 +208,7 @@ Indirect data, not from Springer's guidelines (**META**):
 | Contract-net baseline | Smith 1980; Sandholm 1993 | ABS / ABS |
 | Market-oriented programming and computational markets | Wellman 1993 | ABS |
 | Scheduling with contiguous slots on outlets plus VCG | Anandanarayanan, Nath, Misra, AAMAS 2025 | ABS |
-| LLMs as bidders: behaviour under second-price vs. first-price | Shah et al. 2025 (preprint, includes Claude 3.5 Haiku); Kempinski et al. AAMAS 2025; Gemp et al. 2026 (preprint, bid shading in LLM workflows) | ABS / ABS / ABS |
+| LLMs as bidders: behaviour under second-price vs. first-price | Shah et al. 2025 (preprint, includes Claude 3.5 Haiku); Kempinski et al. AAMAS 2025. Not Gemp et al. 2026 (arXiv 2610.22201): there small trained networks bid, not the LLMs (corrected 2026-12-22 after reading the full text) | ABS / ABS |
 | LLM agents must know their own costs and values to report truthfully | Fradkin & Krishnan 2026 MarketBench (preprint) | ABS |
 | Central LLM planner vs. market | Liu et al. 2026, "Markets, Not Planners" (preprint). Chen et al. AAMAS 2025 is related only loosely: its LLM planner sets macroeconomic policy and does not allocate tasks. | ABS / ABS |
 | LLM price dynamics and collusion on the supplier side | Fish, Gonczarowski & Shorrer (arXiv; "Accepted to EC 2026" per comment); Agrawal et al. 2025 (preprint); Luo et al. AAMAS 2026 | ABS / ABS / ABS |

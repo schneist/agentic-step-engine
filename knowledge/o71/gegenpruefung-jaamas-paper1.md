@@ -738,3 +738,63 @@ eingesetzt, die Liste der Anhänge angeglichen; die Fassung „costs of time exp
 auf EC2 und ob die letzten 36 Antworten von Qwen4 noch am 21.12. kamen; im README „one day“, nicht aus den Logs
 geprüft), 19 (Grund der ungültigen Antworten in Versuch 68), 24 (Tabelle 5 und die Rahmung), 25, 26.
 Vom Leser nicht gelesen: diese Änderungen nach dem zweiten Lesen.
+
+## Neue Hauptaussage: welche Regel mehr lässt (22. Dezember)
+
+Nutzer 22.12.: „Ja“ zur Hauptaussage „Eine Regel, die Wahrheit belohnt, macht Agenten nicht von selbst ehrlich. Bei 4 von
+8 Modellen brachte eine einfachere Regel mehr, welche, hängt vom Modell ab.“ Zahlen aus `agents/intervalle.py` (auction
+`98414d9`, README-Abschnitt „Intervals for Tables 2 to 5, and the payment rules on the same rounds“). Schon im Entwurf:
+Tabelle 4b und der Absatz danach (6.3), Abschnitt 5 (Intervalle, KI-Nutzung), 6.3 (Zeitkosten jetzt 6 statt 7 der acht),
+7, 8 und 9, Abschnitt 2 mit neuer Literatur, Anhang B und C. Noch **nicht** geändert: Titel, Zusammenfassung,
+Einleitung. Sie folgen dem Bericht des Lesers.
+
+### Title
+
+Now: *The Price of Asking: LLM Agents, Urgency and Incentive-Compatible Payment in a Compute Market*
+
+Proposed: *The Price of Asking: LLM Agents Under Truthful and Simpler Payment Rules in a Compute Market*
+
+### Abstract (draft 14)
+
+AI agents send their work to the same few strong models, whose capacity is finite. A market can ration it by urgency
+only if it learns what each request is worth to its owner and what waiting costs it. Mechanism design sets the payment so
+that stating the truth is a best answer; one such payment, the Clarke pivot, charges each buyer what its presence costs
+the others. We told thirteen models a buyer's true worth and cost of waiting and this rule in plain words. Five, called
+through their providers' tools, stated the true figures in almost every case. Eight, called through a cloud API, did so in
+20.7 to 68.9 % of their valid answers on our larger rounds. There we also asked under two simpler rules: paying what one
+states, and fixed list prices. For 4 of the eight a simpler rule left more of the possible surplus than the pivot rule on
+the same rounds, and for 3 others list prices left less (3 and 2 when all 16 comparisons are tested at once). For the four
+of the five asked there, the pivot rule left the most. For six of the eight, misstated urgency alone cost more surplus than
+misstated worth alone. The model and the way it is called (a provider's tool or a bare API) vary together, so we cannot
+yet say which carries the difference between the five and the eight. For the designer: a rule that makes the truth a best
+answer does not by itself make an agent give it, and which rule leaves the most depends on the agents that answer.
+
+### Introduction, proposed changes
+
+In the paragraph „Under the pivot rule five models“, „For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone“ becomes:
+
+> For six of the eight, misstated costs of time alone cost more surplus than misstated worths alone, with the interval of
+> the difference above zero
+
+New paragraph after it:
+
+> The rule under which the truth is best is then not always the rule that leaves the most. On the same rounds, for 4 of the
+> eight at least one simpler rule, paying what one states or fixed list prices, left more surplus than the pivot rule (3
+> when all 16 comparisons are tested at once), and for 3 others list prices left less (2 when all are tested at once). For
+> the four models of the tools asked on these rounds, the pivot rule left the most of the three.
+
+Contribution 3 ends „and how much of the surplus is lost under each of the three rules, compared on the same rounds; for
+six of the eight API models misstated costs of time cost more than misstated worths.“
+
+### Aussagen
+
+- A59. For 4 of the eight at least one simpler rule leaves more surplus than the pivot rule with the 95 % interval above zero: qwen3-235b (+5.41 pay-as-bid, +22.30 list prices), gemma3-27b (+8.07, +39.26), mistral-large-3 (+10.54 pay-as-bid), glm-5 (+8.41 list prices). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 79 oder 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+- A60. With all 16 comparisons of the eight at once this stays for 3: qwen3-235b and gemma3-27b under list prices, mistral-large-3 under pay-as-bid. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 16 Vergleiche; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+- A61. For 3 others list prices leave less than the pivot rule (kimi-k2.5 -15.82, deepseek-v3.2 -15.58, nova-pro -40.46), with all 16 at once for 2 (kimi-k2.5, nova-pro); pay-as-bid leaves less with the interval below zero for 0 of the eight; for gpt-oss-120b both intervals hold zero. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+- A62. For the four models of the tools on these rounds (haiku, sonnet, opus, gemini-hydrogen-low) both simpler rules leave less than the pivot rule, all 8 intervals below zero, from -7.19 to -0.06 points. [Einheit: Anteil am Optimum, je Modell; Nenner: 4 Modelle, 79 oder 80 Runden, ein Lauf; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+- A63. That the pivot rule leaves 100.00 % with these four follows from their statements being the true orders in 2380 of 2380 cases: at the true orders the clearing is the optimum, so no other rule can leave more. [Einheit: Meldungen; Nenner: 2380; Art: Probe; Vergleich: keiner]
+- A64. Misstated costs of time alone cost more than misstated worths alone for 6 of the eight with the interval above zero, less for gpt-oss-120b, and for nova-pro the interval holds zero (+0.36, -0.47 to +1.54). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 1846 Läufe von Runden; Art: Befund; Vergleich: gleich (dieselben Läufe, zwei Teile des Verlusts)]
+- A65. For 7 of the eight the pivot market stays below the queue with the interval below zero (-9.66 to -55.47 points), and for nova-pro it lies above it (+1.94). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 80 Runden; Art: Befund; Vergleich: ungleich (in der Warteschlange wählen die Käufer nach ihren wahren Zahlen; im Text genannt)]
+- A66. Which rule leaves more depends on the model: list prices leave more than the pivot rule for 3 of the eight and less for 3, called the same way with the same questions. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: gleich (derselbe Weg des Aufrufs, dieselben Fragen und Runden)]
+- A67. The comparison of the rules was decided after the results of Table 4 were known; the answers are held fixed when the rounds are drawn again, three runs a model; one family of wordings; why a simpler rule leaves more is not measured. [Einheit: Läufe; Nenner: 3 je Modell; Art: Grenze; Vergleich: keiner]
+

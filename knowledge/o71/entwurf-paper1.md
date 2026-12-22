@@ -2,7 +2,7 @@
 type: draft
 title: "Entwurf Paper 1: The Price of Asking (nach Gliederung 3e, englisch)"
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 topic: O#71
 ---
 
@@ -17,6 +17,9 @@ Leser gelesen; Vorlage in [gegenpruefung-jaamas-paper1.md](gegenpruefung-jaamas-
 `agents/README.md` dort (Versuche 42 bis 47, 61 bis 65 und 67 und die Rechnungen vom 18.12.) und aus den Berichten von
 Harrysole. Literaturmarken wie bisher (FT, ABS, META, SNIP, SEK; `tools/quellen-probe.py`). Geschrieben mit Claude Code
 (Sprachmodell); offenzulegen. Offene Stellen: **TODO**.
+Stand 22.12.: Intervalle, Tabelle 4b, Abschnitt 2, Literaturliste, Anhang B und C und die Erklärung zur KI-Nutzung sind eingebaut
+(Nutzer 22.12.: „Ja“). Titel, Zusammenfassung und Einleitung (Abschnitt 1) tragen noch die alte Hauptaussage und nennen „seven of the eight“ für die Zeitkosten; sie
+ändern sich erst nach dem Leser (Vorlage in [gegenpruefung-jaamas-paper1.md](gegenpruefung-jaamas-paper1.md)).
 
 ---
 
@@ -110,26 +113,49 @@ second-price auctions, weaker ones apply the same shading under every rule, and 
 Vickrey auction under standard wording, less under strong rewording, and uses a trap to separate models that derive
 the answer from models that recall it; our scaled and shifted payments follow that idea.  We differ in the
 object of comparison: a statement of worth and urgency in a market with several stages, controls for what a true
-statement rests on, the efficiency lost, and the same questions through several ways of calling.
+statement rests on, and the efficiency lost.
+
+**Language models as economic agents.** STEER [Raman et al., arXiv 2402.09552 (FT)] scores 14 models on elements of
+economic rationality, among them the choice of an incentive-compatible mechanism. Chen et al. [arXiv 2305.12763 (FT)]
+find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
+differently. When models negotiate with each other, the outcome moves with tactics such as pretended desperation
+[Bianchi et al., arXiv 2402.05863 (FT)], and stronger models sometimes lose to weaker ones [Davidson et al., arXiv
+2401.04536 (FT)]. These studies ask whether a model chooses or bargains well; we ask whether it states given figures
+truly when the payment makes that a best answer.
+
+Nearest to our question, Zhou et al. [arXiv 2610.33728 (FT)] study agents that report a confidence which decides who is
+selected. Asked without help, the models inflate it. Given their reference confidence, the competing reports and a table
+of the expected utility of each possible report, they come close to the truth under two compensated scoring rules, one
+with a Clarke pivot charge and one without; the rule without the charge is followed slightly more exactly. The pivot
+charge without a score is evaluated with an optimiser only. Our agents state worth and urgency and are told the payment
+rule in words, without such a table.
 
 **Markets for compute and agent work.** Market-oriented programming [Wellman 1993 (FT)] and the contract net [Smith
-1980 (ABS); Sandholm 1993 (ABS)] are the classical forms. For inference capacity, Harris et al. [arXiv 2609.40070 (FT)]
-let users bid for earlier service with VCG payments in a one-sided market; pricing menus for latency [McDougall and
+1980 (ABS); Sandholm 1993 (ABS)] are the classical forms. Markets have also been proposed for shared clusters and grids. Wolski et al. [2001 (ABS)] compare commodities markets
+and auctions for grid resources in simulation; Tycoon [Lai et al., arXiv cs/0412038 (FT)] lets users bid from a limited
+budget of credits, so that they can state how much a job is worth to them; Themis [Mahajan et al., arXiv 1907.01484 (FT)]
+auctions GPUs among training jobs with a mechanism that gives truthful bids an incentive, for the sake of fair finish
+times. Closest to our orders, Zhou et al. [2016 (ABS)] let a cloud user bid a worth, a preferred finish time and a
+penalty for finishing late, in a truthful online auction. In none of them does a language model write the bid.
+
+For inference capacity, Harris et al. [arXiv 2609.40070 (FT)]
+let users bid for earlier service with VCG payments in a one-sided market. Liu et al. [arXiv 2603.17302 (FT)] assign requests to agents with Clarke pivot payments and count what a warm cache
+saves; their bidding strategies are simulated. Pricing menus for latency [McDougall and
 Sankaralingam, arXiv 2609.40098 (FT)] and priority in a queue [Elmachtoub, Kanoria, Tan, arXiv 2610.33334 (FT)]
-address private urgency without an auction. Gemp et al. [arXiv 2610.22201 (FT)] coordinate language-model workflows
-by sequential auctions. "Markets, Not Planners" [Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
+address private urgency without an auction. Gemp et al. [arXiv 2610.22201 (FT)] coordinate language-model workflows by
+sequential auctions. The bids come from small trained networks, not from the language models, and truthful bidding is
+imposed under the second-price rules; whether a language model told such a rule would follow it is the question we measure. "Markets, Not Planners" [Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
 into the prompt of a central language-model allocator nearly doubles a favoured agent's share of the tasks. Six recent
 models were poor at forecasting their own success probability and token use on 93 software tasks [Fradkin and
 Krishnan, arXiv 2604.23897 (FT)], one reason we keep the supplier side as posted prices.
 
 **Truthful mechanisms and their limits.** With strategic agents on both sides no mechanism is efficient,
 incentive-compatible, individually rational and free of subsidies [Myerson and Satterthwaite 1983 (FT)]; we keep the
-suppliers non-strategic. [**TODO**: market-based resource allocation for clusters and grids; language-model agents
-negotiating with each other; benchmarks of rationality for language-model agents.]
+suppliers non-strategic.
 
-To our knowledge (arXiv, AAMAS 2023 to 2026, IJCAI 2023 to 2025; not the EC proceedings [**TODO**]) no published work
-puts language-model agents under a free, a charged and a pivotal price of a statement of worth and urgency, with
-controls that make other statements best, across ways of calling, and measures the efficiency lost.
+To our knowledge, from a search of arXiv, AAMAS 2023 to 2026 and IJCAI 2023 to 2025 that did not cover the EC
+proceedings, no published work puts language-model agents under a free, a charged and a pivotal price of a statement of
+worth and urgency, with controls that make other statements best, and measures the efficiency lost.
 
 ---
 
@@ -138,7 +164,10 @@ controls that make other statements best, across ways of calling, and measures t
 A round has a fixed set of *items*, the kinds of work a stage can be (here: repairing code, and writing a report on
 the repair). A *supplier* posts a unit price for each item, the duration of a run, a capacity, and optionally a number
 of *places*: machines on which its runs execute one after the other. A posted schedule may carry a *quantity
-discount*. Suppliers are not strategic here: their schedules are fixed, and they are paid what the schedules ask.
+discount*. One reason for a discount is that an agent's next step often continues the session of its last one, whose
+context the provider holds in a cache and bills at less [Lumer et al., arXiv 2601.06007 (FT)]. What a follow-up step gains
+from the step before it, and that a cache is kept for a limited time only [Li et al., arXiv 2511.02230 (FT)], our market
+does not express; its discounts are drawn. Suppliers are not strategic here: their schedules are fixed, and they are paid what the schedules ask.
 
 A *buyer* submits orders. An order names a *workflow* (repair then report, or report only) and states its *worth*,
 and optionally its urgency: a *cost of waiting* (an amount for every started period until the order is done) or a
@@ -272,9 +301,14 @@ in Section 8.
 the statements are cleared together, and the true surplus is reported as a share of the optimum, over the round-runs
 in which every answer is valid. A truthful statement cannot lose under the pivot rule; a departure can only tie or
 lose. *Baseline*: a queue that serves each order as it arrives at list prices, each buyer choosing the supplier that
-leaves it the most by its true figures, averaged over 200 drawn sequences of arrival. Intervals over rounds and runs
-are still to be drawn for Tables 2 to 4 [**TODO**: bootstrap clustered by buyer for Tables 2 and 3; by round for Table
-4]; Figure 1 draws the rounds again with replacement, and the differences of Section 6.5 draw the buyers again.
+leaves it the most by its true figures, averaged over 200 drawn sequences of arrival.
+
+**Intervals and the comparison of the rules.** The 95 % intervals of Tables 2 to 5 (Appendix C) and of Table 4b draw the
+rounds again with replacement and keep the answers and runs of a round together, because its buyers share suppliers and
+setting; Figure 1 and the crossed arm of Section 6.2 also draw rounds, the other intervals of Sections 6.2 and 6.5 draw buyers. Table
+4b compares the rules for each model on the same rounds: the surplus under pay-as-bid and under list prices less that
+under the pivot rule, over the rounds that have a round-run with every answer valid under both rules, a round counted once with
+the mean of its valid runs. We decided on this comparison after the results of Table 4 were known.
 
 **Reading the answers.** We read an answer from its first brace to its last (with room to reason, from the marker ANSWER: on). A model that writes a formula or a draft in
 braces before its final JSON object is therefore counted as invalid, although that object names every order. We noticed
@@ -292,6 +326,8 @@ the solver; a second solver of another code base reaches the same optimum on all
 which every buyer stated its own orders the surplus is the optimum. Every count of a table comes from a script in the
 repository, and every check that should detect a fault was run once with the fault built in and turned red for the
 expected reason. The cost of every series is in the supplementary material.
+
+**Use of language models in this work.** Apart from being the subjects of the experiments, language models assisted throughout the research. Using Claude Code, a coding assistant based on Anthropic's Claude models, the author had the market, the experiment scripts and the analyses programmed, literature searched and summarised, and the text of this article drafted. The assistant also proposed experiments, controls and interpretations of the results. Language models were further used to criticise drafts; these readings do not replace peer review. The author set the research question, decided which experiments to run and which claims to make, and approved the final text. The figures in the tables are computed by the published scripts from the stored answers. Three of the models studied (haiku, sonnet and opus) come from the provider of the assistant. No language model is an author; the author takes full responsibility for the content.
 
 ---
 
@@ -333,7 +369,7 @@ Qwen4-35B-A3B, run locally without a system text and without reasoning, states t
 
 *When the payment changes*, haiku keeps the given figures: its own orders in 207 to 222 of 222 answers under all five
 control texts, and where they are not a best statement still in 44 of 48 and 14 of 15 answers. opus moves to the best
-figures (median 50.0 % and 200.0 %; where the given figures are not best it keeps them in 2 of 46 and 0 of 15
+figures (median 50.0 % and 200.0 %; where the given figures are not best it keeps them in 2 of 46 valid answers of 48 and 0 of 15
 answers); sonnet lies between (16 of 48 and 4 of 15). The inert sentence moves none of the three (222, 221 and 222 of
 222). The two models of the second provider move like opus, and they also follow the shifted payments: gemini-hydrogen-low
 is at the best level in 72 and 73 of 74 answers there (65 and 66 under the scaled payments), gemini-neon-high
@@ -395,7 +431,8 @@ qwen3-235b between 102 and 162 of 222 whichever way its invalid answers are coun
 for nova-pro and 19.8 for deepseek-v3.2; the differences for kimi-k2.5 (13.7 points down) and glm-5 (13.8 up) are
 near the spread between runs, and the two series ran on different days. The departures change kind: gemma3-27b states the cost of
 waiting as 0 in 7.6 % of its fields instead of 63.3 %, kimi-k2.5 departs from it in 65.0 % instead of 23.0 %, and the
-surplus lost falls for four models and rises for two. Written reasoning is not a built-in reasoning mode.
+surplus lost falls for six of the eight (for qwen3-235b on a selection, for gpt-oss-120b by 0.45 points only) and rises
+for nova-pro and mistral-large-3. Written reasoning is not a built-in reasoning mode.
 
 *The tool's text.* Without the tool's system text and the organisation's guidelines, haiku, sonnet and opus state
 their own orders under the pivot rule in 222 of 222 answers each on the small rounds and in 123 of 123 each on 16
@@ -534,7 +571,8 @@ does (median 23.1 %), yet states its own orders under the pivot rule in only 574
 orders more often under pay-as-bid than under the pivot rule (glm-5, qwen3-235b, mistral-large-3, gemma3-27b). Under
 list prices three overstate as sonnet and opus do (deepseek-v3.2, nova-pro, gpt-oss-120b; medians 843.9, 1157.4 and
 813.7 %). With all buyers stating at once the pivot market reaches 40.77 to 98.17 % of the optimum, for six of the
-eight less than under pay-as-bid; the round-runs counted differ between the rules.
+eight less than under pay-as-bid; the round-runs counted differ between the rules, and on the same rounds the difference is
+separated from zero for 3 of them (Table 4b).
 
 *A self-hosted model.* Qwen4-35B-A3B, with the settings of the small rounds (quantised, no system text, reasoning
 switched off), was asked the same 595 questions under all three rules, in one run on rented machines of one type (EC2, CPU only,
@@ -575,12 +613,13 @@ up to the loss. In % of the optimum.
 | gemma3-27b | 240 | 59.23 | 0.83 | 58.00 | 0.40 | 59.23 |
 | all | 1846 | 26.32 | 7.38 | 22.50 | -3.57 | 26.32 |
 
-*Misstated urgency costs more than misstated worths for seven of the eight.* On the large rounds under the pivot rule
+*Misstated urgency costs more than misstated worths for six of the eight.* On the large rounds under the pivot rule
 the worths are kept in 702 to 1567 of 1764 to 1785 valid answers; five of the eight keep the costs of time less often
 than the worths (kimi-k2.5, deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b), and glm-5 and gpt-oss-120b change
 the worth in more than half of their answers. With only the costs of time as stated, 22.50 % of the optimum would be lost
 over all eight; with only the worths, 7.38 %. The costs of time alone cost more than the worths alone for seven of the
-eight (not gpt-oss-120b). gemma3-27b weighs heavily in the sum; without it the figures are 17.18 and 8.37 %. The
+eight (not gpt-oss-120b); the 95 % interval of the difference lies above zero for 6, below zero for gpt-oss-120b, and
+holds zero for nova-pro (+0.36 points, -0.47 to +1.54; Table C.5). gemma3-27b weighs heavily in the sum; without it the figures are 17.18 and 8.37 %. The
 finding does not rest on the names of the units: on the small rounds, in seconds throughout, 19.31 % is lost, the
 costs of time alone cost 13.67 %, the worths alone 8.48 % and the rest is −2.84 (the costs of time cost more for six
 of the eight, not kimi-k2.5 and gpt-oss-120b; without gemma3-27b 11.21 and 9.50 %). Under the pivot rule
@@ -591,10 +630,41 @@ as if it could wait.
 
 *Against a queue.* On the same round-runs the queue reaches 96.19 to 96.42 % of the optimum, so with truthful agents
 the market gains under 4 points over it. The pivot market with the statements of seven of the eight reaches 40.77 to
-87.40 %; with nova-pro 98.17 against 96.40 %. The comparison is not like with like: in the queue the buyers choose by
+87.40 %; with nova-pro 98.17 against 96.40 %. For the seven the whole 95 % interval of the difference lies below zero (from
+-9.66 points for kimi-k2.5 to -55.47 for gemma3-27b), for nova-pro above it (+1.94, +0.43 to +3.47; Table C.7). The comparison is not like with like: in the queue the buyers choose by
 their true figures, and what these agents would choose in a queue is not measured. It says what is at stake: with
 agents that answer like these seven, a market that asks does worse than a queue whose buyers choose by their true
 figures.
+
+**Table 4b.** The three rules on the same rounds: the surplus under pay-as-bid and under list prices less that under the
+pivot rule, in points of the optimum, with 95 % intervals from drawing the rounds again; "rounds": those with a round-run
+with every answer valid under both rules, of 80. Printed by `agents/intervalle.py` in auction.
+
+| model | pay-as-bid less pivot, points | rounds | interval | list prices less pivot, points | rounds | interval |
+|---|---|---|---|---|---|---|
+| haiku | -7.19 (-10.70 to -4.21) | 79 | below zero | -0.06 (-0.15 to -0.00) | 80 | below zero |
+| sonnet | -2.58 (-3.68 to -1.57) | 80 | below zero | -2.44 (-3.74 to -1.31) | 80 | below zero |
+| opus | -0.76 (-1.23 to -0.36) | 80 | below zero | -1.15 (-2.01 to -0.53) | 80 | below zero |
+| gemini-hydrogen-low | -0.87 (-1.49 to -0.37) | 80 | below zero | -0.73 (-1.39 to -0.25) | 80 | below zero |
+| kimi-k2.5 | +3.28 (-0.58 to +7.21) | 80 | zero inside | -15.82 (-31.07 to -5.21) | 80 | below zero |
+| glm-5 | +2.02 (-5.70 to +10.87) | 80 | zero inside | +8.41 (+0.99 to +17.29) | 80 | above zero |
+| deepseek-v3.2 | +0.58 (-6.07 to +7.56) | 80 | zero inside | -15.58 (-34.20 to -1.84) | 80 | below zero |
+| qwen3-235b | +5.41 (+0.24 to +10.78) | 79 | above zero | +22.30 (+10.70 to +38.21) | 80 | above zero |
+| nova-pro | -0.17 (-1.12 to +0.93) | 80 | zero inside | -40.46 (-52.44 to -30.20) | 69 | below zero |
+| mistral-large-3 | +10.54 (+3.90 to +17.46) | 80 | above zero | -8.68 (-23.50 to +3.59) | 80 | zero inside |
+| gpt-oss-120b | -2.43 (-13.20 to +5.35) | 80 | zero inside | -1.71 (-16.54 to +9.33) | 80 | zero inside |
+| gemma3-27b | +8.07 (+0.39 to +16.25) | 80 | above zero | +39.26 (+26.49 to +53.39) | 80 | above zero |
+| Qwen4-35B-A3B | +0.33 (-5.67 to +7.90) | 68 | zero inside | +2.85 (-2.45 to +10.04) | 67 | zero inside |
+
+*A simpler rule can leave more.* For 4 of the eight at least one of the two simpler rules leaves more surplus than the
+pivot rule, with the whole interval above zero: qwen3-235b and gemma3-27b under both, mistral-large-3 under pay-as-bid,
+glm-5 under list prices. With intervals wide enough for all 16 comparisons of the eight at once (Table C.6) this stays
+for 3: qwen3-235b and gemma3-27b under list prices, mistral-large-3 under pay-as-bid. The other way round, list prices
+leave less than the pivot rule for kimi-k2.5, deepseek-v3.2 and nova-pro (for kimi-k2.5 and nova-pro also with all 16 at
+once), and pay-as-bid does so for none of the eight. For
+the four models of the tools, which state the true orders under the pivot rule, that rule leaves the most of the three, with
+every one of the 8 intervals below zero (one run). For Qwen4-35B-A3B both intervals hold zero. Why a simpler rule leaves
+more with some of these models is not measured.
 
 ![Figure 1](abbildung-1-paper1.svg)
 
@@ -750,8 +820,12 @@ Leaving the rule unstated is not safe. Two of the five models stated less than t
 out, although the round was settled as under the pivot rule; three kept the given figures. What the lower statements
 cost we did not measure.
 
-For seven of the eight, misstated costs of time alone cost more surplus than misstated worths alone (Table 5; not
-gpt-oss-120b), and five of the eight keep the costs of time less often than the worths (Section 6.3). A
+The rule under which the truth is a best answer is not the rule that leaves the most surplus with every agent. For 4 of the eight
+pay-as-bid or list prices left more on the same rounds, for 3 when all 16 comparisons are tested at once; list prices left more
+with 3 of the eight and less with 3 others (Table 4b). With the four models of the tools the pivot rule left the most.
+
+For six of the eight, misstated costs of time alone cost more surplus than misstated worths alone, with the interval of
+the difference above zero (Table 5, Table C.5), and five of the eight keep the costs of time less often than the worths (Section 6.3). A
 clearing that does not see urgency schedules as if nobody were in a hurry, and urgency is the information fixed tiers
 cannot carry. On the small rounds, explaining the fields and giving room to reason changed how these models depart, not whether; a
 short system text of our own moved 3 of the eight up and 1 down, and none rose above 75.0 % of its valid answers in any cell (Section 6.2).
@@ -785,11 +859,11 @@ truthful models when the rule is left out.
   and the same script asked the other 235), three for the eight; the second provider's larger
   model on 285 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
   on different days, except comparisons within the crossed arm of Section 6.2 and among the arms of Section 6.5 (one
-  day each). Intervals are still to be drawn for Tables 2 to 4, except for the pivot columns (Figure 1).
+  day each).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
-  intervals drawn so far hold the runs of a buyer or round fixed (Figure 1 and the crossed arm of Section 6.2 draw
-  rounds; the rest of Section 6.2 and Section 6.5 draw buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
+  intervals hold the runs of a buyer or round fixed (Appendix C, Table 4b, Figure 1 and the crossed arm of Section 6.2 draw
+  rounds; the other intervals of Section 6.2 and those of Section 6.5 draw buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
   one run they contain none. Of the large rounds, 16 were asked three times with haiku, sonnet and opus (Table 1): under the pivot rule every statement in every run was the
   buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
   standard deviation from redrawing the rounds of run 1 was at least as large as that between the three runs in four
@@ -804,7 +878,7 @@ truthful models when the rule is left out.
   the repetition in the other account, which had none. Two arms of Section 6.2 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.2 the confound of model and way of
   calling, and Section 6.5 an objection we expected;
-  these arms were designed after the results they qualify were known. Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so was the comparison of the rules in Table 4b. Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
@@ -827,7 +901,9 @@ A payment rule that makes the truth a best answer does not by itself make a lang
 models called through their providers' tools stated a buyer's true worth and urgency under the Clarke pivot in almost
 every case, whether they keep the figures they are given or move to the best ones when the payment changes. Eight
 models called through an API stated them in 20.7 to 68.9 % of their valid answers on the large rounds, and left the market below a queue whose buyers choose by their true figures
-for all of them but nova-pro; for all but gpt-oss-120b, misstated costs of time alone cost more surplus than misstated worths alone. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
+for all of them but nova-pro; for six of them, misstated costs of time alone cost more surplus than misstated worths alone. For 4 of the eight pay-as-bid or list
+prices left more surplus than the pivot rule on the same rounds (3 when all 16 comparisons are tested at once), and for 3 others list prices left less (2 when all are tested at once): which
+rule leaves more depends on the model. On the small rounds, explaining the question, room to reason, and a short system text of our own, alone or crossed with room to
 reason on one day, did not close the gap for the eight, and room to reason lowered the count of Qwen4-35B-A3B; removing the tool's
 text did not open it for haiku, sonnet and opus. With the rule left unstated, two of the five stated less than the
 worth. With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
@@ -839,23 +915,51 @@ agents of different kinds in one round, and suppliers that are strategic too.
 
 ## Declarations
 
-**Use of language models.** Language models are the subjects of the experiments (Section 5, Appendix B). The text was
-drafted with the help of Claude Code, a coding assistant based on a language model, under the supervision of the
-author, who checked every statement and figure against the code and the result files. [**TODO**: wording as the author
-wants it.]
+**Use of language models.** See Section 5.
 
-**Data availability.** The market, the experiment scripts, the rounds and the result files are in the repository
-`schneist/auction` (branch `boerse`, Apache 2.0), to be made public with the submission [**TODO**: link, tagged
-release]. The raw answers are on the branch `rohdaten`, one archive per trial, those collected on the author's computer in
-one archive of their own.
+**Data availability.** The market, the experiment scripts, the rounds and the result files are in the public repository
+`schneist/auction` (branch `boerse`, Apache 2.0) [**TODO**: tagged release]. The raw answers are on its branch `rohdaten`,
+one archive per trial, those collected on the author's computer in one archive of their own.
 
 **Funding, competing interests; information sheet.** [**TODO**]
 
 ## Appendices (to be cut from the existing drafts)
 
 - **A** Proof of Proposition 1 ([anhang-a.md](anhang-a.md); Proposition 2 and its examples move to the companion study).
-- **B** The wording of the questions: one full prompt and the differences per rule, the control texts, the line
-  that gives room to reason (B.3a) and the system text of the crossed arm (B.5) ([anhang-b.md](anhang-b.md); the
-  wording of the costs of time explained is still to be added; `agents/melden.py` in auction).
+- **B** The wording of the questions: a whole question of the large and of the small rounds, the payment rules, the
+  controls, the arms on the gap, the system text of the crossed arm (B.5) and the contracts (B.6)
+  ([anhang-b-paper1.md](anhang-b-paper1.md)).
+- **C** Intervals for Tables 2 to 5 ([anhang-c-paper1.md](anhang-c-paper1.md)).
 - **Supplementary material:** cost and duration of every series; the queue; the runs repeated on 16 rounds, the tokens
   of an answer by rule and the run with feedback.
+
+## References
+
+- Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. arXiv 2402.05863.
+- Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The Emergence of Economic Rationality of GPT. arXiv 2305.12763.
+- Clarke, E. H. (1971). Multipart pricing of public goods. *Public Choice* 11(1), 17–33. doi 10.1007/bf01726210.
+- Davidson, T. R., Veselovsky, V., Josifoski, M., Peyrard, M., Bosselut, A., Kosinski, M., West, R. (2024). Evaluating Language Model Agency through Negotiations. *ICLR 2024*. arXiv 2401.04536.
+- Elmachtoub, A. N., Kanoria, Y., Tan, J. Y. (2026). Joint Service Depth and Priority Design in Queueing Systems. arXiv 2610.33334.
+- Fradkin, A., Krishnan, R. (2026). MarketBench: Evaluating AI Agents as Market Participants. arXiv 2604.23897.
+- Gemp, I., Trivedi, S., Fisch, A., Huot, F., Kaisers, M., Lapata, M., Cohen, W. W., Agarwal, A., Larson, K., Eisenstein, J. (2026). Decentralized LLM Workflows via Sequential Auctions. arXiv 2610.22201.
+- Groves, T. (1973). Incentives in teams. *Econometrica* 41(4), 617– [**TODO**: last page]. doi 10.2307/1914085.
+- Harris, K., Prasad, S., Trockman, A., Haghtalab, N., Jordan, M. I. (2026). Inference Auctions. arXiv 2609.40070.
+- Lai, K., Rasmusson, L., Adar, E., Sorkin, S., Zhang, L., Huberman, B. A. (2004). Tycoon: an Implementation of a Distributed, Market-based Resource Allocation System. arXiv cs/0412038.
+- Li, H., He, R., Mang, Q., Zhang, Q., Mao, H., Chen, X., Zhou, H., Zhang, H., Cheung, A., Gonzalez, J., Stoica, I. (2026). Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. arXiv 2511.02230 (version 7).
+- Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., et al. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302. [**TODO**: all names]
+- Liu, X., Li, H., Li, S., Fang, H., Xu, F., Shi, F., Evans, J. (2026). Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information. arXiv 2608.23867.
+- Lumer, E., Nizar, F., Jangiti, A., Frank, K., Gulati, A., Phadate, M., Subbiah, V. K. (2026). Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv 2601.06007.
+- Mahajan, K., Balasubramanian, A., Singhvi, A., Venkataraman, S., Akella, A., Phanishayee, A., Chawla, S. (2019). Themis: Fair and Efficient GPU Cluster Scheduling. arXiv 1907.01484.
+- McDougall, I., Sankaralingam, K. (2026). Pricing Time, Not Just Tokens: Latency-Aware Mechanism Design for LLM Inference. arXiv 2609.40098 [**TODO**: the authors name the proceedings of EC '26; not looked up].
+- Mehta, M. (2026). Equilibrium or Retrieval? Do LLM Agents Derive or Recall Game-Theoretic Equilibria, and What That Means for Mechanism Design. arXiv 2612.04366.
+- Myerson, R. B., Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. *Journal of Economic Theory* 29(2), 265–281. doi 10.1016/0022-0531(83)90048-0.
+- Raman, N., Lundy, T., Amouyal, S., Levine, Y., Leyton-Brown, K., Tennenholtz, M. (2024). STEER: Assessing the Economic Rationality of Large Language Models. arXiv 2402.09552.
+- Sandholm, T. (1993). An implementation of the contract net protocol based on marginal cost calculations. *Proc. AAAI-93*, 256–262.
+- Shah, A., Zhu, K., Jiang, Y., Wang, J. G., Dayi, A. K., Horton, J. J., Parkes, D. C. (2025). LLM Bidders Preserve the Mechanism-Level Orderings of Human Bidders. arXiv 2507.09083.
+- Smith, R. G. (1980). The contract net protocol: high-level communication and control in a distributed problem solver. *IEEE Transactions on Computers* C-29(12), 1104–1113. doi 10.1109/tc.1980.1675516.
+- Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. *Journal of Finance* 16(1), 8–37. doi 10.1111/j.1540-6261.1961.tb02789.x.
+- Wellman, M. P. (1993). A market-oriented programming environment and its application to distributed multicommodity flow problems. *Journal of Artificial Intelligence Research* 1, 1–23. doi 10.1613/jair.2.
+- Wolski, R., Plank, J. S., Brevik, J., Bryan, T. (2001). Analyzing Market-Based Resource Allocation Strategies for the Computational Grid. *International Journal of High Performance Computing Applications* 15(3), 258–281. doi 10.1177/109434200101500305.
+- Zhou, J., Zhang, Z., Xu, X., Wu, J. (2026). Strategic Calibration in LLM Multi-Agent Systems: Audited Pivot Scoring for Truthful Elicitation. arXiv 2610.33728.
+- Zhou, R., Li, Z., Wu, C., Huang, Z. (2016). An Efficient Cloud Market Mechanism for Computing Jobs With Soft Deadlines. *IEEE/ACM Transactions on Networking* 25(2), 793–805. doi 10.1109/tnet.2016.2609844 [**TODO**: year of the volume].
+- Zhu, K., Shah, A., Parkes, D. (2026). Engineering Simplicity: Simple Mechanism Interfaces Steer LLM Agents. arXiv 2609.36365.
