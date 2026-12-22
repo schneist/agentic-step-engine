@@ -20,6 +20,7 @@ Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne
 3. Entscheiden, ob die früheren Entwürfe öffentlich bleiben (Nutzer 22.12.: agentic-step-engine bleibt öffentlich, „schauen wir nochmal wenn Artikel fertig“). Danach den Satz dazu in Antwort 4 angleichen.
 4. Eigene Prüfung von Zahlen und Quellen durch den Autor, wenn der Artikel fertig ist (Nutzer, 22.12.). Erst danach den Satz dazu in Abschnitt 5 des Entwurfs einsetzen.
 5. Den Nutzer an die Volltexte erinnern (Nutzer, 22.12.: „erinnern später“): Kagel et al. 1987, Li 2017, Scheffel et al. 2012, Bichler et al. 2013. Danach die Sätze in Abschnitt 2 und hier unter Frage 3 daran prüfen und die Marken ABS ersetzen.
+6. Für McDougall und Sankaralingam (EC '26) Seiten und DOI des Tagungsbands nachsehen: Am 22.12. nannten weder OpenAlex noch die Websuche sie. Dort auch die Liste der angenommenen Arbeiten der EC 2026 ganz durchsehen; bis dahin bleibt „(not EC 2026)“ in Abschnitt 2 ([literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 22.12.).
 
 ---
 
@@ -41,7 +42,7 @@ Multi-agent systems allocate tasks and resources by mechanisms whose guarantees 
 
 *In journals:*
 
-- *Kagel, Harstad and Levin (1987), Information impact and allocation rules in auctions with affiliated private values: a laboratory study, Econometrica 55(6), from p. 1275.* In the laboratory the dominant strategy described second-price auctions much less well than English auctions: prices persistently exceeded the predicted ones. We ask the corresponding question of language-model agents, in a market with urgency and scheduling, and add controls for why a statement is true.
+- *Kagel, Harstad and Levin (1987), Information impact and allocation rules in auctions with affiliated private values: a laboratory study, Econometrica 55(6), 1275–1304.* In the laboratory the dominant strategy described second-price auctions much less well than English auctions: prices persistently exceeded the predicted ones. We ask the corresponding question of language-model agents, in a market with urgency and scheduling, and add controls for why a statement is true.
 - *Chen, Liu, Shan and Zhong (2023), The emergence of economic rationality of GPT, PNAS 120(51), e2316205120.* GPT's budget choices are largely consistent with utility maximisation, but less so when the choice is framed differently. We ask the next question for mechanism design: whether a model states given figures truly when the payment makes that a best answer.
 - *Scheffel, Ziegler and Bichler (2012), On the impact of package selection in combinatorial auctions, Experimental Economics 15(4), 667–692.* In the laboratory the main source of inefficiency was which packages people chose to bid on, not their strategies or the auction rules. We measure how much surplus the market loses when language models misstate figures, among them urgency.
 - *Li (2017), Obviously strategy-proof mechanisms, American Economic Review 107(11), 3257–3287.* It characterises the mechanisms whose dominant strategy a cognitively limited agent can recognise. We measure how often language models give the dominant answer under a rule that is stated in words, and what the market loses when they do not.
