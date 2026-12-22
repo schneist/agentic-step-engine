@@ -121,12 +121,13 @@ the answer from models that recall it; our scaled and shifted payments follow th
 object of comparison: a statement of worth and urgency in a market with several stages, controls for what a true
 statement rests on, and the efficiency lost.
 
-**People under such rules.** People do not always give the best answer either. In laboratory second-price auctions, prices
-persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. In combinatorial auctions, Scheffel, Ziegler
-and Bichler [2012 (ABS)] name the bidders' preselection of packages, rather than their strategies or the auction rules, as the
-main source of inefficiency; Bichler, Shabalin and Wolf [2013 (ABS)] find a format that promised strong incentives for truthful
-bidding less efficient than an older one in one of two value models. Li [2017 (ABS)] places part of the difficulty in the
-mechanism: only some dominant strategies can be recognised as such by a cognitively limited agent. We did not ask people, and our
+**People in auctions.** People do not always give the best answer either. In laboratory second-price auctions, prices
+persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. In experiments on formats of spectrum auctions,
+Scheffel, Ziegler and Bichler [2012 (ABS)] name the bidders' preselection of packages, rather than their strategies or the auction rules, as the
+main source of inefficiency in all formats tested; Bichler, Shabalin and Wolf [2013 (ABS)] find a format that promised strong incentives for truthful
+bidding less efficient than an older one in one of two value models. Li
+[2017 (ABS)] characterises the strategies that a cognitively limited agent can recognise as dominant; not every dominant
+strategy is one of them. We did not ask people, and our
 market differs from these, so we compare no figures with theirs.
 
 **Language models as economic agents.** STEER [Raman et al., arXiv 2402.09552 (FT)] scores 14 models on elements of
@@ -178,9 +179,9 @@ worth and urgency, with controls that make other statements best, and measures t
 A round has a fixed set of *items*, the kinds of work a stage can be (here: repairing code, and writing a report on
 the repair). A *supplier* posts a unit price for each item, the duration of a run, a capacity, and optionally a number
 of *places*: machines on which its runs execute one after the other. A posted schedule may carry a *quantity
-discount*. The form of the schedules, unit prices with discounts under stated conditions, follows earlier work on compact bidding
-languages for markets with economies of scale and scope [Bichler, Schneider, Güler and Sayal 2011 (META)], of which the author of
-this article is a co-author. One reason for a discount is that an agent's next step often continues the session of its last one, whose
+discount*. The schedules are written in an earlier
+bidding language of the author and others for markets with economies of scale and scope: unit prices, with discounts that apply
+when stated conditions hold [Schneider 2011 (FT); Bichler, Schneider, Güler and Sayal 2011 (META)]. Durations and places are added here. One reason for a discount is that an agent's next step often continues the session of its last one, whose
 context the provider holds in a cache and bills at less [Lumer et al., arXiv 2601.06007 (FT)]. What a follow-up step gains
 from the step before it, and that a cache is kept for a limited time only [Li et al., arXiv 2511.02230 (FT)], our market
 does not express; its discounts are drawn. Suppliers are not strategic here: their schedules are fixed, and they are paid what the schedules ask.
@@ -974,6 +975,7 @@ one archive per trial, those collected on the author's computer in one archive o
 - Raman, N., Lundy, T., Amouyal, S., Levine, Y., Leyton-Brown, K., Tennenholtz, M. (2024). STEER: Assessing the Economic Rationality of Large Language Models. arXiv 2402.09552.
 - Sandholm, T. (1993). An implementation of the contract net protocol based on marginal cost calculations. *Proc. AAAI-93*, 256–262.
 - Scheffel, T., Ziegler, G., Bichler, M. (2012). On the impact of package selection in combinatorial auctions: an experimental study in the context of spectrum auction design. *Experimental Economics* 15(4), 667–692. doi 10.1007/s10683-012-9321-0.
+- Schneider, S. (2011). *Compact Bidding Languages and Supplier Selection for Markets with Economies of Scale and Scope*. Doctoral thesis, Technische Universität München. mediatum.ub.tum.de/1070477 (Section 3.1.2).
 - Shah, A., Zhu, K., Jiang, Y., Wang, J. G., Dayi, A. K., Horton, J. J., Parkes, D. C. (2025). LLM Bidders Preserve the Mechanism-Level Orderings of Human Bidders. arXiv 2507.09083.
 - Smith, R. G. (1980). The contract net protocol: high-level communication and control in a distributed problem solver. *IEEE Transactions on Computers* C-29(12), 1104–1113. doi 10.1109/tc.1980.1675516.
 - Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. *Journal of Finance* 16(1), 8–37. doi 10.1111/j.1540-6261.1961.tb02789.x.
