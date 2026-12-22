@@ -28,3 +28,19 @@ for a in ["alt", "neu"]:
     z = [r for r in rows if r["arm"] == a]
     if z: print(f"Arm {a}: Fills {sum(r.get('fills', 0) for r in z)}, Sekunden im Mittel {st.mean(r['sekunden'] for r in z):.0f}, Exit ungleich 0 {[r['lauf'] for r in z if r['exit']]}, ohne Schwerttrunk {[r['lauf'] for r in z if not r['genannt']]}")
 print(f"Serie {len(rows)} Läufe, {sum(r['usd'] for r in rows):.2f} USD nach Tarif aus Tokens")
+# Kosten nach Lauf 1 und spaeter (L#102) und exakter Test nach Fisher, zweiseitig, zu "genannt"
+from math import comb
+for a in ["alt", "neu"]:
+    e = [r["usd"] for r in rows if r["arm"] == a and r["lauf"].endswith("-1")]; s = [r["usd"] for r in rows if r["arm"] == a and not r["lauf"].endswith("-1")]
+    if e and s: print(f"Arm {a}: Lauf 1 ({len(e)}) {st.mean(e):.3f} USD, spätere ({len(s)}) {st.mean(s):.3f} USD")
+def fisher(a, n, b, m):
+    k = a + b; p = lambda x: comb(n, x) * comb(m, k - x) / comb(n + m, k)
+    return sum(p(x) for x in range(max(0, k - m), min(n, k) + 1) if p(x) <= p(a) * (1 + 1e-9))
+assert abs(fisher(3, 4, 1, 4) - 34 / 70) < 1e-12  # Probe von Hand (Fishers Tee-Beispiel, L#27)
+z = {a: [r["genannt"] for r in rows if r["arm"] == a] for a in ["alt", "neu"]}
+if all(z.values()): print(f"Schwerttrunk genannt neu {sum(z['neu'])}/{len(z['neu'])}, alt {sum(z['alt'])}/{len(z['alt'])}, Fisher zweiseitig p = {fisher(sum(z['neu']), len(z['neu']), sum(z['alt']), len(z['alt'])):.5f}")
+u = {a: [r['usd'] for r in rows if r['arm'] == a] for a in ["alt", "neu"]}
+if all(u.values()): print(f"Kosten neu/alt über alle Läufe {st.mean(u['neu']) / st.mean(u['alt']):.3f}")
+for name, vs in [("sauber (R, W)", "RW"), ("Fehler (N, X)", "NX")]:
+    y = [r["genannt"] for r in rows if r["arm"] == "neu" and r["variante"] in vs]
+    if y: print(f"Arm neu, Kette {name}: Schwerttrunk genannt {sum(y)}/{len(y)}")
