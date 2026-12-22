@@ -900,3 +900,8 @@ Harrysole hat bis zum Ende des Wochenlimits weitergefragt (auction `873a6f4`); d
 Ersetzt in Einleitung, Tabellen 1 und 2, Bildunterschrift 1, Abschnitten 6.1, 6.4, 7, 8, 9, Tabelle C.1 und im Informationsblatt: Pivot-Regel 56 von 56 (vorher 41 von 41), ohne beschriebene
 Zahlung 10 von 55 (9 von 41), Median 53.9 % (58.2 %), beste Stufe 54 und 55 von 55 (41 von 41 zweimal) und 55 von 55 zweimal (40 von 40 zweimal). Die Aussagen bleiben;
 Abbildung 1 neu gezeichnet, gleich. Nur Zahlen geändert, nicht neu vom Leser gelesen.
+
+### Zahlen in Sätzen gegen die Daten (22. Dezember, L#111)
+
+`agents/saetze_artikel.py` (auction) rechnet 38 Wendungen des Entwurfs und 4 des Informationsblatts aus den Daten: alle standen richtig da. Ein Satz in 6.4 war mehrdeutig:
+„called in these same ways … in every answer“ gilt nicht für haiku mit dem Text des Werkzeugs (220 von 222). Jetzt „called in the ways just counted“; gezählt vom selben Skript (K-fb5b0d). Nicht neu gelesen.
