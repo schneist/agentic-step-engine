@@ -31,6 +31,9 @@ start)
   da=$($P --region "$R" ec2 describe-instances --filters Name=tag:Lauf,Values="$NAME" Name=instance-state-name,Values=pending,running,stopping,stopped \
        --query 'length(Reservations[].Instances[])' --output text) || exit 1
   [ "$da" = 0 ] || { echo "Maschine für $NAME läuft schon ($da): nichts gestartet" >&2; exit 1; }
+  # L#97: Prüfung des Kontingents und Start unter einer Sperre je Region; sie hält, bis die neue Maschine in
+  # describe-instances erscheint, damit ein zweiter Start sie mitzählt
+  exec 9> "${EC2_SPERRE_DIR:-$HOME}/.ase-ec2-$R.lock"; flock 9
   kont=$($P --region "$R" service-quotas get-service-quota --service-code ec2 --quota-code $q --query Quota.Value --output text) || exit 1
   bel=$($P --region "$R" ec2 describe-instances --filters Name=instance-state-name,Values=pending,running \
         --query 'Reservations[].Instances[?InstanceLifecycle==`spot`].[InstanceType]' --output text) || exit 1
@@ -62,6 +65,9 @@ PY
                             "ResourceType=volume,Tags=[{Key=Projekt,Value=auction},{Key=Lauf,Value=$NAME}]" \
        --query 'Instances[0].InstanceId' --output text 2>&1); rc=$?; rm -f "$ud"
   [ $rc = 0 ] || { echo "Start abgelehnt: $(echo "$id" | maske | tail -1)" >&2; exit 1; }
+  for _ in $(seq 30); do
+    [ "$($P --region "$R" ec2 describe-instances --instance-ids "$id" --query 'length(Reservations[].Instances[])' --output text 2> /dev/null)" = 1 ] && break
+    sleep 2; done
   echo "gestartet $id $TYP $Z, Höchstzeit $MIN min, $(date -u +%FT%TZ), Kosten: $ASE_KOSTEN";;
 stand)
   [ $# -eq 2 ] || { echo "usage: $0 stand NAME REGION" >&2; exit 2; }

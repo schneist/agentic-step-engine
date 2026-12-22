@@ -15,11 +15,13 @@ a="$*"
 case "$a" in
   *"sts get-caller-identity"*) echo 111122223333;;
   *"describe-instances"*"tag:Lauf"*) echo "${DA:-0}";;
-  *"describe-instances"*) echo "${BELEGT:-c7a.4xlarge}";;
+  *"describe-instances"*"--instance-ids"*) echo 1;;
+  *"describe-instances"*) echo "${BELEGT:-c7a.4xlarge} $(cat "$T/laufend" 2> /dev/null)";;
   *"get-service-quota"*) echo "${KONT:-96.0}";;
   *"ssm get-parameter"*) echo ami-123;;
   *"describe-security-groups"*) echo sg-1;;
-  *"run-instances"*) for x in "$@"; do case "$x" in file://*) cp "${x#file://}" "$T/userdata.sh";; esac; done; echo i-0abc;;
+  *"run-instances"*) for x in "$@"; do case "$x" in file://*) cp "${x#file://}" "$T/userdata.sh";; esac; done
+     sleep "${STARTDAUER:-0}"; [ -n "${MERKEN:-}" ] && printf '%s ' m7a.4xlarge >> "$T/laufend"; echo i-0abc;;
   *"s3 cp"*) src= dst=; for x in "$@"; do case "$x" in s3://*|/*) if [ -z "$src" ]; then src=$x; else dst=$x; fi;; esac; done
      src=${src/s3:\/\//$T/s3/}; dst=${dst/s3:\/\//$T/s3/}
      if [[ $a == *--recursive* ]]; then mkdir -p "$dst" && cp -r "$src/." "$dst"; else mkdir -p "$(dirname "$dst")" && cp "$src" "$dst"; fi;;
@@ -53,4 +55,8 @@ pruef "Kontingent: 96 − 64 belegt − 16 Reserve = 16 frei, m7a passt" '[ $? =
 BELEGT="c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge" ASE_KOSTEN=test bash "$L" start lauf4 eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > /dev/null 2>&1
 pruef "Kontingent: 0 frei, abgelehnt" '[ $? = 1 ]'
 ASE_KOSTEN=test bash "$L" start lauf5 eu-north-1 eu-north-1c p5.48xlarge 600 "$t/e.tgz" > /dev/null 2>&1; pruef "fremder Typ: abgelehnt (Exit 2)" '[ $? = 2 ]'
+# L#97: zwei Starts zugleich, Platz nur für einen (96 − 64 − 16 = 16): mit der Sperre startet genau einer
+rm -f "$t/laufend"; export EC2_SPERRE_DIR=$t
+for n in p1 p2; do ( MERKEN=1 STARTDAUER=1 BELEGT="c7a.4xlarge c7a.4xlarge c7a.4xlarge c7a.4xlarge" ASE_KOSTEN=test bash "$L" start $n eu-north-1 eu-north-1c m7a.4xlarge 600 "$t/e.tgz" > "$t/par-$n.txt" 2>&1 ) & done; wait
+pruef "zwei Starts zugleich: genau einer gestartet" '[ "$(cat "$t"/par-p?.txt | grep -c '^gestartet')" = 1 ]'
 exit $fehler

@@ -134,8 +134,8 @@
 <line x1="659.8" y1="188.0" x2="659.8" y2="161.0" stroke="#f47230" stroke-width="1.5" opacity="0.7"/>
 <line x1="666.5" y1="269.6" x2="693.0" y2="269.6" stroke="#f47230" stroke-width="1.5" opacity="0.7"/>
 <line x1="679.9" y1="344.5" x2="679.9" y2="208.8" stroke="#f47230" stroke-width="1.5" opacity="0.7"/>
-<line x1="833.8" y1="78.0" x2="854.0" y2="78.0" stroke="#00b894" stroke-width="1.5" opacity="0.7"/>
-<line x1="843.5" y1="87.7" x2="843.5" y2="69.0" stroke="#00b894" stroke-width="1.5" opacity="0.7"/>
+<line x1="840.0" y1="82.6" x2="862.3" y2="82.6" stroke="#00b894" stroke-width="1.5" opacity="0.7"/>
+<line x1="851.1" y1="105.3" x2="851.1" y2="66.8" stroke="#00b894" stroke-width="1.5" opacity="0.7"/>
 <circle cx="439.2" cy="57.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="442.5" cy="57.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="442.5" cy="57.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
@@ -167,12 +167,12 @@
 <circle cx="617.3" cy="148.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <circle cx="659.8" cy="174.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <circle cx="679.9" cy="269.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="843.5" cy="78.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="851.1" cy="82.6" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <text x="433.5" y="61.2" text-anchor="end" fill="#191919">10 arms of the providers' tools</text>
 <text x="903.5" y="61.2" text-anchor="end" fill="#191919">4 arms of the providers' tools</text>
 <text x="262.6" y="77.4" text-anchor="start" fill="#191919">nova-pro</text>
 <text x="732.8" y="57.7" text-anchor="end" fill="#191919">nova-pro</text>
-<text x="849.5" y="108.0" text-anchor="start" fill="#191919">Qwen4-35B-A3B</text>
+<text x="857.1" y="112.6" text-anchor="start" fill="#191919">Qwen4-35B-A3B</text>
 <text x="398.7" y="150.1" text-anchor="middle" fill="#191919">Qwen4-35B-A3B</text>
 <text x="804.6" y="96.4" text-anchor="start" fill="#191919">kimi-k2.5</text>
 <text x="307.4" y="97.6" text-anchor="start" fill="#191919">deepseek-v3.2</text>
