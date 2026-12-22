@@ -940,6 +940,11 @@ lessons:
   - { id: "L#102", type: lesson, status: recorded, source: "findings.md#L#102", verified: 2026-12-22, title: "Kostenverhältnis zweier Arme vom Cache verzerrt; vorlage-probe verlangt Lauf 1 oder Cache", files: [tools/vorlage-probe.py, tools/kosten-erster-lauf.py, tools/kosten-erster-lauf-test.sh, CLAUDE.md] }
   - { id: "L#103", type: lesson, status: recorded, source: "findings.md#L#103", verified: 2026-12-22, title: "limit-fenster doppelt und ohne Stream; eine Regel für alle Formen, jedes Ergebnis einmal", files: [tools/limit-fenster.py, tools/limit-fenster-test.sh, CLAUDE.md] }
   - { id: "L#104", type: lesson, status: recorded, source: "findings.md#L#104", verified: 2026-12-22, title: "Nachricht an ducktest abgewiesen, Leitstand ohne Werkzeug; kein zweiter Versuch, Zeile an den Nutzer", files: [CLAUDE.md] }
+  - { id: "L#105", type: lesson, status: recorded, source: "findings.md#L#105", verified: 2026-12-22, title: "Flow mit Agentenschritt vor der bezahlten Probe einmal ohne Modell laufen lassen; Folge für alle Flows vorgeschlagen" }
+  - { id: "L#106", type: lesson, status: recorded, source: "findings.md#L#106", verified: 2026-12-22, title: "Richtige Antwort verloren, weil Done fehlte; Abnahme nach jeder Runde als O# vorgeschlagen" }
+  - { id: "L#107", type: lesson, status: recorded, source: "findings.md#L#107", verified: 2026-12-22, title: "„Nicht erreichbar“ ohne Blick auf den Aufwand; Regel vorgeschlagen" }
+  - { id: "L#108", type: lesson, status: recorded, source: "findings.md#L#108", verified: 2026-12-22, title: "Gegenprobe aus falschem Grund rot (wieder L#25); gegenprobe.sh --grund vorgeschlagen" }
+  - { id: "L#109", type: lesson, status: recorded, source: "findings.md#L#109", verified: 2026-12-22, title: "auction-commit: Tests in drei Gruppen zugleich vorgeschlagen (62 s gemessen)" }
 evals:
   - id: eval.1
     type: eval
