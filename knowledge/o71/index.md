@@ -31,6 +31,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Entwurf: Börse mit zwei bietenden Seiten](boerse-entwurf.md)
 - [Gutachten zu Paper 1 (Fable-Agent, 22.12.)](gutachten-fable-2026-12-22.md): Bericht wörtlich, Nachprüfung, Rahmen des Nutzers, Plan bis Jahresende
 - [Zuarbeit zu Paper 1: Abschnitt 2 und Literaturliste](abschnitt2-paper1.md) (22.12.; Vergleiche mit Zhou et al. und Gemp et al., Verbundvorteil und Cache; vom Leser nicht gelesen)
+- [anhang-b-paper1.md](anhang-b-paper1.md): Anhang B zu Paper 1, Vorschlag: Wortlaut aller Fragen des Entwurfs mit Kontrollen, Zeitkosten und Verträgen, erzeugt von `anhang-b-paper1.py`, 3487 Fragen mit den gesendeten verglichen
 - [Grenzen und offene Punkte](grenzen.md)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
