@@ -220,9 +220,12 @@ Bibliografische Daten von arXiv, Crossref oder OpenAlex, oder aus [literatur-jaa
 
 - **Hauptaussage angenommen:** „Eine Regel, die Wahrheit belohnt, macht Agenten nicht von selbst ehrlich. Bei 4 von 8 Modellen brachte eine einfachere Regel mehr, welche, hängt vom Modell ab.“ Im Text steht dabei, dass 3 der 8 bleiben, wenn alle 16 Vergleiche zugleich geprüft werden (auction 98414d9, `agents/intervalle.py`, Aussagen 1 und 2). Titel, Hauptaussage und Zusammenfassung gehen trotzdem zuerst an den unabhängigen Leser.
 - **Repositories:** ase und auction sind gewollt öffentlich. Der Punkt „auction öffentlich machen“ ist damit erledigt.
-- **Offen beim Nutzer:** Finanzierung und Interessenkonflikte, Wortlaut zur KI-Nutzung.
+- **KI-Nutzung:** Wortlaut angenommen (Abschnitt unten).
+- **Offen beim Nutzer:** Finanzierung und Interessenkonflikte; ob der Zusatz zur eigenen Prüfung zutrifft.
 
-## Erklärung zur KI-Nutzung, Vorschlag (22. Dezember)
+## Erklärung zur KI-Nutzung (22. Dezember, Wortlaut vom Nutzer angenommen)
+
+Angenommen ist der erste Text. Der Zusatz zur eigenen Prüfung ist nicht bestätigt und bleibt draußen, bis der Nutzer ihn ausdrücklich bestätigt; der Satz im Entwurf, der Autor habe jede Aussage und Zahl geprüft, entfällt mit dem neuen Text.
 
 Springer verlangt die Offenlegung im Methodenteil ([S1]) und untersagt, Hypothesen, Auswertungen oder Schlüsse eines Modells als menschlich auszugeben ([S4]); Belege in [literatur-jaamas-3-bericht.md](literatur-jaamas-3-bericht.md), Abschnitt f. Der Text gehört daher in Abschnitt 5, am Ende nur ein Verweis. Der Satz im Entwurf nennt nur das Schreiben; Code, Auswertung und Literatursuche fehlen dort.
 
