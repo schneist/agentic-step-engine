@@ -23,6 +23,13 @@ Frage des Nutzers: Arbeiten seines Doktorvaters Martin Bichler (TU München) mit
 
 Eigene Vorarbeit, die der Entwurf nicht nennt: Bichler, Schneider, Güler, Sayal (2011), Compact bidding languages and supplier selection for markets with economies of scale and scope, *European Journal of Operational Research* 214(1), 67–77, doi 10.1016/j.ejor.2011.03.048. Das README von auction nennt die Dissertation als Grundlage der Gebotssprache. Im Artikel zu nennen (Abschnitt 3) und im Informationsblatt bei Frage 4 abzugrenzen; keine Teile des Artikels sind dort veröffentlicht (Nutzer 22.12.: „noch nichts veröffentlicht“).
 
+**Freigabe:** Nutzer am 22.12.: „Ja, gib beides an die auction-Sitzung“, gemeint sind der Absatz für Abschnitt 2 und das Zitat der Arbeit von 2011. Der Satz für Abschnitt 7 und die Folgearbeit sind nicht freigegeben. Neue Sätze gehen vor dem Einbau an den unabhängigen Leser.
+
+Vorschlag für Abschnitt 3, nach „A posted schedule may carry a *quantity discount*.“ (die auction-Sitzung prüft am Programm, ob „follows“ zutrifft):
+
+> The form of these schedules follows earlier work on compact bidding languages for markets with economies of scale and scope
+> [Bichler, Schneider, Güler and Sayal 2011 (META)], of which the author of this article is a co-author.
+
 ## Was Paper 1 damit sagen darf
 
 Kein Vergleich von Zahlen: Wir haben keine Menschen gefragt, und die Aufgaben unterscheiden sich in Regel, Runden, Gütern und Bezahlung. Vorschlag für Abschnitt 2, vor dem Einbau an den Leser:
