@@ -16,8 +16,43 @@ Zu [entwurf-paper1.md](entwurf-paper1.md). S1 bis S3 standen bis 22.12. in Absch
 
 ### S1 The arms and probes on one part (to Section 6.2)
 
-*The wording of urgency.* With the costs of time explained, gemma3-27b's departures from the cost of being late fall by 59.3
-points; for the six models other than gemma3-27b and nova-pro the departures from both fields of time move by at most 15.4 points.
+*The wording of urgency.* The criterion written before the calls, for the wording as the cause of the departures: with the
+costs of time explained, the cost of being late is stated as 0 in under 10 % of its fields, and the departures from both
+fields of time fall by more than 10 points. nova-pro meets it (its departures fall by 15.8 and 21.8 points; its share of
+zeros was under 10 % before). gemma3-27b's departures from the cost of being late fall by 59.3 points, but it still states
+that cost as 0 in 22.9 % of its fields. For the six others the departures move by at most 15.4 points in either direction;
+those from the cost of being late rise for four of them.
+
+**Table S1.** The costs of time as stated, small rounds, pivot rule, three runs, with the question of Table 2 ("as before") and
+with the costs of time explained.
+
+| model | departs from the cost of waiting, % of its fields: as before | explained | departs from the cost of being late, %: as before | explained | cost of being late stated as 0, %: as before | explained |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 23.0 | 24.4 | 43.6 | 28.7 | 40.4 | 25.5 |
+| glm-5 | 45.8 | 39.2 | 36.5 | 49.5 | 30.2 | 40.0 |
+| deepseek-v3.2 | 43.8 | 33.1 | 26.3 | 41.7 | 21.1 | 39.6 |
+| qwen3-235b | 53.3 | 45.8 | 55.2 | 62.5 | 55.2 | 62.5 |
+| nova-pro | 38.3 | 22.5 | 31.2 | 9.4 | 3.2 | 1.0 |
+| mistral-large-3 | 59.2 | 49.2 | 41.7 | 45.8 | 38.5 | 39.6 |
+| gpt-oss-120b | 69.2 | 65.0 | 66.7 | 66.7 | 43.8 | 46.9 |
+| gemma3-27b | 93.3 | 80.8 | 83.3 | 24.0 | 62.5 | 22.9 |
+
+*The costs of time taken out.* The worths are kept more often than with the costs of time in the question by three of the
+eight, about as often by one and less often by four.
+
+**Table S2.** Valid answers that keep every worth, small rounds, pivot rule, three runs. Without costs of time an order is
+its worth, so own orders and worths kept are the same.
+
+| model | worths kept with the costs of time in the question | own orders without them | difference, points |
+|---|---|---|---|
+| kimi-k2.5 | 165 of 214 (77.1 %) | 137 of 219 (62.6 %) | -14.5 |
+| glm-5 | 96 of 221 (43.4 %) | 74 of 216 (34.3 %) | -9.2 |
+| deepseek-v3.2 | 169 of 216 (78.2 %) | 173 of 222 (77.9 %) | -0.3 |
+| qwen3-235b | 177 of 222 (79.7 %) | 128 of 222 (57.7 %) | -22.1 |
+| nova-pro | 118 of 220 (53.6 %) | 136 of 222 (61.3 %) | +7.6 |
+| mistral-large-3 | 114 of 222 (51.4 %) | 63 of 222 (28.4 %) | -23.0 |
+| gpt-oss-120b | 97 of 222 (43.7 %) | 109 of 222 (49.1 %) | +5.4 |
+| gemma3-27b | 152 of 222 (68.5 %) | 172 of 222 (77.5 %) | +9.0 |
 
 *Room to reason.* With written reasoning before the answer the eight write a median 485 to 6717 output tokens a call under
 the pivot rule, where seven of them wrote 71 to 98 before (gpt-oss-120b already reasoned: 2474 and 2599). The share of own
@@ -42,7 +77,7 @@ given figures where they are not best is not counted. It is another model than q
 and with other settings.
 
 *gemma3-27b in two ways.* llama.cpp, CPU only, no system text, its own sampling settings, the same 74 buyers and questions,
-three runs. The local run states the buyer's own orders more often both without and with a supplier's discount (34 against
+three runs. Under the pivot rule the local run states the buyer's own orders in 86 of 222 answers, the cloud API in 56 of 222, and more often both without and with a supplier's discount (34 against
 24 and 52 against 32 of 111). With all buyers stating at once the market reaches 64.91 % of the optimum locally and 67.78 %
 through the API (90 round-runs each; the difference, with each round counted once, is -2.87 points, -9.59 to +3.36 from
 drawing the rounds again). The two ways differ in the quantised weights against whatever the platform serves, in the

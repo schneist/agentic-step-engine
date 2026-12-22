@@ -2,7 +2,8 @@
 # PDF eines Entwurfs zum Gegenlesen (L#87: das PDF vom 20.12. trug im Seitenkopf noch „draft of 19 December … after two
 # independent readings“, aus einer Vorlage im Scratchpad mit fest eingetragenem Datum).
 #   tools/entwurf-pdf.sh <entwurf.md> <ziel.pdf> "<lesestand>" [anhang.md …]
-# Von jedem Anhang kommt der englische Teil dazu: ab „## Appendix“ oder „## Supplementary“ bis zur nächsten Zeile „---“.
+# Von jedem Anhang kommt der englische Teil dazu: ab „## Appendix“ oder „## Supplementary“ bis zur nächsten Zeile „---“;
+# in Zitaten (den Fragen in Anhang B) bleibt jeder Zeilenumbruch.
 # Der Kopf (erste Zeile des PDF und Seitenkopf) kommt aus git und der Uhr: Datum von heute, Zweig und Commit, dazu der
 # Lesestand in Worten (etwa "Section 6.5 read twice by an independent reader"). Verweigert einen Entwurf mit nicht
 # committeten Änderungen, damit der Commit im Kopf stimmt. Titel aus dem Abschnitt "## Title", Text ab "## Abstract";
@@ -28,7 +29,7 @@ cp -r "$(dirname "$md")"/*.svg "$(dirname "$md")"/*.png "$tmp"/ 2> /dev/null
 { echo "# $titel"; echo; echo "*Draft of $datum ($zweig $sha). $lesestand. Open points are marked TODO.*"; echo
   sed -n '/^## Abstract/,$p' "$md" | sed -E 's/^!\[[^]]*\]\(([^)]+)\)/![](\1)/'; } > "$tmp/paper.md"
 for a in "${anhaenge[@]}"; do
-  awk '/^## (Appendix|Supplementary)/{f=1} f&&/^---$/{exit} f' "$a" > "$tmp/anhang.md"
+  awk '/^## (Appendix|Supplementary)/{f=1} f&&/^---$/{exit} f&&/^>/{$0=$0"  "} f' "$a" > "$tmp/anhang.md"
   [ -s "$tmp/anhang.md" ] || { echo "entwurf-pdf: kein Abschnitt '## Appendix' oder '## Supplementary' in $a" >&2; exit 1; }
   { echo; cat "$tmp/anhang.md"; } >> "$tmp/paper.md"
 done
