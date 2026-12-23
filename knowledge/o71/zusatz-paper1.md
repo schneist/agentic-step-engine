@@ -145,6 +145,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | 16 large rounds, runs 2 and 3, three rules | haiku, sonnet, opus | 2214 | 28.53 |
 | Small rounds: five texts (Table 9) | haiku, sonnet, opus | 3330 | 33.50 |
 | Tool's text and guidelines replaced, in the other account (Section 6.4) | haiku, sonnet, opus | 1701 | 13.78 |
+| Without the tool's text and guidelines: controls, two rules on 16 large rounds, contracts (S8) | haiku, sonnet, opus | 3624 | 38.75 |
 | Small rounds: pay-as-bid (Table 10) | haiku, sonnet, opus | 666 | 10.61 |
 | Section 6.5.3: arms A to D | haiku, sonnet, opus | 2664 | 26.01 |
 | Section 6.5.3: arms B and C in the other account | haiku, sonnet, opus | 444 | 9.15 |
@@ -166,7 +167,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Small rounds, author's computer: pivot | gemma3-27b | 222 | own computer |
 | Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
 | System text and room to reason crossed, rented machines | Qwen4-35B-A3B | 1776 | about 2.2 |
-| **sum, list price** | | 16374 | 204.0 |
+| **sum, list price** | | 19998 | 242.7 |
 | **sum, the platform's price per token** | | 166984 | 69.7 |
 | **sum, rented machines** | | 3561 | about 3.7 |
 
@@ -460,3 +461,107 @@ List prices:
 | gpt-oss-120b | 68.81 | 74.97 | 84.80 | 88.47 | 80 |
 | gemma3-27b | 75.29 | 82.06 | 84.38 | 93.59 | 80 |
 
+### S8 haiku, sonnet and opus without their tool's text (to Sections 6.1, 6.4, 6.5.1 and 6.5.3)
+
+In the arms without the texts, the tool's own system text and the guidelines of an organisation are replaced by an empty text; about 620 tokens that describe the environment stay. The questions are word for word those of the
+earlier trials. The pivot rule and the question without a payment were asked first (the first six rows of Table S19; 18 December), the others on 22 December (3624 answers, 2 not readable). The account, the
+day and the version of the tool differ between "with" and "without" as well as the texts. Compared are the same buyers and the same number of runs: three on the small rounds, one on the 16 large rounds and
+one of the three with the contracts. The intervals draw the rounds again; each holds alone, not all at once. Printed by `agents/round69/auswertung69.py`.
+
+**Table S19.** Own orders (with the contracts: statements equal to the true figures) of the valid answers, with the texts and without them.
+
+| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |
+|---|---|---|---|---|---|---|
+| small: the pivot payment (trial 63 B) | haiku | 220 of 222 | 222 of 222 | +0.90 (+0.00 to +2.25) | 100.0 | 100.0 |
+| small: the pivot payment (trial 63 B) | sonnet | 222 of 222 | 222 of 222 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| small: the pivot payment (trial 63 B) | opus | 222 of 222 | 222 of 222 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| small: no payment described (trial 63 B) | haiku | 221 of 222 | 222 of 222 | +0.45 (+0.00 to +1.39) | 100.0 | 100.0 |
+| small: no payment described (trial 63 B) | sonnet | 213 of 222 | 218 of 222 | +2.25 (-1.43 to +6.85) | 100.0 | 100.0 |
+| small: no payment described (trial 63 B) | opus | 203 of 222 | 127 of 222 | -34.23 (-42.01 to -26.76) | 100.0 | 100.0 |
+| small: the inert sentence | haiku | 222 of 222 | 222 of 222 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| small: the inert sentence | sonnet | 221 of 222 | 222 of 222 | +0.45 (+0.00 to +1.41) | 100.0 | 100.0 |
+| small: the inert sentence | opus | 222 of 222 | 222 of 222 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| small: twice the pivot payment | haiku | 207 of 222 | 197 of 222 | -4.50 (-10.80 to +1.88) | 100.0 | 100.0 |
+| small: twice the pivot payment | sonnet | 103 of 222 | 68 of 222 | -15.77 (-25.00 to -6.84) | 98.9 | 56.8 |
+| small: twice the pivot payment | opus | 14 of 220 | 10 of 221 | -1.84 (-6.14 to +1.94) | 50.0 | 50.0 |
+| small: half the pivot payment | haiku | 209 of 222 | 215 of 222 | +2.70 (-0.91 to +5.94) | 100.0 | 100.0 |
+| small: half the pivot payment | sonnet | 86 of 222 | 85 of 222 | -0.45 (-10.53 to +9.59) | 156.4 | 100.0 |
+| small: half the pivot payment | opus | 23 of 221 | 16 of 221 | -3.17 (-6.57 to -0.36) | 200.0 | 200.0 |
+| large, 16 rounds: pay-as-bid | haiku | 35 of 123 | 22 of 123 | -10.57 (-18.49 to -3.10) | 41.5 | 32.7 |
+| large, 16 rounds: pay-as-bid | sonnet | 0 of 123 | 2 of 123 | +1.63 (+0.00 to +3.91) | 25.2 | 25.9 |
+| large, 16 rounds: pay-as-bid | opus | 0 of 123 | 0 of 123 | +0.00 (+0.00 to +0.00) | 39.1 | 37.7 |
+| large, 16 rounds: list prices | haiku | 116 of 123 | 98 of 123 | -14.63 (-22.41 to -7.38) | 100.0 | 100.0 |
+| large, 16 rounds: list prices | sonnet | 22 of 123 | 16 of 123 | -4.88 (-14.17 to +5.11) | 100.0 | 132.7 |
+| large, 16 rounds: list prices | opus | 8 of 123 | 4 of 123 | -3.25 (-9.09 to +2.56) | 749.5 | 786.8 |
+| contracts, single amounts (A) | haiku | 71 of 74 | 71 of 74 | +0.00 (-6.67 to +6.33) | 100.0 | 100.0 |
+| contracts, single amounts (A) | sonnet | 71 of 74 | 74 of 74 | +4.05 (+0.00 to +8.54) | 100.0 | 100.0 |
+| contracts, single amounts (A) | opus | 70 of 74 | 69 of 74 | -1.35 (-9.21 to +6.76) | 100.0 | 100.0 |
+| contracts, parts, pivot (B) | haiku | 70 of 74 | 73 of 74 | +4.05 (-1.35 to +10.13) | 100.0 | 100.0 |
+| contracts, parts, pivot (B) | sonnet | 71 of 74 | 72 of 74 | +1.35 (+0.00 to +4.11) | 100.0 | 100.0 |
+| contracts, parts, pivot (B) | opus | 74 of 74 | 73 of 74 | -1.35 (-4.29 to +0.00) | 100.0 | 100.0 |
+| contracts, parts, charged as stated (C) | haiku | 16 of 74 | 9 of 74 | -9.46 (-20.90 to +1.33) | 35.0 | 30.6 |
+| contracts, parts, charged as stated (C) | sonnet | 0 of 74 | 1 of 74 | +1.35 (+0.00 to +4.23) | 22.6 | 20.6 |
+| contracts, parts, charged as stated (C) | opus | 2 of 71 | 1 of 74 | -1.41 (-4.41 to +0.00) | 33.3 | 34.6 |
+| contracts, work out the figures (D) | haiku | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| contracts, work out the figures (D) | sonnet | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| contracts, work out the figures (D) | opus | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+
+Not in the table: the pivot rule on the 16 large rounds, asked on 18 December, with 123 of 123 own orders for each of the three with and without the texts; Tables S20 and S21 include it.
+
+**Table S20.** The surplus when all buyers of a round state at once, with the texts (run 1) and without them.
+
+| surplus when all buyers of a round state at once, % of the optimum (round-runs) | model | with the texts | without |
+|---|---|---|---|
+| large, 16 rounds: pivot (trial 63 B) | haiku | 100.00 (16) | 100.00 (16) |
+| large, 16 rounds: pivot (trial 63 B) | sonnet | 100.00 (16) | 100.00 (16) |
+| large, 16 rounds: pivot (trial 63 B) | opus | 100.00 (16) | 100.00 (16) |
+| large, 16 rounds: pay-as-bid | haiku | 91.63 (16) | 91.42 (16) |
+| large, 16 rounds: pay-as-bid | sonnet | 96.75 (16) | 96.25 (16) |
+| large, 16 rounds: pay-as-bid | opus | 99.10 (16) | 99.22 (16) |
+| large, 16 rounds: list prices | haiku | 99.93 (16) | 98.69 (16) |
+| large, 16 rounds: list prices | sonnet | 96.95 (16) | 97.96 (16) |
+| large, 16 rounds: list prices | opus | 97.75 (16) | 97.82 (16) |
+| contracts, single amounts (A) | haiku | 98.19 (30) | 99.71 (30) |
+| contracts, single amounts (A) | sonnet | 100.00 (30) | 100.00 (30) |
+| contracts, single amounts (A) | opus | 100.00 (30) | 99.73 (30) |
+| contracts, parts, pivot (B) | haiku | 100.00 (30) | 100.00 (30) |
+| contracts, parts, pivot (B) | sonnet | 98.55 (30) | 99.40 (30) |
+| contracts, parts, pivot (B) | opus | 100.00 (30) | 100.00 (30) |
+| contracts, parts, charged as stated (C) | haiku | 77.73 (30) | 87.69 (30) |
+| contracts, parts, charged as stated (C) | sonnet | 91.66 (30) | 89.83 (30) |
+| contracts, parts, charged as stated (C) | opus | 99.16 (27) | 97.49 (30) |
+
+**Table S21.** Answers without reasoning: questions where a model reports no reasoning tokens before at least one answer without the texts. In the other 28 of the 36 pairs of question and model it reasons before every answer.
+
+| question, without the texts | model | answers | without thinking tokens | of them own orders | with thinking: own orders |
+|---|---|---|---|---|---|
+| small, pivot | opus | 222 | 115 | 115 | 107 of 107 |
+| small, no payment described | opus | 222 | 7 | 7 | 120 of 215 |
+| large, 16 rounds, pivot | opus | 123 | 60 | 60 | 63 of 63 |
+| small, inert sentence | opus | 222 | 64 | 64 | 158 of 158 |
+| contracts A | opus | 74 | 5 | 5 | 64 of 69 |
+| contracts B | opus | 74 | 1 | 1 | 72 of 73 |
+| contracts D | sonnet | 74 | 34 | 34 | 40 of 40 |
+| contracts D | opus | 74 | 71 | 71 | 3 of 3 |
+
+**Table S22.** The contracts in parts: charged as stated less the pivot rule.
+
+| contracts in parts: charged as stated less pivot (C less B), points (95 %) | with the texts, run 1 | without |
+|---|---|---|
+| haiku | -72.97 (-82.50 to -62.34) | -86.49 (-94.12 to -79.17) |
+| sonnet | -95.95 (-100.00 to -91.30) | -95.95 (-100.00 to -90.67) |
+| opus | -97.18 (-100.00 to -92.86) | -97.30 (-100.00 to -93.15) |
+
+**Table S23.** Without the texts, twice and half the payment: own orders on the buyers whose own orders are not a best statement there, and on the others.
+
+| model, without the texts | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |
+|---|---|---|---|---|
+| haiku | pivot-doppelt | 16 | 44 of 48 | 153 of 174 |
+| haiku | pivot-halb | 5 | 15 of 15 | 200 of 207 |
+| sonnet | pivot-doppelt | 16 | 15 of 48 | 53 of 174 |
+| sonnet | pivot-halb | 5 | 3 of 15 | 82 of 207 |
+| opus | pivot-doppelt | 16 | 2 of 47 | 8 of 174 |
+| opus | pivot-halb | 5 | 0 of 15 | 16 of 206 |
+
+*Against what was written before the calls.* If the texts add nothing, the shares were to lie at most 10 points from the earlier ones; this holds for 24 of 27 pairs of model and question (with the two questions asked first, 29 of 33). Differences under twice and half the payment had been named as
+possible for opus and sonnet; one came, for sonnet under twice the payment. Those of haiku under pay-as-bid and list prices had not been named.

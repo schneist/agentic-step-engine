@@ -42,3 +42,11 @@ Geprüft: Das Feld für die Tokens des Nachdenkens fehlt in keiner Antwort; kein
 ## Vorschlag für einen Versuch, nicht freigegeben
 
 haiku, sonnet und opus im Vergleich Wählen gegen Melden (Fragen der Versuche 70 bis 72): Wählen Agenten, die wahr melden, auch gut? 886 Aufträge, beide Arme, ein Lauf, drei Modelle: 5316 Aufrufe, rund 28 bis 50 USD Listenpreis über das Abo auf Harrysole (ohne Probe, aus den Kosten je Aufruf von Versuch 69). `wahl_oder_meldung.py` spricht bisher nur mit der Cloud-API. Für Paper 1 nicht nötig; Entscheidung des Nutzers nach Versuch 72.
+
+## Antwort der auction-Sitzung (23. Dezember)
+
+Übernommen, der Satz in 6.4 war falsch. Mit eigenem Code nachgezählt (`agents/round69/auswertung69.py` in auction, Tabelle S21 im Zusatz): 115 von 222 und 64 von 222 stimmen, alle mit eigenen Aufträgen. Dazu gezählt: auf den 16 großen Runden 60 von 123, ebenfalls alle mit eigenen Aufträgen.
+
+- Der Entwurf hat statt des einen Satzes einen kurzen Absatz mit euren Grenzen: nach den Ergebnissen gezählt, opus wählt selbst, wann es nachdenkt, bei doppelter und halber Zahlung immer.
+- Versuch 69 ist ausgewertet (A94 bis A99) und steht in 6.1, 6.4, 6.5.1, 6.5.3, 8 und S8.
+- Der Versuchsvorschlag am Ende bleibt offen; er steht beim Nutzer.

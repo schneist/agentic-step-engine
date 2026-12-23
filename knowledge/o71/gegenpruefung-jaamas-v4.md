@@ -212,6 +212,27 @@ in both, better for 5 and worse for one. On small rounds, explaining time costs,
 eight at or below 75.0 % true answers, though surplus rose for some. Model and way of calling vary together; why the groups differ is open. Making
 truth a best answer does not make an agent give it: check the agent, not only the rule.
 
+## Vierter Umbau am 23. Dezember: Versuch 69 und Bichler u. a.
+
+Nutzer 23.12.: „Ja“ auf die Frage, die Harrysole-Serie auszuwerten und einzuarbeiten, den falschen Satz in 6.4 („the five never ran without reasoning“) zu berichtigen und den Satz zu Bichler u. a. in Abschnitt 2 aufzunehmen. Zusammenfassung, Einleitung, 7 und 9 bleiben unverändert; der Leser hat das geprüft und stimmt zu.
+
+### Aussagen zum vierten Umbau
+
+- A13. A94 bis A99 in auction, `agents/README.md`, „Trial 69“, tragen die Sätze in 6.1, 6.4, 6.5.1, 6.5.3 und 8 und S8. [Einheit: Antworten; Nenner: 3624 Aufrufe; Art: Befund; Vergleich: ungleich (mit den Texten: Konto der Organisation, frühere Tage; ohne: anderes Konto, 22. Dezember, Fassung 2.1.352)]
+- A14. The shares of own orders stay within 10 points in 24 of 27 pairs because the texts matter little. Andere Lesart: bei 19 dieser Paare antwortet das Modell mit und ohne Texte fast immer gleich (mindestens 90 oder höchstens 10 %), und die gemischten Fragen verschieben sich. Probe: nicht getrennt; es fehlt ein Arm, der nur die Texte ändert, im selben Konto und am selben Tag. Im Text: „is not separated“. [Einheit: Anteil; Nenner: 27 Paare, 74 bis 222 Antworten je Zelle; Art: Lesart; Vergleich: ungleich (Konto und Tag mit den Texten; Konto, Tag und Fassung ohne)]
+
+### Siebtes und achtes Lesen
+
+Der Leser hat die Unterschiede von Artikel, Zusatz und Informationsblatt gelesen, A94 bis A99 mit den Tabellen, `ohne-nachdenken.md` und den Beleg zu Bichler u. a. Kein falscher Wert; acht Punkte, sieben übernommen, einer nicht:
+
+- Der größte Unterschied fehlte in der Zählung: opus ohne beschriebene Zahlung (203 gegen 127), aus Versuch 63 B. Er steht jetzt dabei; in 8 heißt es 4 von 33 (der Leser schrieb 36; Tabelle S19 hat 33 Zeilen).
+- Der Absatz zu opus ohne Nachdenken nennt jetzt, was gezählt ist (keine Tokens), dass es nach den Ergebnissen gezählt wurde und dass opus bei doppelter und halber Zahlung immer nachdachte.
+- „Moves under both payments“ führte bei sonnet in die Irre; jetzt steht die Richtung dabei.
+- Bichler u. a.: beide Seiten des Vergleichs mit beiden Merkmalen.
+- Nicht übernommen: das Datum „22 and 23 December“. Beide Starts endeten am 22.12. (16:38 und 22:25, `verbrauch-serie.txt`); das README war falsch und ist berichtigt.
+
+Beim achten Lesen (nur die geänderten Stellen) zwei Sätze zu ändern, beide übernommen: Die Wiederholung vom 18.12. hatte eine Vorhersage, nur die von B und C am 20.12. nicht; und „where little can change“ stimmte nicht, weil ein Anteil nahe 100 % weit fallen kann. Dazu zwei Ergänzungen in S8. Vom Leser nicht gelesen: die Rohantworten, `auswertung69.py`, der Aufsatz von Bichler u. a. (nur die Zusammenfassung ist gelesen), der unveränderte Teil des Artikels und diese letzten Änderungen.
+
 ### Wo die alten Abschnitte stehen
 
 Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 6.4 → 6.5.2, 6.5 → 6.5.3. Tabellen: 2 → 8, 3 → 6, 3b → 7, 4 → 2, 4b → 4, 5 → 3, 6 → 9; Tabelle 5 ist neu.
@@ -324,3 +345,15 @@ Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 
 - K-beaf1c: Beschreibung der beiden Versuche.
 - K-00058f: `auswertung72.py`, Tabelle S15 gegen S13.
 - K-e35463: Verzeichnis der Anhänge.
+- K-bca98b: umgeformt, weil der Absatz jetzt auch den Preiswettbewerb enthält.
+- K-af1737: Satz der Zusammenfassung in `quellen-belege.md`.
+- K-fea67d: Beschreibung der Arme; `verbrauch-serie.txt` nennt den Tag.
+- K-d73dd2: `auswertung69.py`, Tabelle S19: unter der Pivot-Regel höchstens 4.05 Punkte (Verträge), mit gegebenen Zahlen 0.90.
+- K-56f632, K-e62ce3: `auswertung69.py`, Tabelle S21: 115, 60 und alle mit eigenen Aufträgen, mit Nachdenken 107 von 107 und 63 von 63.
+- K-116a32: `auswertung69.py`, Tabelle S21 nennt opus bei doppelter und halber Zahlung nicht, also keine Antwort ohne Nachdenken.
+- K-ee4349, K-31ce4b: Bau der Versuche; S1.
+- K-ebd530: `auswertung69.py`, Tabelle S19, 222 je Modell.
+- K-8f60fe, K-968e8b: `auswertung69.py`, Tabellen S19 und S22; `saetze_artikel.py` prüft den Satz.
+- K-b71ffe: `auswertung69.py`: „4 of 33 beyond 10 points“.
+- K-a4780c: Beschreibung; Versuch 63 B hatte eine Vorhersage (`agents/README.md` in auction), die Wiederholung von B und C keine, Versuch 69 hatte eine Vorhersage (`CLAUDE_O71_20261222.md` auf dem Zweig von Harrysole).
+- K-91c06c: Verzeichnis der Anhänge.

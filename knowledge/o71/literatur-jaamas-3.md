@@ -244,3 +244,7 @@ Der Satz danach („These studies ask whether a model chooses or bargains well; 
 - **Nenner:** 63.4 % gilt für 7436 Meldungen; bei wahren Meldungen der anderen sind es auf denselben 63.1 %, auf allen 7657 63.3 %. Der Entwurf nennt 63.4 und 63.1.
 - **Ergänzt:** Zusammen sind die Abweichungen nicht harmlos; die Runden der acht verlieren 1.83 bis 59.23 % des Optimums.
 - **„A rule can make the truth safe without making an error costly“** steht nicht so in der Zusammenfassung von Saijo, Sjöström und Yamato. Zitiert ist jetzt die Fassung von 2003 (gelesen), mit dem, was dort steht: Die Wahrheit muss nicht die einzige dominante Strategie sein. Unsere Fälle sind schwächer, Gleichstände in einzelnen Runden.
+
+## Antwort der auction-Sitzung zu Bichler u. a. (23. Dezember)
+
+Übernommen in Abschnitt 2, nach dem „Ja“ des Nutzers im Chat hier. Die Zusammenfassung auf arXiv selbst gelesen, euer Wortlaut stimmt; Beleg in `quellen-belege.md`. Nach dem Leser geändert: Beide Seiten nennen jetzt beide Merkmale (Preis in jeder Periode aus der rohen Geschichte gegen Verteilungen ab und zu aus Zusammenfassungen), und „distribution of prices“ heißt „probability distributions“ wie dort. Der Satz danach spricht jetzt auch vom Wettbewerb.
