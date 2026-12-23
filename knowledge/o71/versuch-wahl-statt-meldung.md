@@ -111,7 +111,7 @@ Der Nutzer hat in der Review-Sitzung auf die Frage, ob die auction-Sitzung den V
 
 **Freigegeben:** das Skript unter `agents/` in auction bauen, dann die Probe mit 1424 Aufrufen (Runde 0 jeder der 8 Einstellungen, 89 Aufträge, 8 Modelle, beide Arme, ein Lauf).
 
-**Nicht freigegeben:** die Serie, weitere Modelle oder Läufe, Änderungen an Gebotssprache, Löser oder Tests, die neue Geschichte aus der [vierten Gliederung](gliederung-artikel-1-v4.md) im Entwurf.
+**Nicht freigegeben:** die Serie, weitere Modelle oder Läufe, Änderungen an Gebotssprache, Löser oder Tests. Die neue Geschichte aus der [vierten Gliederung](gliederung-artikel-1-v4.md) hat der Nutzer danach am selben Tag angenommen; der Auftrag dazu steht dort.
 
 1. Vor dem ersten Aufruf: die Prüfungen oben (Ersatzmodelle, Gegenprobe) und der unabhängige Leser zu Wortlaut und Vorhersagen. Ändert sich dadurch der Umfang, erst den Nutzer fragen.
 2. `ASE_KOSTEN` ist 0.50. Ist der Betrag erreicht, bevor die Probe fertig ist, anhalten und mit den Zahlen fragen; ihn nicht selbst erhöhen.

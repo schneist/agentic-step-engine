@@ -38,8 +38,8 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [vergleich-menschen-bichler.md](vergleich-menschen-bichler.md): Laborversuche mit Menschen um Bichler, Absatz für Paper 1 und zwei Wege zu einem direkten Vergleich
 - [abgleich-gutachten.md](abgleich-gutachten.md): Entwurf Paper 1 (cedb85f) gegen das Gutachten vom 22.12., offene Punkte mit Vorschlägen
 - [harrysole-ohne-texte.sh](harrysole-ohne-texte.sh): Wiederholung von haiku, sonnet und opus ohne Systemtext und Richtlinien auf Harrysole; Auftrag in `CLAUDE_O71_20261222.md`, vom Nutzer am 22.12. freigegeben
-- [gliederung-artikel-1-v4.md](gliederung-artikel-1-v4.md): vierte Gliederung zu Paper 1, Vorschlag vom 22.12.: Geschichte, Zusammenfassung, Hauptaussagen, Umbau der Abschnitte
-- [versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md): Versuchsplan, die acht Modelle in der Warteschlange, wählen gegen melden; nicht freigegeben
+- [gliederung-artikel-1-v4.md](gliederung-artikel-1-v4.md): vierte Gliederung zu Paper 1, vom Nutzer am 23.12. angenommen: Geschichte, Zusammenfassung, Hauptaussagen, Umbau der Abschnitte
+- [versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md): Versuchsplan, die acht Modelle in der Warteschlange, wählen gegen melden; Probe am 23.12. freigegeben, Serie nicht
 - [warteschlange-gemeldet.py](warteschlange-gemeldet.py): Warteschlange von Versuch 40 mit den gemeldeten statt den wahren Zahlen, ohne Modellaufruf
 - [Grenzen und offene Punkte](grenzen.md)
 

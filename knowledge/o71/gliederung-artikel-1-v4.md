@@ -6,7 +6,7 @@ updated: 2026-12-22
 topic: O#71
 ---
 
-# Gliederung Paper 1, vierte Fassung (22. Dezember, Vorschlag der Review-Sitzung)
+# Gliederung Paper 1, vierte Fassung (22. Dezember, vom Nutzer am 23. Dezember angenommen)
 
 Anlass: Nutzer 22.12.: „The Storyline seems thin“, dann „Yes, write the outline, draft abstract and queue experiment design“. Grundlage: [entwurf-paper1.md](entwurf-paper1.md) in der Fassung `c375532`. Am Entwurf ist nichts geändert. Englisch, was in den Artikel soll, Anmerkungen deutsch. Geschrieben mit Claude Code (Sprachmodell).
 
@@ -94,3 +94,15 @@ Vorschlag für 6.3, nach dem Vergleich mit den wahren Zahlen: „If the buyers o
 - Aussagen 1, 5 und 9 sind neu. Das Skript gehört vor dem Einbau nach auction (`agents/`), mit Eintrag im README dort.
 - Aussage 1 gilt für diese Runden: Wartekosten und Fristen sind gezogen, die großen Runden sind knapp. Der Text sagt „on these rounds“.
 - Zusammenfassung und Einleitung ändern sich im Entwurf erst mit dem Bericht des Lesers (L#58).
+
+## Auftrag an die auction-Sitzung (23. Dezember)
+
+Der Nutzer hat die neue Geschichte angenommen: „Yes, adopt the new storyline too“. Sie ersetzt die Reihenfolge der dritten Fassung ([gliederung-artikel-1-v3.md](gliederung-artikel-1-v3.md)); die gebilligte Hauptaussage bleibt.
+
+1. [warteschlange-gemeldet.py](warteschlange-gemeldet.py) nach auction (`agents/`) übernehmen, mit Eintrag im README dort; Aussagen 1 und 5 dort nachrechnen. Das Skript braucht `v62.tgz` vom Zweig `rohdaten` und highspy.
+2. Titel, Zusammenfassung und Hauptaussagen an den unabhängigen Leser, vor jeder Änderung am Entwurf. Drei Fragen an ihn: Trägt Aussage 1 den Anfang, obwohl Wartekosten und Fristen gezogen sind? Sagt die Zusammenfassung irgendwo, die Warteschlange sei schlechter, statt „nicht als besser gezeigt“? Ist klar, dass „meist die Dringlichkeit“ für 6 der acht gilt, nicht für alle?
+3. Danach den Entwurf nach der Tabelle „Sections“ umbauen, die Sätze zur Warteschlange berichtigen, den Absatz zu arXiv 2606.03030 aus [literatur-jaamas-3.md](literatur-jaamas-3.md) einsetzen. Kürzungs-, Zahlen- und Quellenprobe wie immer.
+4. Nicht auf die Probe oder die Serie aus [versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md) warten: Die Gliederung trägt ohne sie. Aussage 9 bleibt bis dahin eine Lesart.
+5. Die Ergebnisse von Harrysole (Claude ohne Systemtext) ändern die Tabellen 1, 2 und 4 und die Abschnitte 6.4, 6.5 und 8 der alten Zählung; beim Umbau diese Stellen so anlegen, dass die Zahlen später hineinpassen.
+
+Ändert der Leser die Geschichte und nicht nur Sätze, geht das vor dem Umbau an den Nutzer. Der umgebaute Entwurf wird ihm vorgelegt.
