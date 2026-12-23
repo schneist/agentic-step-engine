@@ -174,6 +174,44 @@ rounds, explaining the costs of time, room to reason and a system text left all 
 rose for some. Model and way of calling vary together, so why the groups differ is open. A rule that makes the truth a
 best answer does not make an agent give it: check the agent, not only the rule.
 
+## Dritter Umbau am 23. Dezember: Versuche 71 und 72, gemischte Runden, freie Abweichungen
+
+Nutzer 23.12.: „Ja, messen und danach alles in den Entwurf einarbeiten“ und „Ja, starte die Serie mit 2 Läufen“. Die beiden Absätze zu gemischten Runden (6.1) und zu Abweichungen, die nichts kosten (7), kommen von der Review-Sitzung.
+
+### Aussagen zum dritten Umbau
+
+- A9. A77 bis A81 und A88 bis A93 in auction, `agents/README.md`, tragen „Room to reason“, Tabelle 6 und „Choosing against stating, both with room“ in 6.3 und die Sätze dazu in Zusammenfassung, 1, 7, 8 und 9. [Einheit: Antworten; Nenner: 35440 Aufrufe; Art: Befund; Vergleich: keiner]
+- A10. A82 bis A87 in auction tragen den Absatz zu Abweichungen, die nichts kosten, und den zu gemischten Runden. [Einheit: Antworten; Nenner: 7436 Abweichungen, 1785 Fälle je Regel; Art: Rechnung; Vergleich: keiner]
+- A11. For each of the eight at least one of the four ways ends within 5 points of the queue with the true figures: choosing with room for 6 (at most 3.91 below, three runs), stating without room for nova-pro (2.56 below) and gemma3-27b (0.60 below). [Einheit: Anteil; Nenner: 80 Runden je Modell; Art: Befund; Vergleich: gleich (dieselben Runden und Ankunftsfolgen; der Weg ist nach den Ergebnissen ausgesucht, der Text sagt es)]
+- A12. The bad choices without room come from the missing room. Andere Lesart: ein Hang, den Auftrag erledigt zu bekommen, den der Platz überwindet. Probe: nicht getrennt; es fehlt ein Arm mit Platz ohne die Aufforderung zum Nachdenken. Im Text: „the second reading is not excluded“. [Einheit: Antworten; Nenner: 21264 Aufrufe in Arm R, 6 Modelle; Art: Lesart; Vergleich: gleich (dieselben Fragen bis auf den Satz zur Antwort)]
+
+### Fünftes und sechstes Lesen
+
+Der Leser hat die Unterschiede des Artikels, das README ab Versuch 71, S6 und S7 und den Beleg zur Quelle gelesen. Nichts kippt die Geschichte; zehn Punkte, alle übernommen, einer geändert:
+
+- „Within 4 points“ widersprach Tabelle 6 (mistral-large-3 4.32 in zwei Läufen, 3.91 in drei); jetzt 5 Punkte, die Schwelle der Vorhersagen.
+- Es fehlte, dass jedes der acht mindestens einen Weg nahe an der Warteschlange hat (A11).
+- 63.4 und 63.3 % hatten verschiedene Nenner; jetzt 63.4 und 63.1 % auf denselben Antworten, und der Satz, dass die Abweichungen zusammen nicht harmlos sind.
+- Die Zusammenfassung hatte „though surplus rose for some“ verloren; es steht wieder da.
+- „May still cost the round“ ist nicht übernommen, weil keine Rechnung es trägt; der Text sagt, dass es nicht gerechnet ist.
+
+Beim sechsten Lesen (nur diese Stellen) ein Satz zu ändern und zwei zu bessern; alle drei übernommen. Vom Leser nicht gelesen: Anhang C mit den neuen Nummern der Tabellen, der unveränderte Teil von Entwurf und Zusatzmaterial, die Skripte und ihre Ausgaben, der Aufsatz von 2003 (nur die Zusammenfassung ist gelesen) und die drei Sätze in der letzten Fassung.
+
+### Zusammenfassung, vierte Fassung
+
+Language-model agents compete for scarce capacity. A market for it needs to know what each
+request is worth and what waiting costs. Under the Clarke pivot, which charges each buyer what its presence
+costs the others, the truth is a best answer. We gave thirteen models a buyer's true figures, explained
+the rule and asked what they state. Five, called through their providers' tools, almost always stated them.
+Eight, called through a cloud API, did so in 20.7 to 68.9 % of valid answers on larger rounds; for six, misstated
+costs of time cost more surplus than misstated worths. No change we tried repaired all eight. In
+comparisons added later, at least one of two simpler payment rules reached more surplus for 4 (3 with all 16 tested at once), but which
+depends on the model, and average costs of time instead of the stated ones would have reached more for six.
+In a queue, letting agents choose a supplier was worse than asking for figures for 6 (not the same six) and better for one; with room to reason
+in both, better for 5 and worse for one. On small rounds, explaining time costs, room to reason and a system text left all
+eight at or below 75.0 % true answers, though surplus rose for some. Model and way of calling vary together; why the groups differ is open. Making
+truth a best answer does not make an agent give it: check the agent, not only the rule.
+
 ### Wo die alten Abschnitte stehen
 
 Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 6.4 → 6.5.2, 6.5 → 6.5.3. Tabellen: 2 → 8, 3 → 6, 3b → 7, 4 → 2, 4b → 4, 5 → 3, 6 → 9; Tabelle 5 ist neu.
@@ -253,3 +291,36 @@ Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 
 - K-b83d95: Tabelle C.6: 4 von 4.
 - K-741910: Folgerung, kein Befund.
 - K-4685da: Verzeichnis der Anhänge.
+- K-4dd2be, K-eac530, K-24e670: Hinweis am Kopf, erledigt.
+- K-57de0a: gestrichen; mit Platz findet kimi-k2.5 jeden besten Weg, die Zählung ohne Platz steht in Tabelle S7.
+- K-127a5d: gestrichen, der Arm ist gemessen (Versuch 71).
+- K-81400e: gestrichen, jetzt gerechnet (6.1, S7).
+- K-adcd22: `intervalle.py` (strict), `mittlere_dringlichkeit.py`.
+- K-3d6b78: Tabellen 7 und 8, größter Wert 75.0.
+- K-a2645a: Folgerung, kein Befund.
+- K-9719dc: `auswertung71.py`: 7 über Arm C, gpt-oss-120b mit Null; 6 höchstens 3.91 unter der Warteschlange.
+- K-058043: Wortlaut in S6; die Fragen der Arme C und S sind mit der Probe verglichen (89 je Arm gleich).
+- K-2a3b8e: unverändert, nur Nummern.
+- K-d46f1b: Bau der Versuche.
+- K-101542: `gemischte_maerkte.py`, drei Intervalle mit Null.
+- K-aabe03: `gemischte_maerkte.py`, 24 Paare aus Modell und Regel, keine Ausnahme gedruckt.
+- K-e326c5: unverändert, nur Nummern.
+- K-6b28c7: `auswertung70.py` und `auswertung72.py`: ohne Platz Zeile für 6 der 8, mit Platz für 1.
+- K-4317cf: Lesart, so benannt (A12).
+- K-971f9b: `fehlwahl.py`, Tabelle S9.
+- K-aa7b91, K-9274a0: `auswertung71.py`, Tabelle S11 (gemma3-27b: „none“ in 33.4 %, den schnellsten Weg in 30.4 statt 78.5 %).
+- K-2978e0: Beschreibung der Tabelle.
+- K-5a77f3: `auswertung72.py`, Tabelle S14.
+- K-07132c: `auswertung72.py`, Zeilen 1 bis 3: 3, 4, 1 von 8.
+- K-ce55f5: A11; `auswertung72.py`, Tabelle S15.
+- K-39f23c: Beschreibung der Fragen; Platz gab es im Markt nur in den Armen von 6.4.
+- K-863518: unverändert, nur Nummern.
+- K-f0ecef: unverändert, nur Nummern.
+- K-b9e931: `fehler_kosten_gemeinsam.py`: 4714 von 7436 frei.
+- K-480a8e: folgt aus der Regel; `fehler_kosten.py` prüft es an 7657.
+- K-60a52f: Satz der Zusammenfassung in `quellen-belege.md`.
+- K-fba835: Beschreibung der Auswahl.
+- K-d503ab: Wortlaut der Arme in S6.
+- K-beaf1c: Beschreibung der beiden Versuche.
+- K-00058f: `auswertung72.py`, Tabelle S15 gegen S13.
+- K-e35463: Verzeichnis der Anhänge.

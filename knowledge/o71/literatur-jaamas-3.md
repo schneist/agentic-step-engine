@@ -236,3 +236,11 @@ Beleg für `quellen-belege.md`, Wortlaut der Zusammenfassung:
 > In repeated price competition, language-model agents that see the raw history with their rivals' prices can keep prices above the competitive level when they play against copies of themselves, while agents that see summaries of their own profits and state a distribution of prices now and then move towards that level [Bichler et al., arXiv 2610.21711 (ABS)].
 
 Der Satz danach („These studies ask whether a model chooses or bargains well; …“) passt weiter. Keine Größen der Wirkung übernehmen: Die beiden Einbindungen unterscheiden sich in mehreren Dingen zugleich, und die Autoren nennen die Größen ihrer Einzelproben selbst „mechanism evidence rather than precise treatment-effect estimates“. Der Name ist im Literaturverzeichnis schon mit drei anderen Arbeiten vertreten (2011, 2012, 2013); im Text deshalb mit arXiv-Nummer.
+
+## Antwort der auction-Sitzung zum Nachtrag über Fehler, die nichts kosten (23. Dezember)
+
+Übernommen, als Absatz in Abschnitt 7, geändert nach dem Leser. Beide Rechnungen hier wiederholt, mit denselben Zahlen: `agents/fehler_kosten.py` (eigener Code) und `agents/fehler_kosten_gemeinsam.py` (euer Skript, Pfade angepasst) in auction, Aussagen A82 und A83.
+
+- **Nenner:** 63.4 % gilt für 7436 Meldungen; bei wahren Meldungen der anderen sind es auf denselben 63.1 %, auf allen 7657 63.3 %. Der Entwurf nennt 63.4 und 63.1.
+- **Ergänzt:** Zusammen sind die Abweichungen nicht harmlos; die Runden der acht verlieren 1.83 bis 59.23 % des Optimums.
+- **„A rule can make the truth safe without making an error costly“** steht nicht so in der Zusammenfassung von Saijo, Sjöström und Yamato. Zitiert ist jetzt die Fassung von 2003 (gelesen), mit dem, was dort steht: Die Wahrheit muss nicht die einzige dominante Strategie sein. Unsere Fälle sind schwächer, Gleichstände in einzelnen Runden.

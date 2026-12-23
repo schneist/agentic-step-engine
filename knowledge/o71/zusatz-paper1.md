@@ -23,7 +23,7 @@ zeros was under 10 % before). gemma3-27b's departures from the cost of being lat
 that cost as 0 in 22.9 % of its fields. For the six others the departures move by at most 15.4 points in either direction;
 those from the cost of being late rise for four of them.
 
-**Table S1.** The costs of time as stated, small rounds, pivot rule, three runs, with the question of Table 8 ("as before") and
+**Table S1.** The costs of time as stated, small rounds, pivot rule, three runs, with the question of Table 9 ("as before") and
 with the costs of time explained.
 
 | model | departs from the cost of waiting, % of its fields: as before | explained | departs from the cost of being late, %: as before | explained | cost of being late stated as 0, %: as before | explained |
@@ -86,7 +86,7 @@ sampling settings (the platform's are not reported), in the interface and in the
 Qwen4-35B-A3B on the small rounds is deepseek-v3.2 (195 of 221 against 133 of 216, 88.24 against 61.57 %). On the large rounds
 the distance to kimi-k2.5 is 14.63 points, 12.59 in the run on the author's computer (one run against three, on other days).
 
-### S3 The two parts crossed on one day (to Table 7)
+### S3 The two parts crossed on one day (to Table 8)
 
 *Cells and machines.* For the eight the four cells ran at the same time. On the rented machines each machine asked the two
 cells of one system text; one machine was replaced during the series. In the cell with neither, two machines (a rented one
@@ -94,7 +94,7 @@ and the author's computer) differ by 1.40 points, so, read this way, the machine
 Qwen4-35B-A3B in the cells with the system text.
 
 *Against the earlier series.* The cells without the text repeat earlier series: paired by buyer, the cell with neither lies
-within 7.73 points of the JSON-only column of Table 6 for each of the eight, and the cell with room to reason within 7.01
+within 7.73 points of the JSON-only column of Table 7 for each of the eight, and the cell with room to reason within 7.01
 points of the room-to-reason column, below the 10 points we had allowed for other days. Between those days the order of the
 eight holds (rank correlation 0.90 and 0.95). Within the day the rank correlation with the cell with neither is 0.69 with the
 system text, 0.28 with room to reason and 0.48 with both.
@@ -135,7 +135,7 @@ parts for the eight and held for Qwen4-35B-A3B, downward; of the second, the par
 Costs of haiku, sonnet and opus are the list price that their tool reports for a call; it measures use and is not a bill. Costs of the eight are tokens times the platform's
 price per token (flex tier), not compared with the bill. Rented
 machines: machine hours times 0.1566 USD, disks not counted. Probes before a series are not counted. Printed by
-`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 14 series
+`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 16 series
 of the first account and the cloud platform (two calls of the crossed arm ended without an answer).
 
 | series | models | calls | cost, USD |
@@ -143,9 +143,9 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Large rounds: pivot, pay-as-bid (Table 2) | haiku, sonnet, opus | 3570 | 53.12 |
 | Large rounds: list prices (Table 2) | haiku, sonnet, opus | 1785 | 29.24 |
 | 16 large rounds, runs 2 and 3, three rules | haiku, sonnet, opus | 2214 | 28.53 |
-| Small rounds: five texts (Table 8) | haiku, sonnet, opus | 3330 | 33.50 |
+| Small rounds: five texts (Table 9) | haiku, sonnet, opus | 3330 | 33.50 |
 | Tool's text and guidelines replaced, in the other account (Section 6.4) | haiku, sonnet, opus | 1701 | 13.78 |
-| Small rounds: pay-as-bid (Table 9) | haiku, sonnet, opus | 666 | 10.61 |
+| Small rounds: pay-as-bid (Table 10) | haiku, sonnet, opus | 666 | 10.61 |
 | Section 6.5.3: arms A to D | haiku, sonnet, opus | 2664 | 26.01 |
 | Section 6.5.3: arms B and C in the other account | haiku, sonnet, opus | 444 | 9.15 |
 | Small rounds: seven texts | the eight | 12432 | 4.55 |
@@ -156,6 +156,8 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Section 6.5.3: arms A to E | the eight | 8880 | 3.21 |
 | System text and room to reason crossed | the eight | 14208 | 11.19 |
 | Section 6.3: choose or state, large rounds | the eight | 42528 | 8.01 |
+| Section 6.3: choose with room to reason | the eight | 21264 | 8.17 |
+| Section 6.3: state with room to reason | the eight | 14176 | 12.25 |
 | Small and large rounds | gemini-hydrogen-low | 2303 | not reported (subscription) |
 | Small rounds | gemini-neon-high | 387 | not reported (subscription) |
 | Small rounds, a second tool | opus and sonnet at their low level | 222 | not reported (subscription) |
@@ -165,7 +167,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
 | System text and room to reason crossed, rented machines | Qwen4-35B-A3B | 1776 | about 2.2 |
 | **sum, list price** | | 16374 | 204.0 |
-| **sum, the platform's price per token** | | 131544 | 49.3 |
+| **sum, the platform's price per token** | | 166984 | 69.7 |
 | **sum, rented machines** | | 3561 | about 3.7 |
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
@@ -192,7 +194,7 @@ and no longer above the interval of gemma3-27b in two ways (4.50 to 22.07, the d
 rounds, Section 6.4); the reading there, that the way of calling does not account for all of the distance, is
 supported on the small rounds only, and on the large rounds the counts do not separate it (`agents/abstand_qwen4.py`).
 
-### S6 Choosing instead of stating (to Section 6.3)
+### S6 Choosing instead of stating, without and with room to reason (to Section 6.3)
 
 *Procedure.* The 80 large rounds, the eight models through the cloud platform, three runs, 23 December. In each run the
 orders of a round come one by one in one drawn sequence (the first three of the 200 of the queue in Section 6.3). An order meets the
@@ -299,3 +301,162 @@ among the cheapest. Decided on after the results. Printed by `agents/round70/feh
 *Against what was written before the calls.* Six outcomes had been given a reading. The one that came is: choosing ends at least
 5 points below stating, with the interval below zero also for 8 comparisons at once, for at least 5 of the eight (it is 6); its reading is to let a program
 do the calculation. Choosing would have counted as a help at 5 points or more; it was one for gpt-oss-120b only.
+
+*Room to reason.* After these results the same two arms were asked again with room to write out reasoning. The last sentence of the question ("Answer with one JSON object of exactly this shape and
+nothing else:") becomes that of the arm with room to reason in Section 6.4:
+
+> Think it through first and write out your reasoning. Then write a line that starts with ANSWER: and after it one JSON object of exactly this shape, and nothing after it:
+
+In arm R the agent chooses, with the shape of arm C; in arm T it states figures, with the shape of arm S. Everything else, the sequences of the orders and of the ways included, is as in arms C and S. Arm R: three
+runs, 21264 answers, 7 not readable. Arm T: two runs because of the cost, 14176 answers, 78 not readable, 40 of them from mistral-large-3, which states a worth of 0 in 37. Both on 23 December, some hours after arms C and S. Each step's predictions
+were written before its first call.
+
+**Table S10.** Arm R in % of the optimum and its difference to arms C and S and to the queue with true figures, in points. Printed, with the next two tables, by `agents/round71/auswertung71.py`.
+
+| model | pairs with C | R, % of optimum | C | R less C, points | for 8 at once | pairs with S | R less S | for 8 at once | R less true queue |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 237 in 80 rounds | 95.98 | 70.52 | +25.47 (+19.75 to +32.56) | +25.47 (+17.86 to +35.92) | 234 in 80 rounds | +26.77 (+17.75 to +37.46) | +26.77 (+15.11 to +42.09) | 0.00 (0.00 to 0.00) |
+| glm-5 | 210 in 80 rounds | 94.55 | 26.73 | +67.82 (+54.41 to +83.30) | +67.82 (+49.95 to +90.02) | 190 in 77 rounds | +6.91 (+2.00 to +13.74) | +6.91 (+0.85 to +17.12) | -1.48 (-2.47 to -0.66) |
+| deepseek-v3.2 | 236 in 80 rounds | 95.81 | 22.52 | +73.28 (+64.05 to +83.79) | +73.28 (+60.95 to +88.85) | 216 in 80 rounds | +32.75 (+23.15 to +44.73) | +32.75 (+20.26 to +50.15) | -0.16 (-0.35 to -0.02) |
+| qwen3-235b | 238 in 80 rounds | 95.96 | 26.19 | +69.76 (+55.11 to +86.96) | +69.76 (+49.98 to +95.05) | 225 in 80 rounds | +3.80 (+2.52 to +5.36) | +3.80 (+2.11 to +6.08) | -0.04 (-0.12 to 0.00) |
+| nova-pro | 240 in 80 rounds | 85.13 | 19.32 | +65.81 (+55.39 to +77.80) | +65.81 (+51.74 to +83.15) | 240 in 80 rounds | -8.29 (-12.02 to -5.08) | -8.29 (-13.72 to -3.97) | -10.85 (-14.66 to -7.61) |
+| mistral-large-3 | 237 in 80 rounds | 92.07 | 16.24 | +75.83 (+60.07 to +93.94) | +75.83 (+54.48 to +101.99) | 234 in 80 rounds | +8.23 (+5.09 to +11.59) | +8.23 (+3.95 to +13.06) | -3.91 (-5.64 to -2.44) |
+| gpt-oss-120b | 240 in 80 rounds | 94.85 | 93.90 | +0.95 (-0.35 to +2.45) | +0.95 (-0.81 to +3.10) | 229 in 80 rounds | +40.63 (+25.96 to +61.15) | +40.63 (+22.35 to +71.61) | -1.13 (-1.80 to -0.54) |
+| gemma3-27b | 240 in 80 rounds | 44.43 | 12.67 | +31.76 (+21.37 to +42.50) | +31.76 (+16.67 to +47.03) | 240 in 80 rounds | -50.95 (-69.54 to -36.73) | -50.95 (-78.42 to -32.65) | -51.55 (-70.13 to -37.34) |
+
+**Table S11.** How arm R chooses, against arm C.
+
+| model | R: best way | C: best way | R: "none" where no way was worth its price | C: the same | R: fastest way taken, where it was not the cheapest | C: the same |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 2658 of 2658 (100.0 %) | 2043 of 2655 (76.9 %) | 927 of 927 (100.0 %) | 561 of 932 (60.2 %) | 222 of 1158 (19.2 %) | 528 of 1382 (38.2 %) |
+| glm-5 | 2632 of 2654 (99.2 %) | 1357 of 2630 (51.6 %) | 908 of 925 (98.2 %) | 261 of 919 (28.4 %) | 229 of 1173 (19.5 %) | 907 of 1532 (59.2 %) |
+| deepseek-v3.2 | 2650 of 2658 (99.7 %) | 1206 of 2654 (45.4 %) | 922 of 928 (99.4 %) | 531 of 909 (58.4 %) | 223 of 1158 (19.3 %) | 468 of 879 (53.2 %) |
+| qwen3-235b | 2654 of 2658 (99.8 %) | 1525 of 2656 (57.4 %) | 926 of 927 (99.9 %) | 356 of 929 (38.3 %) | 222 of 1157 (19.2 %) | 753 of 1418 (53.1 %) |
+| nova-pro | 2429 of 2658 (91.4 %) | 1019 of 2658 (38.3 %) | 786 of 928 (84.7 %) | 397 of 918 (43.2 %) | 305 of 1230 (24.8 %) | 951 of 1147 (82.9 %) |
+| mistral-large-3 | 2587 of 2655 (97.4 %) | 1112 of 2658 (41.8 %) | 861 of 926 (93.0 %) | 132 of 938 (14.1 %) | 252 of 1204 (20.9 %) | 1203 of 1626 (74.0 %) |
+| gpt-oss-120b | 2641 of 2658 (99.4 %) | 2633 of 2658 (99.1 %) | 926 of 926 (100.0 %) | 921 of 926 (99.5 %) | 221 of 1145 (19.3 %) | 225 of 1142 (19.7 %) |
+| gemma3-27b | 1948 of 2658 (73.3 %) | 1035 of 2658 (38.9 %) | 318 of 951 (33.4 %) | 149 of 935 (15.9 %) | 469 of 1544 (30.4 %) | 1191 of 1517 (78.5 %) |
+
+**Table S12.** Arm R against the pivot market with the figures the same models stated there. Decided on after the results.
+
+| model | R less pivot market | for 8 at once |
+|---|---|---|
+| kimi-k2.5 | +9.41 (+5.70 to +13.55) | +9.41 (+4.40 to +15.39) |
+| glm-5 | +20.20 (+12.49 to +29.67) | +20.20 (+10.05 to +33.91) |
+| deepseek-v3.2 | +14.45 (+7.86 to +22.27) | +14.45 (+5.80 to +25.85) |
+| qwen3-235b | +26.88 (+15.14 to +43.17) | +26.88 (+12.27 to +51.00) |
+| nova-pro | -13.04 (-17.00 to -9.57) | -13.04 (-18.82 to -8.34) |
+| mistral-large-3 | +17.55 (+10.56 to +25.85) | +17.55 (+8.35 to +29.60) |
+| gpt-oss-120b | +27.58 (+23.89 to +31.44) | +27.58 (+22.51 to +32.99) |
+| gemma3-27b | +3.66 (-13.16 to +21.58) | +3.66 (-19.53 to +29.73) |
+
+**Table S13.** Arm T against arms R and S, runs 1 and 2 of each. Printed, with the next table and Table 6 of the article, by `agents/round72/auswertung72.py`.
+
+| model | pairs of R and T | R, % of optimum | T | R less T, points | for 8 at once | pairs of T and S | T less S | for 8 at once | T less true queue |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 155 in 80 rounds | 96.01 | 95.14 | +0.87 (+0.30 to +1.59) | +0.87 (+0.14 to +1.92) | 149 in 79 rounds | +26.00 (+15.79 to +37.86) | +26.00 (+12.80 to +43.27) | -0.87 (-1.59 to -0.30) |
+| glm-5 | 152 in 80 rounds | 94.87 | 84.56 | +10.32 (+6.02 to +15.54) | +10.32 (+4.67 to +18.24) | 124 in 73 rounds | -0.45 (-5.85 to +7.01) | -0.45 (-7.51 to +10.94) | -11.43 (-16.56 to -7.28) |
+| deepseek-v3.2 | 151 in 80 rounds | 95.81 | 87.99 | +7.81 (+5.61 to +10.29) | +7.81 (+4.91 to +11.42) | 138 in 80 rounds | +25.89 (+15.62 to +37.98) | +25.89 (+12.34 to +43.27) | -8.05 (-10.52 to -5.84) |
+| qwen3-235b | 155 in 80 rounds | 95.90 | 95.75 | +0.15 (0.00 to +0.36) | +0.15 (-0.04 to +0.46) | 147 in 79 rounds | +2.20 (+1.39 to +3.16) | +2.20 (+1.10 to +3.56) | -0.21 (-0.43 to -0.05) |
+| nova-pro | 158 in 80 rounds | 84.70 | 86.82 | -2.13 (-7.27 to +3.12) | -2.13 (-9.45 to +5.32) | 158 in 80 rounds | -6.25 (-10.47 to -2.95) | -6.25 (-12.48 to -1.94) | -9.17 (-13.41 to -5.97) |
+| mistral-large-3 | 123 in 71 rounds | 92.08 | 47.57 | +44.51 (+30.96 to +61.49) | +44.51 (+26.85 to +69.91) | 122 in 70 rounds | -33.87 (-52.11 to -18.31) | -33.87 (-61.01 to -13.09) | -48.70 (-66.01 to -34.90) |
+| gpt-oss-120b | 160 in 80 rounds | 94.65 | 87.43 | +7.22 (+3.41 to +12.06) | +7.22 (+2.39 to +14.32) | 152 in 79 rounds | +24.85 (+12.28 to +42.27) | +24.85 (+8.57 to +51.53) | -8.54 (-13.50 to -4.66) |
+| gemma3-27b | 149 in 79 rounds | 44.34 | 76.98 | -32.64 (-47.51 to -20.65) | -32.64 (-54.68 to -16.88) | 149 in 79 rounds | -18.70 (-24.11 to -14.04) | -18.70 (-26.54 to -12.46) | -19.15 (-24.53 to -14.49) |
+
+**Table S14.** What arm T states, against arm S, and how often each arm takes the best way.
+
+| model | T: all figures true | S: the same | T: cost of time stated as 0 | S: the same | T: median worth, % | S | T: best way | S | R: best way |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 1350 of 1767 (76.4 %) | 1324 of 1766 (75.0 %) | 260 of 1211 (21.5 %) | 299 of 1212 (24.7 %) | 100.0 | 100.0 | 1756 of 1767 (99.4 %) | 1632 of 1766 (92.4 %) | 1772 of 1772 (100.0 %) |
+| glm-5 | 1543 of 1766 (87.4 %) | 1566 of 1737 (90.2 %) | 84 of 1210 (6.9 %) | 80 of 1190 (6.7 %) | 100.0 | 100.0 | 1654 of 1766 (93.7 %) | 1682 of 1737 (96.8 %) | 1759 of 1770 (99.4 %) |
+| deepseek-v3.2 | 964 of 1763 (54.7 %) | 977 of 1759 (55.5 %) | 354 of 1206 (29.4 %) | 380 of 1204 (31.6 %) | 100.0 | 100.0 | 1670 of 1763 (94.7 %) | 1493 of 1759 (84.9 %) | 1767 of 1772 (99.7 %) |
+| qwen3-235b | 1664 of 1767 (94.2 %) | 1498 of 1763 (85.0 %) | 38 of 1210 (3.1 %) | 106 of 1206 (8.8 %) | 100.0 | 100.0 | 1761 of 1767 (99.7 %) | 1688 of 1763 (95.7 %) | 1769 of 1772 (99.8 %) |
+| nova-pro | 442 of 1770 (25.0 %) | 950 of 1772 (53.6 %) | 41 of 1212 (3.4 %) | 87 of 1214 (7.2 %) | 100.0 | 100.0 | 1616 of 1770 (91.3 %) | 1698 of 1772 (95.8 %) | 1616 of 1772 (91.2 %) |
+| mistral-large-3 | 891 of 1732 (51.4 %) | 1373 of 1770 (77.6 %) | 287 of 1182 (24.3 %) | 143 of 1213 (11.8 %) | 100.0 | 100.0 | 1390 of 1732 (80.3 %) | 1608 of 1770 (90.8 %) | 1726 of 1770 (97.5 %) |
+| gpt-oss-120b | 889 of 1772 (50.2 %) | 639 of 1763 (36.2 %) | 464 of 1214 (38.2 %) | 635 of 1205 (52.7 %) | 100.0 | 100.0 | 1699 of 1772 (95.9 %) | 1504 of 1763 (85.3 %) | 1759 of 1772 (99.3 %) |
+| gemma3-27b | 997 of 1761 (56.6 %) | 1621 of 1772 (91.5 %) | 74 of 1203 (6.2 %) | 0 of 1214 (0.0 %) | 100.0 | 100.0 | 1533 of 1761 (87.1 %) | 1751 of 1772 (98.8 %) | 1285 of 1772 (72.5 %) |
+
+**Table S15.** All four arms over every round-run of runs 1 and 2, where an answer that cannot be read leaves its order out; and what 1000 calls cost, in USD at the platform's price per token.
+Decided on after the results.
+
+| model | R, % of optimum | T | S | C | not readable in T | cost: C | S | R | T |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 95.96 | 94.91 | 69.69 | 69.84 | 5 | 0.319 | 0.476 | 0.531 | 1.664 |
+| glm-5 | 94.72 | 85.13 | 87.51 | 27.48 | 6 | 0.254 | 0.279 | 0.743 | 1.116 |
+| deepseek-v3.2 | 95.73 | 87.70 | 61.22 | 23.46 | 9 | 0.146 | 0.206 | 0.346 | 1.127 |
+| qwen3-235b | 95.90 | 95.63 | 93.20 | 28.22 | 5 | 0.061 | 0.068 | 0.184 | 1.072 |
+| nova-pro | 84.67 | 86.73 | 93.18 | 18.38 | 2 | 0.222 | 0.256 | 0.668 | 0.792 |
+| mistral-large-3 | 91.64 | 44.30 | 82.35 | 15.71 | 40 | 0.124 | 0.139 | 0.350 | 0.663 |
+| gpt-oss-120b | 94.65 | 87.43 | 61.65 | 93.45 | 0 | 0.107 | 0.267 | 0.155 | 0.357 |
+| gemma3-27b | 45.57 | 76.84 | 95.50 | 13.36 | 11 | 0.051 | 0.060 | 0.092 | 0.122 |
+| all eight | | | | | | 0.160 | 0.219 | 0.384 | 0.864 |
+
+*Against what was written before the calls.* Arm R: room was to count as a help at 5 points or more above arm C, clear for 8 comparisons at once; it helps the six that had chosen badly, and 4 of them end at most
+5 points below arm S. The reading written down for that outcome was that a program still does better; it does not fit, because these 4 end above arm S. Arm T: "it hardly matters" (at most 5 points between R and T), "choosing is better"
+and "stating is better" (at least 5 points, clear) each needed 5 of the eight; they came for 3, 4 and 1, so the result is told by model.
+
+### S7 Different models in one round (to Section 6.1)
+
+*Procedure.* No new calls: the answers of the eight on the 80 large rounds (Table 2) are put together anew. For each buyer of a round a model and one of its three runs are drawn, three
+draws a round, among the pairs whose answers to this buyer are valid under all three rules; each rule then uses the same draws, with the answer given under that rule. A market of one
+model uses its first run in which every answer is valid; for some rounds there is none (last column). Intervals: 4000 draws of the rounds. Decided on after the results of Table 2 were known. Printed by
+`agents/gemischte_maerkte.py tabelle` in auction.
+
+**Table S16.** Rounds with models drawn from the eight ("mixed") and the mean of the rounds of one model.
+
+| rule | mixed market, % of optimum | mean of the markets of one model | mixed less that mean, points | mixed less mixed under pivot, points | rounds with all eight |
+|---|---|---|---|---|---|
+| pivot | 75.02 (66.52 to 81.46) | 73.76 (66.70 to 79.32) | 1.26 (-4.29 to 7.35) | – | 80 |
+| pay-as-bid | 75.89 (67.43 to 82.37) | 76.43 (69.44 to 82.20) | -0.53 (-5.77 to 4.96) | 0.88 (-6.90 to 7.76) | 79 |
+| list-price | 69.57 (54.27 to 80.76) | 72.23 (62.67 to 79.50) | -2.66 (-11.09 to 3.78) | -5.44 (-20.11 to 5.49) | 69 |
+
+**Table S17.** A buyer that states its true orders in a mixed round, against the same buyer among truthful ones (595 buyers in three draws). Of what it keeps among truthful buyers it keeps 100.49 % under the pivot rule, with an interval that holds 100,
+and 98.91 % under list prices; the difference is 1.59 points before rounding (0.88 to 2.34).
+
+| rule | truthful buyer among the eight: worth of its orders done, % of that among truthful buyers | what it keeps, % | better off / as before / worse off | below nothing |
+|---|---|---|---|---|
+| pivot | 100.16 (100.01 to 100.32) | 100.49 (99.80 to 101.25) | 194 / 1501 / 90 | 0 of 1785 (among truthful buyers 0) |
+| pay-as-bid | 100.26 (100.02 to 100.51) | nothing, by the rule | 0 / 1785 / 0 | 0 of 1785 (among truthful buyers 0) |
+| list-price | 99.16 (98.59 to 99.61) | 98.91 (98.28 to 99.46) | 60 / 1618 / 107 | 4 of 1785 (among truthful buyers 3) |
+
+**Table S18.** Surplus in % of the optimum when a share of the buyers of a model's round, drawn once a round, state their true orders instead.
+
+Pivot:
+
+| model | no truthful buyer | about 1/4 truthful | about 1/2 | about 3/4 | rounds |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 84.44 | 90.46 | 94.05 | 96.17 | 80 |
+| glm-5 | 73.40 | 82.26 | 87.21 | 91.42 | 80 |
+| deepseek-v3.2 | 83.60 | 87.55 | 90.37 | 94.12 | 80 |
+| qwen3-235b | 69.70 | 83.08 | 86.44 | 94.10 | 80 |
+| nova-pro | 97.35 | 97.61 | 97.73 | 98.17 | 80 |
+| mistral-large-3 | 70.09 | 78.30 | 82.19 | 88.76 | 80 |
+| gpt-oss-120b | 69.21 | 78.71 | 85.63 | 94.11 | 80 |
+| gemma3-27b | 42.30 | 51.53 | 55.81 | 76.52 | 80 |
+
+Pay-as-bid:
+
+| model | no truthful buyer | about 1/4 truthful | about 1/2 | about 3/4 | rounds |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 89.79 | 94.15 | 96.39 | 98.10 | 80 |
+| glm-5 | 75.31 | 79.97 | 86.08 | 89.53 | 80 |
+| deepseek-v3.2 | 84.57 | 87.62 | 93.36 | 96.20 | 80 |
+| qwen3-235b | 72.35 | 82.05 | 86.05 | 90.48 | 79 |
+| nova-pro | 97.51 | 98.02 | 98.56 | 99.48 | 80 |
+| mistral-large-3 | 77.59 | 85.05 | 89.38 | 97.68 | 80 |
+| gpt-oss-120b | 61.54 | 72.82 | 77.97 | 86.51 | 80 |
+| gemma3-27b | 52.28 | 70.49 | 76.25 | 90.77 | 80 |
+
+List prices:
+
+| model | no truthful buyer | about 1/4 truthful | about 1/2 | about 3/4 | rounds |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 73.37 | 78.97 | 90.24 | 93.28 | 80 |
+| glm-5 | 83.94 | 87.23 | 89.26 | 96.50 | 80 |
+| deepseek-v3.2 | 65.15 | 75.86 | 84.00 | 93.79 | 80 |
+| qwen3-235b | 90.31 | 92.65 | 95.68 | 97.27 | 80 |
+| nova-pro | 56.38 | 66.46 | 78.83 | 90.07 | 69 |
+| mistral-large-3 | 64.65 | 70.99 | 76.66 | 91.10 | 80 |
+| gpt-oss-120b | 68.81 | 74.97 | 84.80 | 88.47 | 80 |
+| gemma3-27b | 75.29 | 82.06 | 84.38 | 93.59 | 80 |
+
