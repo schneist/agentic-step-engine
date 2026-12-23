@@ -246,3 +246,13 @@ Nutzer 23.12.: „Ja, messen und danach alles in den Entwurf einarbeiten“, auf
 Dazu je Modell, ob Platz beim Melden hilft: T mindestens 5 Punkte über S, klar. Bei qwen3-235b, nova-pro und gemma3-27b liegt S schon höchstens 5 Punkte unter der Warteschlange mit wahren Zahlen; dort kann es kaum helfen, nur schaden.
 
 **Grenzen, vorher bekannt.** T läuft einige Stunden nach S und R. Der Satz gibt Platz und fordert zum Nachdenken auf; beides ist nicht getrennt.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Probe zu Versuch 72 (23. Dezember)
+
+Bei 682 von 712 Aufrufen am Betrag angehalten, wie vorgesehen: **0.5970 USD** (Preis der Plattform je Token, gemessen), 621 s. Tabelle in auction, `agents/README.md`, „Trial 72“; Rohantworten `v72-probe.tgz` auf `rohdaten`.
+
+- **Teurer als gedacht:** Beim Melden schreiben die Modelle viel länger als beim Wählen. Hochrechnung aus dem Mittel je Modell: 12.57 USD für 2 Läufe, 18.86 USD für 3 (gemessen, Geld über die Cloud-API). Genannt waren 8.67 USD ohne Probe.
+- **Lesbar:** 4 Antworten nennen den Wert 0, den der Markt nicht annimmt; sie lassen den Auftrag aus, wie in Arm S.
+- **Keine Deutung:** T wird mit R und S erst nach der Serie verglichen.
+
+Die Serie mit 3 Läufen passt nicht in die freigegebenen 15 USD und ist nicht gestartet. Die Frage nach 2 Läufen steht beim Nutzer.
