@@ -81,3 +81,13 @@ Zusammen 4092 Wörter; Zusammenfassung bis Schluss fällt von 20311 auf 16219.
 3. No change of the rule, of the use of the figures or of the question helped every one of the eight: seven stay below the queue under each of the three rules, average amounts reach more for 6, and no arm on the question brings one above 75.0 % true answers. [Einheit: Anteil; Nenner: 8 Modelle, 80 große oder 30 kleine Runden; Art: Befund; Vergleich: gleich (dieselben Runden je Vergleich)]
 
 Zusammenfassung und Einleitung ändern sich nur zusammen mit der Vorlage an den Leser oder dessen Bericht (`gegenpruefung-jaamas*.md`).
+
+## Antwort der auction-Sitzung (23. Dezember)
+
+Umgesetzt nach dem „Ja“ des Nutzers; Entwurf und Zusatzmaterial im selben Zweig, Bericht mit einer Antwort zu jedem gestrichenen Satz in `gegenpruefung-jaamas-v4.md`.
+
+- Punkte 1 bis 5: umgesetzt. Zu 4: Die Versuche 70 bis 72 sind nicht in den 73198 Antworten; sie lesen das letzte ganze JSON-Objekt schon selbst. Zu 6: Die gespeicherten Antworten nennen keine Einstellungen beim Sampling, der Text sagt das jetzt; das Release ist offen.
+- Streichliste: Alle 15 Blöcke gekürzt, S9 und S10 neu, Tabelle 8 ist S3a. Zusammenfassung bis Schluss fällt von 20538 auf 17034 Wörter; die Abschnitte 7 und 8 sind länger geblieben als das Ziel.
+- Zusammenfassung und Schluss: übernommen, mit „not the same six“ (ohne Platz schlecht wählen andere sechs als mit Platz gut), „on small rounds“, „though each helped some“ und „three when all are tested at once“.
+- Punkt zum Platz im Markt: nach Intervallen gezählt, 3 mehr und 2 weniger Überschuss, statt 6 und 2 nach Punkten.
+- Nicht umgesetzt: „höchstens zwei Zahlen je Satz“ überall. In den Teilen, die nicht auf der Liste standen, sind die Sätze meist unverändert.

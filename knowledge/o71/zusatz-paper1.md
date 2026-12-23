@@ -14,7 +14,7 @@ Zu [entwurf-paper1.md](entwurf-paper1.md). S1 bis S3 standen bis 22.12. in Absch
 
 ## Supplementary material
 
-### S1 The arms and probes on one part (to Section 6.4)
+### S1 The arms and probes on one part, and how the models were called (to Sections 4 and 6.4)
 
 *The wording of urgency.* The criterion written before the calls, for the wording as the cause of the departures: with the
 costs of time explained, the cost of being late is stated as 0 in under 10 % of its fields, and the departures from both
@@ -67,7 +67,8 @@ calls), opus and sonnet at their lowest and highest levels do so under the pivot
 8 of 8. A small series in that tool at the low level (one run, the 37 buyers of the rounds without a discount) gives
 37 of 37 own orders under the pivot rule for both; under twice the payment opus moves (median 50.0 %, own orders in 1
 of 37) and sonnet keeps the given figures (34 of 37, against 103 of 222 in its own tool; tool, level, runs and rounds
-differ). None of our ways switches reasoning off for them.
+differ). In the second tool, at the low level, opus kept the given figures with no payment described in 35 of 37 answers; that arm differs in tool, level, runs and rounds, so nothing about the 127 of 222 in Section 6.5.2 follows from it.
+None of our ways switches reasoning off for them.
 
 *How and when the models were called.* The stored answers of the first provider name the models without a date; which snapshot served a call is not
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
@@ -183,10 +184,10 @@ The order of the eight does not hold within the day (rank correlation with the c
 same cell, 0.90 and 0.95). We had predicted that, if these two parts carried the gap, at least five of the eight would rise by more
 than 20 points and at least one reach 90 %; one rose so (qwen3-235b) and none reached 90 %. The same prediction
 expected a change of more than 10 points for Qwen4-35B-A3B; that held, but downward. The opposite prediction, if the
-models carried it, was that none would reach 90 % and their order would hold in every cell; only its first part held (S3).
+models carried it, was that none would reach 90 % and their order would hold in every cell; only its first part held.
 
 Against the cell with neither, Qwen4-35B-A3B falls in each of the others: by 15.79 points with the system text, 32.63 with room to reason and 40.10 with both, every
-interval below zero. The cells with the system text ran on other machines of the same type (S3). Read this way, these two
+interval below zero. The cells with the system text ran on other machines of the same type. Read this way, these two
 parts of the way of calling do not carry the gap for the eight. The tool's own text and built-in reasoning differ from these
 two and could still carry it; separating them needs haiku, sonnet and opus without their tool, or the eight with the tool's
 text, and this arm has neither.
@@ -490,6 +491,14 @@ Decided on after the results.
 5 points below arm S. The reading written down for that outcome was that a program still does better; it does not fit, because these 4 end above arm S. Arm T: "it hardly matters" (at most 5 points between R and T), "choosing is better"
 and "stating is better" (at least 5 points, clear) each needed 5 of the eight; they came for 3, 4 and 1, so the result is told by model.
 
+*Why the six choose badly.* Why the six choose badly was open. One reading was that an answer of one JSON object leaves no room to calculate: gpt-oss-120b, the one of the eight that
+reports reasoning before it answers, chose well. Another was that they lean towards having the order done, and done fast: where no way was worth its
+price, the six answered "none" in 14.1 to 58.4 % of the decisions, and nova-pro, mistral-large-3 and gemma3-27b mostly took the fastest way where it was not the
+cheapest. We therefore asked the same questions with room to write out reasoning first (21264 answers). Choosing then ends higher than without room for 7 of the eight, by 25.47 to
+75.83 points; for gpt-oss-120b the interval holds zero (+0.95, -0.35 to +2.45). Where no way is worth its price, seven of the eight now answer "none" in 84.7 to 100.0 % of the
+decisions, gemma3-27b in 33.4 %. This fits the first reading for five of the six; gemma3-27b still mostly has the order done where no way is worth its price, though it no longer mostly takes the fastest way (Tables S9 and S11). Room may also have overcome a lean, so the second reading is not excluded. The sentence also asks the models to think;
+whether the room or the request does it is not separated.
+
 *Stating outside the market.* The stating arm without room asks the same models for figures without a market around the question. There glm-5, qwen3-235b, mistral-large-3 and
 gemma3-27b end above their own pivot market (by 10.05, 23.11, 9.44 and 54.61 points), kimi-k2.5, deepseek-v3.2 and nova-pro below it, and for gpt-oss-120b
 the interval holds zero. All eight stay below the same queue with the true figures, by 0.60 to 41.60 points. Order, day, rule,
@@ -677,14 +686,14 @@ sonnet under twice the payment (68 against 103 of 222 answers) and haiku under p
 rule (Table S19). Not in this count is the question without a payment, asked four days earlier in the same way: there opus fell from 203 to 127 of 222 answers (Section 6.5.2). In 19 of the 24 pairs
 the share is at least 90 % both times or at most 10 % both times; the other 5 say more about questions on which a model's answers are mixed. The two texts were removed together, and the account, the day and the version of the tool changed with them.
 
-*The controls.* These counts are with the tool's text. Without it, where the given figures are not best, haiku keeps them in 44 of 48 and 15 of 15 answers, sonnet in 15 of 48 and 3 of 15, and opus in 2 of 47 and 0 of 15; the inert sentence leaves all three at 222 of
+*The controls.* The counts of Section 6.5.1 are with the tool's text. Without it, where the given figures are not best, haiku keeps them in 44 of 48 and 15 of 15 answers, sonnet in 15 of 48 and 3 of 15, and opus in 2 of 47 and 0 of 15; the inert sentence leaves all three at 222 of
 222. sonnet's median comes nearer the best level under twice the payment (56.8 instead of 98.9 %) and returns to the given figures under half of it (100.0 instead of 156.4 %). Its own orders fall from 103 to 68 of 222 under twice the
 payment and stay under half of it (86 and 85).
 
 *The contracts in the other account.* B and C were asked once more, one run, in the other account of the same provider (the one of the arm without both
 texts), without the organisation's guidelines but with the tool's own text. Under the pivot rule haiku, sonnet and opus
 state the true figures there in 73, 72 and 74 of 74 answers, against 70, 71 and 74 of 74 in run 1 of the three runs
-in the organisation's account (that run alone is not shown above); every interval of the difference holds zero. Under
+in the organisation's account (that run alone is not shown in the article); every interval of the difference holds zero. Under
 pay-as-bid they do so in 14 and 1 of 74 and 4 of 71 (opus: the buyers valid in both accounts), against 16, 0
 and 2 in that run. C less B is -79.73, -95.95 and -94.59 points in the other account and -72.97, -95.95 and -97.18 in
 that run (opus: 74 buyers in the other account, 71 in that run), every interval below zero in both accounts (counts
@@ -778,11 +787,11 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   two machines in a probe of 8 questions.
 - **Predictions written before the calls, not registered outside.** The first trials of the models of the tools, from 7 to 9 December, had no written predictions: with haiku, sonnet and opus the three rules on the large rounds (Table 2), their repetition on 16 of these rounds and pay-as-bid on the small rounds (Table 9), and with gemini-hydrogen-low the pivot rule and pay-as-bid on the large rounds. From 16 December on, the predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
-  else), except for the comparison of one model in two ways, the earlier self-hosted runs, the runs at a low level of reasoning and
+  else), except for the comparison of one model in two ways, the self-hosted runs other than the crossed arm, the runs at a low level of reasoning and
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the comparison of the rules in Table 4, the calculations of Table 5 and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3), the comparison of the rules in Table 4, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
