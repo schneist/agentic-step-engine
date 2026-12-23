@@ -124,3 +124,132 @@ agent give it: check the agent, not only the rule.
 - A3. On the small rounds, room to write out reasoning raises the surplus of the pivot market for 3 of the eight (kimi-k2.5, glm-5, deepseek-v3.2) and lowers it for 2 (nova-pro, mistral-large-3); asked on one day with the plain question it does so for 3 (kimi-k2.5, qwen3-235b, gemma3-27b) and the same 2; a short system text raises it for gemma3-27b and lowers it for mistral-large-3. [Einheit: Anteil; Nenner: 23 bis 30 Runden je Modell und Arm; Art: Rechnung; Vergleich: gleich (dieselben Runden, Regel und Modelle; der erste Teil an verschiedenen Tagen)]
 
 Vom Leser nicht gelesen: die zweite Fassung der Geschichte und der Zusammenfassung und A1 bis A3. Sie gehen nach dem „ja“ des Nutzers an ihn, vor dem Umbau.
+
+## Zweiter Bericht des Lesers (23. Dezember) und die dritte Fassung
+
+Nutzer 23.12.: „Ja, Entwurf umbauen und die Serie mit höchstens 12 USD starten“. Der Leser hat danach die zweite Fassung, A1 bis A3 und die Skripte dazu gelesen. Sein Haupteinwand: Die Warteschlange „mit einer angenommenen Dringlichkeit für alle“ (66.64 %) enthält ihr vor, was dieser Markt immer weiß. Ein Agent meldet nur Beträge; ob ein Auftrag Wartekosten oder eine Frist hat, für welchen Zeitraum und bis wann, übernimmt der Markt aus dem Auftrag (`melden.stated_orders`). Gerecht ist der Vergleich mit Durchschnittsbeträgen an derselben Stelle.
+
+Nachgerechnet mit eigenem Code (auction `914bc71`, `agents/mittlere_dringlichkeit.py`): dieselben Zahlen wie beim Leser. A1 und A2 tragen damit keinen Satz der Geschichte mehr; die Reihenfolge der Geschichte und der Aufbau, denen der Nutzer zugestimmt hat, bleiben.
+
+- Satz 1 heißt jetzt: Capacity is scarce, and a market has to know worth and urgency; given who has a waiting cost or a deadline, true amounts add about 3 points over average ones on these rounds.
+- Satz 4 heißt jetzt: For six of the eight, misstated costs of time cost more than misstated worths, and for six, average amounts would have served the market better than the stated ones.
+- Satz 6 bekommt „on the small rounds“.
+- Neu nach Satz 6: Letting the agents choose a supplier themselves was worse than asking for figures for six of the eight, and better for one (Versuch 70).
+
+### Aussagen dazu
+
+- A4. With the true worths and average amounts for the costs of time (16 for waiting, 200 for being late), the pivot market reaches 96.81 % of the optimum on the 80 large rounds and the queue 93.29 %; half and twice these amounts give 93.92 and 94.62 % in the market. [Einheit: Anteil; Nenner: 80 Runden; Art: Rechnung; Vergleich: gleich (dieselben Runden, gezählt mit den wahren Zahlen)]
+- A5. With the worths the models state, average amounts for the costs of time reach more than the stated ones for 6 of the eight, by 5.00 to 55.01 points, less for nova-pro, by 1.76, and for gpt-oss-120b the interval holds zero; with all 8 tested at once it stays so for the 6, and for nova-pro the interval holds zero. With half and with twice the averages it stays so for 5 of the 6, not for kimi-k2.5. [Einheit: Anteil; Nenner: 80 Runden je Modell, 219 bis 240 Runden-Läufe; Art: Rechnung; Vergleich: gleich (dieselben Runden-Läufe und gemeldeten Werte; nach den Ergebnissen beschlossen, der Text nennt es)]
+- A6. A71 bis A75 in auction, `agents/README.md`, „Trial 70, the series“, tragen den Absatz „Choosing instead of stating“ und S6; 42528 Antworten, 8.0081 USD. [Einheit: Antworten; Nenner: 42528 Aufrufe; Art: Befund; Vergleich: keiner]
+
+- A7. With average amounts in the clearing and in the pivot payment, a buyer that states its true worth can end below zero and do better with another statement: in round klein-1p-grosser-rabatt-9 the buyer kunde-2 ends at -628 with its true worth of 982 and at 0 when it states 1; with the true costs of time in the clearing it ends at 0 both times. [Einheit: Betrag; Nenner: 1 Käufer, das erste Beispiel in der Reihenfolge der Runden; Art: Rechnung; Vergleich: gleich (derselbe Käufer, beide Meldungen am Löser)]
+- A8. A76 in auction, `agents/README.md`, trägt die Sätze dazu, wie die sechs wählen (Tabelle S9). [Einheit: Antworten; Nenner: 2630 bis 2658 Antworten je Modell; Art: Befund; Vergleich: keiner]
+
+### Drittes und viertes Lesen
+
+Der Leser hat den umgebauten Entwurf gelesen (Zusammenfassung, Einleitung, die geänderten Stellen in 3 und 4, die Anfänge von 6.1 bis 6.5, 6.3 mit Tabelle 5, 7, die geänderten Punkte in 8, 9 und S6). Sein Ergebnis: Die Geschichte trägt; sieben Punkte waren zu ändern, alle sind übernommen:
+
+- Die Durchschnitte waren zu günstig dargestellt: Satz 1 (Proposition 1) deckt einen solchen Markt nicht (A7), und die Werte stammen aus einer Frage, die auch nach den Zeitkosten fragte.
+- Zum schlechten Wählen stehen jetzt zwei Lesarten: kein Platz zum Rechnen, oder ein Hang, den Auftrag erledigt zu bekommen, und schnell (A8).
+- Es sind nicht dieselben sechs Modelle: nova-pro steht beim Wählen an der Stelle von kimi-k2.5.
+- „One average amount for all“ war falsch; es sind zwei Beträge, und man muss wissen, welcher Auftrag welche Art hat.
+- Dazu Berichtigungen in 4 (Intervalle, Verweis auf 5, was nur Arm S sagt), 7, 8 und 9.
+
+Beim vierten Lesen (nur die Unterschiede und Tabelle S9) kein falscher Satz, drei zu stark; berichtigt in seinem Wortlaut, die Zahlen zu deepseek-v3.2 aus `fehlwahl.py`.
+
+Vom Leser nicht gelesen: Abschnitt 2, Tabelle 1, der unveränderte Teil zu den Verträgen, Anhänge A bis C außer den Überschriften von C, S1 bis S5, die Literaturliste, das Informationsblatt und die drei Berichtigungen nach dem vierten Lesen.
+
+### Zusammenfassung, dritte Fassung
+
+Agents built on language models compete for scarce model capacity. To ration it well, a market needs to know what each
+request is worth and what waiting costs its owner. Under the Clarke pivot, which charges each buyer what its presence
+costs the others, the truth is a best answer. We gave thirteen models a buyer's true figures, explained
+the rule and asked what they state. Five, called through their providers' tools, almost always stated them.
+Eight, called through a cloud API, did so in 20.7 to 68.9 % of valid answers on larger rounds; for six, misstated
+costs of time cost more surplus than misstated worths. No change we tried repaired all eight. In
+comparisons added later, at least one of two simpler payment rules reached more surplus for 4 (3 with all 16 tested at once), but which
+depends on the model, and average amounts in place of the stated costs of time would have reached more for six.
+Letting the agents choose a supplier was worse than asking for figures for 6 (not the same six) and better for one. On small
+rounds, explaining the costs of time, room to reason and a system text left all eight at or below 75.0 % true answers, though surplus
+rose for some. Model and way of calling vary together, so why the groups differ is open. A rule that makes the truth a
+best answer does not make an agent give it: check the agent, not only the rule.
+
+### Wo die alten Abschnitte stehen
+
+Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 6.4 → 6.5.2, 6.5 → 6.5.3. Tabellen: 2 → 8, 3 → 6, 3b → 7, 4 → 2, 4b → 4, 5 → 3, 6 → 9; Tabelle 5 ist neu.
+
+### Kennungen der Kürzungsprobe
+
+- K-d7f689: Kopf der Datei, neu gefasst.
+- K-544981: Kopf, neu gefasst; `d7df6a5` bleibt genannt.
+- K-a9b009: Kopf, neu gefasst.
+- K-8a70f6: Kopf, neu gefasst; die Vorlage bleibt im Verlauf.
+- K-9e45a0: Kopf, neu gefasst.
+- K-43983a: Kopf, neu gefasst.
+- K-ecf539: Zusammenfassung: steht kürzer da („Under the Clarke pivot, … the truth is a best answer“).
+- K-8b8c55: Zusammenfassung: dass ein Modell alle Käufer spielt, steht in 4, 6.2 und 8; aus Platz gestrichen.
+- K-3ae19f: steht anders da („with seven of the eight it falls below that queue“).
+- K-8c65e5: Beiträge, neu gegliedert; „small rounds only“ steht in Beitrag 2 und 8.
+- K-43a536: Beiträge, neu gegliedert; steht in Beitrag 3.
+- K-e38991: steht genauer da (6.4 und 6.5.3).
+- K-ac79c4: Zwischentitel, heißt jetzt „Under the other rules“.
+- K-a93cd0: nur die Nummer der Tabelle.
+- K-677d42: Zählung: Tabelle 4, Tabelle 5, C.6 und S5: keine Änderung bringt alle acht an die Warteschlange mit wahren Zahlen.
+- K-70e675: `intervalle.py` (strict), `mittlere_dringlichkeit.py`.
+- K-0ea301: Tabellen 6 und 7, größter Wert 75.0.
+- K-e241a1: Folgerung, kein Befund.
+- K-023427: Folgerung aus dem Modell der Warteschlange, kein Befund.
+- K-dfafcc: Aufzählung der Arme.
+- K-9a77a1: Tabelle C.6: 4 von 4 darunter.
+- K-86f5cc: Tabellen 6 und 7, größter Wert 75.0.
+- K-67a96a: Tabellen 6 und 7: kleine Runden; die großen haben diese Arme nicht.
+- K-15c6d2: Aufzählung der Arme.
+- K-882573: `melden.stated_orders`: übernimmt Art, Zeitraum und Frist aus dem Auftrag.
+- K-cce9d6: `mittlere_dringlichkeit.py`.
+- K-9525ba: unverändert, nur der Verweis auf Abschnitt 5.
+- K-d89499: unverändert, nur Nummer.
+- K-8d7842: folgt aus der Rechnung (`own_gain` mit wahren Zahlen).
+- K-235520: Beschreibung des Arms.
+- K-76c177: `auswertung70.py`.
+- K-9d4787: unverändert, nur Nummern.
+- K-707ae0: unverändert, nur Umbruch.
+- K-fdbae7: Wegweiser.
+- K-0aefb4: unverändert, nur Nummern.
+- K-a86448: unverändert, nur Nummern.
+- K-aa367b: unverändert, nur Nummer.
+- K-1f35a8: unverändert, nur Nummer.
+- K-3fdb5c: `warteschlange_gemeldet.py`: 4 darüber, 4 mit Null, 0 darunter.
+- K-cd0e75: `mittlere_dringlichkeit.py`, Zeile „8 at once“: 6 unter null, 0 darüber.
+- K-8f19da: `auswertung70.py`, Spalte „for 8 at once“.
+- K-b96623: `auswertung70.py`: 54.41 ist der kleinste der 8 Werte von S.
+- K-694094: Lesart, so benannt (A75); Abschnitt 8 nennt die Zählung zum Reasoning.
+- K-144535: `fehlwahl.py`.
+- K-318f0b: `fehlwahl.py`.
+- K-5ccea5: `auswertung70.py`: 8 von 8 unter null.
+- K-657405: Beschreibung der beiden Versuche.
+- K-28467f: `frage_ueberschuss.py`: 0 unter null.
+- K-07b291: `frage_ueberschuss.py`.
+- K-191c54: Tabellen 6 und 7.
+- K-0c9667: unverändert, nur Nummer.
+- K-1161c9: unverändert, nur Nummern.
+- K-d7a169: Wegweiser.
+- K-9221e0: unverändert, Satz geteilt.
+- K-c9926d: unverändert, nur Nummer.
+- K-a1e6e5: unverändert, Satz geteilt.
+- K-bfab87: unverändert, nur Nummer.
+- K-ac9629: `durchschnitt_beispiel.py`.
+- K-f63245: unverändert, nur Nummer.
+- K-249b39: unverändert, nur Nummer.
+- K-8ea346: unverändert, nur Nummern.
+- K-4d957a: unverändert, nur Nummer.
+- K-41de26: unverändert, nur Nummer.
+- K-05ef00: unverändert, nur Nummern.
+- K-5b6854: `melden.stated_orders`.
+- K-ba89e3: `ohne_dringlichkeit.py`.
+- K-b06483: Beschreibung der Frage (S6).
+- K-c80ded: Wortlaut beider Arme in S6.
+- K-2b7c2c: Annahme des Modells (Abschnitt 3), kein Befund.
+- K-b40d9e: unverändert, Satz geteilt.
+- K-b83d95: Tabelle C.6: 4 von 4.
+- K-741910: Folgerung, kein Befund.
+- K-4685da: Verzeichnis der Anhänge.

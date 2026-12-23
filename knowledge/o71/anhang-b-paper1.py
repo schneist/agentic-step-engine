@@ -133,7 +133,7 @@ def main(argv):
     assert len(d) == 1 and d[0].startswith("What you pay: ")
     body += ["Under **pay-as-bid** (the charged rule) the paragraph \"What you pay\" is the one of B.1.", ""]
     assert d[0] == changed(big, q("v42", "v42/fragen", LARGE, "pay-as-bid"))[0]
-    body += ["### B.3 Controls", "", "Only the paragraph \"What you pay\" changes (Section 4).", ""]
+    body += ["### B.3 Controls", "", "Only the paragraph \"What you pay\" changes (Section 5).", ""]
     names = dict(zip(CONTROLS, ("Scaled, twice the payment", "Scaled, half the payment", "Shifted, 100 more", "Shifted, 100 less",
                                 "The inert sentence", "No payment described")))
     for rule in CONTROLS:
@@ -169,7 +169,7 @@ def main(argv):
     da, db = changed(base, a), changed(a, b)
     assert len(da) == 4 and all(x.startswith("- order") for x in db + da[2:]) and len(db) == 2
     assert changed(b, c) == changed(base, q("v67", "fragen/alt-pay-as-bid", SMALL, "pay-as-bid"))
-    body += ["### B.6 Figures from contracts (Section 6.5)", "", "**A, as contracts.** The goal, the heading of the orders and their lines change:", "",
+    body += ["### B.6 Figures from contracts (Section 6.5.3)", "", "**A, as contracts.** The goal, the heading of the orders and their lines change:", "",
              paragraphs(da[:2]), "", fields(da[2:]), "",
              "**B, in parts.** As A, with these lines of the orders:", "", fields(db), "",
              "**C, in parts, the charged rule.** As B, with the paragraph \"What you pay\" of pay-as-bid (B.1).", "",
