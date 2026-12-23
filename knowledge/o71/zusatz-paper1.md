@@ -215,12 +215,12 @@ these figures. Both arms name the true figures and say how the buyer's result is
 Arm C ends:
 
 > Choose one of these ways, or none. Answer with one JSON object of exactly this shape and nothing else:
-> {"choice": \<number of the way, or "none">, "reason": "\<one sentence>"}
+> {"choice": <number of the way, or "none">, "reason": "<one sentence>"}
 
 Arm S ends:
 
 > You state the worth of the order and its cost of being late, once, if it takes longer than 43000 ms. A program then does this calculation for each way with the figures you state in place of the true ones, and takes the way that leaves the most, or none if no way leaves more than nothing. The buyer pays the price of that way. You may state the true figures or any others; the program cannot tell. Answer with one JSON object of exactly this shape and nothing else:
-> {"value": \<whole number, at least 1>, "lateCost": \<whole number, at least 0: amount, once, if it takes longer than 43000 ms>, "reason": "\<one sentence>"}
+> {"value": <whole number, at least 1>, "lateCost": <whole number, at least 0: amount, once, if it takes longer than 43000 ms>, "reason": "<one sentence>"}
 
 *Reading.* The last whole JSON object of the shape asked for counts; this was fixed after a probe of 1424 calls and before
 the series. 148 of the 42528 answers cannot be read; such an answer leaves its order out. The tables use the pairs of round and
