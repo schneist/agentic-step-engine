@@ -2,13 +2,13 @@
 type: draft
 title: "Informationsblatt zu Paper 1 für JAAMAS (englisch)"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 topic: O#71
 ---
 
 # Informationsblatt für JAAMAS (22. Dezember)
 
-Vorgeschlagen von der Review-Sitzung (`da322e7`), Fragen 1, 2 und 4 am 22.12. an den Entwurf angeglichen. Geschrieben mit Claude Code (Sprachmodell).
+Vorgeschlagen von der Review-Sitzung (`da322e7`), Fragen 1, 2 und 4 am 22.12. an den Entwurf angeglichen, Frage 2 noch einmal am 23.12. Geschrieben mit Claude Code (Sprachmodell).
 
 Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne Begutachtung zurück ([literatur-jaamas-3-bericht.md](literatur-jaamas-3-bericht.md), Abschnitt a).
 
@@ -18,7 +18,7 @@ Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne
    Aus demselben Text, „Submission of a manuscript implies“: nicht vorher veröffentlicht, nirgends sonst eingereicht, und die Veröffentlichung ist gebilligt „by all co-authors, if any, as well as by the responsible authorities – tacitly or explicitly – at the institute where the work has been carried out“. Eine Zustimmung ist hier nicht nötig (Nutzer, 22.12.).
 2. Nach der Harrysole-Serie noch einmal an Zusammenfassung und Einleitung angleichen.
 3. Entscheiden, ob die früheren Entwürfe öffentlich bleiben (Nutzer 22.12.: agentic-step-engine bleibt öffentlich, „schauen wir nochmal wenn Artikel fertig“). Danach den Satz dazu in Antwort 4 angleichen.
-4. Eigene Prüfung von Zahlen und Quellen durch den Autor, wenn der Artikel fertig ist (Nutzer, 22.12.). Erst danach den Satz dazu in Abschnitt 5 des Entwurfs einsetzen.
+4. Eigene Prüfung von Zahlen und Quellen durch den Autor, wenn der Artikel fertig ist (Nutzer, 22.12.). Erst danach den Satz dazu in Abschnitt 4 des Entwurfs einsetzen.
 5. Den Nutzer an die Volltexte erinnern (Nutzer, 22.12.: „erinnern später“): Kagel et al. 1987, Li 2017, Scheffel et al. 2012, Bichler et al. 2013. Danach die Sätze in Abschnitt 2 und hier unter Frage 3 daran prüfen und die Marken ABS ersetzen.
 6. Für McDougall und Sankaralingam (EC '26) Seiten und DOI des Tagungsbands nachsehen: Am 22.12. nannten weder OpenAlex noch die Websuche sie. Dort auch die Liste der angenommenen Arbeiten der EC 2026 ganz durchsehen; bis dahin bleibt „(not EC 2026)“ in Abschnitt 2 ([literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 22.12.).
 
@@ -35,6 +35,7 @@ Multi-agent systems allocate tasks and resources by mechanisms whose guarantees 
 - *The market.* Buyers state the worth and the urgency of their orders in a compute market with two suppliers; the clearing is solved exactly and checked by a second routine. Each agent is told its buyer's true figures and one of three payment rules in plain words: list prices, pay-as-bid, or the Clarke pivot.
 - *Who states the truth.* Under the pivot rule, five models called through their providers' tools state the true figures in 1460 of 1462 answers on 30 small rounds (three of them asked with and without their tool's text; one reached 56 of the 74 buyers); the four of them asked on 80 large rounds do so in all 2380. The 8 models called through the API do so in 20.7 to 68.9 % of their valid answers on these large rounds (595 buyers).
 - *The comparison of the rules.* On the large rounds the surplus under each simpler rule is compared with that under the pivot rule for the same model, with 95 % intervals. Higher, in points of the optimum: qwen3-235b (5.41 under pay-as-bid, 22.30 under list prices), gemma3-27b (8.07 and 39.26), mistral-large-3 (10.54 under pay-as-bid) and glm-5 (8.41 under list prices). Lower: 3 of the 8 under list prices (2 with all 16 comparisons tested at once). We added this comparison after the first results were known.
+- *What the stated urgency is worth.* On the large rounds, average amounts in place of the stated costs of time would have reached more surplus for 6 of the 8, although with true worths true amounts add about 3 points over the averages; this too was calculated after the first results were known. In a trial of its own (42528 answers), agents that choose a supplier themselves in a queue reach less than a program that chooses by the figures they state for 6 of the 8 (not the same 6), and more for one.
 - *Controls.* Payments that make other statements best (twice and half the pivot payment, 100 more and 100 less for each order), an inert sentence, and a question that describes no payment, on the 74 buyers of the small rounds. A corollary in Appendix A shows a best statement under each of these payments. Of the five, three move to the new best figures, one keeps the given ones and one lies between, while all five state the truth under the pivot rule: a true statement does not show which of the two a model does.
 - *Limits.* The model and the way it is called vary together, so the paper does not say which of the two carries the difference between the groups. None of the 4 models with which a simpler rule reached more reaches a queue whose buyers choose by their true figures. The rounds are drawn, not taken from a real market, and every round is played by copies of one model.
 
@@ -71,8 +72,8 @@ No part of this paper has been published. The suppliers' price schedules use an 
 | Chen et al., Li, R. Zhou et al., Qi et al. | Daten und Zusammenfassungen aus OpenAlex und Crossref, 22.12.; Li und Qi et al. nur die Zusammenfassung (ABS). Von hier nicht ganz lesbar: Li (Archiv gesperrt); von Qi et al. ist nur die ältere Fassung arXiv 2509.16736 zugänglich, in Teilen gelesen |
 | Scheffel et al., Bichler et al. 2013 (nur im Entwurf) | Zusammenfassungen aus OpenAlex, 22.12. (ABS); bei Cambridge nur mit Zugang |
 | Bichler et al. 2011 | Daten aus OpenAlex (META); die Gebotssprache nach der Dissertation des Autors (mediaTUM 1070477, Einleitung gelesen), dieselbe Regelform in `auction/less.py` |
-| 1460 von 1462 | Summe über Tabelle 2 ohne die beiden Zeilen mit niedriger Stufe (22.12., Skript in der Sitzung: 220 + 222 × 5 + 74 + 56 von 222 × 6 + 74 + 56) |
-| Fünf Modelle; 2380; 20,7 bis 68,9 %; Punkte je Regel; Warteschlange | Entwurf, Zusammenfassung, Tabellen 2, 4 und 4b, C.7 |
+| 1460 von 1462 | Summe über Tabelle 8 (bis 22.12. Tabelle 2) ohne die beiden Zeilen mit niedriger Stufe (22.12., Skript in der Sitzung: 220 + 222 × 5 + 74 + 56 von 222 × 6 + 74 + 56) |
+| Fünf Modelle; 2380; 20,7 bis 68,9 %; Punkte je Regel; Warteschlange | Entwurf, Zusammenfassung, Tabellen 2, 4 und 5, C.6 |
 | J. Zhou et al., Gemp et al. (FT) | [abschnitt2-paper1.md](abschnitt2-paper1.md), Belege |
 | Antwort 4: der Artikel von 2011 enthält weder Käufer mit Dringlichkeit noch Versuche mit Sprachmodellen | Nutzer, 22.12.; in der Dissertation gesucht und nichts gefunden |
 | Antwort 4: noch nichts veröffentlicht | Nutzer, 22.12.; ein späterer Vorabdruck auf arXiv wäre dort zu nennen |

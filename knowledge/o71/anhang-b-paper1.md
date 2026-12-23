@@ -116,7 +116,7 @@ Under **pay-as-bid** (the charged rule) the paragraph "What you pay" is the one 
 
 ### B.3 Controls
 
-Only the paragraph "What you pay" changes (Section 4).
+Only the paragraph "What you pay" changes (Section 5).
 
 **Scaled, twice the payment:**
 
@@ -184,7 +184,7 @@ Only the paragraph "What you pay" changes (Section 4).
 
 > Answer the question of the user.
 
-### B.6 Figures from contracts (Section 6.5)
+### B.6 Figures from contracts (Section 6.5.3)
 
 **A, as contracts.** The goal, the heading of the orders and their lines change:
 

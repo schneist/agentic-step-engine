@@ -166,3 +166,12 @@ Alle 1424 Aufrufe beantwortet, **0.2818 USD** (Preis der Plattform je Token, gem
 - **Keine Deutung:** 8 Runden, ein Lauf. In der Tabelle steht, wie oft die beste Möglichkeit genommen wurde; C gegen S wird erst mit der Serie verglichen.
 
 Die Serie ist nicht freigegeben; die Frage steht beim Nutzer.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Serie (23. Dezember)
+
+Nutzer: „Ja, Entwurf umbauen und die Serie mit höchstens 12 USD starten“. 42528 von 42528 Aufrufen beantwortet, **8.0081 USD** (Preis der Plattform je Token, gemessen), 1721 s. Tabellen und Aussagen A71 bis A76 in auction, `agents/README.md`, „Trial 70, the series“; Rohantworten `v70.tgz` auf `rohdaten`; Wortlaut und Tabellen im Zusatz S6.
+
+- **Zeile 5 trifft zu:** Wählen ist schlechter als Melden bei 6 der 8, um 40.28 bis 82.71 Punkte, auch für acht Vergleiche zugleich. Besser nur bei gpt-oss-120b (+40.01); bei kimi-k2.5 offen.
+- **Zeilen 1 bis 4 treffen nicht zu.**
+- **Warum, ist offen.** Zwei Lesarten: kein Platz zum Rechnen vor der Antwort, oder ein Hang, den Auftrag erledigt zu bekommen, und schnell (`agents/round70/fehlwahl.py`). Getrennt würde das durch Arm C mit Platz zum Rechnen; er ist nicht gemessen und nicht freigegeben.
+- **Entwurf:** steht umgebaut in [entwurf-paper1.md](entwurf-paper1.md), Versuch 70 in 6.3. Der Vergleich mit der „angenommenen Dringlichkeit“ (66.64 %) ist nach dem zweiten Bericht des Lesers durch Durchschnittsbeträge ersetzt ([gegenpruefung-jaamas-v4.md](gegenpruefung-jaamas-v4.md)).
