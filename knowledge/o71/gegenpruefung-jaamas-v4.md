@@ -357,3 +357,11 @@ Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 
 - K-b71ffe: `auswertung69.py`: „4 of 33 beyond 10 points“.
 - K-a4780c: Beschreibung; Versuch 63 B hatte eine Vorhersage (`agents/README.md` in auction), die Wiederholung von B und C keine, Versuch 69 hatte eine Vorhersage (`CLAUDE_O71_20261222.md` auf dem Zweig von Harrysole).
 - K-91c06c: Verzeichnis der Anhänge.
+
+## Durchgang durch alle Sätze mit only, never, no, none, every, all oder always (23. Dezember, L#117)
+
+Sechs Aussagen des Entwurfs waren falsch oder zu weit und sind berichtigt, darunter eine in der Einleitung („the arms on the eight ran on the small rounds only“). Die Liste mit der Antwort zu jedem Satz und die sechs Stellen stehen in `allaussagen-paper1.md`. Die geänderten Sätze sind beim Leser (zweites Lesen); sein Bericht folgt hier.
+
+- K-4ca545: ersetzt durch die Zahl der nachgeprüften Märkte (`nachpruefung.py`).
+- K-7e2b46: „every check … was run once with the fault built in“ gestrichen, nicht gezählt; der Rest steht da.
+- K-362313: ersetzt durch die Zählung aus `round67/zahlen_in_frage.py`.

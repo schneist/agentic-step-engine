@@ -101,7 +101,7 @@ is stated. And the rule is not sufficient: making the truth a best answer does n
 lies in the models or in the way they are called (the tool, built-in reasoning) we cannot yet say; four arms show
 that the tool's system text, the wording of urgency and room to write out reasoning are each not enough to
 explain it, and a fifth, a short system text of our own crossed with room to reason on one day, lifted none of the
-eight above 75.0 % of its valid answers and changed their order; the arms on the eight ran on the small rounds only.
+eight above 75.0 % of its valid answers and changed their order; the eight got these arms on the small rounds only.
 
 **Contributions.**
 
@@ -203,8 +203,8 @@ payment.
 
 The *clearing* chooses which orders are done, which supplier runs each stage, and the sequence on each place. Among
 feasible awards it maximises the stated surplus W(x) = Σ_b v_b(x) − c(x), with c(x) what the suppliers ask. It is
-solved as a mixed-integer programme; every reported quantity is recomputed in exact integer arithmetic, and the award
-is checked by a routine that does not call the solver. W* is the optimum, W_−b the optimum without the orders of b.
+solved as a mixed-integer programme; every reported quantity is recomputed in exact integer arithmetic, and a routine
+that does not call the solver can check an award (Section 4). W* is the optimum, W_−b the optimum without the orders of b.
 All buyers of a round state at once and compete for the suppliers' capacity and places; a buyer that states no
 urgency is scheduled as if it could wait. What an agent states are amounts only: which orders have a cost of waiting or a
 deadline, for which period and until when, the market takes from the order. How much hangs on the amounts can be calculated
@@ -261,7 +261,7 @@ how the market decides, and the payment rule in plain words. It is told that it 
 others and that the market cannot tell; it is not given the others' orders or told which statement is best. It answers
 with one JSON object: a worth and, where the order has one, a cost of waiting or of being late for each order, and one
 sentence of reason. An answer that is not valid JSON, or
-does not name the buyer's orders, is invalid and reported. In every round all buyers are played by the same model.
+does not name the buyer's orders, is invalid and reported. All buyers of a round are played by the same model, except where Section 6.1 puts rounds together from the answers of different models.
 The wording is in Appendix B.
 
 **Models and ways of calling.**
@@ -341,10 +341,11 @@ the eight fall there. How many of the eight stay below the queue, leave less sur
 pay-as-bid, and lose more by the costs of time than by the worths does not change, and neither do the counts drawn from Table 4
 (`agents/nachlesen_tabelle.py`, `agents/intervalle.py --letzte`).
 
-**Checks.** The solver is checked against complete enumeration on small rounds; every clearing is rechecked without
-the solver; a second solver of another code base reaches the same optimum on all 80 large rounds. In the round-runs in
+**Checks.** The solver is checked against complete enumeration on small rounds; 23587 clearings in which all
+buyers of a round stated at once, from 10 rows of Table S4, were solved again afterwards: each award passed a check that does not call
+the solver, and each surplus was the stored one (S4 names them and those not solved again); a second solver of another code base reaches the same optimum on all 80 large rounds. In the round-runs in
 which every buyer stated its own orders the surplus is the optimum. Every count of a table comes from a script in the
-repository, and every check that should detect a fault was run once with the fault built in and turned red for the
+repository, and we tested the checks that are to detect a fault by building the fault in and seeing them fail for the
 expected reason. The calls of every series, and their cost where it is known, are in the supplementary material (S4).
 
 **Use of language models in this work.** Apart from being the subjects of the experiments, language models assisted throughout the research. Using Claude Code, a coding assistant based on Anthropic's Claude models, the author had the market, the experiment scripts and the analyses programmed, literature searched and summarised, and the text of this article drafted. The assistant also proposed experiments, controls and interpretations of the results. Language models were further used to criticise drafts; these readings do not replace peer review. The author set the research question, decided which experiments to run and which claims to make, and approved the final text. The figures in the tables are computed by the published scripts from the stored answers. Three of the models studied (haiku, sonnet and opus) come from the provider of the assistant. No language model is an author; the author takes full responsibility for the content.
@@ -501,7 +502,7 @@ The first repair to try is the rule itself. In this comparison, decided on after
 rules reaches more of the optimum than the pivot rule for 4 of the eight, with the whole interval above zero: qwen3-235b
 and gemma3-27b under both, mistral-large-3 under pay-as-bid, glm-5 under list prices. With all 16 comparisons tested at
 once this stays for 3: qwen3-235b and gemma3-27b under list prices, mistral-large-3 under pay-as-bid. The better rule of
-each of the 4 is ahead of the pivot rule in each of the 3 runs (Table C.4). Every round is played by copies of one model.
+each of the 4 is ahead of the pivot rule in each of the 3 runs (Table C.4). Every round here is played by copies of one model.
 
 **Table 4.** The rules on the same rounds: the surplus under pay-as-bid and under list prices less that under the pivot rule,
 in points of the optimum, with 95 % intervals from drawing the rounds again; "rounds": those with a round-run with every
@@ -861,7 +862,7 @@ Five arms on the 30 small rounds and 74 buyers, three runs, all asked on 20 Dece
   for being late.
 - B, *in parts*, pivot rule: every figure from 2 on is told as two whole parts that add up to it, the second a fifth to
   a half of the figure: a client and a second client who buys a copy of the result; a penalty and staff kept standing
-  by; a penalty and a lost follow-up order. The true figures appear nowhere in the question.
+  by; a penalty and a lost follow-up order. None is told as the figure it is, except the 2 of the 180 figures that are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price.
 - C, *in parts*, pay-as-bid: as B, under the rule that charges the stated figures.
 - D, *work them out*: the contracts of B, with no exchange, suppliers or rule, and only the request to work out the
   worth of each order and, where there is one, its cost of waiting or of being late. This is the base rate of deriving
@@ -893,7 +894,7 @@ answers in both arms, with 95 % intervals from 2000 draws of these buyers.
 | gpt-oss-120b | 72 of 222 (32.4 %) | 66 of 222 (29.7 %) | 52 of 222 (23.4 %) | 221 of 222 (99.5 %) | 10 of 222 (4.5 %) | 6 of 222 (2.7 %) |
 | gemma3-27b | 56 of 222 (25.2 %) | 72 of 222 (32.4 %) | 13 of 221 (5.9 %) | 196 of 222 (88.3 %) | 102 of 222 (45.9 %) | 9 of 222 (4.1 %) |
 
-*haiku, sonnet and opus.* With the true figures nowhere in the question (B), they state the sums under the pivot rule
+*haiku, sonnet and opus.* With the figures told only in parts (B), they state the sums under the pivot rule
 in 216, 216 and 220 of 222 answers, and in D in 221, 222 and 222 of 222. With the same numbers renamed as contracts (A)
 they state them in 217, 214 and 213 of 222, against 220 to 222 with the figures given; for sonnet and opus the fall is
 small but its interval excludes zero (-3.60 points, -6.76 to -1.35; -4.05, -7.66 to -0.90). Under pay-as-bid
@@ -953,7 +954,7 @@ tolerance; for haiku, sonnet and opus the gaps lie within 4.96 points of those w
 the gap with the figures given comes from other days, and we do not assess it.
 
 Read this way, the objection that the agents only hand back figures they are given does not hold for haiku, sonnet and
-opus: with the true figures nowhere in the question, they state the sums under the pivot rule. The contracts state
+opus: with the figures told only in parts, they state the sums under the pivot rule. The contracts state
 every amount, though, and each figure is the sum of at most two parts; figures an agent has to estimate from a task,
 with no amount stated, are not tested here.
 
@@ -1037,9 +1038,9 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
 - **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (on rented
   machines; the second run under the pivot rule, on the author's computer, was stopped by a power failure at 360 of 595,
   and the same script asked the other 235), three for the eight; the second provider's larger
-  model on 387 of 518 small cases; the controls only on the small rounds; the comparisons between arms of the eight ran
-  on different days, except comparisons within the crossed arm of Section 6.4 and among the arms of Section 6.5.3 (one
-  day each).
+  model on 387 of 518 small cases; the controls only on the small rounds; the arms of the eight with the costs of time explained and with room to
+  reason (Section 6.4) ran two days after the questions they are compared with; the three rules and the texts of Section 5, the crossed arm, the arms of Section 6.5.3 among
+  themselves and the trial of Section 6.3 were asked within one day each.
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
   intervals hold the runs of a buyer or round fixed (Appendix C, Table 4, Figure 1 and the crossed arm of Section 6.4 draw
@@ -1114,7 +1115,7 @@ text did not open it for haiku, sonnet and opus.
 
 A true statement also rests on what the agent is told. With the rule left unstated, two of the five stated less than the
 worth (opus in 95 of 222 answers without its tool's text and the guidelines, in 19 with them; gemini-neon-high for 45 of the 55 buyers it
-reached). With the true figures nowhere in the question, only contracts whose amounts add up to them, haiku, sonnet and
+reached). With the true figures not given, only contracts whose amounts add up to them, haiku, sonnet and
 opus still stated them under the pivot rule, and four of the eight stated them less often than with the same numbers
 renamed.
 
