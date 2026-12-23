@@ -25,8 +25,8 @@ Geprüft: Das Feld für die Tokens des Nachdenkens fehlt in keiner Antwort; kein
 
 ## Aussagen
 
-1. Under the pivot rule on the small rounds, opus answered 115 of 222 times without any thinking tokens, and all 115 state the buyer's own orders, as do the 107 with thinking. [Einheit: Antworten; Nenner: 222 (74 Käufer, 3 Läufe); Art: Messung; Vergleich: keiner]
-2. With a sentence of no effect added to the rule, it was 64 of 222, and all 64 state the own orders. [Einheit: Antworten; Nenner: 222 (74 Käufer, 3 Läufe); Art: Messung; Vergleich: keiner]
+1. Under the pivot rule on the small rounds, opus answered 115 of 222 times without any thinking tokens, and all 115 state the buyer's own orders, as do the 107 with thinking. [Einheit: Antworten; Nenner: 222 (74 Käufer, 3 Läufe); Art: Befund; Vergleich: keiner]
+2. With a sentence of no effect added to the rule, it was 64 of 222, and all 64 state the own orders. [Einheit: Antworten; Nenner: 222 (74 Käufer, 3 Läufe); Art: Befund; Vergleich: keiner]
 
 ## Was daraus folgt und was nicht
 
