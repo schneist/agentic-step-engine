@@ -175,3 +175,101 @@ Nutzer: „Ja, Entwurf umbauen und die Serie mit höchstens 12 USD starten“. 4
 - **Zeilen 1 bis 4 treffen nicht zu.**
 - **Warum, ist offen.** Zwei Lesarten: kein Platz zum Rechnen vor der Antwort, oder ein Hang, den Auftrag erledigt zu bekommen, und schnell (`agents/round70/fehlwahl.py`). Getrennt würde das durch Arm C mit Platz zum Rechnen; er ist nicht gemessen und nicht freigegeben.
 - **Entwurf:** steht umgebaut in [entwurf-paper1.md](entwurf-paper1.md), Versuch 70 in 6.3. Der Vergleich mit der „angenommenen Dringlichkeit“ (66.64 %) ist nach dem zweiten Bericht des Lesers durch Durchschnittsbeträge ersetzt ([gegenpruefung-jaamas-v4.md](gegenpruefung-jaamas-v4.md)).
+
+## Nachtrag der auction-Sitzung: Versuch 71, wählen mit Platz zum Rechnen (23. Dezember, vor dem ersten Aufruf)
+
+Nutzer 23.12. auf die Frage nach der Probe mit den acht Modellen für höchstens 1.50 USD: „Jaa“. Die Serie ist nicht freigegeben.
+
+**Frage.** Sechs der acht wählten in Versuch 70 viel schlechter, als ein Programm mit ihren Zahlen wählte. Liegt es daran, dass die Antwort keinen Platz zum Rechnen lässt?
+
+**Arm R.** Dieselbe Frage wie Arm C, Wort für Wort, bis auf den Satz zur Antwort. Statt „Answer with one JSON object of exactly this shape and nothing else:“ steht der Satz aus Versuch 65: „Think it through first and write out your reasoning. Then write a line that starts with ANSWER: and after it one JSON object of exactly this shape, and nothing after it:“. Dieselben Modelle, Runden, Ankunftsfolgen und Reihenfolgen der Wege; keine weiteren Arme.
+
+**Lesen.** Wie in Arm C: das letzte ganze JSON-Objekt mit „choice“. Eine Antwort, die nicht zu lesen ist, lässt den Auftrag aus.
+
+**Probe.** Runde 0 jeder der 8 Einstellungen, 1 Lauf, 712 Aufrufe. Sie prüft Ablauf, Lesbarkeit und Kosten; R wird darin nicht mit C verglichen.
+
+**Vorhersagen für die Serie** (80 Runden, 3 Läufe, dieselbe Auswertung wie in Versuch 70). „Hilft“: R liegt mindestens 5 Punkte über C, und das Intervall, berichtigt für acht Vergleiche, liegt über null. „Die sechs“: glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b. „Erreicht S“: R liegt höchstens 5 Punkte unter Arm S.
+
+| | Ergebnis | Lesart |
+|---|---|---|
+| 1 | Hilft bei mindestens 5 der sechs, und mindestens 5 der sechs erreichen S | Der fehlende Platz zum Rechnen trägt den größten Teil; mit Platz kann man wählen lassen |
+| 2 | Hilft bei mindestens 5 der sechs, aber weniger als 5 erreichen S | Der Platz trägt einen Teil; ein Programm rechnen zu lassen bleibt besser |
+| 3 | Hilft bei höchstens 1 der sechs | Der Platz ist es nicht; die andere Lesart (den Auftrag erledigt haben wollen, und schnell) bleibt stehen |
+| 4 | Sonst | je Modell berichten |
+
+Dazu je Modell, ohne Schwelle: wie oft R „none“ antwortet, wo kein Weg seinen Preis wert ist, gegen C (`agents/round70/fehlwahl.py`).
+
+**Grenzen, vorher bekannt.** R und C laufen zu verschiedenen Stunden desselben Tages oder an verschiedenen Tagen. Der Satz von R gibt nicht nur Platz, er fordert auch zum Nachdenken auf; beides ist nicht getrennt. gpt-oss-120b denkt schon in C vor der Antwort nach.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Probe zu Versuch 71 (23. Dezember)
+
+712 von 712 Aufrufen beantwortet, alle lesbar, **0.2799 USD** (Preis der Plattform je Token, gemessen), 143 s. Tabelle je Modell in auction, `agents/README.md`, „Trial 71“; Rohantworten `v71-probe.tgz` auf `rohdaten`.
+
+- **Hochrechnung der Serie** (80 Runden, 3 Läufe, 21264 Aufrufe): 8.36 USD nach dem Mittel, 11.06 USD nach der teuersten Runde je Modell (gemessen, Geld über die Cloud-API). Die Schätzung vor der Probe war 31 USD, aus dem Preis je Aufruf der längeren Fragen von Versuch 65.
+- **Keine Deutung:** 8 Runden, ein Lauf. R wird mit C und S erst nach der Serie verglichen.
+
+Die Serie ist nicht freigegeben; die Frage steht beim Nutzer.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Serie zu Versuch 71 (23. Dezember)
+
+Nutzer 23.12. auf die Frage nach der Serie für höchstens 14 USD: „Ja“. 21264 von 21264 Aufrufen beantwortet, 7 nicht lesbar, **8.1744 USD** (Preis der Plattform je Token, gemessen), 2056 s. Tabellen und Aussagen A77 bis A81 in auction, `agents/README.md`, „Trial 71, the series“; Rohantworten `v71.tgz` auf `rohdaten`.
+
+- **Platz zum Rechnen hilft** bei allen sechs, um 31.76 bis 75.83 Punkte, und bei kimi-k2.5 (+25.47). Bei gpt-oss-120b, das in beiden Armen nachdenkt, ist kein Unterschied gezeigt.
+- **6 der 8** wählen dann höchstens 4 Punkte schlechter als mit den wahren Zahlen. nova-pro liegt 10.85 darunter, gemma3-27b 51.55.
+- **Zeile 2 trifft dem Buchstaben nach zu** (hilft bei 6 der sechs, 4 erreichen S). Ihre Lesart „ein Programm rechnen zu lassen bleibt besser“ passt nicht: Diese 4 liegen über S. Diesen Fall hatten die Zeilen nicht vorgesehen.
+- **Kein Vergleich Gleiches mit Gleichem:** Arm R hat Platz zum Rechnen, Arm S (melden) hatte ihn nicht. Ob Wählen besser ist als Melden, wenn beide Platz haben, ist nicht gemessen.
+- **Nach den Ergebnissen beschlossen:** Gegen den Markt mit den gemeldeten Zahlen liegt R bei 6 der 8 darüber (um 9.41 bis 27.58 Punkte), bei nova-pro darunter, bei gemma3-27b offen.
+
+**Folge für den Entwurf:** Abschnitt 6.3 („Choosing instead of stating“), 7, 8, 9, Einleitung und Zusammenfassung sagen nur, dass Wählen für sechs schlechter war. Das gilt nur ohne Platz zum Rechnen und ist noch nicht eingearbeitet.
+
+## Nachtrag der auction-Sitzung: Versuch 72, melden mit Platz zum Rechnen (23. Dezember, vor dem ersten Aufruf)
+
+Nutzer 23.12.: „Ja, messen und danach alles in den Entwurf einarbeiten“, auf die Frage nach Probe (höchstens 0.60 USD) und Serie, zusammen höchstens 15 USD.
+
+**Frage.** In Versuch 71 wählten 6 der 8 mit Platz zum Rechnen besser, als ein Programm mit ihren Zahlen aus Versuch 70 wählte. Beim Melden fehlte dieser Platz aber. Was bleibt vom Unterschied, wenn beide ihn haben?
+
+**Arm T.** Dieselbe Frage wie Arm S, Wort für Wort, bis auf den Satz zur Antwort; er ist derselbe wie in Arm R. Dieselben Modelle, Runden, Ankunftsfolgen und Reihenfolgen der Wege.
+
+**Lesen.** Wie in Arm S: das letzte ganze JSON-Objekt mit „value“. Eine Antwort, die nicht zu lesen ist, lässt den Auftrag aus.
+
+**Probe.** Runde 0 jeder der 8 Einstellungen, 1 Lauf, 712 Aufrufe: Ablauf, Lesbarkeit, Kosten. Kein Vergleich der Arme.
+
+**Vorhersagen für die Serie** (80 Runden, 3 Läufe, dieselbe Auswertung). „Klar“: das Intervall, berichtigt für acht Vergleiche, liegt ganz auf einer Seite der Null.
+
+| | Ergebnis | Lesart |
+|---|---|---|
+| 1 | Bei mindestens 5 der 8 liegen R und T höchstens 5 Punkte auseinander | Mit Platz zum Rechnen kommt es kaum darauf an, ob der Agent wählt oder meldet |
+| 2 | Bei mindestens 5 der 8 liegt R mindestens 5 Punkte über T, klar | Wählen ist auch bei gleichem Platz besser |
+| 3 | Bei mindestens 5 der 8 liegt T mindestens 5 Punkte über R, klar | Ein Programm rechnen lassen, auch bei gleichem Platz |
+| 4 | Sonst | je Modell berichten |
+
+Dazu je Modell, ob Platz beim Melden hilft: T mindestens 5 Punkte über S, klar. Bei qwen3-235b, nova-pro und gemma3-27b liegt S schon höchstens 5 Punkte unter der Warteschlange mit wahren Zahlen; dort kann es kaum helfen, nur schaden.
+
+**Grenzen, vorher bekannt.** T läuft einige Stunden nach S und R. Der Satz gibt Platz und fordert zum Nachdenken auf; beides ist nicht getrennt.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Probe zu Versuch 72 (23. Dezember)
+
+Bei 682 von 712 Aufrufen am Betrag angehalten, wie vorgesehen: **0.5970 USD** (Preis der Plattform je Token, gemessen), 621 s. Tabelle in auction, `agents/README.md`, „Trial 72“; Rohantworten `v72-probe.tgz` auf `rohdaten`.
+
+- **Teurer als gedacht:** Beim Melden schreiben die Modelle viel länger als beim Wählen. Hochrechnung aus dem Mittel je Modell: 12.57 USD für 2 Läufe, 18.86 USD für 3 (gemessen, Geld über die Cloud-API). Genannt waren 8.67 USD ohne Probe.
+- **Lesbar:** 4 Antworten nennen den Wert 0, den der Markt nicht annimmt; sie lassen den Auftrag aus, wie in Arm S.
+- **Keine Deutung:** T wird mit R und S erst nach der Serie verglichen.
+
+Die Serie mit 3 Läufen passt nicht in die freigegebenen 15 USD und ist nicht gestartet. Die Frage nach 2 Läufen steht beim Nutzer.
+
+## Nachtrag der auction-Sitzung: Serie zu Versuch 72 mit 2 Läufen (23. Dezember, vor dem ersten Aufruf der Serie)
+
+Nutzer 23.12.: „Ja, starte die Serie mit 2 Läufen“, für höchstens 15 USD (Mittel 12.57, teuerste Runde 14.81; gemessen in der Probe, Geld über die Cloud-API).
+
+**Abweichung vom Plan:** 2 statt 3 Läufe, wegen der Kosten. Verglichen wird T nur mit den Läufen 1 und 2 von R und S. Die Vorhersagen und ihre Schwellen bleiben, wie sie stehen. Probe an Versuch 71 mit nur seinen Läufen 1 und 2: Bei allen acht liegt R gegen S auf derselben Seite wie mit 3 Läufen, und dieselbe Zeile trifft zu; das Intervall wird höchstens um den Faktor 1.36 breiter (mistral-large-3).
+
+## Nachtrag der auction-Sitzung: Ergebnis der Serie zu Versuch 72 (23. Dezember)
+
+14176 von 14176 Aufrufen beantwortet, 78 nicht lesbar, **12.2504 USD** (Preis der Plattform je Token, gemessen; genannt 15 USD). In zwei Starts, weil der erste mit „2“ nur Lauf 2 rechnete (2299 s) und Lauf 1 nachkam (2378 s); das Skript lehnt eine bloße 2 jetzt ab. Tabellen und Aussagen A88 bis A93 in auction, `agents/README.md`, „Trial 72“; Rohantworten `v72.tgz` auf `rohdaten`.
+
+- **Mit Platz auf beiden Seiten** liegt Wählen über Melden bei 5 der 8 (um 0.87 bis 44.51 Punkte), darunter bei gemma3-27b (32.64); bei qwen3-235b und nova-pro ist es offen.
+- **Zeile 4 trifft zu:** höchstens 5 Punkte auseinander sind 3, Wählen klar besser 4, Melden klar besser 1; jede Zeile brauchte 5.
+- **Platz beim Melden** hilft 4 (kimi-k2.5, deepseek-v3.2, gpt-oss-120b, wenig qwen3-235b), schadet 3 (nova-pro, gemma3-27b, mistral-large-3).
+- **Platz kostet:** 1000 Aufrufe Wählen 0.384 statt 0.160 USD, Melden 0.864 statt 0.219.
+
+**Eingearbeitet** in den Entwurf: Zusammenfassung, 1, 4, 6.3 mit neuer Tabelle 6, 7, 8, 9 und S6 (Tabellen S10 bis S15). Die Tabellen 6 bis 9 heißen jetzt 7 bis 10.

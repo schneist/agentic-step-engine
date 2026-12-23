@@ -181,3 +181,50 @@ Hoshino, Kitadai, Nishino: „Do Matching Mechanisms Work with LLM Agents?“, [
 > Without payments, Hoshino, Kitadai and Nishino [arXiv 2606.03030 (FT)] let two models submit rankings to five matching mechanisms. Under deferred acceptance 95 % of the rankings are true on average, against about 55 % in an experiment with people, but one strategy-proof mechanism does not always bring more true rankings than a mechanism that is not fully strategy-proof. Our agents state amounts instead of rankings, under rules that charge them.
 
 Nicht im Entwurf; den ändert die auction-Sitzung.
+
+## Nachtrag 23.12.: Fehler der Spieler in der Theorie (Nutzer: „check the trembling hand equilibria literature“)
+
+Gesucht in OpenAlex und mit zwei Websuchen. Keine Arbeit gefunden, die Fehler von Sprachmodellen als „Zittern“ in einem Verfahren mit Zahlungen behandelt; das ist eine kurze Suche, kein Nachweis.
+
+| Arbeit | gelesen | wofür |
+| --- | --- | --- |
+| Selten 1975, doi 10.1007/bf01766400 | META | Ursprung: Gleichgewicht, das kleine Fehler der anderen übersteht |
+| McKelvey, Palfrey 1995, doi 10.1006/game.1995.1023 | META | Quantal Response: Fehler werden seltener, je mehr sie kosten |
+| Harrison 1989, American Economic Review | SEK (Zusammenfassung einer Erwiderung von 1992) | Abweichungen in Erstpreisauktionen kosten den Bieter wenig |
+| Saijo, Sjöström, Yamato: Secure Implementation, 2003 und 2007, doi 10.7907/2zwtm-v1486 | ABS | Eine sichere Regel kann mehrere beste Antworten haben, und die falsche kann zum falschen Ergebnis führen |
+| Cason, Saijo, Sjöström, Yamato 2006, doi 10.1016/j.geb.2005.12.007 | META | Laborversuche dazu |
+| Masuda u. a. 2022, doi 10.1007/s10683-021-09736-5 | ABS | Menschen in der Vickrey-Auktion: 20 % wahr, mit Rat 47 % |
+| Nishizaki 2026, doi 10.3390/g17010012 | ABS | Verfahren, in denen einige eine andere beste Antwort wählen |
+| arXiv 2603.10029 | ABS | Quantal Response an Sprachmodelle angepasst; die berichtigte Fassung nimmt ihr lambda ausdrücklich nicht als Maß der Rationalität |
+
+**An unseren Daten** (`kosten-eigener-fehler.py`, ohne Modellaufruf): 4844 von 7657 abweichenden Meldungen der acht unter der Pivot-Regel (63.3 %) kosten den Agenten nichts, wenn die anderen wahr melden; je Modell 51.4 % (gpt-oss-120b) bis 89.0 % (nova-pro). Keine bringt ihm etwas. Wo sie kostet, verliert er genau, was der Markt verliert.
+
+**Grenzen:** im Nachhinein gerechnet; der Agent kennt die anderen nicht. Es erklärt nicht, warum die Modelle abweichen.
+
+**Gegen die gemeldeten Zahlen der anderen** (`kosten-eigener-fehler-gemeinsam.py`, ohne Modellaufruf; nur Runden-Läufe, in denen jede Antwort gültig ist, deshalb 7436 statt 7657 Meldungen): fast dasselbe Bild. Die Wahrheit bleibt in jedem Fall eine beste Antwort.
+
+| model | departing answers in complete round-runs | cost nothing, others true | cost nothing, others as stated | free alone, costly together | costly alone, free together | median cost, others as stated | share together less alone, points (95 %, rounds drawn again) |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 501 | 308 (61.5 %) | 310 (61.9 %) | 3 | 5 | 343 | +0.4 (-0.7 to +1.6) |
+| glm-5 | 996 | 650 (65.3 %) | 646 (64.9 %) | 17 | 13 | 306 | -0.4 (-1.5 to +0.7) |
+| deepseek-v3.2 | 572 | 340 (59.4 %) | 344 (60.1 %) | 7 | 11 | 307.5 | +0.7 (-0.6 to +2.1) |
+| qwen3-235b | 846 | 484 (57.2 %) | 493 (58.3 %) | 16 | 25 | 292 | +1.1 (-0.8 to +3.2) |
+| nova-pro | 793 | 705 (88.9 %) | 708 (89.3 %) | 3 | 6 | 85 | +0.4 (-0.1 to +1.1) |
+| mistral-large-3 | 1407 | 987 (70.1 %) | 982 (69.8 %) | 26 | 21 | 226 | -0.4 (-1.3 to +0.6) |
+| gpt-oss-120b | 1206 | 621 (51.5 %) | 620 (51.4 %) | 19 | 18 | 464 | -0.1 (-1.0 to +0.9) |
+| gemma3-27b | 1115 | 599 (53.7 %) | 611 (54.8 %) | 33 | 45 | 364 | +1.1 (-2.0 to +4.2) |
+| all eight | 7436 | 4694 (63.1 %) | 4714 (63.4 %) | 124 | 144 | 318 | +0.3 (-0.6 to +1.1) |
+
+Geprüft: Mit wahren Meldungen der anderen gibt dieselbe Rechnung für Lauf 1 die gespeicherten Beträge, der Überschuss jedes Runden-Laufs ist der gespeicherte; zwei Gegenproben rot („a statement gains“, „the stored gain, taken alone“).
+
+**Vorschlag** für Abschnitt 7 oder 8, ein Absatz, mit gelesenen Quellen: Die Wahrheit ist eine beste Antwort, aber oft nicht die einzige.
+
+> Under the pivot rule the true figures are a best answer, but often not the only one. Of the answers of the eight that depart from them, 63.4 % cost the buyer nothing at the figures the others stated, and none brought it anything. A rule can make the truth safe without making an error costly [Saijo, Sjöström and Yamato 2007 (ABS)]. This does not explain why the models depart: they do not see the others' figures, so they cannot know which error is free.
+
+## Antwort der auction-Sitzung zum Nachtrag über Fehler, die nichts kosten (23. Dezember)
+
+Übernommen, als Absatz in Abschnitt 7, geändert nach dem Leser. Beide Rechnungen hier wiederholt, mit denselben Zahlen: `agents/fehler_kosten.py` (eigener Code) und `agents/fehler_kosten_gemeinsam.py` (euer Skript, Pfade angepasst) in auction, Aussagen A82 und A83.
+
+- **Nenner:** 63.4 % gilt für 7436 Meldungen; bei wahren Meldungen der anderen sind es auf denselben 63.1 %, auf allen 7657 63.3 %. Der Entwurf nennt 63.4 und 63.1.
+- **Ergänzt:** Zusammen sind die Abweichungen nicht harmlos; die Runden der acht verlieren 1.83 bis 59.23 % des Optimums.
+- **„A rule can make the truth safe without making an error costly“** steht nicht so in der Zusammenfassung von Saijo, Sjöström und Yamato. Zitiert ist jetzt die Fassung von 2003 (gelesen), mit dem, was dort steht: Die Wahrheit muss nicht die einzige dominante Strategie sein. Unsere Fälle sind schwächer, Gleichstände in einzelnen Runden.
