@@ -19,7 +19,7 @@ Pflicht bei der Einreichung, 1 bis 2 Seiten; unvollständige Blätter gehen ohne
 2. Nach der Harrysole-Serie noch einmal an Zusammenfassung und Einleitung angleichen.
 3. Entscheiden, ob die früheren Entwürfe öffentlich bleiben (Nutzer 22.12.: agentic-step-engine bleibt öffentlich, „schauen wir nochmal wenn Artikel fertig“). Danach den Satz dazu in Antwort 4 angleichen.
 4. Eigene Prüfung von Zahlen und Quellen durch den Autor, wenn der Artikel fertig ist (Nutzer, 22.12.). Erst danach den Satz dazu in Abschnitt 4 des Entwurfs einsetzen.
-5. Den Nutzer an die Volltexte erinnern (Nutzer, 22.12.: „erinnern später“): Kagel et al. 1987, Li 2017, Scheffel et al. 2012, Bichler et al. 2013. Danach die Sätze in Abschnitt 2 und hier unter Frage 3 daran prüfen und die Marken ABS ersetzen.
+5. Den Nutzer an die Volltexte erinnern (Nutzer, 22.12.: „erinnern später“): Attiyeh et al. 2000 und Kawagoe, Mori 2001 (im Entwurf bisher nach Cason et al. 2006 zitiert), R. Zhou et al. 2017, Scheffel et al. 2012, Bichler et al. 2013, Kagel et al. 1987. Li 2017 ist seit dem 23.12. im Volltext geprüft ([quellen-volltext.md](quellen-volltext.md)). Danach die Sätze in Abschnitt 2 und hier unter Frage 3 daran prüfen und die Marken ABS ersetzen.
 6. Für McDougall und Sankaralingam (EC '26) Seiten und DOI des Tagungsbands nachsehen: Am 22.12. nannten weder OpenAlex noch die Websuche sie. Dort auch die Liste der angenommenen Arbeiten der EC 2026 ganz durchsehen; bis dahin bleibt „(not EC 2026)“ in Abschnitt 2 ([literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 22.12.).
 
 ---

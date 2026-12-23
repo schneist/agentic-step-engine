@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Probe für tools/kuerzungsprobe.py (L#110, L#112, L#117) an einem kleinen Text und an der Kürzung von 6.2 vom 22.12. (aus git).
+# Probe für tools/kuerzungsprobe.py (L#110, L#112, L#117, L#122 bis L#124) an einem kleinen Text und an der Kürzung von 6.2 vom 22.12. (aus git).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT; n=0
 probe() { # <Name> <Exit> <erwartet> [Argumente …]
@@ -26,12 +26,31 @@ probe gleich 0 "0 Einschränkungen" "$d/alt.md" "$d/alt.md"
 probe only 1 "(only): Only the small model falls." --neu "$d/alt.md" "$d/neu.md"
 probe titel 2 "nicht genau einmal" "$d/alt.md" "$d/kurz.md" --abschnitt "9 Neun"
 probe aufruf 2 "tools/kuerzungsprobe.py" "$d/alt.md"
-k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/neu.md" | grep -o 'K-[0-9a-f]*'); echo "- $k: counted by x.py, both arms." > "$d/bericht.md"
+k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/neu.md" | grep -o 'K-[0-9a-f]*'); echo "- $k: x.py. Umfang: beide Arme, beide gezählt." > "$d/bericht.md"
 probe bericht 0 "1 neue Sätze" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/bericht.md"
 probe bericht-fremd 1 "1 ohne Antwort" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/kurz.md"
 probe ganz-alt 1 "1 Sätze mit only" --ganz "$d/neu.md"
 probe ganz-zwei-berichte 0 "0 ohne Antwort" --ganz "$d/neu.md" --bericht "$d/kurz.md" --bericht "$d/bericht.md"
 probe ganz-aufruf 2 "tools/kuerzungsprobe.py" --ganz "$d/neu.md" "$d/alt.md"
+# L#122: Sammelantwort und „steht im Zusatzmaterial“ reichen für eine Einschränkung nicht
+A=("$d/alt.md" "$d/kurz.md" "$d/zusatz.md" --abschnitt "1 Eins"); k=$("$here/kuerzungsprobe.py" "${A[@]}" | grep -o 'K-[0-9a-f]*')
+echo "- Wörtlich im Zusatzmaterial: $k, K-000001, K-000002, K-000003, K-000004, K-000005. trägt: 6.2" > "$d/sammel.md"
+probe sammel 1 "nur Sammelantwort für mehr als 5" "${A[@]}" --bericht "$d/sammel.md"
+echo "- $k: steht im Zusatzmaterial." > "$d/z.md"; probe nur-zusatz 1 "ohne „trägt: oder entbehrlich:“" "${A[@]}" --bericht "$d/z.md"
+echo "- $k: trägt: Satz 1, „of the small model“." > "$d/z.md"; probe traegt 0 "0 ohne Antwort" "${A[@]}" --bericht "$d/z.md"
+echo "- $k: entbehrlich: Der Artikel nennt den Rückgang nicht." > "$d/z.md"; probe entbehrlich 0 "0 ohne Antwort" "${A[@]}" --bericht "$d/z.md"
+a=$("$here/kuerzungsprobe.py" "$d/alt.md" "$d/kurz.md" --alle | grep -o 'K-[0-9a-f]*' | tr '\n' ' ')
+echo "- $a K-000001 K-000002 K-000003 K-000004 K-000005 weg" > "$d/z.md"; probe alle-sammel 1 "3 Sätze der alten Fassung ohne ähnlichen Satz in der neuen, 2 ohne" "$d/alt.md" "$d/kurz.md" --alle --bericht "$d/z.md"
+# L#123: „unverändert“ ohne Umfang
+k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/neu.md" | grep -o 'K-[0-9a-f]*'); echo "- $k: unverändert, nur Nummern." > "$d/z.md"
+probe unveraendert 1 "Antwort ohne „Umfang:“" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/z.md"
+# L#124: Zahl von Modellen ohne only, never …
+printf '# T\nRoom lowers the loss for six of the eight and raises it for two.\n' > "$d/m.md"
+k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/m.md" | grep -o 'K-[0-9a-f]*'); probe modelle 1 "(six of the eight)" --neu "$d/alt.md" "$d/m.md"
+echo "- $k: x.py. Umfang: acht." > "$d/z.md"; probe modelle-umfang 1 "Antwort ohne „Zählweise:“" --neu "$d/alt.md" "$d/m.md" --bericht "$d/z.md"
+echo "- $k: x.py. Zählweise: Intervall ohne null." > "$d/z.md"; probe modelle-ja 0 "0 ohne Antwort" --neu "$d/alt.md" "$d/m.md" --bericht "$d/z.md"
+printf '# T\nNo arm helps six of the eight.\n' > "$d/b.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/b.md" | grep -o 'K-[0-9a-f]*')
+echo "- $k: Zählweise: Punkte." > "$d/z.md"; probe beides 1 "Antwort ohne „Umfang:“" --ganz "$d/b.md" --bericht "$d/z.md"
 g() { git -C "$here/.." show "$1:knowledge/o71/$2" > "$d/$3" 2> /dev/null; }
 if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d2dbe7 zusatz-paper1.md c.md; then
   probe echt-ausgabe 1 "median 485 to 6717 output tokens" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2"
@@ -40,5 +59,9 @@ if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d
   probe echt-ueberschuss 1 "64.91 % of the optimum locally" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2" --alle
   probe echt-vorhersage 1 "held, downward" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2" --alle
   probe echt-only 1 "opus only without its tool's text" --neu "$d/a.md" "$d/b.md"
+  g aa22799^ entwurf-paper1.md a.md; g aa22799 entwurf-paper1.md b.md; g aa22799 zusatz-paper1.md c.md; g aa22799 gegenpruefung-jaamas-v4.md r.md
+  probe echt-sammel 1 "K-78edd5 (höchstens 50 % seiner Wörter in einem neuen Satz, steht in c.md; nur Sammelantwort" "$d/a.md" "$d/b.md" "$d/c.md" --alle --bericht "$d/r.md"
+  probe echt-unveraendert 1 "K-863518 (no; Antwort ohne „Umfang:“)" --ganz "$d/a.md" --bericht "$d/r.md"
+  probe echt-modelle 1 "lowered the surplus lost for six of the eight" --neu "$d/a.md" "$d/b.md"
 else echo "kuerzungsprobe: Fassungen vom 22.12. nicht in diesem Klon, 6 Proben ausgelassen"; fi
 echo "kuerzungsprobe: $n Proben grün"

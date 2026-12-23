@@ -22,6 +22,6 @@ fremd o71/hinweis.md "noch ein Hinweis" > /dev/null; probe neuer-hinweis 1 "noch
 git -C "$d/a" fetch -q; git -C "$d/a" merge -q --no-edit origin/review; probe eingemischt 1 "kein Abschnitt '## Title'"
 printf '## Abstract\nThe five never ran without reasoning.\n' > o71/e.md; git commit -qam never
 probe satz 1 "The five never ran without reasoning."
-echo "- $("$here/kuerzungsprobe.py" --ganz o71/e.md | grep -o 'K-[0-9a-f]*'): gezählt." > o71/allaussagen-e.md; git add -A; git commit -qm antwort
+echo "- $("$here/kuerzungsprobe.py" --ganz o71/e.md | grep -o 'K-[0-9a-f]*'): gezählt. Umfang: ein Satz." > o71/allaussagen-e.md; git add -A; git commit -qm antwort
 probe satz-beantwortet 1 "kein Abschnitt '## Title'"
 echo "entwurf-pdf: $n Proben grün"

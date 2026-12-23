@@ -47,5 +47,6 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [ohne-nachdenken.md](ohne-nachdenken.md): opus antwortet unter der Pivot-Regel oft ohne Nachdenken und meldet dabei wahr; Zählung mit `ohne-nachdenken.py`
 - [pruefung-entwurf-3.md](pruefung-entwurf-3.md): Prüfung des ganzen Entwurfs (23.12.): Streichliste (`streichliste.py`), Vorschläge für Zusammenfassung und Schluss
 - [Grenzen und offene Punkte](grenzen.md)
+- [Quellen ohne Volltext: Liste und Prüfung](quellen-volltext.md) (23.12.; 4 von 15 jetzt im Volltext geprüft; die Pivot-Regel mit Menschen steht seit dem 23.12. in Abschnitt 2)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
