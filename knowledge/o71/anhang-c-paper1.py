@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Appendix C of Paper 1: the intervals for Tables 2 to 8 and S3a, printed by agents/intervalle.py in auction (branch boerse).
+"""Appendix C of Paper 1: the intervals for Tables 2 to 8 and S3a, printed by agents/intervalle.py in auction (branch boerse); the
+second part of Table C.5 by agents/zaehlweise.py there.
 
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> OUT.md
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> --entwurf entwurf-paper1.md
@@ -26,6 +27,10 @@ TABLES = (
     ("tab3b", "C.8", "Table S3a with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table S3a)"),
     ("tab2", "C.9", "Table 8 with intervals: the small rounds"),
 )
+ZWEITER = ("Differences in points behind two counts of the text, for the eight. First and second: list prices less the pivot rule, of the "
+           "shares above (Section 6.2). Third: the share of answers that keep every cost of time less the share that keep every worth, under "
+           "the pivot rule (Section 6.1)")
+KOPF = ("| model | a cost of time understated | a worth understated | costs of time kept less worths kept |", "|---|---|---|---|")
 INTRO = """The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
@@ -46,8 +51,16 @@ def main(argv):
         print(f"draft: {len(missing)} lines of Table 4 missing, first {missing[0]}" if missing else "draft: Table 4 stands there as printed")
         return 1 if missing else 0
     out = ["## Appendix C: intervals for Tables 2 to 8, Table S3a and the comparison of the rules", "", INTRO, ""]
+    z = subprocess.run([sys.executable, str(Path(argv[0]) / "agents" / "zaehlweise.py")], capture_output=True, text=True, check=True).stdout
+    zeilen = [x[:x.index("| kept ")] + "|" for x in z.split("\n") if "| kept " in x]
+    zeilen = [x.replace(": below zero", "").replace(": above zero", "").replace(": zero inside", "") for x in zeilen]
+    if len(zeilen) != 8:
+        print(f"zaehlweise.py: {len(zeilen)} rows instead of 8", file=sys.stderr)
+        return 1
     for key, nr, title in TABLES:
         out += [f"**Table {nr}.** {title}.", "", t[key], ""]
+        if key == "down":
+            out += [f"**Table {nr}, second part.** {ZWEITER}.", "", *KOPF, *zeilen, ""]
     Path(argv[1]).write_text("\n".join(out), newline="\n")
     return 0
 

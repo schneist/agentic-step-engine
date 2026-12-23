@@ -19,10 +19,22 @@ stand vier Tage im Entwurf, weil er älter war als die zweite Form. tools/entwur
 --bericht darf mehrmals stehen. --abschnitt nimmt aus der alten Fassung (Form 1) oder der ersten neuen Datei (Form 2) nur den Abschnitt mit dieser
 Überschrift, bis zur nächsten gleicher oder höherer Stufe. Tabellen, Überschriften und Literaturliste zählen nicht.
 
-Jeder Treffer trägt eine Kennung (K-xxxxxx aus seinem Wortlaut). Der Bericht zum Text nennt sie mit einem Satz:
-ergänzt, mit Grund gestrichen, steht anders da, oder das Skript mit der Zählung.
+Form 2 und 3 listen auch Sätze, die Modelle zählen („six of the eight“), denn dieselben Daten geben nach Punkten sechs
+und nach Intervallen drei (L#124).
 
-Exit 0: kein Treffer, oder jede Kennung steht in der Datei von --bericht. Exit 1: Treffer ohne Antwort. Exit 2:
+Jeder Treffer trägt eine Kennung (K-xxxxxx aus seinem Wortlaut). Der Bericht zum Text nennt sie in einer Zeile mit
+höchstens 5 Kennungen. Was in der Zeile stehen muss, hängt vom Satz ab:
+  Form 1, Satz mit einschränkendem Wort   „trägt: …“ (der Satz oder Abschnitt des Artikels, der die Einschränkung noch
+      trägt) oder „entbehrlich: …“ (warum der Artikel sie nicht braucht). „Steht im Zusatzmaterial“ allein reicht nicht:
+      Am 23.12. waren 72 solche Sätze mit einer Zeile für 115 Kennungen beantwortet (L#122).
+  Form 1 mit --alle, Satz ohne ein solches Wort   irgendeine Antwort, auch in einer längeren Zeile.
+  Form 2 und 3, Satz mit only, never, no …   „Umfang: …“, also worüber der Satz spricht und worüber gezählt ist, oder
+      warum er keine Zählung ist. „No arm brings any of the eight above 75.0 %“ war mit „Tabellen 6 und 7“ und
+      „unverändert“ beantwortet; eine dritte Tabelle zeigte 77.9 % (L#123).
+  Form 2 und 3, Satz mit „<Zahl> of the eight“   „Zählweise: …“, also Skript und ob nach Punkten, Intervallen oder anders
+      (L#124). Ein Satz mit beidem braucht beides.
+
+Exit 0: kein Treffer, oder jeder hat im Bericht eine Antwort dieser Form. Exit 1: Treffer ohne Antwort. Exit 2:
 falscher Aufruf oder Abschnitt nicht gefunden. Grenze: Das Werkzeug vergleicht Wörter, nicht Bedeutung. Ein Satz, der
 mit denselben Wörtern das Gegenteil sagt, fällt nicht auf.
 """
@@ -33,6 +45,8 @@ from pathlib import Path
 
 EINSCHRAENKUNG = r"\b(not|no|nor|neither|none|never|only|but|except|unless|although|though|however|without|cannot|whether|less|fewer|merely|alone)\b|n't\b"
 ALLAUSSAGE = r"\b(only|never|no|none|every|all|always)\b"
+MODELLZAHL = r"\b(\d+|one|two|three|four|five|six|seven|half|most|some|both) of (the|those|these) (other )?(three|four|five|six|seven|eight|\d+)\b"
+JE_ZEILE = 5
 SCHWELLE = 0.7
 FUELL = set("""a an the and or of in on at to for from by with as is are was were be been it its this that these those they
 them their we our us one than then there so if when where which who whose what how has have had do does did not no nor neither
@@ -91,8 +105,31 @@ def verloren(alt, neu, weitere, alle):
 
 def allaussagen(alt, neu):
     bekannt = set(alt)
-    return [(s, ", ".join(sorted({x.lower() for x in re.findall(ALLAUSSAGE, s, re.I)}))) for s in neu
-            if s not in bekannt and re.search(ALLAUSSAGE, s, re.I)]
+    return [(s, ", ".join(sorted({x.lower() for x in re.findall(ALLAUSSAGE, s, re.I)}
+                                 | {m.group(0).lower() for m in re.finditer(MODELLZAHL, s, re.I)}))) for s in neu
+            if s not in bekannt and re.search(ALLAUSSAGE + "|" + MODELLZAHL, s, re.I)]
+
+
+def verlangt(satz, form2):
+    """Je Eintrag eine Menge von Wörtern, von denen eines in der Zeile stehen muss."""
+    if not form2:
+        return [("trägt:", "entbehrlich:")] if re.search(EINSCHRAENKUNG, satz, re.I) else []
+    return [(w,) for w, muster in (("Umfang:", ALLAUSSAGE), ("Zählweise:", MODELLZAHL)) if re.search(muster, satz, re.I)]
+
+
+def fehlt(satz, zeilen, form2):
+    """None, wenn eine Zeile des Berichts den Satz beantwortet; sonst, woran es liegt."""
+    k, soll = kennung(satz), verlangt(satz, form2)
+    da = [z for z in zeilen if k in z]
+    if not da:
+        return "keine Antwort"
+    if not soll:
+        return None
+    kurz = [z for z in da if len(set(re.findall(r"K-[0-9a-f]{6}", z))) <= JE_ZEILE]
+    if not kurz:
+        return f"nur Sammelantwort für mehr als {JE_ZEILE} Kennungen"
+    offen = [" oder ".join(w) for w in soll if not any(x in z for z in kurz for x in w)]
+    return "Antwort ohne „" + "“ und „".join(offen) + "“" if offen else None
 
 
 def main(argv):
@@ -126,12 +163,12 @@ def main(argv):
     alt, *neu = [saetze(t) for t in texte]
     treffer = allaussagen(alt, [s for t in neu for s in t]) if form2 \
         else verloren(alt, neu[0], [(Path(p).name, t) for p, t in zip(pfade[2:], neu[1:])], alle)
-    bericht = "\n".join(Path(b).read_text() for b in berichte)
-    offen = [(s, g) for s, g in treffer if kennung(s) not in bericht]
-    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all oder always" if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
+    zeilen = [z for b in berichte for z in Path(b).read_text().splitlines()]
+    offen = [(s, g, f) for s, g in treffer if (f := fehlt(s, zeilen, form2))]
+    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all oder always oder einer Zahl von Modellen" if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
     print(f"kuerzungsprobe: {len(treffer)} {was}, {len(offen)} ohne Antwort im Bericht")
-    for s, g in offen:
-        print(f"  {kennung(s)} ({g}): {s}")
+    for s, g, f in offen:
+        print(f"  {kennung(s)} ({g}{'; ' + f if f != 'keine Antwort' else ''}): {s}")
     return 1 if offen else 0
 
 

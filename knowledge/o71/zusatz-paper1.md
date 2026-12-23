@@ -37,22 +37,21 @@ with the costs of time explained.
 | gpt-oss-120b | 69.2 | 65.0 | 66.7 | 66.7 | 43.8 | 46.9 |
 | gemma3-27b | 93.3 | 80.8 | 83.3 | 24.0 | 62.5 | 22.9 |
 
-*The costs of time taken out.* The worths are kept more often than with the costs of time in the question by three of the
-eight, about as often (within 2 points) by one and less often by four.
+*The costs of time taken out.* Four of the eight keep the worths less often than with the costs of time in the question, with the whole interval below zero; for the other four, three of them higher by the points, the interval holds zero.
 
 **Table S2.** Valid answers that keep every worth, small rounds, pivot rule, three runs. Without costs of time an order states
-only a worth, so own orders and worths kept are the same. Differences from the unrounded shares.
+only a worth, so own orders and worths kept are the same. Differences from the unrounded shares, with 95 % intervals from drawing rounds again (`agents/zaehlweise.py` in auction).
 
-| model | worths kept with the costs of time in the question | own orders without them | difference, points |
+| model | worths kept with the costs of time in the question | own orders without them | difference, points, 95 % interval |
 |---|---|---|---|
-| kimi-k2.5 | 165 of 214 (77.1 %) | 137 of 219 (62.6 %) | -14.5 |
-| glm-5 | 96 of 221 (43.4 %) | 74 of 216 (34.3 %) | -9.2 |
-| deepseek-v3.2 | 169 of 216 (78.2 %) | 173 of 222 (77.9 %) | -0.3 |
-| qwen3-235b | 177 of 222 (79.7 %) | 128 of 222 (57.7 %) | -22.1 |
-| nova-pro | 118 of 220 (53.6 %) | 136 of 222 (61.3 %) | +7.6 |
-| mistral-large-3 | 114 of 222 (51.4 %) | 63 of 222 (28.4 %) | -23.0 |
-| gpt-oss-120b | 97 of 222 (43.7 %) | 109 of 222 (49.1 %) | +5.4 |
-| gemma3-27b | 152 of 222 (68.5 %) | 172 of 222 (77.5 %) | +9.0 |
+| kimi-k2.5 | 165 of 214 (77.1 %) | 137 of 219 (62.6 %) | -14.5 (-23.5 to -5.5) |
+| glm-5 | 96 of 221 (43.4 %) | 74 of 216 (34.3 %) | -9.2 (-16.8 to -1.4) |
+| deepseek-v3.2 | 169 of 216 (78.2 %) | 173 of 222 (77.9 %) | -0.3 (-6.8 to +5.9) |
+| qwen3-235b | 177 of 222 (79.7 %) | 128 of 222 (57.7 %) | -22.1 (-30.0 to -13.9) |
+| nova-pro | 118 of 220 (53.6 %) | 136 of 222 (61.3 %) | +7.6 (-0.1 to +15.5) |
+| mistral-large-3 | 114 of 222 (51.4 %) | 63 of 222 (28.4 %) | -23.0 (-31.5 to -14.9) |
+| gpt-oss-120b | 97 of 222 (43.7 %) | 109 of 222 (49.1 %) | +5.4 (-4.5 to +15.2) |
+| gemma3-27b | 152 of 222 (68.5 %) | 172 of 222 (77.5 %) | +9.0 (+0.0 to +17.6) |
 
 *Room to reason.* With written reasoning before the answer the eight write a median 485 to 6717 output tokens a call under
 the pivot rule, where seven of them wrote 71 to 98 before (gpt-oss-120b already reasoned: 2474 and 2599). The share of own

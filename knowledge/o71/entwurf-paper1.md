@@ -126,11 +126,15 @@ that were also played by people, against about 55 % there. But one strategy-proo
 bring more true rankings than a mechanism that is not fully strategy-proof. Our agents state amounts instead of rankings, under payment rules.
 
 **People in auctions.** People do not always give the best answer either. In laboratory second-price auctions, prices
-persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. In experiments on formats of spectrum auctions,
+persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. Nor is it new that people depart from the
+truth under the pivot rule itself. In two public-goods experiments that put the rule itself to the subjects, as Cason, Saijo, Sjöström
+and Yamato [2006 (FT)] report, fewer than 10 % and fewer than 20 % of the bids stated the true value [Attiyeh, Franciosi and Isaac
+2000 (SEK); Kawagoe and Mori 2001 (SEK)]; with payoff tables in place of the rule, nearly half of the subjects in the second played
+the dominant strategy. In experiments on formats of spectrum auctions,
 Scheffel, Ziegler and Bichler [2012 (ABS)] name the bidders' preselection of packages, rather than their strategies or the auction rules, as the
 main source of inefficiency in all formats tested; Bichler, Shabalin and Wolf [2013 (ABS)] find a format that promised strong incentives for truthful
 bidding less efficient than an older one in one of two value models. Li
-[2017 (ABS)] characterises the strategies that a cognitively limited agent can recognise as dominant; not every dominant
+[2017 (FT)] characterises the strategies that a cognitively limited agent can recognise as dominant; not every dominant
 strategy is one of them. We did not ask people, and our
 market differs from these, so we compare no figures with theirs.
 
@@ -140,7 +144,7 @@ differently. When models negotiate with each other, the outcome moves with tacti
 [Bianchi et al., arXiv 2402.05863 (FT)], and stronger models sometimes lose to weaker ones [Davidson et al., arXiv
 2401.04536 (FT)]. In repeated price competition, agents that post one price every period from the raw history, their rivals' prices included, can keep prices above the competitive
 level when they play against copies of themselves, while agents that from time to time give probability distributions, from summaries of their own profits, move towards that level
-[Bichler et al., arXiv 2610.21711 (ABS)]. These studies ask how models choose, bargain or compete; we ask whether they state given figures
+[Bichler et al., arXiv 2610.21711 (FT)]. These studies ask how models choose, bargain or compete; we ask whether they state given figures
 truly when the payment makes that a best answer.
 
 Nearest to our question, J. Zhou et al. [arXiv 2610.33728 (FT)] study agents that report a confidence which decides who is
@@ -165,7 +169,7 @@ Sankaralingam, arXiv 2609.40098 (FT)] and priority in a queue [Elmachtoub, Kanor
 address private urgency without an auction. Gemp et al. [arXiv 2610.22201 (FT)] coordinate language-model workflows by
 sequential auctions. The bids come from small trained networks, not from the language models, and truthful bidding is
 imposed under the second-price rules; whether a language model told such a rule would follow it is the question we measure.
-Qi et al. [2026 (ABS)] design an incentive mechanism with reputation for language-model agents and test it in simulation. "Markets, Not Planners" [X. Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
+Qi et al. [2026 (FT)] design an incentive mechanism with reputation for language-model agents and test it in simulation. "Markets, Not Planners" [X. Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
 into the prompt of a central language-model allocator nearly doubles a favoured agent's share of the tasks. Six recent
 models were poor at forecasting their own success probability and token use on 93 software tasks [Fradkin and
 Krishnan, arXiv 2604.23897 (FT)], one reason we keep the supplier side as posted prices.
@@ -435,8 +439,7 @@ up to the loss. In % of the optimum.
 | all | 1846 | 26.32 | 7.38 | 22.50 | -3.57 | 26.32 |
 
 *Misstated costs of time cost more than misstated worths for most of the eight.* On the large rounds under the pivot rule
-the worths are kept in 702 to 1567 of 1764 to 1785 valid answers; five of the eight keep the costs of time less often
-than the worths (kimi-k2.5, deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b), and glm-5 and gpt-oss-120b change
+the worths are kept in 702 to 1567 of 1764 to 1785 valid answers; four of the eight keep the costs of time less often than the worths, with the whole interval below zero (deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b), and glm-5 and gpt-oss-120b change
 the worth in more than half of their answers. With only the costs of time as stated, 22.50 % of the optimum would be lost
 over all eight; with only the worths, 7.38 %. By the points alone the costs of time alone cost more than the worths alone for seven of the
 eight (not gpt-oss-120b); the interval separates six of them, not nova-pro (+0.36 points, -0.46 to +1.54), and lies below
@@ -515,9 +518,7 @@ gemma3-27b (by 17.69 and 31.20 points) and less for kimi-k2.5, deepseek-v3.2, no
 whole interval on one side (Table C.4); for glm-5 and gpt-oss-120b the interval holds zero. For Qwen4-35B-A3B both intervals of Table 4 hold zero. The four models of the
 tools state the true orders under the pivot rule, so no rule can reach more there; under the other two they lose 0.06 to 7.19 %.
 
-Why a simpler rule reaches more with some of these models is not measured. Under list prices six of the eight understate a
-cost of time less often than under the pivot rule (Table C.5): the 4 above, and also deepseek-v3.2 and nova-pro, for which
-list prices reach less. How often costs of time are understated therefore does not account for the difference by itself.
+Why a simpler rule reaches more with some of these models is not measured. Under list prices five of the eight understate a cost of time less often than under the pivot rule, with the whole interval below zero (Table C.5): the 4 above, and also deepseek-v3.2, for which list prices reach less. How often costs of time are understated therefore does not account for the difference by itself.
 
 ### 6.3 Another way to use the agents
 
@@ -576,7 +577,7 @@ and which orders have a cost of waiting or a deadline, which our market knows.
 answered. *Choosing* ends lower than *stating* for 6 of the eight, by 40.28 to 82.71 points of the optimum, higher for gpt-oss-120b, by
 40.01 (25.56 to 60.07), and for kimi-k2.5 the interval holds zero (+1.07, -7.12 to +10.14); all 8 tested at once give the same. The six take the best way in 34.1 to 53.8 % of the
 decisions in which the cost of time changes it, and in 35.3 to 62.8 % of the others; gpt-oss-120b takes it in 99.7 and 98.8 %. Its large gain also reflects the lowest result of all in the stating arm (54.41 %).
-Before the calls we had written down what each outcome would mean; this one stands there as: let a program do the calculation. That reading holds only without room to reason.
+Before the calls we had written down what each outcome would mean; this one stands there as: let a program do the calculation. With room to reason it holds for gemma3-27b alone.
 
 *Room to reason.* One reading of why the six choose badly was that an answer of one JSON object leaves no room to calculate; another was that they lean towards having
 the order done, and done fast. We therefore asked the same questions with room to write out reasoning first (21264 answers). Choosing then ends higher than without room for 7 of the
@@ -649,16 +650,14 @@ room to reason are invalid (most stopped at the limit on output); its cells ther
 *The wording of urgency.* With the costs of time explained, only nova-pro meets the criterion written before
 the calls for the wording as the cause (the
 cost of being late stated as 0 in under 10 % of its fields, and departures from both fields of time more than 10 points
-lower). With the costs of time taken out of the question altogether, three of the eight keep the worths more often than
-before, one about as often and four less often: that the fields of time cause part of the departures fits some of the eight
-and not others.
+lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero: that the fields of time cause part of the departures from the worths is shown for none of the eight (Table S2).
 
 *Room to reason.* Allowed to reason in writing before the answer, none of the eight reaches haiku, sonnet and opus: seven
 state the buyer's own orders in 17.4 to 50.9 % of the valid answers, and qwen3-235b in 102 to 162 of 222, whichever way its
 invalid answers are counted. Seven of them write a median 71 to 98 output tokens a call without that room; with
 it the eight write 485 to 6717. Own orders fall by more than 10 points for kimi-k2.5, deepseek-v3.2 and nova-pro and rise for
-glm-5 and, on a selection, for qwen3-235b; the two series ran on different days, and the crossed arm below shows the same directions on one day. The surplus lost falls for six of the eight (for qwen3-235b on a selection, for gpt-oss-120b by
-0.45 points only) and rises for nova-pro and mistral-large-3. Written reasoning is not a built-in reasoning mode.
+glm-5 and, on a selection, for qwen3-235b; the two series ran on different days, and the crossed arm below shows the same directions on one day. By the points alone, the surplus lost falls for six of the eight (for qwen3-235b on a selection, for gpt-oss-120b by
+0.45 points only) and rises for nova-pro and mistral-large-3; the intervals are given above. Written reasoning is not a built-in reasoning mode.
 
 *The tool's text.* Without the tool's system text and the organisation's guidelines, haiku, sonnet and opus state their own
 orders under the pivot rule in 222 of 222 answers each on the small rounds and in 123 of 123 each on 16 large rounds. The other
@@ -868,7 +867,7 @@ The guarantee of the pivot rule is about the answer that is best; it says nothin
 models of the tools gave it in almost every answer, in every way we called them. For the others the rule guarantees that no departure gains, and none did; of the answers of the eight that depart from the true figures on the large rounds, 63.4 % cost their buyer nothing at the figures the others stated (51.4 to 89.3 % by model). That does not make them harmless as a whole: free and
 costly ones together, the rounds of the eight still lose 1.83 to 59.23 % of the optimum. The counts do not explain why the
 models depart; these do not see the others' figures, so in general they cannot tell which departure is free (supplementary
-material S7). That a departure can be free is related to, but weaker than, a point of Saijo, Sjöström and Yamato [2003 (ABS)] on
+material S7). That a departure can be free is related to, but weaker than, a point of Saijo, Sjöström and Yamato [2003 (FT)] on
 strategy-proof rules: the truth may not be the only dominant strategy, and using the wrong one may lead to the wrong outcome.
 Ours are ties in single rounds.
 
@@ -1011,10 +1010,12 @@ earlier work and the limitations in detail (S10) ([zusatz-paper1.md](zusatz-pape
 
 ## References
 
+- Attiyeh, G., Franciosi, R., Isaac, R. M. (2000). Experiments with the Pivot Process for Providing Public Goods. *Public Choice* 102(1–2), 93–112. doi 10.1023/a:1005025416722.
 - Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 3935–3951 (read as arXiv 2402.05863).
 - Bichler, M., Hierhager, P., Köck, K., Pieroth, F. (2026). How language model agents reshape price competition. arXiv 2610.21711.
 - Bichler, M., Schneider, S., Güler, K., Sayal, M. (2011). Compact bidding languages and supplier selection for markets with economies of scale and scope. *European Journal of Operational Research* 214(1), 67–77. doi 10.1016/j.ejor.2011.03.048.
 - Bichler, M., Shabalin, P., Wolf, J. (2013). Do core-selecting Combinatorial Clock Auctions always lead to high efficiency? An experimental analysis of spectrum auction designs. *Experimental Economics* 16(4), 511–545. doi 10.1007/s10683-013-9350-3.
+- Cason, T. N., Saijo, T., Sjöström, T., Yamato, T. (2006). Secure implementation experiments: Do strategy-proof mechanisms really work? *Games and Economic Behavior* 57(2), 206–235. doi 10.1016/j.geb.2005.12.007 (read as Caltech Social Science Working Paper 1165).
 - Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The emergence of economic rationality of GPT. *Proceedings of the National Academy of Sciences* 120(51), e2316205120. doi 10.1073/pnas.2316205120 (read as arXiv 2305.12763).
 - Clarke, E. H. (1971). Multipart pricing of public goods. *Public Choice* 11(1), 17–33. doi 10.1007/bf01726210.
 - Davidson, T. R., Veselovsky, V., Josifoski, M., Peyrard, M., Bosselut, A., Kosinski, M., West, R. (2024). Evaluating Language Model Agency through Negotiations. *ICLR 2024*. arXiv 2401.04536.
@@ -1025,9 +1026,10 @@ earlier work and the limitations in detail (S10) ([zusatz-paper1.md](zusatz-pape
 - Harris, K., Prasad, S., Trockman, A., Haghtalab, N., Jordan, M. I. (2026). Inference Auctions. arXiv 2609.40070.
 - Hoshino, Y., Kitadai, A., Nishino, N. (2026). Do Matching Mechanisms Work with LLM Agents? arXiv 2606.03030.
 - Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), 1275–1304. doi 10.2307/1913557.
+- Kawagoe, T., Mori, T. (2001). Can the pivotal mechanism induce truth-telling? An experimental study. *Public Choice* 108(3–4), 331–354. doi 10.1023/a:1017542406848.
 - Lai, K., Rasmusson, L., Adar, E., Zhang, L., Huberman, B. A. (2005). Tycoon: An implementation of a distributed, market-based resource allocation system. *Multiagent and Grid Systems* 1(3), 169–182. doi 10.3233/mgs-2005-1303 (read as arXiv cs/0412038, which also names S. Sorkin as an author).
 - Li, H., He, R., Mang, Q., Zhang, Q., Mao, H., Chen, X., Zhou, H., Zhang, H., Cheung, A., Gonzalez, J., Stoica, I. (2026). Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. arXiv 2511.02230 (version 7).
-- Li, S. (2017). Obviously Strategy-Proof Mechanisms. *American Economic Review* 107(11), 3257–3287. doi 10.1257/aer.20160425.
+- Li, S. (2017). Obviously Strategy-Proof Mechanisms. *American Economic Review* 107(11), 3257–3287. doi 10.1257/aer.20160425 (read as MPRA Paper 78930).
 - Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., Wu, C., Li, J. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302.
 - Liu, X., Li, H., Li, S., Fang, H., Xu, F., Shi, F., Evans, J. (2026). Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information. arXiv 2608.23867.
 - Lumer, E., Nizar, F., Jangiti, A., Frank, K., Gulati, A., Phadate, M., Subbiah, V. K. (2026). Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv 2601.06007.
@@ -1035,7 +1037,7 @@ earlier work and the limitations in detail (S10) ([zusatz-paper1.md](zusatz-pape
 - McDougall, I., Sankaralingam, K. (2026). Pricing Time, Not Just Tokens: Latency-Aware Mechanism Design for LLM Inference. *27th ACM Conference on Economics and Computation (EC '26)*. arXiv 2609.40098.
 - Mehta, M. (2026). Equilibrium or Retrieval? Do LLM Agents Derive or Recall Game-Theoretic Equilibria, and What That Means for Mechanism Design. arXiv 2612.04366.
 - Myerson, R. B., Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. *Journal of Economic Theory* 29(2), 265–281. doi 10.1016/0022-0531(83)90048-0.
-- Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486.
+- Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486 (read as arXiv 2509.16736).
 - Raman, N., Lundy, T., Amouyal, S., Levine, Y., Leyton-Brown, K., Tennenholtz, M. (2024). STEER: Assessing the Economic Rationality of Large Language Models. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 42026–42047 (read as arXiv 2402.09552).
 - Saijo, T., Sjöström, T., Yamato, T. (2003). Secure Implementation: Strategy-Proof Mechanisms Reconsidered. Working paper, California Institute of Technology. doi 10.7907/2zwtm-v1486.
 - Sandholm, T. (1993). An implementation of the contract net protocol based on marginal cost calculations. *Proc. AAAI-93*, 256–262.

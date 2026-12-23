@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang C zu Paper 1: Intervalle
 
-Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `09dc684`), eingesetzt mit `tools/anhang-einsetzen.py`.
+Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `ea4ae7f`), eingesetzt mit `tools/anhang-einsetzen.py`.
 
 ---
 
@@ -91,6 +91,19 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | mistral-large-3 | 56.3 | 50.3 | 24.5 | 44.2 | 46.4 | 2.5 |
 | gpt-oss-120b | 31.2 | 60.0 | 47.8 | 50.4 | 78.3 | 35.1 |
 | gemma3-27b | 48.6 | 30.1 | 13.1 | 3.1 | 0.1 | 0.2 |
+
+**Table C.5, second part.** Differences in points behind two counts of the text, for the eight. First and second: list prices less the pivot rule, of the shares above (Section 6.2). Third: the share of answers that keep every cost of time less the share that keep every worth, under the pivot rule (Section 6.1).
+
+| model | a cost of time understated | a worth understated | costs of time kept less worths kept |
+|---|---|---|---|
+| kimi-k2.5 | +4.38 (+2.32 to +6.51) | -10.10 (-12.00 to -8.15) | -2.21 (-4.76 to +0.29) |
+| glm-5 | -15.72 (-18.25 to -13.22) | -25.76 (-28.38 to -23.14) | +15.60 (+12.64 to +18.65) |
+| deepseek-v3.2 | -8.34 (-10.90 to -5.75) | -5.34 (-6.63 to -4.05) | -7.77 (-9.90 to -5.61) |
+| qwen3-235b | -29.27 (-33.20 to -25.35) | -5.40 (-6.91 to -4.02) | -27.54 (-31.59 to -23.39) |
+| nova-pro | -1.26 (-3.51 to +1.01) | -6.91 (-8.29 to -5.60) | +23.07 (+20.64 to +25.63) |
+| mistral-large-3 | -31.82 (-35.07 to -28.48) | -41.76 (-44.11 to -39.40) | -12.78 (-16.70 to -8.80) |
+| gpt-oss-120b | +16.62 (+13.14 to +20.10) | -15.27 (-18.49 to -12.09) | +4.54 (+1.92 to +7.15) |
+| gemma3-27b | -35.57 (-39.04 to -32.12) | -2.97 (-3.95 to -2.00) | -33.28 (-36.94 to -29.62) |
 
 **Table C.6.** To Section 6.3: the surplus under each rule less that of the queue, on the same rounds, each round counted once.
 

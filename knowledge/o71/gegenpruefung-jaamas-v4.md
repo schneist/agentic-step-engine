@@ -443,3 +443,48 @@ Urteil: keine falsche Zahl in den neuen Sätzen; 18 Punkte, alle umgesetzt.
 - „Decided after the results“ (8, S10) nennt jetzt auch die Zerlegung des Verlusts (Tabelle 3) und die Wahl des besten der vier Wege.
 - S10, dritte Ausnahme: Für die großen Runden mit Qwen4-35B-A3B vom 21.12. steht in `agents/README.md` von auction keine Vorhersage; die Ausnahme heißt jetzt „the self-hosted runs other than the crossed arm“.
 - Weiter gekürzt nach seinen Vorschlägen: 6.3, 6.4 (opus), 6.5.2. Nicht gekürzt: die Zahlen der kleinen Runden in 6.1, weil sie sonst nirgends stehen.
+
+### Einschränkungen einzeln beantwortet (23. Dezember, L#122)
+
+Die Kürzung hatte sie mit einer Zeile für 115 Kennungen beantwortet („im Zusatzmaterial“). Gezählt gegen die Fassung von heute sind es 84 Sätze mit einem einschränkenden Wort, die im Artikel keinen ähnlichen Satz haben; 77 trägt ein anderer Satz des Artikels, 7 braucht er nicht. Jeder zitierte Wortlaut ist gegen den Entwurf geprüft. Kein weiterer Satz war zu ergänzen: Was fehlte, hatte der Leser in seinem sechsten Bericht genannt.
+
+- K-34ec01, K-88bb7d, K-a5ddfd: trägt: Zusammenfassung und Einleitung, „six of the eight did far worse“ und „not the same six“; das eine bessere Modell nennt 6.3.
+- K-f5de12, K-14eab2: trägt: 6.4 zu jedem Arm und der letzte Absatz dort, „Each arm shows, in one direction only“; einzelne Modelle in beide Richtungen: „single models by a lot“.
+- K-cb57a5, K-fea67d, K-2e5420: trägt: Abschnitt 4, „do not say which snapshot“ und „ran in another account, on other days“; 6.5.3, „asked once more in another account“.
+- K-00afb3: trägt: Abschnitt 4, „Sampling settings were the defaults of each way, which we did not set“, mit Verweis auf S1 für die Werte.
+- K-b20221: entbehrlich: Der Satz sagt, was sich bei anderer Leseweise nicht ändert; Abschnitt 4 nennt die Grenze von 2.40 Punkten und die eine Aussage, die schwächer wird.
+- K-94ae3e, K-a401a7, K-1e4d14: trägt: 6.1, „in one run“, „more than any of the eight and less than the four models of the tools“ und „not separated from the queue“.
+- K-4317cf, K-971f9b, K-aa7b91: trägt: 6.3, „One reading of why the six choose badly … another was“ und „so the second reading is not excluded“.
+- K-f9b2c4, K-32f6a4, K-cc1755: trägt: 6.3, „Stating outside the market“, mit „the interval holds zero“ für gpt-oss-120b und „so why is open“.
+- K-77082a, K-b71ffe, K-3bc8eb: trägt: 6.4, „The other 3 are sonnet under twice the payment and haiku“ und „so a difference is not shown to come from the texts“.
+- K-116a32: trägt: 6.4, „what reasoning adds is not shown, because opus itself chooses when to reason“.
+- K-719867, K-869209, K-7dd792: trägt: 6.4, „So a model can lack both“ und „whether it follows the rule or keeps the figures given is not separated“.
+- K-00ba11, K-1161c9: trägt: 6.4, „without more surplus“, „unless it acts more strongly on Qwen4-35B-A3B“ und „On the large rounds the counts do not separate it“.
+- K-308640, K-1bbd17: trägt: 6.4 und Tabelle S3a; der Wortlaut des Systemtexts steht in Anhang B.5, auf den der Satz verweist.
+- K-34cabb: trägt: 6.4, „of its valid answers in any cell“; die Zählung mit ungültigen Antworten (78.8 %) braucht der Satz nicht, sie steht in S3.
+- K-6ffdf7: entbehrlich: Der Artikel deutet die Zelle mit beidem nicht als Summe.
+- K-de72e2, K-0fdffd, K-898820, K-630751, K-118dbc: trägt: 6.4, „The change we had predicted … did not come for the eight; the one for the other case … failed too (S3)“.
+- K-085e33, K-489500: trägt: 6.4, „falls in each of the other cells“ und „Read this way, they do not carry it“.
+- K-6c98a7: entbehrlich: Der Artikel vergleicht haiku, sonnet und opus ohne die Texte nur mit Tabelle 8; die Fälle, in denen die Zahlen nicht die beste Meldung sind, zählt er mit dem Text (6.5.1).
+- K-38bb18: entbehrlich: Der Artikel zieht aus dem niedrigen Nachdenken bei opus nichts mehr; S1 sagt, dass daraus für die 127 von 222 nichts folgt.
+- K-baffe5, K-cb8e9c, K-976258, K-eca9d5, K-88f5e3: trägt: 6.5.3, „in another account without the organisation's guidelines … each in one run“; der Vergleich der beiden Konten steht nur in S8 und S10.
+- K-b7cf72, K-53169d: trägt: 6.5.3, „each in one run“, und 8, „with one run they contain none“.
+- K-bbc01f, K-e4e5bb, K-3f4065, K-69bce9, K-eec080: trägt: 6.5.3, „adding alone does not explain its fall“ und „part of the fall may be arithmetic, and we do not read it as a choice“.
+- K-6a2773, K-8dfee0: trägt: 6.5.3, „which differ in the goal, the heading and the lines of the orders at once“ und „on other days … we name no cause“.
+- K-820bd8, K-99bccb, K-d923c7: trägt: 6.5.3 verweist für die beiden weiteren Vorhersagen auf S9; eine Aussage daraus macht der Artikel nicht.
+- K-b9e931, K-1d4aea: trägt: 7, „the rule guarantees that no departure gains“ und „That does not make them harmless as a whole“.
+- K-e5a4c4: trägt: 7, „Most of the eight need room to reason if they are to choose the supplier themselves“ und „We know this only after the fact“.
+- K-b308c8: trägt: 6.1 und 7 mit Tabelle 3; die Zahl fünf ist seit heute vier (`zaehlweise.py`).
+- K-92afb1: trägt: 7, der Satz zu früheren Arbeiten; Zahlen und Zitate in S10.
+- K-31ce4b, K-b64ec2, K-8ea346: trägt: 8, „Model and way of calling are not separated“, und 6.4, „and no arm takes reasoning from the five“; dass Qwen4-35B-A3B quantisiert ist, sagt Tabelle 1.
+- K-4d957a: trägt: 6.5.3, „asked once more in another account“, und S10.
+- K-d9f4b9: trägt: 8, „Some arms that we compare ran on different days (supplementary material S10)“.
+- K-358593, K-9914a1, K-3f09eb: trägt: 8, „they are not 222 independent observations“ und „with one run they contain none“.
+- K-166406: entbehrlich: Der Artikel behauptet nirgends, dass die beiden Rechner denselben Text geben; S5 nennt die Probe.
+- K-bae53c, K-89dc13: trägt: 8, „had no written predictions“ und „with four exceptions (supplementary material S10); commit times are set by our machines“.
+- K-7a2bf7: trägt: 8, „Different agents in one round“.
+- K-ba89e3, K-b8176a: trägt: 8, „We do not value urgency by leaving it out: many schedules are then equally good“.
+- K-335cb7, K-beaf1c, K-135624: trägt: 8, „Choosing instead of stating“.
+- K-d503ab, K-9f21dd: entbehrlich: Der Artikel deutet weder den Satz zur freien Meldung noch die Meldung von 0 als Ursache; S10 nennt beides.
+- K-903edc: trägt: 9, „in only 20.7 to 68.9 %“; das vierzehnte Modell steht in 6.1 und 6.4 mit „in one run“.
+- K-f0ba93: trägt: 9, „With only contracts to add up“, und 6.5.3 für die vier der acht.
