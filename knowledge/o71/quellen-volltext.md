@@ -79,3 +79,12 @@ gelten den Autoren als Hinweis, nicht als genaue Schätzung.
 
 In dieser Reihenfolge: Attiyeh u. a. 2000 und Kawagoe, Mori 2001 (neu); R. Zhou u. a. (im Browser frei); Scheffel u. a. 2012 und Bichler u. a. 2013;
 Kagel u. a. 1987; danach Clarke, Groves, Vickrey. Für Smith, Sandholm und Wolski genügt die Zusammenfassung für das, was der Entwurf sagt.
+
+## Entscheidung des Nutzers (23.12.2026)
+
+Im Chat dieser Sitzung, auf die Frage, ob die auction-Sitzung den Absatz zu den Versuchen mit Menschen in den Entwurf übernehmen soll:
+„Ja, gib den Absatz an die auction-Sitzung“. Das gilt für Vorschlag 1. Über Vorschlag 2 und die neuen Marken (FT) hat der Nutzer nicht entschieden.
+
+Zu tun in `entwurf-paper1.md`: den Absatz in „People in auctions“ einsetzen und drei Einträge in die Literaturliste aufnehmen (Cason u. a. 2006 mit
+„read as Caltech Social Science Working Paper 1165“, Attiyeh u. a. 2000, Kawagoe und Mori 2001; Angaben oben). Die beiden Arbeiten mit SEK hat
+noch niemand selbst gelesen; der Nutzer weiß das.
