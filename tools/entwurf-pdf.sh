@@ -3,7 +3,8 @@
 # independent readings“, aus einer Vorlage im Scratchpad mit fest eingetragenem Datum).
 #   tools/entwurf-pdf.sh <entwurf.md> <ziel.pdf> "<lesestand>" [anhang.md …]
 # Von jedem Anhang kommt der englische Teil dazu: ab „## Appendix“ oder „## Supplementary“ bis zur nächsten Zeile „---“;
-# in Zitaten (den Fragen in Anhang B) bleibt jeder Zeilenumbruch.
+# in Zitaten (den Fragen in Anhang B) bleibt jeder Zeilenumbruch und jedes „<…>“ (pandoc liest „<one sentence>“ sonst als
+# HTML und lässt es weg, am 23.12. in S6 und dreimal in Anhang B); gezählt wird es im HTML, ein Verlust ist Exit 1.
 # Der Kopf (erste Zeile des PDF und Seitenkopf) kommt aus git und der Uhr: Datum von heute, Zweig und Commit, dazu der
 # Lesestand in Worten (etwa "Section 6.5 read twice by an independent reader"). Verweigert einen Entwurf mit nicht
 # committeten Änderungen, damit der Commit im Kopf stimmt. Titel aus dem Abschnitt "## Title", Text ab "## Abstract";
@@ -29,7 +30,7 @@ cp -r "$(dirname "$md")"/*.svg "$(dirname "$md")"/*.png "$tmp"/ 2> /dev/null
 { echo "# $titel"; echo; echo "*Draft of $datum ($zweig $sha). $lesestand. Open points are marked TODO.*"; echo
   sed -n '/^## Abstract/,$p' "$md" | sed -E 's/^!\[[^]]*\]\(([^)]+)\)/![](\1)/'; } > "$tmp/paper.md"
 for a in "${anhaenge[@]}"; do
-  awk '/^## (Appendix|Supplementary)/{f=1} f&&/^---$/{exit} f&&/^>/{$0=$0"  "} f' "$a" > "$tmp/anhang.md"
+  awk '/^## (Appendix|Supplementary)/{f=1} f&&/^---$/{exit} f&&/^>/{gsub(/</,"\\&lt;"); $0=$0"  "} f' "$a" > "$tmp/anhang.md"
   [ -s "$tmp/anhang.md" ] || { echo "entwurf-pdf: kein Abschnitt '## Appendix' oder '## Supplementary' in $a" >&2; exit 1; }
   { echo; cat "$tmp/anhang.md"; } >> "$tmp/paper.md"
 done
@@ -43,6 +44,8 @@ open(p, "w", encoding="utf-8").write(s)
 PY
 cp "$hier/entwurf-pdf.css" "$tmp/style.css"
 (cd "$tmp" && pandoc paper.md -s --css style.css --embed-resources --metadata title="$kurz" -o paper.html) || { echo "entwurf-pdf: pandoc gescheitert" >&2; exit 1; }
+soll=$(grep '^>' "$tmp/paper.md" | grep -o '&lt;' | wc -l); ist=$(grep -o '&lt;' "$tmp/paper.html" | wc -l)
+[ "$ist" -ge "$soll" ] || { echo "entwurf-pdf: $soll „<“ in Zitaten, im HTML nur $ist" >&2; exit 1; }
 node "$hier/entwurf-pdf.js" "$tmp/paper.html" "$tmp/out.pdf" "$kopf" || { echo "entwurf-pdf: Druck gescheitert" >&2; exit 1; }
 mkdir -p "$(dirname "$ziel")" && cp "$tmp/out.pdf" "$ziel" || exit 1
 echo "entwurf-pdf: $ziel ($kopf)"
