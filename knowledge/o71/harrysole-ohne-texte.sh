@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Trials 61, 42, 45 and 67 once more with haiku, sonnet and opus, without the tool's system text (ASE_SYSTEMTEXT="") and
+# in an account without an organisation's guidelines: what trial 63 B did not repeat. See CLAUDE_O71_20261222.md.
+#   harrysole-ohne-texte.sh fragen AUCTION OUT   the questions as they were sent, from the archives on origin/rohdaten (no call)
+#   harrysole-ohne-texte.sh probe  AUCTION OUT   every text once per model: 27 calls
+#   harrysole-ohne-texte.sh serie  AUCTION OUT   3624 calls, part after part; a second start asks only what is missing
+# Parts: kontrollen (3 runs), gross (123 buyers, pay-as-bid and list prices), vertraege-A, -BC, -D (1 run each).
+# One process per model. Every part runs under agents/kostenwaechter.py; its first refusal by the account's limit or its
+# limit in USD ends the part, and no further part starts (exit 1). probe and serie: start under ase tools/lauf.sh with
+# ASE_KOSTEN and ASE_VERBRAUCH ('YYYY-MM-DD HH:MM, Sitzung N %, Woche N %', the reading of /usage just before, L#84).
+set -u
+[ $# -eq 3 ] || { sed -n '2,12p' "$0" >&2; exit 2; }
+art=$1; A=$(cd "$2/agents" && pwd) || exit 2; mkdir -p "$3"; out=$(cd "$3" && pwd); f=$out/fragen
+teile="kontrollen gross vertraege-A vertraege-BC vertraege-D"
+if [ "$art" = fragen ]; then
+  rm -rf "$f.neu"; mkdir -p "$f.neu"; cd "$f.neu" || exit 1
+  hole() { mkdir -p "$1" && git -C "$A" cat-file blob "origin/rohdaten:agents/rohdaten/$2.tgz" > "$1.tgz" \
+             && tar xzf "$1.tgz" -C "$1" "$3" && rm "$1.tgz" || { echo "$2: archive or folder $3 missing (git fetch origin rohdaten)" >&2; exit 1; }; }
+  hole v61 v61 fragen; hole v42 v42 v42/fragen; hole v45 v45 v45/fragen; hole v67 v67 fragen
+  python3 - "$A" <<'PY' || exit 1
+import json, shutil, sys
+from pathlib import Path
+kaeufer = {c.removesuffix("-pivot") for c in (Path(sys.argv[1]) / "round63/faelle-gross-pivot-16.txt").read_text().split()}
+quellen = {"kontrollen": [("v61/fragen", lambda c: c["rule"] in ("pivot-vermerk", "pivot-doppelt", "pivot-halb"))],
+           "gross": [("v42/v42/fragen", lambda c: c["rule"] == "pay-as-bid" and c["id"].removesuffix("-pay-as-bid") in kaeufer),
+                     ("v45/v45/fragen", lambda c: c["id"].removesuffix("-list-price") in kaeufer)],
+           "vertraege-A": [("v67/fragen/einfach", lambda c: True)], "vertraege-BC": [("v67/fragen/zusammen", lambda c: True)],
+           "vertraege-D": [("v67/fragen/rechnen", lambda c: True)]}
+soll = {"kontrollen": 222, "gross": 246, "vertraege-A": 74, "vertraege-BC": 148, "vertraege-D": 74}
+for teil, qs in quellen.items():
+    cases = []
+    (Path(teil) / "prompts").mkdir(parents=True)
+    for ordner, nimm in qs:
+        for c in json.loads((Path(ordner) / "cases.json").read_text())["cases"]:
+            if nimm(c):
+                cases.append(c)
+                shutil.copy(Path(ordner) / "prompts" / f"{c['id']}.txt", Path(teil) / "prompts")
+    assert len(cases) == soll[teil] == len(list((Path(teil) / "prompts").iterdir())), (teil, len(cases))
+    (Path(teil) / "cases.json").write_text(json.dumps({"cases": cases}))   # for vollstaendig.py; the evaluation takes the archives'
+    print(teil, len(cases), "questions")
+PY
+  rm -rf "$f"; mv "$f.neu" "$f"; exit 0
+fi
+case "$art" in probe|serie) ;; *) echo "fragen, probe or serie" >&2; exit 2 ;; esac
+[ -n "${ASE_LAUF:-}" ] && [ -n "${ASE_KOSTEN:-}" ] || { echo "start it with ase tools/lauf.sh and ASE_KOSTEN" >&2; exit 2; }
+[ -f "$f/vertraege-D/cases.json" ] || { echo "$f missing: first $0 fragen" >&2; exit 2; }
+python3 - "${ASE_VERBRAUCH:-}" <<'PY' || exit 2
+import datetime, re, sys
+m = re.fullmatch(r"(\d{4}-\d\d-\d\d \d\d:\d\d), Sitzung \d{1,3} %, Woche \d{1,3} %", sys.argv[1])
+alter = (datetime.datetime.now() - datetime.datetime.strptime(m[1], "%Y-%m-%d %H:%M")).total_seconds() / 60 if m else 999
+if not -1 <= alter <= 60:
+    sys.exit("ASE_VERBRAUCH missing, not 'YYYY-MM-DD HH:MM, Sitzung N %, Woche N %' or older than 60 minutes")
+PY
+export ASE_SYSTEMTEXT=""
+echo "vorher $ASE_VERBRAUCH; Start $(date '+%F %H:%M') ($art)" >> "$out/verbrauch-$art.txt"
+rc=0
+for teil in $teile; do
+  s=$out/$art/$teil; n=1; mkdir -p "$s"
+  case $teil in kontrollen) grenze=30; [ "$art" = serie ] && n=3 ;; gross) grenze=13 ;; vertraege-BC) grenze=10 ;; *) grenze=5 ;; esac
+  if [ "$art" = probe ]; then
+    grenze=1
+    faelle=$(python3 -c 'import json,sys
+d={}
+for c in json.load(open(sys.argv[1]))["cases"]: d.setdefault(c["rule"], c["id"])
+print(*d.values())' "$f/$teil/cases.json")
+  else faelle=$(python3 -c 'import json,sys; print(*(c["id"] for c in json.load(open(sys.argv[1]))["cases"]))' "$f/$teil/cases.json"); fi
+  rm -f "$s/budget.ende" "$s/budget.stop"
+  python3 "$A/kostenwaechter.py" "$s" 0 "$grenze" > "$s/waechter.txt" 2>&1 & w=$!
+  pids=()
+  for m in haiku sonnet opus; do bash "$A/melden.sh" "$n" "$s" "$f/$teil" "$m" $faelle > "$s/log-$m.txt" 2>&1 & pids+=($!); done
+  for p in "${pids[@]}"; do wait "$p" || rc=1; done
+  touch "$s/budget.ende"; wait "$w" || rc=1
+  echo "$teil: $(find "$s" -name result.json | wc -l) result.json; $(cat "$s/waechter.txt")"
+  [ $rc -eq 0 ] || { echo "$teil did not end cleanly; no further part. In the next window start again under a new name" >&2; break; }
+  [ "$art" = probe ] || python3 "$A/vollstaendig.py" "$f/$teil" "$s" "$n" haiku sonnet opus || { rc=1; break; }
+done
+echo "Ende $(date '+%F %H:%M'), Exit $rc; nachher: fehlt" >> "$out/verbrauch-$art.txt"
+echo "NOW read /usage again and put it into $out/verbrauch-$art.txt (nachher)"
+exit $rc

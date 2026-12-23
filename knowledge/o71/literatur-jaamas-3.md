@@ -164,3 +164,20 @@ Vier Arbeiten, die nur als arXiv genannt waren, sind auch in einem Band erschien
 EconEvals (2503.18825), Automated Social Science (2404.11794), General Social Agents (2508.17407, nur der Anfang), Information Design with Large Language Models (2509.25565, nur der Anfang). Automated Social Science lässt Sprachmodelle in einer offenen, steigenden Auktion bieten und findet Preise nahe am zweithöchsten Wert (Stellen im Volltext gesucht);
 keine der vier vergleicht nach dem Gelesenen Zahlungsregeln für eine Angabe von Wert und Dringlichkeit. Nicht gelesen: Dynamic Learning and Optimal Advertising Mechanism for LLM Platforms, How Well Do LLMs Predict Human Behavior?, AI Agents for Inventory Control, Black-Box Auditing. Schon bekannt: Algorithmic Collusion (2404.00806) und McDougall.
 Der Satz in Abschnitt 2 bleibt deshalb bei „(not EC 2026)“.
+
+## Nachtrag 23.12.: Matching mit Sprachmodellen (Nutzer: „Yes, add the matching paper“)
+
+Hoshino, Kitadai, Nishino: „Do Matching Mechanisms Work with LLM Agents?“, [arXiv 2606.03030](https://arxiv.org/abs/2606.03030) (Juni 2026). **FT**, in Teilen: Zusammenfassung, Beschreibung der Verfahren, Hypothesen, Ergebnisse zur wahren Angabe, Grenzen, Beispielfrage Tabelle 13. Nicht gelesen: die Ergebnisse zu Stabilität und Verhandlung im Einzelnen.
+
+- **Gemessen:** GPT-5.2 und Gemini 2.5 Flash nennen in fünf Zuteilungsverfahren ohne Zahlungen eine Rangliste.
+- **Befund:** Unter Deferred Acceptance (DA) sind im Mittel 95 % der Angaben wahr, in einem Laborversuch mit Menschen etwa 55 %. Verglichen sind zwei Präferenzprofile (4 und 5).
+- **Grenze der Theorie:** Top Trading Cycles, ebenfalls gegen falsche Angaben sicher, bringt nicht durchweg mehr wahre Angaben als EADA, das es nur abgeschwächt ist; das hängt vom Modell ab. Boston, nicht sicher, liegt deutlich am niedrigsten.
+- **Vorsicht:** Die Beispielfrage, die Tabelle 13 „DA“ nennt, beschreibt auch einen zweiten Teil mit „blocking Job Seekers“. Der gehört nach dem Text des Aufsatzes zu EADA. Welche Frage unter DA gestellt wurde, ist damit hier nicht geklärt.
+
+**Verhältnis zu Paper 1:** teilweise gleich, teilweise Gegenbefund. Gleich: Ob eine sichere Regel wahre Angaben bringt, hängt von Regel und Modell ab. Anders: Dort sind die Angaben meist wahr, bei uns für acht Modelle oft nicht. Modelle, Aufrufwege, Regeln und Form der Angabe (Rangliste ohne Zahlungen gegen Zahlen für Wert und Dringlichkeit) sind alle verschieden; woran es liegt, ist nicht getrennt. Der Aufsatz misst keine Dringlichkeit und keine Zahlungsregel.
+
+**Vorschlag für Abschnitt 2**, Absatz „Language models as bidders“:
+
+> Without payments, Hoshino, Kitadai and Nishino [arXiv 2606.03030 (FT)] let two models submit rankings to five matching mechanisms. Under deferred acceptance 95 % of the rankings are true on average, against about 55 % in an experiment with people, but one strategy-proof mechanism does not always bring more true rankings than a mechanism that is not fully strategy-proof. Our agents state amounts instead of rankings, under rules that charge them.
+
+Nicht im Entwurf; den ändert die auction-Sitzung.

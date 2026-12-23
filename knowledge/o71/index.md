@@ -33,6 +33,15 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Zuarbeit zu Paper 1: Abschnitt 2 und Literaturliste](abschnitt2-paper1.md) (22.12.; Vergleiche mit Zhou et al. und Gemp et al., Verbundvorteil und Cache; eingebaut in den Entwurf)
 - [Anhang A](anhang-a-paper1.md) (Beweis von Proposition 1 und Folgerung zu den Kontrollen, nachgezählt von `folgerung-probe.py`) und [ergänzendes Material](zusatz-paper1.md) (S1 bis S3 zu Abschnitt 6.2) zu Paper 1; [Informationsblatt für JAAMAS](infoblatt-jaamas.md); [Belege zu den ABS-Quellen](quellen-belege.md); [Abgleich mit dem Gutachten](abgleich-gutachten.md) der Review-Sitzung
 - [Anhang B](anhang-b-paper1.md) (Wortlaut aller Fragen, erzeugt von `anhang-b-paper1.py`) und [Anhang C](anhang-c-paper1.md) (Intervalle, erzeugt von `anhang-c-paper1.py`) zu Paper 1
+- [anhang-a-paper1.md](anhang-a-paper1.md): Anhang A zu Paper 1, Vorschlag: Beweis von Proposition 1 und Folgerung zu den Kontrollzahlungen (Probe: `folgerung-probe.py`)
+- [infoblatt-jaamas.md](infoblatt-jaamas.md): Informationsblatt für die Einreichung, Vorschlag, mit den Fragen der Zeitschrift
+- [vergleich-menschen-bichler.md](vergleich-menschen-bichler.md): Laborversuche mit Menschen um Bichler, Absatz für Paper 1 und zwei Wege zu einem direkten Vergleich
+- [abgleich-gutachten.md](abgleich-gutachten.md): Entwurf Paper 1 (cedb85f) gegen das Gutachten vom 22.12., offene Punkte mit Vorschlägen
+- [harrysole-ohne-texte.sh](harrysole-ohne-texte.sh): Wiederholung von haiku, sonnet und opus ohne Systemtext und Richtlinien auf Harrysole; Auftrag in `CLAUDE_O71_20261222.md`, vom Nutzer am 22.12. freigegeben
+- [gegenpruefung-jaamas-v4.md](gegenpruefung-jaamas-v4.md): Vorlage an den unabhängigen Leser zur vierten Gliederung, sein Bericht vom 23.12. und die zweite Fassung der Geschichte (wartet auf den Nutzer).
+- [gliederung-artikel-1-v4.md](gliederung-artikel-1-v4.md): vierte Gliederung zu Paper 1, vom Nutzer am 23.12. angenommen: Geschichte, Zusammenfassung, Hauptaussagen, Umbau der Abschnitte
+- [versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md): Versuchsplan, die acht Modelle in der Warteschlange, wählen gegen melden; Probe am 23.12. freigegeben, Serie nicht
+- [warteschlange-gemeldet.py](warteschlange-gemeldet.py): Warteschlange von Versuch 40 mit den gemeldeten statt den wahren Zahlen, ohne Modellaufruf
 - [Grenzen und offene Punkte](grenzen.md)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).

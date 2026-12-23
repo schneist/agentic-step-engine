@@ -52,3 +52,38 @@ Titel bis Schluss: 13559 Wörter ohne Tabellen, vorher (07e684f) 11418. Abschnit
 ## Nach der Harrysole-Serie
 
 Sie läuft (Nutzer 22.12.; `CLAUDE_O71_20261222.md`). Danach zu ändern: Tabelle 1 (Text vor der Frage), Tabelle 2 und 4 (weitere Zeilen), 6.4 (ob die Richtlinien opus bei den Zahlen hielten), 6.5, 8 (erster Punkt), Finanzierung.
+
+## Zweites Lesen: Fassung 812a5fc (22. Dezember, abends)
+
+Gelesen: Titel bis Anhangsliste, S1 bis S3 und das Informationsblatt; Anhang A nur im Vergleich mit dem Vorschlag, Anhänge B und C nicht (nur Tabelle C.9). Die Tabelle oben gilt für `cedb85f`; hier steht, was sich geändert hat.
+
+| Punkt | Stand |
+|---|---|
+| 1 Höhe der acht hängt am Wortlaut | teils: weiter nur in 6.2 und 8, nicht in Zusammenfassung und Schluss |
+| 2, 3, 5 | erledigt; Punkt 3 bewusst so belassen (`gegenpruefung-jaamas-paper1.md`) |
+| 4 Vierzehntes Modell | im Schluss, nicht in der Zusammenfassung (begründet) |
+| 6 „two of the five“ | erledigt in 1, 7 und 9 |
+| 7 Proposition 1, Folgerung | erledigt, vom Leser geprüft |
+| 8 Anhänge | A und B erledigt; ergänzendes Material unvollständig (unten, 1) |
+| 9 Literatur | fast: Marken im Text entfernen; 4 Volltexte liest der Nutzer |
+| 10 Kleine Stellen | 1 bis 5 erledigt; 6 (Anbieter nennen) offen |
+| 11 Lesbarkeit | 6.2 von 2173 auf 1347 Wörter; jetzt ist 6.3 mit 2081 am längsten |
+| 12 Reproduzierbarkeit | offen: Voreinstellungen, fester Stand |
+
+### Neu gefunden
+
+1. **Ergänzendes Material fehlt zum Teil, ohne TODO.** Abschnitt 5 sagt „The cost of every series is in the supplementary material“, die Anhangsliste nennt dazu Dauer, Warteschlange, Wiederholungen auf 16 Runden, Tokens und den Lauf mit Rückmeldung. In `zusatz-paper1.md` stehen nur S1 bis S3 (der Kopf dort sagt es). Schreiben oder die Verweise streichen.
+2. **Finanzierung.** „the organisation in whose account part of the trials ran … did not pay for them“ braucht eine Bestätigung des Nutzers: Der Zugang zum Assistenten kommt von der Organisation (Nutzer 22.12.). Dass der Assistent selbst über diesen Zugang lief, steht nirgends.
+3. **7, letzter Absatz:** „seven understate a worth about as often under pay-as-bid as under the pivot rule, which fits that finding“ (schwächere Modelle bieten unter jeder Regel zu niedrig). Nach Tabelle C.9 untertreiben vier der acht unter der Pivot-Regel einen Wert in höchstens 7.1 % der Antworten (deepseek-v3.2 6.9, qwen3-235b 5.8, nova-pro 7.1, gemma3-27b 3.1). Gleich oft heißt dort: fast nie. Vorschlag: „which fits that finding for the models that understate at all; four of the eight understate a worth in at most 7.1 % of their answers under the pivot rule.“
+4. **8, „One family of wordings“** trägt Punkt 1 des Gutachtens. Für den Schluss, nach „did not close the gap for the eight“: „though the system text alone moved single models by up to 34.23 points“.
+5. **6.3 kürzen:** Der Absatz „A self-hosted model“ wiederholt Zahlen aus Tabelle 4 und Abschnitt 6.2. Im Text genügen 83.5 %, 92.92 % mit Intervall und dass die Zählung nicht zeigt, ob das Modell der Regel folgt; der Rest ins ergänzende Material.
+
+Die Sätze unter 3 und 4 hat kein unabhängiger Leser gelesen.
+
+### Nachtrag zu 2, Finanzierung (Nutzer 22.12.)
+
+Auf die Frage, wer das Konto bezahlt hat, in dem ein Teil der Versuche lief, wählte der Nutzer: „Nobody paid extra for the trials, because they ran on an account the organisation already provides.“ „did not pay for them“ verschweigt das. Vorschlag für den Absatz:
+
+> **Funding.** This work received no external funding. Part of the trials (Section 5) ran in an account that an organisation provides and that permits private use; they caused no extra charge. The author paid for all other model calls and for the rented machines.
+
+„permits private use“: Nutzer 22.12. („für private Nutzung vorgegeben“). Der Satz bleibt auch nach der Harrysole-Serie richtig, solange der Artikel Ergebnisse aus diesem Konto nennt; sonst fällt er weg.
