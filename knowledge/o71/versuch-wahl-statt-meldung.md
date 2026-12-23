@@ -175,3 +175,28 @@ Nutzer: „Ja, Entwurf umbauen und die Serie mit höchstens 12 USD starten“. 4
 - **Zeilen 1 bis 4 treffen nicht zu.**
 - **Warum, ist offen.** Zwei Lesarten: kein Platz zum Rechnen vor der Antwort, oder ein Hang, den Auftrag erledigt zu bekommen, und schnell (`agents/round70/fehlwahl.py`). Getrennt würde das durch Arm C mit Platz zum Rechnen; er ist nicht gemessen und nicht freigegeben.
 - **Entwurf:** steht umgebaut in [entwurf-paper1.md](entwurf-paper1.md), Versuch 70 in 6.3. Der Vergleich mit der „angenommenen Dringlichkeit“ (66.64 %) ist nach dem zweiten Bericht des Lesers durch Durchschnittsbeträge ersetzt ([gegenpruefung-jaamas-v4.md](gegenpruefung-jaamas-v4.md)).
+
+## Nachtrag der auction-Sitzung: Versuch 71, wählen mit Platz zum Rechnen (23. Dezember, vor dem ersten Aufruf)
+
+Nutzer 23.12. auf die Frage nach der Probe mit den acht Modellen für höchstens 1.50 USD: „Jaa“. Die Serie ist nicht freigegeben.
+
+**Frage.** Sechs der acht wählten in Versuch 70 viel schlechter, als ein Programm mit ihren Zahlen wählte. Liegt es daran, dass die Antwort keinen Platz zum Rechnen lässt?
+
+**Arm R.** Dieselbe Frage wie Arm C, Wort für Wort, bis auf den Satz zur Antwort. Statt „Answer with one JSON object of exactly this shape and nothing else:“ steht der Satz aus Versuch 65: „Think it through first and write out your reasoning. Then write a line that starts with ANSWER: and after it one JSON object of exactly this shape, and nothing after it:“. Dieselben Modelle, Runden, Ankunftsfolgen und Reihenfolgen der Wege; keine weiteren Arme.
+
+**Lesen.** Wie in Arm C: das letzte ganze JSON-Objekt mit „choice“. Eine Antwort, die nicht zu lesen ist, lässt den Auftrag aus.
+
+**Probe.** Runde 0 jeder der 8 Einstellungen, 1 Lauf, 712 Aufrufe. Sie prüft Ablauf, Lesbarkeit und Kosten; R wird darin nicht mit C verglichen.
+
+**Vorhersagen für die Serie** (80 Runden, 3 Läufe, dieselbe Auswertung wie in Versuch 70). „Hilft“: R liegt mindestens 5 Punkte über C, und das Intervall, berichtigt für acht Vergleiche, liegt über null. „Die sechs“: glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b. „Erreicht S“: R liegt höchstens 5 Punkte unter Arm S.
+
+| | Ergebnis | Lesart |
+|---|---|---|
+| 1 | Hilft bei mindestens 5 der sechs, und mindestens 5 der sechs erreichen S | Der fehlende Platz zum Rechnen trägt den größten Teil; mit Platz kann man wählen lassen |
+| 2 | Hilft bei mindestens 5 der sechs, aber weniger als 5 erreichen S | Der Platz trägt einen Teil; ein Programm rechnen zu lassen bleibt besser |
+| 3 | Hilft bei höchstens 1 der sechs | Der Platz ist es nicht; die andere Lesart (den Auftrag erledigt haben wollen, und schnell) bleibt stehen |
+| 4 | Sonst | je Modell berichten |
+
+Dazu je Modell, ohne Schwelle: wie oft R „none“ antwortet, wo kein Weg seinen Preis wert ist, gegen C (`agents/round70/fehlwahl.py`).
+
+**Grenzen, vorher bekannt.** R und C laufen zu verschiedenen Stunden desselben Tages oder an verschiedenen Tagen. Der Satz von R gibt nicht nur Platz, er fordert auch zum Nachdenken auf; beides ist nicht getrennt. gpt-oss-120b denkt schon in C vor der Antwort nach.
