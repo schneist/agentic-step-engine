@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Appendix C of Paper 1: the intervals for Tables 2 to 8 and S3a, printed by agents/intervalle.py in auction (branch boerse); the
-second part of Table C.5 by agents/zaehlweise.py there.
+second part of Table C.5 and Tables C.10 and C.11 by agents/zaehlweise.py there.
 
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> OUT.md
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> --entwurf entwurf-paper1.md
@@ -30,13 +30,17 @@ TABLES = (
 ZWEITER = ("Differences in points behind two counts of the text, for the eight. First and second: list prices less the pivot rule, of the "
            "shares above (Section 6.2). Third: the share of answers that keep every cost of time less the share that keep every worth, under "
            "the pivot rule (Section 6.1)")
+MEHR = (("| model | small rounds:", "C.10", "To Section 6.1: the loss by the costs of time alone and by the worths alone on the 30 small rounds "
+         "under the pivot rule, and their difference; the last entry says where the interval lies"),
+        ("| model | departing costs", "C.11", "To Section 6.1: the stated costs of waiting that depart from the true one on the large rounds under "
+         "the pivot rule, and those of them stated as 0"))
 KOPF = ("| model | a cost of time understated | a worth understated | costs of time kept less worths kept |", "|---|---|---|---|")
 INTRO = """The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8. Only Table C.3 is adjusted for several comparisons."""
+Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons."""
 
 
 def main(argv):
@@ -61,6 +65,12 @@ def main(argv):
         out += [f"**Table {nr}.** {title}.", "", t[key], ""]
         if key == "down":
             out += [f"**Table {nr}, second part.** {ZWEITER}.", "", *KOPF, *zeilen, ""]
+    for marke, nr, title in MEHR:
+        block = [b for b in z.split("\n\n") if b.startswith(marke)]
+        if len(block) != 1:
+            print(f"zaehlweise.py: {len(block)} tables for {nr} instead of 1", file=sys.stderr)
+            return 1
+        out += [f"**Table {nr}.** {title}.", "", block[0].strip(), ""]
     Path(argv[1]).write_text("\n".join(out), newline="\n")
     return 0
 

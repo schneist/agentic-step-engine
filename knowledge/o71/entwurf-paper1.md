@@ -35,7 +35,7 @@ request is worth and what waiting costs. Under one payment rule, the Clarke pivo
 language models then give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
 Five, called through their providers' tools, almost always stated the truth. Eight, called through a cloud API, did so in only
 20.7 to 68.9 % of their valid answers on our larger rounds; for six of them, misstated costs of time lost more surplus than
-misstated worths. No single change repaired all eight, though each helped some: not two simpler payment rules, not average costs of time in place of the
+misstated worths. Each change we tried helped some of the eight, but none repaired all: not two simpler payment rules, not average costs of time in place of the
 stated ones, not, on small rounds, a different question. When the agents chose a supplier in a queue themselves, six of the
 eight did far worse than when they stated figures there. With room to write out their reasoning first, six (not the same six)
 came within 5 points of a queue whose buyers know their true figures; the other two did not. Models and ways of calling vary
@@ -74,7 +74,7 @@ answer, a sentence that names the stated worth and changes nothing, a question t
 Under the pivot rule five models, called through their providers' tools, state the true figures in almost every case, whatever
 they do when the payment changes. Eight further models, called through a cloud API and answering with a short JSON object, state
 them in only 20.7 to 68.9 % of their valid answers on our larger rounds. For six of the eight, misstated costs of time alone
-cost more surplus than misstated worths alone. With truthful agents the market gains under 4 points over a queue in which each
+cost more surplus there than misstated worths alone. With truthful agents the market gains under 4 points over a queue in which each
 buyer chooses by its true figures; with seven of the eight it falls below that queue. Asking pays only if the agents answer
 well: that is the price of asking.
 
@@ -104,7 +104,7 @@ yet say.
 2. *What a coordinator can change* (Sections 6.2 to 6.4): another payment rule, compared on the same rounds; another way to use the
    agents, in two calculations and a trial of its own with and without room to reason; another question, in five arms (those on the eight ran on the small rounds only).
 3. *What a true statement rests on* (Sections 5 and 6.5): scaled and shifted payments, an inert sentence, no payment,
-   and contracts whose amounts add up to the true figures, with predictions written before the calls.
+   and contracts whose amounts add up to the true figures, with predictions written before most of the calls (the exceptions are in the supplementary material, S10).
 
 ---
 
@@ -127,10 +127,11 @@ bring more true rankings than a mechanism that is not fully strategy-proof. Our 
 
 **People in auctions.** People do not always give the best answer either. In laboratory second-price auctions, prices
 persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. Nor is it new that people depart from the
-truth under the pivot rule itself. In two public-goods experiments that put the rule itself to the subjects, as Cason, Saijo, Sjöström
+truth under the pivot rule itself. In two experiments that put the rule itself to the subjects, as Cason, Saijo, Sjöström
 and Yamato [2006 (FT)] report, fewer than 10 % and fewer than 20 % of the bids stated the true value [Attiyeh, Franciosi and Isaac
 2000 (SEK); Kawagoe and Mori 2001 (SEK)]; with payoff tables in place of the rule, nearly half of the subjects in the second played
-the dominant strategy. In experiments on formats of spectrum auctions,
+the dominant strategy. In their own experiment, with payoff tables, both
+subjects of a pair played a dominant strategy under the pivot rule in 90 of 180 pairs. In experiments on formats of spectrum auctions,
 Scheffel, Ziegler and Bichler [2012 (ABS)] name the bidders' preselection of packages, rather than their strategies or the auction rules, as the
 main source of inefficiency in all formats tested; Bichler, Shabalin and Wolf [2013 (ABS)] find a format that promised strong incentives for truthful
 bidding less efficient than an older one in one of two value models. Li
@@ -439,17 +440,18 @@ up to the loss. In % of the optimum.
 | all | 1846 | 26.32 | 7.38 | 22.50 | -3.57 | 26.32 |
 
 *Misstated costs of time cost more than misstated worths for most of the eight.* On the large rounds under the pivot rule
-the worths are kept in 702 to 1567 of 1764 to 1785 valid answers; four of the eight keep the costs of time less often than the worths, with the whole interval below zero (deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b), and glm-5 and gpt-oss-120b change
+the worths are kept in 702 to 1567 of 1764 to 1785 valid answers; four of the eight keep the costs of time less often than the worths, with the whole interval below zero (deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b; Table C.5, second part), and glm-5 and gpt-oss-120b change
 the worth in more than half of their answers. With only the costs of time as stated, 22.50 % of the optimum would be lost
 over all eight; with only the worths, 7.38 %. By the points alone the costs of time alone cost more than the worths alone for seven of the
 eight (not gpt-oss-120b); the interval separates six of them, not nova-pro (+0.36 points, -0.46 to +1.54), and lies below
-zero for gpt-oss-120b (Table C.2). gemma3-27b weighs heavily in the sum; without it the figures are 17.18 and 8.37 %. The
-finding does not rest on the names of the units: on the small rounds, in seconds throughout, 19.31 % is lost, the
-costs of time alone cost 13.67 %, the worths alone 8.48 % and the rest is −2.84 (the costs of time cost more for six
-of the eight, not kimi-k2.5 and gpt-oss-120b; without gemma3-27b 11.21 and 9.50 %). Under the pivot rule
+zero for gpt-oss-120b (Table C.2). gemma3-27b weighs heavily in the sum; without it the figures are 17.18 and 8.37 %. On
+the small rounds, in seconds throughout, 19.31 % is lost, the costs of time alone cost 13.67 %, the worths alone 8.48 % and
+the rest is −2.84. By the points this is the same direction for six of the eight (not kimi-k2.5 and gpt-oss-120b), but the interval separates
+gemma3-27b alone, and over all eight it holds zero (+5.19, -1.44 to +13.29; Table C.10). Whether the finding rests on the names of
+the units is therefore not settled there for the other seven. Under the pivot rule
 the eight state the cost of waiting as 0 in 0.2 to 67.4 % of its fields on the large rounds and the cost of being
 late, which has no unit, in 2.4 to 58.8 %; where they depart from a cost of waiting, zero is more than half of the
-departures for six of the eight (not nova-pro and gpt-oss-120b). An order whose urgency is stated as zero is scheduled
+departures for six of the eight by the points (not nova-pro and gpt-oss-120b), and for five with the whole interval above one half (not mistral-large-3; Table C.11). An order whose urgency is stated as zero is scheduled
 as if it could wait.
 
 *The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five models of the two providers' tools state the given figures in every answer but two
@@ -518,7 +520,7 @@ gemma3-27b (by 17.69 and 31.20 points) and less for kimi-k2.5, deepseek-v3.2, no
 whole interval on one side (Table C.4); for glm-5 and gpt-oss-120b the interval holds zero. For Qwen4-35B-A3B both intervals of Table 4 hold zero. The four models of the
 tools state the true orders under the pivot rule, so no rule can reach more there; under the other two they lose 0.06 to 7.19 %.
 
-Why a simpler rule reaches more with some of these models is not measured. Under list prices five of the eight understate a cost of time less often than under the pivot rule, with the whole interval below zero (Table C.5): the 4 above, and also deepseek-v3.2, for which list prices reach less. How often costs of time are understated therefore does not account for the difference by itself.
+Why a simpler rule reaches more with some of these models is not measured. Under list prices five of the eight understate a cost of time less often than under the pivot rule, with the whole interval below zero (Table C.5, second part): glm-5, qwen3-235b and gemma3-27b, for which list prices reach more; mistral-large-3, for which no difference is shown; and deepseek-v3.2, for which they reach less. How often costs of time are understated therefore does not account for the difference by itself.
 
 ### 6.3 Another way to use the agents
 
@@ -577,7 +579,7 @@ and which orders have a cost of waiting or a deadline, which our market knows.
 answered. *Choosing* ends lower than *stating* for 6 of the eight, by 40.28 to 82.71 points of the optimum, higher for gpt-oss-120b, by
 40.01 (25.56 to 60.07), and for kimi-k2.5 the interval holds zero (+1.07, -7.12 to +10.14); all 8 tested at once give the same. The six take the best way in 34.1 to 53.8 % of the
 decisions in which the cost of time changes it, and in 35.3 to 62.8 % of the others; gpt-oss-120b takes it in 99.7 and 98.8 %. Its large gain also reflects the lowest result of all in the stating arm (54.41 %).
-Before the calls we had written down what each outcome would mean; this one stands there as: let a program do the calculation. With room to reason it holds for gemma3-27b alone.
+Before the calls we had written down what each outcome would mean; this one stands there as: let a program do the calculation. With room to reason in both ways it holds for gemma3-27b alone; choosing with room against stating without it, for nova-pro too.
 
 *Room to reason.* One reading of why the six choose badly was that an answer of one JSON object leaves no room to calculate; another was that they lean towards having
 the order done, and done fast. We therefore asked the same questions with room to write out reasoning first (21264 answers). Choosing then ends higher than without room for 7 of the
@@ -650,7 +652,7 @@ room to reason are invalid (most stopped at the limit on output); its cells ther
 *The wording of urgency.* With the costs of time explained, only nova-pro meets the criterion written before
 the calls for the wording as the cause (the
 cost of being late stated as 0 in under 10 % of its fields, and departures from both fields of time more than 10 points
-lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero: that the fields of time cause part of the departures from the worths is shown for none of the eight (Table S2).
+lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero, for gemma3-27b only just (+9.0, 0.0 to +17.6): that the fields of time cause part of the departures from the worths is not shown for any of the eight (Table S2).
 
 *Room to reason.* Allowed to reason in writing before the answer, none of the eight reaches haiku, sonnet and opus: seven
 state the buyer's own orders in 17.4 to 50.9 % of the valid answers, and qwen3-235b in 102 to 162 of 222, whichever way its
@@ -680,7 +682,7 @@ text of our own (Appendix B.5), each with JSON only or with room to reason. None
 answers in any cell (Table S3a). The system text moves 3 of the eight up and 1 down, room to reason 2 up and 4 down, both
 together 2 up and 2 down (Table S3b), and single models by a lot: gemma3-27b by +34.23 points with the system text, nova-pro by
 -36.82 with room to reason. Qwen4-35B-A3B falls in each of the other cells. The change we had predicted for the case that these
-two parts carry the gap did not come for the eight; the one for the other case, that the order of the eight would hold in every cell, failed too (S3). Read this way, they do not carry it; the tool's own text and built-in
+two parts carry the gap did not come for the eight; the one for the other case, that the order of the eight would hold in every cell, failed too (S3). Read this way, the two parts do not carry it; the tool's own text and built-in
 reasoning differ from these two and could still.
 
 Each arm shows, in one direction only, that one part, or two together, is not sufficient to explain the gap. The eight were
@@ -864,7 +866,7 @@ with no amount stated, are not tested here.
 ## 7 What a coordinator can rely on
 
 The guarantee of the pivot rule is about the answer that is best; it says nothing about agents that do not give it. The five
-models of the tools gave it in almost every answer, in every way we called them. For the others the rule guarantees that no departure gains, and none did; of the answers of the eight that depart from the true figures on the large rounds, 63.4 % cost their buyer nothing at the figures the others stated (51.4 to 89.3 % by model). That does not make them harmless as a whole: free and
+models of the tools gave it in almost every answer, in every way we called them. For the others the rule guarantees that no departure gains, and none did; of the answers of the eight that depart from the true figures on the large rounds, 63.4 % cost their buyer nothing at the figures the others stated (51.4 to 89.3 % by model; counted are 7436 of 7657, those in runs of a round with every answer valid). That does not make them harmless as a whole: free and
 costly ones together, the rounds of the eight still lose 1.83 to 59.23 % of the optimum. The counts do not explain why the
 models depart; these do not see the others' figures, so in general they cannot tell which departure is free (supplementary
 material S7). That a departure can be free is related to, but weaker than, a point of Saijo, Sjöström and Yamato [2003 (FT)] on
@@ -891,7 +893,7 @@ of the four ways we tried (Table 6), though for qwen3-235b and gpt-oss-120b it i
 other two did best when they stated figures without room. We know this only after the fact: a coordinator has to pay for the
 longer answers and test both ways on orders whose true figures it knows.
 
-*Watch the costs of time.* For six of the eight, misstated costs of time alone cost more surplus than misstated worths alone
+*Watch the costs of time.* On the large rounds, misstated costs of time alone cost more surplus than misstated worths alone for six of the eight
 (Table 3). A clearing that does not see urgency schedules as if nobody were in a hurry, and urgency is the information fixed
 tiers cannot carry. On the small rounds, explaining the fields and giving room to reason changed how, and how often, these models depart; none stopped.
 
@@ -899,7 +901,7 @@ tiers cannot carry. On the small rounds, explaining the fields and giving room t
 without its tool's text and the guidelines, in 19 of 222 with them; gemini-neon-high for 45 of the 55 buyers it reached),
 although the round was settled as under the pivot rule. What the lower statements cost we did not measure.
 
-*Earlier work* found frontier models close to truthful in second-price auctions, and weaker models bidding below the value there
+*Earlier work.* That people depart from the truth under the pivot rule is known (Section 2). Earlier work on language models found frontier models close to truthful in second-price auctions, and weaker models bidding below the value there
 whether the first, the second or the third price is paid [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
 2609.36365 (FT)]. Our five agree with the first part. Of our eight, seven understate a worth about as often under pay-as-bid as
 under the pivot rule; three of them do so often enough (15.1 to 44.2 % of their valid answers under the pivot rule) to resemble the weaker models, though their median stated worth is 100.0 % of the true one. Under list prices all eight do so less often (Table C.5; supplementary material S10). New here are a statement of urgency
@@ -966,14 +968,14 @@ reached on the same rounds, and the behaviour of truthful models when the rule i
 Where capacity is scarce, a market needs to know worth and urgency, and only the owner knows them. A payment rule that makes the
 truth a best answer does not by itself make a language-model agent give it. Five models called through their providers' tools
 stated the truth under the Clarke pivot in almost every case. Eight models called through an API often did not, and for six of
-them the misstated costs of time alone lost more surplus than the misstated worths alone.
+them, on the large rounds, the misstated costs of time alone lost more surplus than the misstated worths alone.
 
-No single change repaired all eight, though each helped some. In comparisons added after the results were known, one of two simpler payment rules reached more surplus for four (three when all are tested at once), but which one depends on the model; average costs of time in place of the stated ones would have reached more for six.
+Each change we tried helped some of the eight, but none repaired all. In comparisons added after the results were known, at least one of two simpler payment rules reached more surplus for four (three when all are tested at once), and which one did better depends on the model; average costs of time in place of the stated ones would have reached more for six.
 Letting the agents choose for themselves was far worse for six without room to reason; with it, six (not the same six) came
 within 5 points of a queue whose buyers know their true figures, and the other two came within 5 points by stating figures
 without that room. We know which way suits which model only after the fact.
 
-A true statement also rests on what the agent is told. With the payment left out, two of the five often stated less than the worth, one of them mainly without its tool's text.
+A true statement also rests on what the agent is told. With the payment left out, two of the five often stated less than the worth, one of them mainly without its tool's text and the guidelines.
 With only contracts to add up, haiku, sonnet and opus still stated the truth under the pivot rule in almost every answer.
 
 Whoever lets such agents bid should therefore check the agent and not only the rule: ask questions whose true answer is known,

@@ -37,7 +37,7 @@ with the costs of time explained.
 | gpt-oss-120b | 69.2 | 65.0 | 66.7 | 66.7 | 43.8 | 46.9 |
 | gemma3-27b | 93.3 | 80.8 | 83.3 | 24.0 | 62.5 | 22.9 |
 
-*The costs of time taken out.* Four of the eight keep the worths less often than with the costs of time in the question, with the whole interval below zero; for the other four, three of them higher by the points, the interval holds zero.
+*The costs of time taken out.* Four of the eight keep the worths less often than with the costs of time in the question, with the whole interval below zero; for the other four, three of them higher by the points, the interval holds zero, for gemma3-27b only just: its lower end is 0.0.
 
 **Table S2.** Valid answers that keep every worth, small rounds, pivot rule, three runs. Without costs of time an order states
 only a worth, so own orders and worths kept are the same. Differences from the unrounded shares, with 95 % intervals from drawing rounds again (`agents/zaehlweise.py` in auction).
@@ -569,7 +569,7 @@ List prices:
 | gemma3-27b | 75.29 | 82.06 | 84.38 | 93.59 | 80 |
 
 *Departures that cost the buyer nothing (to Section 7).* The rule makes the truth safe, but not every departure costly to the one who makes it. Of the answers of the eight that depart from the
-true figures on the large rounds, 63.4 % cost their buyer nothing at the figures the others stated (51.4 to 89.3 % by model; 63.1 % if the others state the truth); as the
+true figures on the large rounds, 63.4 % cost their buyer nothing at the figures the others stated (51.4 to 89.3 % by model; 63.1 % if the others state the truth; counted are 7436 of 7657, those in runs of a round with every answer valid); as the
 rule guarantees, none gained. That does not make the departures as a whole harmless: with everyone's statements, free and costly ones together, the rounds of the eight still lose 1.83 to 59.23 % of the optimum. If the others state the truth, a departure costs the
 round exactly what it costs its buyer; what it costs the round when they do not, we did not calculate. The counts were made after the results were known, and they do not explain why the models depart: they do not see the others' figures, so in general they
 cannot tell which departure is free.

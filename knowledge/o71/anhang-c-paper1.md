@@ -8,7 +8,7 @@ topic: O#71
 
 # Anhang C zu Paper 1: Intervalle
 
-Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `ea4ae7f`), eingesetzt mit `tools/anhang-einsetzen.py`.
+Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie von Hand ändern: `python3 knowledge/o71/anhang-c-paper1.py <auction-Klon> <datei>` (auction, Zweig `boerse`, `e125c50`), eingesetzt mit `tools/anhang-einsetzen.py`.
 
 ---
 
@@ -19,7 +19,7 @@ runs of a round stay together, because its buyers share suppliers and setting. E
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8. Only Table C.3 is adjusted for several comparisons.
+Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
 
 **Table C.1.** Table 2 with intervals: the large rounds.
 
@@ -173,6 +173,34 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | Qwen4-35B-A3B | locally | 88.2 (83.1 to 92.8) | 92.8 (88.9 to 96.2) | 100.0 (100.0 to 100.0) | – |
 | opus-low | second tool, own agent | 100.0 (100.0 to 100.0) | 94.6 (87.1 to 100.0) | 50.0 (50.0 to 50.0) | – |
 | sonnet-low | second tool, own agent | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) | – |
+
+**Table C.10.** To Section 6.1: the loss by the costs of time alone and by the worths alone on the 30 small rounds under the pivot rule, and their difference; the last entry says where the interval lies.
+
+| model | small rounds: costs of time alone, % of the optimum | worths alone | difference, points, 95 % interval |
+|---|---|---|---|
+| kimi-k2.5 | 5.68 | 8.48 | -2.81 (-9.34 to +4.79): zero inside |
+| glm-5 | 16.48 | 13.43 | +3.05 (-9.58 to +17.16): zero inside |
+| deepseek-v3.2 | 10.53 | 5.05 | +5.48 (-2.63 to +15.41): zero inside |
+| qwen3-235b | 15.82 | 6.51 | +9.31 (-2.31 to +26.65): zero inside |
+| nova-pro | 0.85 | 0.45 | +0.39 (-0.79 to +1.76): zero inside |
+| mistral-large-3 | 13.41 | 7.15 | +6.26 (-1.24 to +16.11): zero inside |
+| gpt-oss-120b | 14.91 | 24.90 | -9.98 (-21.93 to +2.41): zero inside |
+| gemma3-27b | 30.46 | 1.50 | +28.96 (+9.75 to +55.04): above zero |
+| all eight | 13.67 | 8.48 | +5.19 (-1.44 to +13.29): zero inside |
+| without gemma3-27b | 11.21 | 9.50 | +1.70 (-3.57 to +8.10): zero inside |
+
+**Table C.11.** To Section 6.1: the stated costs of waiting that depart from the true one on the large rounds under the pivot rule, and those of them stated as 0.
+
+| model | departing costs of waiting, large rounds | of them stated as 0 | share, 95 % interval |
+|---|---|---|---|
+| kimi-k2.5 | 194 | 112 | 57.7 % (50.2 to 65.8) |
+| glm-5 | 390 | 225 | 57.7 % (52.2 to 63.1) |
+| deepseek-v3.2 | 260 | 189 | 72.7 % (65.4 to 79.7) |
+| qwen3-235b | 294 | 290 | 98.6 % (96.8 to 100.0) |
+| nova-pro | 185 | 2 | 1.1 % (0.0 to 2.9) |
+| mistral-large-3 | 568 | 299 | 52.6 % (47.2 to 58.1) |
+| gpt-oss-120b | 665 | 205 | 30.8 % (27.4 to 34.3) |
+| gemma3-27b | 788 | 643 | 81.6 % (77.5 to 85.4) |
 
 ---
 

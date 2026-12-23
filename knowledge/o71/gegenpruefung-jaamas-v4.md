@@ -488,3 +488,29 @@ Die Kürzung hatte sie mit einer Zeile für 115 Kennungen beantwortet („im Zus
 - K-d503ab, K-9f21dd: entbehrlich: Der Artikel deutet weder den Satz zur freien Meldung noch die Meldung von 0 als Ursache; S10 nennt beides.
 - K-903edc: trägt: 9, „in only 20.7 to 68.9 %“; das vierzehnte Modell steht in 6.1 und 6.4 mit „in one run“.
 - K-f0ba93: trägt: 9, „With only contracts to add up“, und 6.5.3 für die vier der acht.
+
+## Zweites Lesen der geänderten Sätze (23. Dezember)
+
+Derselbe unabhängige Leser, auf `62e6823`: die nach seinem Bericht geänderten Sätze, der neue Absatz zu Menschen unter der Pivot-Regel, die fünf berichtigten Zählungen und 32 Antworten in [allaussagen-paper1.md](allaussagen-paper1.md). Elf Punkte, alle eingearbeitet; seine Zahlen sind mit `agents/zaehlweise.py` (auction, `e125c50`) nachgerechnet und stimmen.
+
+1. 6.1, „The finding does not rest on the names of the units“: auf den kleinen Runden trennt das Intervall nur gemma3-27b. Der Satz sagt es jetzt, mit Tabelle C.10; Einleitung, Abschnitt 7 und Schluss nennen für „six“ die großen Runden.
+2. 6.3: Die Lesart „ein Programm rechnen lassen“ gilt mit Platz auf beiden Seiten nur für gemma3-27b, gegen Melden ohne Platz auch für nova-pro (-8.29).
+3. Schluss: „at least one of two simpler payment rules“ statt „one of two“; bei qwen3-235b und gemma3-27b erreichen beide mehr. Die alte Wendung kam vom Leser.
+4. Abschnitt 7 und S7: 63.4 % von 7436 der 7657 Abweichungen; der Nenner steht jetzt da.
+5. 6.1: „zero is more than half“ nach Punkten für sechs, nach Intervallen für fünf (Tabelle C.11).
+6. 6.4: gemma3-27b schließt null nur knapp ein (+9.0, 0.0 bis +17.6); steht im Satz.
+7. 6.2: die Modelle einzeln, weil Listenpreise bei mistral-large-3 keinen Unterschied zeigen.
+8. Zusammenfassung und Schluss: „Each change we tried helped some of the eight, but none repaired all“, weil der Doppelpunkt sonst hinter „helped some“ stand.
+9. 6.4: „the two parts do not carry it“ statt „they“.
+10. Schluss: „without its tool's text and the guidelines“.
+11. Einleitung: „before most of the calls“, die Ausnahmen stehen in S10.
+
+Zum Absatz über Menschen: „In two experiments“ statt „public-goods experiments“, weil Cason u. a. das nur für den ersten sagen; dazu ihr eigenes Ergebnis (90 von 180 Paaren, Arbeitspapier, S. 20). Der Leser schlug „about half of the choices“ vor; gezählt sind dort Paare, so steht es im Satz. Abschnitt 7 sagt jetzt, dass Abweichungen unter der Pivot-Regel bei Menschen bekannt sind.
+
+Gelesen: beide Diffs, `allaussagen-paper1.md`, die Ausgabe von `zaehlweise.py`, die Tabellen C.2, C.5, S2, S10 und S11, Cason u. a. in Teilen. Nicht gelesen: rund 90 Antworten nur überflogen; die Volltexte von Li, Qi, Saijo und Bichler; Attiyeh u. a. und Kawagoe und Mori selbst. Nicht gelesen hat der Leser auch die Sätze, die aus diesen elf Punkten neu entstanden sind; sie folgen seinem Wortlaut bis auf Punkt 1, 5 und 7 (mit Verweisen auf die Tabellen) und den Satz zu den Paaren.
+
+### Weggefallene Sätze dieser Runde
+
+- K-c41cf6: entbehrlich: Die kleinen Runden tragen die Aussage nicht mehr; der Wert ohne gemma3-27b steht in Tabelle C.10 (11.21 und 9.50 %).
+- K-47756e, K-f547c9 (Zusatz S1): `zaehlweise.py`, Tabelle S2. Umfang: acht Modelle, kleine Runden, Pivot-Regel. Zählweise: Intervall.
+- K-b130fc (Zusatz S7): `fehler_kosten_gemeinsam.py`. Umfang: die acht, große Runden, Pivot-Regel; 7436 von 7657 abweichenden Antworten (A82, A83 im README von auction).
