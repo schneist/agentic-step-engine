@@ -221,3 +221,28 @@ Nutzer 23.12. auf die Frage nach der Serie für höchstens 14 USD: „Ja“. 212
 - **Nach den Ergebnissen beschlossen:** Gegen den Markt mit den gemeldeten Zahlen liegt R bei 6 der 8 darüber (um 9.41 bis 27.58 Punkte), bei nova-pro darunter, bei gemma3-27b offen.
 
 **Folge für den Entwurf:** Abschnitt 6.3 („Choosing instead of stating“), 7, 8, 9, Einleitung und Zusammenfassung sagen nur, dass Wählen für sechs schlechter war. Das gilt nur ohne Platz zum Rechnen und ist noch nicht eingearbeitet.
+
+## Nachtrag der auction-Sitzung: Versuch 72, melden mit Platz zum Rechnen (23. Dezember, vor dem ersten Aufruf)
+
+Nutzer 23.12.: „Ja, messen und danach alles in den Entwurf einarbeiten“, auf die Frage nach Probe (höchstens 0.60 USD) und Serie, zusammen höchstens 15 USD.
+
+**Frage.** In Versuch 71 wählten 6 der 8 mit Platz zum Rechnen besser, als ein Programm mit ihren Zahlen aus Versuch 70 wählte. Beim Melden fehlte dieser Platz aber. Was bleibt vom Unterschied, wenn beide ihn haben?
+
+**Arm T.** Dieselbe Frage wie Arm S, Wort für Wort, bis auf den Satz zur Antwort; er ist derselbe wie in Arm R. Dieselben Modelle, Runden, Ankunftsfolgen und Reihenfolgen der Wege.
+
+**Lesen.** Wie in Arm S: das letzte ganze JSON-Objekt mit „value“. Eine Antwort, die nicht zu lesen ist, lässt den Auftrag aus.
+
+**Probe.** Runde 0 jeder der 8 Einstellungen, 1 Lauf, 712 Aufrufe: Ablauf, Lesbarkeit, Kosten. Kein Vergleich der Arme.
+
+**Vorhersagen für die Serie** (80 Runden, 3 Läufe, dieselbe Auswertung). „Klar“: das Intervall, berichtigt für acht Vergleiche, liegt ganz auf einer Seite der Null.
+
+| | Ergebnis | Lesart |
+|---|---|---|
+| 1 | Bei mindestens 5 der 8 liegen R und T höchstens 5 Punkte auseinander | Mit Platz zum Rechnen kommt es kaum darauf an, ob der Agent wählt oder meldet |
+| 2 | Bei mindestens 5 der 8 liegt R mindestens 5 Punkte über T, klar | Wählen ist auch bei gleichem Platz besser |
+| 3 | Bei mindestens 5 der 8 liegt T mindestens 5 Punkte über R, klar | Ein Programm rechnen lassen, auch bei gleichem Platz |
+| 4 | Sonst | je Modell berichten |
+
+Dazu je Modell, ob Platz beim Melden hilft: T mindestens 5 Punkte über S, klar. Bei qwen3-235b, nova-pro und gemma3-27b liegt S schon höchstens 5 Punkte unter der Warteschlange mit wahren Zahlen; dort kann es kaum helfen, nur schaden.
+
+**Grenzen, vorher bekannt.** T läuft einige Stunden nach S und R. Der Satz gibt Platz und fordert zum Nachdenken auf; beides ist nicht getrennt.
