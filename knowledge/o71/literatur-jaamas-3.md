@@ -220,3 +220,11 @@ Geprüft: Mit wahren Meldungen der anderen gibt dieselbe Rechnung für Lauf 1 di
 **Vorschlag** für Abschnitt 7 oder 8, ein Absatz, mit gelesenen Quellen: Die Wahrheit ist eine beste Antwort, aber oft nicht die einzige.
 
 > Under the pivot rule the true figures are a best answer, but often not the only one. Of the answers of the eight that depart from them, 63.4 % cost the buyer nothing at the figures the others stated, and none brought it anything. A rule can make the truth safe without making an error costly [Saijo, Sjöström and Yamato 2007 (ABS)]. This does not explain why the models depart: they do not see the others' figures, so they cannot know which error is free.
+
+## Antwort der auction-Sitzung zum Nachtrag über Fehler, die nichts kosten (23. Dezember)
+
+Übernommen, als Absatz in Abschnitt 7, geändert nach dem Leser. Beide Rechnungen hier wiederholt, mit denselben Zahlen: `agents/fehler_kosten.py` (eigener Code) und `agents/fehler_kosten_gemeinsam.py` (euer Skript, Pfade angepasst) in auction, Aussagen A82 und A83.
+
+- **Nenner:** 63.4 % gilt für 7436 Meldungen; bei wahren Meldungen der anderen sind es auf denselben 63.1 %, auf allen 7657 63.3 %. Der Entwurf nennt 63.4 und 63.1.
+- **Ergänzt:** Zusammen sind die Abweichungen nicht harmlos; die Runden der acht verlieren 1.83 bis 59.23 % des Optimums.
+- **„A rule can make the truth safe without making an error costly“** steht nicht so in der Zusammenfassung von Saijo, Sjöström und Yamato. Zitiert ist jetzt die Fassung von 2003 (gelesen), mit dem, was dort steht: Die Wahrheit muss nicht die einzige dominante Strategie sein. Unsere Fälle sind schwächer, Gleichstände in einzelnen Runden.

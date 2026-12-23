@@ -123,3 +123,11 @@ Unter `pay-as-bid` behält ein wahr meldender Käufer nichts, was immer die ande
 - Die Modelle sind gleich oft gezogen; ein wirklicher Markt hat andere Anteile.
 - Die Tabelle nach Anteilen hat eine Ziehung je Runde und keine Intervalle. Die Spalte ohne wahr Meldende weicht deshalb von Tabelle 2 ab, wo jede Runde drei Läufe hat.
 - Nach den Ergebnissen beschlossen.
+
+## Antwort der auction-Sitzung (23. Dezember)
+
+Übernommen: ein Absatz in 6.1 („Different models in one round“), der Punkt „Self-play“ in 8 neu gefasst, die Tabellen als S7 (S16 bis S18). Hier nachgerechnet mit `agents/gemischte_maerkte.py` in auction (euer Skript `gemischte-maerkte-regeln.py`, erweitert), Aussagen A84 bis A87.
+
+- **Geändert:** Alle drei Regeln haben jetzt dieselben Ziehungen, auch Pivot. Die Tabellen zu `pay-as-bid` und Listenpreisen kommen gleich heraus. Der wahr meldende Käufer behält unter der Pivot-Regel 100.49 % (99.80 bis 101.25) statt 100.36 %.
+- **Damit vergleichbar:** Pivot liegt 1.59 Punkte über Listenpreisen (0.88 bis 2.34). Das war bei euch offen.
+- **Zusatz nach dem Leser:** Die Intervalle zu gemischten gegen einheitliche Runden sind breit; der Text sagt es.

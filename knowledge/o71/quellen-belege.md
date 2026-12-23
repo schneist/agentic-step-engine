@@ -64,3 +64,9 @@ doi 10.1109/tnet.2016.2609844
 doi 10.1109/tnse.2026.3659486
 
 > We evaluate the proposed mechanism through 50-round simulations involving 20 agents and 100 tasks, using GPT-4-based agents integrated with Solidity smart contracts.
+
+## Saijo, Sjöström and Yamato 2003
+
+doi 10.7907/2zwtm-v1486 (gelesen am 23.12.2026)
+
+> announcing one's true preference may not be a unique dominant strategy, and using the wrong dominant strategy may lead to the wrong outcome

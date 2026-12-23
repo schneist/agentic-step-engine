@@ -262,3 +262,14 @@ Die Serie mit 3 Läufen passt nicht in die freigegebenen 15 USD und ist nicht ge
 Nutzer 23.12.: „Ja, starte die Serie mit 2 Läufen“, für höchstens 15 USD (Mittel 12.57, teuerste Runde 14.81; gemessen in der Probe, Geld über die Cloud-API).
 
 **Abweichung vom Plan:** 2 statt 3 Läufe, wegen der Kosten. Verglichen wird T nur mit den Läufen 1 und 2 von R und S. Die Vorhersagen und ihre Schwellen bleiben, wie sie stehen. Probe an Versuch 71 mit nur seinen Läufen 1 und 2: Bei allen acht liegt R gegen S auf derselben Seite wie mit 3 Läufen, und dieselbe Zeile trifft zu; das Intervall wird höchstens um den Faktor 1.36 breiter (mistral-large-3).
+
+## Nachtrag der auction-Sitzung: Ergebnis der Serie zu Versuch 72 (23. Dezember)
+
+14176 von 14176 Aufrufen beantwortet, 78 nicht lesbar, **12.2504 USD** (Preis der Plattform je Token, gemessen; genannt 15 USD). In zwei Starts, weil der erste mit „2“ nur Lauf 2 rechnete (2299 s) und Lauf 1 nachkam (2378 s); das Skript lehnt eine bloße 2 jetzt ab. Tabellen und Aussagen A88 bis A93 in auction, `agents/README.md`, „Trial 72“; Rohantworten `v72.tgz` auf `rohdaten`.
+
+- **Mit Platz auf beiden Seiten** liegt Wählen über Melden bei 5 der 8 (um 0.87 bis 44.51 Punkte), darunter bei gemma3-27b (32.64); bei qwen3-235b und nova-pro ist es offen.
+- **Zeile 4 trifft zu:** höchstens 5 Punkte auseinander sind 3, Wählen klar besser 4, Melden klar besser 1; jede Zeile brauchte 5.
+- **Platz beim Melden** hilft 4 (kimi-k2.5, deepseek-v3.2, gpt-oss-120b, wenig qwen3-235b), schadet 3 (nova-pro, gemma3-27b, mistral-large-3).
+- **Platz kostet:** 1000 Aufrufe Wählen 0.384 statt 0.160 USD, Melden 0.864 statt 0.219.
+
+**Eingearbeitet** in den Entwurf: Zusammenfassung, 1, 4, 6.3 mit neuer Tabelle 6, 7, 8, 9 und S6 (Tabellen S10 bis S15). Die Tabellen 6 bis 9 heißen jetzt 7 bis 10.
