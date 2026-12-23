@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102, L#118).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -16,6 +16,10 @@ Eine Aussage der Art Lesart nennt vor dem Block die nächstliegende andere Lesar
 Schlange erklärte den Teil.)
 Ist die Probe „nicht getrennt“, nennt die Aussage auch die Wendung, mit der der vorgeschlagene Text sie als Lesart
 kennzeichnet: Im Text: „…“. (L#68: eine als „nicht getrennt“ markierte Lesart stand in drei Textstellen als Tatsache.)
+Eine Aussage der Art Rechnung mit einem Vergleich sagt vor dem Block, was jede der beiden Seiten kennt, ohne jemanden zu fragen:
+    … Weiß ohne Frage: <die eine Seite>; <die andere Seite>.
+(L#118: Eine Warteschlange mit derselben Dringlichkeit für alle stand gegen einen Markt, der immer weiß, welcher Auftrag eine
+Frist hat; der Block nannte „gleich“ und meinte die Runden.) Kommt es darauf nicht an: „Weiß ohne Frage: entfällt (<Grund>).“
 Beginnt der geprüfte Text mit der Überschrift eines Berichts („## … Bericht des … Lesers …“), nennt er, was der Leser
 von der Fassung nach seinem Bericht gelesen hat: einen Absatz „Zweites Lesen …“ oder „Zweiter Blick“, oder
 „Vom Leser nicht gelesen: …“ mit dem, was danach noch geändert wurde. (L#70: Zwei Sätze, die beim Einarbeiten eines
@@ -70,6 +74,8 @@ def maengel(zeile, readme=False):
         out.append("Vergleich ist weder „keiner“ noch „gleich (…)“ oder „ungleich (…)“ mit beiden Seiten")
     elif v != "keiner" and "Betrag" in m["einheit"] and re.search(r"USD|Token", zeile) and not re.search(r"Lauf 1\b|[Ee]rste[rnsm]? Lauf|Cache", v):
         out.append("Kostenvergleich ohne „Lauf 1“ oder „Cache“ im Vergleich (tools/kosten-erster-lauf.py)")
+    if v != "keiner" and any(a.strip() == "Rechnung" for a in m["art"].split(",")) and not re.search(r"Weiß ohne Frage: (entfällt \(.{8,}?\)|[^;]{4,}; .{4,})\.", zeile[:m.start()]):
+        out.append("Rechnung mit Vergleich ohne „Weiß ohne Frage: <eine Seite>; <andere Seite>.“ vor dem Block")
     return out
 
 

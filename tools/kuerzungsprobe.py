@@ -4,6 +4,7 @@ eine Zählung brauchen (L#112).
 
   tools/kuerzungsprobe.py <alt.md> <neu.md> [<weitere.md> …] [--alle] [--abschnitt <Überschrift>] [--bericht <datei>]
   tools/kuerzungsprobe.py --neu <alt.md> <neu.md …> [--abschnitt <Überschrift>] [--bericht <datei>]
+  tools/kuerzungsprobe.py --ganz <text.md> [--bericht <datei> …]
 
 Erste Form: jeder Satz der alten Fassung mit einem einschränkenden Wort (not, only, but, except, no, unless, although,
 however …), dessen Inhaltswörter in keinem Satz der neuen Fassung (und keinem Paar benachbarter Sätze) zu mindestens
@@ -13,7 +14,9 @@ Weitere Dateien (Zusatzmaterial) machen einen Treffer nicht ungültig, sie werde
 den Artikel liest, sieht die Einschränkung dort nicht.
 Zweite Form: jeder Satz der neuen Dateien, der so nicht in der alten steht und only, never, no, none, every, all oder
 always enthält. Er braucht eine Zählung aus einem Skript, bei „only“ auch die des Falls, den er ausschließt.
---abschnitt nimmt aus der alten Fassung (Form 1) oder der ersten neuen Datei (Form 2) nur den Abschnitt mit dieser
+Dritte Form (L#117): wie die zweite, aber jeder solche Satz des Texts, auch ein alter. „The five never ran without reasoning“
+stand vier Tage im Entwurf, weil er älter war als die zweite Form. tools/entwurf-pdf.sh ruft sie vor jedem PDF.
+--bericht darf mehrmals stehen. --abschnitt nimmt aus der alten Fassung (Form 1) oder der ersten neuen Datei (Form 2) nur den Abschnitt mit dieser
 Überschrift, bis zur nächsten gleicher oder höherer Stufe. Tabellen, Überschriften und Literaturliste zählen nicht.
 
 Jeder Treffer trägt eine Kennung (K-xxxxxx aus seinem Wortlaut). Der Bericht zum Text nennt sie mit einem Satz:
@@ -93,22 +96,27 @@ def allaussagen(alt, neu):
 
 
 def main(argv):
-    werte, pfade, form2, alle, i = {}, [], False, False, 0
+    werte, pfade, form2, ganz, alle, i, berichte = {}, [], False, False, False, 0, []
     while i < len(argv):
         if argv[i] == "--neu":
             form2 = True
+        elif argv[i] == "--ganz":
+            form2 = ganz = True
         elif argv[i] == "--alle":
             alle = True
         elif argv[i] in ("--abschnitt", "--bericht") and i + 1 < len(argv):
-            werte[argv[i]] = argv[i + 1]
+            if argv[i] == "--bericht":
+                berichte.append(argv[i + 1])
+            else:
+                werte[argv[i]] = argv[i + 1]
             i += 1
         else:
             pfade.append(argv[i])
         i += 1
-    if len(pfade) < 2 or not all(Path(p).is_file() for p in pfade + [werte[k] for k in ("--bericht",) if k in werte]):
+    if (len(pfade) != 1 if ganz else len(pfade) < 2) or not all(Path(p).is_file() for p in pfade + berichte):
         print(__doc__, file=sys.stderr)
         return 2
-    texte = [Path(p).read_text() for p in pfade]
+    texte = ([""] if ganz else []) + [Path(p).read_text() for p in pfade]
     if "--abschnitt" in werte:
         k = 1 if form2 else 0
         texte[k] = abschnitt(texte[k], werte["--abschnitt"])
@@ -118,9 +126,9 @@ def main(argv):
     alt, *neu = [saetze(t) for t in texte]
     treffer = allaussagen(alt, [s for t in neu for s in t]) if form2 \
         else verloren(alt, neu[0], [(Path(p).name, t) for p, t in zip(pfade[2:], neu[1:])], alle)
-    bericht = Path(werte["--bericht"]).read_text() if "--bericht" in werte else ""
+    bericht = "\n".join(Path(b).read_text() for b in berichte)
     offen = [(s, g) for s, g in treffer if kennung(s) not in bericht]
-    was = "neue Sätze mit only, never, no, none, every, all oder always" if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
+    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all oder always" if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
     print(f"kuerzungsprobe: {len(treffer)} {was}, {len(offen)} ohne Antwort im Bericht")
     for s, g in offen:
         print(f"  {kennung(s)} ({g}): {s}")

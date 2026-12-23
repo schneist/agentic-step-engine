@@ -357,3 +357,27 @@ Alt → neu: 4 → 5, 5 → 4, 6.1 → 6.5.1, 6.2 → 6.4, 6.3 → 6.1 bis 6.3, 
 - K-b71ffe: `auswertung69.py`: „4 of 33 beyond 10 points“.
 - K-a4780c: Beschreibung; Versuch 63 B hatte eine Vorhersage (`agents/README.md` in auction), die Wiederholung von B und C keine, Versuch 69 hatte eine Vorhersage (`CLAUDE_O71_20261222.md` auf dem Zweig von Harrysole).
 - K-91c06c: Verzeichnis der Anhänge.
+
+## Durchgang durch alle Sätze mit only, never, no, none, every, all oder always (23. Dezember, L#117)
+
+Sieben Aussagen des Entwurfs waren falsch oder zu weit und sind berichtigt, darunter eine in der Einleitung („the arms on the eight ran on the small rounds only“). Die Liste mit der Antwort zu jedem Satz und die sieben Stellen stehen in `allaussagen-paper1.md`. Die geänderten Sätze gingen an den Leser; sein Bericht steht hier darunter.
+
+- K-4ca545: ersetzt durch die Zahl der nachgeprüften Märkte (`nachpruefung.py`).
+- K-7e2b46: „every check … was run once with the fault built in“ gestrichen, nicht gezählt; der Rest steht da.
+- K-362313: ersetzt durch die Zählung aus `round67/zahlen_in_frage.py`.
+
+### Fünfter Bericht des Lesers (23. Dezember, zu Fassung 097317a) und was daraus wurde
+
+Vom Leser gelesen: die geänderten Sätze, der neue Absatz in S4, 15 Antworten aus `allaussagen-paper1.md`, dazu gezielte Suchen in Zusatz, Anhängen A bis C und Informationsblatt. Vom Leser nicht gelesen: die übrigen Antworten, der Entwurf im Ganzen, und die Sätze, die nach seinem Bericht entstanden (Abschnitt 4 „From 16 December on …“, Abschnitt 8 „The first trials of the models of the tools …“, die Tage in Abschnitt 8, der Satz im Informationsblatt); Tage und Informationsblatt folgen seinem Wortlaut.
+
+- Tage in Abschnitt 8: Meine Berichtigung war für haiku, sonnet und opus falsch (8. und 9. Dezember). Ersetzt.
+- Vorhersagen: Die Versuche vom 7. bis 9. Dezember hatten keine, der Entwurf sagte das Gegenteil. Selbst nachgesehen: In `agents/README.md` von auction steht „predict“ vor Aufrufen erst ab Versuch 61. Abschnitte 4 und 8 nennen die Versuche.
+- S4: Die Rechnungen (Durchschnittsbeträge, einzelne Zahlen wahr, gemischte Runden) fehlten in der Liste der nicht nachgeprüften Märkte. Ergänzt; „the scripts of the series“ statt „the scripts“.
+- „we tested the checks“ hieß immer noch alle: „checks of this kind“.
+- Informationsblatt: „checked by a second routine“ ersetzt durch die Zahl der nachgeprüften Märkte.
+- „such as a price or a part of another figure“ übernommen.
+- Sechs Antworten in `allaussagen-paper1.md` brauchten eine Zählung oder eine andere Quelle; ersetzt. Für „seven of the eight report no reasoning“ gibt es jetzt `nachdenken_acht.py` (0 von 10461 je Modell, gpt-oss-120b 10459 von 10459).
+
+- K-aa5dfd: ersetzt durch „From 16 December on …“.
+- K-160de6: ersetzt durch die Tage je Arm (16. Dezember, zwei Tage später, je ein Tag).
+- K-30d783: Informationsblatt, ersetzt durch die Zahl der nachgeprüften Märkte.

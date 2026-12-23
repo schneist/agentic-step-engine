@@ -9,6 +9,11 @@
 # Lesestand in Worten (etwa "Section 6.5 read twice by an independent reader"). Verweigert einen Entwurf mit nicht
 # committeten Änderungen, damit der Commit im Kopf stimmt. Titel aus dem Abschnitt "## Title", Text ab "## Abstract";
 # Bilder aus dem Ordner des Entwurfs. Braucht pandoc und node mit playwright.
+# Vor dem PDF (L#116): holt alle Zweige von origin und bricht ab, wenn ein anderer Zweig Commits am Ordner des Entwurfs trägt, die
+# dem eigenen fehlen (am 23.12. ging ein PDF mit einem Satz hinaus, den eine andere Sitzung 49 Minuten vorher als falsch
+# gemeldet hatte). Angesehene Commits nennt der nächste Aufruf: ASE_GESEHEN="<commit> …"; sie und alle davor gelten danach als
+# gesehen (.git/entwurf-pdf.gesehen). Ebenso (L#117), wenn ein Satz des Entwurfs mit only, never, no, none, every, all oder
+# always keine Antwort hat: tools/kuerzungsprobe.py --ganz gegen gegenpruefung*.md und allaussagen*.md im selben Ordner.
 # Exit 0 mit dem PDF; 1, wenn ein Schritt scheitert; 2 bei falschem Aufruf.
 set -uo pipefail
 [ $# -ge 3 ] && [ -n "$3" ] || { echo "Aufruf: $0 <entwurf.md> <ziel.pdf> \"<lesestand>\" [anhang.md …]" >&2; exit 2; }
@@ -18,6 +23,15 @@ shift 3
 anhaenge=(); for a in "$@"; do [ -f "$a" ] && anhaenge+=("$(realpath "$a")") || { echo "entwurf-pdf: keine Datei: $a" >&2; exit 2; }; done
 cd "$(dirname "$md")" || exit 1
 git diff --quiet HEAD -- "$md" "${anhaenge[@]}" || { echo "entwurf-pdf: der Entwurf oder ein Anhang hat nicht committete Änderungen; erst committen (der Kopf nennt den Commit)" >&2; exit 1; }
+if git remote get-url origin > /dev/null 2>&1; then
+  gesehen=$(git rev-parse --path-format=absolute --git-common-dir)/entwurf-pdf.gesehen; touch "$gesehen"
+  git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' || { echo "entwurf-pdf: git fetch gescheitert, ob andere Sitzungen etwas geändert haben, ist unbekannt" >&2; exit 1; }
+  for c in ${ASE_GESEHEN:-}; do git rev-parse -q --verify "$c^{commit}" >> "$gesehen" || { echo "entwurf-pdf: ASE_GESEHEN nennt keinen Commit: $c" >&2; exit 2; }; done
+  neu=$(git log --no-merges --date=format:'%d.%m. %H:%M' --format='  %h %ad %s' --remotes=origin --not HEAD $(sort -u "$gesehen") -- .)
+  [ -z "$neu" ] || { printf 'entwurf-pdf: andere Zweige tragen Commits an diesem Ordner, die hier fehlen (L#116):\n%s\nAnsehen, einmischen oder ASE_GESEHEN="<commit> …" setzen.\n' "$neu" >&2; exit 1; }
+fi
+belege=(); for b in gegenpruefung*.md allaussagen*.md; do [ -f "$b" ] && belege+=(--bericht "$b"); done
+offen=$("$hier/kuerzungsprobe.py" --ganz "$md" "${belege[@]}") || { printf 'entwurf-pdf: Sätze ohne Antwort in gegenpruefung*.md oder allaussagen*.md (L#117):\n%s\n' "$offen" >&2; exit 1; }
 sha=$(git rev-parse --short HEAD) && zweig=$(git symbolic-ref --short -q HEAD || echo detached) || exit 1
 titel=$(awk '/^## Title/{f=1;next} f&&NF{gsub(/^\*|\*$/,"");print;exit}' "$md")
 [ -n "$titel" ] || { echo "entwurf-pdf: kein Abschnitt '## Title' mit Titel" >&2; exit 1; }
