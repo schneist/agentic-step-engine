@@ -381,3 +381,65 @@ Vom Leser gelesen: die geänderten Sätze, der neue Absatz in S4, 15 Antworten a
 - K-aa5dfd: ersetzt durch „From 16 December on …“.
 - K-160de6: ersetzt durch die Tage je Arm (16. Dezember, zwei Tage später, je ein Tag).
 - K-30d783: Informationsblatt, ersetzt durch die Zahl der nachgeprüften Märkte.
+
+## Kürzung nach der Streichliste (23. Dezember, gegen Fassung 11ff9eb)
+
+Nutzer: „Ja“ zur Streichliste, zur neuen Zusammenfassung und zum neuen Schluss der Review-Sitzung (`pruefung-entwurf-3.md`). Was im Zusatzmaterial fehlte, kam zuerst dorthin (S1 bis S8 ergänzt, S9 und S10 neu); `tools/zahlenprobe.py` findet in Entwurf und Zusatzmaterial keine Zahl, die vorher in keinem von beiden stand. Abweichungen vom Vorschlag: „not the same six“ in Zusammenfassung und Schluss, „on small rounds“ bei der Frage, „within 5 points“ statt „as close“, „three when all comparisons are tested at once“ im Schluss.
+
+**Gestrichene Sätze** (`tools/kuerzungsprobe.py --alle` gegen `11ff9eb`):
+
+- Wörtlich oder fast wörtlich im Zusatzmaterial (S1 bis S10), im Entwurf kürzer: K-cb57a5, K-fea67d, K-2e5420, K-a56d25, K-00afb3, K-176604, K-ccc9b3, K-d40419, K-0ff1bb, K-b20221, K-c559d9, K-ea7b3e, K-a401a7, K-f083e6, K-1e4d14, K-4317cf, K-971f9b, K-aa7b91, K-cee636, K-f9b2c4, K-88cbbf, K-876a3e, K-893343, K-606559, K-77082a, K-dd664e, K-37e276, K-719867, K-869209, K-7dd792, K-00ba11, K-4bf528, K-a56ddd, K-1161c9, K-308640, K-34cabb, K-6ffdf7, K-de72e2, K-1f67c1, K-85eda1, K-0fdffd, K-0eae7f, K-898820, K-630751, K-118dbc, K-085e33, K-e738c4, K-489500, K-1bbd17, K-8c6140, K-65ca33, K-6c98a7, K-ebd530, K-ce15ad, K-38bb18, K-d3da41, K-baffe5, K-cb8e9c, K-f0f18b, K-976258, K-eca9d5, K-b7cf72, K-8f60fe, K-88f5e3, K-53169d, K-3b236b, K-bbc01f, K-e4e5bb, K-3f4065, K-69bce9, K-afac27, K-eec080, K-6a2773, K-44c55b, K-42e5bc, K-8dfee0, K-820bd8, K-99bccb, K-d923c7, K-b9e931, K-07dcf3, K-1d4aea, K-92afb1, K-e64018, K-31ce4b, K-b64ec2, K-8ea346, K-4d957a, K-b82e2e, K-b71ffe, K-3bc8eb, K-6df7fb, K-764a89, K-52d0ba, K-d9f4b9, K-358593, K-fc2c20, K-ae6a80, K-9914a1, K-a8ce8b, K-3f09eb, K-166406, K-bae53c, K-89dc13, K-62bdcf, K-4f8ad3, K-7a2bf7, K-dcca17, K-ba89e3, K-b8176a, K-335cb7, K-d503ab, K-beaf1c, K-135624, K-9f21dd.
+- Steht anders da: neue Zusammenfassung oder neuer Schluss nach dem Vorschlag der Review-Sitzung: K-bc33f1 („Under the Clarke pivot, which charges …“); K-34ec01 („In a queue, letting agents choose …“); K-903edc („Eight models called through an API …“); K-f0ba93 („With the true figures not given, …“); K-594d1c („Open are figures an agent has …“).
+- Einleitung gekürzt; die Zahlen stehen in 6.3, 6.4 und 6.5.1: K-c87198 („three move to the new best …“); K-9a1b29 („Asking for urgency can add little …“); K-a5ddfd („Another way to use the agents …“); K-88bb7d („Served one after the other in …“); K-04387e („one, which reasons before it answers, …“); K-0dab7d („Stating with the same room rose …“); K-f5de12 („four arms show that the tool's …“).
+- Verweis auf ein Skript, jetzt in der Liste in S4: K-e326c5 („Drawn by agents/abbildung1_neu.py in auction, which …“); K-663922 („agents/frage_ueberschuss.py). …“).
+- Steht kürzer da; die Zählungen in S5: K-94ae3e („Under the pivot rule it states …“).
+- Abschnitt 7 gekürzt; steht in 6.1, 6.3 und 6.5.1: K-51297d („The five models of the tools …“); K-afe503 („How the agents are used matters …“); K-b5f92b („For six of the eight, average …“); K-e5a4c4 („Whether the agent should state figures …“); K-e78b9f („A coordinator that lets agents choose …“); K-32f6a4 („Asked for figures one order at …“); K-b308c8 („For six of the eight, misstated …“).
+- Schluss gekürzt; steht in 6.3 und 6.4: K-cc1755 („Asked for figures one order at …“); K-14eab2 („On the small rounds, explaining the …“).
+- Nach dem Leserbericht gekürzt; steht in S6, S1 oder Tabelle S21: K-116a32 („What reasoning adds is not shown: …“).
+
+**Neue Sätze mit only, never, no, none, every, all oder always**:
+
+- Einführung oder Folgerung, keine Zählung: K-d866b8 („A market can share it well …“); K-1a45e1 („A rule that rewards the truth …“); K-673969 („We know this only after the …“); K-5f4e31 („Where capacity is scarce, a market …“); K-6090fa („We know which way suits which …“); K-c748b0 („Whoever lets such agents bid should …“).
+- Proposition 1, mit den Voraussetzungen dort (feste Pläne der Anbieter, genaue Lösung): K-fa4362 („Under one payment rule, the Clarke …“); K-b1bbfa („the pivot rule then no longer …“).
+- `tabellen_artikel.py` tab2 und tab4, `saetze_artikel.py`: 2380 von 2380 große Fälle, auf den kleinen Runden alle Antworten bis auf 2: K-586dcd („Five, called through their providers' tools, …“); K-4058e1 („The five models of the tools …“); K-aeedcf („Five models called through their providers' …“).
+- `tabellen_artikel.py` tab4: 20.7 bis 68.9 %: K-6ab258 („Eight, called through a cloud API, …“); K-33a8b1 („Eight further models, called through a …“).
+- Tabellen 4, 5, 6, 7 und S3a: für jede Änderung mindestens eins der acht ohne Gewinn. Regeln: 4 ohne eine bessere (`intervalle.py`); Durchschnittsbeträge: nova-pro niedriger (`tabelle_warteschlangen.py`); andere Frage: höchstens 75.0 % und je Arm mindestens eins mit weniger Überschuss oder ohne Unterschied (`frage_ueberschuss.py`): K-3dd829 („No single change repaired all eight, …“); K-bc79a7 („No single change repaired all eight, …“).
+- `intervalle.py`, Tabelle 4 und C.3: K-229c6e („In a comparison added after these …“).
+- `kontrollen_genau.py`: 95 von 222 und 45 von 55 unter dem Wert: K-ce9052 („Leaving the rule unstated is not …“).
+- Quelle Hoshino u. a., Zusammenfassung und Zeilen zu TTC und EADA: K-31032c („But one strategy-proof mechanism does not …“).
+- `intervalle.py` (queue), `tabelle_warteschlangen.py`, `round72/auswertung72.py`; je Lauf eine Reihenfolge: `wahl_oder_meldung.py`: K-55eab8 („Its value depends on the rounds …“).
+- `nachlesen_tabelle.py`: 390 von 73198, größte Änderung 2.40: K-27e73a („An answer with a formula or …“); K-e6b5c3 („Reading the last whole object instead …“).
+- Bau der Versuche: K-dd01f7 („Order, day, rule, offers and the …“); K-0c9667 („The eight on the small rounds …“); K-5e9e49 („The eight and Qwen4-35B-A3B were asked …“); K-40088d („No arm takes reasoning from the …“); K-8a4dca („In every arm but B, C …“); K-ce78e1 („In B, C and D it …“); K-40275d („The controls ran only on the …“); K-fdce26 („The intervals hold the runs of …“).
+- `frage_ueberschuss.py`: K-d9f983 („For the others the interval holds …“).
+- Tabellen 7 und S3a, `tabellen_artikel.py` tab3 und tab3b: höchstens 75.0 %: K-86baba („None of the eight exceeds 75.0 …“).
+- `abstand_qwen4.py`, `vergleich_gemma.py`; als Lesart gekennzeichnet („read this way“): K-7e8488 („read this way, the way of …“).
+- `vergleich67.py`: K-dac35e („Asked only to work the figures …“); K-9bb323 („Under the pivot rule, telling every …“); K-50c681 („kimi-k2.5 gives the true figures in …“); K-d5a158 („With only contracts to add up, …“).
+- `nachdenken_acht.py`: 0 von 10461 je Modell, gpt-oss-120b 10459 von 10459: K-8b6dea („seven of the eight report no …“).
+- `wiederholung.py`: 1107 von 1107; sonnet unter pay-as-bid 3.12 gegen 1.29 Punkte: K-afccb3 („Where 16 large rounds were asked …“).
+- `agents/README.md` in auction, Vorhersagen ab Versuch 61; die Ausnahmen in S10: K-be88f3 („The first trials of the models …“); K-87d91c („From 16 December on, the predictions …“).
+- Verzeichnis der Anhänge: K-0d1998 („- Supplementary material: the counts, probes, …“).
+- Tabellen C.5, 7 und S3a: K-fff4d2 („By the count of true statements, …“); K-596d73 („none stopped. …“); K-ef4c53 („Under list prices all eight do …“).
+- `vorab.md` in auction, `round68`: Rangkorrelation 0.28 bis 0.69 statt mindestens 0.8: K-c40b5f („the one for the other case, …“).
+- Proposition 1 und `fehler_kosten_gemeinsam.py`: keine mit Gewinn: K-f69d5a („For the others the rule guarantees …“).
+- `masse.py nachziehen`: mit 20 Käufern mindestens 99.6 % der Ziehungen: K-137166 („Whether it follows the rule can …“).
+- `intervalle.py`, Tabelle 4 und C.3: K-b8f170 („In comparisons added after the results …“).
+- `round69/auswertung69.py`, Tabelle S21: 115 von 115 und 60 von 60: K-50339a („opus at times reports none: without …“).
+- Bau der Versuche; `round69/auswertung69.py`: K-0f53bb („From 16 December on, predictions were …“).
+- `round71/auswertung71.py`, `fehlwahl.py`; Lesart gekennzeichnet („fits“): K-ef280b („One reading of why the six …“); K-ef46c5 („gemma3-27b still mostly has the order …“).
+- `round72/auswertung72.py`, S6: K-4c933a („None of the outcomes we had …“).
+
+### Sechster Bericht des Lesers (23. Dezember, zu Fassung aa22799) und was daraus wurde
+
+Vom Leser ganz gelesen: der Entwurf von der Zusammenfassung bis zu den Anhangsverweisen, S1, S2, S3, S5, S6, S9 und S10. In Teilen: S4, S7, S8, Anhang C. Vom Leser nicht gelesen: Literaturliste, Anhänge A und B, die Kostentabelle in S4, die Tabellen von S7 und S8, das Informationsblatt, und die Fassung nach seinem Bericht. Die Sätze dort sind meist seine Vorschläge im Wortlaut; von mir umgestellt sind „Room to reason“ in 6.3, der Absatz zu opus in 6.4 und die Liste in S10.
+
+Urteil: keine falsche Zahl in den neuen Sätzen; 18 Punkte, alle umgesetzt.
+
+- Falsch war „no arm brings any of the eight above 75.0 %“ (6.4): Ohne Zeitkosten in der Frage erreichen deepseek-v3.2 77.9 und gemma3-27b 77.5 % (Tabelle S2). Der Satz meint jetzt die Arme der Tabellen 7 und S3a. Der Satz stand schon vor der Kürzung so da.
+- Ins Leere ging der Verweis von Abschnitt 4 auf Ausnahmen „named in Section 8“; er nennt jetzt S10.
+- Wieder eingesetzt, weil ihr Fehlen den Satz stärker machte: die andere mögliche Erklärung bei Qwen4 und gemma3-27b (6.4), was beim Versuch ohne Werkzeugtexte zugleich anders war (6.4), opus vor allem ohne die Texte (1, 9), die zweite gescheiterte Vorhersage (6.4), „comparisons added after the results“ (9), der Umfang der zweiten Lesart (4).
+- „the rule limits what a departure can bring: … 63.4 %“ verband eine Garantie mit einer Zählung; getrennt (7).
+- Drei von sieben Modellen unterschied der Text nach dem falschen Merkmal; jetzt nach der Häufigkeit, 15.1 bis 44.2 % (7).
+- Der neue Punkt zum Platz im Markt (8) zählt jetzt nach Intervallen, 3 mehr und 2 weniger, statt 6 und 2 nach bloßen Punkten; abweichend vom Vorschlag der Review-Sitzung.
+- „Decided after the results“ (8, S10) nennt jetzt auch die Zerlegung des Verlusts (Tabelle 3) und die Wahl des besten der vier Wege.
+- S10, dritte Ausnahme: Für die großen Runden mit Qwen4-35B-A3B vom 21.12. steht in `agents/README.md` von auction keine Vorhersage; die Ausnahme heißt jetzt „the self-hosted runs other than the crossed arm“.
+- Weiter gekürzt nach seinen Vorschlägen: 6.3, 6.4 (opus), 6.5.2. Nicht gekürzt: die Zahlen der kleinen Runden in 6.1, weil sie sonst nirgends stehen.

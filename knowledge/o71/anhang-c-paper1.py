@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix C of Paper 1: the intervals for Tables 2 to 8, printed by agents/intervalle.py in auction (branch boerse).
+"""Appendix C of Paper 1: the intervals for Tables 2 to 8 and S3a, printed by agents/intervalle.py in auction (branch boerse).
 
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> OUT.md
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> --entwurf entwurf-paper1.md
@@ -21,9 +21,9 @@ TABLES = (
     ("runs", "C.4", "To Section 6.2: the differences of Table 4 in each run alone, and list prices less pay-as-bid over all runs with its interval"),
     ("down", "C.5", "To Sections 6.1 and 6.2: valid answers that understate a cost of time or a worth of at least one order"),
     ("queue", "C.6", "To Section 6.3: the surplus under each rule less that of the queue, on the same rounds, each round counted once"),
-    ("tab3", "C.7", "Table 6 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a "
+    ("tab3", "C.7", "Table 7 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a "
                     "selection: 60 of its 222 answers there are invalid"),
-    ("tab3b", "C.8", "Table 7 with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table 7)"),
+    ("tab3b", "C.8", "Table S3a with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table S3a)"),
     ("tab2", "C.9", "Table 8 with intervals: the small rounds"),
 )
 INTRO = """The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
@@ -31,7 +31,7 @@ runs of a round stay together, because its buyers share suppliers and setting. E
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 6, 7 and 8. Only Table C.3 is adjusted for several comparisons."""
+Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8. Only Table C.3 is adjusted for several comparisons."""
 
 
 def main(argv):
@@ -45,7 +45,7 @@ def main(argv):
         missing = [x for x in t["rules"].split("\n") if x not in text]
         print(f"draft: {len(missing)} lines of Table 4 missing, first {missing[0]}" if missing else "draft: Table 4 stands there as printed")
         return 1 if missing else 0
-    out = ["## Appendix C: intervals for Tables 2 to 8 and the comparison of the rules", "", INTRO, ""]
+    out = ["## Appendix C: intervals for Tables 2 to 8, Table S3a and the comparison of the rules", "", INTRO, ""]
     for key, nr, title in TABLES:
         out += [f"**Table {nr}.** {title}.", "", t[key], ""]
     Path(argv[1]).write_text("\n".join(out), newline="\n")
