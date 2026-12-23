@@ -8,7 +8,7 @@ topic: O#71
 
 # Wählen statt melden: die acht Modelle in der Warteschlange
 
-Plan der Review-Sitzung, 22. Dezember. **Nicht freigegeben, kein Aufruf gemacht.** Gehört zu Aussage 9 der [vierten Gliederung](gliederung-artikel-1-v4.md). Geschrieben mit Claude Code (Sprachmodell).
+Plan der Review-Sitzung, 22. Dezember. **Probe vom Nutzer am 23. Dezember freigegeben, die Serie nicht** (Auftrag am Ende). Bis zu diesem Stand kein Aufruf. Gehört zu Aussage 9 der [vierten Gliederung](gliederung-artikel-1-v4.md). Geschrieben mit Claude Code (Sprachmodell).
 
 ## Frage
 
@@ -102,5 +102,20 @@ Ohne Probe, nach dem mittleren Betrag je Aufruf der Serie auf den großen Runden
 ## Entscheidungen beim Nutzer
 
 1. Ob der Versuch in Paper 1 soll oder in ein späteres. Die Gliederung trägt ohne ihn; mit ihm wird Abschnitt 6.3 gemessen statt gerechnet.
-2. Freigabe der Probe (etwa 0.50 USD), danach der Serie.
+2. Die Probe ist freigegeben (23. Dezember, etwa 0.50 USD). Offen: die Serie, nach den Zahlen der Probe.
 3. Das Laufskript entsteht in auction unter `agents/`, also in der auction-Sitzung.
+
+## Auftrag an die auction-Sitzung (23. Dezember)
+
+Der Nutzer hat in der Review-Sitzung auf die Frage, ob die auction-Sitzung den Versuch bauen und nur die Probe laufen lassen soll, für etwa 0.50 USD, geantwortet: „Yes, add the matching paper and run the probe“.
+
+**Freigegeben:** das Skript unter `agents/` in auction bauen, dann die Probe mit 1424 Aufrufen (Runde 0 jeder der 8 Einstellungen, 89 Aufträge, 8 Modelle, beide Arme, ein Lauf).
+
+**Nicht freigegeben:** die Serie, weitere Modelle oder Läufe, Änderungen an Gebotssprache, Löser oder Tests, die neue Geschichte aus der [vierten Gliederung](gliederung-artikel-1-v4.md) im Entwurf.
+
+1. Vor dem ersten Aufruf: die Prüfungen oben (Ersatzmodelle, Gegenprobe) und der unabhängige Leser zu Wortlaut und Vorhersagen. Ändert sich dadurch der Umfang, erst den Nutzer fragen.
+2. `ASE_KOSTEN` ist 0.50. Ist der Betrag erreicht, bevor die Probe fertig ist, anhalten und mit den Zahlen fragen; ihn nicht selbst erhöhen.
+3. Danach hier als Nachtrag: gültige Antworten je Modell und Arm, Betrag, Dauer, Hochrechnung der Serie mit Grundlage, Auffälligkeiten im Wortlaut. Die Probe ist ein Lauf mit 8 Runden: Sie prüft Ablauf und Kosten, C gegen S wird daraus nicht gedeutet.
+4. Vor der Serie den Nutzer fragen.
+
+Wenn es passt, im selben Zug: [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 23.12., hat einen Vorschlag für Abschnitt 2 des Entwurfs. Unabhängig davon sind die Sätze zur Warteschlange, die die vierte Gliederung unter „Was im Entwurf unabhängig davon zu berichtigen ist“ nennt.
