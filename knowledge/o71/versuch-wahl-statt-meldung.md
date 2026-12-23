@@ -256,3 +256,9 @@ Bei 682 von 712 Aufrufen am Betrag angehalten, wie vorgesehen: **0.5970 USD** (P
 - **Keine Deutung:** T wird mit R und S erst nach der Serie verglichen.
 
 Die Serie mit 3 Läufen passt nicht in die freigegebenen 15 USD und ist nicht gestartet. Die Frage nach 2 Läufen steht beim Nutzer.
+
+## Nachtrag der auction-Sitzung: Serie zu Versuch 72 mit 2 Läufen (23. Dezember, vor dem ersten Aufruf der Serie)
+
+Nutzer 23.12.: „Ja, starte die Serie mit 2 Läufen“, für höchstens 15 USD (Mittel 12.57, teuerste Runde 14.81; gemessen in der Probe, Geld über die Cloud-API).
+
+**Abweichung vom Plan:** 2 statt 3 Läufe, wegen der Kosten. Verglichen wird T nur mit den Läufen 1 und 2 von R und S. Die Vorhersagen und ihre Schwellen bleiben, wie sie stehen. Probe an Versuch 71 mit nur seinen Läufen 1 und 2: Bei allen acht liegt R gegen S auf derselben Seite wie mit 3 Läufen, und dieselbe Zeile trifft zu; das Intervall wird höchstens um den Faktor 1.36 breiter (mistral-large-3).
