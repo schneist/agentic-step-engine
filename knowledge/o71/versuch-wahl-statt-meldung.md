@@ -200,3 +200,12 @@ Nutzer 23.12. auf die Frage nach der Probe mit den acht Modellen für höchstens
 Dazu je Modell, ohne Schwelle: wie oft R „none“ antwortet, wo kein Weg seinen Preis wert ist, gegen C (`agents/round70/fehlwahl.py`).
 
 **Grenzen, vorher bekannt.** R und C laufen zu verschiedenen Stunden desselben Tages oder an verschiedenen Tagen. Der Satz von R gibt nicht nur Platz, er fordert auch zum Nachdenken auf; beides ist nicht getrennt. gpt-oss-120b denkt schon in C vor der Antwort nach.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Probe zu Versuch 71 (23. Dezember)
+
+712 von 712 Aufrufen beantwortet, alle lesbar, **0.2799 USD** (Preis der Plattform je Token, gemessen), 143 s. Tabelle je Modell in auction, `agents/README.md`, „Trial 71“; Rohantworten `v71-probe.tgz` auf `rohdaten`.
+
+- **Hochrechnung der Serie** (80 Runden, 3 Läufe, 21264 Aufrufe): 8.36 USD nach dem Mittel, 11.06 USD nach der teuersten Runde je Modell (gemessen, Geld über die Cloud-API). Die Schätzung vor der Probe war 31 USD, aus dem Preis je Aufruf der längeren Fragen von Versuch 65.
+- **Keine Deutung:** 8 Runden, ein Lauf. R wird mit C und S erst nach der Serie verglichen.
+
+Die Serie ist nicht freigegeben; die Frage steht beim Nutzer.
