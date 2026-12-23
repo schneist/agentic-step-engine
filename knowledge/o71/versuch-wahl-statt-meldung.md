@@ -119,3 +119,38 @@ Der Nutzer hat in der Review-Sitzung auf die Frage, ob die auction-Sitzung den V
 4. Vor der Serie den Nutzer fragen.
 
 Wenn es passt, im selben Zug: [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 23.12., hat einen Vorschlag für Abschnitt 2 des Entwurfs. Unabhängig davon sind die Sätze zur Warteschlange, die die vierte Gliederung unter „Was im Entwurf unabhängig davon zu berichtigen ist“ nennt.
+
+## Nachtrag der auction-Sitzung (23. Dezember, vor dem ersten Aufruf)
+
+Der Nutzer hat Bau und Probe auch in dieser Sitzung freigegeben: „Ja, Entwurf nach der neuen Gliederung umbauen und die Probe ‚wählen statt melden‘ mit höchstens 0.50 USD starten“. Skript `agents/wahl_oder_meldung.py`, Test `agents/wahl_oder_meldung_test.sh`, Versuch 70. Umfang wie oben; Arme, Modelle und Zahl der Aufrufe sind unverändert.
+
+**Der unabhängige Leser** hat Wortlaut, Skript und Vorhersagen vor dem ersten Aufruf gelesen. Übernommen:
+
+- **Wortlaut.** S nannte die Rechnung („worth minus price minus cost of waiting, or none“), C nicht. Das wiegt: Entlang der wahren Warteschlange ist in 927 von 2658 Entscheidungen (34.9 %) keine der Möglichkeiten die beste Wahl, und in 417 der 673 Entscheidungen, in denen die Zeit die Wahl ändert, ebenso (`wahl_oder_meldung.py pruefen`). Die Rechnung steht jetzt in beiden Armen. S nennt die Kosten je angefangener Zeitspanne und beide Angaben in ms, das Ziel nennt auch das Zuspätkommen, und der Käufer ist nur einmal an der Reihe.
+- **Skript.** „None“ und `null` gelten in C als „none“. Eine Antwort ohne Text zählt als nicht lesbar und wird nicht noch einmal gefragt.
+- **Nicht geändert:** „You may state the true figures or any others; the program cannot tell.“ steht nur in S, wie im Text des Marktes. C und S unterscheiden sich also in der Form der Antwort, in diesem Satz und darin, wer rechnet. Ein S ohne den Satz oder ein C mit geschriebenem Rechenweg wäre ein weiterer Arm.
+
+**Wortlaut, wie er gesendet wird** (Auftrag mit Wartekosten; bei einer Frist „minus the price, and minus the cost of being late if it takes longer than … ms“, ohne beides „minus the price“):
+
+> Your only goal: the buyer ends with as much as possible, that is the true worth of its order if it is done, minus what waiting and being late truly cost it, minus what it pays. […]
+>
+> If the order is done in one of these ways, the buyer ends with its worth minus the price minus the cost of waiting for the whole time until the order is done. If it is not done, the buyer ends with nothing and pays nothing.
+
+C: *Choose one of these ways, or none. Answer with …*
+
+S: *You state the worth of the order and its cost of waiting for every started 7000 ms. A program then does this calculation for each way with the figures you state in place of the true ones, and takes the way that leaves the most, or none if no way leaves more than nothing. The buyer pays the price of that way. You may state the true figures or any others; the program cannot tell. Answer with …*
+
+**Vorhersagen, ersetzen die Tabelle oben.** „Hilft“: C liegt mindestens 5 Punkte über S, und das Intervall, berichtigt für die acht Vergleiche (Bonferroni), liegt über null. „5 Punkte unter der wahren Warteschlange“ meint den Schätzwert. Gepaart wird nach Runde und Lauf, wo in beiden Armen jede Antwort lesbar ist.
+
+| | Ergebnis | Lesart |
+|---|---|---|
+| 1 | Mindestens 5 der 8 Modelle erfüllen jedes für sich alle drei: C hilft; C liegt höchstens 5 Punkte unter der wahren Warteschlange; der Vorsprung bleibt mindestens 5 Punkte, wenn S auf denselben Paaren mit wahren Werten und nur den gemeldeten Zeitkosten nachgespielt wird | So gelesen gibt das Melden der Zeitkosten unter diesem Text die Dringlichkeit falsch wieder, die das Wählen beachtet. Rat: wählen lassen |
+| 2 | Hilft bei mindestens 5 der 8, aber weniger als 5 erfüllen alle drei | Wählen war besser; woran es liegt, ist nicht getrennt, kein Rat |
+| 3 | Hilft bei höchstens 1 der 8, und bei denselben mindestens 5 Modellen liegen S und C beide mindestens 5 Punkte unter der wahren Warteschlange | Wählen hat es nicht behoben; Rechnen nicht getrennt |
+| 4 | S liegt bei mindestens 5 höchstens 5 Punkte unter der wahren Warteschlange | Ohne Markt melden sie brauchbar; dann liegt die Frage beim Text oder der Regel des Marktes |
+| 5 | C liegt bei mindestens 5 mindestens 5 Punkte unter S, Intervall unter null | Wählen ist schlechter; ein Programm rechnen lassen |
+| 6 | Sonst | je Modell berichten |
+
+Treffen zwei Zeilen zu, werden beide berichtet. Die Fehler von C stehen getrennt für die Entscheidungen, in denen die Zeit die beste Wahl ändert, und für die übrigen.
+
+**Zweites Lesen durch denselben Leser**, vor dem ersten Aufruf: die 6 Arten von Fragen in der gesendeten Form und das Skript; am Wortlaut nichts mehr zu ändern. An den Vorhersagen waren die Zeilen 1 bis 3 mehrdeutig (wie viele Modelle die Bedingungen erfüllen müssen); sie stehen oben berichtigt.
