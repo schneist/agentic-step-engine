@@ -16,6 +16,19 @@ zahl() { git -C "$r" rev-list --count HEAD 2> /dev/null || echo 0; }
 echo a > "$r/agents/rohdaten/v.tgz"; git -C "$r" add agents/rohdaten/v.tgz
 bash "$t/auction-commit.sh" "$r" "$d/msg.txt" > /dev/null 2>&1 || rot "Archiv auf rohdaten wurde nicht committet"
 [ "$(zahl)" -eq 1 ] || rot "nach Fall 1 nicht genau 1 Commit"
+# 1b. bis 1f. die Suche in den Archiven (L#120)
+packe() { mkdir -p "$d/p"; printf '%s\n' "$1" > "$d/p/result.json"; tar czf "$d/innen.tgz" -C "$d/p" result.json; tar czf "$r/agents/rohdaten/s.tgz" -C "$d" innen.tgz; git -C "$r" add agents/rohdaten/s.tgz; }
+suche() { # <Name> <Exit> <Commits> <erwarteter Text> [ASE_TREFFER]
+  local out rc; out=$(ASE_TREFFER=${5:-} bash "$t/auction-commit.sh" "$r" "$d/msg.txt" 2>&1); rc=$?
+  [ "$rc" -eq "$2" ] || rot "$1: Exit $rc statt $2: $out"; [ "$(zahl)" -eq "$3" ] || rot "$1: $(zahl) Commits statt $3"
+  case "$out" in *"$4"*) ;; *) rot "$1: „$4“ fehlt: $out";; esac
+}
+packe "key AKIA$(printf 'A%.0s' {1..16}) und 123456789012"; suche "Schlüssel im Archiv eines Archivs" 1 1 "2 Treffer in 1 Dateien"
+suche "falsche Zahl angesehener Treffer" 1 1 "nichts committet" 1
+suche "angesehen" 0 2 "2 Treffer" 2
+packe "Cost_per_ms = 27/7000 = 0.003857142857, price 388 @ 92000ms"; suche "harmlos wie am 23.12." 0 3 "0 Treffer"
+printf 'kein Archiv' | gzip | head -c 20 > "$r/agents/rohdaten/s.tgz"; git -C "$r" add agents/rohdaten/s.tgz; suche "kaputtes Archiv" 1 3 "Suche gescheitert"
+git -C "$r" reset -q --hard HEAD~2
 # 2. rohdaten, auch eine Datei außerhalb: Tests laufen (und scheitern hier), kein Commit
 echo b > "$r/agents/rohdaten/w.tgz"; echo c > "$r/agents/x.py"; git -C "$r" add agents/rohdaten/w.tgz agents/x.py
 bash "$t/auction-commit.sh" "$r" "$d/msg.txt" > /dev/null 2>&1; [ $? -eq 1 ] || rot "Datei außerhalb von agents/rohdaten/ ging ohne Tests durch"

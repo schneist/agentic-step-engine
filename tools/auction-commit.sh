@@ -7,6 +7,8 @@
 # (L#7). Pusht nicht.
 # Ausnahme (L#43, Nutzer 2026-12-10): Auf dem Zweig `rohdaten` committet es ohne Tests, wenn alles Vorgemerkte unter
 # agents/rohdaten/ liegt (Archive der Rohantworten, die nie gemergt werden und über die die Tests nichts sagen).
+# Dort sucht vorher tools/archiv-suche.py in jeder vorgemerkten Datei nach Schlüsseln, Kontonummern, Adressen und Pfaden (L#120);
+# mit Treffern committet es nicht, bis sie angesehen sind und der Aufruf ihre Zahl nennt: ASE_TREFFER=<n>.
 # Exit 0 nach dem Commit; 1, wenn Tests oder Hook scheitern (nichts committet); 2 bei falschem Aufruf oder wenn
 # nichts vorgemerkt ist. Liegt der Zweig hinter origin, committet es nichts und sagt, was zu tun ist (L#88).
 set -uo pipefail
@@ -33,6 +35,15 @@ if [ -n "$zweig" ] && git ls-remote --exit-code --heads origin "$zweig" > /dev/n
 fi
 if [ "$(git symbolic-ref --short -q HEAD)" = rohdaten ] && ! git diff --cached --name-only | grep -qv '^agents/rohdaten/'; then
   echo "pytest: ausgelassen (Zweig rohdaten, nur agents/rohdaten/ vorgemerkt, L#43)"
+  mapfile -d '' -t dateien < <(git diff --cached --name-only --diff-filter=d -z)
+  if [ "${#dateien[@]}" -gt 0 ]; then
+    fund=$(cd "$(git rev-parse --show-toplevel)" && "$(dirname "$hook")/../tools/archiv-suche.py" "${dateien[@]}"); rc=$?; printf '%s\n' "$fund"
+    zahl=$(printf '%s\n' "$fund" | sed -n 's/^archiv-suche: \([0-9]*\) Treffer.*/\1/p')
+    if [ "$rc" -gt 1 ] || [ -z "$zahl" ]; then echo "auction-commit: Suche gescheitert, nichts committet (L#120)" >&2; exit 1; fi
+    if [ "$zahl" -gt 0 ] && [ "${ASE_TREFFER:-}" != "$zahl" ]; then
+      echo "auction-commit: $zahl Treffer, nichts committet (L#120). Jeden ansehen; sind alle harmlos, mit ASE_TREFFER=$zahl noch einmal." >&2; exit 1
+    fi
+  fi
   "$hook" || { echo "auction-commit: pre-commit lehnt ab, nichts committet" >&2; exit 1; }
   git commit -q -F "$msg" || { echo "auction-commit: git commit gescheitert" >&2; exit 1; }
   echo "auction-commit: $(git log --oneline -1)"; exit 0

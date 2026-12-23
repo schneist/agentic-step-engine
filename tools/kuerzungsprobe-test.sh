@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Probe für tools/kuerzungsprobe.py (L#110, L#112) an einem kleinen Text und an der Kürzung von 6.2 vom 22.12. (aus git).
+# Probe für tools/kuerzungsprobe.py (L#110, L#112, L#117) an einem kleinen Text und an der Kürzung von 6.2 vom 22.12. (aus git).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT; n=0
 probe() { # <Name> <Exit> <erwartet> [Argumente …]
@@ -29,6 +29,9 @@ probe aufruf 2 "tools/kuerzungsprobe.py" "$d/alt.md"
 k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/neu.md" | grep -o 'K-[0-9a-f]*'); echo "- $k: counted by x.py, both arms." > "$d/bericht.md"
 probe bericht 0 "1 neue Sätze" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/bericht.md"
 probe bericht-fremd 1 "1 ohne Antwort" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/kurz.md"
+probe ganz-alt 1 "1 Sätze mit only" --ganz "$d/neu.md"
+probe ganz-zwei-berichte 0 "0 ohne Antwort" --ganz "$d/neu.md" --bericht "$d/kurz.md" --bericht "$d/bericht.md"
+probe ganz-aufruf 2 "tools/kuerzungsprobe.py" --ganz "$d/neu.md" "$d/alt.md"
 g() { git -C "$here/.." show "$1:knowledge/o71/$2" > "$d/$3" 2> /dev/null; }
 if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d2dbe7 zusatz-paper1.md c.md; then
   probe echt-ausgabe 1 "median 485 to 6717 output tokens" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2"
