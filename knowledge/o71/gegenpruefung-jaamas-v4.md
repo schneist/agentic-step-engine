@@ -78,3 +78,49 @@ agent give it: check the agent, not only the rule.
 | 7 What a coordinator can rely on | beginnt mit der Prüfung (Aussage 8), dann Regel, dann Dringlichkeit | 7 |
 | 8, 9 | 8 unverändert; 9 nach den sieben Sätzen | 8, 9 |
 
+## Bericht des unabhängigen Lesers (23. Dezember) und was daraus wird
+
+Gelesen: diese Vorlage, der Entwurf mit Anhang C, das Skript mit Ausgabe. Nicht gelesen: Anhänge A und B, der größte Teil des Zusatzmaterials, Quellen, Rohantworten. **Urteil: Die Reihenfolge der Geschichte hält; ihr erster und ihr sechster Satz sagen mehr als die Daten.** Der Umbau wartet deshalb auf den Nutzer; am Entwurf ist nichts geändert.
+
+| Fund | nachgerechnet | Folge |
+|---|---|---|
+| Aussage 1: 2.86 % sind teils Zufall. Ohne Dringlichkeit sind viele Zeitpläne für die Räumung gleich gut, und sie nimmt irgendeinen | `ohne_dringlichkeit.py`: umgekehrte Reihenfolge der Käufer 10.72 %; Warteschlange mit einer angenommenen Dringlichkeit für alle 66.64 % (A = 3, aus dem Generator), 67.58 % (A = 4, das beste im Nachhinein) | Anfang neu: „about a third“ statt „almost nothing“; die 2.86 % stehen höchstens mit dieser Erklärung im Text |
+| dazu, vom Leser gefunden: Der Markt mit den gemeldeten Zahlen gegen diese Warteschlange | dasselbe Skript: darüber bei 3 (kimi-k2.5, deepseek-v3.2, nova-pro), darunter bei gemma3-27b, bei 4 nicht getrennt; mit allen 8 Vergleichen zugleich ebenso | neue Aussage, trägt den Titel |
+| Satz 6: „Neither does a better question“ wechselt das Maß | `frage_ueberschuss.py`: Raum zum Überlegen hebt den Überschuss bei 3 der acht und senkt ihn bei 2; der Systemtext hebt ihn bei 1 und senkt ihn bei 1 | Satz neu, beide Maße genannt |
+| Aussage 9 widerspricht Aussage 4: Der Verlust hängt stark vom Weg ab | Tabelle 4: gemma3-27b 40.77 gegen 80.03 %, qwen3-235b 68.90 gegen 91.33 % | gestrichen |
+| Aussage 5: die Warteschlange mit gemeldeten Zahlen ist eine Rechnung und keine Reparatur; mit allen 8 zugleich 3 statt 4 über null | noch nicht in einem Skript (Berichtigung für 8 Vergleiche) | bleibt in 6.3, als Rechnung benannt; nicht in der Zusammenfassung |
+| Aussage 8: Die Prüfung sagt nicht, was die Fehler kosten | nova-pro: 958 von 1777 eigene Aufträge und 98.17 % | Satz ergänzt |
+| Gliederung verliert Qwen4-35B-A3B, gemma3-27b auf zwei Wegen, die Warteschlange mit wahren Zahlen, Tabelle C.8 und Grenzen in 8 | – | bekommen einen Platz: 6.1, 6.4, 6.3, 6.2, 8 |
+
+## Die Geschichte, zweite Fassung
+
+1. Capacity is scarce, and what a market has to learn is urgency: assuming the same urgency for everybody loses about a third of what is possible.
+2. Theory gives a payment rule under which the truth is a best answer.
+3. Five models give it, eight often do not.
+4. For six of the eight the misstated costs of time cost the most, and for five the market that asks is not shown to beat a queue that only assumes.
+5. A simpler payment rule helps some of them and hurts others.
+6. So does another question: it raises the surplus for some, lowers it for others, and makes none of them reliably truthful.
+7. So the rule is not enough: check the agent, with questions whose true answer is known, and measure what its errors cost.
+
+## Zusammenfassung, zweite Fassung
+
+Agents built on language models compete for scarce model capacity. To ration it well, a market must learn how urgent each
+request is: on our larger rounds, a queue that knows every worth but assumes the same urgency for all loses about a
+third of the best surplus. Some payment rules make the truth a best answer; one, the Clarke pivot, charges each buyer
+what its presence costs the others. We gave thirteen models a buyer's true figures, explained this rule in words and
+asked what they state. Five, called through their providers' tools, almost always stated them. Eight, called through a
+cloud API, did so in 20.7 to 68.9 % of valid answers there; for six, misstated costs of time alone cost more surplus
+than misstated worths alone. No change we tried repaired all eight. In comparisons added later, the market was not shown
+to do better than that queue for five of the eight; at least one of two simpler payment rules reached more surplus for 4
+(3 with all 16 tested at once), but which depends on the model. On small rounds, explaining the costs of time, room to
+reason and a system text left all eight at or below 75.0 % true answers, though surplus rose for some. Model and way
+of calling vary together, so why the groups differ is open. A rule that makes the truth a best answer does not make an
+agent give it: check the agent, not only the rule.
+
+## Neue und geänderte Aussagen
+
+- A1. A queue whose buyers choose by their true worths and one assumed cost of waiting, 3 for every started second, the same for all orders, reaches 66.64 % of the optimum on the 80 large rounds, against 96.24 % with the true costs of time; the best such assumption, picked after the fact, reaches 67.58 %. [Einheit: Anteil; Nenner: 80 Runden; Art: Rechnung; Vergleich: gleich (dieselben Runden und 200 Ankunftsfolgen, gezählt mit den wahren Zahlen)]
+- A2. The pivot market with the figures the models state reaches more than that queue for 3 of the eight (kimi-k2.5, deepseek-v3.2, nova-pro), less for gemma3-27b, and for the other 4 the interval holds zero; the same with all 8 comparisons tested at once. [Einheit: Anteil; Nenner: 80 Runden je Modell, 8 Modelle; Art: Rechnung; Vergleich: ungleich (Markt mit gemeldeten Werten und Zeitkosten gegen Warteschlange mit wahren Werten und einer angenommenen Dringlichkeit; der Text nennt beides, und dass der Vergleich nach den Ergebnissen beschlossen ist)]
+- A3. On the small rounds, room to write out reasoning raises the surplus of the pivot market for 3 of the eight (kimi-k2.5, glm-5, deepseek-v3.2) and lowers it for 2 (nova-pro, mistral-large-3); asked on one day with the plain question it does so for 3 (kimi-k2.5, qwen3-235b, gemma3-27b) and the same 2; a short system text raises it for gemma3-27b and lowers it for mistral-large-3. [Einheit: Anteil; Nenner: 23 bis 30 Runden je Modell und Arm; Art: Rechnung; Vergleich: gleich (dieselben Runden, Regel und Modelle; der erste Teil an verschiedenen Tagen)]
+
+Vom Leser nicht gelesen: die zweite Fassung der Geschichte und der Zusammenfassung und A1 bis A3. Sie gehen nach dem „ja“ des Nutzers an ihn, vor dem Umbau.

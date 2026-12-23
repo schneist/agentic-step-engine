@@ -154,3 +154,15 @@ S: *You state the worth of the order and its cost of waiting for every started 7
 Treffen zwei Zeilen zu, werden beide berichtet. Die Fehler von C stehen getrennt für die Entscheidungen, in denen die Zeit die beste Wahl ändert, und für die übrigen.
 
 **Zweites Lesen durch denselben Leser**, vor dem ersten Aufruf: die 6 Arten von Fragen in der gesendeten Form und das Skript; am Wortlaut nichts mehr zu ändern. An den Vorhersagen waren die Zeilen 1 bis 3 mehrdeutig (wie viele Modelle die Bedingungen erfüllen müssen); sie stehen oben berichtigt.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Probe (23. Dezember)
+
+Alle 1424 Aufrufe beantwortet, **0.2818 USD** (Preis der Plattform je Token, gemessen), 236 s. Tabelle je Modell und Arm in auction, `agents/README.md`, „Trial 70“; Rohantworten `v70-probe.tgz` auf `rohdaten`.
+
+- **Lesbar:** 1402 von 1424, wenn vom ersten bis zum letzten Klammerzeichen gelesen wird. kimi-k2.5, glm-5 und deepseek-v3.2 schreiben manchmal eine erste Antwort, überlegen und antworten noch einmal. Deshalb zählt in der Serie das letzte ganze JSON-Objekt der verlangten Form; damit bleiben 5 von 1424 unlesbar. Festgelegt nach der Probe und vor der Serie.
+- **Hochrechnung der Serie** (42528 Aufrufe): 8.42 USD nach dem Mittel, 11.66 USD nach der teuersten Runde je Modell und Arm (gemessen, Geld über die Cloud-API).
+- **Dauer der Serie:** etwa 30 Minuten bei 48 Aufrufen zugleich, aus der mittleren Dauer eines Runden-Laufs (22.8 s) hochgerechnet.
+- **Wortlaut:** keine Auffälligkeit außer den doppelten Antworten; eine Antwort von mistral-large-3 lief bis 8000 Tokens.
+- **Keine Deutung:** 8 Runden, ein Lauf. In der Tabelle steht, wie oft die beste Möglichkeit genommen wurde; C gegen S wird erst mit der Serie verglichen.
+
+Die Serie ist nicht freigegeben; die Frage steht beim Nutzer.

@@ -106,3 +106,7 @@ Der Nutzer hat die neue Geschichte angenommen: „Yes, adopt the new storyline t
 5. Die Ergebnisse von Harrysole (Claude ohne Systemtext) ändern die Tabellen 1, 2 und 4 und die Abschnitte 6.4, 6.5 und 8 der alten Zählung; beim Umbau diese Stellen so anlegen, dass die Zahlen später hineinpassen.
 
 Ändert der Leser die Geschichte und nicht nur Sätze, geht das vor dem Umbau an den Nutzer. Der umgebaute Entwurf wird ihm vorgelegt.
+
+## Nachtrag der auction-Sitzung (23. Dezember)
+
+Aussagen 1 und 5 nachgerechnet: dieselben Zahlen (`agents/warteschlange_gemeldet.py` in auction, `79881f1`). Der unabhängige Leser hat Titel, Zusammenfassung und Aussagen gelesen. Er stellt den Anfang infrage, also wartet der Umbau auf den Nutzer: Die 2.86 % hängen an einer zufälligen Wahl unter gleich guten Zeitplänen (umgekehrte Reihenfolge der Käufer: 10.72 %), und eine Warteschlange, die für alle dieselbe Dringlichkeit annimmt, erreicht 66.64 %. Bericht, zweite Fassung der sieben Sätze und der Zusammenfassung: [gegenpruefung-jaamas-v4.md](gegenpruefung-jaamas-v4.md).
