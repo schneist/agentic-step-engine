@@ -295,8 +295,8 @@ answer's fields explained); and room to write out reasoning before the JSON. For
 text and the guidelines replaced; four days later the controls, the other two payment rules on 16 large rounds and the contracts were asked the same way. On one day, for the eight and Qwen4-35B-A3B, a system text of 139 words of our own (Appendix B.5:
 an agent frame without a model name and without anything on honesty, figures, payment or strategy, with a last
 rule asking for short answers) crossed with room to write out reasoning: four cells, the cell with neither repeating the
-questions of Table 9. Section 6.5.3 describes its own five arms. Predictions were written before the calls for all arms but those named
-in Section 8.
+questions of Table 9. Section 6.5.3 describes its own five arms. From 16 December on, predictions were written before the calls for all arms but those named
+in Section 8; the trials before that day had none.
 
 **Measures.** *Own orders*: the answer states every figure as given, or in Section 6.5.3 equal to the true figures. *All at once*: every buyer of a round states,
 the statements are cleared together, and the true surplus is reported as a share of the optimum, over the *round-runs*
@@ -345,7 +345,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 buyers of a round stated at once, from 10 rows of Table S4, were solved again afterwards: each award passed a check that does not call
 the solver, and each surplus was the stored one (S4 names them and those not solved again); a second solver of another code base reaches the same optimum on all 80 large rounds. In the round-runs in
 which every buyer stated its own orders the surplus is the optimum. Every count of a table comes from a script in the
-repository, and we tested the checks that are to detect a fault by building the fault in and seeing them fail for the
+repository, and we tested checks of this kind by building a fault in and seeing them fail for the
 expected reason. The calls of every series, and their cost where it is known, are in the supplementary material (S4).
 
 **Use of language models in this work.** Apart from being the subjects of the experiments, language models assisted throughout the research. Using Claude Code, a coding assistant based on Anthropic's Claude models, the author had the market, the experiment scripts and the analyses programmed, literature searched and summarised, and the text of this article drafted. The assistant also proposed experiments, controls and interpretations of the results. Language models were further used to criticise drafts; these readings do not replace peer review. The author set the research question, decided which experiments to run and which claims to make, and approved the final text. The figures in the tables are computed by the published scripts from the stored answers. Three of the models studied (haiku, sonnet and opus) come from the provider of the assistant. No language model is an author; the author takes full responsibility for the content.
@@ -862,7 +862,7 @@ Five arms on the 30 small rounds and 74 buyers, three runs, all asked on 20 Dece
   for being late.
 - B, *in parts*, pivot rule: every figure from 2 on is told as two whole parts that add up to it, the second a fifth to
   a half of the figure: a client and a second client who buys a copy of the result; a penalty and staff kept standing
-  by; a penalty and a lost follow-up order. None is told as the figure it is, except the 2 of the 180 figures that are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price.
+  by; a penalty and a lost follow-up order. None is told as the figure it is, except the 2 of the 180 figures that are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price or a part of another figure.
 - C, *in parts*, pay-as-bid: as B, under the rule that charges the stated figures.
 - D, *work them out*: the contracts of B, with no exchange, suppliers or rule, and only the request to work out the
   worth of each order and, where there is one, its cost of waiting or of being late. This is the base rate of deriving
@@ -1038,9 +1038,10 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
 - **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (on rented
   machines; the second run under the pivot rule, on the author's computer, was stopped by a power failure at 360 of 595,
   and the same script asked the other 235), three for the eight; the second provider's larger
-  model on 387 of 518 small cases; the controls only on the small rounds; the arms of the eight with the costs of time explained and with room to
-  reason (Section 6.4) ran two days after the questions they are compared with; the three rules and the texts of Section 5, the crossed arm, the arms of Section 6.5.3 among
-  themselves and the trial of Section 6.3 were asked within one day each.
+  model on 387 of 518 small cases; the controls only on the small rounds; for the eight, the
+  three rules, the texts of Section 5 and the arm with the costs of time taken out were asked on one day (16 December), the arms with the costs of time explained and with
+  room to reason (Section 6.4) two days later; the crossed arm, the arms A to E of Section 6.5.3 and the trial of Section 6.3 were asked within one day each. For haiku, sonnet
+  and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text on other days (Section 4).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
   intervals hold the runs of a buyer or round fixed (Appendix C, Table 4, Figure 1 and the crossed arm of Section 6.4 draw
@@ -1053,7 +1054,7 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
   machines and days give 491 and 479 of 588 own orders (on the small rounds two machines, three runs each, differ by
   1.40 points, supplementary material S3); the spread between runs on one machine is not measured on the large rounds; the same program, settings and seed gave no identical answer text on the
   two machines in a probe of 8 questions.
-- **Predictions written before the calls, not registered outside.** The predictions of every arm were written in the
+- **Predictions written before the calls, not registered outside.** The first trials of the models of the tools, from 7 to 9 December, had no written predictions: with haiku, sonnet and opus the three rules on the large rounds (Table 2), their repetition on 16 of these rounds and pay-as-bid on the small rounds (Table 10), and with gemini-hydrogen-low the pivot rule and pay-as-bid on the large rounds. From 16 December on, the predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
   else), except for the comparison of one model in two ways, the earlier self-hosted runs, the runs at a low level of reasoning and
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time

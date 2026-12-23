@@ -177,7 +177,8 @@ routine that does not call the solver (`agents/nachpruefung.py` in auction; no a
 one). They are from 10 rows of Table S4, 8 of them whole: for haiku, sonnet and opus the large rounds under the pivot rule, pay-as-bid and list prices (2 rows) and the
 small rounds with five texts; for the eight the small rounds with seven texts, the large rounds under three rules, the costs of time
 explained, room to reason and the crossed arm; and from the 2 rows of Section 6.5.3 with all arms, arms A to C and, for the eight, arm E. Not solved again are the clearings of the other
-rows, arm D, and the clearings in which one buyer states and the others are true. Since then the scripts run this check on every clearing.
+rows, arm D, the clearings in which one buyer states and the others are true, and those of our calculations (average amounts, worths or
+costs of time alone, rounds with different models or with some buyers truthful). Since then the scripts of the series run this check on every clearing.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
 
