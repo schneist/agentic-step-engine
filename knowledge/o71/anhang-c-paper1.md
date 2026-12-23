@@ -12,14 +12,14 @@ Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie v
 
 ---
 
-## Appendix C: intervals for Tables 2 to 9 and the comparison of the rules
+## Appendix C: intervals for Tables 2 to 8, Table S3a and the comparison of the rules
 
 The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, 8 and 9. Only Table C.3 is adjusted for several comparisons.
+Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8. Only Table C.3 is adjusted for several comparisons.
 
 **Table C.1.** Table 2 with intervals: the large rounds.
 
@@ -123,7 +123,7 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | gpt-oss-120b | 32.4 (26.0 to 39.4) | 38.7 (32.4 to 45.1) | 34.2 (27.0 to 42.2) | 27.98 (18.95 to 38.43) | 30.86 (24.85 to 37.59) | 27.53 (19.03 to 37.31) |
 | gemma3-27b | 25.2 (17.4 to 33.3) | 35.6 (26.0 to 46.0) | 24.9 (19.2 to 30.5) | 32.22 (13.08 to 58.20) | 27.18 (8.45 to 53.03) | 15.96 (10.42 to 22.36) |
 
-**Table C.8.** Table 8 with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table 8).
+**Table C.8.** Table S3a with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table S3a).
 
 | model | own orders, %: neither | system text | room to reason | both |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | gemma3-27b | 29.7 (22.2 to 37.5) | 64.0 (53.9 to 74.0) | 31.5 (25.3 to 38.3) | 37.8 (31.6 to 44.4) |
 | Qwen4-35B-A3B | 89.6 (84.9 to 94.0) | 73.9 (66.5 to 80.4) | 57.0 (49.8 to 64.1) | 49.5 (43.2 to 55.9) |
 
-**Table C.9.** Table 9 with intervals: the small rounds.
+**Table C.9.** Table 8 with intervals: the small rounds.
 
 | model | called through | pivot: own orders, % | no payment described: own orders, % | twice the pivot payment: median % of worth | half: median % of worth |
 |---|---|---|---|---|---|
