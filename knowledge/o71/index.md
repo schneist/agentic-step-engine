@@ -42,6 +42,7 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [gliederung-artikel-1-v4.md](gliederung-artikel-1-v4.md): vierte Gliederung zu Paper 1, vom Nutzer am 23.12. angenommen: Geschichte, Zusammenfassung, Hauptaussagen, Umbau der Abschnitte
 - [versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md): Versuchsplan, die acht Modelle in der Warteschlange, wählen gegen melden; Probe und Serie am 23.12., Ergebnis als Nachtrag
 - [warteschlange-gemeldet.py](warteschlange-gemeldet.py): Warteschlange von Versuch 40 mit den gemeldeten statt den wahren Zahlen, ohne Modellaufruf
+- [kosten-eigener-fehler.py](kosten-eigener-fehler.py) und [kosten-eigener-fehler-gemeinsam.py](kosten-eigener-fehler-gemeinsam.py): was eine falsche Meldung unter der Pivot-Regel den Agenten selbst kostet, wenn die anderen wahr melden oder wie gemessen; Ergebnis in [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 23.12.
 - [Grenzen und offene Punkte](grenzen.md)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
