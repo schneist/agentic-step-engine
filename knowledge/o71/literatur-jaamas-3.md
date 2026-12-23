@@ -181,3 +181,24 @@ Hoshino, Kitadai, Nishino: „Do Matching Mechanisms Work with LLM Agents?“, [
 > Without payments, Hoshino, Kitadai and Nishino [arXiv 2606.03030 (FT)] let two models submit rankings to five matching mechanisms. Under deferred acceptance 95 % of the rankings are true on average, against about 55 % in an experiment with people, but one strategy-proof mechanism does not always bring more true rankings than a mechanism that is not fully strategy-proof. Our agents state amounts instead of rankings, under rules that charge them.
 
 Nicht im Entwurf; den ändert die auction-Sitzung.
+
+## Nachtrag 23.12.: Fehler der Spieler in der Theorie (Nutzer: „check the trembling hand equilibria literature“)
+
+Gesucht in OpenAlex und mit zwei Websuchen. Keine Arbeit gefunden, die Fehler von Sprachmodellen als „Zittern“ in einem Verfahren mit Zahlungen behandelt; das ist eine kurze Suche, kein Nachweis.
+
+| Arbeit | gelesen | wofür |
+| --- | --- | --- |
+| Selten 1975, doi 10.1007/bf01766400 | META | Ursprung: Gleichgewicht, das kleine Fehler der anderen übersteht |
+| McKelvey, Palfrey 1995, doi 10.1006/game.1995.1023 | META | Quantal Response: Fehler werden seltener, je mehr sie kosten |
+| Harrison 1989, American Economic Review | SEK (Zusammenfassung einer Erwiderung von 1992) | Abweichungen in Erstpreisauktionen kosten den Bieter wenig |
+| Saijo, Sjöström, Yamato: Secure Implementation, 2003 und 2007, doi 10.7907/2zwtm-v1486 | ABS | Eine sichere Regel kann mehrere beste Antworten haben, und die falsche kann zum falschen Ergebnis führen |
+| Cason, Saijo, Sjöström, Yamato 2006, doi 10.1016/j.geb.2005.12.007 | META | Laborversuche dazu |
+| Masuda u. a. 2022, doi 10.1007/s10683-021-09736-5 | ABS | Menschen in der Vickrey-Auktion: 20 % wahr, mit Rat 47 % |
+| Nishizaki 2026, doi 10.3390/g17010012 | ABS | Verfahren, in denen einige eine andere beste Antwort wählen |
+| arXiv 2603.10029 | ABS | Quantal Response an Sprachmodelle angepasst; die berichtigte Fassung nimmt ihr lambda ausdrücklich nicht als Maß der Rationalität |
+
+**An unseren Daten** (`kosten-eigener-fehler.py`, ohne Modellaufruf): 4844 von 7657 abweichenden Meldungen der acht unter der Pivot-Regel (63.3 %) kosten den Agenten nichts, wenn die anderen wahr melden; je Modell 51.4 % (gpt-oss-120b) bis 89.0 % (nova-pro). Keine bringt ihm etwas. Wo sie kostet, verliert er genau, was der Markt verliert.
+
+**Grenzen:** im Nachhinein gerechnet; der Agent kennt die anderen nicht. Gegen die falschen Meldungen der anderen ist es nicht gerechnet. Es erklärt nicht, warum die Modelle abweichen.
+
+**Vorschlag** für Abschnitt 7 oder 8, ein Absatz, nach der Berechnung gegen die gemeldeten Zahlen der anderen und mit gelesenen Quellen: Die Wahrheit ist eine beste Antwort, aber oft nicht die einzige.
