@@ -959,6 +959,9 @@ lessons:
   - { id: "L#119", type: lesson, status: recorded, source: "findings.md#L#119", verified: 2026-12-23, title: "vor der Probe nur nach der Probe fragen; Serie startet nur mit ihrer Probe" }
   - { id: "L#120", type: lesson, status: recorded, source: "findings.md#L#120", verified: 2026-12-23, title: "auction-commit.sh sucht in Archiven der Rohantworten nach Schlüsseln, bevor es committet" }
   - { id: "L#121", type: lesson, status: recorded, source: "findings.md#L#121", verified: 2026-12-23, title: "wahl_oder_meldung.py lehnt eine bloße 2 ab; weitere Kleinigkeiten des Tages" }
+  - { id: "L#122", type: lesson, status: recorded, source: "findings.md#L#122", verified: 2026-12-23, title: "kuerzungsprobe.py nimmt keine Sammelantwort für Sätze mit Einschränkung" }
+  - { id: "L#123", type: lesson, status: recorded, source: "findings.md#L#123", verified: 2026-12-23, title: "Antwort zu einem Satz mit no oder all nennt den Umfang der Zählung" }
+  - { id: "L#124", type: lesson, status: recorded, source: "findings.md#L#124", verified: 2026-12-23, title: "kuerzungsprobe.py --neu listet Zählungen über Modelle" }
 evals:
   - id: eval.1
     type: eval
