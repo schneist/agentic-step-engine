@@ -70,3 +70,9 @@ doi 10.1109/tnse.2026.3659486
 doi 10.7907/2zwtm-v1486 (gelesen am 23.12.2026)
 
 > announcing one's true preference may not be a unique dominant strategy, and using the wrong dominant strategy may lead to the wrong outcome
+
+## arXiv 2610.21711
+
+Bichler, Hierhager, Köck, Pieroth (gelesen am 23.12.2026)
+
+> Agents that post one price every period from raw market histories that include rival prices can sustain supracompetitive regimes in self-play. Agents that periodically emit probability distributions from summarized histories of their own profits instead move toward the competitive region in self-play.

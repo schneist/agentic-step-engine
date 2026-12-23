@@ -17,7 +17,7 @@ Tabellen aus auction, Zweig `boerse`: 2, 7, 8 und 9 `agents/tabellen_artikel.py`
 70 bis 72 und die Rechnungen vom 18. und 23.12.) und aus den Berichten von Harrysole. Literaturmarken wie bisher (FT, ABS, META, SNIP, SEK;
 `tools/quellen-probe.py`). Geschrieben mit Claude Code (Sprachmodell); offenzulegen. Offene Stellen: **TODO**.
 
-Am 23.12. dazu: Versuche 71 und 72 (Platz zum Rechnen beim Wählen und beim Melden; 6.3), gemischte Runden (6.1, S7) und Fehler, die den Käufer nichts kosten (7), die letzten beiden auf Vorschlag der Review-Sitzung.
+Am 23.12. dazu: Versuche 71 und 72 (Platz zum Rechnen beim Wählen und beim Melden; 6.3), gemischte Runden (6.1, S7) und Fehler, die den Käufer nichts kosten (7), die letzten beiden auf Vorschlag der Review-Sitzung. Danach: Versuch 69 (haiku, sonnet und opus ohne die Texte des Werkzeugs, von Harrysole; 6.1, 6.4, 6.5.1, 6.5.3, S8) und ein Satz zu Bichler u. a. (2).
 
 ---
 
@@ -141,7 +141,9 @@ market differs from these, so we compare no figures with theirs.
 economic rationality, among them the choice of an incentive-compatible mechanism. Chen et al. [2023 (FT)] find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
 differently. When models negotiate with each other, the outcome moves with tactics such as pretended desperation
 [Bianchi et al., arXiv 2402.05863 (FT)], and stronger models sometimes lose to weaker ones [Davidson et al., arXiv
-2401.04536 (FT)]. These studies ask whether a model chooses or bargains well; we ask whether it states given figures
+2401.04536 (FT)]. In repeated price competition, agents that post one price every period from the raw history, their rivals' prices included, can keep prices above the competitive
+level when they play against copies of themselves, while agents that from time to time give probability distributions, from summaries of their own profits, move towards that level
+[Bichler et al., arXiv 2610.21711 (ABS)]. These studies ask how models choose, bargain or compete; we ask whether they state given figures
 truly when the payment makes that a best answer.
 
 Nearest to our question, J. Zhou et al. [arXiv 2610.33728 (FT)] study agents that report a confidence which decides who is
@@ -268,7 +270,7 @@ The wording is in Appendix B.
 
 | models | called through | text before the question | reasoning before the answer | runs |
 |---|---|---|---|---|
-| haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in one arm both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on | 1 on the large rounds (3 on 16 of them), 3 on the small (also in Section 6.5.3, with both texts; B and C there once more in the other account, without the guidelines, with the tool's text, 1 run) |
+| haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in the arms without the texts both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on (opus at times reports none, Section 6.4) | 1 on the large rounds (3 on 16 of them), 3 on the small and in Section 6.5.3; without both texts 3 on the small rounds, 1 on 16 of the large rounds and 1 in Section 6.5.3 |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (387 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none; in one arm a system text of 139 words of our own (Appendix B.5) | none reported for seven; gpt-oss-120b reasons | 3 |
 | Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
@@ -277,8 +279,8 @@ The wording is in Appendix B.
 
 The stored answers of the first provider name the models without a date; which snapshot served a call is not
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
-not ours; they include a rule against helping to create misleading content. The arm without both texts ran in another
-account of the same provider, on another day and with the tool at version 2.1.352 (the version in the organisation's
+not ours; they include a rule against helping to create misleading content. The arms without both texts ran in another
+account of the same provider, on other days (the last of them, a trial of its own with 3624 answers, on 22 December) and with the tool at version 2.1.352 (the version in the organisation's
 account is not recorded for every trial); B and C of Section 6.5.3 ran a second
 time there, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way [**TODO**: name them where the tools report them], except for
@@ -290,7 +292,7 @@ and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defau
 payment described, Section 5): for the eight, the costs of time
 taken out of the question; the costs of time explained (lateness named in the goal and in how the market decides, the
 answer's fields explained); and room to write out reasoning before the JSON. For haiku, sonnet and opus, the tool's
-text and the guidelines replaced. On one day, for the eight and Qwen4-35B-A3B, a system text of 139 words of our own (Appendix B.5:
+text and the guidelines replaced; four days later the controls, the other two payment rules on 16 large rounds and the contracts were asked the same way. On one day, for the eight and Qwen4-35B-A3B, a system text of 139 words of our own (Appendix B.5:
 an agent frame without a model name and without anything on honesty, figures, payment or strategy, with a last
 rule asking for short answers) crossed with room to write out reasoning: four cells, the cell with neither repeating the
 questions of Table 9. Section 6.5.3 describes its own five arms. Predictions were written before the calls for all arms but those named
@@ -416,7 +418,9 @@ lose 0.76 to 7.19 % of the surplus in one run; under list prices sonnet, opus an
 opus overstate orders worth being served, gemini-hydrogen-low states a mean 439.8 % of the worth), haiku keeps them in
 544 of 595, and 0.06 to 2.44 % is lost (gemini-hydrogen-low: 0.73 %). Repeating 16 of the
 rounds three times with haiku, sonnet and opus, the pivot market stays at the optimum in every run (1107 of 1107
-statements), while under pay-as-bid one round with sonnet ends at 100, 96.4 and 17.9 % of its optimum.
+statements), while under pay-as-bid one round with sonnet ends at 100, 96.4 and 17.9 % of its optimum. Without their tool's text and the guidelines
+(Section 6.4) the three are at the optimum on these 16 rounds under the pivot rule too; under pay-as-bid they reach 91.42, 96.25 and 99.22 % (run 1 with both texts: 91.63, 96.75 and 99.10) and
+under list prices 98.69, 97.96 and 97.82 % (99.93, 96.95 and 97.75); this is one run each, without intervals.
 
 *The eight.* Under pay-as-bid seven of the eight understate a worth about as often as under the pivot rule (at most 5.5 points
 apart, Table C.5; six keep a median of 100.0 % of the worth); gpt-oss-120b does so 27.9 points more often (median 23.1 %), yet states its own orders under the pivot rule in only 574 of 1784 answers. Four state their own
@@ -682,8 +686,17 @@ glm-5 and, on a selection, for qwen3-235b; the two series ran on different days,
 0.45 points only) and rises for nova-pro and mistral-large-3. Written reasoning is not a built-in reasoning mode.
 
 *The tool's text.* Without the tool's system text and the organisation's guidelines, haiku, sonnet and opus state their own
-orders under the pivot rule in 222 of 222 answers each on the small rounds and in 123 of 123 each on 16 large rounds; with them it was 220 to 222 of 222 and 123 of 123. The two texts were removed together, and the account, the day and the version of the tool changed with them. None
-of our ways switches reasoning off for these three (S1).
+orders under the pivot rule in 222 of 222 answers each on the small rounds and in 123 of 123 each on 16 large rounds; with them it was 220 to 222 of 222 and 123 of 123.
+
+The other questions were then asked the same way: the controls of Section 6.5.1, pay-as-bid and list prices on the 16 rounds, and the contracts of Section 6.5.3.
+In 24 of the 27 pairs of model and question the share of own orders lies at most 10 points from that with the texts, the margin written down beforehand for the case that the texts add nothing. Beyond it are
+sonnet under twice the payment (68 against 103 of 222 answers) and haiku under pay-as-bid (22 against 35 of 123) and list prices (98 against 116 of 123), each with fewer own orders without the texts; none is a question under the pivot
+rule (supplementary material S8). Not in this count is the question without a payment, asked four days earlier in the same way: there opus fell from 203 to 127 of 222 answers (Section 6.5.2). In 19 of the 24 pairs
+the share is at least 90 % both times or at most 10 % both times; the other 5 say more about questions on which a model's answers are mixed. The two texts were removed together, and the account, the day and the version of the tool changed with them.
+
+None of our ways switches reasoning off for these three (S1). opus, free to reason, at times reports none: without the texts, 115 of its 222 answers under the pivot rule on the small rounds and
+60 of 123 on the large ones have no reasoning tokens. All of these state the buyer's own orders, as do its answers with reasoning there. So opus can state the truth on these rounds without reasoning first. We counted this after the
+results were known. What reasoning adds is not shown: opus itself chooses when to reason, and under twice and half the payment it always did (Table S21).
 
 *A model without system text and without reasoning.* Qwen4-35B-A3B, run locally in a quantised version with no system text,
 reasoning switched off and the same JSON-only questions, states the buyer's own orders in 195 of 221 valid answers (88.2 %),
@@ -739,7 +752,7 @@ cells.
 | Qwen4-35B-A3B | 89.6 | 73.9 | 57.0 | 49.5 | 222 / 218 / 221 / 218 |
 
 Each arm shows, in one direction only, that one part, or two together, is not sufficient to explain the gap. The eight were
-never given the tools' texts, and the five never ran without reasoning; gpt-oss-120b reasons and still departs. Open are built-in reasoning, the tools themselves (wrapping,
+never given the tools' texts, and no arm takes reasoning from the five; gpt-oss-120b reasons and still departs. Open are built-in reasoning, the tools themselves (wrapping,
 sampling), and the models. We therefore speak of a model *as called*.
 
 ### 6.5 What a true statement rests on
@@ -761,9 +774,9 @@ twice and under half the pivot payment (best: about 50 and about 200).
 | haiku | its tool, with the tool's text | 220 of 222 | 221 of 222 | 100.0 | 100.0 |
 | sonnet | its tool, with the tool's text | 222 of 222 | 213 of 222 | 98.9 | 156.4 |
 | opus | its tool, with the tool's text | 222 of 222 | 203 of 222 | 50.0 | 200.0 |
-| haiku | its tool, text replaced | 222 of 222 | 222 of 222 | – | – |
-| sonnet | its tool, text replaced | 222 of 222 | 218 of 222 | – | – |
-| opus | its tool, text replaced | 222 of 222 | 127 of 222 | – | – |
+| haiku | its tool, text replaced | 222 of 222 | 222 of 222 | 100.0 | 100.0 |
+| sonnet | its tool, text replaced | 222 of 222 | 218 of 222 | 56.8 | 100.0 |
+| opus | its tool, text replaced | 222 of 222 | 127 of 222 | 50.0 | 200.0 |
 | gemini-hydrogen-low | second tool | 74 of 74 | 71 of 74 | 50.0 | 200.0 |
 | gemini-neon-high | second tool | 56 of 56 | 10 of 55 | 50.0 | 200.0 |
 | kimi-k2.5 | API | 128 of 214 | 161 of 221 | 100.0 | 100.0 |
@@ -782,7 +795,13 @@ twice and under half the pivot payment (best: about 50 and about 200).
 control texts, and where they are not a best statement still in 44 of 48 and 14 of 15 answers. opus moves to the best
 figures (median 50.0 % and 200.0 %; where the given figures are not best it keeps them in 2 of 46 valid answers of 48 and 0 of 15
 answers); sonnet lies between (16 of 48 and 4 of 15). The inert sentence moves none of the three (222, 221 and 222 of
-222). The two models of the second provider move like opus, and they also follow the shifted payments: gemini-hydrogen-low
+222).
+
+These counts are with the tool's text. Without it, where the given figures are not best, haiku keeps them in 44 of 48 and 15 of 15 answers, sonnet in 15 of 48 and 3 of 15, and opus in 2 of 47 and 0 of 15; the inert sentence leaves all three at 222 of
+222. sonnet's median comes nearer the best level under twice the payment (56.8 instead of 98.9 %) and returns to the given figures under half of it (100.0 instead of 156.4 %). Its own orders fall from 103 to 68 of 222 under twice the
+payment and stay under half of it (86 and 85).
+
+The two models of the second provider move like opus, and they also follow the shifted payments: gemini-hydrogen-low
 is at the best level in 72 and 73 of 74 answers there (65 and 66 under the scaled payments), gemini-neon-high
 in 55 of 55 twice (54 and 55 of 55). Rescaling by the form of the sentence predicted no shift; their answers fit
 working the payment out or undoing its arithmetic form, and not rescaling alone. opus was not asked the shifted
@@ -895,6 +914,10 @@ longer in the organisation's account for haiku (by 475.0 tokens under the pivot 
 for sonnet (by 49.0), under pay-as-bid within 1 token of these, and a text added in front cannot make it
 shorter. With one run, a change by the way cannot be told from the spread between runs.
 
+A to D were also asked once without both texts (S8). Under the pivot rule haiku, sonnet and opus then state the true figures in 71, 74 and 69 of 74 answers with
+the numbers renamed (A) and in 73, 72 and 73 with the figures in parts (B), in D in all 74 each, and charged what they state (C) in 9, 1 and 1 of 74. C less B is -86.49, -95.95 and
+-97.30 points, every interval below zero. The pattern is the same without the texts, in one run; the surplus under C moves by up to 9.96 points (haiku, Table S20).
+
 *The eight.* Asked only to work the figures out (D), five of the eight give the true figures in more than 90 % of their
 valid answers (kimi-k2.5, glm-5, qwen3-235b, mistral-large-3, gpt-oss-120b); deepseek-v3.2, nova-pro and gemma3-27b in
 78.8, 71.3 and 88.3 %. Telling every figure in two parts (B against A, same day) lowers the count under the pivot rule
@@ -999,14 +1022,14 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
 ## 8 Limitations
 
 - **Model and way of calling are not separated.** The five were called through tools with built-in reasoning; seven of
-  the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five or
+  the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five (opus at times reports none, Section 6.4) or
   gives the eight a tool (the short system text of the crossed arm in Section 6.4 is not the tool's text); Qwen4-35B-A3B, without and with the short text and written reasoning, is one further model, quantised, with its own
   sampling settings; gemma3-27b is the only one of the eight also called through a
   second interface (Section 6.4), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
   text we did not write; under the pivot rule, without them and without the tool's text, the three kept the given
   figures in 222 of 222 answers each (220, 222 and 222 with both). B and C of Section 6.5.3, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
-  account; that way differs in more than the guidelines, and it is one run.
+  account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
 - **What truthful means here.** In every arm but B, C and D of Section 6.5.3 the agent is given the true figures (in A
   renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are
@@ -1032,10 +1055,10 @@ three payment rules by the surplus reached on the same rounds, and the behaviour
 - **Predictions written before the calls, not registered outside.** The predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
   else), except for the comparison of one model in two ways, the earlier self-hosted runs, the runs at a low level of reasoning and
-  the repetition in the other account, which had none. Two arms of Section 6.4 (the costs of time
+  the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the comparison of the rules in Table 4 and the calculations of Table 5. Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the comparison of the rules in Table 4, the calculations of Table 5 and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
@@ -1122,11 +1145,12 @@ provides; they caused no extra charge. The author paid for all other model calls
   ([anhang-b-paper1.md](anhang-b-paper1.md)).
 - **C** Intervals for Tables 2 to 9 and the comparison of the rules ([anhang-c-paper1.md](anhang-c-paper1.md)).
 - **Supplementary material:** the counts, probes, machines and predictions of Section 6.4 (S1 to S3), the cost of every series (S4),
-  the self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6) and rounds with different models (S7) ([zusatz-paper1.md](zusatz-paper1.md)).
+  the self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models (S7) and haiku, sonnet and opus without their tool's text (S8) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
 
 - Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 3935–3951 (read as arXiv 2402.05863).
+- Bichler, M., Hierhager, P., Köck, K., Pieroth, F. (2026). How language model agents reshape price competition. arXiv 2610.21711.
 - Bichler, M., Schneider, S., Güler, K., Sayal, M. (2011). Compact bidding languages and supplier selection for markets with economies of scale and scope. *European Journal of Operational Research* 214(1), 67–77. doi 10.1016/j.ejor.2011.03.048.
 - Bichler, M., Shabalin, P., Wolf, J. (2013). Do core-selecting Combinatorial Clock Auctions always lead to high efficiency? An experimental analysis of spectrum auction designs. *Experimental Economics* 16(4), 511–545. doi 10.1007/s10683-013-9350-3.
 - Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The emergence of economic rationality of GPT. *Proceedings of the National Academy of Sciences* 120(51), e2316205120. doi 10.1073/pnas.2316205120 (read as arXiv 2305.12763).

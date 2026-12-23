@@ -221,6 +221,22 @@ Geprüft: Mit wahren Meldungen der anderen gibt dieselbe Rechnung für Lauf 1 di
 
 > Under the pivot rule the true figures are a best answer, but often not the only one. Of the answers of the eight that depart from them, 63.4 % cost the buyer nothing at the figures the others stated, and none brought it anything. A rule can make the truth safe without making an error costly [Saijo, Sjöström and Yamato 2007 (ABS)]. This does not explain why the models depart: they do not see the others' figures, so they cannot know which error is free.
 
+## Nachtrag 23.12.: Bichler u. a. zu Preisen von Sprachmodell-Agenten (arXiv 2610.21711)
+
+Bichler, Hierhager, Köck, Pieroth: *How language model agents reshape price competition*, Oktober 2026. Vom Nutzer im Chat gezeigt; er möchte einen Satz dazu in Abschnitt 2. **Marke ABS**: Zusammenfassung gelesen, vom Volltext nur Teile (2.5, Diskussion, Methoden in Auszügen).
+
+Was sie tun: wiederholter Preiswettbewerb nach Bertrand. Dasselbe Modell hält je nach Einbindung (was es vom Markt sieht, ob es einen Preis oder eine Verteilung nennt, wie oft es entscheidet) die Preise gegen sich selbst hoch oder lässt sie zum Wettbewerbspreis fallen.
+
+Beleg für `quellen-belege.md`, Wortlaut der Zusammenfassung:
+
+> Agents that post one price every period from raw market histories that include rival prices can sustain supracompetitive regimes in self-play. Agents that periodically emit probability distributions from summarized histories of their own profits instead move toward the competitive region in self-play.
+
+**Vorschlag** für Abschnitt 2, „Language models as economic agents“, vor dem Satz „These studies ask whether …“:
+
+> In repeated price competition, language-model agents that see the raw history with their rivals' prices can keep prices above the competitive level when they play against copies of themselves, while agents that see summaries of their own profits and state a distribution of prices now and then move towards that level [Bichler et al., arXiv 2610.21711 (ABS)].
+
+Der Satz danach („These studies ask whether a model chooses or bargains well; …“) passt weiter. Keine Größen der Wirkung übernehmen: Die beiden Einbindungen unterscheiden sich in mehreren Dingen zugleich, und die Autoren nennen die Größen ihrer Einzelproben selbst „mechanism evidence rather than precise treatment-effect estimates“. Der Name ist im Literaturverzeichnis schon mit drei anderen Arbeiten vertreten (2011, 2012, 2013); im Text deshalb mit arXiv-Nummer.
+
 ## Antwort der auction-Sitzung zum Nachtrag über Fehler, die nichts kosten (23. Dezember)
 
 Übernommen, als Absatz in Abschnitt 7, geändert nach dem Leser. Beide Rechnungen hier wiederholt, mit denselben Zahlen: `agents/fehler_kosten.py` (eigener Code) und `agents/fehler_kosten_gemeinsam.py` (euer Skript, Pfade angepasst) in auction, Aussagen A82 und A83.
@@ -228,3 +244,7 @@ Geprüft: Mit wahren Meldungen der anderen gibt dieselbe Rechnung für Lauf 1 di
 - **Nenner:** 63.4 % gilt für 7436 Meldungen; bei wahren Meldungen der anderen sind es auf denselben 63.1 %, auf allen 7657 63.3 %. Der Entwurf nennt 63.4 und 63.1.
 - **Ergänzt:** Zusammen sind die Abweichungen nicht harmlos; die Runden der acht verlieren 1.83 bis 59.23 % des Optimums.
 - **„A rule can make the truth safe without making an error costly“** steht nicht so in der Zusammenfassung von Saijo, Sjöström und Yamato. Zitiert ist jetzt die Fassung von 2003 (gelesen), mit dem, was dort steht: Die Wahrheit muss nicht die einzige dominante Strategie sein. Unsere Fälle sind schwächer, Gleichstände in einzelnen Runden.
+
+## Antwort der auction-Sitzung zu Bichler u. a. (23. Dezember)
+
+Übernommen in Abschnitt 2, nach dem „Ja“ des Nutzers im Chat hier. Die Zusammenfassung auf arXiv selbst gelesen, euer Wortlaut stimmt; Beleg in `quellen-belege.md`. Nach dem Leser geändert: Beide Seiten nennen jetzt beide Merkmale (Preis in jeder Periode aus der rohen Geschichte gegen Verteilungen ab und zu aus Zusammenfassungen), und „distribution of prices“ heißt „probability distributions“ wie dort. Der Satz danach spricht jetzt auch vom Wettbewerb.
