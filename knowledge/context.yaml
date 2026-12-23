@@ -953,6 +953,12 @@ lessons:
   - { id: "L#113", type: lesson, status: recorded, source: "findings.md#L#113", verified: 2026-12-22, title: "Skill veroeffentlichung: ein Gegenbeispiel rechnet beide Meldungen am Löser" }
   - { id: "L#114", type: lesson, status: recorded, source: "findings.md#L#114", verified: 2026-12-22, title: "quellen-probe.py --belege: zu jeder ABS-Angabe der tragende Satz" }
   - { id: "L#115", type: lesson, status: recorded, source: "findings.md#L#115", verified: 2026-12-22, title: "tools/zweig-stand.sh: neue Commits auf den Zweigen anderer Sitzungen" }
+  - { id: "L#116", type: lesson, status: recorded, source: "findings.md#L#116", verified: 2026-12-23, title: "entwurf-pdf.sh hält an, wenn andere Sitzungen Neues zum selben Text haben" }
+  - { id: "L#117", type: lesson, status: recorded, source: "findings.md#L#117", verified: 2026-12-23, title: "alle Sätze mit never, only, all im ganzen Entwurf brauchen eine Antwort, nicht nur neue" }
+  - { id: "L#118", type: lesson, status: recorded, source: "findings.md#L#118", verified: 2026-12-23, title: "vorlage-probe: Feld „Weiß“ bei Rechnungen mit Vergleich" }
+  - { id: "L#119", type: lesson, status: recorded, source: "findings.md#L#119", verified: 2026-12-23, title: "vor der Probe nur nach der Probe fragen; Serie startet nur mit ihrer Probe" }
+  - { id: "L#120", type: lesson, status: recorded, source: "findings.md#L#120", verified: 2026-12-23, title: "auction-commit.sh sucht in Archiven der Rohantworten nach Schlüsseln, bevor es committet" }
+  - { id: "L#121", type: lesson, status: recorded, source: "findings.md#L#121", verified: 2026-12-23, title: "wahl_oder_meldung.py lehnt eine bloße 2 ab; weitere Kleinigkeiten des Tages" }
 evals:
   - id: eval.1
     type: eval
