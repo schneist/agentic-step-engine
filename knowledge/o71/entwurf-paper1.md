@@ -17,6 +17,8 @@ Tabellen aus auction, Zweig `boerse`: 2, 6, 7 und 8 `agents/tabellen_artikel.py`
 70 und die Rechnungen vom 18. und 23.12.) und aus den Berichten von Harrysole. Literaturmarken wie bisher (FT, ABS, META, SNIP, SEK;
 `tools/quellen-probe.py`). Geschrieben mit Claude Code (Sprachmodell); offenzulegen. Offene Stellen: **TODO**.
 
+**Noch nicht eingearbeitet (23.12.):** Versuch 71. Mit Platz zum Rechnen vor der Antwort wählen 7 der 8 Modelle viel besser; die Sätze zum Selbstwählen in Zusammenfassung, 1, 6.3, 7, 8 und 9 gelten nur ohne diesen Platz ([versuch-wahl-statt-meldung.md](versuch-wahl-statt-meldung.md), letzter Nachtrag).
+
 ---
 
 ## Title

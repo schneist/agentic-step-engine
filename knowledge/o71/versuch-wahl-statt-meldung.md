@@ -209,3 +209,15 @@ Dazu je Modell, ohne Schwelle: wie oft R „none“ antwortet, wo kein Weg seine
 - **Keine Deutung:** 8 Runden, ein Lauf. R wird mit C und S erst nach der Serie verglichen.
 
 Die Serie ist nicht freigegeben; die Frage steht beim Nutzer.
+
+## Nachtrag der auction-Sitzung: Ergebnis der Serie zu Versuch 71 (23. Dezember)
+
+Nutzer 23.12. auf die Frage nach der Serie für höchstens 14 USD: „Ja“. 21264 von 21264 Aufrufen beantwortet, 7 nicht lesbar, **8.1744 USD** (Preis der Plattform je Token, gemessen), 2056 s. Tabellen und Aussagen A77 bis A81 in auction, `agents/README.md`, „Trial 71, the series“; Rohantworten `v71.tgz` auf `rohdaten`.
+
+- **Platz zum Rechnen hilft** bei allen sechs, um 31.76 bis 75.83 Punkte, und bei kimi-k2.5 (+25.47). Bei gpt-oss-120b, das in beiden Armen nachdenkt, ist kein Unterschied gezeigt.
+- **6 der 8** wählen dann höchstens 4 Punkte schlechter als mit den wahren Zahlen. nova-pro liegt 10.85 darunter, gemma3-27b 51.55.
+- **Zeile 2 trifft dem Buchstaben nach zu** (hilft bei 6 der sechs, 4 erreichen S). Ihre Lesart „ein Programm rechnen zu lassen bleibt besser“ passt nicht: Diese 4 liegen über S. Diesen Fall hatten die Zeilen nicht vorgesehen.
+- **Kein Vergleich Gleiches mit Gleichem:** Arm R hat Platz zum Rechnen, Arm S (melden) hatte ihn nicht. Ob Wählen besser ist als Melden, wenn beide Platz haben, ist nicht gemessen.
+- **Nach den Ergebnissen beschlossen:** Gegen den Markt mit den gemeldeten Zahlen liegt R bei 6 der 8 darüber (um 9.41 bis 27.58 Punkte), bei nova-pro darunter, bei gemma3-27b offen.
+
+**Folge für den Entwurf:** Abschnitt 6.3 („Choosing instead of stating“), 7, 8, 9, Einleitung und Zusammenfassung sagen nur, dass Wählen für sechs schlechter war. Das gilt nur ohne Platz zum Rechnen und ist noch nicht eingearbeitet.
