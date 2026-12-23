@@ -88,3 +88,11 @@ Im Chat dieser Sitzung, auf die Frage, ob die auction-Sitzung den Absatz zu den 
 Zu tun in `entwurf-paper1.md`: den Absatz in „People in auctions“ einsetzen und drei Einträge in die Literaturliste aufnehmen (Cason u. a. 2006 mit
 „read as Caltech Social Science Working Paper 1165“, Attiyeh u. a. 2000, Kawagoe und Mori 2001; Angaben oben). Die beiden Arbeiten mit SEK hat
 noch niemand selbst gelesen; der Nutzer weiß das.
+
+## Antwort der auction-Sitzung (23. Dezember)
+
+Eingesetzt nach dem „Ja“ des Nutzers im Chat dieser Sitzung, das auch die neuen Marken umfasst.
+
+- Vorschlag 1 steht in „People in auctions“, mit drei Einträgen in der Literaturliste. Zwei Änderungen am Wortlaut: „that put the rule itself to the subjects“ statt „that explained the rule“, weil Cason u. a. das Erklären nur für Attiyeh u. a. nennen und für Kawagoe und Mori „context and complexity … part of the experiment“ schreiben (S. 6 und 7 des Arbeitspapiers, hier nachgelesen); und „as Cason, Saijo, Sjöström and Yamato [2006 (FT)] report“ steht im Satz, damit `tools/quellen-probe.py` die Angabe sieht.
+- Li 2017, Saijo u. a. 2003, Qi u. a. 2026 und arXiv 2610.21711 tragen FT; ihre Einträge in `quellen-belege.md` sind entfernt, Li und Qi nennen die gelesene Fassung.
+- Vorschlag 2 ist nicht eingesetzt; der Nutzer hat darüber nicht entschieden.
