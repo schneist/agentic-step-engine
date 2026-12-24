@@ -13,8 +13,8 @@ ZIEL = Path(sys.argv[2]).resolve(); A = Path(sys.argv[1]).resolve(); sys.path[:0
 import melden_gross as mg
 
 WERT, PREIS, PLAETZE, KURZ, LANG = {"A": 100, "B": 80, "C": 50}, 10, 2, 60, 90
-REGELN = [("list-price", "List prices", "pay the supplier’s price", "Overstating can help"), ("pay-as-bid", "Pay-as-bid", "pay what you state", "Understating can help"),
-          ("pivot", "Pivot rule", "pay what your place costs others", "Neither helps")]
+REGELN = [("list-price", "List prices", "pay the supplier’s price", "Overstating pays off"), ("pay-as-bid", "Pay-as-bid", "pay what you state", "Understating pays off"),
+          ("pivot", "Pivot rule", "pay what your place costs others", "Neither pays off")]
 ZEILEN = {"list-price": (10, 10, 0, 10, 10), "pay-as-bid": (100, 80, 0, 60, 90), "pivot": (50, 50, 0, 50, 80)}   # von Hand: A, B, C; A bei Meldung 60; C bei Meldung 90
 GEBOT = [{"auction": mg.regeln.AUCTION["id"], "bidder": "gross", "exclusive": [], "rules": [],
           "items": {"bericht": {"attributes": {"millis": 1000, "success-ppm": 900000}, "max": PLAETZE, "price": PREIS}}}]
@@ -73,10 +73,15 @@ def main():
         if k == "pivot":
             y = BASIS - F * WERT["C"]; o.append(f'<path d="M{x0} {y} H{x0 + 210}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="5 4"/>')
             text(x0 + 216, y - 4, "C’s"); text(x0 + 216, y + 16, "worth")
-        rest = WERT["C"] - lang[2][k]["C"]
-        kasten(x0 - 2, 500, 308, 92, "#f1f3f5"); text(x0 + 8, 524, f"A states {KURZ}: pays {kurz[2][k]['A']}, keeps {WERT['A'] - kurz[2][k]['A']}")
-        text(x0 + 8, 550, f"C states {LANG}: pays {lang[2][k]['C']}, " + (f"keeps {rest}" if rest >= 0 else f"loses {-rest}")); text(x0 + 8, 580, folge, bold=True)
-    for x, farbe, s in ((16, BLAU, "buyer keeps"), (166, ORANGE, "exchange keeps"), (346, GRAU, "supplier gets (10)")):
+        mehr = {"A": z["A"] - kurz[2][k]["A"], "C": WERT["C"] - lang[2][k]["C"]}     # gegenüber der Wahrheit: A bleibt bedient, C wird es erst
+        wort = lambda v: f"gains {v}" if v >= 0 else f"loses {-v}"
+        kasten(x0 - 2, 500, 308, 92, "#f1f3f5"); text(x0 + 8, 524, f"A states {KURZ}, pays {kurz[2][k]['A']}: {wort(mehr['A'])}")
+        text(x0 + 8, 550, f"C states {LANG}, pays {lang[2][k]['C']}: {wort(mehr['C'])}"); text(x0 + 8, 580, folge, bold=True)
+        print(f"{name}: against the truth A {mehr['A']:+d}, C {mehr['C']:+d}; {folge}")
+        if (mehr["A"] > 0, mehr["C"] > 0) != {"Overstating": (False, True), "Understating": (True, False), "Neither": (False, False)}[folge.split()[0]]:
+            sys.exit(f"regeln: the conclusion does not follow: {name}")
+    text(964, 625, "gains, loses: against the truth", MUTED, anker="end")
+    for x, farbe, s in ((16, BLAU, "buyer keeps"), (166, ORANGE, "exchange keeps"), (346, GRAU, "supplier gets")):
         kasten(x, 612, 14, 14, farbe); text(x + 22, 625, s)
     ZIEL.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
         'aria-label="One award, three bills: list prices, pay-as-bid and the pivot rule">\n<rect width="980" height="640" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
