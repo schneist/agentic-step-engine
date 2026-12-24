@@ -590,3 +590,17 @@ Neu in Abschnitt 3: Figure 1 (`abbildung-regeln.py`, Beispiel mit 3 Käufern und
 ## Abbildung 3 größer beschriftet (24. Dezember)
 
 `abbildung-1-paper1.svg` neu gezeichnet (`agents/abbildung1_neu.py` in auction): Schrift 17 statt 11 bei Breite 980. Punkte und Intervalle sind gleich (JSON verglichen); im Browser geprüft berührt kein Name eine Marke. Die Bildunterschrift bleibt; „10 arms“ und „4 arms“ im Bild erklärt sie.
+
+### Sechstes Lesen (24. Dezember, ase main 18d9b15) und was daraus wurde
+
+Derselbe Leser; gelesen: Abschnitt 3 ganz, die Unterschriften von Figure 1 bis 4, die Bilder 1 und 3, die neuen Sätze in 6.1 und 6.2, S12, in S4 die Skripte der Abbildungen. Nicht gelesen: das PDF, die Bilder 2, 4 und S1, die Intervalle in Figure 3, Anhang A und der übrige Entwurf. Alle nachgerechneten Zahlen gleich, kein Verweis auf eine falsche Abbildung.
+
+1. Figure 1, Unterschrift: sagt jetzt, dass C mit 90 statt B bedient wird, was die Börse tut, woraus die 50 bestehen, dass nur der Schluss zur Pivot-Regel allgemein gilt und wie viel die Börse in den großen Runden behält (1.4 %).
+2. Figure 1, Wörter im Bild („Overstating pays off“ sagt mehr als das Beispiel): nicht geändert, sondern dem Nutzer als Vorschlag vorgelegt, weil das Bild mit dem Nutzer abgestimmt ist.
+3. Figure 3 (a): „qwen3-235b“ stand neben dem Punkt von glm-5; drei Namen haben jetzt eine Linie zu ihrem Intervall (auction 7fdb001). Der Fehler entstand beim Neuzeichnen am selben Tag.
+4. 6.2: Nenner der Zählung unter Listenpreisen (nova-pro 4 von 69); „less the costs of time it states“ statt „included“. S12: „the whole interval is above zero“.
+5. `abbildung-regeln.py` zählte die drei wahren Meldungen unter „450 other statements“ mit; es druckt jetzt „450 statements“.
+
+- K-87bc1e: steht anders da (Unterschrift von Figure 1, Punkt 1).
+
+Ein siebtes Lesen der geänderten Sätze gab es nicht.

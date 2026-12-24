@@ -177,15 +177,17 @@
 <text x="335.5" y="178.1" text-anchor="start" fill="#191919">deepseek-v3.2</text>
 <text x="322.3" y="85.2" text-anchor="end" fill="#191919">kimi-k2.5</text>
 <text x="212.4" y="100.8" text-anchor="end" fill="#191919">mistral-large-3</text>
-<text x="235.5" y="197.9" text-anchor="start" fill="#191919">qwen3-235b</text>
+<line x1="231.5" y1="265.7" x2="247.5" y2="274.9" stroke="#666666" stroke-width="1"/>
+<text x="251.5" y="281.9" text-anchor="start" fill="#191919">qwen3-235b</text>
 <text x="817.2" y="178.6" text-anchor="start" fill="#191919">deepseek-v3.2</text>
 <text x="708.8" y="145.1" text-anchor="middle" fill="#191919">glm-5</text>
 <text x="674.4" y="148.9" text-anchor="end" fill="#191919">mistral-large-3</text>
-<text x="236.8" y="227.6" text-anchor="start" fill="#191919">glm-5</text>
-<line x1="205.5" y1="262.2" x2="229.5" y2="298.9" stroke="#666666" stroke-width="1"/>
-<text x="233.5" y="305.9" text-anchor="start" fill="#191919">gpt-oss-120b</text>
+<line x1="224.8" y1="282.7" x2="232.8" y2="303.6" stroke="#666666" stroke-width="1"/>
+<text x="236.8" y="310.6" text-anchor="start" fill="#191919">glm-5</text>
+<line x1="205.5" y1="262.2" x2="217.5" y2="334.9" stroke="#666666" stroke-width="1"/>
+<text x="221.5" y="341.9" text-anchor="start" fill="#191919">gpt-oss-120b</text>
 <text x="775.5" y="227.9" text-anchor="start" fill="#191919">qwen3-235b</text>
-<text x="183.9" y="352.0" text-anchor="start" fill="#191919">gemma3-27b</text>
+<text x="183.9" y="372.0" text-anchor="start" fill="#191919">gemma3-27b</text>
 <text x="676.5" y="268.8" text-anchor="middle" fill="#191919">gpt-oss-120b</text>
 <text x="719.6" y="380.8" text-anchor="start" fill="#191919">gemma3-27b</text>
 <circle cx="72" cy="638" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>

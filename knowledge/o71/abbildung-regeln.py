@@ -44,7 +44,7 @@ def main():
             d, _, z = rechnen({**WERT, b: m}); faelle += 1
             if gewinn(b, d, z) > gewinn(b, dran, zahlt):
                 sys.exit(f"regeln: under pivot {b} gains by stating {m}")
-    print(f"served {sorted(dran)}, surplus {summe}; under pivot none of {faelle} other statements (1 to 150 for each buyer, the others truthful) is better than the truth\n")
+    print(f"served {sorted(dran)}, surplus {summe}; under pivot none of {faelle} statements (1 to 150 for each buyer, the others truthful) is better than the truth\n")
     print("| rule | A pays | B pays | C pays | buyers keep | exchange keeps | supplier gets | A pays when it states 60 | C pays when it states 90 |\n|---|---|---|---|---|---|---|---|---|")
     for k, name, *_ in REGELN:
         z = zahlt[k]; ein = sum(z.values()); print(f"| {name} | {z['A']} | {z['B']} | {z['C']} | {180 - ein} | {ein - 20} | 20 | {kurz[2][k]['A']} | {lang[2][k]['C']} |")
