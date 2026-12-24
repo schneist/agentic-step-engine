@@ -12,7 +12,7 @@ B = [
     ("1 the results, from \"Under the pivot rule five models\"", "Under the pivot rule five models, called", "**Contributions.**", 330, "deleted: said again in 6 and 9"),
     ("4 way of calling, dates and settings", "The stored answers of the first provider", "**Arms on the gap**", 90, "S1"),
     ("4 reading the answers", "**Reading the answers.**", "**Checks.**", 80, "S4"),
-    ("6.1 the self-hosted model", "*A self-hosted model.*", "![Figure 1]", 70, "S5"),
+    ("6.1 the self-hosted model", "*A self-hosted model.*", "![Figure 3]", 70, "S5"),
     ("6.3 stating outside the market", "*Stating outside the market.*", "### 6.4", 35, "S6"),
     ("6.4 the tool's text", "*The tool's text.*", "None of our ways switches", 90, "S8"),
     ("6.4 two models run locally", "*A model without system text", "*Two parts crossed", 100, "S2"),

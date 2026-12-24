@@ -49,5 +49,9 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Grenzen und offene Punkte](grenzen.md)
 - [Quellen ohne Volltext: Liste und Prüfung](quellen-volltext.md) (23.12.; 4 von 15 jetzt im Volltext geprüft; die Pivot-Regel mit Menschen steht seit dem 23.12. in Abschnitt 2)
 - [Gliederung Paper 2, eine Seite: Kauft eine Subvention Wahrheit, oder nehmen die Anbieter sie?](gliederung-paper2.md) (24.12.; Entwurf, nichts gemessen; Handbeispiel [paper2-beispiel.py](paper2-beispiel.py))
+- [Geldfluss: wer den Überschuss behält](geldfluss/README.md) (24.12.; zu 6.2, Figure 4 und S11 des Entwurfs; dazu 6.1, Figure S1 und S12; Rechnung, Proben und Aussagen A1 bis A9)
+- [Reparaturen: was jede je Modell erreicht](reparaturen/README.md) (24.12.; Figure 5 des Entwurfs, zu 6.2 und 6.3; Aussagen A1 bis A4)
+- `abbildung-modelle.py` (24.12.; zeichnet Figure 3 des Entwurfs aus den Punkten von `agents/abbildung1_neu.py` in auction)
+- `abbildung-regeln.py`, `abbildung-regeln-paper1.svg` (24.12.; Figure 1 des Entwurfs: die drei Zahlungsregeln an einem gebauten Beispiel; Anfrage und Antwort: `ANFRAGE_ABBILDUNG_REGELN.md`)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).

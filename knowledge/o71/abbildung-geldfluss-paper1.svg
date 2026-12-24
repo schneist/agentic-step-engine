@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="412" viewBox="0 0 980 412" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the true worth of all orders goes under the three payment rules, mistral-large-3">
+<rect width="980" height="412" fill="#ffffff"/>
+<defs><pattern id="s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="8" fill="#ffffff" fill-opacity="0.75"/></pattern></defs>
+<text x="20.0" y="26.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">Where 100 of true worth goes</text>
+<text x="960.0" y="26.0" font-size="17" fill="#555555" text-anchor="end">surplus = buyers + exchange</text>
+<rect x="20" y="46" width="16" height="16" fill="#257de0" stroke="#555555" stroke-width="1"/>
+<text x="43.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Buyers keep</text>
+<rect x="186.2" y="46" width="16" height="16" fill="#e8722c" stroke="#555555" stroke-width="1"/>
+<rect x="186.2" y="46" width="16" height="16" fill="url(#s)"/>
+<text x="209.2" y="60.0" font-size="17" fill="#191919" text-anchor="start">Exchange keeps</text>
+<rect x="383.0" y="46" width="16" height="16" fill="#8a8a8a" stroke="#555555" stroke-width="1"/>
+<text x="406.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Suppliers get</text>
+<rect x="569.6" y="46" width="16" height="16" fill="#c4c4c4" stroke="#555555" stroke-width="1"/>
+<text x="592.6" y="60.0" font-size="17" fill="#191919" text-anchor="start">Lost to time</text>
+<rect x="746.0" y="46" width="16" height="16" fill="#f2f2f2" stroke="#555555" stroke-width="1"/>
+<text x="769.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Orders not done</text>
+<text x="20.0" y="129.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">Pivot rule</text>
+<rect x="312.00" y="100" width="243.34" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="433.7" y="129.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">39.9</text>
+<rect x="555.34" y="100" width="7.37" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="555.34" y="100" width="7.37" height="46" fill="url(#s)"/>
+<text x="559.0" y="94.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">1.2</text>
+<rect x="562.72" y="100" width="117.79" height="46" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="621.6" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">19.3</text>
+<rect x="680.51" y="100" width="134.72" height="46" fill="#c4c4c4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="747.9" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">22.1</text>
+<rect x="815.23" y="100" width="106.77" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
+<text x="868.6" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">17.5</text>
+<text x="320.0" y="169.0" font-size="17" fill="#555555" text-anchor="start">surplus 74.4 % of optimum; buyers together lose in 20 of 239 round-runs</text>
+<text x="20.0" y="233.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">Pay-as-bid</text>
+<rect x="269.23" y="204" width="42.77" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="312.00" y="204" width="329.68" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="312.00" y="204" width="329.68" height="46" fill="url(#s)"/>
+<rect x="452.84" y="215" width="48" height="24" fill="#e8722c"/>
+<text x="476.8" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">54.0</text>
+<rect x="641.68" y="204" width="116.86" height="46" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.1" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">19.2</text>
+<rect x="758.55" y="204" width="99.37" height="46" fill="#c4c4c4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="808.2" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">16.3</text>
+<rect x="857.92" y="204" width="106.85" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
+<text x="911.3" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">17.5</text>
+<text x="320.0" y="273.0" font-size="17" fill="#555555" text-anchor="start">surplus 85.1 % of optimum; buyers together lose in 153 of 240 round-runs</text>
+<text x="263.2" y="233.0" font-size="17" fill="#1b5fb0" text-anchor="end" font-weight="bold">loss 7.0</text>
+<text x="20.0" y="337.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">List prices</text>
+<rect x="312.00" y="308" width="213.35" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="418.7" y="337.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">35.0</text>
+<rect x="525.35" y="308" width="9.86" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="525.35" y="308" width="9.86" height="46" fill="url(#s)"/>
+<text x="530.3" y="302.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">1.6</text>
+<rect x="535.21" y="308" width="138.28" height="46" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="604.3" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">22.7</text>
+<rect x="673.48" y="308" width="148.94" height="46" fill="#c4c4c4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="748.0" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">24.4</text>
+<rect x="822.43" y="308" width="99.57" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
+<text x="872.2" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">16.3</text>
+<text x="320.0" y="377.0" font-size="17" fill="#555555" text-anchor="start">surplus 66.0 % of optimum; buyers together lose in 21 of 238 round-runs</text>
+<line x1="312" y1="88" x2="312" y2="360" stroke="#191919" stroke-width="2"/>
+</svg>

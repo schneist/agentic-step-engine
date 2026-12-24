@@ -514,3 +514,150 @@ Gelesen: beide Diffs, `allaussagen-paper1.md`, die Ausgabe von `zaehlweise.py`, 
 - K-c41cf6: entbehrlich: Die kleinen Runden tragen die Aussage nicht mehr; der Wert ohne gemma3-27b steht in Tabelle C.10 (11.21 und 9.50 %).
 - K-47756e, K-f547c9 (Zusatz S1): `zaehlweise.py`, Tabelle S2. Umfang: acht Modelle, kleine Runden, Pivot-Regel. Zählweise: Intervall.
 - K-b130fc (Zusatz S7): `fehler_kosten_gemeinsam.py`. Umfang: die acht, große Runden, Pivot-Regel; 7436 von 7657 abweichenden Antworten (A82, A83 im README von auction).
+
+## Qwen4 ohne die Kosten der Zeit (24. Dezember)
+
+Neu in 6.4, Tabelle 1, „Arms on the gap“, S1 und Tabelle S4: Versuch 63 A mit Qwen4-35B-A3B auf dem Rechner des Autors (auction `2e904d4`, gelesen in `ea8d446`, Aussagen A110 und A111). Verglichen sind die gewahrten Werte in beiden Armen; die Tabelle der Harrysole-Sitzung verglich eigene Aufträge mit eigenen Aufträgen (+2.2 Punkte), also drei Felder mit einem.
+
+- K-3e0f0f (Zusatz S1): `LLAMA_O71_20261217.md` auf dem Zweig der Harrysole-Sitzung. Umfang: diese Serie; Vorhersagen stehen dort erst ab Nachtrag 4.
+- K-76b8f1 (Zusatz S1): `qwen4_ohne_zeit.py`. Umfang: ein Modell, drei Texte, 30 kleine Runden, je drei Läufe. Zählweise: Intervall; alle drei schließen null ein.
+
+### Drittes Lesen der neuen Sätze (24. Dezember, zu Fassung cc4a188) und was daraus wurde
+
+Derselbe Leser; gelesen: alle Änderungen an Entwurf und Zusatz seit `62e6823`, die Tabellen C.10 und C.11, `qwen4_ohne_zeit.py` und der letzte Abschnitt im README von auction. Nicht gelesen: die Rohantworten der neuen Serie, der Rest von `allaussagen-paper1.md`, dieser Bericht und das Informationsblatt. Alle Punkte sind eingearbeitet:
+
+1. „Each change we tried helped some of the eight“ (sein eigener Vorschlag) war falsch: Dieselben Zahlen in der Warteschlange und die Zeitkosten aus der Frage zu nehmen, helfen gezeigt keinem. Jetzt „Several changes helped some of the eight“.
+2. Cason u. a.: Die Teilnehmer sahen nur Auszahlungstabellen, die Regel wurde ihnen nicht erklärt (nachgelesen); der Satz sagt es jetzt.
+3. 6.1: offen sind die fünf anderen der sechs, bei denen die großen Runden den Befund zeigen, nicht sieben.
+4. 6.4 und S1: Qwen4 weicht mit Zeitkosten nur in 16 von 221 Antworten von den Werten ab; der Versuch konnte also wenig zeigen. Steht jetzt dabei.
+5. S10 nennt die Serie bei den Ausnahmen ohne Vorhersage; Tabelle 1, „Arms on the gap“ und die Liste der Anhänge sind genauer.
+
+Seinem Wortlaut folgen die neuen Sätze bis auf Punkt 3 („for which the large rounds show it“ ergänzt); ein viertes Lesen gab es nicht.
+
+- K-408184 (Zusatz S1): `qwen4_ohne_zeit.py`, 221 weniger 205. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
+- K-fba17f (Zusatz S10): README von auction ab „Trial 61“. Umfang: alle Arme seit dem 16.12.; die vier Ausnahmen wie bisher, die neue Serie gehört zu „self-hosted runs“.
+
+## Wer den Überschuss behält (24. Dezember)
+
+Neu in 6.2, Figure 3, S11 und Tabelle S24, angeregt von der Review-Sitzung (`ANFRAGE_ABBILDUNG_GELDFLUSS.md`), auf das „Ja“ des Nutzers. Rechnung und Aussagen A1 bis A4: `geldfluss/README.md`. Gegenproben: ein geänderter Wert in Tabelle 4 und eine geänderte Zeile in `runden.jsonl` brechen `zeichnen.py` mit der erwarteten Meldung ab.
+
+- K-bc981f (Zusatz S11): `geldfluss/rechnen.py`. Umfang: 6397 Runden-Läufe, 12 Modelle, drei Regeln, große Runden.
+- K-2004f1 (Zusatz S11): `rechnen.py` und `zeichnen.py` brechen bei einer Abweichung ab. Umfang: jede Zeile von `runden.jsonl`; 24 Unterschiede der Tabelle 4.
+- K-ce3426 (Zusatz S11): `zeichnen.py`. Umfang: Beschriftung der Tabelle S24, je Modell die Runden-Läufe mit lauter gültigen Antworten.
+- K-e71b67 (Zusatz S11): Nachrechnung an den Rohantworten der Versuche 42 und 62. Umfang: 51 von 51 Runden-Läufen unter pay-as-bid, in denen alle Käufer die wahren Zahlen melden.
+
+### Viertes Lesen (24. Dezember, zum Arbeitsstand mit 6.2, Figure 1 und 3, S11) und was daraus wurde
+
+Derselbe Leser; gelesen: die neuen Stellen in Entwurf und Zusatz, `geldfluss/` ganz, dazu Zusammenfassung, Abschnitte 3, 6.2, 7 und 9. Nicht gelesen: die Abrechnung aus den Rohantworten, die Zahl 150 von 14192, die 51 Runden-Läufe mit wahren Meldungen und die Abbildungen als Bild. Er hat alle Zählungen des Absatzes auf eigenem Weg aus `runden.jsonl` nachgerechnet, alle gleich; auf den 1780 Runden-Läufen, die unter beiden Regeln gültig sind, enden die Käufer in 1290 gegen 140 unter null.
+
+1. Listenpreise fehlten im Absatz; der Eindruck war, jede einfachere Regel schade den Käufern. Ergänzt: 135 von 1771 unter null, und bei qwen3-235b und gemma3-27b behalten die Käufer dort in 52 und 56 von 80 Runden mehr (A5).
+2. Abschnitte 7 und 9 sagen jetzt, dass der Mehrwert unter pay-as-bid nicht bei den Käufern ankommt.
+3. Der Absatz erklärt, warum opus' Käufer unter pay-as-bid etwas behalten (es meldet weniger als wahr) und warum auch unter der Pivot-Regel Verluste vorkommen; die Spanne je Modell steht dabei (A6).
+4. S11 sagt, warum Text (Summe) und Tabelle (Median) für opus verschiedene Zahlen nennen; der Kopf der Tabelle nennt die verglichene Regel.
+5. Figure 1 sagt, dass die Zahlungen nicht gezeigt sind; Figure 3 nennt die 5 Runden mit Fehlbetrag.
+
+Die Sätze folgen seinem Wortlaut bis auf zwei: warum unter der Pivot-Regel Verluste vorkommen, und der Schluss, dort geteilt. Ein fünftes Lesen gab es nicht.
+
+## Wo der Verlust durch Zeit entsteht (24. Dezember)
+
+Neu: ein Satz in 6.1, S12 mit Figure S1 und Tabelle S25, angeregt von der Review-Sitzung (`ANFRAGE_ABBILDUNG_HERKUNFT.md`), auf das „Ja“ des Nutzers im Zusatz statt im Artikel und mit allen 3 Läufen. Rechnung und Aussagen A7 bis A9: `geldfluss/README.md`.
+
+- K-402ea9 (Zusatz S12): `geldfluss/zeichnen_herkunft.py`. Umfang: Beschriftung; die acht, 1846 Runden-Läufe, Pivot-Regel.
+- K-31b3a8 (Zusatz S12): Tabelle S25, linke Zahlen: mit wahren Meldungen bleiben 34.3, 7.9 und 4.8 % unerledigt. Umfang: Pivot-Regel, 80 große Runden, wahre Meldungen erreichen das Optimum.
+- K-5d35ae (Zusatz S12): Tabelle S25. Umfang: die acht, Aufträge mit Wartekosten. Zählweise: Intervall über null.
+- K-b9522e (Zusatz S12): `zeichnen_herkunft.py`. Umfang: Runden-Läufe der acht unter der Pivot-Regel. Zählweise: Zeitkosten der erledigten Aufträge mit Wartekosten größer als ihr Wert.
+- K-c3ed5e (Zusatz S12): `zeichnen_herkunft.py` bricht sonst ab. Umfang: acht Zeilen und die Zeile „all“ der Tabelle 3.
+
+### Fünftes Lesen (24. Dezember, Arbeitsstand mit S12) und was daraus wurde
+
+Derselbe Leser; gelesen: der Satz in 6.1, der Absatz in 6.2, die Halbsätze in 7 und 9, S11 und S12, `zeichnen_herkunft.py`, A5 bis A9. Nicht gelesen: `gruppen.py`, die Abrechnung aus den Rohantworten, die Intervalle der Tabelle S25 außer einem und die Bilder. Alle nachgerechneten Zahlen gleich.
+
+1. 6.2, Listenpreise: Der Satz aus dem vierten Lesen nannte zwei Modelle und ließ gpt-oss-120b (57 von 80) aus. Jetzt stehen alle drei und die Grenze der anderen fünf da.
+2. 6.1: „mostly“ war von den Zahlen nicht belegt; der Satz nennt nur noch die Anteile und dass gpt-oss-120b nichts zeigt.
+3. S12 sagt, dass es die Zerlegung von Tabelle 3 nicht aufteilt, sondern anders rechnet (beide Angaben wie gemeldet, in % des Werts).
+4. S12: gpt-oss-120b mit allen drei Arten, die 283 mit ihrer Spanne je Modell; 6.2: gemeldete Zeitkosten abgezogen.
+
+Die Sätze folgen seinem Wortlaut; ein sechstes Lesen gab es nicht.
+
+## Abbildung der drei Regeln (24. Dezember)
+
+Neu in Abschnitt 3: Figure 1 (`abbildung-regeln.py`, Beispiel mit 3 Käufern und 2 Plätzen) mit Bildunterschrift und einem Satz; die früheren Figures 1 bis 3 sind jetzt 2 bis 4. In der Unterschrift von Figure 2 heißt es „stating less than the true worth can pay off“ statt „a lower statement can pay“. Anlass: `ANFRAGE_ABBILDUNG_REGELN.md`, „Ja“ des Nutzers im Chat.
+
+- Zahlungen mit eigenen Formeln nachgerechnet (wahre Meldungen, A meldet 60, C meldet 90): gleich. Eine falsche Zahlung im Skript bricht es ab, mit diesem Grund.
+- „much smaller share“: Im Beispiel behält die Börse unter der Pivot-Regel 80 von 230 Wert (34.8 %), in den großen Runden mit opus 1.4 % (`geldfluss/zeichnen.py`).
+- Die drei neuen Texte hat der unabhängige Leser nicht gelesen.
+
+## Abbildung 3 größer beschriftet (24. Dezember)
+
+`abbildung-1-paper1.svg` neu gezeichnet (`agents/abbildung1_neu.py` in auction): Schrift 17 statt 11 bei Breite 980. Punkte und Intervalle sind gleich (JSON verglichen); im Browser geprüft berührt kein Name eine Marke. Die Bildunterschrift bleibt; „10 arms“ und „4 arms“ im Bild erklärt sie.
+
+### Sechstes Lesen (24. Dezember, ase main 18d9b15) und was daraus wurde
+
+Derselbe Leser; gelesen: Abschnitt 3 ganz, die Unterschriften von Figure 1 bis 4, die Bilder 1 und 3, die neuen Sätze in 6.1 und 6.2, S12, in S4 die Skripte der Abbildungen. Nicht gelesen: das PDF, die Bilder 2, 4 und S1, die Intervalle in Figure 3, Anhang A und der übrige Entwurf. Alle nachgerechneten Zahlen gleich, kein Verweis auf eine falsche Abbildung.
+
+1. Figure 1, Unterschrift: sagt jetzt, dass C mit 90 statt B bedient wird, was die Börse tut, woraus die 50 bestehen, dass nur der Schluss zur Pivot-Regel allgemein gilt und wie viel die Börse in den großen Runden behält (1.4 %).
+2. Figure 1, Wörter im Bild („Overstating pays off“ sagt mehr als das Beispiel): nicht geändert, sondern dem Nutzer als Vorschlag vorgelegt, weil das Bild mit dem Nutzer abgestimmt ist.
+3. Figure 3 (a): „qwen3-235b“ stand neben dem Punkt von glm-5; drei Namen haben jetzt eine Linie zu ihrem Intervall (auction 7fdb001). Der Fehler entstand beim Neuzeichnen am selben Tag.
+4. 6.2: Nenner der Zählung unter Listenpreisen (nova-pro 4 von 69); „less the costs of time it states“ statt „included“. S12: „the whole interval is above zero“.
+5. `abbildung-regeln.py` zählte die drei wahren Meldungen unter „450 other statements“ mit; es druckt jetzt „450 statements“.
+
+- K-87bc1e: steht anders da (Unterschrift von Figure 1, Punkt 1).
+
+Ein siebtes Lesen der geänderten Sätze gab es nicht.
+
+Nachtrag zu Punkt 2 des sechsten Lesens: Der Nutzer hat die neue Fassung am 24.12. angenommen; das Bild hat jetzt „can pay off“, „Neither ever pays off“ und die Zeile über den grauen Kästen.
+
+## Abbildungen 1 bis 4 neu gezeichnet, Abbildung 5 neu (24. Dezember)
+
+Anlass: `ANFRAGE_ABBILDUNGEN_1_BIS_5.md` (Review-Sitzung, 42b0ac6), „Ja“ des Nutzers im Chat dieser Sitzung. Vor dem Einsetzen geprüft: Die fünf Skripte laufen durch; der Überschuss der Runde von Figure 2 steht so in `round62/serie-small.json.gz` (1084 von 1295 in allen 3 Läufen); die Anteile von Figure 4 stehen so in unserer Tabelle der Summen; die Anteile und Zählungen von Figure 5 sind aus den Zeilen je Runde mit eigenen Zeilen Code nachgerechnet, gleich.
+
+Abweichungen vom vorgeschlagenen Wortlaut: Figure 1 verweist für die 1.4 % auf Figure S1; der Absatz zu Figure 5 nennt „by the points“, gpt-oss-120b und dass Bild und Grenze von 5 Punkten nach den Ergebnissen gewählt sind; die Unterschrift sagt, dass (a) und (b) Markt und Warteschlange nicht vergleichen.
+
+- K-c796a8: gestrichen, Figure 2 zeigt jetzt eine Runde von qwen3-235b; die 222 von 222 von opus stehen in Tabelle 8.
+- K-168ebe: gestrichen, Figure 4 zeigt jetzt mistral-large-3; die Zahlen von opus stehen im Absatz davor und in Tabelle S24.
+- K-0fed82 (Zusatz S11): `geldfluss/zeichnen.py` bricht sonst ab. Umfang: mistral-large-3, 239, 240 und 238 Runden-Läufe.
+
+### Siebtes Lesen (24. Dezember, Arbeitsstand 521fdcb) und was daraus wurde
+
+Derselbe Leser; gelesen: Unterschriften und Bilder 1 bis 5, der Absatz in 6.2, 6.3 bis „Stating outside the market“, der Eintrag in 8, die geänderten Stellen in S4, S10 und S11, `reparaturen/`, `abbildung-ablauf-pruefen.py`. Nicht gelesen: `reparaturen/rechnen.py`, die übrigen Intervalle in Figure 3 und 5, das PDF und der übrige Entwurf. Alle nachgerechneten Zahlen gleich, kein falscher Verweis.
+
+1. Figure 2, Unterschrift: Rot heißt „Meldung weicht ab“; neu ist, woraus die 211 verlorenen Punkte des Überschusses bestehen und dass Käufer 3 denselben Plan hat. `abbildung-ablauf-pruefen.py` rechnet diesen Satz und bricht ab, wenn er nicht so im Entwurf steht (Gegenprobe rot mit diesem Grund).
+2. 6.3, Absatz zu Figure 5: nennt die Modelle außerhalb der 6, damit sie nicht mit den anderen 6 davor verwechselt werden.
+3. Grenze von 5 Punkten: in 6.3, 8 und S10 als nach den Ergebnissen gewählt gekennzeichnet, ebenso die Runde von Figure 2.
+4. Figure 5, Unterschrift: erklärt die Arten, nennt die mittleren Beträge und Tabelle 2 und sagt, dass die Tabellen nur einige Unterschiede geben.
+5. Figure 3: Hilfslinien schräg, sodass keine das senkrechte Intervall verdeckt; Figure 4: „round-runs“ im Bild.
+
+Ein achtes Lesen der geänderten Sätze gab es nicht.
+
+## Alle 80 großen Runden ohne die beiden Texte, und der Preis 20 in Figure 1 (24. Dezember)
+
+Anlass: „Ja, übernimm beides“ des Nutzers im Chat dieser Sitzung; `CLAUDE_O71_20261224.md` und die zweite Anfrage in `ANFRAGE_ABBILDUNG_REGELN.md`. Alle Zahlen aus `agents/round69/auswertung_rest.py` (auction); Figure 1 mit dem Skript neu erzeugt, gleich dem vorgelegten Bild.
+
+- K-2714f6: gestrichen, die Werte der 16 Runden stehen in Tabelle S20; im Entwurf steht jetzt der Wert über alle 80 Runden.
+- K-8c5a76: Tabelle S26. Umfang: haiku, 595 Käufer, ein Lauf.
+- K-d78d1f: Tabelle S21 und `auswertung_rest.py` (41 von 41). Umfang: opus, 222, 123 und 472 Antworten.
+- K-ce9ba5: Liste der Teile. Umfang: keine Aussage über Ergebnisse.
+- K-e03a7a (Zusatz S13): `round63/harrysole/melden-gross.json.gz`, 123 Käufer. Umfang: 16 von 80 Runden. Zählweise: Käufer, nicht Antworten.
+- K-a63d7d (Zusatz S13): `auswertung_rest.py packen` hält sonst an. Umfang: 80 Runden je Modell und Regel.
+- K-9717f7 und K-0a57e5 (Zusatz S13): Tabellenköpfe. Umfang: 595 Käufer, 80 Runden.
+- K-53540e (Zusatz S13): `auswertung_rest.py`, `flaeche`. Umfang: 79 oder 80 Runden.
+- K-389f1a (Zusatz S13): vom Skript gedruckt, 1 von 9. Umfang: 9 Paare; bei den anderen 8 schließt das Intervall null ein.
+- K-9878b7 (Zusatz S13): Grenze, keine Zählung. Umfang: Tag, Fassung, Konto oder Ort.
+- K-e0f74f (Zusatz S10): Tabelle S26, „all 80 rounds“. Umfang: 9 Paare aus Modell und Regel; beide haiku (-21.72 und -13.11).
+- K-47256f und K-958a30 (Zusatz S13): vom Skript gedruckt, je Modell und Teil. Umfang: 4909 gültige Antworten.
+- K-96846b und K-3082e0 (Zusatz S13): Vorhersagen in `CLAUDE_O71_20261224.md`; vom Skript gedruckt. Umfang: 3, 7 und 2 Fälle.
+
+### Achtes Lesen und was daraus wurde
+
+Derselbe Leser; gelesen: der ganze Unterschied von Entwurf und Zusatz, Figure 1, S8 und S13, die betroffenen Absätze in S1, S4 und S10, `CLAUDE_O71_20261224.md`, `auswertung_rest.py`. Nicht gelesen oder geprüft: die Rohantworten, die Zahl der Eingabe-Tokens, die Mediane, die Intervalle der 64 Runden, das PDF und der übrige Entwurf. Alle nachgerechneten Zahlen gleich.
+
+1. Ablage: Das Archiv liegt seit auction `05bb36e` auf `rohdaten`; der Satz in „Data availability“ stimmt damit.
+2. Konto der 4914 Aufrufe: das von S8, nach Angabe des Nutzers in der Review-Sitzung (`ANFRAGE_OHNE_TEXTE_GROSS.md`, Nachtrag); so in S1 und S13, „Funding“ bleibt unverändert richtig.
+3. Die 16 und die 64 Runden verhalten sich nicht überall gleich (haiku unter pay-as-bid, sonnet bei Listenpreisen): in 6.4 und S13 ergänzt.
+4. haiku auf den kleinen Runden: „mit weniger eigenen Aufträgen“ gestrichen, das Intervall schließt null ein.
+5. S13, was vor der Frage stand: erste Probe, gerechneter Erwartungswert und die Zeile Systemtext ergänzt.
+6. S1 „there“, Table 1, Kopf der Tabellen S27 und S28, der Satz zur Ursache in 6.4 und der zu den Antworten ohne Reasoning: nach Vorschlag geändert.
+
+Die danach geänderten Sätze sind nicht noch einmal gelesen.
+
+Dazu nach dem achten Lesen, aus `ANFRAGE_OHNE_TEXTE_GROSS.md`: in S10 die 595 von 595 und die Zählung 2 von 9 (Tabelle S26: haiku -21.72 und -13.11 Punkte; die anderen 7 höchstens 5.05).
