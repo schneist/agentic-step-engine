@@ -69,26 +69,30 @@ def main():
     for i, (k, name, satz, folge) in enumerate(REGELN):
         x0 = 16 + 326 * i; z = zahlt[k]
         text(x0, 272, name, bold=True, size=19); text(x0, 296, satz, MUTED)
-        for j, b in enumerate("AB"):
-            x = x0 + 118 * j + 18; w, p = WERT[b], z[b]; y = BASIS
-            for h, farbe in ((PREIS, GRAU), (p - PREIS, ORANGE), (w - p, BLAU)):
-                y = round(y - F * h, 1); kasten(x, y, 64, round(F * h, 1), farbe)
-                if h > 10: text(x + 32, round(y + F * h / 2 + 6, 1), str(h), "#ffffff" if farbe == BLAU else INK, True, anker="middle")
-            text(x + 32, BASIS + 22, f"{b} pays {p}", bold=True, anker="middle")
-        if k == "pivot":
-            y = BASIS - F * WERT["C"]; o.append(f'<path d="M{x0} {y} H{x0 + 210}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="5 4"/>')
-            text(x0 + 216, y - 4, "C’s"); text(x0 + 216, y + 16, "worth")
+        for j, b in enumerate(WERT):
+            x = x0 + 14 + 96 * j; w, p = WERT[b], z[b]; y = BASIS
+            if b in dran:
+                for h, farbe in ((PREIS, GRAU), (p - PREIS, ORANGE), (w - p, BLAU)):
+                    y = round(y - F * h, 1); kasten(x, y, 66, round(F * h, 1), farbe)
+                    if h > 10: text(x + 33, round(y + F * h / 2 + 6, 1), str(h), "#ffffff" if farbe == BLAU else INK, True, anker="middle")
+            else:
+                kasten(x, y - F * w, 66, F * w, "#ffffff", 1, "#5b6f86")
+                text(x + 33, y - F * w / 2, "not", MUTED, anker="middle"); text(x + 33, y - F * w / 2 + 19, "served", MUTED, anker="middle")
+            text(x + 33, BASIS + 22, b, bold=True, anker="middle"); text(x + 33, BASIS + 43, f"pays {p}", bold=True, anker="middle")
+        if k == "pivot":                                     # die Rechnung von A und B reicht bis zum Wert von C
+            y = BASIS - F * WERT["C"]; o.append(f'<path d="M{x0} {y} H{x0 + 206}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+            text(x0 + 239, y - 10, "C’s worth", anker="middle")
         mehr = {"A": z["A"] - kurz[2][k]["A"], "C": WERT["C"] - lang[2][k]["C"]}     # gegenüber der Wahrheit: A bleibt bedient, C wird es erst
         wort = lambda v: f"gains {v}" if v >= 0 else f"loses {-v}"
-        kasten(x0 - 2, 534, 308, 92, "#f1f3f5"); text(x0 + 8, 558, f"A states {KURZ}, pays {kurz[2][k]['A']}: {wort(mehr['A'])}")
-        text(x0 + 8, 584, f"C states {LANG}, pays {lang[2][k]['C']}: {wort(mehr['C'])}"); text(x0 + 8, 614, folge, bold=True)
+        kasten(x0 - 2, 554, 308, 92, "#f1f3f5"); text(x0 + 8, 578, f"A states {KURZ}, pays {kurz[2][k]['A']}: {wort(mehr['A'])}")
+        text(x0 + 8, 604, f"C states {LANG}, pays {lang[2][k]['C']}: {wort(mehr['C'])}"); text(x0 + 8, 634, folge, bold=True)
         print(f"{name}: against the truth A {mehr['A']:+d}, C {mehr['C']:+d}; {folge}")
         if (mehr["A"] > 0, mehr["C"] > 0) != {"Overstating": (False, True), "Understating": (True, False), "Neither": (False, False)}[folge.split()[0]]:
             sys.exit(f"regeln: the conclusion does not follow: {name}")
-    text(964, 659, "gains, loses: against the truth", MUTED, anker="end")
+    text(964, 679, "gains, loses: against the truth", MUTED, anker="end")
     for x, farbe, s in ((16, BLAU, "buyer keeps"), (166, ORANGE, "exchange keeps"), (346, GRAU, "supplier gets")):
-        kasten(x, 646, 14, 14, farbe); text(x + 22, 659, s)
-    ZIEL.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="674" viewBox="0 0 980 674" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
-        'aria-label="One award, three bills: list prices, pay-as-bid and the pivot rule">\n<rect width="980" height="674" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
+        kasten(x, 666, 14, 14, farbe); text(x + 22, 679, s)
+    ZIEL.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="694" viewBox="0 0 980 694" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
+        'aria-label="One award, three bills: list prices, pay-as-bid and the pivot rule">\n<rect width="980" height="694" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
 
 main()
