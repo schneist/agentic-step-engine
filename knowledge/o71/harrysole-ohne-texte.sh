@@ -5,19 +5,23 @@
 #   harrysole-ohne-texte.sh probe  AUCTION OUT   every text once per model: 27 calls
 #   harrysole-ohne-texte.sh serie  AUCTION OUT   3624 calls, part after part; a second start asks only what is missing
 # Parts: kontrollen (3 runs), gross (123 buyers, pay-as-bid and list prices), vertraege-A, -BC, -D (1 run each).
+# With a fourth argument "rest" (CLAUDE_O71_20261224.md): what trials 63 B and 69 left out, 12 probe calls and 4914 calls:
+# klein-bid (trial 35: pay-as-bid on the small rounds, 3 runs), rest-pivot, rest-bid, rest-liste (trials 42 and 45: the
+# other 472 buyers of the large rounds, 1 run each).
 # One process per model. Every part runs under agents/kostenwaechter.py; its first refusal by the account's limit or its
 # limit in USD ends the part, and no further part starts (exit 1). probe and serie: start under ase tools/lauf.sh with
 # ASE_KOSTEN and ASE_VERBRAUCH ('YYYY-MM-DD HH:MM, Sitzung N %, Woche N %', the reading of /usage just before, L#84).
 set -u
-[ $# -eq 3 ] || { sed -n '2,12p' "$0" >&2; exit 2; }
+[ $# -eq 3 ] || { [ $# -eq 4 ] && [ "$4" = rest ]; } || { sed -n '2,15p' "$0" >&2; exit 2; }
 art=$1; A=$(cd "$2/agents" && pwd) || exit 2; mkdir -p "$3"; out=$(cd "$3" && pwd); f=$out/fragen
-teile="kontrollen gross vertraege-A vertraege-BC vertraege-D"
+teile="kontrollen gross vertraege-A vertraege-BC vertraege-D"; [ $# -eq 4 ] && teile="klein-bid rest-pivot rest-bid rest-liste"
 if [ "$art" = fragen ]; then
   rm -rf "$f.neu"; mkdir -p "$f.neu"; cd "$f.neu" || exit 1
   hole() { mkdir -p "$1" && git -C "$A" cat-file blob "origin/rohdaten:agents/rohdaten/$2.tgz" > "$1.tgz" \
              && tar xzf "$1.tgz" -C "$1" "$3" && rm "$1.tgz" || { echo "$2: archive or folder $3 missing (git fetch origin rohdaten)" >&2; exit 1; }; }
-  hole v61 v61 fragen; hole v42 v42 v42/fragen; hole v45 v45 v45/fragen; hole v67 v67 fragen
-  python3 - "$A" <<'PY' || exit 1
+  hole v42 v42 v42/fragen; hole v45 v45 v45/fragen
+  if [ $# -eq 4 ]; then hole v35 v35 v35/fragen; else hole v61 v61 fragen; hole v67 v67 fragen; fi
+  python3 - "$A" "$teile" <<'PY' || exit 1
 import json, shutil, sys
 from pathlib import Path
 kaeufer = {c.removesuffix("-pivot") for c in (Path(sys.argv[1]) / "round63/faelle-gross-pivot-16.txt").read_text().split()}
@@ -25,10 +29,15 @@ quellen = {"kontrollen": [("v61/fragen", lambda c: c["rule"] in ("pivot-vermerk"
            "gross": [("v42/v42/fragen", lambda c: c["rule"] == "pay-as-bid" and c["id"].removesuffix("-pay-as-bid") in kaeufer),
                      ("v45/v45/fragen", lambda c: c["id"].removesuffix("-list-price") in kaeufer)],
            "vertraege-A": [("v67/fragen/einfach", lambda c: True)], "vertraege-BC": [("v67/fragen/zusammen", lambda c: True)],
-           "vertraege-D": [("v67/fragen/rechnen", lambda c: True)]}
-soll = {"kontrollen": 222, "gross": 246, "vertraege-A": 74, "vertraege-BC": 148, "vertraege-D": 74}
-for teil, qs in quellen.items():
-    cases = []
+           "vertraege-D": [("v67/fragen/rechnen", lambda c: True)],
+           "klein-bid": [("v35/v35/fragen", lambda c: c["rule"] == "pay-as-bid")],
+           "rest-pivot": [("v42/v42/fragen", lambda c: c["rule"] == "pivot" and c["id"].removesuffix("-pivot") not in kaeufer)],
+           "rest-bid": [("v42/v42/fragen", lambda c: c["rule"] == "pay-as-bid" and c["id"].removesuffix("-pay-as-bid") not in kaeufer)],
+           "rest-liste": [("v45/v45/fragen", lambda c: c["id"].removesuffix("-list-price") not in kaeufer)]}
+soll = {"kontrollen": 222, "gross": 246, "vertraege-A": 74, "vertraege-BC": 148, "vertraege-D": 74,
+        "klein-bid": 74, "rest-pivot": 472, "rest-bid": 472, "rest-liste": 472}
+for teil in sys.argv[2].split():
+    qs, cases = quellen[teil], []
     (Path(teil) / "prompts").mkdir(parents=True)
     for ordner, nimm in qs:
         for c in json.loads((Path(ordner) / "cases.json").read_text())["cases"]:
@@ -43,7 +52,7 @@ PY
 fi
 case "$art" in probe|serie) ;; *) echo "fragen, probe or serie" >&2; exit 2 ;; esac
 [ -n "${ASE_LAUF:-}" ] && [ -n "${ASE_KOSTEN:-}" ] || { echo "start it with ase tools/lauf.sh and ASE_KOSTEN" >&2; exit 2; }
-[ -f "$f/vertraege-D/cases.json" ] || { echo "$f missing: first $0 fragen" >&2; exit 2; }
+[ -f "$f/${teile##* }/cases.json" ] || { echo "$f missing: first $0 fragen" >&2; exit 2; }
 python3 - "${ASE_VERBRAUCH:-}" <<'PY' || exit 2
 import datetime, re, sys
 m = re.fullmatch(r"(\d{4}-\d\d-\d\d \d\d:\d\d), Sitzung \d{1,3} %, Woche \d{1,3} %", sys.argv[1])
@@ -56,7 +65,9 @@ echo "vorher $ASE_VERBRAUCH; Start $(date '+%F %H:%M') ($art)" >> "$out/verbrauc
 rc=0
 for teil in $teile; do
   s=$out/$art/$teil; n=1; mkdir -p "$s"
-  case $teil in kontrollen) grenze=30; [ "$art" = serie ] && n=3 ;; gross) grenze=13 ;; vertraege-BC) grenze=10 ;; *) grenze=5 ;; esac
+  case $teil in kontrollen) grenze=30; [ "$art" = serie ] && n=3 ;; gross) grenze=13 ;;
+    klein-bid) grenze=14; [ "$art" = serie ] && n=3 ;; rest-pivot) grenze=16 ;; rest-bid) grenze=31 ;; rest-liste) grenze=26 ;;
+    vertraege-BC) grenze=10 ;; *) grenze=5 ;; esac
   if [ "$art" = probe ]; then
     grenze=1
     faelle=$(python3 -c 'import json,sys
