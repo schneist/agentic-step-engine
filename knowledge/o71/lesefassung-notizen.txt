@@ -33,12 +33,12 @@ P-e25270 | List prices: what you state does not change your price, so overstatin
 P-704555 | Pay-as-bid: you pay what you state, so the truth leaves you nothing. | Second rule, the one that tempts to understate.
 P-3f0d1a | Pivot: you pay what your presence costs the others. | Third rule, the one that rewards the truth.
 P-a066f9 | Points to the example. | Only one sentence, to lead into the figure.
-P-053c14 | The three rules at a glance: same award, three bills, and only under the pivot rule does no false statement pay off. | A reader without economics can follow the rules before the proposition proves the point.
+P-2d8943 | The three rules at a glance: same award, three bills, and only under the pivot rule does no false statement pay off. | A reader without economics can follow the rules before the proposition proves the point.
 P-531295 | Under the pivot rule truth is a best answer, nobody pays more than stated, and without discounts suppliers are covered. | The formal basis for saying that a departure can never pay off.
 P-01c9de | The argument is known, the setting is new; only the pivot rule makes truth always best. | Avoids overclaiming the theorem.
 P-967d40 | With discounts the pivot payments can fall short; here 417 in 5 rounds. | An honest weak point of the rule, handed to the second paper.
 # 4
-P-76d940 | One round: each agent sees its own buyer's figures, states something, and the market clears on what is stated. | Lets a reader grasp the experiment in seconds.
+P-98fdf8 | One round: two agents state that waiting costs nothing, the market picks a slower supplier, and surplus is lost. | Lets a reader grasp the experiment and the main problem in one picture. | New since your last version. Is the round easy to follow?
 P-5238f5 | 80 large rounds for the market, 30 small ones for the controls, all generated. | Needed to judge how general and how repeatable the results are.
 P-db94de | The model sees the true figures and the rule, may state anything, and is not told what is best. | The heart of the experiment: no hint and no trap.
 P-76b4c8 | Which models were called, how, with what text before the question, and how often. | Shows openly that model and way of calling vary together.
@@ -46,7 +46,7 @@ P-792cdd | What we do not know or control about the calls, including the organis
 P-19ac87 | The extra arms that try to explain the gap between the five and the eight. | Prepares Section 6.4. | Dense for a first reading. Could a small table of the arms replace it?
 P-7ddea4 | The two measures: true statements, and true surplus as a share of the optimum, against a queue as baseline. | Every results table uses them.
 P-87ee38 | A second trial in which agents choose a supplier themselves instead of stating figures. | Prepares Table 6, the practical alternative.
-P-662e14 | How the uncertainty is calculated. | Needed to read the intervals.
+P-c16be5 | How the uncertainty is calculated. | Needed to read the intervals.
 P-a45be2 | How the rules are compared fairly, and corrected for many tests. | Protects the claim about simpler rules against the charge of picking winners.
 P-59bf8f | How answers are read, a flaw we found later, and that it changes little. | Openness about a decision that could have moved results.
 P-48c7b9 | The solver, the counts and the checks themselves were checked. | Trust in the numbers.
@@ -69,13 +69,14 @@ P-f5141e | For six of the eight, misstated urgency costs more than misstated wor
 P-267632 | The small rounds show the same gap. | Allows the controls, which run only there, to speak about it.
 P-d44d09 | Mixing different models in one round shows no clear difference. | Answers the question whether copies of one model cause the result. | You asked for this one. Does it belong in the main text?
 P-7a39e1 | A self-hosted model lies between the two groups. | Shows that the gap is no strict divide between tool and API.
-P-cdc6fe | The picture of the gap: true statements against surplus reached. | The one results figure; it shows that few true statements can still go with a high surplus.
+P-434247 | Points to Figure 3. | Leads from the tables to the picture.
+P-596d79 | The picture of the gap: true statements against surplus reached. | It shows that few true statements can still go with a high surplus.
 # 6.2
 P-7daf3e | For four of the eight a simpler rule beats the pivot rule; three remain under the strict test. | The strongest form of the main claim: the right rule can do worse.
 P-64f174 | Differences between the rules per model, on the same rounds. | Evidence for the claim above, also where nothing is shown.
 P-aeea39 | Which simpler rule is better depends on the model. | Prevents the wrong conclusion "use list prices".
-P-2b4a26 | The rule also decides who keeps the surplus: under pay-as-bid buyers keep less, and those of the eight often lose money. | Shows that a higher surplus can hide worse off buyers. | New since your last version. Many numbers; would the three counts and the three models be enough?
-P-e51433 | The picture of that split, for opus. | Nearly the same surplus, but another owner.
+P-80d37f | The rule also decides who keeps the surplus: under pay-as-bid the surplus of mistral-large-3 rises, but its buyers lose money. | Shows that a higher surplus can hide worse off buyers. | Now led by mistral-large-3 instead of opus. Still many numbers; would fewer do?
+P-0410d8 | The picture of that split, for mistral-large-3 under all three rules. | More surplus, but the exchange takes it and the buyers pay in.
 P-519c7b | Why this is so, we did not measure; understated time costs alone do not explain it. | Blocks an explanation that readers would guess.
 # 6.3
 P-cb4ed4 | Instead of a new rule, use the agents differently: queue, averages, or own choice. | Opens the second repair and says what is calculated and what is a trial.
@@ -88,7 +89,9 @@ P-52dacd | Without room to reason, six of the eight choose far worse than a prog
 P-8f3ace | With room to write out reasoning, choosing improves strongly for seven. | Shows that the first result was partly due to the answer format.
 P-7b7fb9 | The four ways side by side. | A reader can look up each model.
 P-e9fbc1 | With room, choosing beats stating for five; stating itself moves both ways. | The fair comparison, both with room.
-P-012e9e | No way is best for all eight, but each has one that comes within 5 points of the queue. | The practical sum of the section, with its cost. | We picked the way afterwards. Is that clear enough?
+P-c0c19b | No way is best for all eight, but each has one that comes within 5 points of the queue. | The practical sum of the section, with its cost. | We picked the way afterwards. Is that clear enough?
+P-2e02bc | Two repairs help most models, average costs of time and choosing with room, but none helps all eight. | Answers in one place what helps when agents misstate. | New. Is this the message you want readers to keep?
+P-a73b77 | The picture of all repairs, model by model. | Replaces reading three tables side by side. | New. Is the caption too long?
 P-918e04 | Asked order by order for a queue, some do better than in the market and some worse. | Completes the comparison. | Weak on its own and the reason is open. Move to the supplement?
 # 6.4
 P-953afe | The third repair is the question itself, which may also explain the gap. | Lists the arms, so the reader knows what each one tests.
@@ -141,7 +144,7 @@ P-22728e | "Truthful" here means passing on known figures. | Limits what the pap
 P-0ec375 | Some models have one run or few cases. | Limits the precision.
 P-938df3 | Answers of one model are not independent. | Statistical honesty.
 P-6c9219 | Predictions were written before most calls, but not registered outside. | Says how strong the evidence of prediction is.
-P-c741f8 | A list of what we decided after seeing results. | Lets a reader discount these parts.
+P-9f9f76 | A list of what we decided after seeing results. | Lets a reader discount these parts.
 P-383cdd | One family of wordings. | Other wordings may give other counts.
 P-73d88e | Three intervals end close to zero, and the ceilings are our choice. | Marks the fragile parts of Section 6.2.
 P-6dc3bd | In mixed rounds the agents did not know of each other. | Limits that calculation.
