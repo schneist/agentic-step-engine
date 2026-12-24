@@ -1,41 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="510" viewBox="0 0 980 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of all orders goes under the pivot rule and under pay-as-bid, opus">
-<rect width="980" height="510" fill="#ffffff"/>
-<text x="20" y="26.0" font-size="20" fill="#191919" font-weight="bold">Pivot rule</text>
-<text x="20" y="50.0" font-size="17" fill="#555555">surplus reached: 100.0 % of the optimum</text>
-<path d="M34 108.00 C127.0 108.00 127.0 76.00 220 76.00 L220 254.02 C127.0 254.02 127.0 286.02 34 286.02 Z" fill="#257de0" fill-opacity="0.45"/>
-<rect x="220" y="76.00" width="12" height="178.02" fill="#257de0"/>
-<text x="240" y="171.0" font-size="17" fill="#191919" font-weight="bold">Buyers keep 53.9</text>
-<path d="M34 286.02 C127.0 286.02 127.0 270.02 220 270.02 L220 274.49 C127.0 274.49 127.0 290.49 34 290.49 Z" fill="#e8722c" fill-opacity="0.45"/>
-<rect x="220" y="270.02" width="12" height="4.47" fill="#e8722c"/>
-<text x="240" y="278.3" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 1.4</text>
-<path d="M34 290.49 C127.0 290.49 127.0 290.49 220 290.49 L220 355.40 C127.0 355.40 127.0 355.40 34 355.40 Z" fill="#8a8a8a" fill-opacity="0.45"/>
-<rect x="220" y="290.49" width="12" height="64.91" fill="#8a8a8a"/>
-<text x="240" y="328.9" font-size="17" fill="#191919">Suppliers get 19.7</text>
-<path d="M34 355.40 C127.0 355.40 127.0 371.40 220 371.40 L220 398.53 C127.0 398.53 127.0 382.53 34 382.53 Z" fill="#b9b9b9" fill-opacity="0.45"/>
-<rect x="220" y="371.40" width="12" height="27.13" fill="#b9b9b9"/>
-<text x="240" y="391.0" font-size="17" fill="#191919">Lost to time 8.2</text>
-<path d="M34 382.53 C127.0 382.53 127.0 414.53 220 414.53 L220 470.00 C127.0 470.00 127.0 438.00 34 438.00 Z" fill="#dedede" fill-opacity="0.45"/>
-<rect x="220" y="414.53" width="12" height="55.47" fill="#dedede"/>
-<text x="240" y="448.3" font-size="17" fill="#191919">Orders not done 16.8</text>
-<rect x="20" y="108" width="14" height="330" fill="#191919"/>
-<text x="20" y="492.0" font-size="17" fill="#555555">True worth of all orders = 100</text>
-<text x="510" y="26.0" font-size="20" fill="#191919" font-weight="bold">Pay-as-bid</text>
-<text x="510" y="50.0" font-size="17" fill="#555555">surplus reached: 99.2 % of the optimum</text>
-<path d="M524 108.00 C617.0 108.00 617.0 76.00 710 76.00 L710 211.96 C617.0 211.96 617.0 243.96 524 243.96 Z" fill="#257de0" fill-opacity="0.45"/>
-<rect x="710" y="76.00" width="12" height="135.96" fill="#257de0"/>
-<text x="730" y="150.0" font-size="17" fill="#191919" font-weight="bold">Buyers keep 41.2</text>
-<path d="M524 243.96 C617.0 243.96 617.0 227.96 710 227.96 L710 273.11 C617.0 273.11 617.0 289.11 524 289.11 Z" fill="#e8722c" fill-opacity="0.45"/>
-<rect x="710" y="227.96" width="12" height="45.15" fill="#e8722c"/>
-<text x="730" y="256.5" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 13.7</text>
-<path d="M524 289.11 C617.0 289.11 617.0 289.11 710 289.11 L710 351.52 C617.0 351.52 617.0 351.52 524 351.52 Z" fill="#8a8a8a" fill-opacity="0.45"/>
-<rect x="710" y="289.11" width="12" height="62.41" fill="#8a8a8a"/>
-<text x="730" y="326.3" font-size="17" fill="#191919">Suppliers get 18.9</text>
-<path d="M524 351.52 C617.0 351.52 617.0 367.52 710 367.52 L710 393.41 C617.0 393.41 617.0 377.41 524 377.41 Z" fill="#b9b9b9" fill-opacity="0.45"/>
-<rect x="710" y="367.52" width="12" height="25.89" fill="#b9b9b9"/>
-<text x="730" y="386.5" font-size="17" fill="#191919">Lost to time 7.8</text>
-<path d="M524 377.41 C617.0 377.41 617.0 409.41 710 409.41 L710 470.00 C617.0 470.00 617.0 438.00 524 438.00 Z" fill="#dedede" fill-opacity="0.45"/>
-<rect x="710" y="409.41" width="12" height="60.59" fill="#dedede"/>
-<text x="730" y="445.7" font-size="17" fill="#191919">Orders not done 18.4</text>
-<rect x="510" y="108" width="14" height="330" fill="#191919"/>
-<text x="510" y="492.0" font-size="17" fill="#555555">True worth of all orders = 100</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="412" viewBox="0 0 980 412" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the true worth of all orders goes under the three payment rules, mistral-large-3">
+<rect width="980" height="412" fill="#ffffff"/>
+<defs><pattern id="s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="8" fill="#ffffff" fill-opacity="0.75"/></pattern></defs>
+<text x="20.0" y="26.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">Where 100 of true worth goes</text>
+<text x="960.0" y="26.0" font-size="17" fill="#555555" text-anchor="end">surplus = buyers + exchange</text>
+<rect x="20" y="46" width="16" height="16" fill="#257de0" stroke="#555555" stroke-width="1"/>
+<text x="43.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Buyers keep</text>
+<rect x="186.2" y="46" width="16" height="16" fill="#e8722c" stroke="#555555" stroke-width="1"/>
+<rect x="186.2" y="46" width="16" height="16" fill="url(#s)"/>
+<text x="209.2" y="60.0" font-size="17" fill="#191919" text-anchor="start">Exchange keeps</text>
+<rect x="383.0" y="46" width="16" height="16" fill="#8a8a8a" stroke="#555555" stroke-width="1"/>
+<text x="406.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Suppliers get</text>
+<rect x="569.6" y="46" width="16" height="16" fill="#c4c4c4" stroke="#555555" stroke-width="1"/>
+<text x="592.6" y="60.0" font-size="17" fill="#191919" text-anchor="start">Lost to time</text>
+<rect x="746.0" y="46" width="16" height="16" fill="#f2f2f2" stroke="#555555" stroke-width="1"/>
+<text x="769.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Orders not done</text>
+<text x="20.0" y="129.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">Pivot rule</text>
+<rect x="312.00" y="100" width="243.34" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="433.7" y="129.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">39.9</text>
+<rect x="555.34" y="100" width="7.37" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="555.34" y="100" width="7.37" height="46" fill="url(#s)"/>
+<text x="559.0" y="94.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">1.2</text>
+<rect x="562.72" y="100" width="117.79" height="46" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="621.6" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">19.3</text>
+<rect x="680.51" y="100" width="134.72" height="46" fill="#c4c4c4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="747.9" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">22.1</text>
+<rect x="815.23" y="100" width="106.77" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
+<text x="868.6" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">17.5</text>
+<text x="320.0" y="169.0" font-size="17" fill="#555555" text-anchor="start">surplus 74.4 % of the optimum; buyers together lose in 20 of 239 rounds</text>
+<text x="20.0" y="233.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">Pay-as-bid</text>
+<rect x="269.23" y="204" width="42.77" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="312.00" y="204" width="329.68" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="312.00" y="204" width="329.68" height="46" fill="url(#s)"/>
+<rect x="452.84" y="215" width="48" height="24" fill="#e8722c"/>
+<text x="476.8" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">54.0</text>
+<rect x="641.68" y="204" width="116.86" height="46" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.1" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">19.2</text>
+<rect x="758.55" y="204" width="99.37" height="46" fill="#c4c4c4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="808.2" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">16.3</text>
+<rect x="857.92" y="204" width="106.85" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
+<text x="911.3" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">17.5</text>
+<text x="320.0" y="273.0" font-size="17" fill="#555555" text-anchor="start">surplus 85.1 % of the optimum; buyers together lose in 153 of 240 rounds</text>
+<text x="263.2" y="233.0" font-size="17" fill="#1b5fb0" text-anchor="end" font-weight="bold">loss 7.0</text>
+<text x="20.0" y="337.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">List prices</text>
+<rect x="312.00" y="308" width="213.35" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="418.7" y="337.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">35.0</text>
+<rect x="525.35" y="308" width="9.86" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="525.35" y="308" width="9.86" height="46" fill="url(#s)"/>
+<text x="530.3" y="302.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">1.6</text>
+<rect x="535.21" y="308" width="138.28" height="46" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="604.3" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">22.7</text>
+<rect x="673.48" y="308" width="148.94" height="46" fill="#c4c4c4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="748.0" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">24.4</text>
+<rect x="822.43" y="308" width="99.57" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
+<text x="872.2" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">16.3</text>
+<text x="320.0" y="377.0" font-size="17" fill="#555555" text-anchor="start">surplus 66.0 % of the optimum; buyers together lose in 21 of 238 rounds</text>
+<line x1="312" y1="88" x2="312" y2="360" stroke="#191919" stroke-width="2"/>
 </svg>
