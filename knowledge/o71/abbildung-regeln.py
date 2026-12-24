@@ -12,10 +12,10 @@ from pathlib import Path
 ZIEL = Path(sys.argv[2]).resolve(); A = Path(sys.argv[1]).resolve(); sys.path[:0] = [str(A / "agents"), str(A)]; os.chdir(A)
 import melden_gross as mg
 
-WERT, PREIS, PLAETZE, KURZ, LANG = {"A": 100, "B": 80, "C": 50}, 10, 2, 60, 90
+WERT, PREIS, PLAETZE, KURZ, LANG = {"A": 100, "B": 80, "C": 50}, 20, 2, 60, 90
 REGELN = [("list-price", "List prices", "pay the supplier’s price", "Overstating can pay off"), ("pay-as-bid", "Pay-as-bid", "pay what you state", "Understating can pay off"),
           ("pivot", "Pivot rule", "pay what your run costs others", "Neither ever pays off")]
-ZEILEN = {"list-price": (10, 10, 0, 10, 10), "pay-as-bid": (100, 80, 0, 60, 90), "pivot": (50, 50, 0, 50, 80)}   # von Hand: A, B, C; A bei Meldung 60; C bei Meldung 90
+ZEILEN = {"list-price": (20, 20, 0, 20, 20), "pay-as-bid": (100, 80, 0, 60, 90), "pivot": (50, 50, 0, 50, 80)}   # von Hand: A, B, C; A bei Meldung 60; C bei Meldung 90
 GEBOT = [{"auction": mg.regeln.AUCTION["id"], "bidder": "gross", "exclusive": [], "rules": [],
           "items": {"bericht": {"attributes": {"millis": 1000, "success-ppm": 900000}, "max": PLAETZE, "price": PREIS}}}]
 RUNDE = {"bids": GEBOT, "orders": [{"auction": GEBOT[0]["auction"], "buyer": b.lower(), "orders": [{"id": "o0", "value": w, "workflow": "nur-bericht"}]} for b, w in WERT.items()]}
@@ -47,7 +47,7 @@ def main():
     print(f"served {sorted(dran)}, surplus {summe}; under pivot none of {faelle} statements (1 to 150 for each buyer, the others truthful) is better than the truth\n")
     print("| rule | A pays | B pays | C pays | buyers keep | exchange keeps | supplier gets | A pays when it states 60 | C pays when it states 90 |\n|---|---|---|---|---|---|---|---|---|")
     for k, name, *_ in REGELN:
-        z = zahlt[k]; ein = sum(z.values()); print(f"| {name} | {z['A']} | {z['B']} | {z['C']} | {180 - ein} | {ein - 20} | 20 | {kurz[2][k]['A']} | {lang[2][k]['C']} |")
+        z = zahlt[k]; ein = sum(z.values()); print(f"| {name} | {z['A']} | {z['B']} | {z['C']} | {180 - ein} | {ein - 2 * PREIS} | {2 * PREIS} | {kurz[2][k]['A']} | {lang[2][k]['C']} |")
     INK, MUTED, BLAU, ORANGE, GRAU, o = "#191919", "#555555", "#257de0", "#e8722c", "#8a8a8a", []
     def text(x, y, s, fill=INK, bold=False, size=17, anker="start", hof=False):
         o.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anker}"{f' stroke="{ORANGE}" stroke-width="7" paint-order="stroke"' if hof else ""}{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')
