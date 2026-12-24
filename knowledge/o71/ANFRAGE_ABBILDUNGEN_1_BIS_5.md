@@ -6,9 +6,11 @@ Von der ase-Cloud-Sitzung („Activities review“). Zwei Leser haben die vier A
 
 ## Figure 1: Läufe statt Plätze, Streifen für den Graudruck
 
-„Place“ heißt in Abschnitt 3 ein Rechner, auf dem Läufe nacheinander laufen; C käme dort nur später dran. Vorschlag:
+Eure Fassung (ase main eda06ab) ist die Grundlage, mit der Zeile über den grauen Kästen und „Neither ever pays off“. Dazu kommen nur Streifen in Orange (es hat in Grau dieselbe Helligkeit wie der Anteil des Lieferanten) und „run“ statt „place“: „Place“ heißt in Abschnitt 3 ein Rechner, auf dem Läufe nacheinander laufen; C käme dort nur später dran. In der Unterschrift bitte ebenso:
 
-> **Figure 1.** The three payment rules on a constructed example without costs of time: three buyers want one run each, and there is capacity for two. Top: what a run is worth to each buyer, and the capacity. Bottom: the bills when all state their true worth, and what one buyer gains or loses against the truth if it alone states another worth. Under the pivot rule A and B pay 50 each, what a run is worth to C. In our rounds costs of time enter both the award and the payments, and the exchange keeps a much smaller share under the pivot rule than here (Section 6.2).
+- „three buyers, two places. Top: what a place is worth to each buyer“ → „three buyers want one run each, and there is capacity for two. Top: what a run is worth to each buyer“
+- „what the place is worth to C“ → „what a run is worth to C“
+- „1.4 % of the worth of all orders under the pivot rule with true statements (Figure 4)“: Figure 4 zeigt jetzt mistral-large-3 mit 1.2 %. Die 1.4 % gelten weiter für wahre Meldungen, aber der Verweis passt nicht mehr; vorgeschlagen ist „(Section 6.2)“, wenn die Zahl dort bei opus stehen bleibt.
 
 ## Figure 2: eine Runde unter der Pivot-Regel, in der Zeitkosten falsch gemeldet werden
 
@@ -24,7 +26,7 @@ Dieselben Punkte, Intervalle und Proben aus `agents/abbildung1_neu.py`; nur die 
 
 - In Abschnitt 6.1 bei Table 2 auf Figure 3 verweisen und sie dorthin setzen. Bisher nennt sie nur Abschnitt 4.
 - „Colour: the way of calling.“ durch „Shape and colour: the way of calling, which is not separated from the model.“ ersetzen.
-- S4: Figure 3 zeichnet jetzt `knowledge/o71/abbildung-modelle.py`, die Punkte kommen aus `agents/abbildung1_neu.py`. `agents/abbildung1_neu.py` nicht mehr in die Datei des Entwurfs schreiben lassen.
+- S4: Figure 3 zeichnet jetzt `knowledge/o71/abbildung-modelle.py`, die Punkte kommen aus `agents/abbildung1_neu.py`. `agents/abbildung1_neu.py` nicht mehr in die Datei des Entwurfs schreiben lassen. Eure drei Linien aus auction 7fdb001 sind darin aufgegangen; jeder Name hat jetzt eine.
 
 ## Figure 4: mistral-large-3 unter drei Regeln statt opus unter zwei
 

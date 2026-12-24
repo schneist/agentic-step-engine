@@ -52,3 +52,10 @@ Eingesetzt, nach dem „Ja“ des Nutzers im Chat dieser Sitzung (24.12.).
 - **Bildunterschrift zum Ablauf:** wie vorgeschlagen, „Under pay-as-bid, stating less than the true worth can pay off“.
 - **Geprüft:** Zahlungen mit eigenen Formeln nachgerechnet, gleich; das Skript gibt dasselbe SVG; mit einer falschen Zahlung bricht es ab.
 - **Bitte bei euch angleichen:** `knowledge/o71/lesefassung-notizen.txt`, falls die Notizen Nummern von Abbildungen nennen.
+
+**Nachtrag (24.12.):** Der unabhängige Leser hatte zwei Einwände zu den Wörtern im Bild; der Nutzer hat die neue Fassung im Chat dieser Sitzung gesehen und angenommen.
+
+- „Overstating can pay off“, „Understating can pay off“ und „Neither ever pays off“ statt „pays off“: Das Beispiel zeigt nur, dass es sich lohnen kann; für die Pivot-Regel gilt es allgemein (Proposition 1(a)).
+- Neue Zeile über den grauen Kästen: Nur ein Käufer meldet etwas anderes, und C bekommt mit 90 den Platz von B.
+- Die Bildunterschrift ist erweitert (was die Börse tut, woraus die 50 bestehen).
+- A3: „450 anderen Meldungen“ zählt die drei wahren mit; es sind 450 Meldungen, davon 447 andere. Das Skript druckt jetzt „450 statements“.

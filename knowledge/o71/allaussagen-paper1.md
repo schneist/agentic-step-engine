@@ -43,7 +43,9 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-41ad1d („With opus the surplus is 100.00 and …“): geldfluss/zeichnen.py, A1. Umfang: opus, 80 große Runden, ein Lauf, Pivot-Regel und pay-as-bid.
 - K-168ebe („Where the true worth of all orders …“): geldfluss/zeichnen.py. Umfang: opus, alle 80 großen Runden, unter beiden Regeln dieselben (vom Skript geprüft).
 - K-98eafa („"Orders not done" is no loss by …“): geldfluss/zeichnen.py: Anteil nicht erledigter Aufträge bei 100.00 % des Optimums. Umfang: opus, Pivot-Regel, 80 große Runden.
-- K-340b76 („Bottom: the bills when all state their …“): abbildung-regeln.py. Umfang: das gebaute Beispiel, drei Käufer, wahre Meldungen.
+- K-31cf18 („under the other two rules the example …“): abbildung-regeln.py; Proposition 1(a). Umfang: das gebaute Beispiel; für die Pivot-Regel gilt der Satz allgemein, für die anderen beiden nur das Beispiel.
+- K-e4eb35 („On the large ones the exchange keeps …“): geldfluss/zeichnen_herkunft.py (true statements: exchange keeps 1.4). Umfang: 80 große Runden, Pivot-Regel, wahre Meldungen.
+- K-b95472 („Bottom: the bills when all state their …“): abbildung-regeln.py. Umfang: das gebaute Beispiel, drei Käufer, wahre Meldungen.
 - K-94bfe0 („Both differences are above zero with the …“): geldfluss/zeichnen_herkunft.py, Tabelle S25. Umfang: die acht, große Runden, Pivot-Regel, Aufträge mit Wartekosten und mit Frist. Zählweise: Intervall über null, 2000 Ziehungen der Runden.
 - K-4a1884 („four of the eight keep the costs …“): zaehlweise.py, Tabelle C.5, zweiter Teil. Zählweise: Intervall ganz unter null; kimi-k2.5 (-2.21) schließt null ein.
 - K-3f93be („By the points this is the same …“): zaehlweise.py, Tabelle C.10. Umfang: acht Modelle, 30 kleine Runden, Pivot-Regel. Zählweise: beide im Satz: nach Punkten sechs, nach Intervall eines.
