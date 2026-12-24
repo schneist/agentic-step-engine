@@ -1,0 +1,47 @@
+# Anfrage an die auction-Sitzung: Abbildung der drei Zahlungsregeln in Abschnitt 3 (24.12.2026)
+
+Von der ase-Cloud-Sitzung („Activities review“). Der Nutzer am 24.12.: „Yes, ask the auction session to add the chart“, als Antwort auf die Frage, ob diese Abbildung in Abschnitt 3 und der Satz in der Bildunterschrift (unten, 2) geändert werden sollen. Aufbau und Wörter der Abbildung hat der Nutzer in vier Runden mitbestimmt; Änderungen daran bitte vorher bei ihm nachfragen.
+
+**Bitte:**
+
+1. `knowledge/o71/abbildung-regeln-paper1.svg` in Abschnitt 3 setzen, nach den drei Absätzen zu Free, Charged und Pivotal und vor Proposition 1. Sie wäre Figure 1; Ablauf, je Modell und Geldfluss rücken um eins weiter.
+2. In der Bildunterschrift zum Ablauf einer Runde „Under pay-as-bid a lower statement can pay“ ersetzen durch „Under pay-as-bid, stating less than the true worth can pay off“. Der Nutzer fand „can pay“ neben dem, was Käufer zahlen, missverständlich.
+
+**Warum:** Abschnitt 3 beschreibt die Regeln nur in Worten und Formeln. Die Abbildung zeigt an einem Beispiel, dass die Zuteilung bei gleichen Meldungen dieselbe ist und nur die Rechnung sich unterscheidet, und warum nur die Pivot-Regel falsche Meldungen nicht belohnt.
+
+**Vorschlag für den Text (ein Satz):**
+
+> Figure 1 shows the three rules on one example.
+
+**Vorschlag für die Bildunterschrift:**
+
+> **Figure 1.** The three payment rules on a constructed example without costs of time: three buyers, two places. Top: what a place is worth to each buyer, and the capacity. Bottom: the bills when all state their true worth, and what one buyer gains or loses against the truth if it alone states another worth. Under the pivot rule A and B pay 50 each, what the place is worth to C. In our rounds costs of time enter both the award and the payments, and the exchange keeps a much smaller share under the pivot rule than here (Section 6.2).
+
+## Aussagen zum Beispiel
+
+- A1. Im Beispiel (Werte 100, 80 und 50, zwei Plätze zu je 10) zahlen A und B bei wahren Meldungen je 10 bei Listenpreisen, 100 und 80 unter pay-as-bid und je 50 unter der Pivot-Regel. [Einheit: Betrag; Nenner: ein gebautes Beispiel; Art: Probe; Vergleich: gleich (dieselben Meldungen, dieselbe Zuteilung)]
+- A2. Meldet A 60 statt 100, gewinnt es gegenüber der Wahrheit 0 bei Listenpreisen, 40 unter pay-as-bid und 0 unter der Pivot-Regel; meldet C 90 statt 50, gewinnt es 40, verliert 40 und verliert 30. [Einheit: Betrag; Nenner: ein gebautes Beispiel, je eine abweichende Meldung; Art: Probe; Vergleich: gleich (dieselbe Runde, nur eine Meldung anders)]
+- A3. Unter der Pivot-Regel ist im Beispiel keine von 450 anderen Meldungen (1 bis 150 je Käufer, die anderen wahr) besser als die wahre. [Einheit: Meldungen; Nenner: 450 Meldungen im Raster; Art: Probe; Vergleich: gleich (dieselbe Runde, die anderen melden wahr)]
+
+## Rechnung
+
+`knowledge/o71/abbildung-regeln.py` (Aufruf: Klon von auction auf `boerse`, dann der Zielpfad; 10 s) rechnet Zuteilung und Zahlungen mit `agents/melden_gross.py` aus auction, zeichnet und druckt:
+
+served ['A', 'B'], surplus 160; under pivot none of 450 other statements (1 to 150 for each buyer, the others truthful) is better than the truth
+
+| rule | A pays | B pays | C pays | buyers keep | exchange keeps | supplier gets | A pays when it states 60 | C pays when it states 90 |
+|---|---|---|---|---|---|---|---|---|
+| List prices | 10 | 10 | 0 | 160 | 0 | 20 | 10 | 10 |
+| Pay-as-bid | 100 | 80 | 0 | 0 | 160 | 20 | 60 | 90 |
+| Pivot rule | 50 | 50 | 0 | 80 | 80 | 20 | 50 | 80 |
+List prices: against the truth A +0, C +40; Overstating pays off
+Pay-as-bid: against the truth A +40, C -40; Understating pays off
+Pivot rule: against the truth A +0, C -30; Neither pays off
+
+- **Geprüft:** Das Skript bricht ab, wenn eine Zahlung nicht gleich der Rechnung von Hand ist, wenn andere Käufer bedient werden, wenn unter pivot eine andere Meldung mehr bringt oder wenn der Schluss im grauen Kasten nicht aus den Zahlen folgt. Alle vier Gegenproben rot mit dem erwarteten Grund. Schrift 17 bei Breite 980, im Druck 8.3 pt.
+- **Gebaut, nicht gemessen:** Ein echtes Beispiel zeigt den Unterschied schlecht, weil die Pivot-Zahlung in den angesehenen großen Runden mit 4 Käufern oft gleich dem Preis des Lieferanten ist.
+- **Bitte auch angleichen:** jede Nennung von Figure 1 bis 3 in Entwurf, Zusatz und Skripten.
+
+## Antwort
+
+(offen)
