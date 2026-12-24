@@ -265,7 +265,9 @@ discounts is the subject of a companion study.
 
 **Figure 2.** One small round under the pivot rule, with the answers of qwen3-235b (run 1; the other two runs reach the same surplus). Each
 buyer has one order. "Waiting 6 per 1 s": every started second until the order is done costs 6. Of the true figures, each agent sees
-only its own buyer's. Red: figures that differ from the true ones; here two costs of waiting are stated as 0. Dashed: what we compare afterwards.
+only its own buyer's. Red: statements that differ from the true figures; here the worths are true and two costs of waiting are stated
+as 0. Buyer 2's changes the award: its order is done 59 s later, which costs 354, at a supplier that is 143 cheaper, so 211 of the surplus is lost.
+Buyer 3 gets the same schedule as at the optimum. The payments are not shown. Dashed: what we compare afterwards.
 We picked this round because it shows how a cost of waiting stated as 0 changes the award; it is not a typical one. In the trial of
 Section 6.3 where agents choose in a queue, the steps differ.
 
@@ -424,7 +426,7 @@ with every answer valid). Qwen4-35B-A3B: one run on rented machines (EC2); its s
 | gemma3-27b | 3 | 670 of 1785 | 1113 of 1784 | 1201 of 1785 | 40.77 | 48.47 | 80.03 |
 | Qwen4-35B-A3B | 1 | 491 of 588 | 440 of 590 | 438 of 588 | 92.92 | 90.82 | 94.90 |
 
-Figure 3 draws the shares under the pivot rule in Table 2, and those on the small rounds (Table 8).
+Figure 3 draws the shares of own orders under the pivot rule against the surplus, for the large rounds (Table 2) and the small ones (shares in Table 8).
 
 ![Figure 3](abbildung-1-paper1.svg)
 
@@ -561,7 +563,7 @@ most 42 of 80 for the other five (nova-pro 4 of 69; supplementary material S11).
 ![Figure 4](abbildung-geldfluss-paper1.svg)
 
 **Figure 4.** Where the true worth of all orders goes, in %: mistral-large-3 on the 80 large rounds under the three rules, all buyers of a round
-at once, over all round-runs of three runs with every answer valid ("rounds" in the drawing are round-runs). We chose the model after the results, as
+at once, over all round-runs of three runs with every answer valid. We chose the model after the results, as
 the only one of the eight for which the gain under pay-as-bid stays with all 16 comparisons tested at once (Table 4). Left of the line: what
 the buyers together lose. "Exchange keeps": what the buyers pay less what the suppliers get. "Orders not done" is no loss by itself: at the optimum
 16.81 % of the worth is not done either.
@@ -655,23 +657,24 @@ below it for gemma3-27b (by 32.64), and for qwen3-235b and nova-pro the interval
 
 With room, choosing ends at most 1.48 points below the queue whose buyers choose by their true figures for 5 of the eight and 3.91 below it for mistral-large-3 (three runs; 4.32 in runs 1 and 2, Table 6); nova-pro stays 10.85 points below it and gemma3-27b 51.55.
 Stating with room ends within 5 points of it for 2 (kimi-k2.5, qwen3-235b), stating without room for 3 (gemma3-27b, nova-pro, qwen3-235b; supplementary material S6). So no way of using the agents is best for all eight, but for each of the eight at least one of the four
-ended within 5 points of that queue: choosing with room for 6, stating without room for nova-pro and gemma3-27b. We picked the way after seeing the results; whether a coordinator would find it from a few test orders is not measured.
+ended within 5 points of that queue: choosing with room for 6, stating without room for nova-pro and gemma3-27b. We picked the way, and the limit of 5 points, after seeing the results; whether a coordinator would find it from a few test orders is not measured.
 Against the pivot market with the figures the same models stated there, choosing with room ends above for 6 of the eight, by 9.41 to 27.58 points, below for nova-pro (by 13.04), and for gemma3-27b the interval
 holds zero; we decided on this comparison after the results, and it is not like with like: the questions of the market gave no room to reason on these rounds, and concern all orders of a buyer at once.
 Room costs more: over the eight, 1000 calls cost 0.38 instead of 0.16 USD for choosing and 0.86 instead of 0.22 USD for stating, because the models write more.
 
-*What each repair reaches.* Figure 5 puts the repairs of Sections 6.2 and 6.3 side by side; we decided on it, and on the limit of 5 points, after the results.
-By the points, average amounts for the costs of time reach the highest of the four shares in the market for 6 of the eight, for gpt-oss-120b
-only 69.09 %, and choosing with room the highest of the four in the queue for 6. None of these eight ways ends within 5 points of the queue with
-true figures for all eight models.
+*What each repair reaches.* Figure 5 puts the repairs of Sections 6.2 and 6.3 side by side; we decided on it after the results.
+By the points, average amounts for the costs of time reach the highest of the four shares in the market for 6 of the eight (not nova-pro, where the pivot rule does,
+nor qwen3-235b, where list prices do), but for gpt-oss-120b that is only 69.09 %, and no gain over the pivot rule is shown. They end within 5 points of
+the queue with true figures for 5. In the queue, choosing with room is the highest for the same 6 that it brings within 5 points. None of these eight ways does so
+for all eight models.
 
 ![Figure 5](abbildung-reparaturen-paper1.svg)
 
-**Figure 5.** What the repairs of Sections 6.2 and 6.3 reach, per model, in % of the optimum, on the large rounds. (a) The agents state
-figures to a market: the three payment rules, and the pivot market with the stated worths and average costs of time (Table 5); three runs.
-nova-pro under list prices rests on 135 of 240 round-runs. (b) The agents act in a queue at list prices (Table 6); two runs. The questions of (a) and (b)
+**Figure 5.** What the pivot rule and the repairs of Sections 6.2 and 6.3 reach, per model, in % of the optimum, on the large rounds. (a) The agents state
+figures to a market: the three payment rules (Table 2), and the pivot market with the stated worths and average costs of time (16 for waiting, 200 for being late, which a coordinator would have to know; Table 5); three runs.
+nova-pro under list prices rests on 135 of 240 round-runs. (b) The agents act in a queue at list prices (Table 6); two runs. Choose: the agent picks a supplier or none; state: a program picks by the figures the agent states; with room: the agent may write out its reasoning first. The questions of (a) and (b)
 differ too, so the two halves do not compare market and queue. Lines: 95 % intervals from 2000 draws of the rounds with replacement (other draws than in Appendix C); they hold for each point, not for
-the difference of two points, which Tables 4 to 6 give. Dashed: the queue whose buyers choose by their true figures, 96.24 % in (a) and 95.96 % in (b).
+the difference of two points; Tables 4 to 6 give some of these. Dashed: the queue whose buyers choose by their true figures, 96.24 % in (a) and 95.96 % in (b).
 
 *Stating outside the market.* Asked for figures one order at a time for the queue, without room to reason, 4 of the eight end above their own pivot market and 3 below it; for gpt-oss-120b the interval holds zero (supplementary material S6). Order, day, rule, offers and the number of orders in a
 question all differ, so why is open.
@@ -996,7 +999,7 @@ reached on the same rounds, and the behaviour of truthful models when the rule i
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the urgency of the orders (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, Figure 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways (Table 6), and the count of opus's answers without reasoning (Section 6.4). Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the urgency of the orders (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, and the count of opus's answers without reasoning (Section 6.4). Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell; no arm
   removes that sentence, and the one-sentence reasons of the answers are not analysed. A short system text with nothing on

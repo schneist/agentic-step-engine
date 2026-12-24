@@ -616,3 +616,15 @@ Abweichungen vom vorgeschlagenen Wortlaut: Figure 1 verweist für die 1.4 % auf 
 - K-c796a8: gestrichen, Figure 2 zeigt jetzt eine Runde von qwen3-235b; die 222 von 222 von opus stehen in Tabelle 8.
 - K-168ebe: gestrichen, Figure 4 zeigt jetzt mistral-large-3; die Zahlen von opus stehen im Absatz davor und in Tabelle S24.
 - K-0fed82 (Zusatz S11): `geldfluss/zeichnen.py` bricht sonst ab. Umfang: mistral-large-3, 239, 240 und 238 Runden-Läufe.
+
+### Siebtes Lesen (24. Dezember, Arbeitsstand 521fdcb) und was daraus wurde
+
+Derselbe Leser; gelesen: Unterschriften und Bilder 1 bis 5, der Absatz in 6.2, 6.3 bis „Stating outside the market“, der Eintrag in 8, die geänderten Stellen in S4, S10 und S11, `reparaturen/`, `abbildung-ablauf-pruefen.py`. Nicht gelesen: `reparaturen/rechnen.py`, die übrigen Intervalle in Figure 3 und 5, das PDF und der übrige Entwurf. Alle nachgerechneten Zahlen gleich, kein falscher Verweis.
+
+1. Figure 2, Unterschrift: Rot heißt „Meldung weicht ab“; neu ist, woraus die 211 verlorenen Punkte des Überschusses bestehen und dass Käufer 3 denselben Plan hat. `abbildung-ablauf-pruefen.py` rechnet diesen Satz und bricht ab, wenn er nicht so im Entwurf steht (Gegenprobe rot mit diesem Grund).
+2. 6.3, Absatz zu Figure 5: nennt die Modelle außerhalb der 6, damit sie nicht mit den anderen 6 davor verwechselt werden.
+3. Grenze von 5 Punkten: in 6.3, 8 und S10 als nach den Ergebnissen gewählt gekennzeichnet, ebenso die Runde von Figure 2.
+4. Figure 5, Unterschrift: erklärt die Arten, nennt die mittleren Beträge und Tabelle 2 und sagt, dass die Tabellen nur einige Unterschiede geben.
+5. Figure 3: Hilfslinien schräg, sodass keine das senkrechte Intervall verdeckt; Figure 4: „round-runs“ im Bild.
+
+Ein achtes Lesen der geänderten Sätze gab es nicht.

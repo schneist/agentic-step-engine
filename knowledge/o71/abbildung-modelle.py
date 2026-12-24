@@ -59,6 +59,8 @@ def main():
         p = q["panel"]; x, y = sx(p, ORT[p][q["name"]][0]), sy(ORT[p][q["name"]][1]); b = len(q["name"]) * 9.9
         px, py = sx(p, q["x"]), sy(q["y"]); marken.append((p, px, py))
         ax = min(max(px, x - b / 2 + 6), x + b / 2 - 6); ay = y + (9 if py > y else -9)     # Linie endet am Rand der Beschriftung
+        if abs(ax - px) < 20:                              # schräg, damit die Linie das senkrechte Intervall nicht verdeckt
+            ax = min(max(px + (28 if x >= px else -28), x - b / 2 + 6), x + b / 2 - 6)
         if abs(py - y) < 12: ax, ay = (x + b / 2 + 3 if px > x else x - b / 2 - 3), y
         linie(ax, ay, px, py, INK, 1); leiter.append((p, q["name"], ax, ay, px, py))
         kaesten.append((p, q["name"], x - b / 2, y - 9, x + b / 2, y + 9))

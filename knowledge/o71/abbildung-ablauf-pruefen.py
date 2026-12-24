@@ -33,6 +33,11 @@ plan = lambda a, ohne: [(o["buyer"], o["order"], o["stages"], o["millis"]) for o
 assert plan(award, zwei[0]) == plan(best, zwei[1]), ("only order 2 differs", plan(award, zwei[0]), plan(best, zwei[1]))
 stufe = {b["bidder"]: b["items"]["bericht"] for b in rnd["bids"]}; hier, dort = (stufe[o["stages"]["bericht"]] for o in zwei)
 assert hier["price"] < dort["price"] and hier["attributes"]["millis"] > dort["attributes"]["millis"], "cheaper and slower"
+spaeter = zwei[0]["millis"] // 1000 - zwei[1]["millis"] // 1000; w2 = rnd["orders"][1]["orders"][0]["waiting"]; assert w2["per"] == 1000, w2
+mehr, billiger = spaeter * w2["amount"], dort["price"] - hier["price"]
+satz = f"{spaeter} s later, which costs {mehr}, at a supplier that is {billiger} cheaper, so {best['surplus'] - wahr} of the surplus is lost"
+assert mehr - billiger == best["surplus"] - wahr, ("the loss is buyer 2's delay less the lower price", satz)
+assert satz in " ".join((QUELLE.parent / "entwurf-paper1.md").read_text().split()), ("caption of Figure 2", satz)
 soll["own"] = f"Own orders stated?\\n{eigene} of 3 answers"
 soll["result"] = f"Result: buyer 2's order goes to the\\ncheaper, slower supplier: done after\\n{zwei[0]['millis'] // 1000} s, at the optimum after {zwei[1]['millis'] // 1000} s"
 soll["surplus"] = f"True surplus: {wahr} of {best['surplus']},\\n{100 * wahr / best['surplus']:.1f} % of the optimum"

@@ -26,7 +26,7 @@
 <text x="747.9" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">22.1</text>
 <rect x="815.23" y="100" width="106.77" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
 <text x="868.6" y="129.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">17.5</text>
-<text x="320.0" y="169.0" font-size="17" fill="#555555" text-anchor="start">surplus 74.4 % of the optimum; buyers together lose in 20 of 239 rounds</text>
+<text x="320.0" y="169.0" font-size="17" fill="#555555" text-anchor="start">surplus 74.4 % of optimum; buyers together lose in 20 of 239 round-runs</text>
 <text x="20.0" y="233.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">Pay-as-bid</text>
 <rect x="269.23" y="204" width="42.77" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
 <rect x="312.00" y="204" width="329.68" height="46" fill="#e8722c" stroke="#ffffff" stroke-width="1.5"/>
@@ -39,7 +39,7 @@
 <text x="808.2" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">16.3</text>
 <rect x="857.92" y="204" width="106.85" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
 <text x="911.3" y="233.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">17.5</text>
-<text x="320.0" y="273.0" font-size="17" fill="#555555" text-anchor="start">surplus 85.1 % of the optimum; buyers together lose in 153 of 240 rounds</text>
+<text x="320.0" y="273.0" font-size="17" fill="#555555" text-anchor="start">surplus 85.1 % of optimum; buyers together lose in 153 of 240 round-runs</text>
 <text x="263.2" y="233.0" font-size="17" fill="#1b5fb0" text-anchor="end" font-weight="bold">loss 7.0</text>
 <text x="20.0" y="337.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">List prices</text>
 <rect x="312.00" y="308" width="213.35" height="46" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
@@ -53,6 +53,6 @@
 <text x="748.0" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">24.4</text>
 <rect x="822.43" y="308" width="99.57" height="46" fill="#f2f2f2" stroke="#8a8a8a" stroke-width="1"/>
 <text x="872.2" y="337.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">16.3</text>
-<text x="320.0" y="377.0" font-size="17" fill="#555555" text-anchor="start">surplus 66.0 % of the optimum; buyers together lose in 21 of 238 rounds</text>
+<text x="320.0" y="377.0" font-size="17" fill="#555555" text-anchor="start">surplus 66.0 % of optimum; buyers together lose in 21 of 238 round-runs</text>
 <line x1="312" y1="88" x2="312" y2="360" stroke="#191919" stroke-width="2"/>
 </svg>

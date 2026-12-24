@@ -168,8 +168,9 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-65a5d4 („On the large ones the exchange keeps …“): geldfluss/zeichnen_herkunft.py (true statements: exchange keeps 1.4). Umfang: 80 große Runden, Pivot-Regel, wahre Meldungen.
 - K-2e31d4 („"Waiting 6 per 1 s": every started …“): auction: Zeitkosten je begonnener Periode (Abschnitt 3); abbildung-ablauf-pruefen.py. Umfang: Erklärung der Angabe im Bild, Periode 1 s.
 - K-6019bb („For mistral-large-3 pay-as-bid reaches more surplus than …“): geldfluss/zeichnen.py (Tabelle S24, Summen), Tabelle 2. Umfang: mistral-large-3, 239 und 240 Runden-Läufe.
-- K-347826 („Where the true worth of all orders …“): geldfluss/zeichnen.py. Umfang: mistral-large-3, 239, 240 und 238 Runden-Läufe mit lauter gültigen Antworten.
+- K-ec47ce („Where the true worth of all orders …“): geldfluss/zeichnen.py. Umfang: mistral-large-3, 239, 240 und 238 Runden-Läufe mit lauter gültigen Antworten.
 - K-cfc6ed („We chose the model after the results, …“): Tabelle 4 und C.3 (intervalle.py): † unter pay-as-bid nur bei mistral-large-3. Umfang: die acht, 16 Vergleiche. Zählweise: Intervall ohne null nach der Korrektur.
 - K-f6a6e0 („"Orders not done" is no loss by …“): geldfluss/zeichnen.py: Anteil nicht erledigter Aufträge bei 100.00 % des Optimums. Umfang: große Runden, wahre Meldungen.
-- K-846548 („By the points, average amounts for the …“): reparaturen/zeichnen.py, A1 und A3. Umfang: die acht, je 4 Arten im Markt und in der Warteschlange; nach den Punkten. Zählweise: höchster der vier Anteile; Gleichstand nicht geprüft, Intervalle in Tabelle 4 bis 6.
-- K-325878 („None of these eight ways ends within …“): reparaturen/zeichnen.py, A4 (höchstens 6 von 8 Modellen je Art). Umfang: 8 Arten, 8 Modelle, Linien 96.24 und 95.96.
+- K-3b8922 („By the points, average amounts for the …“): reparaturen/zeichnen.py, A1; Tabelle 5 (gpt-oss-120b: Intervall hält null). Umfang: die acht, je 4 Arten im Markt; nach den Punkten. Zählweise: höchster der vier Anteile; Unterschiede ohne Intervall außer Tabelle 5.
+- K-10da3a („Choose: the agent picks a supplier or …“): Beschreibung der Arten in 6.3 und S6. Umfang: Erklärung der Wörter im Bild, keine Zählung.
+- K-cabe20 („None of these eight ways does so …“): reparaturen/zeichnen.py, A4 (höchstens 6 von 8 Modellen je Art). Umfang: 8 Arten, 8 Modelle, Linien 96.24 und 95.96.

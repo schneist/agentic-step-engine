@@ -107,7 +107,7 @@ def main():
             elif t[k] >= 0: text(px + b / 2, y - 6, f"{t[k]:.1f}", 17, INK, True, "middle")
             if t[k] >= 0: x += b
         n = len(je[modell, r]); weniger = sum(z["buyers"] < 0 for z in je[modell, r])
-        text(NULL + 8, y + H + 23, f"surplus {u:.1f} % of the optimum; buyers together lose in {weniger} of {n} rounds", 17, MUTED)
+        text(NULL + 8, y + H + 23, f"surplus {u:.1f} % of optimum; buyers together lose in {weniger} of {n} round-runs", 17, MUTED)
         if minus:
             text(NULL - minus * S - 6, y + H / 2 + 6, f"loss {minus:.1f}", 17, "#1b5fb0", True, "end")
     o.append(f'<line x1="{NULL}" y1="88" x2="{NULL}" y2="{100 + 104 * 2 + H + 6}" stroke="{INK}" stroke-width="2"/>')

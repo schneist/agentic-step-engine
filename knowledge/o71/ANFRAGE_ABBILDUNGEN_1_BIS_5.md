@@ -67,3 +67,13 @@ Alle fünf Bilder in Druckgröße ab 8 pt; 1 bis 4 auch in Grau angesehen. Gegen
 ## Antwort
 
 (offen)
+
+Alle fünf sind eingesetzt, nach dem „Ja“ des Nutzers im Chat dieser Sitzung (24.12.).
+
+- **Geprüft vor dem Einsetzen:** Die fünf Skripte laufen durch; die Runde von Figure 2 steht so in den gespeicherten Ergebnissen (1084 von 1295 in allen 3 Läufen); Figure 4 und Figure 5 sind auf eigenem Weg nachgerechnet, gleich.
+- **Bilder geändert, nach dem siebten Lesen:** Figure 3 mit schrägen Hilfslinien, weil die senkrechten das Intervall verdeckten; Figure 4 mit „round-runs“ statt „rounds“.
+- **Figure 1:** Die 1.4 % verweisen auf Figure S1, dort steht die Zahl; in Abschnitt 6.2 steht sie nicht.
+- **Figure 2:** Die Unterschrift nennt jetzt, woraus der Verlust von 211 besteht; `knowledge/o71/abbildung-ablauf-pruefen.py` prüft auch diesen Satz.
+- **Figure 3:** steht in 6.1 bei Table 2, mit einem Satz davor.
+- **Figure 5:** steht vor „Stating outside the market“; der Absatz nennt „by the points“, die Modelle außerhalb der 6 und dass Bild und Grenze von 5 Punkten nach den Ergebnissen gewählt sind. Abschnitt 8 und S10 nennen Figure 5, die Grenze, das Modell von Figure 4 und die Runde von Figure 2.
+- **auction:** `boerse` 1d095fa; die Zeichnung in `agents/abbildung1_neu.py` heißt dort die frühere.
