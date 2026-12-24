@@ -141,6 +141,7 @@ fee, share and Threshold (trials 53 to 55, 60).
 
 **Paper 2, dazu (Nutzer 22.12.):** ein Nachlass für den Folgeschritt beim selben Anbieter, der mit dem Cache verfällt;
 in Paper 1 bleibt der Cache Motiv ([Zuarbeit](abschnitt2-paper1.md), „Verbundvorteil und Cache“).
+Geändert vom Nutzer am 24.12.: Der verfallende Nachlass ist auch in Paper 2 nur Erklärung, kein Ergebnis ([Gliederung Paper 2](gliederung-paper2.md)).
 
 ## Versuchsplan für 6.2 (Fassung 3a; vor dem Text; was die Lesart 4 trennt)
 

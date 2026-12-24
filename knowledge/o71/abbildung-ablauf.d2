@@ -1,0 +1,55 @@
+# One round of the experiments of Paper 1. Build and check: abbildung-ablauf.sh
+# Example: round kein-rabatt-0, pay-as-bid, opus, run 1 (trial 35); abbildung-ablauf.sh compares the worths with the raw data.
+vars: {
+  true1: "1144, 1219"
+  true2: "1348"
+  true3: "480"
+  stated1: "881, 340"
+  stated2: "160"
+  stated3: "360"
+}
+direction: right
+
+classes: {
+  group: {style: {fill: "#ffffff"; stroke: "#8a8a8a"; stroke-dash: 3; font-size: 20; font-color: "#191919"; border-radius: 6}}
+  cell: {width: 170; height: 50; style: {fill: "#ffffff"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
+  private: {style.fill: "#fdf1e3"}
+  public: {style: {fill: "#e6eef6"; stroke: "#8a8a8a"; font-size: 18; font-color: "#191919"; bold: false; border-radius: 6}}
+  measure: {style: {fill: "#ffffff"; stroke: "#1f5f99"; stroke-width: 2; font-size: 18; font-color: "#1f5f99"; bold: false; border-radius: 6}}
+  flow: {style: {stroke: "#191919"; stroke-width: 2}}
+  compare: {style: {stroke: "#1f5f99"; stroke-width: 2}}
+}
+
+known: "Known to all:\nsuppliers' offers,\npayment rule" {class: public}
+true: "True worths" {
+  class: group
+  b1: ${true1} {class: [cell; private]}
+  b2: ${true2} {class: [cell; private]}
+  b3: ${true3} {class: [cell; private]}
+}
+agents: "Agents" {
+  class: group
+  b1: "model for buyer 1" {class: cell}
+  b2: "model for buyer 2" {class: cell}
+  b3: "model for buyer 3" {class: cell}
+}
+stated: "Stated worths" {
+  class: group
+  b1: ${stated1} {class: cell}
+  b2: ${stated2} {class: cell}
+  b3: ${stated3} {class: cell}
+}
+market: "Market:\npicks the orders with the\ngreatest stated surplus" {class: public}
+m1: "Measure 1\nstated = true?" {class: measure}
+m2: "Measure 2\ntrue surplus, % of best" {class: measure}
+
+known -> agents {class: flow}
+known -> market {class: flow}
+true.b1 -> agents.b1 -> stated.b1 {class: flow}
+true.b2 -> agents.b2 -> stated.b2 {class: flow}
+true.b3 -> agents.b3 -> stated.b3 {class: flow}
+stated -> market {class: flow}
+stated -> m1 {class: compare}
+true -> m1 {class: compare}
+true -> m2 {class: compare}
+market -> m2 {class: compare}
