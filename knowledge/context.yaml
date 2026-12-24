@@ -962,6 +962,10 @@ lessons:
   - { id: "L#122", type: lesson, status: recorded, source: "findings.md#L#122", verified: 2026-12-23, title: "kuerzungsprobe.py nimmt keine Sammelantwort für Sätze mit Einschränkung" }
   - { id: "L#123", type: lesson, status: recorded, source: "findings.md#L#123", verified: 2026-12-23, title: "Antwort zu einem Satz mit no oder all nennt den Umfang der Zählung" }
   - { id: "L#124", type: lesson, status: recorded, source: "findings.md#L#124", verified: 2026-12-23, title: "kuerzungsprobe.py --neu listet Zählungen über Modelle" }
+  - { id: "L#127", type: lesson, status: recorded, source: "findings.md#L#127", verified: 2026-12-24, title: "Was ein Agentenschritt nennen muss, prüft seine Abnahme" }
+  - { id: "L#128", type: lesson, status: recorded, source: "findings.md#L#128", verified: 2026-12-24, title: "Leitstand über ArtifactData oder db_*-Werkzeuge; zweite ase-Sitzung mit eigenem Strang" }
+  - { id: "L#129", type: lesson, status: recorded, source: "findings.md#L#129", verified: 2026-12-24, title: "dauer-hochrechnen.py verlangt gleich viele Läufe zugleich in Probe und Serie" }
+  - { id: "L#130", type: lesson, status: recorded, source: "findings.md#L#130", verified: 2026-12-24, title: "limit-fenster.py verlangt die Serien anderer Sitzungen des Kontos" }
 evals:
   - id: eval.1
     type: eval
