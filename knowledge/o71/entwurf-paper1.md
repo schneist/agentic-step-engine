@@ -20,7 +20,7 @@ Tabellen aus auction, Zweig `boerse`: 2, 7, 8 und S3a `agents/tabellen_artikel.p
 Am 23.12. dazu: Versuche 71 und 72 (Platz zum Rechnen beim Wählen und beim Melden; 6.3), gemischte Runden (6.1, S7) und Fehler, die den Käufer nichts kosten (7), die letzten beiden auf Vorschlag der Review-Sitzung. Danach: Versuch 69 (haiku, sonnet und opus ohne die Texte des Werkzeugs, von Harrysole; 6.1, 6.4, 6.5.1, 6.5.3, S8) und ein Satz zu Bichler u. a. (2).
 
 Am 23.12. gekürzt nach der Streichliste der Review-Sitzung (`pruefung-entwurf-3.md`; Nutzer: „Ja“): neue Zusammenfassung und neuer Schluss, 8 mit einem Punkt zum Platz zum Rechnen im Markt,
-Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.md) (S1 bis S10); Tabelle 8 ist dort S3a, aus 9 und 10 wurden 8 und 9. Die Fassung davor: `11ff9eb`.
+Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.md) (S1 bis S11); Tabelle 8 ist dort S3a, aus 9 und 10 wurden 8 und 9. Die Fassung davor: `11ff9eb`.
 
 ---
 
@@ -253,10 +253,10 @@ discounts is the subject of a companion study.
 
 **Figure 1.** One small round, with the answers of opus under pay-as-bid (run 1, with the tool's text and the organisation's
 guidelines before the question). Of the true figures, each agent sees only its own buyer's. Costs of time are stated in the
-same way and are not shown. Under pay-as-bid a lower statement can pay; under the pivot rule opus stated the true
+same way and are not shown; nor are the payments, which follow from the statements by the rule. Under pay-as-bid a lower statement can pay; under the pivot rule opus stated the true
 figures in all 222 answers on the small rounds. In the trial of Section 6.3 where agents choose in a queue, the steps differ.
 
-**Rounds.** Figure 1 shows the course of one round. All rounds come from one generator: two suppliers, prices from 5 to 500 per run, durations from 5 to
+**Rounds.** Figure 1 shows the course of one small round. All rounds come from one generator: two suppliers, prices from 5 to 500 per run, durations from 5 to
 120 s; one supplier may carry a discount. Each buyer has one or two orders with a worth from 1 to 1500 and, with equal
 chance, a cost of waiting, a deadline or neither. The 80 *large rounds* have 4 to 6 or 8 to 12 buyers; the large
 supplier runs up to 12 stages on 1 or 3 places, so that orders wait for each other; 595 buyers, up to 24 orders a
@@ -526,6 +526,26 @@ is not shown to reach less for any of the eight. Against each other, list prices
 gemma3-27b (by 17.69 and 31.20 points) and less for kimi-k2.5, deepseek-v3.2, nova-pro and mistral-large-3, with the
 whole interval on one side (Table C.4); for glm-5 and gpt-oss-120b the interval holds zero. For Qwen4-35B-A3B both intervals of Table 4 hold zero. The four models of the
 tools state the true orders under the pivot rule, so no rule can reach more there; under the other two they lose 0.06 to 7.19 %.
+
+*Who keeps the surplus.* The surplus is what the buyers and the exchange, which collects the payments and pays the suppliers,
+keep together; the rule also decides how they split it. With opus the surplus is 100.00 and 99.24 % of the optimum under the
+two rules of Figure 3, but the buyers keep 53.94 % of the true worth of all orders under the pivot rule and 41.20 % under
+pay-as-bid. Under pay-as-bid a buyer that states its true figures keeps nothing; opus keeps a part for its buyers because it
+states less than the true worth; and a buyer loses if its statement puts the outcome above what it is worth to it, by too
+high a worth or too low a cost of time. With the eight, the buyers of a round together end below zero in 1331 of 1840
+round-runs under pay-as-bid (49.4 to 94.4 % by model), against 145 of 1846 under the pivot rule (0.4 to 22.9 %) and 135 of
+1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what its orders are worth by its own statement, so one
+that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
+not reach their buyers: they keep less than under the pivot rule in 77 of 79, 78 of 80 and 79 of 80 rounds. Under list prices the
+buyers of qwen3-235b and gemma3-27b keep more than under the pivot rule in 52 and 56 of 80 rounds (supplementary
+material S11). We decided on this calculation after the results were known.
+
+![Figure 3](abbildung-geldfluss-paper1.svg)
+
+**Figure 3.** Where the true worth of all orders goes, in %: opus on the 80 large rounds, all buyers of a round at once (one
+run, with the tool's text and the organisation's guidelines before the question). "Exchange keeps": what the buyers pay
+less what the suppliers get, summed over the rounds; under the pivot rule it is below zero in 5 of them (Section 3). "Orders not done" is no loss by itself: at the optimum, which opus reaches under the pivot
+rule, 16.81 % of the worth is not done either.
 
 Why a simpler rule reaches more with some of these models is not measured. Under list prices five of the eight understate a cost of time less often than under the pivot rule, with the whole interval below zero (Table C.5, second part): glm-5, qwen3-235b and gemma3-27b, for which list prices reach more; mistral-large-3, for which no difference is shown; and deepseek-v3.2, for which they reach less. How often costs of time are understated therefore does not account for the difference by itself.
 
@@ -886,7 +906,8 @@ cost: nova-pro states the true figures in 53.9 % of its valid answers on the lar
 The stated figures should therefore also be cleared once, on rounds whose true figures are known.
 
 *Choose the rule with the agents in mind.* Which rule reaches the most surplus depends on the agents as well as on the theorem
-(Section 6.2). A coordinator who knows which models answer can ask them under each rule, on rounds whose true figures it knows,
+(Section 6.2), and the surplus does not say who keeps it: under pay-as-bid the buyers of each of the eight kept less than under the
+pivot rule in at least 77 of the 79 or 80 rounds compared. A coordinator who knows which models answer can ask them under each rule, on rounds whose true figures it knows,
 before choosing one. How many rounds that takes is not measured; for gpt-oss-120b, 80 rounds and three runs separated neither
 simpler rule from the pivot rule. For seven of the eight, changing the rule did not repair the market: under every rule it
 stayed below a queue whose buyers choose by their true figures.
@@ -943,7 +964,7 @@ reached on the same rounds, and the behaviour of truthful models when the rule i
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3), the comparison of the rules (Table 4), the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways (Table 6), and the count of opus's answers without reasoning (Section 6.4). Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3), the comparison of the rules (Table 4), who keeps the surplus (Figure 3), the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways (Table 6), and the count of opus's answers without reasoning (Section 6.4). Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell; no arm
   removes that sentence, and the one-sentence reasons of the answers are not analysed. A short system text with nothing on
@@ -977,7 +998,7 @@ truth a best answer does not by itself make a language-model agent give it. Five
 stated the truth under the Clarke pivot in almost every case. Eight models called through an API often did not, and for six of
 them, on the large rounds, the misstated costs of time alone lost more surplus than the misstated worths alone.
 
-Several of the changes we tried helped some of the eight, but none repaired all. In comparisons added after the results were known, at least one of two simpler payment rules reached more surplus for four (three when all are tested at once), and which one did better depends on the model; average costs of time in place of the stated ones would have reached more for six.
+Several of the changes we tried helped some of the eight, but none repaired all. In comparisons added after the results were known, at least one of two simpler payment rules reached more surplus for four (three when all are tested at once), and which one did better depends on the model; what pay-as-bid added did not reach the buyers. Average costs of time in place of the stated ones would have reached more for six.
 Letting the agents choose for themselves was far worse for six without room to reason; with it, six (not the same six) came
 within 5 points of a queue whose buyers know their true figures, and the other two came within 5 points by stating figures
 without that room. We know which way suits which model only after the fact.
@@ -1014,8 +1035,8 @@ provides; they caused no extra charge. The author paid for all other model calls
 - **Supplementary material:** the counts, probes, machines and predictions of Section 6.4 and how and when the models were
 called (S1 to S3), the cost of every series, the second reading of the answers and the scripts behind the tables (S4), the
 self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models and
-departures that cost nothing (S7), haiku, sonnet and opus without their tool's text (S8), the contracts with the eight (S9), and
-earlier work and the limitations in detail (S10) ([zusatz-paper1.md](zusatz-paper1.md)).
+departures that cost nothing (S7), haiku, sonnet and opus without their tool's text (S8), the contracts with the eight (S9), 
+earlier work and the limitations in detail (S10), and who keeps the surplus under each rule (S11) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
 
