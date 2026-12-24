@@ -14,6 +14,8 @@
 # gemeldet hatte). Angesehene Commits nennt der nächste Aufruf: ASE_GESEHEN="<commit> …"; sie und alle davor gelten danach als
 # gesehen (.git/entwurf-pdf.gesehen). Ebenso (L#117), wenn ein Satz des Entwurfs mit only, never, no, none, every, all oder
 # always keine Antwort hat: tools/kuerzungsprobe.py --ganz gegen gegenpruefung*.md und allaussagen*.md im selben Ordner.
+# ASE_NOTIZEN=<datei>: Lesefassung, nach jedem Absatz seine Botschaft und sein Grund (knowledge/o71/lesefassung.py); die Proben oben
+# laufen gegen den Entwurf ohne die Notizen.
 # Exit 0 mit dem PDF; 1, wenn ein Schritt scheitert; 2 bei falschem Aufruf.
 set -uo pipefail
 [ $# -ge 3 ] && [ -n "$3" ] || { echo "Aufruf: $0 <entwurf.md> <ziel.pdf> \"<lesestand>\" [anhang.md …]" >&2; exit 2; }
@@ -41,8 +43,10 @@ kurz=${titel%%:*}
 kopf="$kurz: draft of $datum ($zweig $sha)"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 cp -r "$(dirname "$md")"/*.svg "$(dirname "$md")"/*.png "$tmp"/ 2> /dev/null
+quelle=$md
+if [ -n "${ASE_NOTIZEN:-}" ]; then quelle=$tmp/lesefassung.md; python3 "$hier/../knowledge/o71/lesefassung.py" bauen "$md" "$ASE_NOTIZEN" "$quelle" || exit 1; fi
 { echo "# $titel"; echo; echo "*Draft of $datum ($zweig $sha). $lesestand. Open points are marked TODO.*"; echo
-  sed -n '/^## Abstract/,$p' "$md" | sed -E 's/^!\[[^]]*\]\(([^)]+)\)/![](\1)/'; } > "$tmp/paper.md"
+  sed -n '/^## Abstract/,$p' "$quelle" | sed -E 's/^!\[[^]]*\]\(([^)]+)\)/![](\1)/'; } > "$tmp/paper.md"
 for a in "${anhaenge[@]}"; do
   awk '/^## (Appendix|Supplementary)/{f=1} f&&/^---$/{exit} f&&/^>/{gsub(/</,"\\&lt;"); $0=$0"  "} f' "$a" > "$tmp/anhang.md"
   [ -s "$tmp/anhang.md" ] || { echo "entwurf-pdf: kein Abschnitt '## Appendix' oder '## Supplementary' in $a" >&2; exit 1; }

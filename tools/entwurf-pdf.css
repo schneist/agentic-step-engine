@@ -22,3 +22,5 @@ th, td { padding: 2px 4px; }
 h1.title { display: none; }
 img { max-width: 100%; height: auto; display: block; margin: 6pt auto; page-break-inside: avoid; }
 sub { line-height: 0; }
+/* Lesefassung (ASE_NOTIZEN): Botschaft und Grund nach jedem Absatz */
+.notiz { margin: 0.3em 0 1.1em 0; padding: 0.4em 0.7em; background: #eef3f8; border-left: 3px solid #1f5f99; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 0.78em; line-height: 1.4; text-align: left; break-inside: avoid; }
