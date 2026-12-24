@@ -42,3 +42,11 @@ A112 bis A116 nennen für den Vergleich „anderes Konto“, und S1 sagt „anot
 ## Antwort
 
 (offen)
+
+## Nachtrag (24.12.): das Konto ist geklärt
+
+Zu Abschnitt 4: Auf die Frage, ob die Cloud-Sitzung mit den 4914 Aufrufen im selben Konto lief wie diese Sitzung oder im privaten, das auch auf Harrysole benutzt wird, hat der Nutzer hier im Chat geantwortet: „Private“.
+
+- „Anderes Konto“ in A112 bis A116 und „another account of the same provider“ in S1 stimmen damit auch für die 472 Käufer aus der Cloud. Grundlage ist die Angabe des Nutzers, keine Messung.
+- In A1 bis A6 oben kommt beim Vergleich das Konto als weiterer Unterschied dazu; der Schluss (A6) bleibt.
+- Zwischen den 123 Käufern (Harrysole) und den 472 (Cloud) wechselt das Konto nach dieser Angabe nicht, nur Ort, Tag, Fassung des Werkzeugs und die 37 bis 51 Tokens.
