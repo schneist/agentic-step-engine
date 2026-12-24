@@ -4,7 +4,7 @@
     zeichnen_herkunft.py OUT.svg regeln|wahr MODELL|acht
       regeln  MODELL unter pivot gegen pay-as-bid
       wahr    lauter wahre Meldungen gegen die Meldungen von MODELL, beide unter pivot; „acht“ legt die acht Modelle
-              zusammen, jede Runde so oft, wie ein Modell sie mit lauter gültigen Antworten hat, und druckt jedes einzeln
+              zusammen, jede Runde so oft, wie ein Lauf eines Modells sie mit lauter gültigen Antworten hat, und druckt jedes einzeln
 
 Quellen: gruppen.jsonl und runden.jsonl. Wahre Meldungen: die Runden von opus unter pivot; geprüft wird, dass dort jede
 Runde ihr Optimum erreicht. Druckt je Fall und Gruppe die Zahlen. Exit 1, wenn Teile nicht aufgehen oder negativ sind.
@@ -21,10 +21,10 @@ INK, MUTED = "#191919", "#555555"
 ACHT = ["kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b"]
 
 def lies(datei):
-    return {(z["model"], z["rule"], z["round"]): z for z in map(json.loads, (ORT / datei).read_text().splitlines())}
+    return {(z["model"], z["rule"], (z["round"], z["run"])): z for z in map(json.loads, (ORT / datei).read_text().splitlines())}
 
 def fall(runden, gruppen, wer):
-    """wer: Liste von (Modell, Regel, Runde)."""
+    """wer: Liste von (Modell, Regel, (Runde, Lauf))."""
     modell, regel = "+".join(dict.fromkeys(w[0] for w in wer)), wer[0][1]
     r = [runden[w] for w in wer]; alle = sum(z["all"] for z in r); p = lambda x: 100 * x / alle
     g = {}
@@ -50,11 +50,14 @@ def main():
             sys.exit("herkunft: opus under the pivot rule is not at the optimum in every round")
         faelle = [("opus", "pivot", "True statements"), (m, "pivot", "Statements of the eight models" if m == "acht" else f"Statements of {m}")]
     modelle = ACHT if m == "acht" else [m]
-    paare = [(a, i) for a in modelle for i in sorted(ids(faelle[0][0] if sys.argv[2] == "wahr" else a, faelle[0][1]) & ids(a, faelle[1][1]))]
-    wer = lambda mm, r, nur=None: [(a if mm in ("acht", a) else mm, r, i) for a, i in paare if a in (nur or modelle)]
+    if sys.argv[2] == "wahr":
+        paare = [(a, i) for a in modelle for i in sorted(ids(a, "pivot")) if ("opus", "pivot", (i[0], "run-1")) in runden]
+    else:
+        paare = [(m, i) for i in sorted(ids(m, "pivot") & ids(m, "pay-as-bid"))]
+    wer = lambda mm, r, nur=None: [(a, r, i) if mm in ("acht", a) else (mm, r, (i[0], "run-1")) for a, i in paare if a in (nur or modelle)]
     if m == "acht":
-        print("Under the pivot rule, run 1: % of the worth of the orders of a kind that is lost to time or not done, true statements -> statements of the model\n")
-        print("| model | rounds | waiting costs: lost to time | deadline: lost to time | waiting costs: not done | deadline: not done | no hurry: not done | surplus, % of optimum |\n|---|---|---|---|---|---|---|---|")
+        print("Under the pivot rule, all runs: % of the worth of the orders of a kind that is lost to time or not done, true statements -> statements of the model\n")
+        print("| model | round-runs | waiting costs: lost to time | deadline: lost to time | waiting costs: not done | deadline: not done | no hurry: not done | surplus, % of optimum |\n|---|---|---|---|---|---|---|---|")
         for name, a in [*((x, [x]) for x in ACHT), ("all eight", None), ("without gemma3-27b", ACHT[:-1])]:
             (gw, _, _), (gs, _, u) = (fall(runden, gruppen, wer(mm, "pivot", a)) for mm in ("opus", "acht"))
             v = lambda k, t: " -> ".join(f"{100 * g[k][t] / g[k]['all']:.1f}" for g in (gw, gs))
@@ -66,7 +69,7 @@ def main():
                 print(f"- {art}, {name}: more than with true statements for {len(mehr)} of 8: {', '.join(mehr) or 'none'}")
         teile = [(z["groups"].get("urgency:waiting"), w) for w in wer("acht", "pivot") for z in [gruppen[w]]]
         print(f"- round-runs in which the orders with waiting costs lose more to time than the worth done: {sum(1 for x, _ in teile if x and x['time'] > x['done'])} of {len(teile)}\n")
-    print(f"{len(paare)} rounds in both\n\n| case | orders | share of all worth | of it: not done, % | lost to time, % | left, % |\n|---|---|---|---|---|---|")
+    print(f"{len(paare)} round-runs in both\n\n| case | orders | share of all worth | of it: not done, % | lost to time, % | left, % |\n|---|---|---|---|---|---|")
     H, TOP, GAP, o = 330, 76, 16, []
     def text(x, y, s, fill=INK, bold=False, size=17):
         o.append(f'<text x="{x}" y="{y:.1f}" font-size="{size}" fill="{fill}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')

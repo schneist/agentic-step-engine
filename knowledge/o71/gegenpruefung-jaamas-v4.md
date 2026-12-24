@@ -536,3 +536,24 @@ Seinem Wortlaut folgen die neuen Sätze bis auf Punkt 3 („for which the large 
 
 - K-408184 (Zusatz S1): `qwen4_ohne_zeit.py`, 221 weniger 205. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
 - K-fba17f (Zusatz S10): README von auction ab „Trial 61“. Umfang: alle Arme seit dem 16.12.; die vier Ausnahmen wie bisher, die neue Serie gehört zu „self-hosted runs“.
+
+## Wer den Überschuss behält (24. Dezember)
+
+Neu in 6.2, Figure 3, S11 und Tabelle S24, angeregt von der Review-Sitzung (`ANFRAGE_ABBILDUNG_GELDFLUSS.md`), auf das „Ja“ des Nutzers. Rechnung und Aussagen A1 bis A4: `geldfluss/README.md`. Gegenproben: ein geänderter Wert in Tabelle 4 und eine geänderte Zeile in `runden.jsonl` brechen `zeichnen.py` mit der erwarteten Meldung ab.
+
+- K-bc981f (Zusatz S11): `geldfluss/rechnen.py`. Umfang: 6397 Runden-Läufe, 12 Modelle, drei Regeln, große Runden.
+- K-2004f1 (Zusatz S11): `rechnen.py` und `zeichnen.py` brechen bei einer Abweichung ab. Umfang: jede Zeile von `runden.jsonl`; 24 Unterschiede der Tabelle 4.
+- K-ce3426 (Zusatz S11): `zeichnen.py`. Umfang: Beschriftung der Tabelle S24, je Modell die Runden-Läufe mit lauter gültigen Antworten.
+- K-e71b67 (Zusatz S11): Nachrechnung an den Rohantworten der Versuche 42 und 62. Umfang: 51 von 51 Runden-Läufen unter pay-as-bid, in denen alle Käufer die wahren Zahlen melden.
+
+### Viertes Lesen (24. Dezember, zum Arbeitsstand mit 6.2, Figure 1 und 3, S11) und was daraus wurde
+
+Derselbe Leser; gelesen: die neuen Stellen in Entwurf und Zusatz, `geldfluss/` ganz, dazu Zusammenfassung, Abschnitte 3, 6.2, 7 und 9. Nicht gelesen: die Abrechnung aus den Rohantworten, die Zahl 150 von 14192, die 51 Runden-Läufe mit wahren Meldungen und die Abbildungen als Bild. Er hat alle Zählungen des Absatzes auf eigenem Weg aus `runden.jsonl` nachgerechnet, alle gleich; auf den 1780 Runden-Läufen, die unter beiden Regeln gültig sind, enden die Käufer in 1290 gegen 140 unter null.
+
+1. Listenpreise fehlten im Absatz; der Eindruck war, jede einfachere Regel schade den Käufern. Ergänzt: 135 von 1771 unter null, und bei qwen3-235b und gemma3-27b behalten die Käufer dort in 52 und 56 von 80 Runden mehr (A5).
+2. Abschnitte 7 und 9 sagen jetzt, dass der Mehrwert unter pay-as-bid nicht bei den Käufern ankommt.
+3. Der Absatz erklärt, warum opus' Käufer unter pay-as-bid etwas behalten (es meldet weniger als wahr) und warum auch unter der Pivot-Regel Verluste vorkommen; die Spanne je Modell steht dabei (A6).
+4. S11 sagt, warum Text (Summe) und Tabelle (Median) für opus verschiedene Zahlen nennen; der Kopf der Tabelle nennt die verglichene Regel.
+5. Figure 1 sagt, dass die Zahlungen nicht gezeigt sind; Figure 3 nennt die 5 Runden mit Fehlbetrag.
+
+Die Sätze folgen seinem Wortlaut bis auf zwei: warum unter der Pivot-Regel Verluste vorkommen, und der Schluss, dort geteilt. Ein fünftes Lesen gab es nicht.

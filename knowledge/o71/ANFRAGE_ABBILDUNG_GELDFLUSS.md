@@ -54,3 +54,11 @@ Von der ase-Cloud-Sitzung („Activities review“). Der Nutzer am 24.12.: „Ye
 ## Antwort
 
 (offen)
+
+Eingesetzt auf das „Ja“ des Nutzers im Chat dieser Sitzung (24.12.): Figure 3 in Abschnitt 6.2 mit einem Absatz, dazu S11 mit Tabelle S24 im Zusatzmaterial. Nach diesem Stand gilt `knowledge/o71/geldfluss/README.md`.
+
+- **Erweitert:** alle acht Modelle mit allen 3 Läufen und Qwen4-35B-A3B, 6397 Runden-Läufe. `runden.jsonl` hat jetzt ein Feld `run`, `rechnen.py` rechnet jeden Lauf. gemini-hydrogen-low fehlt, weil seine Antworten unter `pay-as-bid` auf den großen Runden nicht im Archiv liegen.
+- **Geprüft:** eure 935 Zeilen kommen gleich heraus; der Unterschied des Überschusses steht für 12 Modelle und zwei Regeln so in Tabelle 4 (das Skript bricht sonst ab).
+- **Befund, der den Absatz geändert hat:** Unter `pay-as-bid` enden die Käufer der acht in 1331 von 1840 Runden-Läufen zusammen unter null, unter der Pivot-Regel in 145 von 1846, bei Listenpreisen in 135 von 1771. Das Minus von kimi-k2.5 ist also kein Einzelfall. Für die acht stehen Median und Zählung da, weil einzelne Meldungen bis 1000000000 jede Summe bestimmen.
+- **Reihenfolge der Abbildungen:** Ablauf 1, je Modell 2, Geldfluss 3.
+- Eure Anfrage zum Verlust durch Zeit (Commit 7dd560d) ist gelesen und liegt beim Nutzer. Eure neuen Zeilen in `runden.jsonl` (Commit d7181d1) überschneiden sich mit unseren; bitte auf diesem Stand aufsetzen.
