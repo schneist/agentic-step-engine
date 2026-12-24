@@ -53,6 +53,12 @@ only a worth, so own orders and worths kept are the same. Differences from the u
 | gpt-oss-120b | 97 of 222 (43.7 %) | 109 of 222 (49.1 %) | +5.4 (-4.5 to +15.2) |
 | gemma3-27b | 152 of 222 (68.5 %) | 172 of 222 (77.5 %) | +9.0 (+0.0 to +17.6) |
 
+*The same with Qwen4-35B-A3B on the author's computer* (three runs, 20 to 23 December; with the costs of time 18 and 19 December;
+no predictions written before). Under the pivot rule it keeps every worth in 205 of 221 valid answers with the costs of time in the
+question and in 198 of 219 without them (-2.35 points, -8.37 to +4.10), under twice the payment in 193 of 220 and 194 of 221
+(+0.06, -5.07 to +4.37), and with no payment described in 210 of 221 and 207 of 220 (-0.93, -5.65 to +3.65;
+`agents/qwen4_ohne_zeit.py`). With the costs of time in the question it departs from the worths in only 16 of 221 answers under the pivot rule, so there was little to gain; an effect of up to about 4 points is not excluded.
+
 *Room to reason.* With written reasoning before the answer the eight write a median 485 to 6717 output tokens a call under
 the pivot rule, where seven of them wrote 71 to 98 before (gpt-oss-120b already reasoned: 2474 and 2599). The share of own
 orders falls by 30.1 points for nova-pro, 19.8 for deepseek-v3.2 and 13.7 for kimi-k2.5 and rises by 13.8 for glm-5; the two
@@ -231,6 +237,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Small rounds | gemini-neon-high | 387 | not reported (subscription) |
 | Small rounds, a second tool | opus and sonnet at their low level | 222 | not reported (subscription) |
 | Small rounds, author's computer | Qwen4-35B-A3B | 666 | own computer |
+| Costs of time taken out, author's computer | Qwen4-35B-A3B | 666 | own computer |
 | Large rounds, author's computer: pivot | Qwen4-35B-A3B | 595 | own computer |
 | Small rounds, author's computer: pivot | gemma3-27b | 222 | own computer |
 | Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
@@ -786,7 +793,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   two machines in a probe of 8 questions.
 - **Predictions written before the calls, not registered outside.** The first trials of the models of the tools, from 7 to 9 December, had no written predictions: with haiku, sonnet and opus the three rules on the large rounds (Table 2), their repetition on 16 of these rounds and pay-as-bid on the small rounds (Table 9), and with gemini-hydrogen-low the pivot rule and pay-as-bid on the large rounds. From 16 December on, the predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
-  else), except for the comparison of one model in two ways, the self-hosted runs other than the crossed arm, the runs at a low level of reasoning and
+  else), except for the comparison of one model in two ways, the self-hosted runs other than the crossed arm (among them the costs of time taken out for Qwen4-35B-A3B), the runs at a low level of reasoning and
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;

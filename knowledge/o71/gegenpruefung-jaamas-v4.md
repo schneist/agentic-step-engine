@@ -514,3 +514,25 @@ Gelesen: beide Diffs, `allaussagen-paper1.md`, die Ausgabe von `zaehlweise.py`, 
 - K-c41cf6: entbehrlich: Die kleinen Runden tragen die Aussage nicht mehr; der Wert ohne gemma3-27b steht in Tabelle C.10 (11.21 und 9.50 %).
 - K-47756e, K-f547c9 (Zusatz S1): `zaehlweise.py`, Tabelle S2. Umfang: acht Modelle, kleine Runden, Pivot-Regel. Zählweise: Intervall.
 - K-b130fc (Zusatz S7): `fehler_kosten_gemeinsam.py`. Umfang: die acht, große Runden, Pivot-Regel; 7436 von 7657 abweichenden Antworten (A82, A83 im README von auction).
+
+## Qwen4 ohne die Kosten der Zeit (24. Dezember)
+
+Neu in 6.4, Tabelle 1, „Arms on the gap“, S1 und Tabelle S4: Versuch 63 A mit Qwen4-35B-A3B auf dem Rechner des Autors (auction `2e904d4`, gelesen in `ea8d446`, Aussagen A110 und A111). Verglichen sind die gewahrten Werte in beiden Armen; die Tabelle der Harrysole-Sitzung verglich eigene Aufträge mit eigenen Aufträgen (+2.2 Punkte), also drei Felder mit einem.
+
+- K-3e0f0f (Zusatz S1): `LLAMA_O71_20261217.md` auf dem Zweig der Harrysole-Sitzung. Umfang: diese Serie; Vorhersagen stehen dort erst ab Nachtrag 4.
+- K-76b8f1 (Zusatz S1): `qwen4_ohne_zeit.py`. Umfang: ein Modell, drei Texte, 30 kleine Runden, je drei Läufe. Zählweise: Intervall; alle drei schließen null ein.
+
+### Drittes Lesen der neuen Sätze (24. Dezember, zu Fassung cc4a188) und was daraus wurde
+
+Derselbe Leser; gelesen: alle Änderungen an Entwurf und Zusatz seit `62e6823`, die Tabellen C.10 und C.11, `qwen4_ohne_zeit.py` und der letzte Abschnitt im README von auction. Nicht gelesen: die Rohantworten der neuen Serie, der Rest von `allaussagen-paper1.md`, dieser Bericht und das Informationsblatt. Alle Punkte sind eingearbeitet:
+
+1. „Each change we tried helped some of the eight“ (sein eigener Vorschlag) war falsch: Dieselben Zahlen in der Warteschlange und die Zeitkosten aus der Frage zu nehmen, helfen gezeigt keinem. Jetzt „Several changes helped some of the eight“.
+2. Cason u. a.: Die Teilnehmer sahen nur Auszahlungstabellen, die Regel wurde ihnen nicht erklärt (nachgelesen); der Satz sagt es jetzt.
+3. 6.1: offen sind die fünf anderen der sechs, bei denen die großen Runden den Befund zeigen, nicht sieben.
+4. 6.4 und S1: Qwen4 weicht mit Zeitkosten nur in 16 von 221 Antworten von den Werten ab; der Versuch konnte also wenig zeigen. Steht jetzt dabei.
+5. S10 nennt die Serie bei den Ausnahmen ohne Vorhersage; Tabelle 1, „Arms on the gap“ und die Liste der Anhänge sind genauer.
+
+Seinem Wortlaut folgen die neuen Sätze bis auf Punkt 3 („for which the large rounds show it“ ergänzt); ein viertes Lesen gab es nicht.
+
+- K-408184 (Zusatz S1): `qwen4_ohne_zeit.py`, 221 weniger 205. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
+- K-fba17f (Zusatz S10): README von auction ab „Trial 61“. Umfang: alle Arme seit dem 16.12.; die vier Ausnahmen wie bisher, die neue Serie gehört zu „self-hosted runs“.
