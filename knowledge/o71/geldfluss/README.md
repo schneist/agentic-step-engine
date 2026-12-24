@@ -4,7 +4,7 @@ Die 80 großen Runden von Paper 1, je Regel aus den Rohantworten neu abgerechnet
 
 - `rechnen.py` schreibt `runden.jsonl`, eine Zeile je Runde und Lauf mit lauter gültigen Antworten.
 - `gruppen.py` teilt jede Zeile nach Dringlichkeit der Aufträge auf (`gruppen.jsonl`; die acht unter der Pivot-Regel mit allen Läufen, 1228 davon am 24.12. in 59 s; für andere Regeln und Modelle nur Lauf 1). `zeichnen_herkunft.py <bild> wahr acht` zeichnet Figure S1 und druckt Table S25; es bricht ab, wenn Verlust und Zahl der Runden-Läufe nicht so in Tabelle 3 stehen (Gegenprobe rot mit diesem Grund).
-- `zeichnen.py` zeichnet Figure 4 und druckt die Summen, Table S24 und die Zählung der acht zusammen.
+- `zeichnen.py` zeichnet Figure 4 (seit dem 24.12.2026 mistral-large-3 unter drei Regeln statt opus unter zwei: das einzige Modell, für das der Vorsprung von pay-as-bid in Tabelle 4 nach der Korrektur bleibt, und in keinem seiner Runden-Läufe wird mehr gezahlt, als alle Aufträge wert sind) und druckt die Summen, Table S24 und die Zählung der acht zusammen.
 
 **Proben:** Überschuss und Optimum jeder Zeile gleich den gespeicherten Werten der Versuche (`rechnen.py` bricht sonst ab). Der Unterschied des Überschusses und die Zahl der Runden stehen für 12 Modelle und zwei Regeln so in Tabelle 4 (`zeichnen.py` bricht sonst ab). In 51 Runden-Läufen unter pay-as-bid melden alle Käufer die wahren Zahlen; in 51 davon behalten sie zusammen genau 0. 192 Zeilen wurden durch ein Versehen zweimal gerechnet und waren gleich.
 

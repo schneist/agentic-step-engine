@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Zeichnet aus runden.jsonl, wohin der Wert aller Aufträge geht (zwei Regeln nebeneinander), und druckt die Tabelle dazu.
+"""Zeichnet aus runden.jsonl, wohin der Wert aller Aufträge geht (drei Regeln untereinander), und druckt die Tabelle dazu.
 
-    zeichnen.py OUT.svg [MODELL]     Vorgabe opus
+    zeichnen.py OUT.svg [MODELL]     Vorgabe mistral-large-3
 
 Anteile am wahren Wert aller Aufträge, über alle Runden summiert. Die Tabelle für das Zusatzmaterial nimmt
 den Median über die Runden-Läufe und zählt die, in denen alle Käufer zusammen weniger als nichts behalten. Prüft: Die fünf
 Teile geben zusammen den ganzen Wert; der Unterschied des Überschusses und die Zahl der Runden stehen so in Tabelle 4 des
-Entwurfs; beide gezeichneten Regeln haben dieselben Runden. Ein negativer Teil lässt sich nicht zeichnen: Exit 1.
+Entwurfs; die gezeichneten Regeln haben dieselben Runden; in keinem gezeichneten Runden-Lauf wird mehr
+gezahlt, als alle Aufträge wert sind (sonst bestimmen einzelne Meldungen die Summe). Was die Käufer verlieren, steht links der Null.
+
+Warum mistral-large-3: das einzige Modell, für das der Vorsprung von pay-as-bid auch nach der Korrektur für alle Vergleiche
+bleibt (Tabelle 4); an ihm sieht man, dass mehr Überschuss nicht bei den Käufern ankommt.
 """
 import json, re, statistics, sys
 from collections import defaultdict
 from pathlib import Path
 
-RULES = [("pivot", "Pivot rule"), ("pay-as-bid", "Pay-as-bid")]
+RULES = [("pivot", "Pivot rule"), ("pay-as-bid", "Pay-as-bid"), ("list-price", "List prices")]
 NAMEN = {"qwen4-35b": "Qwen4-35B-A3B"}
 REIHE = ["haiku", "sonnet", "opus", "kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b", "qwen4-35b"]
 PARTS = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Exchange keeps", "#e8722c"), ("suppliers", "Suppliers get", "#8a8a8a"),
-         ("time", "Lost to time", "#b9b9b9"), ("undone", "Orders not done", "#dedede")]
+         ("time", "Lost to time", "#c4c4c4"), ("undone", "Orders not done", "#f2f2f2")]
 INK, MUTED = "#191919", "#555555"
 
 def teile(zeilen):
@@ -64,7 +68,7 @@ def tabelle(je):
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    modell = sys.argv[2] if len(sys.argv) == 3 else "opus"
+    modell = sys.argv[2] if len(sys.argv) == 3 else "mistral-large-3"
     je = defaultdict(list)
     for z in map(json.loads, (Path(__file__).parent / "runden.jsonl").read_text().splitlines()):
         je[z["model"], z["rule"]].append(z)
@@ -74,28 +78,42 @@ def main():
         t, u = teile(zs)
         print(f"| {m} | {r} | {len(zs)} | " + " | ".join(f"{t[k]:.2f}" for k, _, _ in PARTS) + f" | {u:.2f} |")
     tabelle(je)
-    runden = [{z["round"] for z in je[modell, r]} for r, _ in RULES]
-    if runden[0] != runden[1]:
-        sys.exit(f"geldfluss: {modell} has different rounds under the two rules")
-    H, TOP, GAP, o = 330, 76, 16, []
-    def text(x, y, s, size=17, fill=INK, bold=False):
-        o.append(f'<text x="{x}" y="{y:.1f}" font-size="{size}" fill="{fill}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')
+    for r, _ in RULES:
+        if {z["round"] for z in je[modell, r]} != {z["round"] for z in je[modell, "pivot"]}:
+            sys.exit(f"geldfluss: {modell} has different rounds under pivot and {r}")
+        if max(z["paid"] / z["all"] for z in je[modell, r]) > 1:
+            sys.exit(f"geldfluss: {modell} pays more than all orders are worth in a round-run under {r}; single statements would decide the sums")
+    S, H, NULL, o = 6.1, 46, 312, []
+    def text(x, y, s, size=17, fill=INK, bold=False, anker="start"):
+        o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anker}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')
+    text(20, 26, "Where 100 of true worth goes", 20, INK, True); text(960, 26, "surplus = buyers + exchange", 17, MUTED, anker="end")
+    x = 20
+    for k, name, farbe in PARTS:
+        o.append(f'<rect x="{x}" y="46" width="16" height="16" fill="{farbe}" stroke="#555555" stroke-width="1"/>'); 
+        if k == "exchange": o.append(f'<rect x="{x}" y="46" width="16" height="16" fill="url(#s)"/>')
+        text(x + 23, 60, name); x += 38 + 10.2 * len(name) + 16
     for i, (r, titel) in enumerate(RULES):
-        t, u = teile(je[modell, r])
-        if min(t.values()) < 0:
-            sys.exit(f"geldfluss: a part of {modell} under {r} is below zero: {t}")
-        x0 = 20 + 490 * i; x1 = x0 + 200; y0 = TOP + 2 * GAP; y1 = TOP
-        text(x0, 26, titel, 20, INK, True); text(x0, 50, f"surplus reached: {u:.1f} % of the optimum", 17, MUTED)
+        t, u = teile(je[modell, r]); y = 100 + 104 * i; minus = -min(t["buyers"], 0)
+        assert min(v for k, v in t.items() if k != "buyers") >= 0, (modell, r, t)
+        text(20, y + H / 2 + 6, titel, 18, INK, True)
+        x = NULL
         for k, name, farbe in PARTS:
-            h = H * t[k] / 100; m = (x0 + 14 + x1) / 2
-            o.append(f'<path d="M{x0 + 14} {y0:.2f} C{m} {y0:.2f} {m} {y1:.2f} {x1} {y1:.2f} L{x1} {y1 + h:.2f} C{m} {y1 + h:.2f} {m} {y0 + h:.2f} {x0 + 14} {y0 + h:.2f} Z" fill="{farbe}" fill-opacity="0.45"/>')
-            o.append(f'<rect x="{x1}" y="{y1:.2f}" width="12" height="{h:.2f}" fill="{farbe}"/>')
-            fett = k in ("buyers", "exchange")
-            text(x1 + 20, y1 + h / 2 + 6, f"{name} {t[k]:.1f}", 17, INK, fett)
-            y0 += h; y1 += h + GAP
-        o.append(f'<rect x="{x0}" y="{TOP + 2 * GAP}" width="14" height="{H}" fill="{INK}"/>')
-        text(x0, TOP + H + 4 * GAP + 22, "True worth of all orders = 100", 17, MUTED)
-    Path(sys.argv[1]).write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="510" viewBox="0 0 980 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
-        f'aria-label="Where the worth of all orders goes under the pivot rule and under pay-as-bid, {modell}">\n<rect width="980" height="510" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
+            b = abs(t[k]) * S; px = NULL - b if t[k] < 0 else x
+            o.append(f'<rect x="{px:.2f}" y="{y}" width="{b:.2f}" height="{H}" fill="{farbe}" stroke="{"#8a8a8a" if k == "undone" else "#ffffff"}" stroke-width="{1 if k == "undone" else 1.5}"/>')
+            if k == "exchange": o.append(f'<rect x="{px:.2f}" y="{y}" width="{b:.2f}" height="{H}" fill="url(#s)"/>')
+            if t[k] >= 0 and b > 40:
+                if k == "exchange": o.append(f'<rect x="{px + b / 2 - 24:.2f}" y="{y + 11}" width="48" height="24" fill="{farbe}"/>')
+                text(px + b / 2, y + H / 2 + 6, f"{t[k]:.1f}".replace("-", "\u2212"), 17, "#ffffff" if k == "buyers" else INK, True, "middle")
+            elif t[k] >= 0: text(px + b / 2, y - 6, f"{t[k]:.1f}", 17, INK, True, "middle")
+            if t[k] >= 0: x += b
+        n = len(je[modell, r]); weniger = sum(z["buyers"] < 0 for z in je[modell, r])
+        text(NULL + 8, y + H + 23, f"surplus {u:.1f} % of optimum; buyers together lose in {weniger} of {n} round-runs", 17, MUTED)
+        if minus:
+            text(NULL - minus * S - 6, y + H / 2 + 6, f"loss {minus:.1f}", 17, "#1b5fb0", True, "end")
+    o.append(f'<line x1="{NULL}" y1="88" x2="{NULL}" y2="{100 + 104 * 2 + H + 6}" stroke="{INK}" stroke-width="2"/>')
+    hoch = 100 + 104 * 3
+    Path(sys.argv[1]).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="980" height="{hoch}" viewBox="0 0 980 {hoch}" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
+        f'aria-label="Where the true worth of all orders goes under the three payment rules, {modell}">\n<rect width="980" height="{hoch}" fill="#ffffff"/>\n'
+        '<defs><pattern id="s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="8" fill="#ffffff" fill-opacity="0.75"/></pattern></defs>\n' + "\n".join(o) + "\n</svg>\n")
 
 main()
