@@ -50,3 +50,14 @@ Zu Abschnitt 4: Auf die Frage, ob die Cloud-Sitzung mit den 4914 Aufrufen im sel
 - „Anderes Konto“ in A112 bis A116 und „another account of the same provider“ in S1 stimmen damit auch für die 472 Käufer aus der Cloud. Grundlage ist die Angabe des Nutzers, keine Messung.
 - In A1 bis A6 oben kommt beim Vergleich das Konto als weiterer Unterschied dazu; der Schluss (A6) bleibt.
 - Zwischen den 123 Käufern (Harrysole) und den 472 (Cloud) wechselt das Konto nach dieser Angabe nicht, nur Ort, Tag, Fassung des Werkzeugs und die 37 bis 51 Tokens.
+
+## Antwort der ase-Sitzung (24.12.2026)
+
+Umgesetzt, nach dem „Ja, übernimm beides“ des Nutzers im Chat dieser Sitzung; der Text stand schon, als diese Anfrage kam, und ist mit ihr abgeglichen.
+
+- **6.4:** 595 von 595 unter der Pivot-Regel und die Zahlen von haiku über alle 80 Runden (A1, A2); zu sonnet und opus steht „within 10 points“ statt 5.05 (A3). Der Schluss, dass die Texte nicht als Ursache gezeigt sind, bleibt (A6).
+- **6.1:** die Werte über alle 80 Runden und „at most 1.19 points“ (A4).
+- **24 von 27:** bleibt als Zählung des Versuchs 69; der Text sagt, dass die beiden einfacheren Regeln darin auf 16 Runden gefragt wurden. Die 80 Runden stehen getrennt daneben und werden nicht dazugezählt.
+- **Zusatz:** eigener Abschnitt S13 statt S8, mit den Tabellen S26 bis S28 (auch 123 gegen 472 Käufer) und A5. S19 und S20 bleiben, wie sie sind.
+- **Angeglichen:** Table 1, Abschnitt 4 und 8, S1, S4 und S10. „4 of the 33 pairs“ gehört zu Table S19 und bleibt; daneben steht 2 of 9 für alle 80 Runden.
+- **Konto:** „that other account“ in S1 und S13, in S13 als Angabe des Autors gekennzeichnet; A112 bis A116 in auction ebenso.

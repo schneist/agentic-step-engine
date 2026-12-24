@@ -726,7 +726,7 @@ glm-5 and, on a selection, for qwen3-235b; the two series ran on different days,
 *The tool's text.* Without the tool's system text and the organisation's guidelines, haiku, sonnet and opus state their own
 orders under the pivot rule in 222 of 222 answers each on the small rounds and in 595 of 595 each on the large ones. The other
 questions were asked the same way. In 24 of the 27 pairs of model and question the share of own orders lies at most 10
-points from that with the texts. The other 3 are sonnet under twice the payment and haiku under pay-as-bid and list prices, each with fewer own orders without the texts (supplementary material S8). In this count the two simpler rules were asked on 16 of the large rounds. Over all 80, without the texts, haiku states its own orders in 69 of 595 answers under pay-as-bid (198 of 594 with them) and in 466 of 595 under list prices (544), with both intervals of the difference below zero (under pay-as-bid -10.57 points on the 16 rounds, -24.63 on the other 64); sonnet and opus stay within 10 points (S13). A difference is not shown to come from the texts: the two were removed together, and the account, the days and the version of the tool changed with them. The 64 rounds asked last also ran in another place, and their account is not recorded. Not in this
+points from that with the texts. The other 3 are sonnet under twice the payment and haiku under pay-as-bid and list prices, each with fewer own orders without the texts (supplementary material S8). In this count the two simpler rules were asked on 16 of the large rounds. Over all 80, without the texts, haiku states its own orders in 69 of 595 answers under pay-as-bid (198 of 594 with them) and in 466 of 595 under list prices (544), with both intervals of the difference below zero (under pay-as-bid -10.57 points on the 16 rounds, -24.63 on the other 64); sonnet and opus stay within 10 points (S13). A difference is not shown to come from the texts: the two were removed together, and the account, the days and the version of the tool changed with them. The 64 rounds asked last also ran in another place (S13). Not in this
 count is the question without a payment: there opus fell from 203 to 127 of 222 answers (Section 6.5.2).
 
 None of our ways switches reasoning off for these three (S1). opus at times reports none: without the texts, 115 of its 222 answers under the pivot rule on the small rounds and
@@ -1056,7 +1056,7 @@ reasoning, agents that meet again, and suppliers that are strategic too.
 one archive per trial, those collected on the author's computer or on 24 December (S13) in archives of their own.
 
 **Funding.** This work received no external funding. Part of the trials (Section 4) ran in an account that an organisation
-provides; they caused no extra charge. The author paid for all other model calls and for the rented machines. [**TODO**: the account of the 4914 calls of 24 December, S13]
+provides; they caused no extra charge. The author paid for all other model calls and for the rented machines.
 
 **Competing interests.** The author has no competing interests to declare that are relevant to the content of this article.
 

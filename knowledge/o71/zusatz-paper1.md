@@ -79,7 +79,7 @@ None of our ways switches reasoning off for them.
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
 not ours; they include a rule against helping to create misleading content. The arms without both texts ran in another
 account of the same provider, on other days (the last of them, a trial of its own with 3624 answers, on 22 December) and with the tool at version 2.1.352 (the version in the organisation's
-account is not recorded for every trial); the last 4914 questions without both texts were asked in a cloud session on 24 December (S13); B and C of Section 6.5.3 ran a second
+account is not recorded for every trial); the last 4914 questions without both texts were asked in a cloud session on 24 December (S13), in that other account too; B and C of Section 6.5.3 ran a second
 time in that other account, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way, which we did not set and the stored answers do not name, except for
 Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run;
@@ -766,9 +766,9 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   sampling settings; gemma3-27b is the only one of the eight also called through a
   second interface (Section 6.4), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
   text we did not write; under the pivot rule, without them and without the tool's text, the three kept the given
-  figures in 222 of 222 answers each (220, 222 and 222 with both). B and C of Section 6.5.3, asked once in the other
+  figures in 222 of 222 answers each (220, 222 and 222 with both), and on the large ones in 595 of 595 each, as with both. B and C of Section 6.5.3, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
-  account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
+  account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; over all 80 large rounds (Table S26) it is 2 of 9, both of them haiku's under the two simpler rules. Whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
 - **What truthful means here.** In every arm but B, C and D of Section 6.5.3 the agent is given the true figures (in A
   renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are
@@ -911,8 +911,8 @@ computer, with the tool at version 2.1.358 (2.1.352 for S8).
 
 *What stood before the question.* A first probe had about 640 more input tokens before a question than we expect on the author's computer (this number is calculated from the questions asked in both ways). Its answers are not used. We then switched off two notes
 of that environment, and a median of 42 or 46 more tokens stayed, by model and part. Among what stayed are the e-mail address of the account, notes on files and one line that calls the model an agent of its provider; whether that line
-also stood there in S8 is not checked. The request of the first probe, read before it left, does not hold the word "guideline". Text that the provider might add later would not show there; so few more tokens speak against it. Which
-account it was is not recorded.
+also stood there in S8 is not checked. The request of the first probe, read before it left, does not hold the word "guideline". Text that the provider might add later would not show there; so few more tokens speak against it. The
+account was the one of S8, by the author's word; the answers do not record it.
 
 No round has answers from both places. The intervals draw the rounds again, and each holds alone.
 Printed by `agents/round69/auswertung_rest.py`, which evaluates the 16 rounds of S8 again and finds the stored results.
@@ -979,7 +979,7 @@ interval on one side; so does sonnet under pay-as-bid, by 5 answers against 1. T
 states its own orders less often on the 16 (-4.88, the interval holds zero) and more often on the 64 (+7.64). Rounds, day, version and place differ between the parts, so why is open.
 
 The surplus on the large rounds moves by at most 1.19 points; of the 9 pairs of model and rule only haiku under list prices has an interval without zero (-0.51 points). On the small rounds under
-pay-as-bid haiku reaches 5.95 points more surplus (+0.74 to +12.28), while a change in its own orders is not shown. None of these differences is shown to come from the texts: the day and the version of the tool changed with them, for the 16 rounds the account and for the rest the place.
+pay-as-bid haiku reaches 5.95 points more surplus (+0.74 to +12.28), while a change in its own orders is not shown. None of these differences is shown to come from the texts: the day, the version of the tool and the account changed with them, for the 64 rounds and the small ones also the place.
 
 opus reports no reasoning tokens in 41 of its 472 answers under the pivot rule here, and all 41 state the buyer's own orders; on the 16 rounds of S8 it was 60 of 123. haiku and sonnet report some in every answer here,
 and so does opus under the other two rules.

@@ -642,7 +642,8 @@ Anlass: „Ja, übernimm beides“ des Nutzers im Chat dieser Sitzung; `CLAUDE_O
 - K-9717f7 und K-0a57e5 (Zusatz S13): Tabellenköpfe. Umfang: 595 Käufer, 80 Runden.
 - K-53540e (Zusatz S13): `auswertung_rest.py`, `flaeche`. Umfang: 79 oder 80 Runden.
 - K-389f1a (Zusatz S13): vom Skript gedruckt, 1 von 9. Umfang: 9 Paare; bei den anderen 8 schließt das Intervall null ein.
-- K-1d2766 (Zusatz S13): Grenze, keine Zählung. Umfang: Tag, Fassung, Konto oder Ort.
+- K-9878b7 (Zusatz S13): Grenze, keine Zählung. Umfang: Tag, Fassung, Konto oder Ort.
+- K-e0f74f (Zusatz S10): Tabelle S26, „all 80 rounds“. Umfang: 9 Paare aus Modell und Regel; beide haiku (-21.72 und -13.11).
 - K-47256f und K-958a30 (Zusatz S13): vom Skript gedruckt, je Modell und Teil. Umfang: 4909 gültige Antworten.
 - K-96846b und K-3082e0 (Zusatz S13): Vorhersagen in `CLAUDE_O71_20261224.md`; vom Skript gedruckt. Umfang: 3, 7 und 2 Fälle.
 
@@ -651,10 +652,12 @@ Anlass: „Ja, übernimm beides“ des Nutzers im Chat dieser Sitzung; `CLAUDE_O
 Derselbe Leser; gelesen: der ganze Unterschied von Entwurf und Zusatz, Figure 1, S8 und S13, die betroffenen Absätze in S1, S4 und S10, `CLAUDE_O71_20261224.md`, `auswertung_rest.py`. Nicht gelesen oder geprüft: die Rohantworten, die Zahl der Eingabe-Tokens, die Mediane, die Intervalle der 64 Runden, das PDF und der übrige Entwurf. Alle nachgerechneten Zahlen gleich.
 
 1. Ablage: Das Archiv liegt seit auction `05bb36e` auf `rohdaten`; der Satz in „Data availability“ stimmt damit.
-2. Konto der 4914 Aufrufe: nicht festgehalten; in 6.4 und S13 gesagt, in „Funding“ als offen markiert, Frage an den Nutzer.
+2. Konto der 4914 Aufrufe: das von S8, nach Angabe des Nutzers in der Review-Sitzung (`ANFRAGE_OHNE_TEXTE_GROSS.md`, Nachtrag); so in S1 und S13, „Funding“ bleibt unverändert richtig.
 3. Die 16 und die 64 Runden verhalten sich nicht überall gleich (haiku unter pay-as-bid, sonnet bei Listenpreisen): in 6.4 und S13 ergänzt.
 4. haiku auf den kleinen Runden: „mit weniger eigenen Aufträgen“ gestrichen, das Intervall schließt null ein.
 5. S13, was vor der Frage stand: erste Probe, gerechneter Erwartungswert und die Zeile Systemtext ergänzt.
 6. S1 „there“, Table 1, Kopf der Tabellen S27 und S28, der Satz zur Ursache in 6.4 und der zu den Antworten ohne Reasoning: nach Vorschlag geändert.
 
 Die danach geänderten Sätze sind nicht noch einmal gelesen.
+
+Dazu nach dem achten Lesen, aus `ANFRAGE_OHNE_TEXTE_GROSS.md`: in S10 die 595 von 595 und die Zählung 2 von 9 (Tabelle S26: haiku -21.72 und -13.11 Punkte; die anderen 7 höchstens 5.05).
