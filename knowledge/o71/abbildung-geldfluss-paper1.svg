@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of all orders goes under the pivot rule and under pay-as-bid, opus">
+<rect width="980" height="440" fill="#ffffff"/>
+<text x="20" y="26.0" font-size="16" fill="#191919" font-weight="bold">Pivot rule</text>
+<text x="20" y="47.0" font-size="13" fill="#555555">surplus reached: 100.0 % of the optimum</text>
+<path d="M34 104.00 C152.0 104.00 152.0 76.00 270 76.00 L270 237.83 C152.0 237.83 152.0 265.83 34 265.83 Z" fill="#257de0" fill-opacity="0.45"/>
+<rect x="270" y="76.00" width="12" height="161.83" fill="#257de0"/>
+<text x="290" y="161.9" font-size="13" fill="#191919" font-weight="bold">Buyers keep 53.9</text>
+<path d="M34 265.83 C152.0 265.83 152.0 251.83 270 251.83 L270 255.90 C152.0 255.90 152.0 269.90 34 269.90 Z" fill="#e8722c" fill-opacity="0.45"/>
+<rect x="270" y="251.83" width="12" height="4.07" fill="#e8722c"/>
+<text x="290" y="258.9" font-size="13" fill="#191919" font-weight="bold">Exchange keeps 1.4</text>
+<path d="M34 269.90 C152.0 269.90 152.0 269.90 270 269.90 L270 328.91 C152.0 328.91 152.0 328.91 34 328.91 Z" fill="#8a8a8a" fill-opacity="0.45"/>
+<rect x="270" y="269.90" width="12" height="59.01" fill="#8a8a8a"/>
+<text x="290" y="304.4" font-size="13" fill="#191919">Suppliers are paid 19.7</text>
+<path d="M34 328.91 C152.0 328.91 152.0 342.91 270 342.91 L270 367.58 C152.0 367.58 152.0 353.58 34 353.58 Z" fill="#b9b9b9" fill-opacity="0.45"/>
+<rect x="270" y="342.91" width="12" height="24.66" fill="#b9b9b9"/>
+<text x="290" y="360.2" font-size="13" fill="#191919">Lost to waiting 8.2</text>
+<path d="M34 353.58 C152.0 353.58 152.0 381.58 270 381.58 L270 432.00 C152.0 432.00 152.0 404.00 34 404.00 Z" fill="#dedede" fill-opacity="0.45"/>
+<rect x="270" y="381.58" width="12" height="50.42" fill="#dedede"/>
+<text x="290" y="411.8" font-size="13" fill="#191919">Orders not done 16.8</text>
+<rect x="20" y="104" width="14" height="300" fill="#191919"/>
+<text x="20" y="424.0" font-size="12" fill="#555555">True worth of all orders = 100</text>
+<text x="510" y="26.0" font-size="16" fill="#191919" font-weight="bold">Pay-as-bid</text>
+<text x="510" y="47.0" font-size="13" fill="#555555">surplus reached: 99.2 % of the optimum</text>
+<path d="M524 104.00 C642.0 104.00 642.0 76.00 760 76.00 L760 199.60 C642.0 199.60 642.0 227.60 524 227.60 Z" fill="#257de0" fill-opacity="0.45"/>
+<rect x="760" y="76.00" width="12" height="123.60" fill="#257de0"/>
+<text x="780" y="142.8" font-size="13" fill="#191919" font-weight="bold">Buyers keep 41.2</text>
+<path d="M524 227.60 C642.0 227.60 642.0 213.60 760 213.60 L760 254.65 C642.0 254.65 642.0 268.65 524 268.65 Z" fill="#e8722c" fill-opacity="0.45"/>
+<rect x="760" y="213.60" width="12" height="41.04" fill="#e8722c"/>
+<text x="780" y="239.1" font-size="13" fill="#191919" font-weight="bold">Exchange keeps 13.7</text>
+<path d="M524 268.65 C642.0 268.65 642.0 268.65 760 268.65 L760 325.38 C642.0 325.38 642.0 325.38 524 325.38 Z" fill="#8a8a8a" fill-opacity="0.45"/>
+<rect x="760" y="268.65" width="12" height="56.74" fill="#8a8a8a"/>
+<text x="780" y="302.0" font-size="13" fill="#191919">Suppliers are paid 18.9</text>
+<path d="M524 325.38 C642.0 325.38 642.0 339.38 760 339.38 L760 362.92 C642.0 362.92 642.0 348.92 524 348.92 Z" fill="#b9b9b9" fill-opacity="0.45"/>
+<rect x="760" y="339.38" width="12" height="23.53" fill="#b9b9b9"/>
+<text x="780" y="356.2" font-size="13" fill="#191919">Lost to waiting 7.8</text>
+<path d="M524 348.92 C642.0 348.92 642.0 376.92 760 376.92 L760 432.00 C642.0 432.00 642.0 404.00 524 404.00 Z" fill="#dedede" fill-opacity="0.45"/>
+<rect x="760" y="376.92" width="12" height="55.08" fill="#dedede"/>
+<text x="780" y="409.5" font-size="13" fill="#191919">Orders not done 18.4</text>
+<rect x="510" y="104" width="14" height="300" fill="#191919"/>
+<text x="510" y="424.0" font-size="12" fill="#555555">True worth of all orders = 100</text>
+</svg>
