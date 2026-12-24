@@ -34,7 +34,7 @@ P-704555 | Pay-as-bid: you pay what you state, so the truth leaves you nothing. 
 P-3f0d1a | Pivot: you pay what your presence costs the others. | Third rule, the one that rewards the truth.
 P-a066f9 | Points to the example. | Only one sentence, to lead into the figure.
 P-053c14 | The three rules at a glance: same award, three bills, and only under the pivot rule does no false statement pay off. | A reader without economics can follow the rules before the proposition proves the point.
-P-531295 | Under the pivot rule truth is a best answer, nobody pays more than stated, and without discounts suppliers are covered. | The formal basis for saying that a departure can never pay.
+P-531295 | Under the pivot rule truth is a best answer, nobody pays more than stated, and without discounts suppliers are covered. | The formal basis for saying that a departure can never pay off.
 P-01c9de | The argument is known, the setting is new; only the pivot rule makes truth always best. | Avoids overclaiming the theorem.
 P-967d40 | With discounts the pivot payments can fall short; here 417 in 5 rounds. | An honest weak point of the rule, handed to the second paper.
 # 4
