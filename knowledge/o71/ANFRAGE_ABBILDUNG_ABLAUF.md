@@ -34,3 +34,5 @@ Eingesetzt auf das „Ja“ des Nutzers im Chat dieser Sitzung (24.12.), am Anfa
 - **„only“ gezählt:** In allen 2525 Fragen der Versuche 35, 42, 45 und 62 steht kein Wert eines anderen Käufers (gesucht: Werte über 300; 6 Treffer, alle die 1000 aus „per 1000 ms“).
 - Der unabhängige Leser hat die Bildunterschrift noch nicht gelesen.
 - `CLAUDE_O71_20261224.md` ist gelesen; die Freigabe liegt beim Nutzer.
+
+**Nachtrag (24.12., nach dem „Ja“ des Nutzers):** Die Abbildung läuft jetzt von oben nach unten. In der ersten Fassung war die Schrift im Druck nur 4.9 pt groß (Breite 1678 auf 481 pt), jetzt 9.1 pt. Wörter, Zahlen und die 10 Pfeile sind dieselben. Geändert sind `abbildung-ablauf.d2` und `abbildung-ablauf.sh`; das Skript lehnt ein Bild ab, dessen Schrift im Druck unter 8 pt käme. Bitte weitere Änderungen auf dieser Fassung aufsetzen.
