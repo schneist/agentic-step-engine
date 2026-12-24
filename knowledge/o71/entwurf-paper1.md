@@ -249,7 +249,14 @@ discounts is the subject of a companion study.
 
 ## 4 Experimental design
 
-**Rounds.** All rounds come from one generator: two suppliers, prices from 5 to 500 per run, durations from 5 to
+![Figure 1](abbildung-ablauf-paper1.svg)
+
+**Figure 1.** One small round, with the answers of opus under pay-as-bid (run 1, with the tool's text and the organisation's
+guidelines before the question). Of the true figures, each agent sees only its own buyer's. Costs of time are stated in the
+same way and are not shown. Under pay-as-bid a lower statement can pay; under the pivot rule opus stated the true
+figures in all 222 answers on the small rounds. In the trial of Section 6.3 where agents choose in a queue, the steps differ.
+
+**Rounds.** Figure 1 shows the course of one round. All rounds come from one generator: two suppliers, prices from 5 to 500 per run, durations from 5 to
 120 s; one supplier may carry a discount. Each buyer has one or two orders with a worth from 1 to 1500 and, with equal
 chance, a cost of waiting, a deadline or neither. The 80 *large rounds* have 4 to 6 or 8 to 12 buyers; the large
 supplier runs up to 12 stages on 1 or 3 places, so that orders wait for each other; 595 buyers, up to 24 orders a
@@ -319,7 +326,7 @@ cost; it is compared with runs 1 and 2 of the others. The predictions of each st
 
 **Intervals.** The 95 % intervals of Tables 2 to 8 (Appendix C; Tables 5 and 6 print their own) draw the rounds
 again with replacement. The answers and runs of a round stay together, because its buyers share suppliers and setting.
-Figure 1 and the crossed arm of Section 6.4 also draw rounds; the other intervals of Section 6.4 and those of Section 6.5.3 draw buyers.
+Figure 2 and the crossed arm of Section 6.4 also draw rounds; the other intervals of Section 6.4 and those of Section 6.5.3 draw buyers.
 
 **Comparing the rules.** Table 4 compares the rules for each model on the same rounds: the surplus under pay-as-bid and under
 list prices less that under the pivot rule. It uses the rounds that have a round-run with every answer valid under both
@@ -472,9 +479,9 @@ eight and less than the four models of the tools. Its pivot market reaches 92.92
 queue (Table C.6). It keeps the given figures somewhat less often under the other two rules; read this way, its count under the
 pivot rule is not shown to come from the rule rather than from keeping the figures given (supplementary material S5).
 
-![Figure 1](abbildung-1-paper1.svg)
+![Figure 2](abbildung-1-paper1.svg)
 
-**Figure 1.** Per model as called: the share of answers with the buyer's own orders under the pivot rule (x) against the
+**Figure 2.** Per model as called: the share of answers with the buyer's own orders under the pivot rule (x) against the
 true surplus when every buyer of a round states at once, as a share of the optimum (y); (a) the 30 small rounds, (b) the
 80 large rounds (Qwen4-35B-A3B one run on rented machines, the eight three; Table 1). Lines: 95 % intervals from 2000 draws of the rounds with replacement (other draws than in Appendix C). The dot at the upper right stands
 for 10 arms in (a), at 99.1 to 100.0 % and 100.0 % (haiku, sonnet and opus with and without the tool's text,

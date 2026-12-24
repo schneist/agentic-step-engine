@@ -37,6 +37,8 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-4515f2 („In their own experiment, where the subjects …“): Cason u. a., Arbeitspapier 1165, S. 19 („we provided no explanation“) und S. 20 (90 von 180 Paaren). Umfang: Treatment P, alle 180 Paare.
 - K-c3e7c2 („Whether the finding rests on the names …“): intervalle.py, Tabelle C.2; zaehlweise.py, Tabelle C.10. Umfang: die sechs, bei denen die großen Runden es zeigen; für eines davon (gemma3-27b) zeigen es auch die kleinen. Zählweise: Intervall.
 - K-c07e18 („With them it departs from the worths …“): qwen4_ohne_zeit.py: 221 weniger 205 sind 16; obere Grenze +4.10. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
+- K-d3e397 („Of the true figures, each agent sees …“): `cases.json` und Texte der Versuche 35, 42, 45 und 62. Umfang: alle 2525 Fragen; gesucht sind Werte über 300 der anderen Käufer im Text: 6 Treffer, alle die Zahl 1000 aus „per 1000 ms“.
+- K-980ec2 („under the pivot rule opus stated the …“): melden.stated_orders auf den Antworten von Versuch 35: 222 von 222; ebenso Tabelle 8. Umfang: opus, Pivot-Regel, kleine Runden, drei Läufe, mit beiden Texten.
 - K-4a1884 („four of the eight keep the costs …“): zaehlweise.py, Tabelle C.5, zweiter Teil. Zählweise: Intervall ganz unter null; kimi-k2.5 (-2.21) schließt null ein.
 - K-3f93be („By the points this is the same …“): zaehlweise.py, Tabelle C.10. Umfang: acht Modelle, 30 kleine Runden, Pivot-Regel. Zählweise: beide im Satz: nach Punkten sechs, nach Intervall eines.
 - K-eed9c0 („where they depart from a cost of …“): zaehlweise.py, Tabelle C.11. Zählweise: beide im Satz: nach Punkten sechs, mit dem ganzen Intervall über der Hälfte fünf.
