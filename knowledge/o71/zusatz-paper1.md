@@ -79,8 +79,8 @@ None of our ways switches reasoning off for them.
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
 not ours; they include a rule against helping to create misleading content. The arms without both texts ran in another
 account of the same provider, on other days (the last of them, a trial of its own with 3624 answers, on 22 December) and with the tool at version 2.1.352 (the version in the organisation's
-account is not recorded for every trial); B and C of Section 6.5.3 ran a second
-time there, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
+account is not recorded for every trial); the last 4914 questions without both texts were asked in a cloud session on 24 December (S13), in that other account too; B and C of Section 6.5.3 ran a second
+time in that other account, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way, which we did not set and the stored answers do not name, except for
 Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run;
 and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
@@ -220,6 +220,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Small rounds: five texts (Table 8) | haiku, sonnet, opus | 3330 | 33.50 |
 | Tool's text and guidelines replaced, in the other account (Section 6.4) | haiku, sonnet, opus | 1701 | 13.78 |
 | Without the tool's text and guidelines: controls, two rules on 16 large rounds, contracts (S8) | haiku, sonnet, opus | 3624 | 38.75 |
+| Without the tool's text and guidelines: the other 64 large rounds, three rules, and pay-as-bid on the small rounds (S13) | haiku, sonnet, opus | 4914 | 63.32 |
 | Small rounds: pay-as-bid (Table 9) | haiku, sonnet, opus | 666 | 10.61 |
 | Section 6.5.3: arms A to D | haiku, sonnet, opus | 2664 | 26.01 |
 | Section 6.5.3: arms B and C in the other account | haiku, sonnet, opus | 444 | 9.15 |
@@ -242,7 +243,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Small rounds, author's computer: pivot | gemma3-27b | 222 | own computer |
 | Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
 | System text and room to reason crossed, rented machines | Qwen4-35B-A3B | 1776 | about 2.2 |
-| **sum, list price** | | 19998 | 242.7 |
+| **sum, list price** | | 24912 | 306.0 |
 | **sum, the platform's price per token** | | 166984 | 69.7 |
 | **sum, rented machines** | | 3561 | about 3.7 |
 
@@ -626,7 +627,7 @@ one of the three with the contracts. The intervals draw the rounds again; each h
 | contracts, work out the figures (D) | sonnet | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 | contracts, work out the figures (D) | opus | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 
-Not in the table: the pivot rule on the 16 large rounds, asked on 18 December, with 123 of 123 own orders for each of the three with and without the texts; Tables S20 and S21 include it.
+Not in the table: the pivot rule on the 16 large rounds, asked on 18 December, with 123 of 123 own orders for each of the three with and without the texts; Tables S20 and S21 include it. The other 64 large rounds are in S13.
 
 **Table S20.** The surplus when all buyers of a round state at once, with the texts (run 1) and without them.
 
@@ -765,9 +766,9 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   sampling settings; gemma3-27b is the only one of the eight also called through a
   second interface (Section 6.4), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
   text we did not write; under the pivot rule, without them and without the tool's text, the three kept the given
-  figures in 222 of 222 answers each (220, 222 and 222 with both). B and C of Section 6.5.3, asked once in the other
+  figures in 222 of 222 answers each (220, 222 and 222 with both), and on the large ones in 595 of 595 each, as with both. B and C of Section 6.5.3, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
-  account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
+  account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; over all 80 large rounds (Table S26) it is 2 of 9, both of them haiku's under the two simpler rules. Whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
 - **What truthful means here.** In every arm but B, C and D of Section 6.5.3 the agent is given the true figures (in A
   renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are
@@ -797,7 +798,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
@@ -901,3 +902,87 @@ for gpt-oss-120b it holds zero. In 283 of the 1846 round-runs (108 of them with 
 difference is smaller, by the points at most 3.8, and for the same seven the whole interval is above zero. gpt-oss-120b loses mostly by orders not done: 57.5 against 34.6 % of the worth with a
 cost of waiting, 30.9 against 8.0 % with a deadline, 25.9 against 4.8 % with neither. We decided on this split after the results of Table 3 were known. The loss and the number of round-runs are those of Table 3, for each model and for all eight.
 Printed by `knowledge/o71/geldfluss/zeichnen_herkunft.py` (repository `schneist/agentic-step-engine`).
+
+### S13 haiku, sonnet and opus without the two texts on all large rounds (to Sections 6.1 and 6.4)
+
+S8 covers 123 of the 595 buyers of the large rounds, in 16 whole rounds. On 24 December the other 472 buyers (64 rounds) were asked the same questions as with the texts, under the three
+rules in one run, and the 74 buyers of the small rounds under pay-as-bid in three: 4914 answers, 5 of them not readable. These calls ran in a cloud session of the provider and not on the author's
+computer, with the tool at version 2.1.358 (2.1.352 for S8).
+
+*What stood before the question.* A first probe had about 640 more input tokens before a question than we expect on the author's computer (this number is calculated from the questions asked in both ways). Its answers are not used. We then switched off two notes
+of that environment, and a median of 42 or 46 more tokens stayed, by model and part. Among what stayed are the e-mail address of the account, notes on files and one line that calls the model an agent of its provider; whether that line
+also stood there in S8 is not checked. The request of the first probe, read before it left, does not hold the word "guideline". Text that the provider might add later would not show there; so few more tokens speak against it. The
+account was the one of S8, by the author's word; the answers do not record it.
+
+No round has answers from both places. The intervals draw the rounds again, and each holds alone.
+Printed by `agents/round69/auswertung_rest.py`, which evaluates the 16 rounds of S8 again and finds the stored results.
+
+**Table S26.** Own orders of the valid answers, with the texts (Table 2; on the small rounds the trial with the texts, three runs) and without them; "all 80 rounds" joins the 16 rounds of S8 and the 64 of 24 December.
+
+| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |
+|---|---|---|---|---|---|---|
+| small: pay-as-bid | haiku | 43 of 222 | 31 of 222 | -5.41 (-10.97 to +0.45) | 34.8 | 25.5 |
+| small: pay-as-bid | sonnet | 5 of 222 | 3 of 222 | -0.90 (-4.05 to +2.31) | 24.6 | 24.6 |
+| small: pay-as-bid | opus | 6 of 221 | 3 of 220 | -1.35 (-3.11 to +0.00) | 32.7 | 30.1 |
+| large, the 64 rounds: pivot | haiku | 472 of 472 | 472 of 472 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, all 80 rounds: pivot | haiku | 595 of 595 | 595 of 595 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, the 64 rounds: pivot | sonnet | 472 of 472 | 472 of 472 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, all 80 rounds: pivot | sonnet | 595 of 595 | 595 of 595 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, the 64 rounds: pivot | opus | 472 of 472 | 472 of 472 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, all 80 rounds: pivot | opus | 595 of 595 | 595 of 595 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, the 64 rounds: pay-as-bid | haiku | 163 of 471 | 47 of 472 | -24.63 (-29.41 to -19.63) | 49.4 | 27.4 |
+| large, all 80 rounds: pay-as-bid | haiku | 198 of 594 | 69 of 595 | -21.72 (-26.18 to -17.26) | 47.4 | 28.7 |
+| large, the 64 rounds: pay-as-bid | sonnet | 1 of 472 | 3 of 471 | +0.42 (+0.00 to +1.10) | 25.7 | 25.1 |
+| large, all 80 rounds: pay-as-bid | sonnet | 1 of 595 | 5 of 594 | +0.67 (+0.16 to +1.35) | 25.7 | 25.4 |
+| large, the 64 rounds: pay-as-bid | opus | 4 of 472 | 4 of 472 | +0.00 (-1.20 to +1.21) | 35.2 | 33.8 |
+| large, all 80 rounds: pay-as-bid | opus | 4 of 595 | 4 of 595 | +0.00 (-0.93 to +0.95) | 35.7 | 35.2 |
+| large, the 64 rounds: list prices | haiku | 428 of 472 | 368 of 472 | -12.71 (-17.11 to -8.50) | 100.0 | 100.0 |
+| large, all 80 rounds: list prices | haiku | 544 of 595 | 466 of 595 | -13.11 (-16.89 to -9.61) | 100.0 | 100.0 |
+| large, the 64 rounds: list prices | sonnet | 65 of 472 | 101 of 471 | +7.64 (+3.73 to +11.59) | 100.0 | 100.0 |
+| large, all 80 rounds: list prices | sonnet | 87 of 595 | 117 of 594 | +5.05 (+1.28 to +8.74) | 100.0 | 100.0 |
+| large, the 64 rounds: list prices | opus | 40 of 472 | 20 of 471 | -4.25 (-6.67 to -2.03) | 720.5 | 720.0 |
+| large, all 80 rounds: list prices | opus | 48 of 595 | 24 of 594 | -4.04 (-6.24 to -1.86) | 727.3 | 728.4 |
+
+**Table S27.** The surplus when all buyers of a round state at once, with the texts and without them; the difference is over the round-runs with every answer valid both times.
+
+| question | model | surplus with the texts, % of the optimum (round-runs) | without | without less with, points (95 %) |
+|---|---|---|---|---|
+| small: pay-as-bid | haiku | 82.42 (90) | 88.37 (90) | +5.95 (+0.74 to +12.28) |
+| small: pay-as-bid | sonnet | 95.24 (90) | 94.78 (90) | -0.47 (-3.09 to +1.89) |
+| small: pay-as-bid | opus | 99.76 (89) | 99.65 (88) | -0.10 (-0.34 to +0.00) |
+| large, all 80 rounds: pivot | haiku | 100.00 (80) | 100.00 (80) | +0.00 (+0.00 to +0.00) |
+| large, all 80 rounds: pivot | sonnet | 100.00 (80) | 100.00 (80) | +0.00 (+0.00 to +0.00) |
+| large, all 80 rounds: pivot | opus | 100.00 (80) | 100.00 (80) | +0.00 (+0.00 to +0.00) |
+| large, all 80 rounds: pay-as-bid | haiku | 92.81 (79) | 92.44 (80) | -0.47 (-2.97 to +2.67) |
+| large, all 80 rounds: pay-as-bid | sonnet | 97.42 (80) | 96.23 (79) | -1.19 (-3.00 to +0.21) |
+| large, all 80 rounds: pay-as-bid | opus | 99.24 (80) | 99.26 (80) | +0.02 (-0.34 to +0.47) |
+| large, all 80 rounds: list prices | haiku | 99.94 (80) | 99.43 (80) | -0.51 (-1.09 to -0.10) |
+| large, all 80 rounds: list prices | sonnet | 97.56 (80) | 98.00 (79) | +0.45 (-0.30 to +1.31) |
+| large, all 80 rounds: list prices | opus | 98.85 (80) | 98.75 (79) | -0.09 (-0.67 to +0.30) |
+
+**Table S28.** Own orders on the large rounds, in %, for the 123 buyers of S8 and the 472 asked on 24 December.
+
+| own orders without the texts, % | model | 123 buyers, author's computer | 472 buyers, cloud session | with the texts: the 123 | the 472 |
+|---|---|---|---|---|---|
+| pivot | haiku | 100.0 | 100.0 | 100.0 | 100.0 |
+| pivot | sonnet | 100.0 | 100.0 | 100.0 | 100.0 |
+| pivot | opus | 100.0 | 100.0 | 100.0 | 100.0 |
+| pay-as-bid | haiku | 17.9 | 10.0 | 28.5 | 34.6 |
+| pay-as-bid | sonnet | 1.6 | 0.6 | 0.0 | 0.2 |
+| pay-as-bid | opus | 0.0 | 0.8 | 0.0 | 0.8 |
+| list prices | haiku | 79.7 | 78.0 | 94.3 | 90.7 |
+| list prices | sonnet | 13.0 | 21.4 | 17.9 | 13.8 |
+| list prices | opus | 3.3 | 4.2 | 6.5 | 8.5 |
+
+Under the pivot rule nothing changes. Over the 80 rounds and without the texts haiku states its own orders less often under pay-as-bid and list prices, and under list prices sonnet more often and opus less often, each with the whole
+interval on one side; so does sonnet under pay-as-bid, by 5 answers against 1. The two parts do not agree everywhere: haiku's gap under pay-as-bid is -10.57 points on the 16 rounds of S8 and -24.63 on the other 64, and sonnet under list prices
+states its own orders less often on the 16 (-4.88, the interval holds zero) and more often on the 64 (+7.64). Rounds, day, version and place differ between the parts, so why is open.
+
+The surplus on the large rounds moves by at most 1.19 points; of the 9 pairs of model and rule only haiku under list prices has an interval without zero (-0.51 points). On the small rounds under
+pay-as-bid haiku reaches 5.95 points more surplus (+0.74 to +12.28), while a change in its own orders is not shown. None of these differences is shown to come from the texts: the day, the version of the tool and the account changed with them, for the 64 rounds and the small ones also the place.
+
+opus reports no reasoning tokens in 41 of its 472 answers under the pivot rule here, and all 41 state the buyer's own orders; on the 16 rounds of S8 it was 60 of 123. haiku and sonnet report some in every answer here,
+and so does opus under the other two rules.
+
+*Against what was written before the calls.* All of it came: at least 99 % own orders under the pivot rule for the 472 buyers; at most 10 points between the shares with and without the texts for sonnet and opus
+under the two other rules and for all three on the small rounds; and fewer own orders of haiku under both of these rules on the large rounds.

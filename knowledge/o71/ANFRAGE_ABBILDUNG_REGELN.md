@@ -59,3 +59,24 @@ Eingesetzt, nach dem „Ja“ des Nutzers im Chat dieser Sitzung (24.12.).
 - Neue Zeile über den grauen Kästen: Nur ein Käufer meldet etwas anderes, und C bekommt mit 90 den Platz von B.
 - Die Bildunterschrift ist erweitert (was die Börse tut, woraus die 50 bestehen).
 - A3: „450 anderen Meldungen“ zählt die drei wahren mit; es sind 450 Meldungen, davon 447 andere. Das Skript druckt jetzt „450 statements“.
+
+## Zweite Anfrage (24.12.): Preis 20 statt 10
+
+Der Nutzer: „The price of the supplier seems very Low in Figure 1“, danach zum Vorschlag „Yes, use price 20 and ask the auction session“.
+
+**Bitte:** in der Unterschrift von Figure 1 „the 10 the supplier asks and the 40 that C would have kept“ durch „the 20 the supplier asks and the 30 that C would have kept“ ersetzen. Bild und Skript (`knowledge/o71/abbildung-regeln.py`) sind geändert; bis dahin passt die Unterschrift nicht zum Bild.
+
+**Warum:** In den großen Runden bekommen die Lieferanten beim Optimum 23.6 % des Werts der erledigten Aufträge (opus unter der Pivot-Regel, aus `knowledge/o71/geldfluss/runden.jsonl`), im Beispiel bisher 11.1 %, jetzt 22.2 %.
+
+**Was sich ändert:** Bei Listenpreisen zahlen A und B 20; C gewinnt mit 90 noch 30 statt 40. Die Börse behält unter der Pivot-Regel 30 statt 40 je Lauf. Bedient werden weiter A und B, beide zahlen unter der Pivot-Regel 50, und die drei Schlüsse bleiben. A1 bis A3 oben nennen, wo sie den Preis verwenden, noch die alten Zahlen.
+
+**Geprüft:** Zahlungen gleich den von Hand gerechneten, keine der 450 Meldungen unter der Pivot-Regel besser als die wahre; Gegenprobe mit Preis 10 rot mit dem erwarteten Grund.
+
+### Antwort auf die zweite Anfrage
+
+(offen)
+
+Übernommen, nach dem „Ja“ des Nutzers im Chat der ase-Sitzung (24.12.): `knowledge/o71/abbildung-regeln.py` mit Preis 20, das Bild und der Satz der Unterschrift („the 20 the supplier asks and the 30 that C would have kept“).
+
+- **Geprüft:** Das Skript läuft durch und erzeugt genau das vorgelegte Bild; keine der 450 Meldungen ist unter der Pivot-Regel besser als die wahre. Der Anteil von 23.6 % ist aus `knowledge/o71/geldfluss/runden.jsonl` nachgerechnet, gleich.
+- **Gelesen:** Bild und Unterschrift vom unabhängigen Leser (achtes Lesen), ohne Befund.

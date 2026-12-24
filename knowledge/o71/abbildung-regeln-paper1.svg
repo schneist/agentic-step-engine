@@ -2,7 +2,7 @@
 <rect width="980" height="724" fill="#ffffff"/>
 <defs><pattern id="s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="8" fill="#ffffff" fill-opacity="0.75"/></pattern></defs>
 <text x="16" y="26" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">1  The situation: three runs wanted, capacity for two</text>
-<text x="16" y="52" font-size="17" fill="#555555" text-anchor="start">Each buyer wants one run. The supplier asks 10 for a run.</text>
+<text x="16" y="52" font-size="17" fill="#555555" text-anchor="start">Each buyer wants one run. The supplier asks 20 for a run.</text>
 <text x="16" y="89" font-size="17" fill="#191919" text-anchor="start">Buyer A</text>
 <rect x="96" y="72" width="300" height="22" fill="#5b6f86" fill-opacity="1"/>
 <text x="406" y="89" font-size="17" fill="#191919" text-anchor="start">worth 100</text>
@@ -27,37 +27,41 @@
 <text x="16" y="572" font-size="17" fill="#555555" text-anchor="start">If one buyer alone states another worth (when C states 90, it is served instead of B):</text>
 <text x="16" y="272" font-size="19" fill="#191919" text-anchor="start" font-weight="bold">List prices</text>
 <text x="16" y="296" font-size="17" fill="#555555" text-anchor="start">pay the supplier’s price</text>
-<rect x="30" y="479.0" width="66" height="17.0" fill="#8a8a8a" fill-opacity="1"/>
-<rect x="30" y="326.0" width="66" height="153.0" fill="#257de0" fill-opacity="1"/>
-<text x="63" y="408.5" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">90</text>
+<rect x="30" y="462.0" width="66" height="34.0" fill="#8a8a8a" fill-opacity="1"/>
+<text x="63" y="485.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">20</text>
+<rect x="30" y="326.0" width="66" height="136.0" fill="#257de0" fill-opacity="1"/>
+<text x="63" y="400.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">80</text>
 <text x="63" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">A</text>
-<text x="63" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 10</text>
-<rect x="126" y="479.0" width="66" height="17.0" fill="#8a8a8a" fill-opacity="1"/>
-<rect x="126" y="360.0" width="66" height="119.0" fill="#257de0" fill-opacity="1"/>
-<text x="159" y="425.5" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">70</text>
+<text x="63" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 20</text>
+<rect x="126" y="462.0" width="66" height="34.0" fill="#8a8a8a" fill-opacity="1"/>
+<text x="159" y="485.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">20</text>
+<rect x="126" y="360.0" width="66" height="102.0" fill="#257de0" fill-opacity="1"/>
+<text x="159" y="417.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">60</text>
 <text x="159" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">B</text>
-<text x="159" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 10</text>
+<text x="159" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 20</text>
 <rect x="222" y="411.0" width="66" height="85.0" fill="#ffffff" fill-opacity="1" stroke="#5b6f86" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="255" y="453.5" font-size="17" fill="#555555" text-anchor="middle">not</text>
 <text x="255" y="472.5" font-size="17" fill="#555555" text-anchor="middle">served</text>
 <text x="255" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">C</text>
 <text x="255" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 0</text>
 <rect x="14" y="584" width="308" height="92" fill="#f1f3f5" fill-opacity="1"/>
-<text x="24" y="608" font-size="17" fill="#191919" text-anchor="start">A states 60, pays 10: gains 0</text>
-<text x="24" y="634" font-size="17" fill="#191919" text-anchor="start">C states 90, pays 10: gains 40</text>
+<text x="24" y="608" font-size="17" fill="#191919" text-anchor="start">A states 60, pays 20: gains 0</text>
+<text x="24" y="634" font-size="17" fill="#191919" text-anchor="start">C states 90, pays 20: gains 30</text>
 <text x="24" y="664" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">Overstating can pay off</text>
 <text x="342" y="272" font-size="19" fill="#191919" text-anchor="start" font-weight="bold">Pay-as-bid</text>
 <text x="342" y="296" font-size="17" fill="#555555" text-anchor="start">pay what you state</text>
-<rect x="356" y="479.0" width="66" height="17.0" fill="#8a8a8a" fill-opacity="1"/>
-<rect x="356" y="326.0" width="66" height="153.0" fill="#e8722c" fill-opacity="1"/>
-<rect x="356" y="326.0" width="66" height="153.0" fill="url(#s)"/>
-<text x="389" y="408.5" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">90</text>
+<rect x="356" y="462.0" width="66" height="34.0" fill="#8a8a8a" fill-opacity="1"/>
+<text x="389" y="485.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">20</text>
+<rect x="356" y="326.0" width="66" height="136.0" fill="#e8722c" fill-opacity="1"/>
+<rect x="356" y="326.0" width="66" height="136.0" fill="url(#s)"/>
+<text x="389" y="400.0" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">80</text>
 <text x="389" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">A</text>
 <text x="389" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 100</text>
-<rect x="452" y="479.0" width="66" height="17.0" fill="#8a8a8a" fill-opacity="1"/>
-<rect x="452" y="360.0" width="66" height="119.0" fill="#e8722c" fill-opacity="1"/>
-<rect x="452" y="360.0" width="66" height="119.0" fill="url(#s)"/>
-<text x="485" y="425.5" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">70</text>
+<rect x="452" y="462.0" width="66" height="34.0" fill="#8a8a8a" fill-opacity="1"/>
+<text x="485" y="485.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">20</text>
+<rect x="452" y="360.0" width="66" height="102.0" fill="#e8722c" fill-opacity="1"/>
+<rect x="452" y="360.0" width="66" height="102.0" fill="url(#s)"/>
+<text x="485" y="417.0" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">60</text>
 <text x="485" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">B</text>
 <text x="485" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 80</text>
 <rect x="548" y="411.0" width="66" height="85.0" fill="#ffffff" fill-opacity="1" stroke="#5b6f86" stroke-width="1.5" stroke-dasharray="5 4"/>
@@ -71,18 +75,20 @@
 <text x="350" y="664" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">Understating can pay off</text>
 <text x="668" y="272" font-size="19" fill="#191919" text-anchor="start" font-weight="bold">Pivot rule</text>
 <text x="668" y="296" font-size="17" fill="#555555" text-anchor="start">pay what your run costs others</text>
-<rect x="682" y="479.0" width="66" height="17.0" fill="#8a8a8a" fill-opacity="1"/>
-<rect x="682" y="411.0" width="66" height="68.0" fill="#e8722c" fill-opacity="1"/>
-<rect x="682" y="411.0" width="66" height="68.0" fill="url(#s)"/>
-<text x="715" y="451.0" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">40</text>
+<rect x="682" y="462.0" width="66" height="34.0" fill="#8a8a8a" fill-opacity="1"/>
+<text x="715" y="485.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">20</text>
+<rect x="682" y="411.0" width="66" height="51.0" fill="#e8722c" fill-opacity="1"/>
+<rect x="682" y="411.0" width="66" height="51.0" fill="url(#s)"/>
+<text x="715" y="442.5" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">30</text>
 <rect x="682" y="326.0" width="66" height="85.0" fill="#257de0" fill-opacity="1"/>
 <text x="715" y="374.5" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">50</text>
 <text x="715" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">A</text>
 <text x="715" y="539" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">pays 50</text>
-<rect x="778" y="479.0" width="66" height="17.0" fill="#8a8a8a" fill-opacity="1"/>
-<rect x="778" y="411.0" width="66" height="68.0" fill="#e8722c" fill-opacity="1"/>
-<rect x="778" y="411.0" width="66" height="68.0" fill="url(#s)"/>
-<text x="811" y="451.0" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">40</text>
+<rect x="778" y="462.0" width="66" height="34.0" fill="#8a8a8a" fill-opacity="1"/>
+<text x="811" y="485.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">20</text>
+<rect x="778" y="411.0" width="66" height="51.0" fill="#e8722c" fill-opacity="1"/>
+<rect x="778" y="411.0" width="66" height="51.0" fill="url(#s)"/>
+<text x="811" y="442.5" font-size="17" fill="#191919" text-anchor="middle" stroke="#e8722c" stroke-width="7" paint-order="stroke" font-weight="bold">30</text>
 <rect x="778" y="360.0" width="66" height="51.0" fill="#257de0" fill-opacity="1"/>
 <text x="811" y="391.5" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">30</text>
 <text x="811" y="518" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">B</text>

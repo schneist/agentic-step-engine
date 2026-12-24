@@ -111,7 +111,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-e3974d („Allowed to reason in writing before the …“): vergleich65.py: 17.4 bis 50.9 %, qwen3-235b 102 bis 162 von 222. Umfang: acht Modelle gegen drei, kleine Runden, Pivot-Regel, Platz zum Rechnen.
 - K-7c52a3 („By the points alone, the surplus lost …“): vergleich65.py; ergänzt am 23.12.: „By the points alone“. Umfang: gpt-oss-120b um 0.45. Zählweise: nach Punkten, im Satz gesagt; nach Intervallen 3 und 2 (frage_ueberschuss.py).
 - K-e9ef6d („In 24 of the 27 pairs of …“): round69/auswertung69.py. Zählweise: Paare von Modell und Frage, höchstens 10 Punkte; keine Modelle.
-- K-50339a („opus at times reports none: without the …“): round69/auswertung69.py, Tabelle S21: 115 von 115 und 60 von 60. Umfang: opus ohne die Texte unter der Pivot-Regel; andere Fragen stehen in Tabelle S21.
+- K-d78d1f („opus at times reports none: without the …“): round69/auswertung69.py, Tabelle S21: 115 von 115 und 60 von 60; round69/auswertung_rest.py: 41 von 41. Umfang: opus ohne die Texte unter der Pivot-Regel; andere Fragen stehen in Tabelle S21.
 - K-b38f57 („gemma3-27b, one of the eight, states its …“): vergleich_gemma.py: +13.51, Überschuss 64.91 gegen 67.78 % mit null im Intervall. Zählweise: „one of the eight“ benennt gemma3-27b, keine Zählung.
 - K-7f8fcc („The system text moves 3 of the …“): round68/vergleich68.py, Tabelle S3b. Zählweise: Intervall.
 - K-c40b5f („the one for the other case, that …“): round68/vergleich68.py: Rangkorrelation 0.28 bis 0.69 statt mindestens 0.8. Umfang: drei Zellen gegen die ohne beides.
@@ -130,7 +130,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-0de19c („With all buyers of a round stating …“): vergleich67.py: 90 Rundenläufe je Modell und Arm, einmal 86. Umfang: haiku, sonnet und opus, Arme B und C.
 - K-8b6dea („seven of the eight report no reasoning. …“): nachdenken_acht.py: 0 von 10461 und 0 von 10415 Antworten je Modell; gpt-oss-120b in allen. Umfang: Versuche 62 bis 65, 67, 68 und 70 bis 72, also alle mit den acht (63, 70 bis 72 am 23.12. nachgezählt). Zählweise: Modelle ohne eine einzige Meldung; „one of the eight“ benennt gemma3-27b.
 - K-00058f („with every round-run counted (Table 6) each …“): round72/auswertung72.py, S6. Umfang: Differenzen von Tabelle 6, alle Rundenläufe gegen die Paare mit gültigen Antworten.
-- K-475383 („- Supplementary material: the counts, probes, machines …“): Liste der Anhänge; Tabelle S4. Umfang: jede Serie der Tabelle S4, wie bei K-b1a311.
+- K-ce9ba5 („- Supplementary material: the counts, probes, machines …“): Liste der Anhänge; Tabelle S4. Umfang: jede Serie der Tabelle S4, wie bei K-b1a311.
 
 ## Folgt aus dem Bau der Regeln oder steht im Beweis (Anhang A)
 
@@ -173,4 +173,5 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-f6a6e0 („"Orders not done" is no loss by …“): geldfluss/zeichnen.py: Anteil nicht erledigter Aufträge bei 100.00 % des Optimums. Umfang: große Runden, wahre Meldungen.
 - K-3b8922 („By the points, average amounts for the …“): reparaturen/zeichnen.py, A1; Tabelle 5 (gpt-oss-120b: Intervall hält null). Umfang: die acht, je 4 Arten im Markt; nach den Punkten. Zählweise: höchster der vier Anteile; Unterschiede ohne Intervall außer Tabelle 5.
 - K-10da3a („Choose: the agent picks a supplier or …“): Beschreibung der Arten in 6.3 und S6. Umfang: Erklärung der Wörter im Bild, keine Zählung.
+- K-8c5a76 („Over all 80, without the texts, haiku …“): round69/auswertung_rest.py, Tabelle S26. Umfang: haiku, 595 Käufer; 594 und 595 gültige Antworten; ein Lauf.
 - K-cabe20 („None of these eight ways does so …“): reparaturen/zeichnen.py, A4 (höchstens 6 von 8 Modellen je Art). Umfang: 8 Arten, 8 Modelle, Linien 96.24 und 95.96.
