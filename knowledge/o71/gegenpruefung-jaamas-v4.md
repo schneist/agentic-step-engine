@@ -536,3 +536,12 @@ Seinem Wortlaut folgen die neuen Sätze bis auf Punkt 3 („for which the large 
 
 - K-408184 (Zusatz S1): `qwen4_ohne_zeit.py`, 221 weniger 205. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
 - K-fba17f (Zusatz S10): README von auction ab „Trial 61“. Umfang: alle Arme seit dem 16.12.; die vier Ausnahmen wie bisher, die neue Serie gehört zu „self-hosted runs“.
+
+## Wer den Überschuss behält (24. Dezember)
+
+Neu in 6.2, Figure 3, S11 und Tabelle S24, angeregt von der Review-Sitzung (`ANFRAGE_ABBILDUNG_GELDFLUSS.md`), auf das „Ja“ des Nutzers. Rechnung und Aussagen A1 bis A4: `geldfluss/README.md`. Gegenproben: ein geänderter Wert in Tabelle 4 und eine geänderte Zeile in `runden.jsonl` brechen `zeichnen.py` mit der erwarteten Meldung ab.
+
+- K-bc981f (Zusatz S11): `geldfluss/rechnen.py`. Umfang: 6397 Runden-Läufe, 12 Modelle, drei Regeln, große Runden.
+- K-2004f1 (Zusatz S11): `rechnen.py` und `zeichnen.py` brechen bei einer Abweichung ab. Umfang: jede Zeile von `runden.jsonl`; 24 Unterschiede der Tabelle 4.
+- K-ce3426 (Zusatz S11): `zeichnen.py`. Umfang: Beschriftung der Tabelle S24, je Modell die Runden-Läufe mit lauter gültigen Antworten.
+- K-e71b67 (Zusatz S11): Nachrechnung an den Rohantworten der Versuche 42 und 62. Umfang: 51 von 51 Runden-Läufen unter pay-as-bid, in denen alle Käufer die wahren Zahlen melden.

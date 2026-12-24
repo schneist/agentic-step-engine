@@ -3,14 +3,18 @@
 
     zeichnen.py OUT.svg [MODELL]     Vorgabe opus
 
-Anteile am wahren Wert aller Aufträge, über alle Runden summiert. Prüft: Die fünf Teile geben zusammen den ganzen Wert;
-beide gezeichneten Regeln haben dieselben Runden. Ein negativer Teil lässt sich nicht zeichnen: Exit 1.
+Anteile am wahren Wert aller Aufträge, über alle Runden summiert. Die Tabelle für das Zusatzmaterial nimmt
+den Median über die Runden-Läufe und zählt die, in denen alle Käufer zusammen weniger als nichts behalten. Prüft: Die fünf
+Teile geben zusammen den ganzen Wert; der Unterschied des Überschusses und die Zahl der Runden stehen so in Tabelle 4 des
+Entwurfs; beide gezeichneten Regeln haben dieselben Runden. Ein negativer Teil lässt sich nicht zeichnen: Exit 1.
 """
-import json, sys
+import json, re, statistics, sys
 from collections import defaultdict
 from pathlib import Path
 
 RULES = [("pivot", "Pivot rule"), ("pay-as-bid", "Pay-as-bid")]
+NAMEN = {"qwen4-35b": "Qwen4-35B-A3B"}
+REIHE = ["haiku", "sonnet", "opus", "kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b", "qwen4-35b"]
 PARTS = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Exchange keeps", "#e8722c"), ("suppliers", "Suppliers get", "#8a8a8a"),
          ("time", "Lost to time", "#b9b9b9"), ("undone", "Orders not done", "#dedede")]
 INK, MUTED = "#191919", "#555555"
@@ -21,6 +25,36 @@ def teile(zeilen):
     assert sum(t.values()) == s["all"], ("the parts add up to the worth of all orders", t, s["all"])
     return {k: 100 * v / s["all"] for k, v in t.items()}, 100 * s["surplus"] / s["optimum"]
 
+def mittel(zeilen, f):
+    """je Runde das Mittel von f über ihre gültigen Läufe"""
+    je = defaultdict(list)
+    for z in zeilen:
+        je[z["round"]].append(f(z))
+    return {k: sum(v) / len(v) for k, v in je.items()}
+
+def tabelle(je):
+    """Table S24. Median über die Runden-Läufe, weil einzelne Meldungen in Millionenhöhe jede Summe der acht bestimmen."""
+    entwurf = (Path(__file__).parent.parent / "entwurf-paper1.md").read_text()
+    print("\n| model | pivot rule: median share, % | below zero | pay-as-bid: median share, % | below zero | less than under the pivot rule | list prices: median share, % | below zero |\n|" + "---|" * 8)
+    for m in dict.fromkeys(m for m, _ in je):
+        for spalte, r in ((1, "pay-as-bid"), (3, "list-price")):
+            x, y, o = mittel(je[m, "pivot"], lambda z: z["surplus"]), mittel(je[m, r], lambda z: z["surplus"]), mittel(je[m, r], lambda z: z["optimum"])
+            beide = x.keys() & y.keys()
+            zelle = re.search(rf"^\| {re.escape(NAMEN.get(m, m))} \|(.*)\|$", entwurf[entwurf.index("**Table 4.**"):], re.M)[1].split("|")
+            soll = f"{100 * sum(y[k] - x[k] for k in beide) / sum(o[k] for k in beide):+.2f}", str(len(beide))
+            assert (zelle[spalte - 1].split()[0], zelle[spalte].strip()) == soll, ("Table 4", m, r, zelle, soll)
+        zellen = []
+        for r in ("pivot", "pay-as-bid", "list-price"):
+            zs = je[m, r]
+            zellen += [f"{statistics.median(100 * z['buyers'] / z['all'] for z in zs):.2f}", f"{sum(z['buyers'] < 0 for z in zs)} of {len(zs)}"]
+            if r == "pay-as-bid":
+                x, y = (mittel(je[m, q], lambda z: z["buyers"]) for q in ("pivot", r))
+                zellen.append(f"{sum(y[k] < x[k] for k in x.keys() & y.keys())} of {len(x.keys() & y.keys())}")
+        print(f"| {NAMEN.get(m, m)} | " + " | ".join(zellen) + " |")
+    acht = REIHE[3:11]
+    print("\nthe eight together, round-runs in which the buyers end below zero: " + "; ".join(
+        f"{r} {sum(z['buyers'] < 0 for m in acht for z in je[m, r])} of {sum(len(je[m, r]) for m in acht)}" for r in ("pivot", "pay-as-bid", "list-price")))
+
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
@@ -28,17 +62,12 @@ def main():
     je = defaultdict(list)
     for z in map(json.loads, (Path(__file__).parent / "runden.jsonl").read_text().splitlines()):
         je[z["model"], z["rule"]].append(z)
-    print("| model | rule | rounds | " + " | ".join(n.lower() for _, n, _ in PARTS) + " | surplus, % of optimum |\n|---|---|---|" + "---|" * 6)
+    je = {(m, r): je[m, r] for m in REIHE for r in ("pivot", "pay-as-bid", "list-price") if (m, r) in je}
+    print("| model | rule | round-runs | " + " | ".join(n.lower() for _, n, _ in PARTS) + " | surplus, % of optimum |\n|---|---|---|" + "---|" * 6)
     for (m, r), zs in je.items():
         t, u = teile(zs)
         print(f"| {m} | {r} | {len(zs)} | " + " | ".join(f"{t[k]:.2f}" for k, _, _ in PARTS) + f" | {u:.2f} |")
-    print("\n| model | rounds valid under both | pay-as-bid less pivot, points: buyers | exchange | buyers keep less in | exchange keeps more in |\n|---|---|---|---|---|---|")
-    for m in dict.fromkeys(m for m, _ in je):
-        p, b = ({z["round"]: z for z in je[m, r]} for r, _ in RULES)
-        beide = sorted(p.keys() & b.keys()); alle = sum(p[i]["all"] for i in beide)
-        kauf = [b[i]["buyers"] - p[i]["buyers"] for i in beide]
-        boerse = [b[i]["paid"] - b[i]["suppliers"] - p[i]["paid"] + p[i]["suppliers"] for i in beide]
-        print(f"| {m} | {len(beide)} | {100 * sum(kauf) / alle:+.2f} | {100 * sum(boerse) / alle:+.2f} | {sum(x < 0 for x in kauf)} | {sum(x > 0 for x in boerse)} |")
+    tabelle(je)
     runden = [{z["round"] for z in je[modell, r]} for r, _ in RULES]
     if runden[0] != runden[1]:
         sys.exit(f"geldfluss: {modell} has different rounds under the two rules")

@@ -269,7 +269,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
-`round72/auswertung72.py`; Table 9 `vergleich67.py`; Figure 2 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` in the repository `schneist/agentic-step-engine`.
+`round72/auswertung72.py`; Table 9 `vergleich67.py`; Figure 2 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` in the repository `schneist/agentic-step-engine`; Figure 3 and Table S24 come from `knowledge/o71/geldfluss` there.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
 
@@ -797,7 +797,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3), the comparison of the rules in Table 4, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3), the comparison of the rules in Table 4, who keeps the surplus (S11), the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
@@ -826,3 +826,39 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   with every round-run counted (Table 6) each difference keeps its sign. A worth of 0 may mean "do not have it done"; leaving the order out has that effect.
 - **Theory.** Proposition 1 is the Vickrey–Clarke–Groves argument in a new setting; under quantity discounts the pivot
   rule can run a deficit (Section 3).
+
+### S11 Who keeps the surplus (to Section 6.2)
+
+For haiku, sonnet, opus, the eight and Qwen4-35B-A3B, each round-run of the 80 large rounds in which all answers are valid was settled
+again from the raw answers, under each of the three rules. What the buyers of a round keep together is the true worth of their orders done, less their true costs of
+time and less what they pay; the exchange keeps what the buyers pay less what the suppliers get. The first three and
+Qwen4-35B-A3B have one run, the eight three. The surplus and the optimum of every round-run equal those stored with the
+trials, and the differences between the rules equal those of Table 4.
+
+**Table S24.** What the buyers of a round keep together, in % of the true worth of all their orders: the median over the round-runs, and
+the number of round-runs in which they end below zero. "Less than under the pivot rule": rounds valid under both rules in
+which the buyers keep less under pay-as-bid, each round with the mean over its valid runs.
+
+| model | pivot rule: median share, % | below zero | pay-as-bid: median share, % | below zero | less than under the pivot rule | list prices: median share, % | below zero |
+|---|---|---|---|---|---|---|---|
+| haiku | 56.16 | 0 of 80 | 37.52 | 2 of 79 | 79 of 79 | 55.30 | 0 of 80 |
+| sonnet | 56.16 | 0 of 80 | 47.19 | 0 of 80 | 80 of 80 | 54.52 | 0 of 80 |
+| opus | 56.16 | 0 of 80 | 39.98 | 0 of 80 | 80 of 80 | 54.97 | 0 of 80 |
+| kimi-k2.5 | 51.15 | 7 of 219 | -0.52 | 108 of 208 | 79 of 80 | 47.11 | 20 of 223 |
+| glm-5 | 47.20 | 16 of 224 | -2.54 | 138 of 233 | 77 of 80 | 46.87 | 8 of 230 |
+| deepseek-v3.2 | 49.26 | 13 of 219 | -9.20 | 192 of 224 | 79 of 80 | 44.21 | 20 of 233 |
+| qwen3-235b | 45.20 | 25 of 234 | -7.73 | 187 of 225 | 77 of 79 | 49.73 | 3 of 232 |
+| nova-pro | 55.17 | 1 of 232 | -7.33 | 219 of 232 | 80 of 80 | 39.94 | 23 of 135 |
+| mistral-large-3 | 43.20 | 20 of 239 | -2.03 | 153 of 240 | 78 of 80 | 43.22 | 21 of 238 |
+| gpt-oss-120b | 38.63 | 8 of 239 | 0.00 | 118 of 239 | 78 of 80 | 42.92 | 26 of 240 |
+| gemma3-27b | 35.61 | 55 of 240 | -19.24 | 216 of 239 | 79 of 80 | 48.11 | 14 of 240 |
+| Qwen4-35B-A3B | 54.99 | 2 of 73 | 0.00 | 36 of 75 | 66 of 68 | 50.60 | 2 of 73 |
+
+Taken together, the buyers of the eight end below zero in 145 of 1846 round-runs under the pivot rule, 1331 of 1840 under
+pay-as-bid and 135 of 1771 under list prices. The table gives medians, not sums, because single answers would decide the sums: under pay-as-bid
+150 of 14192 answers of the eight state a worth of 100000 or more (133 of them from gpt-oss-120b, up to 1000000000), where the true ones go up to 1500.
+
+That a buyer with its true figures keeps nothing under pay-as-bid follows from the rule; in the 51 round-runs in which all
+buyers state them, the buyers keep exactly zero in 51. An overstated worth or an understated cost of time lets a buyer pay more
+than the outcome is worth to it. We did not separate the two here. gemini-hydrogen-low is missing, because its answers under pay-as-bid on the large rounds are not in our archive.
+We decided on this calculation after the results were known. It was made by `knowledge/o71/geldfluss/rechnen.py` and printed by `zeichnen.py` there (repository `schneist/agentic-step-engine`).

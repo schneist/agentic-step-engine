@@ -39,6 +39,9 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-c07e18 („With them it departs from the worths …“): qwen4_ohne_zeit.py: 221 weniger 205 sind 16; obere Grenze +4.10. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
 - K-d3e397 („Of the true figures, each agent sees …“): `cases.json` und Texte der Versuche 35, 42, 45 und 62. Umfang: alle 2525 Fragen; gesucht sind Werte über 300 der anderen Käufer im Text: 6 Treffer, alle die Zahl 1000 aus „per 1000 ms“.
 - K-980ec2 („under the pivot rule opus stated the …“): melden.stated_orders auf den Antworten von Versuch 35: 222 von 222; ebenso Tabelle 8. Umfang: opus, Pivot-Regel, kleine Runden, drei Läufe, mit beiden Texten.
+- K-ed9487 („With opus the surplus is nearly the …“): geldfluss/zeichnen.py, A1. Umfang: opus, 80 große Runden, ein Lauf, Pivot-Regel und pay-as-bid.
+- K-168ebe („Where the true worth of all orders …“): geldfluss/zeichnen.py. Umfang: opus, alle 80 großen Runden, unter beiden Regeln dieselben (vom Skript geprüft).
+- K-98eafa („"Orders not done" is no loss by …“): geldfluss/zeichnen.py: Anteil nicht erledigter Aufträge bei 100.00 % des Optimums. Umfang: opus, Pivot-Regel, 80 große Runden.
 - K-4a1884 („four of the eight keep the costs …“): zaehlweise.py, Tabelle C.5, zweiter Teil. Zählweise: Intervall ganz unter null; kimi-k2.5 (-2.21) schließt null ein.
 - K-3f93be („By the points this is the same …“): zaehlweise.py, Tabelle C.10. Umfang: acht Modelle, 30 kleine Runden, Pivot-Regel. Zählweise: beide im Satz: nach Punkten sechs, nach Intervall eines.
 - K-eed9c0 („where they depart from a cost of …“): zaehlweise.py, Tabelle C.11. Zählweise: beide im Satz: nach Punkten sechs, mit dem ganzen Intervall über der Hälfte fünf.
@@ -127,7 +130,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-0de19c („With all buyers of a round stating …“): vergleich67.py: 90 Rundenläufe je Modell und Arm, einmal 86. Umfang: haiku, sonnet und opus, Arme B und C.
 - K-8b6dea („seven of the eight report no reasoning. …“): nachdenken_acht.py: 0 von 10461 und 0 von 10415 Antworten je Modell; gpt-oss-120b in allen. Umfang: Versuche 62 bis 65, 67, 68 und 70 bis 72, also alle mit den acht (63, 70 bis 72 am 23.12. nachgezählt). Zählweise: Modelle ohne eine einzige Meldung; „one of the eight“ benennt gemma3-27b.
 - K-00058f („with every round-run counted (Table 6) each …“): round72/auswertung72.py, S6. Umfang: Differenzen von Tabelle 6, alle Rundenläufe gegen die Paare mit gültigen Antworten.
-- K-0d1998 („- Supplementary material: the counts, probes, machines …“): Liste der Anhänge; Tabelle S4. Umfang: jede Serie der Tabelle S4, wie bei K-b1a311.
+- K-87d7c4 („- Supplementary material: the counts, probes, machines …“): Liste der Anhänge; Tabelle S4. Umfang: jede Serie der Tabelle S4, wie bei K-b1a311.
 
 ## Folgt aus dem Bau der Regeln oder steht im Beweis (Anhang A)
 
