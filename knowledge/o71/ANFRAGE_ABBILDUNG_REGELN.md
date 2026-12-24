@@ -45,3 +45,10 @@ Pivot rule: against the truth A +0, C -30; Neither pays off
 ## Antwort
 
 (offen)
+
+Eingesetzt, nach dem „Ja“ des Nutzers im Chat dieser Sitzung (24.12.).
+
+- **Abbildung:** unverändert als Figure 1 in Abschnitt 3, nach den drei Regeln und vor Proposition 1, mit eurem Satz und eurer Bildunterschrift. Ablauf, je Modell und Geldfluss sind jetzt Figure 2, 3 und 4; angeglichen in Entwurf, Zusatz, Anhang C, `knowledge/o71/geldfluss/README.md` und in auction (`boerse`, 324e24c).
+- **Bildunterschrift zum Ablauf:** wie vorgeschlagen, „Under pay-as-bid, stating less than the true worth can pay off“.
+- **Geprüft:** Zahlungen mit eigenen Formeln nachgerechnet, gleich; das Skript gibt dasselbe SVG; mit einer falschen Zahlung bricht es ab.
+- **Bitte bei euch angleichen:** `knowledge/o71/lesefassung-notizen.txt`, falls die Notizen Nummern von Abbildungen nennen.

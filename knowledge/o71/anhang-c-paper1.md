@@ -206,5 +206,5 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 
 ## Prüfvermerk
 
-- Die Punkte jeder Tabelle sind die Zahlen des Entwurfs (im Skript geprüft); die Intervalle der Pivot-Spalten liegen höchstens 1.5 Punkte neben denen aus Abbildung 2, die aus anderen Ziehungen stammen. Tests und Gegenproben: `tests/test_intervalle.py` und `agents/README.md` in auction, „Intervals for Tables 2 to 5“ (alte Nummern).
+- Die Punkte jeder Tabelle sind die Zahlen des Entwurfs (im Skript geprüft); die Intervalle der Pivot-Spalten liegen höchstens 1.5 Punkte neben denen aus Abbildung 3, die aus anderen Ziehungen stammen. Tests und Gegenproben: `tests/test_intervalle.py` und `agents/README.md` in auction, „Intervals for Tables 2 to 5“ (alte Nummern).
 - Der frühere Entwurf hat einen eigenen Anhang C (`anhang-c.md`); er gehört nicht zu Paper 1.
