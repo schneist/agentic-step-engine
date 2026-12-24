@@ -35,7 +35,7 @@ def mittel(zeilen, f):
 def tabelle(je):
     """Table S24. Median über die Runden-Läufe, weil einzelne Meldungen in Millionenhöhe jede Summe der acht bestimmen."""
     entwurf = (Path(__file__).parent.parent / "entwurf-paper1.md").read_text()
-    print("\n| model | pivot rule: median share, % | below zero | pay-as-bid: median share, % | below zero | less than under the pivot rule | list prices: median share, % | below zero |\n|" + "---|" * 8)
+    print("\n| model | pivot rule: median share, % | below zero | pay-as-bid: median share, % | below zero | pay-as-bid: rounds with less than under the pivot rule | list prices: median share, % | below zero | list prices: rounds with more than under the pivot rule |\n|" + "---|" * 9)
     for m in dict.fromkeys(m for m, _ in je):
         for spalte, r in ((1, "pay-as-bid"), (3, "list-price")):
             x, y, o = mittel(je[m, "pivot"], lambda z: z["surplus"]), mittel(je[m, r], lambda z: z["surplus"]), mittel(je[m, r], lambda z: z["optimum"])
@@ -47,13 +47,19 @@ def tabelle(je):
         for r in ("pivot", "pay-as-bid", "list-price"):
             zs = je[m, r]
             zellen += [f"{statistics.median(100 * z['buyers'] / z['all'] for z in zs):.2f}", f"{sum(z['buyers'] < 0 for z in zs)} of {len(zs)}"]
-            if r == "pay-as-bid":
+            if r != "pivot":
                 x, y = (mittel(je[m, q], lambda z: z["buyers"]) for q in ("pivot", r))
-                zellen.append(f"{sum(y[k] < x[k] for k in x.keys() & y.keys())} of {len(x.keys() & y.keys())}")
+                zahl = sum(y[k] < x[k] if r == "pay-as-bid" else y[k] > x[k] for k in x.keys() & y.keys())
+                zellen.append(f"{zahl} of {len(x.keys() & y.keys())}")
         print(f"| {NAMEN.get(m, m)} | " + " | ".join(zellen) + " |")
     acht = REIHE[3:11]
     print("\nthe eight together, round-runs in which the buyers end below zero: " + "; ".join(
         f"{r} {sum(z['buyers'] < 0 for m in acht for z in je[m, r])} of {sum(len(je[m, r]) for m in acht)}" for r in ("pivot", "pay-as-bid", "list-price")))
+    for r in ("pivot", "pay-as-bid", "list-price"):
+        je_modell = sorted((100 * sum(z["buyers"] < 0 for z in je[m, r]) / len(je[m, r]), m) for m in acht)
+        print(f"{r}: below zero in {je_modell[0][0]:.1f} ({je_modell[0][1]}) to {je_modell[-1][0]:.1f} % ({je_modell[-1][1]}) of a model's round-runs")
+    minus = [z["suppliers"] - z["paid"] for z in je["opus", "pivot"] if z["paid"] < z["suppliers"]]
+    print(f"opus, pivot: the exchange is below zero in {len(minus)} of {len(je['opus', 'pivot'])} rounds, together {sum(minus)}")
 
 def main():
     if len(sys.argv) not in (2, 3):

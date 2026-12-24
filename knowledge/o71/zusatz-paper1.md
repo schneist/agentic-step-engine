@@ -836,26 +836,27 @@ Qwen4-35B-A3B have one run, the eight three. The surplus and the optimum of ever
 trials, and the differences between the rules equal those of Table 4.
 
 **Table S24.** What the buyers of a round keep together, in % of the true worth of all their orders: the median over the round-runs, and
-the number of round-runs in which they end below zero. "Less than under the pivot rule": rounds valid under both rules in
-which the buyers keep less under pay-as-bid, each round with the mean over its valid runs.
+the number of round-runs in which they end below zero. The columns that compare rounds with the pivot rule count
+the rounds valid under both rules, each with the mean over its valid runs.
 
-| model | pivot rule: median share, % | below zero | pay-as-bid: median share, % | below zero | less than under the pivot rule | list prices: median share, % | below zero |
-|---|---|---|---|---|---|---|---|
-| haiku | 56.16 | 0 of 80 | 37.52 | 2 of 79 | 79 of 79 | 55.30 | 0 of 80 |
-| sonnet | 56.16 | 0 of 80 | 47.19 | 0 of 80 | 80 of 80 | 54.52 | 0 of 80 |
-| opus | 56.16 | 0 of 80 | 39.98 | 0 of 80 | 80 of 80 | 54.97 | 0 of 80 |
-| kimi-k2.5 | 51.15 | 7 of 219 | -0.52 | 108 of 208 | 79 of 80 | 47.11 | 20 of 223 |
-| glm-5 | 47.20 | 16 of 224 | -2.54 | 138 of 233 | 77 of 80 | 46.87 | 8 of 230 |
-| deepseek-v3.2 | 49.26 | 13 of 219 | -9.20 | 192 of 224 | 79 of 80 | 44.21 | 20 of 233 |
-| qwen3-235b | 45.20 | 25 of 234 | -7.73 | 187 of 225 | 77 of 79 | 49.73 | 3 of 232 |
-| nova-pro | 55.17 | 1 of 232 | -7.33 | 219 of 232 | 80 of 80 | 39.94 | 23 of 135 |
-| mistral-large-3 | 43.20 | 20 of 239 | -2.03 | 153 of 240 | 78 of 80 | 43.22 | 21 of 238 |
-| gpt-oss-120b | 38.63 | 8 of 239 | 0.00 | 118 of 239 | 78 of 80 | 42.92 | 26 of 240 |
-| gemma3-27b | 35.61 | 55 of 240 | -19.24 | 216 of 239 | 79 of 80 | 48.11 | 14 of 240 |
-| Qwen4-35B-A3B | 54.99 | 2 of 73 | 0.00 | 36 of 75 | 66 of 68 | 50.60 | 2 of 73 |
+| model | pivot rule: median share, % | below zero | pay-as-bid: median share, % | below zero | pay-as-bid: rounds with less than under the pivot rule | list prices: median share, % | below zero | list prices: rounds with more than under the pivot rule |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 56.16 | 0 of 80 | 37.52 | 2 of 79 | 79 of 79 | 55.30 | 0 of 80 | 21 of 80 |
+| sonnet | 56.16 | 0 of 80 | 47.19 | 0 of 80 | 80 of 80 | 54.52 | 0 of 80 | 14 of 80 |
+| opus | 56.16 | 0 of 80 | 39.98 | 0 of 80 | 80 of 80 | 54.97 | 0 of 80 | 15 of 80 |
+| kimi-k2.5 | 51.15 | 7 of 219 | -0.52 | 108 of 208 | 79 of 80 | 47.11 | 20 of 223 | 29 of 80 |
+| glm-5 | 47.20 | 16 of 224 | -2.54 | 138 of 233 | 77 of 80 | 46.87 | 8 of 230 | 42 of 80 |
+| deepseek-v3.2 | 49.26 | 13 of 219 | -9.20 | 192 of 224 | 79 of 80 | 44.21 | 20 of 233 | 22 of 80 |
+| qwen3-235b | 45.20 | 25 of 234 | -7.73 | 187 of 225 | 77 of 79 | 49.73 | 3 of 232 | 52 of 80 |
+| nova-pro | 55.17 | 1 of 232 | -7.33 | 219 of 232 | 80 of 80 | 39.94 | 23 of 135 | 4 of 69 |
+| mistral-large-3 | 43.20 | 20 of 239 | -2.03 | 153 of 240 | 78 of 80 | 43.22 | 21 of 238 | 38 of 80 |
+| gpt-oss-120b | 38.63 | 8 of 239 | 0.00 | 118 of 239 | 78 of 80 | 42.92 | 26 of 240 | 57 of 80 |
+| gemma3-27b | 35.61 | 55 of 240 | -19.24 | 216 of 239 | 79 of 80 | 48.11 | 14 of 240 | 56 of 80 |
+| Qwen4-35B-A3B | 54.99 | 2 of 73 | 0.00 | 36 of 75 | 66 of 68 | 50.60 | 2 of 73 | 21 of 67 |
 
 Taken together, the buyers of the eight end below zero in 145 of 1846 round-runs under the pivot rule, 1331 of 1840 under
-pay-as-bid and 135 of 1771 under list prices. The table gives medians, not sums, because single answers would decide the sums: under pay-as-bid
+pay-as-bid and 135 of 1771 under list prices. Figure 3 and
+Section 6.2 give the share of the sum over the 80 rounds, which for opus is 53.94 and 41.20 %; the medians here are 56.16 and 39.98 %. The table gives medians, not sums, because single answers would decide the sums: under pay-as-bid
 150 of 14192 answers of the eight state a worth of 100000 or more (133 of them from gpt-oss-120b, up to 1000000000), where the true ones go up to 1500.
 
 That a buyer with its true figures keeps nothing under pay-as-bid follows from the rule; in the 51 round-runs in which all

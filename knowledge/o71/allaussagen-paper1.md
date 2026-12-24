@@ -39,7 +39,8 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-c07e18 („With them it departs from the worths …“): qwen4_ohne_zeit.py: 221 weniger 205 sind 16; obere Grenze +4.10. Umfang: Qwen4-35B-A3B, kleine Runden, Pivot-Regel.
 - K-d3e397 („Of the true figures, each agent sees …“): `cases.json` und Texte der Versuche 35, 42, 45 und 62. Umfang: alle 2525 Fragen; gesucht sind Werte über 300 der anderen Käufer im Text: 6 Treffer, alle die Zahl 1000 aus „per 1000 ms“.
 - K-980ec2 („under the pivot rule opus stated the …“): melden.stated_orders auf den Antworten von Versuch 35: 222 von 222; ebenso Tabelle 8. Umfang: opus, Pivot-Regel, kleine Runden, drei Läufe, mit beiden Texten.
-- K-ed9487 („With opus the surplus is nearly the …“): geldfluss/zeichnen.py, A1. Umfang: opus, 80 große Runden, ein Lauf, Pivot-Regel und pay-as-bid.
+- K-1d91f7 („Which rule reaches the most surplus depends …“): geldfluss/zeichnen.py, Tabelle S24: kleinster Wert 77 (von 79 bei qwen3-235b, von 80 bei glm-5). Umfang: die acht, große Runden mit gültigen Läufen unter beiden Regeln. Zählweise: eine Runde zählt einmal, Mittel ihrer Läufe.
+- K-33fbe9 („With opus the surplus is 100.00 and …“): geldfluss/zeichnen.py, A1. Umfang: opus, 80 große Runden, ein Lauf, Pivot-Regel und pay-as-bid.
 - K-168ebe („Where the true worth of all orders …“): geldfluss/zeichnen.py. Umfang: opus, alle 80 großen Runden, unter beiden Regeln dieselben (vom Skript geprüft).
 - K-98eafa („"Orders not done" is no loss by …“): geldfluss/zeichnen.py: Anteil nicht erledigter Aufträge bei 100.00 % des Optimums. Umfang: opus, Pivot-Regel, 80 große Runden.
 - K-4a1884 („four of the eight keep the costs …“): zaehlweise.py, Tabelle C.5, zweiter Teil. Zählweise: Intervall ganz unter null; kimi-k2.5 (-2.21) schließt null ein.
