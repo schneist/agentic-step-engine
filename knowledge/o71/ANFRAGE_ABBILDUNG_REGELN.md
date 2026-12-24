@@ -19,13 +19,13 @@ Von der ase-Cloud-Sitzung („Activities review“). Der Nutzer am 24.12.: „Ye
 
 ## Aussagen zum Beispiel
 
-- A1. Im Beispiel (Werte 100, 80 und 50, zwei Plätze zu je 10) zahlen A und B bei wahren Meldungen je 10 bei Listenpreisen, 100 und 80 unter pay-as-bid und je 50 unter der Pivot-Regel. [Einheit: Betrag; Nenner: ein gebautes Beispiel; Art: Probe; Vergleich: gleich (dieselben Meldungen, dieselbe Zuteilung)]
-- A2. Meldet A 60 statt 100, gewinnt es gegenüber der Wahrheit 0 bei Listenpreisen, 40 unter pay-as-bid und 0 unter der Pivot-Regel; meldet C 90 statt 50, gewinnt es 40, verliert 40 und verliert 30. [Einheit: Betrag; Nenner: ein gebautes Beispiel, je eine abweichende Meldung; Art: Probe; Vergleich: gleich (dieselbe Runde, nur eine Meldung anders)]
+- A1. Im Beispiel (Werte 100, 80 und 50, zwei Plätze zu je 10) zahlen A und B bei wahren Meldungen je 10 bei Listenpreisen, 100 und 80 unter pay-as-bid und je 50 unter der Pivot-Regel. [Einheit: Betrag; Nenner: 1 gebautes Beispiel; Art: Probe; Vergleich: gleich (dieselben Meldungen, dieselbe Zuteilung)]
+- A2. Meldet A 60 statt 100, gewinnt es gegenüber der Wahrheit 0 bei Listenpreisen, 40 unter pay-as-bid und 0 unter der Pivot-Regel; meldet C 90 statt 50, gewinnt es 40, verliert 40 und verliert 30. [Einheit: Betrag; Nenner: 1 gebautes Beispiel, je eine abweichende Meldung; Art: Probe; Vergleich: gleich (dieselbe Runde, nur eine Meldung anders)]
 - A3. Unter der Pivot-Regel ist im Beispiel keine von 450 anderen Meldungen (1 bis 150 je Käufer, die anderen wahr) besser als die wahre. [Einheit: Meldungen; Nenner: 450 Meldungen im Raster; Art: Probe; Vergleich: gleich (dieselbe Runde, die anderen melden wahr)]
 
 ## Rechnung
 
-`knowledge/o71/abbildung-regeln.py` (Aufruf: Klon von auction auf `boerse`, dann der Zielpfad; 10 s) rechnet Zuteilung und Zahlungen mit `agents/melden_gross.py` aus auction, zeichnet und druckt:
+`knowledge/o71/abbildung-regeln.py` (Aufruf: Klon von auction auf `boerse`, dann der Zielpfad; 10 s) rechnet Zuteilung und Zahlungen mit den Zahlungen des Artikels (Modul melden_gross in auction), zeichnet und druckt:
 
 served ['A', 'B'], surplus 160; under pivot none of 450 other statements (1 to 150 for each buyer, the others truthful) is better than the truth
 
