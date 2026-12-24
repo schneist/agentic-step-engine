@@ -866,8 +866,9 @@ We decided on this calculation after the results were known. It was made by `kno
 
 ### S12 Where the loss to time arises (to Section 6.1)
 
-Table 3 says how much of the loss comes from misstated costs of time. Here the worth of the orders is followed by their urgency:
-orders with a cost of waiting, with a deadline, and with neither. Counted are the 1846 round-runs of Table 3, under the pivot rule, and
+Table 3 says how much of the loss comes from misstated costs of time. This section does not split that figure. It follows the worth of the
+orders by their urgency (a cost of waiting, a deadline, or neither), with worths and costs of time both as stated, in % of the worth and
+not of the optimum. Misstated costs of time can also show as orders not done, and misstated worths as time lost. Counted are the 1846 round-runs of Table 3, under the pivot rule, and
 the same rounds with true statements, each as often as it is counted for a model.
 
 ![Figure S1](abbildung-herkunft-acht.svg)
@@ -895,7 +896,7 @@ of the model. Differences in points with 95 % intervals from drawing the rounds 
 | without gemma3-27b | 1606 | 14.7 -> 35.6 | +20.9 (+15.4 to +26.8) | 8.3 -> 10.1 | +1.7 (+1.1 to +2.4) | 34.3 -> 34.7 | 7.9 -> 12.0 | 4.8 -> 13.9 | 78.61 |
 
 Orders with a cost of waiting lose more to time with the statements of the model than with true ones for seven of the eight, with the whole interval above zero;
-for gpt-oss-120b it holds zero. In 283 of the 1846 round-runs they lose more to time than those done are worth. At orders with a deadline the difference is smaller, at most 3.8
-points, and above zero for the same seven. gpt-oss-120b loses in another way: 57.5 % of the worth of its orders with a cost of waiting is not done, against 34.6 %
-with true statements. We decided on this split after the results of Table 3 were known. The loss and the number of round-runs are those of Table 3, for each model and for all eight.
+for gpt-oss-120b it holds zero. In 283 of the 1846 round-runs (108 of them with gemma3-27b, 2 with nova-pro) they lose more to time than those done are worth. At orders with a deadline the
+difference is smaller, by the points at most 3.8, and above zero for the same seven. gpt-oss-120b loses mostly by orders not done: 57.5 against 34.6 % of the worth with a
+cost of waiting, 30.9 against 8.0 % with a deadline, 25.9 against 4.8 % with neither. We decided on this split after the results of Table 3 were known. The loss and the number of round-runs are those of Table 3, for each model and for all eight.
 Printed by `knowledge/o71/geldfluss/zeichnen_herkunft.py` (repository `schneist/agentic-step-engine`).

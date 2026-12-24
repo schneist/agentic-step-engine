@@ -565,5 +565,16 @@ Neu: ein Satz in 6.1, S12 mit Figure S1 und Tabelle S25, angeregt von der Review
 - K-402ea9 (Zusatz S12): `geldfluss/zeichnen_herkunft.py`. Umfang: Beschriftung; die acht, 1846 Runden-Läufe, Pivot-Regel.
 - K-31b3a8 (Zusatz S12): Tabelle S25, linke Zahlen: mit wahren Meldungen bleiben 34.3, 7.9 und 4.8 % unerledigt. Umfang: Pivot-Regel, 80 große Runden, wahre Meldungen erreichen das Optimum.
 - K-5d35ae (Zusatz S12): Tabelle S25. Umfang: die acht, Aufträge mit Wartekosten. Zählweise: Intervall über null.
-- K-1648ec (Zusatz S12): `zeichnen_herkunft.py`. Umfang: Runden-Läufe der acht unter der Pivot-Regel. Zählweise: Zeitkosten der erledigten Aufträge mit Wartekosten größer als ihr Wert.
+- K-b9522e (Zusatz S12): `zeichnen_herkunft.py`. Umfang: Runden-Läufe der acht unter der Pivot-Regel. Zählweise: Zeitkosten der erledigten Aufträge mit Wartekosten größer als ihr Wert.
 - K-c3ed5e (Zusatz S12): `zeichnen_herkunft.py` bricht sonst ab. Umfang: acht Zeilen und die Zeile „all“ der Tabelle 3.
+
+### Fünftes Lesen (24. Dezember, Arbeitsstand mit S12) und was daraus wurde
+
+Derselbe Leser; gelesen: der Satz in 6.1, der Absatz in 6.2, die Halbsätze in 7 und 9, S11 und S12, `zeichnen_herkunft.py`, A5 bis A9. Nicht gelesen: `gruppen.py`, die Abrechnung aus den Rohantworten, die Intervalle der Tabelle S25 außer einem und die Bilder. Alle nachgerechneten Zahlen gleich.
+
+1. 6.2, Listenpreise: Der Satz aus dem vierten Lesen nannte zwei Modelle und ließ gpt-oss-120b (57 von 80) aus. Jetzt stehen alle drei und die Grenze der anderen fünf da.
+2. 6.1: „mostly“ war von den Zahlen nicht belegt; der Satz nennt nur noch die Anteile und dass gpt-oss-120b nichts zeigt.
+3. S12 sagt, dass es die Zerlegung von Tabelle 3 nicht aufteilt, sondern anders rechnet (beide Angaben wie gemeldet, in % des Werts).
+4. S12: gpt-oss-120b mit allen drei Arten, die 283 mit ihrer Spanne je Modell; 6.2: gemeldete Zeitkosten abgezogen.
+
+Die Sätze folgen seinem Wortlaut; ein sechstes Lesen gab es nicht.

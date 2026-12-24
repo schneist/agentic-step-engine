@@ -459,8 +459,9 @@ the units is therefore not settled there for the other five of the six for which
 the eight state the cost of waiting as 0 in 0.2 to 67.4 % of its fields on the large rounds and the cost of being
 late, which has no unit, in 2.4 to 58.8 %; where they depart from a cost of waiting, zero is more than half of the
 departures for six of the eight by the points (not nova-pro and gpt-oss-120b), and for five with the whole interval above one half (not mistral-large-3; Table C.11). An order whose urgency is stated as zero is scheduled
-as if it could wait. What is lost to time is lost mostly at orders with a cost of waiting: 45.7 % of their worth with the statements of the
-eight (35.6 % without gemma3-27b) against 14.7 % with true ones, and at orders with a deadline 10.2 against 8.3 % (supplementary material S12).
+as if it could wait. With both kinds of figures as stated, 45.7 % of the worth of the orders with a cost of waiting is
+lost to time (35.6 % without gemma3-27b), against 14.7 % with true statements; for orders with a deadline it is 10.2 against 8.3 %. Both
+differences are above zero with the whole interval for seven of the eight, not for gpt-oss-120b (supplementary material S12).
 
 *The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five models of the two providers' tools state the given figures in every answer but two
 (haiku 220 of 222 with the tool's text). The eight state them in 52 to 133 of 214 to 222 valid answers.
@@ -535,11 +536,11 @@ pay-as-bid. Under pay-as-bid a buyer that states its true figures keeps nothing;
 states less than the true worth; and a buyer loses if its statement puts the outcome above what it is worth to it, by too
 high a worth or too low a cost of time. With the eight, the buyers of a round together end below zero in 1331 of 1840
 round-runs under pay-as-bid (49.4 to 94.4 % by model), against 145 of 1846 under the pivot rule (0.4 to 22.9 %) and 135 of
-1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what its orders are worth by its own statement, so one
-that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
+1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what the outcome is worth to it by its own statement, costs
+of time included, so one that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
 not reach their buyers: they keep less than under the pivot rule in 77 of 79, 78 of 80 and 79 of 80 rounds. Under list prices the
-buyers of qwen3-235b and gemma3-27b keep more than under the pivot rule in 52 and 56 of 80 rounds (supplementary
-material S11). We decided on this calculation after the results were known.
+buyers keep more than under the pivot rule in 52 of 80 rounds for qwen3-235b, 56 for gemma3-27b and 57 for gpt-oss-120b, and in at
+most 42 for the other five (supplementary material S11). We decided on this calculation after the results were known.
 
 ![Figure 3](abbildung-geldfluss-paper1.svg)
 

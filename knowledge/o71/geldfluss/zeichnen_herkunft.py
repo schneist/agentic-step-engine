@@ -81,7 +81,8 @@ def main():
                 mehr = [a for a in ACHT if fall(runden, gruppen, wer("acht", "pivot", [a]))[0][k][t] > fall(runden, gruppen, wer("opus", "pivot", [a]))[0][k][t] + 1e-9]
                 print(f"- {art}, {name}: more than with true statements for {len(mehr)} of 8: {', '.join(mehr) or 'none'}")
         teile = [(z["groups"].get("urgency:waiting"), w) for w in wer("acht", "pivot") for z in [gruppen[w]]]
-        print(f"- round-runs in which the orders with waiting costs lose more to time than the worth done: {sum(1 for x, _ in teile if x and x['time'] > x['done'])} of {len(teile)}\n")
+        print(f"- round-runs in which the orders with waiting costs lose more to time than the worth done: {sum(1 for x, _ in teile if x and x['time'] > x['done'])} of {len(teile)}; "
+              + ", ".join(f"{a} {sum(1 for x, w in teile if w[0] == a and x and x['time'] > x['done'])}" for a in ACHT) + "\n")
     print(f"{len(paare)} round-runs in both\n\n| case | orders | share of all worth | of it: not done, % | lost to time, % | left, % |\n|---|---|---|---|---|---|")
     H, TOP, GAP, o = 330, 76, 16, []
     def text(x, y, s, fill=INK, bold=False, size=17):
