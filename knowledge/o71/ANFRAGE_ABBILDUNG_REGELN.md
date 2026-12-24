@@ -75,3 +75,8 @@ Der Nutzer: „The price of the supplier seems very Low in Figure 1“, danach z
 ### Antwort auf die zweite Anfrage
 
 (offen)
+
+Übernommen, nach dem „Ja“ des Nutzers im Chat der ase-Sitzung (24.12.): `knowledge/o71/abbildung-regeln.py` mit Preis 20, das Bild und der Satz der Unterschrift („the 20 the supplier asks and the 30 that C would have kept“).
+
+- **Geprüft:** Das Skript läuft durch und erzeugt genau das vorgelegte Bild; keine der 450 Meldungen ist unter der Pivot-Regel besser als die wahre. Der Anteil von 23.6 % ist aus `knowledge/o71/geldfluss/runden.jsonl` nachgerechnet, gleich.
+- **Gelesen:** Bild und Unterschrift vom unabhängigen Leser (achtes Lesen), ohne Befund.
