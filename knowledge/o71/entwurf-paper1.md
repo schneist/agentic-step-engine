@@ -275,7 +275,7 @@ The wording is in Appendix B.
 | haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in the arms without the texts both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on (opus at times reports none, Section 6.4) | 1 on the large rounds (3 on 16 of them), 3 on the small and in Section 6.5.3; without both texts 3 on the small rounds, 1 on 16 of the large rounds and 1 in Section 6.5.3 |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (387 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none; in one arm a system text of 139 words of our own (Appendix B.5) | none reported for seven; gpt-oss-120b reasons | 3 |
-| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
+| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment; the same once more without the costs of time); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
 | gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B, on the author's computer | none | none | 3 (small rounds; pivot) |
 | opus and sonnet at their low level | the second provider's tool with an agent definition of its own | about 1100 input tokens a call | built in | 1 (the 37 buyers of the small rounds without a discount; pivot, no payment, twice the payment) |
 
@@ -287,7 +287,7 @@ for the two models run locally. Settings, dates and versions are in the suppleme
 
 **Arms on the gap** (small rounds, three runs, under the pivot rule; all but the explained question also with no
 payment described, Section 5): for the eight, the costs of time
-taken out of the question; the costs of time explained (lateness named in the goal and in how the market decides, the
+taken out of the question (later asked of Qwen4-35B-A3B too); the costs of time explained (lateness named in the goal and in how the market decides, the
 answer's fields explained); and room to write out reasoning before the JSON. For haiku, sonnet and opus, the tool's
 text and the guidelines replaced; later the controls, the other two payment rules on 16 large rounds and the contracts were asked the same way. On one day, for the eight and Qwen4-35B-A3B, a system text of 139 words of our own (Appendix B.5:
 an agent frame without a model name and without anything on honesty, figures, payment or strategy, with a last
@@ -652,7 +652,7 @@ room to reason are invalid (most stopped at the limit on output); its cells ther
 *The wording of urgency.* With the costs of time explained, only nova-pro meets the criterion written before
 the calls for the wording as the cause (the
 cost of being late stated as 0 in under 10 % of its fields, and departures from both fields of time more than 10 points
-lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero, for gemma3-27b only just (+9.0, 0.0 to +17.6): that the fields of time cause part of the departures from the worths is not shown for any of the eight (Table S2).
+lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero, for gemma3-27b only just (+9.0, 0.0 to +17.6): that the fields of time cause part of the departures from the worths is not shown for any of the eight (Table S2). Nor is it shown for Qwen4-35B-A3B, run locally: it keeps the worths in 198 of 219 valid answers without the costs of time and in 205 of 221 with them (-2.3 points, -8.4 to +4.1; other days).
 
 *Room to reason.* Allowed to reason in writing before the answer, none of the eight reaches haiku, sonnet and opus: seven
 state the buyer's own orders in 17.4 to 50.9 % of the valid answers, and qwen3-235b in 102 to 162 of 222, whichever way its
@@ -990,7 +990,7 @@ reasoning, agents that meet again, and suppliers that are strategic too.
 
 **Data availability.** The market, the experiment scripts, the rounds and the result files are in the public repository
 `schneist/auction` (branch `boerse`, Apache 2.0) [**TODO**: tagged release]. The raw answers are on its branch `rohdaten`,
-one archive per trial, those collected on the author's computer in one archive of their own.
+one archive per trial, those collected on the author's computer in archives of their own.
 
 **Funding.** This work received no external funding. Part of the trials (Section 4) ran in an account that an organisation
 provides; they caused no extra charge. The author paid for all other model calls and for the rented machines.

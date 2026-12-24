@@ -514,3 +514,10 @@ Gelesen: beide Diffs, `allaussagen-paper1.md`, die Ausgabe von `zaehlweise.py`, 
 - K-c41cf6: entbehrlich: Die kleinen Runden tragen die Aussage nicht mehr; der Wert ohne gemma3-27b steht in Tabelle C.10 (11.21 und 9.50 %).
 - K-47756e, K-f547c9 (Zusatz S1): `zaehlweise.py`, Tabelle S2. Umfang: acht Modelle, kleine Runden, Pivot-Regel. Zählweise: Intervall.
 - K-b130fc (Zusatz S7): `fehler_kosten_gemeinsam.py`. Umfang: die acht, große Runden, Pivot-Regel; 7436 von 7657 abweichenden Antworten (A82, A83 im README von auction).
+
+## Qwen4 ohne die Kosten der Zeit (24. Dezember)
+
+Neu in 6.4, Tabelle 1, „Arms on the gap“, S1 und Tabelle S4: Versuch 63 A mit Qwen4-35B-A3B auf dem Rechner des Autors (auction `2e904d4`, gelesen in `ea8d446`, Aussagen A110 und A111). Verglichen sind die gewahrten Werte in beiden Armen; die Tabelle der Harrysole-Sitzung verglich eigene Aufträge mit eigenen Aufträgen (+2.2 Punkte), also drei Felder mit einem.
+
+- K-3e0f0f (Zusatz S1): `LLAMA_O71_20261217.md` auf dem Zweig der Harrysole-Sitzung. Umfang: diese Serie; Vorhersagen stehen dort erst ab Nachtrag 4.
+- K-76b8f1 (Zusatz S1): `qwen4_ohne_zeit.py`. Umfang: ein Modell, drei Texte, 30 kleine Runden, je drei Läufe. Zählweise: Intervall; alle drei schließen null ein.
