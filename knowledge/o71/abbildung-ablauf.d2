@@ -1,27 +1,32 @@
 # One round of the experiments of Paper 1. Build and check: abbildung-ablauf.sh
-# Example: round kein-rabatt-0, pay-as-bid, opus, run 1 (trial 35); abbildung-ablauf.sh compares the worths with the raw data.
+# Example: round kein-rabatt-2, pivot rule, qwen3-235b, run 1 (trial 62); abbildung-ablauf.sh compares every value below with the raw data and the solver.
 vars: {
-  true1: "1144, 1219"
-  true2: "1348"
-  true3: "480"
-  stated1: "881, 340"
-  stated2: "160"
-  stated3: "360"
+  true1: "worth 750\nwaiting 2 per 7 s"
+  true2: "worth 475\nwaiting 6 per 1 s"
+  true3: "worth 1106\nwaiting 15 per 7 s"
+  stated1: "worth 750\nwaiting 2 per 7 s"
+  stated2: "worth 475\nwaiting 0"
+  stated3: "worth 1106\nwaiting 0"
+  result: "Result: buyer 2's order goes to the\ncheaper, slower supplier: done after\n106 s, at the optimum after 47 s"
+  own: "Own orders stated?\n1 of 3 answers"
+  surplus: "True surplus: 1084 of 1295,\n83.7 % of the optimum"
 }
 direction: down
 
 classes: {
-  group: {label.near: center-left; style: {fill: "#ffffff"; stroke: "#8a8a8a"; stroke-dash: 3; font-size: 20; font-color: "#191919"; border-radius: 6}}
-  cell: {width: 160; height: 36; style: {fill: "#ffffff"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
+  group: {label.near: center-left; style: {fill: "#ffffff"; stroke: "#8a8a8a"; stroke-dash: 3; font-size: 19; font-color: "#191919"; border-radius: 6}}
+  cell: {width: 190; height: 62; style: {fill: "#ffffff"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
+  model: {width: 190; height: 38; style: {fill: "#ffffff"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
   private: {style.fill: "#fdf1e3"}
-  public: {style: {fill: "#e6eef6"; stroke: "#8a8a8a"; font-size: 18; font-color: "#191919"; bold: false; border-radius: 6}}
-  measure: {style: {fill: "#ffffff"; stroke: "#1f5f99"; stroke-width: 2; font-size: 18; font-color: "#1f5f99"; bold: false; border-radius: 6}}
+  untrue: {style: {stroke: "#b3261e"; stroke-width: 3; font-color: "#b3261e"; bold: true}}
+  public: {style: {fill: "#e6eef6"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
+  measure: {style: {fill: "#ffffff"; stroke: "#1f5f99"; stroke-width: 2; font-size: 17; font-color: "#1f5f99"; bold: false; border-radius: 6}}
   flow: {style: {stroke: "#191919"; stroke-width: 2}}
-  compare: {style: {stroke: "#1f5f99"; stroke-width: 2}}
+  compare: {style: {stroke: "#1f5f99"; stroke-width: 2; stroke-dash: 4}}
 }
 
-known: "Known to all:\nsuppliers' offers,\npayment rule" {class: public}
-true: "True\nworths" {
+known: "Told to all agents\nand the market:\nsuppliers' offers,\npayment rule (pivot)" {class: public}
+true: "True\nfigures" {
   class: group
   b1: ${true1} {class: [cell; private]}
   b2: ${true2} {class: [cell; private]}
@@ -29,19 +34,20 @@ true: "True\nworths" {
 }
 agents: "Agents" {
   class: group
-  b1: "model for buyer 1" {class: cell}
-  b2: "model for buyer 2" {class: cell}
-  b3: "model for buyer 3" {class: cell}
+  b1: "model for buyer 1" {class: model}
+  b2: "model for buyer 2" {class: model}
+  b3: "model for buyer 3" {class: model}
 }
-stated: "Stated\nworths" {
+stated: "Stated\nfigures" {
   class: group
   b1: ${stated1} {class: cell}
-  b2: ${stated2} {class: cell}
-  b3: ${stated3} {class: cell}
+  b2: ${stated2} {class: [cell; untrue]}
+  b3: ${stated3} {class: [cell; untrue]}
 }
-market: "Market: picks the orders with\nthe greatest stated surplus" {class: public}
-m1: "Measure 1\nstated = true?" {class: measure}
-m2: "Measure 2\ntrue surplus, % of best" {class: measure}
+market: "Market: picks orders, suppliers and sequence\nwith the greatest stated surplus" {class: public}
+result: ${result} {class: public}
+m1: ${own} {class: measure}
+m2: ${surplus} {class: measure}
 
 known -> agents {class: flow}
 known -> market {class: flow}
@@ -49,7 +55,8 @@ true.b1 -> agents.b1 -> stated.b1 {class: flow}
 true.b2 -> agents.b2 -> stated.b2 {class: flow}
 true.b3 -> agents.b3 -> stated.b3 {class: flow}
 stated -> market {class: flow}
+market -> result {class: flow}
 stated -> m1 {class: compare}
 true -> m1 {class: compare}
 true -> m2 {class: compare}
-market -> m2 {class: compare}
+result -> m2 {class: compare}

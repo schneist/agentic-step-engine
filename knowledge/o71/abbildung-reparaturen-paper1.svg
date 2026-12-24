@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="762" viewBox="0 0 980 762" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="What each repair reaches, per model, in % of the optimum">
+<rect width="980" height="762" fill="#ffffff"/>
+<text x="165.0" y="24.0" font-size="19" text-anchor="start" fill="#191919" font-weight="bold">a  Agents state to a market</text>
+<rect x="10" y="44" width="540" height="72" fill="#f4f5f6"/>
+<rect x="10" y="188" width="540" height="72" fill="#f4f5f6"/>
+<rect x="10" y="332" width="540" height="72" fill="#f4f5f6"/>
+<rect x="10" y="476" width="540" height="72" fill="#f4f5f6"/>
+<path d="M199.1 44V620" stroke="#dcdcdc"/>
+<text x="199.1" y="641.0" font-size="17" text-anchor="middle" fill="#555555">0</text>
+<path d="M267.3 44V620" stroke="#dcdcdc"/>
+<text x="267.3" y="641.0" font-size="17" text-anchor="middle" fill="#555555">20</text>
+<path d="M335.5 44V620" stroke="#dcdcdc"/>
+<text x="335.5" y="641.0" font-size="17" text-anchor="middle" fill="#555555">40</text>
+<path d="M403.6 44V620" stroke="#dcdcdc"/>
+<text x="403.6" y="641.0" font-size="17" text-anchor="middle" fill="#555555">60</text>
+<path d="M471.8 44V620" stroke="#dcdcdc"/>
+<text x="471.8" y="641.0" font-size="17" text-anchor="middle" fill="#555555">80</text>
+<path d="M540.0 44V620" stroke="#dcdcdc"/>
+<text x="540.0" y="641.0" font-size="17" text-anchor="middle" fill="#555555">100</text>
+<path d="M527.2 44V620" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="148.0" y="86.0" font-size="17" text-anchor="end" fill="#191919">nova-pro</text>
+<path d="M529.9 56H536.6" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="533.8" cy="56" r="5.5" fill="#191919"/>
+<path d="M529.5 72H536.0" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M533.3 65.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M373.4 88H443.9" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="406.5" y="83" width="10" height="10" fill="#8a8a8a"/>
+<path d="M524.1 104H531.2" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M527.8 97l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="158.0" font-size="17" text-anchor="end" fill="#191919">kimi-k2.5</text>
+<path d="M484.9 128H506.8" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="497.0" cy="128" r="5.5" fill="#191919"/>
+<path d="M494.1 144H515.1" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M505.5 137.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M381.5 160H477.0" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="432.8" y="155" width="10" height="10" fill="#8a8a8a"/>
+<path d="M506.1 176H518.0" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M512.2 169l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="230.0" font-size="17" text-anchor="end" fill="#191919">deepseek-v3.2</text>
+<path d="M442.3 200H495.4" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="472.4" cy="200" r="5.5" fill="#191919"/>
+<path d="M466.1 216H495.8" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M481.7 209.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M378.1 232H464.9" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="424.2" y="227" width="10" height="10" fill="#8a8a8a"/>
+<path d="M509.8 248H521.0" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M515.6 241l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="302.0" font-size="17" text-anchor="end" fill="#191919">glm-5</text>
+<path d="M424.3 272H480.4" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="455.1" cy="272" r="5.5" fill="#191919"/>
+<path d="M423.6 288H485.1" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M457.7 281.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M470.1 304H493.7" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="478.5" y="299" width="10" height="10" fill="#8a8a8a"/>
+<path d="M495.1 320H509.1" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M502.3 313l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="374.0" font-size="17" text-anchor="end" fill="#191919">mistral-large-3</text>
+<path d="M424.0 344H476.2" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="452.8" cy="344" r="5.5" fill="#191919"/>
+<path d="M471.4 360H504.2" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M489.0 353.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M364.1 376H470.9" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="419.2" y="371" width="10" height="10" fill="#8a8a8a"/>
+<path d="M506.8 392H518.9" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M513.0 385l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="446.0" font-size="17" text-anchor="end" fill="#191919">qwen3-235b</text>
+<path d="M377.5 416H474.7" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="434.0" cy="416" r="5.5" fill="#191919"/>
+<path d="M394.8 432H488.6" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M449.2 425.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M502.0 448H517.9" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="505.5" y="443" width="10" height="10" fill="#8a8a8a"/>
+<path d="M500.4 464H516.5" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M509.2 457l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="518.0" font-size="17" text-anchor="end" fill="#191919">gpt-oss-120b</text>
+<path d="M415.8 488H441.1" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="428.4" cy="488" r="5.5" fill="#191919"/>
+<path d="M377.8 504H446.3" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M419.8 497.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M370.0 520H458.6" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="417.6" y="515" width="10" height="10" fill="#8a8a8a"/>
+<path d="M425.0 536H444.9" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M434.6 529l7 12h-14z" fill="#257de0"/>
+<text x="148.0" y="590.0" font-size="17" text-anchor="end" fill="#191919">gemma3-27b</text>
+<path d="M264.9 560H395.5" stroke="#191919" stroke-width="2" opacity="0.6"/>
+<circle cx="338.1" cy="560" r="5.5" fill="#191919"/>
+<path d="M303.3 576H414.2" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M364.3 569.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M435.5 592H497.2" stroke="#8a8a8a" stroke-width="2" opacity="0.6"/>
+<rect x="466.9" y="587" width="10" height="10" fill="#8a8a8a"/>
+<path d="M521.5 608H529.5" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<path d="M525.6 601l7 12h-14z" fill="#257de0"/>
+<text x="352.0" y="665.0" font-size="17" text-anchor="middle" fill="#191919">true surplus, % of the optimum</text>
+<circle cx="173.0" cy="688" r="5.5" fill="#191919"/>
+<text x="187.0" y="694.0" font-size="17" text-anchor="start" fill="#191919">pivot rule</text>
+<path d="M323.0 681.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<text x="337.0" y="694.0" font-size="17" text-anchor="start" fill="#191919">pay-as-bid</text>
+<rect x="168.0" y="709" width="10" height="10" fill="#8a8a8a"/>
+<text x="187.0" y="720.0" font-size="17" text-anchor="start" fill="#191919">list prices</text>
+<path d="M323.0 707l7 12h-14z" fill="#257de0"/>
+<text x="337.0" y="720.0" font-size="17" text-anchor="start" fill="#191919">average costs of time</text>
+<text x="585.0" y="24.0" font-size="19" text-anchor="start" fill="#191919" font-weight="bold">b  Agents act in a queue</text>
+<rect x="565" y="44" width="405" height="72" fill="#f4f5f6"/>
+<rect x="565" y="188" width="405" height="72" fill="#f4f5f6"/>
+<rect x="565" y="332" width="405" height="72" fill="#f4f5f6"/>
+<rect x="565" y="476" width="405" height="72" fill="#f4f5f6"/>
+<path d="M619.1 44V620" stroke="#dcdcdc"/>
+<text x="619.1" y="641.0" font-size="17" text-anchor="middle" fill="#555555">0</text>
+<path d="M687.3 44V620" stroke="#dcdcdc"/>
+<text x="687.3" y="641.0" font-size="17" text-anchor="middle" fill="#555555">20</text>
+<path d="M755.5 44V620" stroke="#dcdcdc"/>
+<text x="755.5" y="641.0" font-size="17" text-anchor="middle" fill="#555555">40</text>
+<path d="M823.6 44V620" stroke="#dcdcdc"/>
+<text x="823.6" y="641.0" font-size="17" text-anchor="middle" fill="#555555">60</text>
+<path d="M891.8 44V620" stroke="#dcdcdc"/>
+<text x="891.8" y="641.0" font-size="17" text-anchor="middle" fill="#555555">80</text>
+<path d="M960.0 44V620" stroke="#dcdcdc"/>
+<text x="960.0" y="641.0" font-size="17" text-anchor="middle" fill="#555555">100</text>
+<path d="M946.2 44V620" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M634.6 56H721.8" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="681.7" cy="56" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M931.4 72H942.3" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M936.8 65.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M893.9 88H920.8" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="907.7" cy="88" r="5.5" fill="#257de0"/>
+<path d="M898.6 104H927.3" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M914.8 97.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M824.5 128H880.9" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="857.2" cy="128" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M817.3 144H892.7" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M856.7 137.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M941.4 160H950.3" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="946.2" cy="160" r="5.5" fill="#257de0"/>
+<path d="M936.6 176H947.6" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M942.7 169.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M660.9 200H732.2" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="699.1" cy="200" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M788.6 216H860.0" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M827.8 209.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M940.2 232H950.0" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="945.4" cy="232" r="5.5" fill="#257de0"/>
+<path d="M909.6 248H926.1" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M918.1 241.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M654.8 272H758.6" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="712.8" cy="272" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M896.0 288H933.0" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M917.4 281.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M936.2 304H947.6" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="942.0" cy="304" r="5.5" fill="#257de0"/>
+<path d="M892.7 320H922.7" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M909.3 313.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M606.4 344H731.2" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="672.7" cy="344" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M884.0 360H912.9" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M899.8 353.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M923.5 376H938.6" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="931.5" cy="376" r="5.5" fill="#257de0"/>
+<path d="M711.7 392H816.1" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M770.1 385.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M662.2 416H762.7" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="715.3" cy="416" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M931.1 432H942.0" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M936.8 425.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M941.3 448H950.3" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="946.0" cy="448" r="5.5" fill="#257de0"/>
+<path d="M940.3 464H949.2" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M945.1 457.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M929.4 488H944.9" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="937.7" cy="488" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M764.6 504H873.1" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M829.3 497.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M936.5 520H946.7" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="941.8" cy="520" r="5.5" fill="#257de0"/>
+<path d="M900.9 536H931.4" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M917.1 529.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<path d="M601.5 560H721.5" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="664.6" cy="560" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<path d="M939.7 576H949.0" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M944.6 569.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<path d="M719.5 592H820.1" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="774.5" cy="592" r="5.5" fill="#257de0"/>
+<path d="M862.7 608H897.5" stroke="#d9601a" stroke-width="2" opacity="0.6"/>
+<path d="M881.0 601.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<text x="772.0" y="665.0" font-size="17" text-anchor="middle" fill="#191919">true surplus, % of the optimum</text>
+<circle cx="593.0" cy="688" r="5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="607.0" y="694.0" font-size="17" text-anchor="start" fill="#191919">choose</text>
+<path d="M793.0 681.0l7 7l-7 7l-7 -7z" fill="#fff" stroke="#d9601a" stroke-width="2.5"/>
+<text x="807.0" y="694.0" font-size="17" text-anchor="start" fill="#191919">state</text>
+<circle cx="593.0" cy="714" r="5.5" fill="#257de0"/>
+<text x="607.0" y="720.0" font-size="17" text-anchor="start" fill="#191919">choose, with room</text>
+<path d="M793.0 707.0l7 7l-7 7l-7 -7z" fill="#d9601a"/>
+<text x="807.0" y="720.0" font-size="17" text-anchor="start" fill="#191919">state, with room</text>
+<path d="M165 742h38" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="212.0" y="748.0" font-size="17" text-anchor="start" fill="#191919">a queue in which every buyer chooses by its true figures</text>
+</svg>
