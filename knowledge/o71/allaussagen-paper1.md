@@ -131,7 +131,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-0de19c („With all buyers of a round stating …“): vergleich67.py: 90 Rundenläufe je Modell und Arm, einmal 86. Umfang: haiku, sonnet und opus, Arme B und C.
 - K-8b6dea („seven of the eight report no reasoning. …“): nachdenken_acht.py: 0 von 10461 und 0 von 10415 Antworten je Modell; gpt-oss-120b in allen. Umfang: Versuche 62 bis 65, 67, 68 und 70 bis 72, also alle mit den acht (63, 70 bis 72 am 23.12. nachgezählt). Zählweise: Modelle ohne eine einzige Meldung; „one of the eight“ benennt gemma3-27b.
 - K-00058f („with every round-run counted (Table 6) each …“): round72/auswertung72.py, S6. Umfang: Differenzen von Tabelle 6, alle Rundenläufe gegen die Paare mit gültigen Antworten.
-- K-87d7c4 („- Supplementary material: the counts, probes, machines …“): Liste der Anhänge; Tabelle S4. Umfang: jede Serie der Tabelle S4, wie bei K-b1a311.
+- K-475383 („- Supplementary material: the counts, probes, machines …“): Liste der Anhänge; Tabelle S4. Umfang: jede Serie der Tabelle S4, wie bei K-b1a311.
 
 ## Folgt aus dem Bau der Regeln oder steht im Beweis (Anhang A)
 

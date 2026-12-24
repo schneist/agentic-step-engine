@@ -269,7 +269,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
-`round72/auswertung72.py`; Table 9 `vergleich67.py`; Figure 2 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` in the repository `schneist/agentic-step-engine`; Figure 3 and Table S24 come from `knowledge/o71/geldfluss` there.
+`round72/auswertung72.py`; Table 9 `vergleich67.py`; Figure 2 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` in the repository `schneist/agentic-step-engine`; Figure 3, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
 
@@ -797,7 +797,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3), the comparison of the rules in Table 4, who keeps the surplus (S11), the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11), the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
@@ -863,3 +863,39 @@ That a buyer with its true figures keeps nothing under pay-as-bid follows from t
 buyers state them, the buyers keep exactly zero in 51. An overstated worth or an understated cost of time lets a buyer pay more
 than the outcome is worth to it. We did not separate the two here. gemini-hydrogen-low is missing, because its answers under pay-as-bid on the large rounds are not in our archive.
 We decided on this calculation after the results were known. It was made by `knowledge/o71/geldfluss/rechnen.py` and printed by `zeichnen.py` there (repository `schneist/agentic-step-engine`).
+
+### S12 Where the loss to time arises (to Section 6.1)
+
+Table 3 says how much of the loss comes from misstated costs of time. Here the worth of the orders is followed by their urgency:
+orders with a cost of waiting, with a deadline, and with neither. Counted are the 1846 round-runs of Table 3, under the pivot rule, and
+the same rounds with true statements, each as often as it is counted for a model.
+
+![Figure S1](abbildung-herkunft-acht.svg)
+
+**Figure S1.** Where the true worth of all orders goes under the pivot rule, by the urgency of the order, in %: left with true
+statements, right with those of the eight, all three runs together. "Exchange keeps" is what the buyers pay less what the
+suppliers get. "Lost to time" is the true cost of waiting and of being late of the orders done. "Orders not done" is no loss by
+itself: some are not done at the optimum either. Payments belong to a buyer and not to an order; the three streams therefore join before they split.
+gemma3-27b weighs heavily in the right half (Table S25).
+
+**Table S25.** Of the worth of the orders of a kind, the share lost to time and the share not done, in %: with true statements -> with those
+of the model. Differences in points with 95 % intervals from drawing the rounds again. A share above 100 % means that waiting cost more than the orders were worth.
+
+| model | round-runs | waiting costs: lost to time | difference, points | deadline: lost to time | difference, points | waiting costs: not done | deadline: not done | no hurry: not done | surplus, % of optimum |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 219 | 14.8 -> 27.1 | +12.3 (+7.9 to +17.2) | 8.2 -> 9.1 | +0.9 (+0.1 to +1.6) | 33.8 -> 33.4 | 7.6 -> 11.2 | 4.6 -> 11.3 | 87.40 |
+| glm-5 | 224 | 15.0 -> 42.5 | +27.5 (+17.5 to +39.4) | 8.3 -> 10.0 | +1.7 (+0.9 to +2.5) | 34.1 -> 32.4 | 7.5 -> 9.4 | 4.8 -> 14.8 | 75.11 |
+| deepseek-v3.2 | 219 | 14.6 -> 39.6 | +25.1 (+14.7 to +36.7) | 8.3 -> 10.1 | +1.8 (+0.9 to +2.8) | 34.3 -> 31.0 | 8.3 -> 10.0 | 5.0 -> 9.9 | 80.18 |
+| qwen3-235b | 234 | 14.8 -> 57.0 | +42.2 (+23.2 to +65.6) | 8.3 -> 12.1 | +3.8 (+2.6 to +5.1) | 33.9 -> 26.2 | 7.7 -> 5.5 | 4.8 -> 16.8 | 68.90 |
+| nova-pro | 232 | 14.6 -> 16.9 | +2.3 (+0.9 to +4.2) | 8.3 -> 9.0 | +0.8 (+0.4 to +1.2) | 34.9 -> 33.3 | 8.1 -> 7.3 | 4.9 -> 4.4 | 98.17 |
+| mistral-large-3 | 239 | 14.7 -> 48.8 | +34.1 (+24.2 to +44.6) | 8.3 -> 12.1 | +3.8 (+2.5 to +5.2) | 34.5 -> 28.5 | 8.0 -> 9.1 | 4.9 -> 13.2 | 74.42 |
+| gpt-oss-120b | 239 | 14.7 -> 16.9 | +2.2 (-1.7 to +6.2) | 8.4 -> 7.9 | -0.5 (-1.4 to +0.5) | 34.6 -> 57.5 | 8.0 -> 30.9 | 4.8 -> 25.9 | 67.26 |
+| gemma3-27b | 240 | 14.8 -> 113.5 | +98.7 (+74.1 to +126.8) | 8.4 -> 11.3 | +2.9 (+1.7 to +4.2) | 34.4 -> 14.0 | 8.0 -> 7.4 | 4.8 -> 6.8 | 40.77 |
+| all eight | 1846 | 14.7 -> 45.7 | +31.0 (+23.6 to +39.7) | 8.3 -> 10.2 | +1.9 (+1.2 to +2.6) | 34.3 -> 32.0 | 7.9 -> 11.4 | 4.8 -> 12.9 | 73.68 |
+| without gemma3-27b | 1606 | 14.7 -> 35.6 | +20.9 (+15.4 to +26.8) | 8.3 -> 10.1 | +1.7 (+1.1 to +2.4) | 34.3 -> 34.7 | 7.9 -> 12.0 | 4.8 -> 13.9 | 78.61 |
+
+Orders with a cost of waiting lose more to time with the statements of the model than with true ones for seven of the eight, with the whole interval above zero;
+for gpt-oss-120b it holds zero. In 283 of the 1846 round-runs they lose more to time than those done are worth. At orders with a deadline the difference is smaller, at most 3.8
+points, and above zero for the same seven. gpt-oss-120b loses in another way: 57.5 % of the worth of its orders with a cost of waiting is not done, against 34.6 %
+with true statements. We decided on this split after the results of Table 3 were known. The loss and the number of round-runs are those of Table 3, for each model and for all eight.
+Printed by `knowledge/o71/geldfluss/zeichnen_herkunft.py` (repository `schneist/agentic-step-engine`).

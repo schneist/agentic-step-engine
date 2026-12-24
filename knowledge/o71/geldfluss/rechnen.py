@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wohin der Wert aller Aufträge geht, je Runde: rechnet die großen Runden von Paper 1 aus den Rohantworten neu ab.
 
-    rechnen.py AUCTION ROH OUT.jsonl MODELL[,MODELL…]
+    rechnen.py AUCTION ROH OUT.jsonl MODELL[,MODELL…] [REGEL[,REGEL…]]     ohne REGEL alle drei
 
 AUCTION: Klon von auction auf boerse (Python mit dessen requirements.txt); ROH: Ordner mit v42/ und v45/ aus v42.tgz und
 v45.tgz und v62/serie/ aus v62.tgz, dazu qwen4-ec2/ aus qwen4-ec2-20261221.tgz (Zweig rohdaten). Jeder Lauf jeder Runde mit lauter gültigen Antworten, pivot, pay-as-bid
@@ -49,7 +49,7 @@ if __name__=='__main__':
     out=ZIEL; have={(x['model'],x['rule'],x['round'],x['run']) for x in map(json.loads,out.read_text().splitlines())} if out.exists() else set()
     jobs=[]
     for m in sys.argv[4].split(','):
-        for rule in FR:
+        for rule in (sys.argv[5].split(',') if len(sys.argv)>5 else FR):
             st=stored(m,rule); ids=[r for r in sorted(st)[::int(os.environ.get('ASE_JEDE','1'))] if (m,rule,*r) not in have]
             jobs+=[(m,rule,*r,st[r]) for r in ids]
     with ProcessPoolExecutor(4) as ex, out.open('a') as f:

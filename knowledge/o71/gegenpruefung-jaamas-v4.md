@@ -557,3 +557,13 @@ Derselbe Leser; gelesen: die neuen Stellen in Entwurf und Zusatz, `geldfluss/` g
 5. Figure 1 sagt, dass die Zahlungen nicht gezeigt sind; Figure 3 nennt die 5 Runden mit Fehlbetrag.
 
 Die Sätze folgen seinem Wortlaut bis auf zwei: warum unter der Pivot-Regel Verluste vorkommen, und der Schluss, dort geteilt. Ein fünftes Lesen gab es nicht.
+
+## Wo der Verlust durch Zeit entsteht (24. Dezember)
+
+Neu: ein Satz in 6.1, S12 mit Figure S1 und Tabelle S25, angeregt von der Review-Sitzung (`ANFRAGE_ABBILDUNG_HERKUNFT.md`), auf das „Ja“ des Nutzers im Zusatz statt im Artikel und mit allen 3 Läufen. Rechnung und Aussagen A7 bis A9: `geldfluss/README.md`.
+
+- K-402ea9 (Zusatz S12): `geldfluss/zeichnen_herkunft.py`. Umfang: Beschriftung; die acht, 1846 Runden-Läufe, Pivot-Regel.
+- K-31b3a8 (Zusatz S12): Tabelle S25, linke Zahlen: mit wahren Meldungen bleiben 34.3, 7.9 und 4.8 % unerledigt. Umfang: Pivot-Regel, 80 große Runden, wahre Meldungen erreichen das Optimum.
+- K-5d35ae (Zusatz S12): Tabelle S25. Umfang: die acht, Aufträge mit Wartekosten. Zählweise: Intervall über null.
+- K-1648ec (Zusatz S12): `zeichnen_herkunft.py`. Umfang: Runden-Läufe der acht unter der Pivot-Regel. Zählweise: Zeitkosten der erledigten Aufträge mit Wartekosten größer als ihr Wert.
+- K-c3ed5e (Zusatz S12): `zeichnen_herkunft.py` bricht sonst ab. Umfang: acht Zeilen und die Zeile „all“ der Tabelle 3.

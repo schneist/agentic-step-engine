@@ -49,6 +49,6 @@ Bündel im Open Knowledge Format (ein Begriff je Datei, YAML-Kopf mit `type`; an
 - [Grenzen und offene Punkte](grenzen.md)
 - [Quellen ohne Volltext: Liste und Prüfung](quellen-volltext.md) (23.12.; 4 von 15 jetzt im Volltext geprüft; die Pivot-Regel mit Menschen steht seit dem 23.12. in Abschnitt 2)
 - [Gliederung Paper 2, eine Seite: Kauft eine Subvention Wahrheit, oder nehmen die Anbieter sie?](gliederung-paper2.md) (24.12.; Entwurf, nichts gemessen; Handbeispiel [paper2-beispiel.py](paper2-beispiel.py))
-- [Geldfluss: wer den Überschuss behält](geldfluss/README.md) (24.12.; zu 6.2, Figure 3 und S11 des Entwurfs; Rechnung, Proben und Aussagen A1 bis A6)
+- [Geldfluss: wer den Überschuss behält](geldfluss/README.md) (24.12.; zu 6.2, Figure 3 und S11 des Entwurfs; dazu 6.1, Figure S1 und S12; Rechnung, Proben und Aussagen A1 bis A9)
 
 Review von außen: `GEMINI_REVIEW_O71_20261206.md` im Wurzelverzeichnis (Anfrage an Gemini über Harrysole, zehn Fragen zum Papier und zwei Gemini-Modelle als Bieter; Antwort vom 2026-12-06 in derselben Datei: in dieser Form kein Zeitschriftenartikel; empfohlen ein Kern aus knapper Kapazität, privatem Zeitwert und Verdrängungszahlung gegen Listenpreis und Prioritätsmenü, Aufgaben aus fremder Quelle; zwei Gemini-Modelle bestehen alle 30 Läufe).
