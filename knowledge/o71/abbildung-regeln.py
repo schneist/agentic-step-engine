@@ -54,11 +54,19 @@ def main():
     def kasten(x, y, w, h, farbe, op=1, rand=None):
         if h > 0: o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{farbe}" fill-opacity="{op}"' + (f' stroke="{rand}" stroke-width="1.5" stroke-dasharray="5 4"' if rand else "") + "/>")
     text(16, 26, "1  The market decides who is served", bold=True, size=20)
-    text(16, 52, "Three buyers state their true worths. A supplier has two places at 10 each; the highest win.", MUTED)
+    text(16, 52, "Three buyers want one place each and state their true worths. The supplier has two, at 10 each.", MUTED)
     for i, (b, w) in enumerate(WERT.items()):
         y, an = 72 + 32 * i, b in dran
-        text(16, y + 17, f"Buyer {b}"); kasten(96, y, 4 * w, 22, "#5b6f86" if an else "#ffffff", 1, None if an else "#5b6f86")
-        text(96 + 4 * w + 10, y + 17, f"states {w}: " + ("served" if an else "not served"), bold=an)
+        text(16, y + 17, f"Buyer {b}"); kasten(96, y, 3 * w, 22, "#5b6f86" if an else "#ffffff", 1, None if an else "#5b6f86")
+        text(96 + 3 * w + 10, y + 17, f"states {w}: " + ("served" if an else "not served"), bold=an)
+    for y, name, n in ((72, f"Wanted: {len(WERT)}", len(WERT)), (118, f"Supply: {PLAETZE}", PLAETZE)):      # Nachfrage über Angebot
+        text(668, y + 24, name, bold=True)
+        for i in range(len(WERT)):
+            x = 790 + 60 * i; da = i < n and i < PLAETZE
+            if i < n:
+                kasten(x, y, 50, 36, ("#5b6f86" if y == 72 else GRAU) if da else "#ffffff", 1, None if da else "#5b6f86")
+            if y == 72: text(x + 25, y + 24, "ABC"[i], "#ffffff" if da else INK, True, anker="middle")
+    text(935, 133, "none", MUTED, anker="middle"); text(935, 152, "left", MUTED, anker="middle")
     text(16, 206, "2  The rule decides what the served buyers pay", bold=True, size=20)
     BASIS, F = 462, 1.7
     for i, (k, name, satz, folge) in enumerate(REGELN):

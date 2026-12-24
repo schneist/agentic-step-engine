@@ -1,16 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="One award, three bills: list prices, pay-as-bid and the pivot rule">
 <rect width="980" height="640" fill="#ffffff"/>
 <text x="16" y="26" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">1  The market decides who is served</text>
-<text x="16" y="52" font-size="17" fill="#555555" text-anchor="start">Three buyers state their true worths. A supplier has two places at 10 each; the highest win.</text>
+<text x="16" y="52" font-size="17" fill="#555555" text-anchor="start">Three buyers want one place each and state their true worths. The supplier has two, at 10 each.</text>
 <text x="16" y="89" font-size="17" fill="#191919" text-anchor="start">Buyer A</text>
-<rect x="96" y="72" width="400" height="22" fill="#5b6f86" fill-opacity="1"/>
-<text x="506" y="89" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">states 100: served</text>
+<rect x="96" y="72" width="300" height="22" fill="#5b6f86" fill-opacity="1"/>
+<text x="406" y="89" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">states 100: served</text>
 <text x="16" y="121" font-size="17" fill="#191919" text-anchor="start">Buyer B</text>
-<rect x="96" y="104" width="320" height="22" fill="#5b6f86" fill-opacity="1"/>
-<text x="426" y="121" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">states 80: served</text>
+<rect x="96" y="104" width="240" height="22" fill="#5b6f86" fill-opacity="1"/>
+<text x="346" y="121" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">states 80: served</text>
 <text x="16" y="153" font-size="17" fill="#191919" text-anchor="start">Buyer C</text>
-<rect x="96" y="136" width="200" height="22" fill="#ffffff" fill-opacity="1" stroke="#5b6f86" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="306" y="153" font-size="17" fill="#191919" text-anchor="start">states 50: not served</text>
+<rect x="96" y="136" width="150" height="22" fill="#ffffff" fill-opacity="1" stroke="#5b6f86" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="256" y="153" font-size="17" fill="#191919" text-anchor="start">states 50: not served</text>
+<text x="668" y="96" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">Wanted: 3</text>
+<rect x="790" y="72" width="50" height="36" fill="#5b6f86" fill-opacity="1"/>
+<text x="815" y="96" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
+<rect x="850" y="72" width="50" height="36" fill="#5b6f86" fill-opacity="1"/>
+<text x="875" y="96" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
+<rect x="910" y="72" width="50" height="36" fill="#ffffff" fill-opacity="1" stroke="#5b6f86" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="935" y="96" font-size="17" fill="#191919" text-anchor="middle" font-weight="bold">C</text>
+<text x="668" y="142" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">Supply: 2</text>
+<rect x="790" y="118" width="50" height="36" fill="#8a8a8a" fill-opacity="1"/>
+<rect x="850" y="118" width="50" height="36" fill="#8a8a8a" fill-opacity="1"/>
+<text x="935" y="133" font-size="17" fill="#555555" text-anchor="middle">none</text>
+<text x="935" y="152" font-size="17" fill="#555555" text-anchor="middle">left</text>
 <text x="16" y="206" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">2  The rule decides what the served buyers pay</text>
 <text x="16" y="238" font-size="19" fill="#191919" text-anchor="start" font-weight="bold">List prices</text>
 <text x="16" y="262" font-size="17" fill="#555555" text-anchor="start">pay the supplier’s price</text>
