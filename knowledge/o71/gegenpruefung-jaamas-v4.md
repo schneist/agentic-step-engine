@@ -604,3 +604,5 @@ Derselbe Leser; gelesen: Abschnitt 3 ganz, die Unterschriften von Figure 1 bis 4
 - K-87bc1e: steht anders da (Unterschrift von Figure 1, Punkt 1).
 
 Ein siebtes Lesen der geänderten Sätze gab es nicht.
+
+Nachtrag zu Punkt 2 des sechsten Lesens: Der Nutzer hat die neue Fassung am 24.12. angenommen; das Bild hat jetzt „can pay off“, „Neither ever pays off“ und die Zeile über den grauen Kästen.
