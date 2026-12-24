@@ -586,3 +586,7 @@ Neu in Abschnitt 3: Figure 1 (`abbildung-regeln.py`, Beispiel mit 3 Käufern und
 - Zahlungen mit eigenen Formeln nachgerechnet (wahre Meldungen, A meldet 60, C meldet 90): gleich. Eine falsche Zahlung im Skript bricht es ab, mit diesem Grund.
 - „much smaller share“: Im Beispiel behält die Börse unter der Pivot-Regel 80 von 230 Wert (34.8 %), in den großen Runden mit opus 1.4 % (`geldfluss/zeichnen.py`).
 - Die drei neuen Texte hat der unabhängige Leser nicht gelesen.
+
+## Abbildung 3 größer beschriftet (24. Dezember)
+
+`abbildung-1-paper1.svg` neu gezeichnet (`agents/abbildung1_neu.py` in auction): Schrift 17 statt 11 bei Breite 980. Punkte und Intervalle sind gleich (JSON verglichen); im Browser geprüft berührt kein Name eine Marke. Die Bildunterschrift bleibt; „10 arms“ und „4 arms“ im Bild erklärt sie.
