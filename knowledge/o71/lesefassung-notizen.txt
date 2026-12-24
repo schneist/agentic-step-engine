@@ -33,7 +33,7 @@ P-e25270 | List prices: what you state does not change your price, so overstatin
 P-704555 | Pay-as-bid: you pay what you state, so the truth leaves you nothing. | Second rule, the one that tempts to understate.
 P-3f0d1a | Pivot: you pay what your presence costs the others. | Third rule, the one that rewards the truth.
 P-a066f9 | Points to the example. | Only one sentence, to lead into the figure.
-P-2d8943 | The three rules at a glance: same award, three bills, and only under the pivot rule does no false statement pay off. | A reader without economics can follow the rules before the proposition proves the point.
+P-136977 | The three rules at a glance: same award, three bills, and only under the pivot rule does no false statement pay off. | A reader without economics can follow the rules before the proposition proves the point.
 P-531295 | Under the pivot rule truth is a best answer, nobody pays more than stated, and without discounts suppliers are covered. | The formal basis for saying that a departure can never pay off.
 P-01c9de | The argument is known, the setting is new; only the pivot rule makes truth always best. | Avoids overclaiming the theorem.
 P-967d40 | With discounts the pivot payments can fall short; here 417 in 5 rounds. | An honest weak point of the rule, handed to the second paper.
@@ -41,9 +41,9 @@ P-967d40 | With discounts the pivot payments can fall short; here 417 in 5 round
 P-98fdf8 | One round: two agents state that waiting costs nothing, the market picks a slower supplier, and surplus is lost. | Lets a reader grasp the experiment and the main problem in one picture. | New since your last version. Is the round easy to follow?
 P-5238f5 | 80 large rounds for the market, 30 small ones for the controls, all generated. | Needed to judge how general and how repeatable the results are.
 P-db94de | The model sees the true figures and the rule, may state anything, and is not told what is best. | The heart of the experiment: no hint and no trap.
-P-76b4c8 | Which models were called, how, with what text before the question, and how often. | Shows openly that model and way of calling vary together.
+P-21ba05 | Which models were called, how, with what text before the question, and how often. | Shows openly that model and way of calling vary together.
 P-792cdd | What we do not know or control about the calls, including the organisation's guidelines. | A reviewer will ask for exactly this.
-P-19ac87 | The extra arms that try to explain the gap between the five and the eight. | Prepares Section 6.4. | Dense for a first reading. Could a small table of the arms replace it?
+P-482f1d | The extra arms that try to explain the gap between the five and the eight. | Prepares Section 6.4. | Dense for a first reading. Could a small table of the arms replace it?
 P-7ddea4 | The two measures: true statements, and true surplus as a share of the optimum, against a queue as baseline. | Every results table uses them.
 P-87ee38 | A second trial in which agents choose a supplier themselves instead of stating figures. | Prepares Table 6, the practical alternative.
 P-c16be5 | How the uncertainty is calculated. | Needed to read the intervals.
@@ -62,7 +62,7 @@ P-b18a78 | Two measures per model: truth under the pivot rule, and movement unde
 # 6.1
 P-fdbae7 | Large rounds first, then small ones. | Guides the reader.
 P-dfcf71 | Four models: all true and at the optimum. Eight: 40.77 to 98.17 % of it under the pivot rule. | The central table of the paper.
-P-fdc2a7 | The tool models are truthful under the pivot rule and leave the truth under the other rules. | Shows that they do react to the payment rule. | Many numbers. The part without the texts may move after the planned rerun on Harrysole.
+P-41cbd2 | The tool models are truthful under the pivot rule and leave the truth under the other rules. | Shows that they do react to the payment rule. | Many numbers. The part without the texts now covers all 80 large rounds; would one sentence do?
 P-6c9810 | The eight often misstate, and for six the pivot market reaches less than pay-as-bid. | The surprising half of the main result.
 P-aba36e | Table 3 splits the loss into worths, time costs and both together. | Turns "they misstate" into "this is what costs".
 P-f5141e | For six of the eight, misstated urgency costs more than misstated worth on the large rounds. | The second main finding; it points to the repair by averages. | Long, with many exceptions. Move the small rounds to the supplement?
@@ -99,8 +99,8 @@ P-27f294 | By surplus, each change of the question helps some models and hurts o
 P-2d2b51 | True statements and loss under three forms of the question. | Evidence, including that fewer true statements can go with a smaller loss.
 P-ba37fc | Clearer wording of urgency is not shown to be the cure, except for nova-pro. | Answers "you just asked badly".
 P-0412ea | Room to reason does not bring the eight to the level of the tool models. | Answers "they just could not think".
-P-7c9a5d | Without the tool's text and the guidelines, the three stay truthful under the pivot rule. | Answers "the guidelines made them honest". | Key defence of the paper. Should it stand earlier?
-P-10837d | opus can state the truth here without reasoning first. | Shows that reasoning is not always needed. | A detail. Supplement?
+P-f168c2 | Without the tool's text and the guidelines, the three stay truthful under the pivot rule. | Answers "the guidelines made them honest". | Now for all 595 buyers of the large rounds. The numbers on haiku are new; too many for the main text?
+P-b7c555 | opus can state the truth here without reasoning first. | Shows that reasoning is not always needed. | A detail. Supplement?
 P-1b215c | A local model without tool and reasoning is mostly truthful; for gemma3 the way of calling makes a difference. | Shows that both model and way of calling may matter.
 P-5479dc | A system text and room to reason together do not close the gap. | The cleanest test of the two parts, all on one day.
 P-ea0d27 | Each arm only shows that one part is not enough; we speak of a model "as called". | The honest conclusion of the section.
@@ -138,7 +138,7 @@ P-cad03d | Advice 4: watch the time costs. | Use of Table 3; urgency is what a m
 P-400e9d | Advice 5: always state the rule. | Use of Section 6.5.2.
 P-791e88 | Our results fit earlier work and add urgency, cost and a comparison of rules. | Closes the circle to Section 2. | Partly repeats Section 2. Shorten?
 # 8
-P-72301b | We cannot separate model and way of calling. | The most serious limit, so it stands first.
+P-e89523 | We cannot separate model and way of calling. | The most serious limit, so it stands first.
 P-774132 | Room to reason was not tested in the large market. | An obvious gap a reviewer will see.
 P-22728e | "Truthful" here means passing on known figures. | Limits what the paper claims.
 P-0ec375 | Some models have one run or few cases. | Limits the precision.
