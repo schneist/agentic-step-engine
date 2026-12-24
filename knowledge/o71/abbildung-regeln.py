@@ -53,25 +53,22 @@ def main():
         o.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anker}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')
     def kasten(x, y, w, h, farbe, op=1, rand=None):
         if h > 0: o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{farbe}" fill-opacity="{op}"' + (f' stroke="{rand}" stroke-width="1.5" stroke-dasharray="5 4"' if rand else "") + "/>")
-    text(16, 26, "1  The market decides who is served", bold=True, size=20)
-    text(16, 52, "Three buyers want one place each and state their true worths. The supplier has two, at 10 each.", MUTED)
-    for i, (b, w) in enumerate(WERT.items()):
-        y, an = 72 + 32 * i, b in dran
-        text(16, y + 17, f"Buyer {b}"); kasten(96, y, 3 * w, 22, "#5b6f86" if an else "#ffffff", 1, None if an else "#5b6f86")
-        text(96 + 3 * w + 10, y + 17, f"states {w}: " + ("served" if an else "not served"), bold=an)
-    for y, name, n in ((72, f"Wanted: {len(WERT)}", len(WERT)), (118, f"Supply: {PLAETZE}", PLAETZE)):      # Nachfrage über Angebot
-        text(668, y + 24, name, bold=True)
-        for i in range(len(WERT)):
-            x = 790 + 60 * i; da = i < n and i < PLAETZE
-            if i < n:
-                kasten(x, y, 50, 36, ("#5b6f86" if y == 72 else GRAU) if da else "#ffffff", 1, None if da else "#5b6f86")
-            if y == 72: text(x + 25, y + 24, "ABC"[i], "#ffffff" if da else INK, True, anker="middle")
-    text(935, 133, "none", MUTED, anker="middle"); text(935, 152, "left", MUTED, anker="middle")
-    text(16, 206, "2  The rule decides what the served buyers pay", bold=True, size=20)
-    BASIS, F = 462, 1.7
+    text(16, 26, "1  The situation: three buyers, two places", bold=True, size=20)
+    text(16, 52, f"Each buyer wants one place. The supplier asks {PREIS} for a place.", MUTED)
+    for i, (b, w) in enumerate(WERT.items()):                # oben nur Wert und Kapazität, keine Meldung
+        y = 72 + 32 * i
+        text(16, y + 17, f"Buyer {b}"); kasten(96, y, 3 * w, 22, "#5b6f86"); text(96 + 3 * w + 10, y + 17, f"worth {w}")
+    for y, name, n, farbe in ((72, f"Wanted: {len(WERT)}", len(WERT), "#5b6f86"), (118, f"Capacity: {PLAETZE}", PLAETZE, GRAU)):
+        text(652, y + 24, name)
+        for i in range(n):
+            kasten(790 + 60 * i, y, 50, 36, farbe)
+            if n == len(WERT): text(815 + 60 * i, y + 24, "ABC"[i], "#ffffff", True, anker="middle")
+    text(16, 206, "2  What the buyers state, and what the rule makes them pay", bold=True, size=20)
+    text(16, 232, "All state their true worth: A and B are served, C is not. Only the bill depends on the rule.", MUTED)
+    BASIS, F = 496, 1.7
     for i, (k, name, satz, folge) in enumerate(REGELN):
         x0 = 16 + 326 * i; z = zahlt[k]
-        text(x0, 238, name, bold=True, size=19); text(x0, 262, satz, MUTED)
+        text(x0, 272, name, bold=True, size=19); text(x0, 296, satz, MUTED)
         for j, b in enumerate("AB"):
             x = x0 + 118 * j + 18; w, p = WERT[b], z[b]; y = BASIS
             for h, farbe in ((PREIS, GRAU), (p - PREIS, ORANGE), (w - p, BLAU)):
@@ -83,15 +80,15 @@ def main():
             text(x0 + 216, y - 4, "C’s"); text(x0 + 216, y + 16, "worth")
         mehr = {"A": z["A"] - kurz[2][k]["A"], "C": WERT["C"] - lang[2][k]["C"]}     # gegenüber der Wahrheit: A bleibt bedient, C wird es erst
         wort = lambda v: f"gains {v}" if v >= 0 else f"loses {-v}"
-        kasten(x0 - 2, 500, 308, 92, "#f1f3f5"); text(x0 + 8, 524, f"A states {KURZ}, pays {kurz[2][k]['A']}: {wort(mehr['A'])}")
-        text(x0 + 8, 550, f"C states {LANG}, pays {lang[2][k]['C']}: {wort(mehr['C'])}"); text(x0 + 8, 580, folge, bold=True)
+        kasten(x0 - 2, 534, 308, 92, "#f1f3f5"); text(x0 + 8, 558, f"A states {KURZ}, pays {kurz[2][k]['A']}: {wort(mehr['A'])}")
+        text(x0 + 8, 584, f"C states {LANG}, pays {lang[2][k]['C']}: {wort(mehr['C'])}"); text(x0 + 8, 614, folge, bold=True)
         print(f"{name}: against the truth A {mehr['A']:+d}, C {mehr['C']:+d}; {folge}")
         if (mehr["A"] > 0, mehr["C"] > 0) != {"Overstating": (False, True), "Understating": (True, False), "Neither": (False, False)}[folge.split()[0]]:
             sys.exit(f"regeln: the conclusion does not follow: {name}")
-    text(964, 625, "gains, loses: against the truth", MUTED, anker="end")
+    text(964, 659, "gains, loses: against the truth", MUTED, anker="end")
     for x, farbe, s in ((16, BLAU, "buyer keeps"), (166, ORANGE, "exchange keeps"), (346, GRAU, "supplier gets")):
-        kasten(x, 612, 14, 14, farbe); text(x + 22, 625, s)
-    ZIEL.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
-        'aria-label="One award, three bills: list prices, pay-as-bid and the pivot rule">\n<rect width="980" height="640" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
+        kasten(x, 646, 14, 14, farbe); text(x + 22, 659, s)
+    ZIEL.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="674" viewBox="0 0 980 674" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
+        'aria-label="One award, three bills: list prices, pay-as-bid and the pivot rule">\n<rect width="980" height="674" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
 
 main()
