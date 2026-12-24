@@ -897,6 +897,6 @@ of the model. Differences in points with 95 % intervals from drawing the rounds 
 
 Orders with a cost of waiting lose more to time with the statements of the model than with true ones for seven of the eight, with the whole interval above zero;
 for gpt-oss-120b it holds zero. In 283 of the 1846 round-runs (108 of them with gemma3-27b, 2 with nova-pro) they lose more to time than those done are worth. At orders with a deadline the
-difference is smaller, by the points at most 3.8, and above zero for the same seven. gpt-oss-120b loses mostly by orders not done: 57.5 against 34.6 % of the worth with a
+difference is smaller, by the points at most 3.8, and for the same seven the whole interval is above zero. gpt-oss-120b loses mostly by orders not done: 57.5 against 34.6 % of the worth with a
 cost of waiting, 30.9 against 8.0 % with a deadline, 25.9 against 4.8 % with neither. We decided on this split after the results of Table 3 were known. The loss and the number of round-runs are those of Table 3, for each model and for all eight.
 Printed by `knowledge/o71/geldfluss/zeichnen_herkunft.py` (repository `schneist/agentic-step-engine`).

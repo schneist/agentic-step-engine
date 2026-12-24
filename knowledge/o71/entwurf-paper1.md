@@ -234,8 +234,11 @@ Figure 1 shows the three rules on one example.
 
 **Figure 1.** The three payment rules on a constructed example without costs of time: three buyers, two places. Top: what a place is worth
 to each buyer, and the capacity. Bottom: the bills when all state their true worth, and what one buyer gains or loses against the
-truth if it alone states another worth. Under the pivot rule A and B pay 50 each, what the place is worth to C. In our rounds costs of
-time enter both the award and the payments, and the exchange keeps a much smaller share under the pivot rule than here (Section 6.2).
+truth if it alone states another worth; when C states 90, it is served instead of B. The exchange runs the market: it collects the payments
+and pays the supplier. Under the pivot rule A and B pay 50 each, what the place is worth to C: the 10 the supplier asks and the 40 that C would
+have kept. That neither pays off there holds in general (Proposition 1(a)); under the other two rules the example shows only that a false
+statement can pay off. In our rounds costs of time enter both the award and the payments. On the large ones the exchange keeps far less than
+here: 1.4 % of the worth of all orders under the pivot rule with true statements (Figure 4).
 
 **Proposition 1 (the pivot rule).** With the suppliers' schedules fixed, the buyers' orders known except for their
 amounts, and the clearing exactly optimal: (a) whatever the others state, no buyer is
@@ -545,11 +548,11 @@ pay-as-bid. Under pay-as-bid a buyer that states its true figures keeps nothing;
 states less than the true worth; and a buyer loses if its statement puts the outcome above what it is worth to it, by too
 high a worth or too low a cost of time. With the eight, the buyers of a round together end below zero in 1331 of 1840
 round-runs under pay-as-bid (49.4 to 94.4 % by model), against 145 of 1846 under the pivot rule (0.4 to 22.9 %) and 135 of
-1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what the outcome is worth to it by its own statement, costs
-of time included, so one that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
+1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what the outcome is worth to it by its own statement, less the costs
+of time it states, so one that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
 not reach their buyers: they keep less than under the pivot rule in 77 of 79, 78 of 80 and 79 of 80 rounds. Under list prices the
 buyers keep more than under the pivot rule in 52 of 80 rounds for qwen3-235b, 56 for gemma3-27b and 57 for gpt-oss-120b, and in at
-most 42 for the other five (supplementary material S11). We decided on this calculation after the results were known.
+most 42 of 80 for the other five (nova-pro 4 of 69; supplementary material S11). We decided on this calculation after the results were known.
 
 ![Figure 4](abbildung-geldfluss-paper1.svg)
 
