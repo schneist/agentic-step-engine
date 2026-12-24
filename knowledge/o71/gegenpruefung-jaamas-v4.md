@@ -578,3 +578,11 @@ Derselbe Leser; gelesen: der Satz in 6.1, der Absatz in 6.2, die Halbsätze in 7
 4. S12: gpt-oss-120b mit allen drei Arten, die 283 mit ihrer Spanne je Modell; 6.2: gemeldete Zeitkosten abgezogen.
 
 Die Sätze folgen seinem Wortlaut; ein sechstes Lesen gab es nicht.
+
+## Abbildung der drei Regeln (24. Dezember)
+
+Neu in Abschnitt 3: Figure 1 (`abbildung-regeln.py`, Beispiel mit 3 Käufern und 2 Plätzen) mit Bildunterschrift und einem Satz; die früheren Figures 1 bis 3 sind jetzt 2 bis 4. In der Unterschrift von Figure 2 heißt es „stating less than the true worth can pay off“ statt „a lower statement can pay“. Anlass: `ANFRAGE_ABBILDUNG_REGELN.md`, „Ja“ des Nutzers im Chat.
+
+- Zahlungen mit eigenen Formeln nachgerechnet (wahre Meldungen, A meldet 60, C meldet 90): gleich. Eine falsche Zahlung im Skript bricht es ab, mit diesem Grund.
+- „much smaller share“: Im Beispiel behält die Börse unter der Pivot-Regel 80 von 230 Wert (34.8 %), in den großen Runden mit opus 1.4 % (`geldfluss/zeichnen.py`).
+- Die drei neuen Texte hat der unabhängige Leser nicht gelesen.
