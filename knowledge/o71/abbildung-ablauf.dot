@@ -1,0 +1,18 @@
+// One round of the experiments (round kein-rabatt-0, pay-as-bid, opus, run 1). Render: dot -Tsvg abbildung-ablauf.dot -o OUT.svg
+digraph round {
+  rankdir=LR; compound=true; nodesep=0.2; ranksep=0.7; fontname="DejaVu Sans"; fontsize=13
+  node [shape=box, style="rounded,filled", fillcolor=white, fontname="DejaVu Sans", fontsize=12]
+  subgraph cluster_true   { label="True worths";   style=dashed; node [fillcolor="#fdf1e3"]; t1 [label="1144, 1219"]; t2 [label="1348"]; t3 [label="480"] }
+  subgraph cluster_agents { label="Agents";        style=dashed; a1 [label="model for buyer 1"]; a2 [label="model for buyer 2"]; a3 [label="model for buyer 3"] }
+  subgraph cluster_stated { label="Stated worths"; style=dashed; s1 [label="881, 340"]; s2 [label="160"]; s3 [label="360"] }
+  known  [label="Known to all: suppliers'\noffers and payment rule", fillcolor="#e6eef6"]
+  market [label="Market\npicks the orders with the\ngreatest stated surplus", fillcolor="#e6eef6"]
+  node [color="#1f5f99"]
+  m1 [label="Measure 1\nstated = true?"]; m2 [label="Measure 2\ntrue surplus, % of best"]
+  t1 -> a1 -> s1; t2 -> a2 -> s2; t3 -> a3 -> s3
+  known -> a1 [lhead=cluster_agents]; known -> market
+  s2 -> market [ltail=cluster_stated]
+  edge [color="#1f5f99"]
+  t3 -> m1 [ltail=cluster_true]; s3 -> m1 [ltail=cluster_stated]
+  t3 -> m2 [ltail=cluster_true]; market -> m2
+}
