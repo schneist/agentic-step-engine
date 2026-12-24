@@ -871,7 +871,7 @@ orders by their urgency (a cost of waiting, a deadline, or neither), with worths
 not of the optimum. Misstated costs of time can also show as orders not done, and misstated worths as time lost. Counted are the 1846 round-runs of Table 3, under the pivot rule, and
 the same rounds with true statements, each as often as it is counted for a model.
 
-![Figure S1](abbildung-herkunft-acht.svg)
+![](abbildung-herkunft-acht.svg)
 
 **Figure S1.** Where the true worth of all orders goes under the pivot rule, by the urgency of the order, in %: left with true
 statements, right with those of the eight, all three runs together. "Exchange keeps" is what the buyers pay less what the
