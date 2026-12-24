@@ -50,4 +50,5 @@ separate owners; candidate: a public programme that buys compute from private pr
 
 **First steps:** best-answer calculation for suppliers, no model calls, to see whether the effect is worth measuring; then the literature; then a written design and a probe with its amount named first.
 
-**Open for the user:** keep the discount that expires with the cache (assigned here on 22 December)? Suggestion: only as the reason why a first run costs more.
+**Decided by the user on 24 December:** the discount that expires with the cache is only the explanation of why a first run costs more than the next, not a result of its own.
+This replaces the assignment of 22 December.

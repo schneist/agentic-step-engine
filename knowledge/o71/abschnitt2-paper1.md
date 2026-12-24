@@ -88,7 +88,7 @@ Was daraus folgt:
 - Unser Markt kennt nur den Mengenrabatt. Ein Nachlass für den Folgeschritt beim selben Anbieter, der nach einer Zeit
   verfällt, wäre eine Änderung der Gebotssprache und des Lösers in auction; Aufwand nicht geprüft.
 - **Entschieden (Nutzer 22.12.: „Ja, Cache nur als Motiv, verfallender Nachlass ins zweite Paper“):** In Paper 1 ist der
-  Cache Motiv und Grenze, kein Ergebnis. Der verfallende Nachlass für Folgeschritte gehört in Paper 2. Die Änderung in
+  Cache Motiv und Grenze, kein Ergebnis. Der verfallende Nachlass für Folgeschritte gehört in Paper 2. (Geändert vom Nutzer am 24.12.: auch dort nur Erklärung, kein Ergebnis.) Die Änderung in
   auction und bezahlte Läufe dafür sind damit nicht freigegeben; sie fragen den Nutzer einzeln.
 
 Vorschlag für Abschnitt 3 (englisch), nach dem Satz zum Mengenrabatt:
