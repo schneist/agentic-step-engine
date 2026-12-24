@@ -962,6 +962,8 @@ lessons:
   - { id: "L#122", type: lesson, status: recorded, source: "findings.md#L#122", verified: 2026-12-23, title: "kuerzungsprobe.py nimmt keine Sammelantwort für Sätze mit Einschränkung" }
   - { id: "L#123", type: lesson, status: recorded, source: "findings.md#L#123", verified: 2026-12-23, title: "Antwort zu einem Satz mit no oder all nennt den Umfang der Zählung" }
   - { id: "L#124", type: lesson, status: recorded, source: "findings.md#L#124", verified: 2026-12-23, title: "kuerzungsprobe.py --neu listet Zählungen über Modelle" }
+  - { id: "L#125", type: lesson, status: recorded, source: "findings.md#L#125", verified: 2026-12-24, title: "Text vor der Frage: vorspann-probe.py vergleicht die Eingabe-Tokens, ohne bestandene Probe keine Serie (wieder L#82)", files: [tools/vorspann-probe.py, tools/vorspann-probe-test.sh, knowledge/o71/harrysole-ohne-texte.sh] }
+  - { id: "L#126", type: lesson, status: recorded, source: "findings.md#L#126", verified: 2026-12-24, title: "archiv-suche.py nennt die durchsuchten Dateien; keine durchsucht ist Exit 2", files: [tools/archiv-suche.py, tools/probe-auction-commit.sh] }
 evals:
   - id: eval.1
     type: eval
