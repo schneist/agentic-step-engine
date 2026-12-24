@@ -269,7 +269,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
-`round72/auswertung72.py`; Table 9 `vergleich67.py`; Figure 3 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 4, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there.
+`round72/auswertung72.py`; Table 9 `vergleich67.py`; the points of Figure 3 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 3 is drawn by `knowledge/o71/abbildung-modelle.py` and Figure 5 computed and drawn in `knowledge/o71/reparaturen` there; Figure 4, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
 
@@ -781,7 +781,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text on other days (Section 4).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
-  intervals hold the runs of a buyer or round fixed (Appendix C, Table 4, Figure 3 and the crossed arm of Section 6.4 draw
+  intervals hold the runs of a buyer or round fixed (Appendix C, Table 4, Figures 3 and 5 and the crossed arm of Section 6.4 draw
   rounds; the other intervals of Section 6.4 and those of Section 6.5.3 draw buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
   one run they contain none. Of the large rounds, 16 were asked three times with haiku, sonnet and opus (Table 1): under the pivot rule every statement in every run was the
   buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
@@ -797,7 +797,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11), the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways (Section 6.3), and the count of opus's answers without reasoning (Section 6.4). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
@@ -856,8 +856,9 @@ the rounds valid under both rules, each with the mean over its valid runs.
 
 Taken together, the buyers of the eight end below zero in 145 of 1846 round-runs under the pivot rule, 1331 of 1840 under
 pay-as-bid and 135 of 1771 under list prices. Figure 4 and
-Section 6.2 give the share of the sum over the 80 rounds, which for opus is 53.94 and 41.20 %; the medians here are 56.16 and 39.98 %. The table gives medians, not sums, because single answers would decide the sums: under pay-as-bid
-150 of 14192 answers of the eight state a worth of 100000 or more (133 of them from gpt-oss-120b, up to 1000000000), where the true ones go up to 1500.
+Section 6.2 give the share of the sum over the 80 rounds: for opus 53.94 and 41.20 % (medians here 56.16 and 39.98 %), for mistral-large-3 39.89, -7.01 and
+34.97 % (43.20, -2.03 and 43.22 %). The table gives medians, not sums, because single answers would decide the sums: under pay-as-bid
+150 of 14192 answers of the eight state a worth of 100000 or more (133 of them from gpt-oss-120b, up to 1000000000), where the true ones go up to 1500. In none of the round-runs of Figure 4 do the buyers pay more than all orders are worth.
 
 That a buyer with its true figures keeps nothing under pay-as-bid follows from the rule; in the 51 round-runs in which all
 buyers state them, the buyers keep exactly zero in 51. An overstated worth or an understated cost of time lets a buyer pay more
