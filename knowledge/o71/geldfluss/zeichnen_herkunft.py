@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Wohin der Wert der Aufträge geht, links nach Dringlichkeit geteilt; zwei Fälle nebeneinander auf denselben Runden.
 
-    zeichnen_herkunft.py OUT.svg regeln|wahr MODELL
+    zeichnen_herkunft.py OUT.svg regeln|wahr MODELL|acht
       regeln  MODELL unter pivot gegen pay-as-bid
-      wahr    lauter wahre Meldungen gegen die Meldungen von MODELL, beide unter pivot
+      wahr    lauter wahre Meldungen gegen die Meldungen von MODELL, beide unter pivot; „acht“ legt die acht Modelle
+              zusammen, jede Runde so oft, wie ein Modell sie mit lauter gültigen Antworten hat, und druckt jedes einzeln
 
 Quellen: gruppen.jsonl und runden.jsonl. Wahre Meldungen: die Runden von opus unter pivot; geprüft wird, dass dort jede
 Runde ihr Optimum erreicht. Druckt je Fall und Gruppe die Zahlen. Exit 1, wenn Teile nicht aufgehen oder negativ sind.
@@ -17,22 +18,24 @@ ENDEN = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Exchange keeps", "#
          ("time", "Lost to time", "#00a383"), ("undone", "Orders not done", "#d2d2d2")]
 INK, MUTED = "#191919", "#555555"
 
+ACHT = ["kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b"]
+
 def lies(datei):
     return {(z["model"], z["rule"], z["round"]): z for z in map(json.loads, (ORT / datei).read_text().splitlines())}
 
-def fall(runden, gruppen, modell, regel, ids):
-    r = [runden[modell, regel, i] for i in ids]; alle = sum(z["all"] for z in r); p = lambda x: 100 * x / alle
+def fall(runden, gruppen, wer):
+    """wer: Liste von (Modell, Regel, Runde)."""
+    modell, regel = "+".join(dict.fromkeys(w[0] for w in wer)), wer[0][1]
+    r = [runden[w] for w in wer]; alle = sum(z["all"] for z in r); p = lambda x: 100 * x / alle
     g = {}
     for k, _ in GRUPPEN:
-        z = [gruppen[modell, regel, i]["groups"].get(f"urgency:{k}", dict(all=0, done=0, time=0)) for i in ids]
+        z = [gruppen[w]["groups"].get(f"urgency:{k}", dict(all=0, done=0, time=0)) for w in wer]
         a, d, t = (sum(x[f] for x in z) for f in ("all", "done", "time"))
         g[k] = {"all": p(a), "left": p(d - t), "time": p(t), "undone": p(a - d)}
     e = {"buyers": p(sum(z["buyers"] for z in r)), "exchange": p(sum(z["paid"] - z["suppliers"] for z in r)), "suppliers": p(sum(z["suppliers"] for z in r)),
          "time": sum(x["time"] for x in g.values()), "undone": sum(x["undone"] for x in g.values())}
     if abs(sum(e.values()) - 100) > 1e-6 or abs(sum(x["left"] for x in g.values()) - e["buyers"] - e["exchange"] - e["suppliers"]) > 1e-6:
         sys.exit(f"herkunft: the parts do not add up: {modell} {regel} {e}")
-    if min([*e.values(), *(v for x in g.values() for v in x.values())]) < 0:
-        sys.exit(f"herkunft: a part is below zero: {modell} {regel} {e}")
     return g, e, 100 * sum(z["surplus"] for z in r) / sum(z["optimum"] for z in r)
 
 def main():
@@ -45,9 +48,25 @@ def main():
     else:
         if any(z["surplus"] != z["optimum"] for (a, b, _), z in runden.items() if (a, b) == ("opus", "pivot")):
             sys.exit("herkunft: opus under the pivot rule is not at the optimum in every round")
-        faelle = [("opus", "pivot", "True statements"), (m, "pivot", f"Statements of {m}")]
-    gleich = sorted(ids(*faelle[0][:2]) & ids(*faelle[1][:2]))
-    print(f"{len(gleich)} rounds in both\n\n| case | orders | share of all worth | of it: not done, % | lost to time, % | left, % |\n|---|---|---|---|---|---|")
+        faelle = [("opus", "pivot", "True statements"), (m, "pivot", "Statements of the eight models" if m == "acht" else f"Statements of {m}")]
+    modelle = ACHT if m == "acht" else [m]
+    paare = [(a, i) for a in modelle for i in sorted(ids(faelle[0][0] if sys.argv[2] == "wahr" else a, faelle[0][1]) & ids(a, faelle[1][1]))]
+    wer = lambda mm, r, nur=None: [(a if mm in ("acht", a) else mm, r, i) for a, i in paare if a in (nur or modelle)]
+    if m == "acht":
+        print("Under the pivot rule, run 1: % of the worth of the orders of a kind that is lost to time or not done, true statements -> statements of the model\n")
+        print("| model | rounds | waiting costs: lost to time | deadline: lost to time | waiting costs: not done | deadline: not done | no hurry: not done | surplus, % of optimum |\n|---|---|---|---|---|---|---|---|")
+        for name, a in [*((x, [x]) for x in ACHT), ("all eight", None), ("without gemma3-27b", ACHT[:-1])]:
+            (gw, _, _), (gs, _, u) = (fall(runden, gruppen, wer(mm, "pivot", a)) for mm in ("opus", "acht"))
+            v = lambda k, t: " -> ".join(f"{100 * g[k][t] / g[k]['all']:.1f}" for g in (gw, gs))
+            print(f"| {name} | {len(wer('acht', 'pivot', a))} | {v('waiting', 'time')} | {v('deadline', 'time')} | {v('waiting', 'undone')} | {v('deadline', 'undone')} | {v('none', 'undone')} | {u:.2f} |")
+        print()
+        for t, name in (("time", "lost to time"), ("undone", "not done")):
+            for k, art in GRUPPEN:
+                mehr = [a for a in ACHT if fall(runden, gruppen, wer("acht", "pivot", [a]))[0][k][t] > fall(runden, gruppen, wer("opus", "pivot", [a]))[0][k][t] + 1e-9]
+                print(f"- {art}, {name}: more than with true statements for {len(mehr)} of 8: {', '.join(mehr) or 'none'}")
+        teile = [(z["groups"].get("urgency:waiting"), w) for w in wer("acht", "pivot") for z in [gruppen[w]]]
+        print(f"- round-runs in which the orders with waiting costs lose more to time than the worth done: {sum(1 for x, _ in teile if x and x['time'] > x['done'])} of {len(teile)}\n")
+    print(f"{len(paare)} rounds in both\n\n| case | orders | share of all worth | of it: not done, % | lost to time, % | left, % |\n|---|---|---|---|---|---|")
     H, TOP, GAP, o = 330, 76, 16, []
     def text(x, y, s, fill=INK, bold=False, size=17):
         o.append(f'<text x="{x}" y="{y:.1f}" font-size="{size}" fill="{fill}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')
@@ -55,7 +74,10 @@ def main():
         c = (xa + xb) / 2
         o.append(f'<path d="M{xa} {ya:.2f} C{c} {ya:.2f} {c} {yb:.2f} {xb} {yb:.2f} L{xb} {yb + h:.2f} C{c} {yb + h:.2f} {c} {ya + h:.2f} {xa} {ya + h:.2f} Z" fill="{farbe}" fill-opacity="{op}"/>')
     for i, (mm, r, titel) in enumerate(faelle):
-        g, e, u = fall(runden, gruppen, mm, r, gleich); S = lambda v: H * v / 100
+        g, e, u = fall(runden, gruppen, wer(mm, r))
+        if min([*e.values(), *(v for x in g.values() for v in x.values())]) < 0:   # a band cannot be drawn; in the table it may be (waiting can cost more than the worth)
+            sys.exit(f"herkunft: a part is below zero: {titel} {e}")
+        S = lambda v: H * v / 100
         for k, name in GRUPPEN:
             x = g[k]; print(f"| {titel} | {name} | {x['all']:.1f} | {100 * x['undone'] / x['all']:.1f} | {100 * x['time'] / x['all']:.1f} | {100 * x['left'] / x['all']:.1f} |")
         print(f"| {titel} | all: " + ", ".join(f"{n.lower()} {e[k]:.1f}" for k, n, _ in ENDEN) + f"; surplus {u:.2f} % of the optimum | | | | |")

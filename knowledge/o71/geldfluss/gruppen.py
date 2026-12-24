@@ -5,7 +5,7 @@
 
 Je Runde, Regel und Gruppe: Zahl und wahrer Wert der Aufträge, davon erledigt, und ihre Zeitkosten. Zahlungen hat ein
 Käufer, nicht ein Auftrag; sie sind hier nicht verteilt. Bricht ab, wenn die Summen über die Gruppen nicht die Zeile der
-Runde in runden.jsonl geben. Ein neuer Lauf schreibt die Datei neu.
+Runde in runden.jsonl geben. Hängt an; Runden, die schon in OUT.jsonl stehen, rechnet es nicht noch einmal.
 """
 import copy, json, sys
 from collections import defaultdict
@@ -36,7 +36,10 @@ def eins(job):
 
 if __name__ == "__main__":
     zeilen = map(json.loads, (Path(__file__).parent / "runden.jsonl").read_text().splitlines())
-    jobs = [(z["model"], z["rule"], z) for z in zeilen if z["model"] in sys.argv[4].split(",")]
-    with ProcessPoolExecutor(4) as ex:
-        out = list(ex.map(eins, jobs))
-    Path(sys.argv[3]).write_text("".join(json.dumps(x) + "\n" for x in out)); print(len(out), "rounds")
+    out = Path(sys.argv[3]); alt = map(json.loads, out.read_text().splitlines()) if out.exists() else []
+    da = {(z["model"], z["rule"], z["round"]) for z in alt}
+    jobs = [(z["model"], z["rule"], z) for z in zeilen if z["model"] in sys.argv[4].split(",") and (z["model"], z["rule"], z["round"]) not in da]
+    with ProcessPoolExecutor(4) as ex, out.open("a") as f:
+        for x in ex.map(eins, jobs):
+            f.write(json.dumps(x) + "\n"); f.flush()
+    print(len(jobs), "rounds")
