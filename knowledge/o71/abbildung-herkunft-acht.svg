@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="510" viewBox="0 0 980 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of the orders goes, by urgency: True statements and Statements of the eight models">
+<rect width="980" height="510" fill="#ffffff"/>
+<text x="16" y="26.0" font-size="20" fill="#191919" font-weight="bold">True statements</text>
+<text x="16" y="50.0" font-size="17" fill="#555555">surplus reached: 100.0 % of the optimum</text>
+<rect x="254" y="76.00" width="12" height="178.33" fill="#257de0"/>
+<text x="274" y="171.2" font-size="17" fill="#191919" font-weight="bold">Buyers keep 54.0</text>
+<rect x="254" y="270.33" width="12" height="4.46" fill="#e8722c"/>
+<text x="274" y="278.6" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 1.4</text>
+<rect x="254" y="290.79" width="12" height="64.88" fill="#8a8a8a"/>
+<text x="274" y="329.2" font-size="17" fill="#191919">Suppliers get 19.7</text>
+<rect x="254" y="371.67" width="12" height="27.02" fill="#00a383"/>
+<text x="274" y="391.2" font-size="17" fill="#191919" font-weight="bold">Lost to time 8.2</text>
+<rect x="254" y="414.70" width="12" height="55.30" fill="#d2d2d2"/>
+<text x="274" y="448.3" font-size="17" fill="#191919">Orders not done 16.8</text>
+<rect x="16" y="92.00" width="14" height="99.51" fill="#191919"/>
+<path d="M30 92.00 C99.0 92.00 99.0 92.00 168 92.00 L168 186.71 C99.0 186.71 99.0 186.71 30 186.71 Z" fill="#7d93ab" fill-opacity="0.4"/>
+<path d="M30 186.71 C142.0 186.71 142.0 371.67 254 371.67 L254 371.67 C142.0 371.67 142.0 186.71 30 186.71 Z" fill="#00a383" fill-opacity="0.6"/>
+<path d="M30 186.71 C142.0 186.71 142.0 414.70 254 414.70 L254 419.50 C142.0 419.50 142.0 191.51 30 191.51 Z" fill="#d2d2d2" fill-opacity="0.45"/>
+<rect x="16" y="207.51" width="14" height="108.21" fill="#191919"/>
+<path d="M30 207.51 C99.0 207.51 99.0 186.71 168 186.71 L168 277.35 C99.0 277.35 99.0 298.16 30 298.16 Z" fill="#7d93ab" fill-opacity="0.4"/>
+<path d="M30 298.16 C142.0 298.16 142.0 371.67 254 371.67 L254 380.68 C142.0 380.68 142.0 307.16 30 307.16 Z" fill="#00a383" fill-opacity="0.6"/>
+<path d="M30 307.16 C142.0 307.16 142.0 419.50 254 419.50 L254 428.06 C142.0 428.06 142.0 315.72 30 315.72 Z" fill="#d2d2d2" fill-opacity="0.45"/>
+<rect x="16" y="331.72" width="14" height="122.28" fill="#191919"/>
+<path d="M30 331.72 C99.0 331.72 99.0 277.35 168 277.35 L168 339.67 C99.0 339.67 99.0 394.04 30 394.04 Z" fill="#7d93ab" fill-opacity="0.4"/>
+<path d="M30 394.04 C142.0 394.04 142.0 380.68 254 380.68 L254 398.70 C142.0 398.70 142.0 412.06 30 412.06 Z" fill="#00a383" fill-opacity="0.6"/>
+<path d="M30 412.06 C142.0 412.06 142.0 428.06 254 428.06 L254 470.00 C142.0 470.00 142.0 454.00 30 454.00 Z" fill="#d2d2d2" fill-opacity="0.45"/>
+<rect x="168" y="92.00" width="8" height="247.67" fill="#5b6f86"/>
+<path d="M176 92.00 C215.0 92.00 215.0 76.00 254 76.00 L254 254.33 C215.0 254.33 215.0 270.33 176 270.33 Z" fill="#257de0" fill-opacity="0.45"/>
+<path d="M176 270.33 C215.0 270.33 215.0 270.33 254 270.33 L254 274.79 C215.0 274.79 215.0 274.79 176 274.79 Z" fill="#e8722c" fill-opacity="0.45"/>
+<path d="M176 274.79 C215.0 274.79 215.0 290.79 254 290.79 L254 355.67 C215.0 355.67 215.0 339.67 176 339.67 Z" fill="#8a8a8a" fill-opacity="0.45"/>
+<text x="38" y="138.8" font-size="17" fill="#191919">No hurry</text>
+<text x="38" y="158.8" font-size="17" fill="#191919">30.2</text>
+<text x="38" y="258.6" font-size="17" fill="#191919">Deadline</text>
+<text x="38" y="278.6" font-size="17" fill="#191919">32.8</text>
+<text x="38" y="389.9" font-size="17" fill="#191919">Waiting costs</text>
+<text x="38" y="409.9" font-size="17" fill="#191919">37.1</text>
+<text x="16" y="494.0" font-size="17" fill="#555555">True worth of all orders = 100</text>
+<text x="506" y="26.0" font-size="20" fill="#191919" font-weight="bold">Statements of the eight models</text>
+<text x="506" y="50.0" font-size="17" fill="#555555">surplus reached: 73.7 % of the optimum</text>
+<rect x="744" y="76.00" width="12" height="130.34" fill="#257de0"/>
+<text x="764" y="147.2" font-size="17" fill="#191919" font-weight="bold">Buyers keep 39.5</text>
+<rect x="744" y="222.34" width="12" height="4.34" fill="#e8722c"/>
+<text x="764" y="230.5" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 1.3</text>
+<rect x="744" y="242.69" width="12" height="63.92" fill="#8a8a8a"/>
+<text x="764" y="280.7" font-size="17" fill="#191919">Suppliers get 19.4</text>
+<rect x="744" y="322.61" width="12" height="66.99" fill="#00a383"/>
+<text x="764" y="362.1" font-size="17" fill="#191919" font-weight="bold">Lost to time 20.3</text>
+<rect x="744" y="405.60" width="12" height="64.40" fill="#d2d2d2"/>
+<text x="764" y="443.8" font-size="17" fill="#191919">Orders not done 19.5</text>
+<rect x="506" y="92.00" width="14" height="99.51" fill="#191919"/>
+<path d="M520 92.00 C589.0 92.00 589.0 92.00 658 92.00 L658 178.63 C589.0 178.63 589.0 178.63 520 178.63 Z" fill="#7d93ab" fill-opacity="0.4"/>
+<path d="M520 178.63 C632.0 178.63 632.0 322.61 744 322.61 L744 322.61 C632.0 322.61 632.0 178.63 520 178.63 Z" fill="#00a383" fill-opacity="0.6"/>
+<path d="M520 178.63 C632.0 178.63 632.0 405.60 744 405.60 L744 418.48 C632.0 418.48 632.0 191.51 520 191.51 Z" fill="#d2d2d2" fill-opacity="0.45"/>
+<rect x="506" y="207.51" width="14" height="108.21" fill="#191919"/>
+<path d="M520 207.51 C589.0 207.51 589.0 178.63 658 178.63 L658 263.43 C589.0 263.43 589.0 292.31 520 292.31 Z" fill="#7d93ab" fill-opacity="0.4"/>
+<path d="M520 292.31 C632.0 292.31 632.0 322.61 744 322.61 L744 333.66 C632.0 333.66 632.0 303.36 520 303.36 Z" fill="#00a383" fill-opacity="0.6"/>
+<path d="M520 303.36 C632.0 303.36 632.0 418.48 744 418.48 L744 430.83 C632.0 430.83 632.0 315.72 520 315.72 Z" fill="#d2d2d2" fill-opacity="0.45"/>
+<rect x="506" y="331.72" width="14" height="122.28" fill="#191919"/>
+<path d="M520 331.72 C589.0 331.72 589.0 263.43 658 263.43 L658 290.61 C589.0 290.61 589.0 358.90 520 358.90 Z" fill="#7d93ab" fill-opacity="0.4"/>
+<path d="M520 358.90 C632.0 358.90 632.0 333.66 744 333.66 L744 389.60 C632.0 389.60 632.0 414.83 520 414.83 Z" fill="#00a383" fill-opacity="0.6"/>
+<path d="M520 414.83 C632.0 414.83 632.0 430.83 744 430.83 L744 470.00 C632.0 470.00 632.0 454.00 520 454.00 Z" fill="#d2d2d2" fill-opacity="0.45"/>
+<rect x="658" y="92.00" width="8" height="198.61" fill="#5b6f86"/>
+<path d="M666 92.00 C705.0 92.00 705.0 76.00 744 76.00 L744 206.34 C705.0 206.34 705.0 222.34 666 222.34 Z" fill="#257de0" fill-opacity="0.45"/>
+<path d="M666 222.34 C705.0 222.34 705.0 222.34 744 222.34 L744 226.69 C705.0 226.69 705.0 226.69 666 226.69 Z" fill="#e8722c" fill-opacity="0.45"/>
+<path d="M666 226.69 C705.0 226.69 705.0 242.69 744 242.69 L744 306.61 C705.0 306.61 705.0 290.61 666 290.61 Z" fill="#8a8a8a" fill-opacity="0.45"/>
+<text x="528" y="138.8" font-size="17" fill="#191919">No hurry</text>
+<text x="528" y="158.8" font-size="17" fill="#191919">30.2</text>
+<text x="528" y="258.6" font-size="17" fill="#191919">Deadline</text>
+<text x="528" y="278.6" font-size="17" fill="#191919">32.8</text>
+<text x="528" y="389.9" font-size="17" fill="#191919">Waiting costs</text>
+<text x="528" y="409.9" font-size="17" fill="#191919">37.1</text>
+<text x="506" y="494.0" font-size="17" fill="#555555">True worth of all orders = 100</text>
+</svg>

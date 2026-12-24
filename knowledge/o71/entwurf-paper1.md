@@ -20,7 +20,7 @@ Tabellen aus auction, Zweig `boerse`: 2, 7, 8 und S3a `agents/tabellen_artikel.p
 Am 23.12. dazu: Versuche 71 und 72 (Platz zum Rechnen beim Wählen und beim Melden; 6.3), gemischte Runden (6.1, S7) und Fehler, die den Käufer nichts kosten (7), die letzten beiden auf Vorschlag der Review-Sitzung. Danach: Versuch 69 (haiku, sonnet und opus ohne die Texte des Werkzeugs, von Harrysole; 6.1, 6.4, 6.5.1, 6.5.3, S8) und ein Satz zu Bichler u. a. (2).
 
 Am 23.12. gekürzt nach der Streichliste der Review-Sitzung (`pruefung-entwurf-3.md`; Nutzer: „Ja“): neue Zusammenfassung und neuer Schluss, 8 mit einem Punkt zum Platz zum Rechnen im Markt,
-Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.md) (S1 bis S11); Tabelle 8 ist dort S3a, aus 9 und 10 wurden 8 und 9. Die Fassung davor: `11ff9eb`.
+Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.md) (S1 bis S12); Tabelle 8 ist dort S3a, aus 9 und 10 wurden 8 und 9. Die Fassung davor: `11ff9eb`.
 
 ---
 
@@ -459,7 +459,9 @@ the units is therefore not settled there for the other five of the six for which
 the eight state the cost of waiting as 0 in 0.2 to 67.4 % of its fields on the large rounds and the cost of being
 late, which has no unit, in 2.4 to 58.8 %; where they depart from a cost of waiting, zero is more than half of the
 departures for six of the eight by the points (not nova-pro and gpt-oss-120b), and for five with the whole interval above one half (not mistral-large-3; Table C.11). An order whose urgency is stated as zero is scheduled
-as if it could wait.
+as if it could wait. With both kinds of figures as stated, 45.7 % of the worth of the orders with a cost of waiting is
+lost to time (35.6 % without gemma3-27b), against 14.7 % with true statements; for orders with a deadline it is 10.2 against 8.3 %. Both
+differences are above zero with the whole interval for seven of the eight, not for gpt-oss-120b (supplementary material S12).
 
 *The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five models of the two providers' tools state the given figures in every answer but two
 (haiku 220 of 222 with the tool's text). The eight state them in 52 to 133 of 214 to 222 valid answers.
@@ -534,11 +536,11 @@ pay-as-bid. Under pay-as-bid a buyer that states its true figures keeps nothing;
 states less than the true worth; and a buyer loses if its statement puts the outcome above what it is worth to it, by too
 high a worth or too low a cost of time. With the eight, the buyers of a round together end below zero in 1331 of 1840
 round-runs under pay-as-bid (49.4 to 94.4 % by model), against 145 of 1846 under the pivot rule (0.4 to 22.9 %) and 135 of
-1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what its orders are worth by its own statement, so one
-that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
+1771 under list prices (1.3 to 17.0 %). The pivot rule charges a buyer at most what the outcome is worth to it by its own statement, costs
+of time included, so one that misstates can lose there too. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
 not reach their buyers: they keep less than under the pivot rule in 77 of 79, 78 of 80 and 79 of 80 rounds. Under list prices the
-buyers of qwen3-235b and gemma3-27b keep more than under the pivot rule in 52 and 56 of 80 rounds (supplementary
-material S11). We decided on this calculation after the results were known.
+buyers keep more than under the pivot rule in 52 of 80 rounds for qwen3-235b, 56 for gemma3-27b and 57 for gpt-oss-120b, and in at
+most 42 for the other five (supplementary material S11). We decided on this calculation after the results were known.
 
 ![Figure 3](abbildung-geldfluss-paper1.svg)
 
@@ -964,7 +966,7 @@ reached on the same rounds, and the behaviour of truthful models when the rule i
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3), the comparison of the rules (Table 4), who keeps the surplus (Figure 3), the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways (Table 6), and the count of opus's answers without reasoning (Section 6.4). Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the urgency of the orders (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus (Figure 3), the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways (Table 6), and the count of opus's answers without reasoning (Section 6.4). Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell; no arm
   removes that sentence, and the one-sentence reasons of the answers are not analysed. A short system text with nothing on
@@ -1036,7 +1038,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 called (S1 to S3), the cost of every series, the second reading of the answers and the scripts behind the tables (S4), the
 self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models and
 departures that cost nothing (S7), haiku, sonnet and opus without their tool's text (S8), the contracts with the eight (S9), 
-earlier work and the limitations in detail (S10), and who keeps the surplus under each rule (S11) ([zusatz-paper1.md](zusatz-paper1.md)).
+earlier work and the limitations in detail (S10), who keeps the surplus under each rule (S11), and where the loss to time arises (S12) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
 
