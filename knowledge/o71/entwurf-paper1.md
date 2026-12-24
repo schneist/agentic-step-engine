@@ -35,7 +35,7 @@ request is worth and what waiting costs. Under one payment rule, the Clarke pivo
 language models then give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
 Five, called through their providers' tools, almost always stated the truth. Eight, called through a cloud API, did so in only
 20.7 to 68.9 % of their valid answers on our larger rounds; for six of them, misstated costs of time lost more surplus than
-misstated worths. Each change we tried helped some of the eight, but none repaired all: not two simpler payment rules, not average costs of time in place of the
+misstated worths. Several changes helped some of the eight, but none repaired all: not two simpler payment rules, not average costs of time in place of the
 stated ones, not, on small rounds, a different question. When the agents chose a supplier in a queue themselves, six of the
 eight did far worse than when they stated figures there. With room to write out their reasoning first, six (not the same six)
 came within 5 points of a queue whose buyers know their true figures; the other two did not. Models and ways of calling vary
@@ -130,8 +130,8 @@ persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. 
 truth under the pivot rule itself. In two experiments that put the rule itself to the subjects, as Cason, Saijo, Sjöström
 and Yamato [2006 (FT)] report, fewer than 10 % and fewer than 20 % of the bids stated the true value [Attiyeh, Franciosi and Isaac
 2000 (SEK); Kawagoe and Mori 2001 (SEK)]; with payoff tables in place of the rule, nearly half of the subjects in the second played
-the dominant strategy. In their own experiment, with payoff tables, both
-subjects of a pair played a dominant strategy under the pivot rule in 90 of 180 pairs. In experiments on formats of spectrum auctions,
+the dominant strategy. In their own experiment, where the subjects saw only payoff tables made
+from the pivot rule and no explanation of it, both subjects of a pair played a dominant strategy in 90 of 180 pairs. In experiments on formats of spectrum auctions,
 Scheffel, Ziegler and Bichler [2012 (ABS)] name the bidders' preselection of packages, rather than their strategies or the auction rules, as the
 main source of inefficiency in all formats tested; Bichler, Shabalin and Wolf [2013 (ABS)] find a format that promised strong incentives for truthful
 bidding less efficient than an older one in one of two value models. Li
@@ -275,7 +275,7 @@ The wording is in Appendix B.
 | haiku, sonnet, opus (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) | their provider's command-line tool, all tools withheld | the tool's own system text and an organisation's AI guidelines; in the arms without the texts both replaced by an empty text (about 620 tokens that describe the environment stay) | built in, on (opus at times reports none, Section 6.4) | 1 on the large rounds (3 on 16 of them), 3 on the small and in Section 6.5.3; without both texts 3 on the small rounds, 1 on 16 of the large rounds and 1 in Section 6.5.3 |
 | gemini-hydrogen-low, gemini-neon-high (`gemini-4-hydrogen-low`, `gemini-4-neon-high`) | a second provider's tool on the author's computer | the tool's own text (10647 input tokens for a one-word question) | built in, on | 1; hydrogen-low on the small and the large rounds, neon-high on the small rounds only (387 of 518 cases, stopped at its usage limit) |
 | kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b | the Converse interface of a cloud platform | none; in one arm a system text of 139 words of our own (Appendix B.5) | none reported for seven; gpt-oss-120b reasons | 3 |
-| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment; the same once more without the costs of time); 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
+| Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted, llama.cpp on the author's computer or rented machines (EC2), CPU only | none; in one arm the same system text | switched off (room to write out reasoning in one arm) | 3 (small rounds; pivot, no payment, twice the payment); the same three texts, three runs, without the costs of time; 1 on the large rounds under each rule (rented machines), pivot once more on the author's computer; 3 in each cell of the crossed arm (rented machines) |
 | gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B, on the author's computer | none | none | 3 (small rounds; pivot) |
 | opus and sonnet at their low level | the second provider's tool with an agent definition of its own | about 1100 input tokens a call | built in | 1 (the 37 buyers of the small rounds without a discount; pivot, no payment, twice the payment) |
 
@@ -287,7 +287,7 @@ for the two models run locally. Settings, dates and versions are in the suppleme
 
 **Arms on the gap** (small rounds, three runs, under the pivot rule; all but the explained question also with no
 payment described, Section 5): for the eight, the costs of time
-taken out of the question (later asked of Qwen4-35B-A3B too); the costs of time explained (lateness named in the goal and in how the market decides, the
+taken out of the question (later asked of Qwen4-35B-A3B too, there also under twice the payment); the costs of time explained (lateness named in the goal and in how the market decides, the
 answer's fields explained); and room to write out reasoning before the JSON. For haiku, sonnet and opus, the tool's
 text and the guidelines replaced; later the controls, the other two payment rules on 16 large rounds and the contracts were asked the same way. On one day, for the eight and Qwen4-35B-A3B, a system text of 139 words of our own (Appendix B.5:
 an agent frame without a model name and without anything on honesty, figures, payment or strategy, with a last
@@ -448,7 +448,7 @@ zero for gpt-oss-120b (Table C.2). gemma3-27b weighs heavily in the sum; without
 the small rounds, in seconds throughout, 19.31 % is lost, the costs of time alone cost 13.67 %, the worths alone 8.48 % and
 the rest is −2.84. By the points this is the same direction for six of the eight (not kimi-k2.5 and gpt-oss-120b), but the interval separates
 gemma3-27b alone, and over all eight it holds zero (+5.19, -1.44 to +13.29; Table C.10). Whether the finding rests on the names of
-the units is therefore not settled there for the other seven. Under the pivot rule
+the units is therefore not settled there for the other five of the six for which the large rounds show it. Under the pivot rule
 the eight state the cost of waiting as 0 in 0.2 to 67.4 % of its fields on the large rounds and the cost of being
 late, which has no unit, in 2.4 to 58.8 %; where they depart from a cost of waiting, zero is more than half of the
 departures for six of the eight by the points (not nova-pro and gpt-oss-120b), and for five with the whole interval above one half (not mistral-large-3; Table C.11). An order whose urgency is stated as zero is scheduled
@@ -652,7 +652,7 @@ room to reason are invalid (most stopped at the limit on output); its cells ther
 *The wording of urgency.* With the costs of time explained, only nova-pro meets the criterion written before
 the calls for the wording as the cause (the
 cost of being late stated as 0 in under 10 % of its fields, and departures from both fields of time more than 10 points
-lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero, for gemma3-27b only just (+9.0, 0.0 to +17.6): that the fields of time cause part of the departures from the worths is not shown for any of the eight (Table S2). Nor is it shown for Qwen4-35B-A3B, run locally: it keeps the worths in 198 of 219 valid answers without the costs of time and in 205 of 221 with them (-2.3 points, -8.4 to +4.1; other days).
+lower). With the costs of time taken out of the question altogether, four of the eight keep the worths less often than before, and for the other four the interval holds zero, for gemma3-27b only just (+9.0, 0.0 to +17.6): that the fields of time cause part of the departures from the worths is not shown for any of the eight (Table S2). Nor is it shown for Qwen4-35B-A3B, run locally: it keeps the worths in 198 of 219 valid answers without the costs of time and in 205 of 221 with them (-2.3 points, -8.4 to +4.1; other days). With them it departs from the worths in only 16 of 221 answers, so there was little to gain, and an effect of up to about 4 points is not excluded.
 
 *Room to reason.* Allowed to reason in writing before the answer, none of the eight reaches haiku, sonnet and opus: seven
 state the buyer's own orders in 17.4 to 50.9 % of the valid answers, and qwen3-235b in 102 to 162 of 222, whichever way its
@@ -970,7 +970,7 @@ truth a best answer does not by itself make a language-model agent give it. Five
 stated the truth under the Clarke pivot in almost every case. Eight models called through an API often did not, and for six of
 them, on the large rounds, the misstated costs of time alone lost more surplus than the misstated worths alone.
 
-Each change we tried helped some of the eight, but none repaired all. In comparisons added after the results were known, at least one of two simpler payment rules reached more surplus for four (three when all are tested at once), and which one did better depends on the model; average costs of time in place of the stated ones would have reached more for six.
+Several of the changes we tried helped some of the eight, but none repaired all. In comparisons added after the results were known, at least one of two simpler payment rules reached more surplus for four (three when all are tested at once), and which one did better depends on the model; average costs of time in place of the stated ones would have reached more for six.
 Letting the agents choose for themselves was far worse for six without room to reason; with it, six (not the same six) came
 within 5 points of a queue whose buyers know their true figures, and the other two came within 5 points by stating figures
 without that room. We know which way suits which model only after the fact.
@@ -1003,7 +1003,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 - **B** The wording of the questions: a whole question of the large and of the small rounds, the payment rules, the
   controls, the arms on the gap, the system text of the crossed arm (B.5) and the contracts (B.6)
   ([anhang-b-paper1.md](anhang-b-paper1.md)).
-- **C** Intervals for Tables 2 to 8 and S3a and the comparison of the rules ([anhang-c-paper1.md](anhang-c-paper1.md)).
+- **C** Intervals for Tables 2 to 8 and S3a, the comparison of the rules and the counts of Section 6.1 ([anhang-c-paper1.md](anhang-c-paper1.md)).
 - **Supplementary material:** the counts, probes, machines and predictions of Section 6.4 and how and when the models were
 called (S1 to S3), the cost of every series, the second reading of the answers and the scripts behind the tables (S4), the
 self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models and
