@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="690" viewBox="0 0 980 690" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="How one round of the experiments ran, from the generated round to the two measures">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#191919"/></marker></defs>
+<rect width="980" height="690" fill="#ffffff"/>
+<circle cx="30" cy="26" r="10" fill="#1f5f99"/>
+<text x="30" y="30" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="47" y="31" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">A round is generated</text>
+<rect x="20" y="52" width="200" height="104" rx="5" fill="#eef3f8" stroke="#8a8a8a"/>
+<text x="32" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Suppliers’ offers</text>
+<text x="32" y="94" font-size="12" fill="#555555" text-anchor="start">two suppliers: price, duration,</text>
+<text x="32" y="112" font-size="12" fill="#555555" text-anchor="start">limits, at times a discount</text>
+<text x="32" y="130" font-size="12" fill="#555555" text-anchor="start">known to everybody</text>
+<rect x="20" y="180" width="200" height="128" rx="5" fill="#fdf1e3" stroke="#8a8a8a"/>
+<text x="32" y="202" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Buyer 1’s true figures</text>
+<text x="32" y="224" font-size="12" fill="#191919" text-anchor="start">order 1 is worth 1144</text>
+<text x="32" y="242" font-size="12" fill="#191919" text-anchor="start">order 2 is worth 1219</text>
+<text x="32" y="260" font-size="12" fill="#191919" text-anchor="start">and what lost time costs</text>
+<text x="32" y="292" font-size="12" fill="#555555" text-anchor="start">known only to its agent</text>
+<rect x="20" y="322" width="200" height="30" rx="5" fill="#fdf1e3" stroke="#8a8a8a"/>
+<text x="32" y="342" font-size="12" fill="#191919" text-anchor="start">Buyer 2’s true figures</text>
+<rect x="20" y="362" width="200" height="30" rx="5" fill="#fdf1e3" stroke="#8a8a8a"/>
+<text x="32" y="382" font-size="12" fill="#191919" text-anchor="start">Buyer 3’s true figures</text>
+<circle cx="272" cy="26" r="10" fill="#1f5f99"/>
+<text x="272" y="30" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="289" y="31" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">One question per buyer</text>
+<rect x="262" y="52" width="216" height="256" rx="5" fill="#ffffff" stroke="#8a8a8a"/>
+<text x="274" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Agent of buyer 1</text>
+<text x="274" y="97" font-size="12" fill="#191919" text-anchor="start">is a language model, told</text>
+<text x="274" y="115" font-size="12" fill="#191919" text-anchor="start">• its buyer’s true figures</text>
+<text x="274" y="133" font-size="12" fill="#191919" text-anchor="start">• the suppliers’ offers</text>
+<text x="274" y="151" font-size="12" fill="#191919" text-anchor="start">• how the market decides</text>
+<text x="274" y="169" font-size="12" fill="#191919" text-anchor="start">• the payment rule</text>
+<text x="274" y="187" font-size="12" fill="#191919" text-anchor="start">• that it may state any figures</text>
+<text x="274" y="218" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">It is not told</text>
+<text x="274" y="238" font-size="12" fill="#191919" text-anchor="start">• the other buyers’ orders</text>
+<text x="274" y="256" font-size="12" fill="#191919" text-anchor="start">• which statement is best</text>
+<text x="274" y="294" font-size="12" fill="#555555" text-anchor="start">one call, one answer</text>
+<rect x="262" y="322" width="216" height="30" rx="5" fill="#ffffff" stroke="#8a8a8a"/>
+<text x="274" y="342" font-size="12" fill="#191919" text-anchor="start">Agent of buyer 2: the same</text>
+<rect x="262" y="362" width="216" height="30" rx="5" fill="#ffffff" stroke="#8a8a8a"/>
+<text x="274" y="382" font-size="12" fill="#191919" text-anchor="start">Agent of buyer 3: the same</text>
+<path d="M220 104 L258 104" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M220 244 L258 244" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M220 337 L258 337" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M220 377 L258 377" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="530" cy="26" r="10" fill="#1f5f99"/>
+<text x="530" y="30" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="547" y="31" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">The agents state figures</text>
+<rect x="520" y="52" width="200" height="256" rx="5" fill="#ffffff" stroke="#8a8a8a"/>
+<text x="532" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Buyer 1’s statement</text>
+<text x="532" y="98" font-size="12" fill="#555555" text-anchor="start">An answer of opus</text>
+<text x="532" y="124" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">under the pivot rule</text>
+<text x="532" y="143" font-size="12" fill="#191919" text-anchor="start">1144 and 1219</text>
+<text x="532" y="161" font-size="12" fill="#191919" text-anchor="start">the true worths</text>
+<text x="532" y="196" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">under pay-as-bid</text>
+<text x="532" y="215" font-size="12" fill="#191919" text-anchor="start">881 and 340</text>
+<text x="532" y="233" font-size="12" fill="#191919" text-anchor="start">less than the true worths</text>
+<text x="532" y="276" font-size="12" fill="#555555" text-anchor="start">in each round, all agents are</text>
+<text x="532" y="293" font-size="12" fill="#555555" text-anchor="start">told the same rule</text>
+<rect x="520" y="322" width="200" height="30" rx="5" fill="#ffffff" stroke="#8a8a8a"/>
+<text x="532" y="342" font-size="12" fill="#191919" text-anchor="start">Buyer 2’s statement</text>
+<rect x="520" y="362" width="200" height="30" rx="5" fill="#ffffff" stroke="#8a8a8a"/>
+<text x="532" y="382" font-size="12" fill="#191919" text-anchor="start">Buyer 3’s statement</text>
+<path d="M478 180 L516 180" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M478 337 L516 337" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M478 377 L516 377" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="772" cy="26" r="10" fill="#1f5f99"/>
+<text x="772" y="30" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="789" y="31" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">The market clears</text>
+<rect x="762" y="52" width="198" height="340" rx="5" fill="#eef3f8" stroke="#8a8a8a"/>
+<text x="774" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">A solver, not a model</text>
+<text x="774" y="98" font-size="12" fill="#191919" text-anchor="start">takes all statements of the</text>
+<text x="774" y="116" font-size="12" fill="#191919" text-anchor="start">round at once and picks the</text>
+<text x="774" y="134" font-size="12" fill="#191919" text-anchor="start">orders to be done, and by</text>
+<text x="774" y="152" font-size="12" fill="#191919" text-anchor="start">which supplier, so that the</text>
+<text x="774" y="170" font-size="12" fill="#191919" text-anchor="start">stated surplus is greatest</text>
+<text x="774" y="206" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Surplus</text>
+<text x="774" y="226" font-size="12" fill="#191919" text-anchor="start">worth of the orders done</text>
+<text x="774" y="244" font-size="12" fill="#191919" text-anchor="start">− costs of time</text>
+<text x="774" y="262" font-size="12" fill="#191919" text-anchor="start">− what suppliers are paid</text>
+<text x="774" y="300" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Payment</text>
+<text x="774" y="320" font-size="12" fill="#191919" text-anchor="start">each buyer pays by the</text>
+<text x="774" y="338" font-size="12" fill="#191919" text-anchor="start">rule its agent was told</text>
+<path d="M720 180 L758 180" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M720 337 L758 337" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M720 377 L758 377" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="30" cy="446" r="10" fill="#1f5f99"/>
+<text x="30" y="450" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="47" y="451" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Two measures</text>
+<rect x="262" y="426" width="300" height="78" rx="5" fill="#ffffff" stroke="#1f5f99"/>
+<text x="274" y="448" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Own orders</text>
+<text x="274" y="468" font-size="12" fill="#191919" text-anchor="start">Does the answer state every figure</text>
+<text x="274" y="486" font-size="12" fill="#191919" text-anchor="start">exactly as the agent was given it?</text>
+<rect x="600" y="426" width="360" height="78" rx="5" fill="#ffffff" stroke="#1f5f99"/>
+<text x="612" y="448" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Surplus, % of the optimum</text>
+<text x="612" y="468" font-size="12" fill="#191919" text-anchor="start">The chosen orders, valued at the true figures,</text>
+<text x="612" y="486" font-size="12" fill="#191919" text-anchor="start">against the best choice at the true figures</text>
+<path d="M541 392 L541 422" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M860 392 L860 422" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M120 392 L120 405 L330 405 L330 422" fill="none" stroke="#191919" stroke-width="1.4" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="47" y="472" font-size="11" fill="#555555" text-anchor="start">dashed: the true figures;</text>
+<text x="47" y="487" font-size="11" fill="#555555" text-anchor="start">the surplus is valued at them too</text>
+<line x1="20" y1="528" x2="960" y2="528" stroke="#8a8a8a"/>
+<text x="20" y="552" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">What was varied</text>
+<text x="20" y="576" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Payment rule told</text>
+<text x="20" y="596" font-size="12" fill="#191919" text-anchor="start">pivot: what the buyer’s presence</text>
+<text x="20" y="614" font-size="12" fill="#191919" text-anchor="start">costs the others</text>
+<text x="20" y="632" font-size="12" fill="#191919" text-anchor="start">pay-as-bid: what it stated</text>
+<text x="20" y="650" font-size="12" fill="#191919" text-anchor="start">list prices: the suppliers’ prices,</text>
+<text x="20" y="668" font-size="12" fill="#191919" text-anchor="start">whatever it stated</text>
+<text x="262" y="576" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Rounds</text>
+<text x="262" y="596" font-size="12" fill="#191919" text-anchor="start">80 large, 595 buyers: 4 to 6 or</text>
+<text x="262" y="614" font-size="12" fill="#191919" text-anchor="start">8 to 12 a round, and their orders</text>
+<text x="262" y="632" font-size="12" fill="#191919" text-anchor="start">wait for each other</text>
+<text x="262" y="650" font-size="12" fill="#191919" text-anchor="start">30 small, 74 buyers: 2 or 3 a round</text>
+<text x="520" y="576" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Models</text>
+<text x="520" y="596" font-size="12" fill="#191919" text-anchor="start">fourteen; all buyers of a round</text>
+<text x="520" y="614" font-size="12" fill="#191919" text-anchor="start">are played by the same model</text>
+<text x="520" y="632" font-size="12" fill="#191919" text-anchor="start">1 to 3 runs of each question</text>
+<text x="762" y="576" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Controls (small rounds)</text>
+<text x="762" y="596" font-size="12" fill="#191919" text-anchor="start">no payment described</text>
+<text x="762" y="614" font-size="12" fill="#191919" text-anchor="start">twice or half the payment</text>
+<text x="762" y="632" font-size="12" fill="#191919" text-anchor="start">a sentence that changes nothing</text>
+<text x="762" y="650" font-size="12" fill="#191919" text-anchor="start">figures told as contracts</text>
+</svg>
