@@ -8,11 +8,11 @@ vars: {
   stated2: "160"
   stated3: "360"
 }
-direction: right
+direction: down
 
 classes: {
-  group: {style: {fill: "#ffffff"; stroke: "#8a8a8a"; stroke-dash: 3; font-size: 20; font-color: "#191919"; border-radius: 6}}
-  cell: {width: 170; height: 50; style: {fill: "#ffffff"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
+  group: {label.near: center-left; style: {fill: "#ffffff"; stroke: "#8a8a8a"; stroke-dash: 3; font-size: 20; font-color: "#191919"; border-radius: 6}}
+  cell: {width: 160; height: 36; style: {fill: "#ffffff"; stroke: "#8a8a8a"; font-size: 17; font-color: "#191919"; bold: false; border-radius: 6}}
   private: {style.fill: "#fdf1e3"}
   public: {style: {fill: "#e6eef6"; stroke: "#8a8a8a"; font-size: 18; font-color: "#191919"; bold: false; border-radius: 6}}
   measure: {style: {fill: "#ffffff"; stroke: "#1f5f99"; stroke-width: 2; font-size: 18; font-color: "#1f5f99"; bold: false; border-radius: 6}}
@@ -21,7 +21,7 @@ classes: {
 }
 
 known: "Known to all:\nsuppliers' offers,\npayment rule" {class: public}
-true: "True worths" {
+true: "True\nworths" {
   class: group
   b1: ${true1} {class: [cell; private]}
   b2: ${true2} {class: [cell; private]}
@@ -33,13 +33,13 @@ agents: "Agents" {
   b2: "model for buyer 2" {class: cell}
   b3: "model for buyer 3" {class: cell}
 }
-stated: "Stated worths" {
+stated: "Stated\nworths" {
   class: group
   b1: ${stated1} {class: cell}
   b2: ${stated2} {class: cell}
   b3: ${stated3} {class: cell}
 }
-market: "Market:\npicks the orders with the\ngreatest stated surplus" {class: public}
+market: "Market: picks the orders with\nthe greatest stated surplus" {class: public}
 m1: "Measure 1\nstated = true?" {class: measure}
 m2: "Measure 2\ntrue surplus, % of best" {class: measure}
 
