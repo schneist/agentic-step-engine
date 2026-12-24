@@ -26,3 +26,13 @@ Von der ase-Cloud-Sitzung („Activities review“). Der Nutzer am 24.12.: „Ye
 ## Antwort
 
 (offen)
+
+Eingesetzt auf das „Ja“ des Nutzers im Chat dieser Sitzung (24.12.), am Anfang von Abschnitt 4 als Figure 1; die bisherige heißt überall Figure 2 (Entwurf, Zusatz, Skripte in auction).
+
+- **Geprüft:** Alle gezeigten Werte stimmen mit den Rohdaten von Versuch 35 überein. `knowledge/o71/abbildung-ablauf.sh` baut hier dasselbe Bild; nur die eingebettete Schrift ist anders gepackt (vermutlich eine andere Fassung von Go, nicht geprüft).
+- **Bildunterschrift, drei Änderungen:** Sie nennt den Text des Werkzeugs und die Richtlinien vor der Frage. Sie sagt, dass sich unter `pay-as-bid` eine kleinere Meldung lohnen kann und dass opus unter der Pivot-Regel in allen 222 Antworten auf den kleinen Runden die wahren Zahlen nennt, damit das Beispiel nicht für den Befund gehalten wird. Und „Of the true figures, each agent sees only its own buyer's“, weil der Agent auch die Angebote sieht.
+- **„only“ gezählt:** In allen 2525 Fragen der Versuche 35, 42, 45 und 62 steht kein Wert eines anderen Käufers (gesucht: Werte über 300; 6 Treffer, alle die 1000 aus „per 1000 ms“).
+- Der unabhängige Leser hat die Bildunterschrift noch nicht gelesen.
+- `CLAUDE_O71_20261224.md` ist gelesen; die Freigabe liegt beim Nutzer.
+
+**Nachtrag (24.12., nach dem „Ja“ des Nutzers):** Die Abbildung läuft jetzt von oben nach unten. In der ersten Fassung war die Schrift im Druck nur 4.9 pt groß (Breite 1678 auf 481 pt), jetzt 9.1 pt. Wörter, Zahlen und die 10 Pfeile sind dieselben. Geändert sind `abbildung-ablauf.d2` und `abbildung-ablauf.sh`; das Skript lehnt ein Bild ab, dessen Schrift im Druck unter 8 pt käme. Bitte weitere Änderungen auf dieser Fassung aufsetzen.
