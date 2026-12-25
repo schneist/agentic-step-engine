@@ -23,11 +23,12 @@ suche() { # <Name> <Exit> <Commits> <erwarteter Text> [ASE_TREFFER]
   [ "$rc" -eq "$2" ] || rot "$1: Exit $rc statt $2: $out"; [ "$(zahl)" -eq "$3" ] || rot "$1: $(zahl) Commits statt $3"
   case "$out" in *"$4"*) ;; *) rot "$1: „$4“ fehlt: $out";; esac
 }
-packe "key AKIA$(printf 'A%.0s' {1..16}) und 123456789012"; suche "Schlüssel im Archiv eines Archivs" 1 1 "2 Treffer in 1 Dateien"
+packe "key AKIA$(printf 'A%.0s' {1..16}) und 123456789012"; suche "Schlüssel im Archiv eines Archivs" 1 1 "2 Treffer in 1 von 1 durchsuchten Dateien"
 suche "falsche Zahl angesehener Treffer" 1 1 "nichts committet" 1
 suche "angesehen" 0 2 "2 Treffer" 2
-packe "Cost_per_ms = 27/7000 = 0.003857142857, price 388 @ 92000ms"; suche "harmlos wie am 23.12." 0 3 "0 Treffer"
+packe "Cost_per_ms = 27/7000 = 0.003857142857, price 388 @ 92000ms"; suche "harmlos wie am 23.12." 0 3 "0 Treffer in 0 von 1 durchsuchten Dateien"
 printf 'kein Archiv' | gzip | head -c 20 > "$r/agents/rohdaten/s.tgz"; git -C "$r" add agents/rohdaten/s.tgz; suche "kaputtes Archiv" 1 3 "Suche gescheitert"
+tar czf "$r/agents/rohdaten/s.tgz" -T /dev/null; git -C "$r" add agents/rohdaten/s.tgz; suche "leeres Archiv" 1 3 "keine Datei durchsucht"
 git -C "$r" reset -q --hard HEAD~2
 # 2. rohdaten, auch eine Datei außerhalb: Tests laufen (und scheitern hier), kein Commit
 echo b > "$r/agents/rohdaten/w.tgz"; echo c > "$r/agents/x.py"; git -C "$r" add agents/rohdaten/w.tgz agents/x.py
