@@ -700,3 +700,32 @@ Derselbe Leser; gelesen: der ganze Unterschied, Einleitung, 5, 6.4 bis 6.5.3, di
 8. Punkte 8 bis 16 (letzter Absatz von 6.4, S10, Übergang in 6.4, sonnet in 7, Zahl der Runden in der Einleitung): nach Vorschlag geändert.
 
 Die danach geänderten Sätze sind nicht noch einmal gelesen.
+
+## Der Fall in der Einleitung, Kasten 1 und die Begründungen (25. Dezember)
+
+Anlass: „Ja, arbeite alle drei mit den vier Änderungen ein“ des Nutzers im Chat dieser Sitzung; `ANFRAGE_FALL_UND_BEGRUENDUNGEN.md` (a881565). Die vier Änderungen: Fall gekürzt und als einzelne, nachträglich ausgewählte Antwort bezeichnet; nur gerundete Anteile; gelesen haben Sprachmodelle, nicht Menschen; keine Ursache. Zahlen und Wortlaut prüft `begruendungen/artikel.py`.
+
+- K-439273, K-3e03ff, K-ea45d3, K-e338fd und K-55247c: Wortlaut der gesendeten Frage, von `artikel.py` geprüft. Umfang: eine Frage, keine Aussage über Ergebnisse.
+- K-f48fbc: Proposition 1(a). Umfang: die Pivot-Regel, was auch die anderen melden.
+- K-735ff8: Tabellen 2 und 8, `fehler_kosten_gemeinsam.py`. Umfang: fünf Modelle; 7436 abweichende Antworten der acht, davon 63.4 % ohne Kosten.
+- K-097caf und K-c85374: Wortlaut in Anhang B. Umfang: die Fragen dieses Artikels.
+- K-d418ac: Tabelle S29. Umfang: die acht, 4609 abweichende und 4928 wahre Antworten von Käufern mit Kosten der Zeit. Zählweise: nach Punkten, je Modell, ohne Intervall.
+- K-96f04a und K-8e17f6 (Zusatz S10): Wortlaut in Anhang B und S14. Umfang: Begründungen der acht auf den großen Runden.
+- K-c4af0f: Liste der Teile. Umfang: keine Aussage über Ergebnisse.
+- K-2a1bc0 und K-425538 (Zusatz S14): `artikel.py`, Auswahl der Antworten. Umfang: die acht, 80 Runden, 3 Läufe.
+- K-6e5be3 und K-6b1eab (Zusatz S14): Muster in `zaehlen.py`, Beispiele aus Antworten. Umfang: keine Aussage über Ergebnisse.
+- K-0226fb (Zusatz S14): `hand.tsv` und `hand-leser.tsv`. Umfang: 48 und 40 Sätze.
+
+### Zehntes Lesen und was daraus wurde
+
+Derselbe Leser, ein Sprachmodell; gelesen: der ganze Unterschied, Zusammenfassung, Einleitung, 3, 4 bis Table 1, 6.1 ab Table 3, 6.2, 6.4 zu den lokalen Modellen, 6.5, 7 bis 9, S14, die Skripte und 154 Begründungen, davon 40 vor dem Öffnen der Muster. Nicht gelesen: 6.3, 2, die Anhänge A und C, der übrige Zusatz, die Bilder und das PDF. Alle nachgerechneten Zahlen gleich; an den Sätzen, die nach dem neunten Lesen geändert wurden, ein Hinweis (Punkt 7).
+
+1. Wahre Meldungen: nur noch Käufer mit Kosten der Zeit (1235 von 4928 statt 1872 von 6549); aus „höchstens 5 Punkte bei 4 Modellen“ wird „15 bis 32 Punkte bei 4, höchstens etwa 5 bei den anderen 4“.
+2. Listenpreise: mit der Gegenzählung an den wahren Meldungen, je Modell statt in der Summe.
+3. Muster: Tabelle S30 nennt gefundene und übersehene Sätze beider Stichproben; „eher zu niedrig“ steht im Text; „served“ von gpt-oss-120b steht nicht mehr in 6.1. Die Muster sind nicht geändert.
+4. Einleitung: der Fall ist nicht typisch, das steht jetzt dabei; „names“ statt „for“; die Zahlung und was dem Besitzer bleibt sind vorgerechnet; dem Agenten wird nicht gesagt, dass die Wahrheit am besten ist.
+5. Kasten 1: „kunde-1“ und die Zeilenumbrüche erklärt.
+6. Unterschrift von Figure 2 nach Vorschlag.
+7. „a field for one sentence“, S4 und „We calculated the surplus“ (6.4): nach Vorschlag.
+
+Die danach geänderten Sätze sind nicht noch einmal gelesen.
