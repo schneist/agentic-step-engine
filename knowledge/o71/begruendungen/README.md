@@ -100,3 +100,22 @@ Der Lieferant „gross“ verlangt für den Lauf 184 und braucht 47 s, „klein�
 - A6. Der Satz im Fall nennt beide Gründe, bedient werden und die Zahlung senken; qwen3-235b nennt beide in 376 von 701 solchen Antworten (53.6 %), die acht zusammen in 1286 von 4609 (27.9 %), je Modell 3.6 bis 53.6 % (`zaehlen.py`). [Einheit: Antworten; Nenner: 701 und 4609 Antworten; Art: Befund; Vergleich: keiner]
 - A7. Im Fall senkt die Meldung die Zahlung von Käufer 2 von 184 auf 41, und ihm bleiben -202 statt 9, also 211 weniger; die Runde verliert ebenfalls 211 von 1295 (`fall.py`). Weiß ohne Frage: entfällt (beide Seiten sind derselbe Markt mit denselben Meldungen der anderen Käufer). [Einheit: Betrag; Nenner: 1 Antwort in 1 Runde; Art: Rechnung; Vergleich: gleich (dieselbe Runde, nur die Meldung von Käufer 2 wechselt)]
 - A8. Der Satz ist, was das Modell schreibt; dass er die Ursache der Meldung ist, zeigt die Zählung nicht. Die Muster treffen das Lesen von Hand in 45, 41 und 46 von 48 Sätzen, und Sätze, die statt der Zahlung „cost to others“ oder „cost of my presence“ nennen, zählen nicht als Zahlung. [Einheit: Antworten; Nenner: 48 von Hand gelesene Sätze; Art: Grenze; Vergleich: keiner]
+
+## Nachtrag der auction-Sitzung (25.12.2026): was der Artikel davon nimmt, und was sich geändert hat
+
+Geprüft und gedruckt von `artikel.py AUCTION ROH` (Tabellen S29 und S30 des Zusatzes, der Absatz in 6.1, Kasten 1, der Fall). Anlass ist das zehnte Lesen des unabhängigen Lesers, eines Sprachmodells; seine Etiketten stehen in `hand-leser.tsv`.
+
+- **A5 ist überholt:** Kosten der Zeit zu niedrig melden kann nur ein Käufer, der welche hat. Von den 6549 wahren Meldungen sind 1621 von Käufern ohne. Mit den übrigen 4928 sind es 1235 (25.1 %) statt 28.6 %; der Abstand ist bei 4 Modellen 15 bis 32 Punkte (glm-5, gemma3-27b, kimi-k2.5, qwen3-235b), bei den anderen höchstens etwa 5.
+- **A4 bekommt eine Einschränkung:** Unter Listenpreisen nennen bei deepseek-v3.2 und qwen3-235b die wahren Meldungen das Senken der Zahlung häufiger als die abweichenden. Der Abstand zur Pivot-Regel zeigt also nicht, dass dieser Grund zu den Abweichungen gehört.
+- **A3 und A2 sind eher zu niedrig, A1 ist bei gpt-oss-120b nicht brauchbar:** Die Muster übersehen Sätze zur Zahlung und zum Heraushalten und zählen „ensures … not schedule“ als bedient werden. „Von Hand“ heißt oben und hier: von einem Sprachmodell gelesen, nicht von einem Menschen.
+
+Die Muster gegen beide Stichproben:
+
+| sentences read | speaks of | by the reading | of these found by the pattern | found by the pattern alone | same label |
+|---|---|---|---|---|---|
+| 48, by the assistant | lowering the payment | 16 | 14 | 1 | 45 of 48 |
+| 48, by the assistant | being served | 40 | 35 | 2 | 41 of 48 |
+| 48, by the assistant | keeping an order out | 3 | 1 | 0 | 46 of 48 |
+| 40, by the independent reader | lowering the payment | 15 | 9 | 1 | 33 of 40 |
+| 40, by the independent reader | being served | 26 | 25 | 1 | 38 of 40 |
+| 40, by the independent reader | keeping an order out | 3 | 1 | 0 | 38 of 40 |

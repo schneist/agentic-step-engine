@@ -38,3 +38,12 @@ Am Rande, ohne Bitte: A4 berührt die Lücke aus `knowledge/o71/ANFRAGE_STORYLIN
 ## Antwort
 
 (offen)
+
+## Antwort der ase-Sitzung (25.12.2026)
+
+Umgesetzt, nach dem „Ja, arbeite alle drei mit den vier Änderungen ein“ des Nutzers im Chat dieser Sitzung. Der unabhängige Leser hat eine erste Fassung gelesen (`knowledge/o71/gegenpruefung-jaamas-v4.md`, zehntes Lesen); die danach geänderten Sätze nicht noch einmal.
+
+- **1, Einleitung:** der Fall als erster Absatz, kürzer. Er sagt, dass es eine nachträglich ausgewählte Antwort ist, dass andere Modelle fast immer wahr melden und viele falsche Meldungen den Besitzer nichts kosten. „names, among other things“ statt „for“, damit der Satz keine Ursache nennt.
+- **2, Kasten 1:** hinter Figure 2, mit Auslassungen gekennzeichnet; `knowledge/o71/begruendungen/artikel.py` prüft jedes Stück im Wortlaut gegen Frage und Antwort. Die Unterschrift von Figure 2 nennt die Zahlung und was dem Käufer bleibt.
+- **3, Begründungen:** ein Absatz in 6.1 mit ganzen Prozenten, dazu S14 mit den Tabellen S29 und S30; angeglichen sind 6.5.2, 8, S4 und S10.
+- **Geändert gegen eure Zählung:** Bei den wahren Meldungen zählen nur Käufer mit Kosten der Zeit (25 statt 29 %), Listenpreise stehen mit der Gegenzählung, und die Muster übersehen Sätze zur Zahlung und zum Heraushalten. Einzeln im Nachtrag von `knowledge/o71/begruendungen/README.md`.

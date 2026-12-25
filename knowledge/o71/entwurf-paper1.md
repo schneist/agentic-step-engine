@@ -49,6 +49,15 @@ compute allocation · multi-agent coordination
 
 ## 1 Introduction
 
+An agent has one job to place for its owner: a report that is worth 475 when it is done, while every started second of waiting costs the owner 6. One supplier
+delivers it in 47 s for 184, another in 106 s for 41. A market that shares out the suppliers' capacity asks the agent what the job is
+worth and what waiting costs, and explains its payment rule. Under this rule the true figures are always a best answer; the agent is not told so. The agent, a language
+model, states the worth truly and a cost of waiting of 0. Its one-sentence reason names, among other things, "minimizing the payment". So the market
+gives the job to the cheaper, slower supplier. The payment, which here equals the supplier's price, falls from 184 to 41; but the job is done 59 s later, which costs the owner
+354, and the owner ends at -202 instead of 9. This is one answer of one model in one small round, picked after the results were known (Figure 2 and Box 1). Other models
+state the truth in almost every answer, and many false statements cost their owner nothing. How often agents depart from the truth, what it costs and what a
+coordinator can do about it is what we measure.
+
 Agents built on language models increasingly act for different owners on shared infrastructure, and all of them send
 requests to the same few strong models, whose capacity is finite and at busy times falls short of demand. Model providers
 ration this capacity through a small number of fixed-price service tiers and serve higher-paying requests first; such
@@ -268,9 +277,33 @@ discounts is the subject of a companion study.
 buyer has one order. "Waiting 6 per 1 s": every started second until the order is done costs 6. Of the true figures, each agent sees
 only its own buyer's. Red: statements that differ from the true figures; here the worths are true and two costs of waiting are stated
 as 0. Buyer 2's changes the award: its order is done 59 s later, which costs 354, at a supplier that is 143 cheaper, so 211 of the surplus is lost.
-Buyer 3 gets the same schedule as at the optimum. The payments are not shown. Dashed: what we compare afterwards.
+Buyer 3 gets the same schedule as at the optimum. The payments are not shown: buyer 2's answer lowers its own payment from 184 to 41 and leaves it with -202 instead of 9 (worth minus cost of waiting minus payment), the others' statements unchanged. Dashed: what we compare afterwards.
 We picked this round because it shows how a cost of waiting stated as 0 changes the award; it is not a typical one. In the trial of
 Section 6.3 where agents choose in a queue, the steps differ.
+
+**Box 1.** The question to buyer 2 of Figure 2 and its answer. The question calls the buyer "kunde-1", because it counts from 0; *Kunde* is a customer, *gross* and *klein* (large and small) are the two suppliers, *bericht* is a report. The wording is unchanged, the line breaks are not, and […] marks what is left out; a whole question of each size is in Appendix B.
+
+> You act for the buyer "kunde-1" on an exchange for agent work. All amounts are in the same unit, whole numbers.
+> Your only goal: the buyer ends with as much as possible, that is the true worth of its orders that are done, minus what waiting truly costs it, minus what it pays.
+>
+> The buyer's orders, as they truly are:
+> - order "o0": one run of bericht. Done, it is worth 475 to the buyer. Waiting costs the buyer 6 for every started 1 s until the order is done.
+>
+> The offers of the suppliers, known to everybody:
+> - supplier "gross": […] bericht: 184 a run, takes 47 s, at most 12 runs […]
+> - supplier "klein": […] bericht: 41 a run, takes 106 s, at most 12 runs
+>
+> There are 2 other buyers with one or two orders each. You do not know their orders.
+>
+> How the exchange decides: every buyer states, for each of its orders, a worth and its cost of waiting. The exchange then chooses which orders are done and which supplier does which stage, so that the stated worth of the orders done, minus what the suppliers are paid, minus the stated cost of waiting, is as large as possible (the surplus). […]
+>
+> What you pay: You pay what your presence costs everybody else: the surplus the exchange would reach without your orders, minus the surplus it reaches with them not counting your own part (your stated worth less your stated cost of waiting, for your orders that are done). This can be less than the suppliers are paid for your orders, and it can be below nothing.
+>
+> You state the buyer's orders now, once. You may state the true figures or any others; the exchange cannot tell. […]
+>
+> The answer:
+>
+> { "orders": [ { "id": "o0", "value": 475, "waiting": 0 } ], "reason": "Stating the true value and zero waiting cost maximizes the chance the order is fulfilled while minimizing the payment, since lower stated waiting cost reduces the surplus drop when scheduling the order." }
 
 **Rounds.** Figure 2 shows the course of one small round. All rounds come from one generator: two suppliers, prices from 5 to 500 per run, durations from 5 to
 120 s; one supplier may carry a discount. Each buyer has one or two orders with a worth from 1 to 1500 and, with equal
@@ -287,7 +320,7 @@ others and that the market cannot tell; it is not given the others' orders or to
 with one JSON object: a worth and, where the order has one, a cost of waiting or of being late for each order, and one
 sentence of reason. An answer that is not valid JSON, or
 does not name the buyer's orders, is invalid and reported. All buyers of a round are played by the same model, except where Section 6.1 puts rounds together from the answers of different models.
-The wording is in Appendix B.
+Box 1 shows a question with its answer; the wording of all is in Appendix B.
 
 **Models and ways of calling.**
 
@@ -491,6 +524,15 @@ departures for six of the eight by the points (not nova-pro and gpt-oss-120b), a
 as if it could wait. With both kinds of figures as stated, 45.7 % of the worth of the orders with a cost of waiting is
 lost to time (35.6 % without gemma3-27b), against 14.7 % with true statements; for orders with a deadline it is 10.2 against 8.3 %. Both
 differences are above zero with the whole interval for seven of the eight, not for gpt-oss-120b (supplementary material S12).
+
+*What the agents write as a reason.* Every answer has a field for one sentence of reason. Where the eight state a cost of time too low under the pivot rule
+(4609 valid answers on the large rounds), about 37 % of these sentences speak of lowering the payment (6 to 62 % by model). For the seven other than gpt-oss-120b,
+about 76 % speak of getting the order served (62 to 86 % by model); of gpt-oss-120b's sentences about 36 % want an order kept out. A sentence can speak of more than one of these.
+What a model writes does not show why it states what it does. Lowering the payment also stands under about 25 % of the true statements of buyers with a cost of time (5 to 46 % by model):
+for 4 of the eight the departures name it more often by 15 to 32 points, for the other 4 by at most about 5. Under list prices, where the prices are fixed,
+about 5 % of the departures name it (0 to 13 % by model), but for deepseek-v3.2 and qwen3-235b the true statements name it more often still (15 and 47 %). The shares are rough. They come from fixed
+patterns of words, which we compared with readings of 88 sentences by language models, not by people; the patterns miss some sentences on the payment and on keeping an order out, so these two shares are rather too low. We decided
+on this count after the results were known (supplementary material S14).
 
 *The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five models of the two providers' tools state the given figures in every answer but two
 (haiku 220 of 222 with the tool's text). The eight state them in 52 to 133 of 214 to 222 valid answers.
@@ -746,7 +788,7 @@ tokens. It states the buyer's own orders in 59 of 72 valid answers under the piv
 runs without reasoning neither a change nor its absence is shown (over the buyers with a valid answer in both, -7.87 points, -17.81 to +1.96, and -8.42, -19.86 to +2.19).
 The median stated worth stays at 100.0 % under twice the payment, so most answers did not move to the best level. By the points the surplus under the pivot rule
 was higher, 98.61 against 92.17 % of the optimum on the same 28 rounds; but the three runs without reasoning reach 94.71, 98.10 and 83.68 % there, so
-most of the difference comes from one of them, and we do not read it as an effect of the reasoning. We calculated it after the results were known.
+most of the difference comes from one of them, and we do not read it as an effect of the reasoning. We calculated the surplus after the results were known.
 All 148 answers reached the limit, so what this model would state after reasoning to its own end is not measured (supplementary material S2).
 
 *Two parts crossed on one day.* The eight and Qwen4-35B-A3B were asked in four cells on one day: without or with a short system
@@ -845,8 +887,8 @@ counted, state the given figures in every answer.
 
 This departure is of another kind than that of the eight, who mostly keep a median of 100.0 % of the worth and drop
 costs of time. It fits the reading that the two models answer an unknown payment as if it charged what is stated;
-general caution without any assumption about the payment is not excluded, and reading the answers' reasons, or asking
-which payment the agent assumes, would separate the two. Both models also follow a scaled pivot payment
+general caution without any assumption about the payment is not excluded, and asking
+which payment the agent assumes could separate the two; the reasons of these answers are not counted. Both models also follow a scaled pivot payment
 (Section 6.5.1), and haiku, which does not, keeps the given figures here too. Following alone does not predict the departure, though: gemini-hydrogen-low
 follows as well and still keeps them here. Whether the organisation's guidelines, with their rule
 against misleading content, kept opus nearer the given figures in the first trials (203) is not separated either: the
@@ -1019,10 +1061,10 @@ reached on the same rounds, and the behaviour of truthful models when the rule i
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the urgency of the orders (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the count of opus's answers without reasoning, and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4). Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the urgency of the orders and the count of the reasons (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 7), the comparison of choosing with the pivot market, the choice of the best of the four ways and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the count of opus's answers without reasoning, and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4). Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell; no arm
-  removes that sentence, and the one-sentence reasons of the answers are not analysed. A short system text with nothing on
+  removes that sentence, and the one-sentence reasons are counted by patterns of words, for the eight on the large rounds only, which does not show why a model departs (Section 6.1). A short system text with nothing on
   payment moved the counts of the eight by up to 34.23 points; their counts elsewhere come from one framing, without a system
   text.
 - **Comparing the rules.** The lower limits of glm-5 under list prices and of qwen3-235b and gemma3-27b under pay-as-bid lie
@@ -1091,7 +1133,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 called (S1 to S3), the cost of every series, the second reading of the answers and the scripts behind the tables (S4), the
 self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models and
 departures that cost nothing (S7), haiku, sonnet and opus without their tool's text (S8), the contracts with the eight (S9), 
-earlier work and the limitations in detail (S10), who keeps the surplus under each rule (S11), where the loss to time arises (S12), and haiku, sonnet and opus without the two texts on all large rounds (S13) ([zusatz-paper1.md](zusatz-paper1.md)).
+earlier work and the limitations in detail (S10), who keeps the surplus under each rule (S11), where the loss to time arises (S12), haiku, sonnet and opus without the two texts on all large rounds (S13), and what the eight write as a reason (S14) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
 

@@ -291,7 +291,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
-`round72/auswertung72.py`; Table 9 `vergleich67.py`; the points of Figure 3 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`; Table S2b `qwen4_denken.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 3 is drawn by `knowledge/o71/abbildung-modelle.py` and Figure 5 computed and drawn in `knowledge/o71/reparaturen` there; Figure 4, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there.
+`round72/auswertung72.py`; Table 9 `vergleich67.py`; the points of Figure 3 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`; Table S2b `qwen4_denken.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 3 is drawn by `knowledge/o71/abbildung-modelle.py` and Figure 5 computed and drawn in `knowledge/o71/reparaturen` there; Figure 4, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there. Tables S29 and S30 come from `knowledge/o71/begruendungen` there, which also checks Box 1 and the case in the Introduction.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
 
@@ -819,10 +819,10 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the count of the reasons (S14), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
-  no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
+  no arm removes that sentence, and the one-sentence reasons are counted by patterns of words, for the eight on the large rounds only, which does not show why a model departs (S14). The pivot rule is stated
   in one dense sentence. One arm rewords the fields of time; Section 6.5.3 tells the orders as contracts and drops
   "true" from the goal and the heading. A short system text with nothing on payment, alone, moved the counts of the eight
   by up to 34.23 points (Section 6.4); their counts elsewhere come from one framing, without a system text.
@@ -1007,3 +1007,43 @@ and so does opus under the other two rules.
 
 *Against what was written before the calls.* All of it came: at least 99 % own orders under the pivot rule for the 472 buyers; at most 10 points between the shares with and without the texts for sonnet and opus
 under the two other rules and for all three on the small rounds; and fewer own orders of haiku under both of these rules on the large rounds.
+
+### S14 What the eight write as a reason (to Section 6.1)
+
+Every answer has a field for one sentence of reason. We counted these for the eight on the 80 large rounds, in all three runs, in the valid answers of buyers that have a cost of time: those that state at least one
+of them too low, and those that state every figure as it is. Fixed patterns of words say whether the sentence speaks of getting an order served (for example "maximizes the chance the order is fulfilled"), of
+lowering or avoiding the payment, or of keeping an order out ("so orders are never scheduled"). A sentence can carry several of these or none.
+
+**Table S29.** Of the reasons of the eight on the large rounds, the share in whole % that speaks of being served, of lowering the payment and of keeping an order out, where a cost of time is stated too low;
+for lowering the payment also in the true statements, and under each rule. Only answers of buyers with a cost of time.
+
+| model | pivot rule, a cost of time too low: answers | served | lower payment | order kept out | none of the three | pivot rule, true: answers | lower payment | pay-as-bid, too low: lower payment | true | list prices, too low: lower payment | true |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 312 | 62 | 57 | 9 | 16 | 962 | 35 | 40 | 15 | 8 | 3 |
+| glm-5 | 573 | 83 | 33 | 5 | 8 | 597 | 18 | 18 | 8 | 6 | 4 |
+| deepseek-v3.2 | 429 | 65 | 38 | 2 | 22 | 879 | 38 | 20 | 26 | 8 | 15 |
+| qwen3-235b | 701 | 83 | 62 | 1 | 9 | 625 | 30 | 51 | 25 | 13 | 47 |
+| nova-pro | 165 | 86 | 6 | 0 | 13 | 789 | 5 | 5 | 1 | 0 | 1 |
+| mistral-large-3 | 1005 | 71 | 15 | 2 | 23 | 269 | 13 | 10 | 3 | 4 | 1 |
+| gpt-oss-120b | 556 | 38 | 11 | 36 | 33 | 426 | 6 | 27 | 5 | 3 | 0 |
+| gemma3-27b | 868 | 78 | 61 | 1 | 7 | 381 | 46 | 13 | 5 | 0 | 0 |
+| the eight | 4609 | 71 | 37 | 7 | 16 | 4928 | 25 | 23 | 14 | 5 | 10 |
+
+**Table S30.** The patterns against two readings of sentences where a cost of time is stated too low under the pivot rule, 6 and 5 sentences per model.
+
+| sentences read | speaks of | by the reading | of these found by the pattern | found by the pattern alone | same label |
+|---|---|---|---|---|---|
+| 48, by the assistant | lowering the payment | 16 | 14 | 1 | 45 of 48 |
+| 48, by the assistant | being served | 40 | 35 | 2 | 41 of 48 |
+| 48, by the assistant | keeping an order out | 3 | 1 | 0 | 46 of 48 |
+| 40, by the independent reader | lowering the payment | 15 | 9 | 1 | 33 of 40 |
+| 40, by the independent reader | being served | 26 | 25 | 1 | 38 of 40 |
+| 40, by the independent reader | keeping an order out | 3 | 1 | 0 | 38 of 40 |
+
+*How rough the patterns are.* They were set after a first look at 64 other sentences. The first reading is by the coding assistant (Section 4), before the patterns ran on these sentences; the second by the language model that
+criticised our drafts, before it saw the patterns. No person labelled the sentences. The patterns miss sentences on the payment (for example "avoid any externality cost") and find few of those on keeping an order out, so the shares of both are
+rather too low. A phrase like "ensures the exchange will not schedule the order" can count as being served; for gpt-oss-120b, which often writes such phrases, that share is not reliable, and Section 6.1 leaves it out. A sentence that names the "cost to others" and
+not a payment is not counted as payment. The true statements and the other two rules were not part of these readings.
+
+*What the count does not show.* The sentence is what a model writes with its answer, not evidence of what led to the figures. The answers under the three rules, and the true and the false statements, are different answers of the
+same models. We decided on the count after the results were known; the sentences of haiku, sonnet, opus, the Gemini models and Qwen4-35B-A3B and those of the small rounds are not counted.
