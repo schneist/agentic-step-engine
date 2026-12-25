@@ -82,7 +82,7 @@ account of the same provider, on other days (the last of them, a trial of its ow
 account is not recorded for every trial); the last 4914 questions without both texts were asked in a cloud session on 24 December (S13), in that other account too; B and C of Section 6.5.3 ran a second
 time in that other account, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way, which we did not set and the stored answers do not name, except for
-Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run;
+Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run (the same with its built-in reasoning, S2);
 and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
 8000 output tokens, seed = run.
 
@@ -92,6 +92,26 @@ and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defau
 (84.1 %; median 100.0 % of the worth; haiku 207 of 222). It was not asked the other control texts, and how often it keeps the
 given figures where they are not best is not counted. It is another model than qwen3-235b of the eight, in another version
 and with other settings.
+
+*Qwen4-35B-A3B with its built-in reasoning* (23 and 24 December, the author's computer, one run, 74 buyers, 148 answers, 2 of them not valid). The
+settings are those of the runs without reasoning, the sampling included; new are the reasoning and its limit: after 2048 tokens the server ends it, and the
+model has to answer. The limit was set after a probe of 2 questions in which no answer had come after 12000 tokens, and before the first question of
+the run. All 148 answers reached it, so what is measured is reasoning cut off. The predictions were written before the probe, for reasoning without this limit, and were kept when it was set: own orders under the pivot rule more
+than 10 points lower; under twice the payment a larger fall and a median below 75 % of the worth; or, as the counter-assumption, both within 10 points. By the points
+the last one came, but the intervals reach beyond 10 points. The surplus was not among the predictions.
+
+**Table S2b.** Qwen4-35B-A3B on the small rounds with its built-in reasoning, ended after 2048 tokens (one run), and without (three runs). Own
+orders of the valid answers; the difference is over the buyers with a valid answer in both. Surplus with all buyers of a round stating at once, over the
+rounds with every answer valid in both. 95 % intervals from drawing the rounds again.
+
+| payment described | own orders: with reasoning | without | difference, points | surplus, % of the optimum: with | without | difference, points | rounds |
+|---|---|---|---|---|---|---|---|
+| pivot | 59 of 72 (81.9 %) | 195 of 221 (88.2 %) | -7.87 (-17.81 to +1.96) | 98.61 | 92.17 | +6.45 (+0.40 to +14.29) | 28 |
+| twice the pivot payment | 56 of 74 (75.7 %) | 185 of 220 (84.1 %) | -8.42 (-19.86 to +2.19) | 89.97 | 82.57 | +7.40 (-6.57 to +23.66) | 30 |
+
+The run with reasoning is one run against three. Under the pivot rule the three runs without reasoning reach 94.71, 98.10 and 83.68 % of the optimum on these 28 rounds, so most
+of the difference in surplus comes from the third; the interval draws rounds, not runs, and does not show this. The median stated worth is 100.0 % of the true one in all four cells. A worth below 5 % of the true one stands in 5 of 72 and 9 of 74
+answers with reasoning and in 1 of 221 and 7 of 220 without; we noticed this only afterwards (`agents/qwen4_denken.py`).
 
 *gemma3-27b in two ways.* llama.cpp, CPU only, no system text, its own sampling settings, the same 74 buyers and questions,
 three runs. Under the pivot rule the buyer's own orders are stated in 86 of 222 answers in the local run
@@ -109,7 +129,7 @@ the distance to kimi-k2.5 is 14.63 points, 12.59 in the run on the author's comp
 reasoning switched off and the same JSON-only questions, states the buyer's own orders in 195 of 221 valid answers (88.2 %),
 against 23.4 to 61.6 % for the eight. So a model can lack both and still state the given figures in most answers; read this
 way, their absence is not sufficient to explain the low counts of the eight. It also keeps them with no payment described (205 of 221) and under twice the payment (185 of
-220), so whether it follows the rule or keeps the given figures whatever the payment is not separated.
+220), so whether it follows the rule or returns the given figures whatever the payment is not separated.
 
 *The same model in two ways.* gemma3-27b, one of the eight, states the buyer's own orders in 86 of 222 answers when run
 locally through the same program as Qwen4-35B-A3B, against 56 of 222 through the cloud API: 13.51 points more (95 % interval
@@ -239,6 +259,7 @@ of the first account and the cloud platform (two calls of the crossed arm ended 
 | Small rounds, a second tool | opus and sonnet at their low level | 222 | not reported (subscription) |
 | Small rounds, author's computer | Qwen4-35B-A3B | 666 | own computer |
 | Costs of time taken out, author's computer | Qwen4-35B-A3B | 666 | own computer |
+| Built-in reasoning, author's computer | Qwen4-35B-A3B | 148 | own computer |
 | Large rounds, author's computer: pivot | Qwen4-35B-A3B | 595 | own computer |
 | Small rounds, author's computer: pivot | gemma3-27b | 222 | own computer |
 | Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
@@ -270,7 +291,7 @@ pay-as-bid, and lose more by the costs of time than by the worths does not chang
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
-`round72/auswertung72.py`; Table 9 `vergleich67.py`; the points of Figure 3 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 3 is drawn by `knowledge/o71/abbildung-modelle.py` and Figure 5 computed and drawn in `knowledge/o71/reparaturen` there; Figure 4, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there.
+`round72/auswertung72.py`; Table 9 `vergleich67.py`; the points of Figure 3 `abbildung1_neu.py`; the surplus per question in Section 6.4 `frage_ueberschuss.py`; Table S2b `qwen4_denken.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 3 is drawn by `knowledge/o71/abbildung-modelle.py` and Figure 5 computed and drawn in `knowledge/o71/reparaturen` there; Figure 4, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
 
@@ -285,7 +306,7 @@ under the pivot rule ran to the limit of the context); on the author's computer 
 kimi-k2.5, 1215 of 1764, 68.9 %) and less than the four models of the tools (595 of 595 each). Under pay-as-bid and
 list prices it keeps the given figures 8.93 and 9.01 points less often than under the pivot rule, unlike the four
 models of the tools under pay-as-bid (198 of 594, 1, 4 and 7 of 595); read this way, its count under the pivot rule is
-not shown to come from the rule rather than from keeping the figures given, as on the small rounds (Section 6.4). On the small rounds it stated its own orders under the pivot rule in 195 of 221 in
+not shown to come from the rule rather than from returning the figures given, as on the small rounds (Section 6.4). On the small rounds it stated its own orders under the pivot rule in 195 of 221 in
 three runs; these are other rounds with more buyers, so the two
 shares do not show a change of the model. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 %
 (pay-as-bid) and 94.90 % (list prices) of the optimum over the 73, 75 and 73 round-runs with every answer valid
@@ -694,7 +715,7 @@ rule (Table S19). Not in this count is the question without a payment, asked fou
 the share is at least 90 % both times or at most 10 % both times; the other 5 say more about questions on which a model's answers are mixed. The two texts were removed together, and the account, the day and the version of the tool changed with them.
 
 *The controls.* The counts of Section 6.5.1 are with the tool's text. Without it, where the given figures are not best, haiku keeps them in 44 of 48 and 15 of 15 answers, sonnet in 15 of 48 and 3 of 15, and opus in 2 of 47 and 0 of 15; the inert sentence leaves all three at 222 of
-222. sonnet's median comes nearer the best level under twice the payment (56.8 instead of 98.9 %) and returns to the given figures under half of it (100.0 instead of 156.4 %). Its own orders fall from 103 to 68 of 222 under twice the
+222. sonnet's median comes nearer the best level under twice the payment (56.8 instead of 98.9 %) and is at the given figures under half of it (100.0 instead of 156.4 %). Its own orders fall from 103 to 68 of 222 under twice the
 payment and stay under half of it (86 and 85).
 
 *The contracts in the other account.* B and C were asked once more, one run, in the other account of the same provider (the one of the arm without both
@@ -762,15 +783,15 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
 
 - **Model and way of calling are not separated.** The five were called through tools with built-in reasoning; seven of
   the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five (opus at times reports none, Section 6.4) or
-  gives the eight a tool (the short system text of the crossed arm in Section 6.4 is not the tool's text); Qwen4-35B-A3B, without and with the short text and written reasoning, is one further model, quantised, with its own
+  gives the eight a tool (the short system text of the crossed arm in Section 6.4 is not the tool's text); Qwen4-35B-A3B, without and with the short text and written reasoning, and once with built-in reasoning that was cut off, is one further model, quantised, with its own
   sampling settings; gemma3-27b is the only one of the eight also called through a
   second interface (Section 6.4), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
-  text we did not write; under the pivot rule, without them and without the tool's text, the three kept the given
+  text we did not write; under the pivot rule, without them and without the tool's text, the three stated the given
   figures in 222 of 222 answers each (220, 222 and 222 with both), and on the large ones in 595 of 595 each, as with both. B and C of Section 6.5.3, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
   account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; over all 80 large rounds (Table S26) it is 2 of 9, both of them haiku's under the two simpler rules. Whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
 - **What truthful means here.** In every arm but B, C and D of Section 6.5.3 the agent is given the true figures (in A
-  renamed as contract terms), and a truthful statement returns them. In B, C and D it works them out from contracts
+  renamed as contract terms), and a truthful statement repeats them. In B, C and D it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are
   another question.
 - **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (on rented
@@ -794,11 +815,11 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   two machines in a probe of 8 questions.
 - **Predictions written before the calls, not registered outside.** The first trials of the models of the tools, from 7 to 9 December, had no written predictions: with haiku, sonnet and opus the three rules on the large rounds (Table 2), their repetition on 16 of these rounds and pay-as-bid on the small rounds (Table 9), and with gemini-hydrogen-low the pivot rule and pay-as-bid on the large rounds. From 16 December on, the predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
-  else), except for the comparison of one model in two ways, the self-hosted runs other than the crossed arm (among them the costs of time taken out for Qwen4-35B-A3B), the runs at a low level of reasoning and
+  else), except for the comparison of one model in two ways, the self-hosted runs except the crossed arm and the run with built-in reasoning (so the costs of time taken out for Qwen4-35B-A3B had none), the runs at a low level of reasoning and
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed arm of Section 6.4 the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons of the answers are not analysed. The pivot rule is stated
