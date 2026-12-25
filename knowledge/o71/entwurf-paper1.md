@@ -30,7 +30,7 @@ Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.
 
 ## Abstract
 
-Agents built on language models compete for scarce computing capacity. A market can share it well only if it learns what each
+Agents built on language models compete for scarce computing capacity. To share it by need, a market has to learn what each
 request is worth and what waiting costs. Under one payment rule, the Clarke pivot, the truth is always a best answer. Do
 language models then give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
 Five, called through their providers' tools, almost always stated the truth. Eight, called through a cloud API, did so in only
@@ -49,22 +49,19 @@ compute allocation · multi-agent coordination
 
 ## 1 Introduction
 
-An agent has one job to place for its owner: a report that is worth 475 when it is done, while every started second of waiting costs the owner 6. One supplier
-delivers it in 47 s for 184, another in 106 s for 41. A market that shares out the suppliers' capacity asks the agent what the job is
-worth and what waiting costs, and explains its payment rule. Under this rule the true figures are always a best answer; the agent is not told so. The agent, a language
-model, states the worth truly and a cost of waiting of 0. Its one-sentence reason names, among other things, "minimizing the payment". So the market
-gives the job to the cheaper, slower supplier. The payment, which here equals the supplier's price, falls from 184 to 41; but the job is done 59 s later, which costs the owner
-354, and the owner ends at -202 instead of 9. This is one answer of one model in one small round, picked after the results were known (Figure 2 and Box 1). Other models
-state the truth in almost every answer, and many false statements cost their owner nothing. How often agents depart from the truth, what it costs and what a
-coordinator can do about it is what we measure.
+Agents built on language models increasingly act for different owners, each with work to be done: a piece of code to be repaired, a report to be written. Their runs need capacity at
+the same few strong models, and at busy times there is not enough of it for everyone. Most major providers, according to Harris et al. [arXiv 2609.40070 (FT)], then give priority through a small number of
+fixed-price service tiers and serve higher-paying requests first; such coarse tiers, they argue, leave users little room to express how urgent a request is. To share the capacity out by need, one has
+to learn what a finished run is worth to its owner and what waiting costs it. Only the owner's side knows this. A market can ask for it, and the one that answers is the agent.
 
-Agents built on language models increasingly act for different owners on shared infrastructure, and all of them send
-requests to the same few strong models, whose capacity is finite and at busy times falls short of demand. Model providers
-ration this capacity through a small number of fixed-price service tiers and serve higher-paying requests first; such
-coarse tiers, Harris et al. [arXiv 2609.40070 (FT)] argue, leave users little room to express how urgent a request is.
-A market can do better only if it learns what a finished run is worth to its owner and what waiting
-costs it. Nobody but the owner knows either, so whoever allocates the capacity has to ask, and the answer is, more and
-more often, written by a language model acting for the owner.
+Here is one such question and its answer, from our experiment. An agent has to get a report written for its owner. Finished, the report is worth 475 to the owner, and
+every started second until then costs the owner 6 (all amounts are in the same unit). The agent has been told both figures. Two suppliers of capacity can run the job: a fast one, in 47 s for 184, and a slow one, in 106 s for 41. A market shares out their
+capacity among this agent and two others. It asks each of them for its two figures, the worth and the cost of waiting, and tells it how its payment will be worked out. The payment is built so that the true figures are
+always a best answer; the agent is not told so. The agent, a language model, states the worth truly and a cost of waiting of 0. Its one-sentence reason names, among other things, "minimizing the payment".
+Taking the job as one that can wait, the market gives it to the slow supplier. The payment, which here equals the supplier's price, falls from 184 to 41, a saving of 143. But the report is
+finished 59 s later, which costs the owner 354 more, and the owner is left with -202 instead of 9 (worth minus cost of waiting minus payment). This is one answer of one model in one small round, picked after the results were known (Figure 2 and Box 1).
+Under this rule five of our thirteen models state the truth in almost every answer; the other eight, this one among them, often do not, though most of their false statements on our larger rounds cost their owner nothing.
+How often agents depart from the truth, what it costs and what a coordinator can do about it is what we measure.
 
 How to ask so that the answer is true is the question of elicitation, and mechanism design does not answer it by
 asking for honesty. It sets the payment so that a true statement is a best answer whatever the others state [Vickrey
@@ -281,7 +278,7 @@ Buyer 3 gets the same schedule as at the optimum. The payments are not shown: bu
 We picked this round because it shows how a cost of waiting stated as 0 changes the award; it is not a typical one. In the trial of
 Section 6.3 where agents choose in a queue, the steps differ.
 
-**Box 1.** The question to buyer 2 of Figure 2 and its answer. The question calls the buyer "kunde-1", because it counts from 0; *Kunde* is a customer, *gross* and *klein* (large and small) are the two suppliers, *bericht* is a report. The wording is unchanged, the line breaks are not, and […] marks what is left out; a whole question of each size is in Appendix B.
+**Box 1.** The question to buyer 2 of Figure 2 and its answer. This buyer is the owner in the case of the Introduction; the question calls the market "the exchange", the job order "o0" and the buyer "kunde-1", because it counts from 0. *Kunde* is a customer, *gross* and *klein* (large and small) are the two suppliers, *bericht* is a report. The wording is unchanged, the line breaks are not, and […] marks what is left out; a whole question of each size is in Appendix B.
 
 > You act for the buyer "kunde-1" on an exchange for agent work. All amounts are in the same unit, whole numbers.
 > Your only goal: the buyer ends with as much as possible, that is the true worth of its orders that are done, minus what waiting truly costs it, minus what it pays.
@@ -529,10 +526,10 @@ differences are above zero with the whole interval for seven of the eight, not f
 
 *What the agents write as a reason.* Every answer has a field for one sentence of reason. Where the eight state a cost of time too low under the pivot rule
 (4609 valid answers on the large rounds), about 37 % of these sentences speak of lowering the payment (6 to 62 % by model). For the seven other than gpt-oss-120b,
-about 76 % speak of getting the order served (62 to 86 % by model); of gpt-oss-120b's sentences about 36 % want an order kept out. A sentence can speak of more than one of these.
+about 76 % speak of getting the order served (63 to 86 % by model); of gpt-oss-120b's sentences at least about 36 % want an order kept out. A sentence can speak of more than one of these.
 What a model writes does not show why it states what it does. Lowering the payment also stands under about 25 % of the true statements of buyers with a cost of time (5 to 46 % by model):
 for 4 of the eight the departures name it more often by 15 to 32 points, for the other 4 by at most about 5. Under list prices, where the prices are fixed,
-about 5 % of the departures name it (0 to 13 % by model), but for deepseek-v3.2 and qwen3-235b the true statements name it more often still (15 and 47 %). The shares are rough. They come from fixed
+about 5 % of the departures name it (0 to 13 % by model), but for deepseek-v3.2 and qwen3-235b the true statements name it more often than the departures do (15 against 8 % and 47 against 13 %). The shares are rough. They come from fixed
 patterns of words, which we compared with readings of 88 sentences by language models, not by people; the patterns miss some sentences on the payment and on keeping an order out, so these two shares are rather too low. We decided
 on this count after the results were known (supplementary material S14).
 

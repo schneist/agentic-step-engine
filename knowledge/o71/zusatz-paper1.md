@@ -1019,7 +1019,7 @@ for lowering the payment also in the true statements, and under each rule. Only 
 
 | model | pivot rule, a cost of time too low: answers | served | lower payment | order kept out | none of the three | pivot rule, true: answers | lower payment | pay-as-bid, too low: lower payment | true | list prices, too low: lower payment | true |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| kimi-k2.5 | 312 | 62 | 57 | 9 | 16 | 962 | 35 | 40 | 15 | 8 | 3 |
+| kimi-k2.5 | 312 | 63 | 57 | 9 | 16 | 962 | 35 | 40 | 15 | 8 | 3 |
 | glm-5 | 573 | 83 | 33 | 5 | 8 | 597 | 18 | 18 | 8 | 6 | 4 |
 | deepseek-v3.2 | 429 | 65 | 38 | 2 | 22 | 879 | 38 | 20 | 26 | 8 | 15 |
 | qwen3-235b | 701 | 83 | 62 | 1 | 9 | 625 | 30 | 51 | 25 | 13 | 47 |
@@ -1041,7 +1041,7 @@ for lowering the payment also in the true statements, and under each rule. Only 
 | 40, by the independent reader | keeping an order out | 3 | 1 | 0 | 38 of 40 |
 
 *How rough the patterns are.* They were set after a first look at 64 other sentences. The first reading is by the coding assistant (Section 4), before the patterns ran on these sentences; the second by the language model that
-criticised our drafts, before it saw the patterns. No person labelled the sentences. The patterns miss sentences on the payment (for example "avoid any externality cost") and find few of those on keeping an order out, so the shares of both are
+criticised our drafts, before it saw the patterns, but after it had read our description of them. No person labelled the sentences. We had set 85 % equal labels as a limit; the second reading falls below it for the payment (33 of 40). We kept the patterns and report what they miss. The patterns miss sentences on the payment (for example "avoid any externality cost") and find few of those on keeping an order out, so the shares of both are
 rather too low. A phrase like "ensures the exchange will not schedule the order" can count as being served; for gpt-oss-120b, which often writes such phrases, that share is not reliable, and Section 6.1 leaves it out. A sentence that names the "cost to others" and
 not a payment is not counted as payment. The true statements and the other two rules were not part of these readings.
 
