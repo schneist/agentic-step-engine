@@ -51,6 +51,12 @@ echo "- $k: x.py. Umfang: acht." > "$d/z.md"; probe modelle-umfang 1 "Antwort oh
 echo "- $k: x.py. Zählweise: Intervall ohne null." > "$d/z.md"; probe modelle-ja 0 "0 ohne Antwort" --neu "$d/alt.md" "$d/m.md" --bericht "$d/z.md"
 printf '# T\nNo arm helps six of the eight.\n' > "$d/b.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/b.md" | grep -o 'K-[0-9a-f]*')
 echo "- $k: Zählweise: Punkte." > "$d/z.md"; probe beides 1 "Antwort ohne „Umfang:“" --ganz "$d/b.md" --bericht "$d/z.md"
+# L#131: Umfang nennt eine Zahl von Modellen, der Satz nicht
+printf '# T\nOther models state the truth in almost every answer, and many false statements cost their owner nothing.\n' > "$d/o.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/o.md" | grep -o 'K-[0-9a-f]*')
+echo "- $k: Tabellen 2 und 8. Umfang: fünf Modelle unter der Pivot-Regel." > "$d/z.md"; probe andere 1 "der Umfang nennt eine Zahl von Modellen, der Satz nicht" --ganz "$d/o.md" --bericht "$d/z.md"
+echo "- $k: Tabellen 2 und 8. Umfang: fünf Modelle. Zahl im Satz entbehrlich: sie steht davor." > "$d/z.md"; probe andere-ja 0 "0 ohne Antwort" --ganz "$d/o.md" --bericht "$d/z.md"
+printf '# T\nFive of our thirteen models state the truth in almost every answer.\n' > "$d/o.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/o.md" | grep -o 'K-[0-9a-f]*')
+echo "- $k: Tabelle 2. Umfang: fünf von dreizehn Modellen." > "$d/z.md"; probe fuenf 0 "0 ohne Antwort" --ganz "$d/o.md" --bericht "$d/z.md"
 g() { git -C "$here/.." show "$1:knowledge/o71/$2" > "$d/$3" 2> /dev/null; }
 if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d2dbe7 zusatz-paper1.md c.md; then
   probe echt-ausgabe 1 "median 485 to 6717 output tokens" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102, L#118).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102, L#118, L#132, L#134).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -20,6 +20,12 @@ Eine Aussage der Art Rechnung mit einem Vergleich sagt vor dem Block, was jede d
     … Weiß ohne Frage: <die eine Seite>; <die andere Seite>.
 (L#118: Eine Warteschlange mit derselben Dringlichkeit für alle stand gegen einen Markt, der immer weiß, welcher Auftrag eine
 Frist hat; der Block nannte „gleich“ und meinte die Runden.) Kommt es darauf nicht an: „Weiß ohne Frage: entfällt (<Grund>).“
+Ein Befund der Einheit Anteil mit einem Vergleich sagt vor dem Block, wer in jeder der beiden Gruppen den Fall überhaupt haben kann:
+    … Kann den Fall haben: <in der einen Gruppe>; <in der anderen>.
+(L#132: Unter 6549 wahren Meldungen waren 1621 von Käufern ohne Zeitkosten; zu niedrig melden konnten sie keine. Statt 28.6
+waren es 25.1 %.) Kommt es darauf nicht an: „Kann den Fall haben: entfällt (<Grund>).“
+Nennt der Block eines Befunds verschieden viele Läufe („1 Lauf gegen 3“), gibt die Aussage die Zahlen je Lauf der Seite mit mehr
+Läufen: „je Lauf: 94.71, 98.10, 83.68 %“. (L#134: Das Intervall zog Runden; der Unterschied kam aus einem der drei Läufe.)
 Beginnt der geprüfte Text mit der Überschrift eines Berichts („## … Bericht des … Lesers …“), nennt er, was der Leser
 von der Fassung nach seinem Bericht gelesen hat: einen Absatz „Zweites Lesen …“ oder „Zweiter Blick“, oder
 „Vom Leser nicht gelesen: …“ mit dem, was danach noch geändert wurde. (L#70: Zwei Sätze, die beim Einarbeiten eines
@@ -48,6 +54,7 @@ AUSSAGE = re.compile(r"^(- A\d+\.|\d+\.) ")
 DINGE = r"(?:Lauf|Laufs|Läufen?|Berichte?n?|Antwort(?:en)?|Sitzung(?:en)?|Aufrufe?n?|runs?|reports?|answers?|sessions?|calls?)"
 ALLE = re.compile(r"\b(?:kein(?:e[rnms]?)?|alle[rnms]?|jede[rnms]?|no|none|all|every|each)\b(?:\W+\w+){0,3}?\W+" + DINGE + r"\b", re.I)
 SKRIPT = re.compile(r"`[^`]*\.(?:py|sh|js|txt|tsv|jsonl?)\b[^`]*`")
+LAEUFE = re.compile(r"\b(\d+|ein(?:em|en)?|one|a) (?:Läufe?n?|Lauf|runs?) (?:gegen|statt|neben|against|instead of) (\d+|ein(?:em|en)?|one)\b", re.I)
 BLOCK = re.compile(r"\[Einheit: (?P<einheit>[^;\]]+); Nenner: (?P<nenner>[^;\]]+); Art: (?P<art>[^;\]]+); Vergleich: (?P<vergleich>[^\]]+)\]\s*$")
 
 
@@ -76,6 +83,13 @@ def maengel(zeile, readme=False):
         out.append("Kostenvergleich ohne „Lauf 1“ oder „Cache“ im Vergleich (tools/kosten-erster-lauf.py)")
     if v != "keiner" and any(a.strip() == "Rechnung" for a in m["art"].split(",")) and not re.search(r"Weiß ohne Frage: (entfällt \(.{8,}?\)|[^;]{4,}; .{4,})\.", zeile[:m.start()]):
         out.append("Rechnung mit Vergleich ohne „Weiß ohne Frage: <eine Seite>; <andere Seite>.“ vor dem Block")
+    befund = any(a.strip() == "Befund" for a in m["art"].split(","))
+    if befund and v != "keiner" and "Anteil" in m["einheit"] and not re.search(r"Kann den Fall haben: (entfällt \(.{8,}?\)|[^;]{4,}; .{4,})\.", zeile[:m.start()]):
+        out.append("Anteile verglichen ohne „Kann den Fall haben: <in der einen Gruppe>; <in der anderen>.“ vor dem Block")
+    zahl = lambda x: x if x.isdigit() else "1"
+    laeufe = LAEUFE.search(m["nenner"] + " | " + v)
+    if befund and laeufe and zahl(laeufe[1]) != zahl(laeufe[2]) and not re.search(r"\b(?:je Lauf|per run): [-+]?\d[^\[]*?, [-+]?\d", zeile[:m.start()]):
+        out.append(f"„{laeufe[0]}“ ohne „je Lauf: <Zahlen>“ vor dem Block")
     return out
 
 
