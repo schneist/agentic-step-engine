@@ -17,14 +17,14 @@ TABLES = (
     ("tab5", "C.2", "Table 3 with intervals: the loss of the eight under the pivot rule and its parts; the last two columns are the "
                     "difference of the two parts and where its interval lies"),
     ("strict", "C.3", "The 16 differences of the eight in Table 4, with intervals that hold all at once in 95 % (Bonferroni: each at the level "
-                       "1 - 0.05/16). The four models of the tools are not among them, because the sign of their differences is fixed (Table 4), "
+                       "1 - 0.05/16). The first four models of Table 4 are not among them, because the sign of their differences is fixed (Table 4), "
                        "nor is Qwen4-35B-A3B, the check outside the eight"),
     ("runs", "C.4", "To Section 6.2: the differences of Table 4 in each run alone, and list prices less pay-as-bid over all runs with its interval"),
     ("down", "C.5", "To Sections 6.1 and 6.2: valid answers that understate a cost of time or a worth of at least one order"),
-    ("queue", "C.6", "To Section 6.3: the surplus under each rule less that of the queue, on the same rounds, each round counted once"),
+    ("queue", "C.6", "To Sections 6.2 and 6.3: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once"),
     ("tab3", "C.7", "Table 7 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a "
                     "selection: 60 of its 222 answers there are invalid"),
-    ("tab3b", "C.8", "Table S3a with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table S3a)"),
+    ("tab3b", "C.8", "Table S3a with intervals: true statements in the four arms of the crossed trial, of the valid answers (invalid answers: see Table S3a)"),
     ("tab2", "C.9", "Table 8 with intervals: the small rounds"),
 )
 ZWEITER = ("Differences in points behind two counts of the text, for the eight. First and second: list prices less the pivot rule, of the "
@@ -40,7 +40,7 @@ runs of a round stay together, because its buyers share suppliers and setting. E
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons."""
+Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons."""
 
 
 def main(argv):

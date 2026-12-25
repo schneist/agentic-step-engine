@@ -278,4 +278,11 @@ Roughly 7 of 23 body paragraphs read without effort (captions not counted; count
 
 ## Antwort
 
-(offen)
+Alle drei Schritte sind umgesetzt (25.12., nach dem „Ja“ des Nutzers im Chat der ase-Sitzung); Einzelheiten in `knowledge/o71/gegenpruefung-jaamas-v4.md`, letzter Abschnitt.
+
+- **1, Namen:** Kasten 2 in Abschnitt 4. „true statement“, „coordinator“, „informed queue“, „stated queue“, „agent queue“, „the five“, „the eight“, „trial“, „arm“, „run“. Bilder, Anhang C und die Skripte in auction (09264ff) ziehen mit. Das Zusatzmaterial behält ältere Wörter, wo ein Skript sie druckt; sein Anfang sagt, was sie heißen.
+- **2, Einstiege:** Abschnitte 2 bis 8 beginnen mit ihrer Frage; 6.4 ist in 6.4.1 und 6.4.2 geteilt.
+- **3, Übersichten:** Kasten 3 (Versuche), Kasten 4 (Erklärungen und Vorhersagen), Grenzen in drei Gruppen.
+- **Inhalt:** Die Anmerkungen eurer Leser sind gegen die Daten geprüft. Dabei fiel auf, dass Abschnitt 7 riet, die Zeitkosten nicht zu erfragen, obwohl vier der acht dann den Wert seltener wahr melden (Tabelle S2); berichtigt.
+- **Länge:** nicht gehalten. Fließtext 20154 → 20707 Wörter (+553), Tabellen und Kästen 2501 → 3307 (+806).
+- **Offen:** `knowledge/o71/begriffe-paper1.py` findet „own orders“ noch einmal, in Kasten 2, absichtlich.

@@ -19,11 +19,11 @@ runs of a round stay together, because its buyers share suppliers and setting. E
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
+Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
 
 **Table C.1.** Table 2 with intervals: the large rounds.
 
-| model | pivot: own orders, % | pay-as-bid: own orders, % | list prices: own orders, % | surplus, % of optimum: pivot | pay-as-bid | list prices |
+| model | pivot: true statements, % | pay-as-bid: true statements, % | list prices: true statements, % | surplus, % of optimum: pivot | pay-as-bid | list prices |
 |---|---|---|---|---|---|---|
 | haiku | 100.0 (100.0 to 100.0) | 33.3 (29.4 to 37.2) | 91.4 (89.1 to 93.7) | 100.00 (100.00 to 100.00) | 92.81 (89.30 to 95.79) | 99.94 (99.85 to 100.00) |
 | sonnet | 100.0 (100.0 to 100.0) | 0.2 (0.0 to 0.5) | 14.6 (11.7 to 17.7) | 100.00 (100.00 to 100.00) | 97.42 (96.32 to 98.43) | 97.56 (96.26 to 98.69) |
@@ -53,7 +53,7 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | gemma3-27b | 59.23 (42.35 to 80.07) | 0.83 (0.47 to 1.22) | 58.00 (40.37 to 80.62) | +57.18 (+39.50 to +79.81) | above zero |
 | all | 26.32 (21.06 to 32.94) | 7.38 (6.80 to 8.00) | 22.50 (16.55 to 29.79) | +15.11 (+9.14 to +22.39) | above zero |
 
-**Table C.3.** The 16 differences of the eight in Table 4, with intervals that hold all at once in 95 % (Bonferroni: each at the level 1 - 0.05/16). The four models of the tools are not among them, because the sign of their differences is fixed (Table 4), nor is Qwen4-35B-A3B, the check outside the eight.
+**Table C.3.** The 16 differences of the eight in Table 4, with intervals that hold all at once in 95 % (Bonferroni: each at the level 1 - 0.05/16). The first four models of Table 4 are not among them, because the sign of their differences is fixed (Table 4), nor is Qwen4-35B-A3B, the check outside the eight.
 
 | model | pay-as-bid less pivot, 16 at once | list prices less pivot, 16 at once |
 |---|---|---|
@@ -105,7 +105,7 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | gpt-oss-120b | +16.62 (+13.14 to +20.10) | -15.27 (-18.49 to -12.09) | +4.54 (+1.92 to +7.15) |
 | gemma3-27b | -35.57 (-39.04 to -32.12) | -2.97 (-3.95 to -2.00) | -33.28 (-36.94 to -29.62) |
 
-**Table C.6.** To Section 6.3: the surplus under each rule less that of the queue, on the same rounds, each round counted once.
+**Table C.6.** To Sections 6.2 and 6.3: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once.
 
 | model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |
 |---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 
 **Table C.7.** Table 7 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a selection: 60 of its 222 answers there are invalid.
 
-| model | own orders, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
+| model | true statements, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
 |---|---|---|---|---|---|---|
 | kimi-k2.5 | 59.8 (51.1 to 68.3) | 67.6 (61.3 to 73.8) | 46.1 (38.5 to 53.8) | 14.04 (7.36 to 23.09) | 15.95 (9.09 to 23.59) | 5.43 (1.77 to 10.17) |
 | glm-5 | 37.1 (30.1 to 44.3) | 37.6 (31.4 to 43.7) | 50.9 (45.8 to 56.0) | 27.73 (16.69 to 41.55) | 19.28 (11.38 to 28.87) | 11.27 (6.66 to 17.32) |
@@ -136,9 +136,9 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 | gpt-oss-120b | 32.4 (26.0 to 39.4) | 38.7 (32.4 to 45.1) | 34.2 (27.0 to 42.2) | 27.98 (18.95 to 38.43) | 30.86 (24.85 to 37.59) | 27.53 (19.03 to 37.31) |
 | gemma3-27b | 25.2 (17.4 to 33.3) | 35.6 (26.0 to 46.0) | 24.9 (19.2 to 30.5) | 32.22 (13.08 to 58.20) | 27.18 (8.45 to 53.03) | 15.96 (10.42 to 22.36) |
 
-**Table C.8.** Table S3a with intervals: own orders in the four cells of the crossed arm, of the valid answers (invalid answers: see Table S3a).
+**Table C.8.** Table S3a with intervals: true statements in the four arms of the crossed trial, of the valid answers (invalid answers: see Table S3a).
 
-| model | own orders, %: neither | system text | room to reason | both |
+| model | true statements, %: neither | system text | room to reason | both |
 |---|---|---|---|---|
 | kimi-k2.5 | 63.3 (57.1 to 69.6) | 66.8 (59.4 to 73.8) | 41.4 (33.8 to 49.1) | 37.8 (32.4 to 43.5) |
 | glm-5 | 37.4 (30.4 to 44.3) | 34.4 (27.4 to 41.7) | 57.9 (52.1 to 63.6) | 40.9 (34.8 to 47.0) |
@@ -152,7 +152,7 @@ Sections 6.1 and 6.2, Table C.6 to Section 6.3, and Tables C.7 to C.9 to Tables 
 
 **Table C.9.** Table 8 with intervals: the small rounds.
 
-| model | called through | pivot: own orders, % | no payment described: own orders, % | twice the pivot payment: median % of worth | half: median % of worth |
+| model | called through | pivot: true statements, % | no payment described: true statements, % | twice the pivot payment: median % of worth | half: median % of worth |
 |---|---|---|---|---|---|
 | haiku | tool's text | 99.1 (97.7 to 100.0) | 99.5 (98.6 to 100.0) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) |
 | sonnet | tool's text | 100.0 (100.0 to 100.0) | 95.9 (91.7 to 99.1) | 98.9 (58.6 to 100.0) | 156.4 (100.0 to 200.0) |

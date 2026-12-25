@@ -117,3 +117,9 @@ Dem Nutzer mit dem Absatz vorgeschlagen; sein „Yes“ nennt nur den ersten Abs
 ### Antwort auf den Nachtrag
 
 (offen)
+
+Umgesetzt am 25.12., nach dem „Ja, ersten Absatz ändern und die drei Schritte umsetzen“ des Nutzers im Chat der ase-Sitzung.
+
+- Der erste Absatz beginnt mit knapper Rechenkapazität, auch unter den Teams einer Firma; der Agent kommt im letzten Satz. Er ist kürzer als euer Vorschlag, weil ein Leser ohne Vorwissen den Weg zum Problem zu lang fand.
+- Google: „its engineering teams“, „an experimental market, a repeated clock auction“, „long-term quotas …, not for single jobs“. Zugeteiltes Budget und VCG stehen nicht im Absatz. Die Zitate habe ich im Volltext nachgesehen; Marke FT, Eintrag in der Literaturliste.
+- Der erste Satz der Zusammenfassung nennt zuerst die Kapazität. In Abschnitt 2 steht Stokely et al. nicht noch einmal.

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="510" viewBox="0 0 980 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of the orders goes, by urgency: True statements and Statements of the eight models">
-<rect width="980" height="510" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="510" viewBox="0 0 996 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of the orders goes, by urgency: True statements and Statements of the eight models">
+<rect width="996" height="510" fill="#ffffff"/>
 <text x="16" y="26.0" font-size="20" fill="#191919" font-weight="bold">True statements</text>
 <text x="16" y="50.0" font-size="17" fill="#555555">surplus reached: 100.0 % of the optimum</text>
 <rect x="254" y="76.00" width="12" height="178.33" fill="#257de0"/>
 <text x="274" y="171.2" font-size="17" fill="#191919" font-weight="bold">Buyers keep 54.0</text>
 <rect x="254" y="270.33" width="12" height="4.46" fill="#e8722c"/>
-<text x="274" y="278.6" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 1.4</text>
+<text x="274" y="278.6" font-size="17" fill="#191919" font-weight="bold">Coordinator keeps 1.4</text>
 <rect x="254" y="290.79" width="12" height="64.88" fill="#8a8a8a"/>
 <text x="274" y="329.2" font-size="17" fill="#191919">Suppliers get 19.7</text>
 <rect x="254" y="371.67" width="12" height="27.02" fill="#00a383"/>
@@ -40,7 +40,7 @@
 <rect x="744" y="76.00" width="12" height="130.34" fill="#257de0"/>
 <text x="764" y="147.2" font-size="17" fill="#191919" font-weight="bold">Buyers keep 39.5</text>
 <rect x="744" y="222.34" width="12" height="4.34" fill="#e8722c"/>
-<text x="764" y="230.5" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 1.3</text>
+<text x="764" y="230.5" font-size="17" fill="#191919" font-weight="bold">Coordinator keeps 1.3</text>
 <rect x="744" y="242.69" width="12" height="63.92" fill="#8a8a8a"/>
 <text x="764" y="280.7" font-size="17" fill="#191919">Suppliers get 19.4</text>
 <rect x="744" y="322.61" width="12" height="66.99" fill="#00a383"/>

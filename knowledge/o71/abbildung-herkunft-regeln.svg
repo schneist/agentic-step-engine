@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="510" viewBox="0 0 980 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of the orders goes, by urgency: Pivot rule and Pay-as-bid">
-<rect width="980" height="510" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="510" viewBox="0 0 996 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Where the worth of the orders goes, by urgency: Pivot rule and Pay-as-bid">
+<rect width="996" height="510" fill="#ffffff"/>
 <text x="16" y="26.0" font-size="20" fill="#191919" font-weight="bold">Pivot rule</text>
 <text x="16" y="50.0" font-size="17" fill="#555555">surplus reached: 100.0 % of the optimum</text>
 <rect x="254" y="76.00" width="12" height="178.02" fill="#257de0"/>
 <text x="274" y="171.0" font-size="17" fill="#191919" font-weight="bold">Buyers keep 53.9</text>
 <rect x="254" y="270.02" width="12" height="4.47" fill="#e8722c"/>
-<text x="274" y="278.3" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 1.4</text>
+<text x="274" y="278.3" font-size="17" fill="#191919" font-weight="bold">Coordinator keeps 1.4</text>
 <rect x="254" y="290.49" width="12" height="64.91" fill="#8a8a8a"/>
 <text x="274" y="328.9" font-size="17" fill="#191919">Suppliers get 19.7</text>
 <rect x="254" y="371.40" width="12" height="27.13" fill="#00a383"/>
@@ -40,7 +40,7 @@
 <rect x="744" y="76.00" width="12" height="135.96" fill="#257de0"/>
 <text x="764" y="150.0" font-size="17" fill="#191919" font-weight="bold">Buyers keep 41.2</text>
 <rect x="744" y="227.96" width="12" height="45.15" fill="#e8722c"/>
-<text x="764" y="256.5" font-size="17" fill="#191919" font-weight="bold">Exchange keeps 13.7</text>
+<text x="764" y="256.5" font-size="17" fill="#191919" font-weight="bold">Coordinator keeps 13.7</text>
 <rect x="744" y="289.11" width="12" height="62.41" fill="#8a8a8a"/>
 <text x="764" y="326.3" font-size="17" fill="#191919">Suppliers get 18.9</text>
 <rect x="744" y="367.52" width="12" height="25.89" fill="#00a383"/>

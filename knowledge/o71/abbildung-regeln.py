@@ -45,7 +45,7 @@ def main():
             if gewinn(b, d, z) > gewinn(b, dran, zahlt):
                 sys.exit(f"regeln: under pivot {b} gains by stating {m}")
     print(f"served {sorted(dran)}, surplus {summe}; under pivot none of {faelle} statements (1 to 150 for each buyer, the others truthful) is better than the truth\n")
-    print("| rule | A pays | B pays | C pays | buyers keep | exchange keeps | supplier gets | A pays when it states 60 | C pays when it states 90 |\n|---|---|---|---|---|---|---|---|---|")
+    print("| rule | A pays | B pays | C pays | buyers keep | coordinator keeps | supplier gets | A pays when it states 60 | C pays when it states 90 |\n|---|---|---|---|---|---|---|---|---|")
     for k, name, *_ in REGELN:
         z = zahlt[k]; ein = sum(z.values()); print(f"| {name} | {z['A']} | {z['B']} | {z['C']} | {180 - ein} | {ein - 2 * PREIS} | {2 * PREIS} | {kurz[2][k]['A']} | {lang[2][k]['C']} |")
     INK, MUTED, BLAU, ORANGE, GRAU, o = "#191919", "#555555", "#257de0", "#e8722c", "#8a8a8a", []
@@ -94,7 +94,7 @@ def main():
         if (mehr["A"] > 0, mehr["C"] > 0) != {"Overstating": (False, True), "Understating": (True, False), "Neither": (False, False)}[folge.split()[0]]:
             sys.exit(f"regeln: the conclusion does not follow: {name}")
     text(964, 709, "gains, loses: against the truth", MUTED, anker="end")
-    for x, farbe, s in ((16, BLAU, "buyer keeps"), (166, ORANGE, "exchange keeps"), (346, GRAU, "supplier gets")):
+    for x, farbe, s in ((16, BLAU, "buyer keeps"), (166, ORANGE, "coordinator keeps"), (380, GRAU, "supplier gets")):
         kasten(x, 696, 14, 14, farbe); text(x + 22, 709, s)
         if farbe == ORANGE: streifen(x, 696, 14, 14)
     ZIEL.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="724" viewBox="0 0 980 724" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
