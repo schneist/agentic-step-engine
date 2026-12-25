@@ -718,14 +718,43 @@ Anlass: „Ja, arbeite alle drei mit den vier Änderungen ein“ des Nutzers im 
 
 ### Zehntes Lesen und was daraus wurde
 
-Derselbe Leser, ein Sprachmodell; gelesen: der ganze Unterschied, Zusammenfassung, Einleitung, 3, 4 bis Table 1, 6.1 ab Table 3, 6.2, 6.4 zu den lokalen Modellen, 6.5, 7 bis 9, S14, die Skripte und 154 Begründungen, davon 40 vor dem Öffnen der Muster. Nicht gelesen: 6.3, 2, die Anhänge A und C, der übrige Zusatz, die Bilder und das PDF. Alle nachgerechneten Zahlen gleich; an den Sätzen, die nach dem neunten Lesen geändert wurden, ein Hinweis (Punkt 7).
+Derselbe Leser, ein Sprachmodell; gelesen: der ganze Unterschied, Zusammenfassung, Einleitung, 3, 4 bis Table 1, 6.1 ab Table 3, 6.2, 6.4 zu den lokalen Modellen, 6.5, 7 bis 9, S14, die Skripte und 154 Begründungen, davon 40 vor dem Öffnen der Muster. Nicht gelesen: 6.3, 2, die Anhänge A und C, der übrige Zusatz, die Bilder und das PDF. Alle nachgerechneten Zahlen gleich, aber der Vergleich mit den wahren Meldungen war nicht gleich mit gleich; an den Sätzen, die nach dem neunten Lesen geändert wurden, ein Hinweis (Punkt 7).
 
 1. Wahre Meldungen: nur noch Käufer mit Kosten der Zeit (1235 von 4928 statt 1872 von 6549); aus „höchstens 5 Punkte bei 4 Modellen“ wird „15 bis 32 Punkte bei 4, höchstens etwa 5 bei den anderen 4“.
 2. Listenpreise: mit der Gegenzählung an den wahren Meldungen, je Modell statt in der Summe.
-3. Muster: Tabelle S30 nennt gefundene und übersehene Sätze beider Stichproben; „eher zu niedrig“ steht im Text; „served“ von gpt-oss-120b steht nicht mehr in 6.1. Die Muster sind nicht geändert.
+3. Muster: Gegen das blinde Lesen des Lesers verfehlen sie bei der Zahlung unsere Grenze von 85 % (33 von 40); in 50 weiteren, nicht blind gelesenen Sätzen von gpt-oss-120b wollen 27 einen Auftrag heraushalten, die Muster finden 20. Tabelle S30 nennt gefundene und übersehene Sätze beider Stichproben; „eher zu niedrig“ steht im Text; „served“ von gpt-oss-120b steht nicht mehr in 6.1. Die Muster sind nicht geändert.
 4. Einleitung: der Fall ist nicht typisch, das steht jetzt dabei; „names“ statt „for“; die Zahlung und was dem Besitzer bleibt sind vorgerechnet; dem Agenten wird nicht gesagt, dass die Wahrheit am besten ist.
 5. Kasten 1: „kunde-1“ und die Zeilenumbrüche erklärt.
 6. Unterschrift von Figure 2 nach Vorschlag.
 7. „a field for one sentence“, S4 und „We calculated the surplus“ (6.4): nach Vorschlag.
 
-Die danach geänderten Sätze sind nicht noch einmal gelesen.
+Die danach geänderten Sätze hat der Leser im elften Lesen gelesen (unten).
+
+## Der neue Anfang der Einleitung (25. Dezember)
+
+Anlass: `ANFRAGE_ANFANG.md` und „Ja, arbeite den neuen Anfang mit den zwei Änderungen ein“ des Nutzers im Chat dieser Sitzung. Erst die Welt, dann der Fall. Die zwei Änderungen: „increasingly act for different owners“ statt „More and more work is done by agents“; kein Satz, nach dem die wertvollsten Aufträge zuerst bedient werden sollen.
+
+- K-1714a5: steht anders da („Taking the job as one that can wait, the market gives it to the slow supplier“).
+- K-6bd853: steht anders da, in den ersten zwei Sätzen der Einleitung.
+- K-92baf8: entbehrlich: die Einschränkung steht anders da („Only the owner's side knows this …“); „more and more often“ ist gestrichen, weil es ohne Quelle stand.
+- K-9baab1: Einführung. Umfang: der Aufbau dieses Artikels, keine Aussage über Ergebnisse.
+- K-eb3659: Wortlaut der Frage, `begruendungen/artikel.py`. Umfang: eine Frage.
+- K-a69e62: Proposition 1(a). Umfang: die Pivot-Regel, was auch die anderen melden.
+- K-a9fda6: Tabellen 2 und 8. Umfang: Pivot-Regel, alle Wege des Aufrufs. Zählweise: fünf von dreizehn Modellen, die über die Werkzeuge der Anbieter gerufenen.
+
+### Elftes Lesen und was daraus wurde
+
+Derselbe Leser, ein Sprachmodell; gelesen: die Einleitung bis zu den Beiträgen, die Unterschriften von Figure 2 und Box 1, der Absatz zu den Begründungen in 6.1, S14, der Eintrag zum zehnten Lesen. Nicht gelesen: der übrige Artikel und Zusatz, die Anhänge, die Bilder, das PDF und Harris et al. Keine Zahl falsch.
+
+1. „Other models state the truth in almost every answer“ war falsch als Satz über alle anderen und ein Vorschlag des Lesers aus dem zehnten Lesen; jetzt „five of our thirteen models“, mit den acht daneben.
+2. Dem Agenten sind beide Zahlen gesagt worden: ergänzt.
+3. Das Beispiel nannte zwei Schritte eines Auftrags als zwei Besitzer: ersetzt.
+4. „only if it learns“ war stärker als unsere Ergebnisse (durchschnittliche Zeitkosten kommen auf 96.81 %): in Einleitung und Zusammenfassung „To share … by need“.
+5. Die Tarife der Anbieter stehen jetzt im ersten Absatz und als Aussage von Harris et al. (Wortlaut am Volltext nachgesehen); der dritte Absatz ist weg.
+6. Einheit, „354 more“, die Rechnung zu -202 und 9 und die zwei anderen Agenten: ergänzt.
+7. 6.1: die Gegenzahlen der zwei Modelle unter Listenpreisen ergänzt.
+8. gpt-oss-120b „at least about 36 %“; die verfehlte Grenze und was der Leser vorher wusste, stehen in S14 und im README.
+9. Unterschrift von Box 1 nach Vorschlag.
+10. kimi-k2.5 63 statt 62 % (genau 62.5): Text, Tabelle S29 und Skript runden halbe Prozente jetzt nach oben.
+
+Die danach geänderten Sätze (Punkte 1 bis 10) sind fast alle Vorschläge des Lesers; er hat sie im Text nicht noch einmal gelesen.

@@ -1,4 +1,4 @@
-# Vom unabhängigen Leser gelesen, einem Sprachmodell (25.12.2026, zehntes Lesen), `zaehlen.py --stichprobe 90210 5`, festgelegt vor dem Öffnen der Muster und danach nicht geändert: nr, Modell, Frage, Lauf, Z, B, H wie in hand.tsv
+# Vom unabhängigen Leser gelesen, einem Sprachmodell (25.12.2026, zehntes Lesen), `zaehlen.py --stichprobe 90210 5`, festgelegt vor dem Öffnen der Muster, aber nach dem Lesen ihrer Beschreibung in S14 (auch der Regel zu „cost to others“, Nr. 29), und danach nicht geändert: nr, Modell, Frage, Lauf, Z, B, H wie in hand.tsv
 1	kimi-k2.5	gross-3p-grosser-rabatt-7-k1-pivot	run-2	1	0	1
 2	kimi-k2.5	klein-1p-kein-rabatt-6-k5-pivot	run-2	0	1	0
 3	kimi-k2.5	gross-3p-grosser-rabatt-4-k2-pivot	run-1	1	1	0

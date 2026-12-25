@@ -109,6 +109,8 @@ Geprüft und gedruckt von `artikel.py AUCTION ROH` (Tabellen S29 und S30 des Zus
 - **A4 bekommt eine Einschränkung:** Unter Listenpreisen nennen bei deepseek-v3.2 und qwen3-235b die wahren Meldungen das Senken der Zahlung häufiger als die abweichenden. Der Abstand zur Pivot-Regel zeigt also nicht, dass dieser Grund zu den Abweichungen gehört.
 - **A3 und A2 sind eher zu niedrig, A1 ist bei gpt-oss-120b nicht brauchbar:** Die Muster übersehen Sätze zur Zahlung und zum Heraushalten und zählen „ensures … not schedule“ als bedient werden. „Von Hand“ heißt oben und hier: von einem Sprachmodell gelesen, nicht von einem Menschen.
 
+Die zweite Stichprobe verfehlt bei der Zahlung die Grenze von 85 %, die `zaehlen.py --hand` setzt (33 von 40, Exit 1). Die Muster sind trotzdem nicht geändert; was sie übersehen, steht in der Tabelle und in S14.
+
 Die Muster gegen beide Stichproben:
 
 | sentences read | speaks of | by the reading | of these found by the pattern | found by the pattern alone | same label |

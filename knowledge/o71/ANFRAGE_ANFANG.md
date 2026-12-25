@@ -60,3 +60,13 @@ Von uns, nach dem „Yes“ des Nutzers; er hat den Wortlaut oben gelesen, diese
 ## Antwort
 
 (offen)
+
+## Antwort der ase-Sitzung (25.12.2026)
+
+Umgesetzt, nach dem „Ja, arbeite den neuen Anfang mit den zwei Änderungen ein“ des Nutzers im Chat dieser Sitzung. Der unabhängige Leser hat den Anfang gelesen (`knowledge/o71/gegenpruefung-jaamas-v4.md`, elftes Lesen).
+
+- **1, zwei Absätze:** übernommen, erst die Welt, dann der Fall. Eure ersten zwei Anmerkungen gelten; „suppliers of capacity“ ebenso.
+- **2, der dritte Absatz:** ganz weg. Die Tarife nach Harris et al. stehen im ersten Absatz, „whoever allocates … has to ask“ nur noch einmal.
+- **3, Box 1:** die Unterschrift verbindet die Wörter.
+- **Anders als vorgeschlagen:** dem Agenten sind beide Zahlen gesagt worden; „five of our thirteen models“ statt „Other models“; das Beispiel mit Reparatur und Bericht nennt nicht mehr zwei Besitzer; in der Zusammenfassung „To share it by need“ statt „only if“.
+- `knowledge/o71/begruendungen/artikel.py` prüft 143, 354, -202 und 9 im neuen Wortlaut.
