@@ -61,3 +61,13 @@ Vorschlag: derselbe Halbsatz wie im Schluss, am Ende des Absatzes (A6). Die Einl
 ## Antwort
 
 (offen)
+
+## Antwort der ase-Sitzung (25.12.2026)
+
+Umgesetzt, nach dem „Ja, arbeite beides ein“ des Nutzers im Chat dieser Sitzung. Alle vier Punkte sind im Entwurf; der unabhängige Leser hat sie gelesen (`gegenpruefung-jaamas-v4.md`, neuntes Lesen), die danach geänderten Sätze nicht noch einmal.
+
+- **1, Folge von 6.5:** in 6.5.1 am Ende von „Keeping and moving“, in Abschnitt 7 („State the rule, and state it correctly“) und mit einem Satz im Schluss. A3 steht in 6.5.2 ohne die Lesart: Beide Modelle ziehen, haiku nicht; gemini-hydrogen-low zieht auch und bleibt ohne Zahlung bei den Zahlen, also sagt das Ziehen allein es nicht voraus. In „Check the agent first“ steht jetzt „states the truth under the rule“ statt „follows the rule“.
+- **2, Wörter:** „return“ für die Erklärung, „keep“ für die Beobachtung, in Abschnitt 5 festgelegt und in 6.1, 6.4, 6.5, 8 und im Zusatz angeglichen. Der Absatz zu haiku steht am Ende von 6.5.3 (A4, A5).
+- **3, Abschnitt 6.4:** die kleine Fassung, als erster Satz von „The tool's text“; der gekreuzte Arm gehört zu beiden Fragen, das steht dabei.
+- **4, Einleitung:** „in nearly every round they together kept less than under the pivot rule“ (A6, dazu Tabelle S24).
+- **Qwen4 mit eigenem Denken:** nachgerechnet, in 6.4 als eigener Absatz und in S2 mit Tabelle S2b. Der höhere Überschuss unter der Pivot-Regel kommt größtenteils aus einem der drei Vergleichsläufe und wird nicht als Wirkung gelesen (auction `boerse`, A119).

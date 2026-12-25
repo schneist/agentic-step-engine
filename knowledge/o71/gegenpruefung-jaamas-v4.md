@@ -661,3 +661,42 @@ Derselbe Leser; gelesen: der ganze Unterschied von Entwurf und Zusatz, Figure 1,
 Die danach geänderten Sätze sind nicht noch einmal gelesen.
 
 Dazu nach dem achten Lesen, aus `ANFRAGE_OHNE_TEXTE_GROSS.md`: in S10 die 595 von 595 und die Zählung 2 von 9 (Tabelle S26: haiku -21.72 und -13.11 Punkte; die anderen 7 höchstens 5.05).
+
+## Qwen4 mit eigenem Denken und vier Stellen der Storyline (25. Dezember)
+
+Anlass: „Ja, arbeite beides ein“ des Nutzers im Chat dieser Sitzung; `LLAMA_O71_20261217.md`, Nachtrag 4 (Zweig `harrysole-llama-o71-20261217`, 910accf) und `ANFRAGE_STORYLINE.md` (d0c8525). Zahlen aus `agents/qwen4_denken.py` (auction, A117 bis A121); die Zählungen der Storyline stehen in den Tabellen 8, 9, S19 und S24.
+
+- K-40088d: trägt: steht jetzt als zwei Sätze da (K-89cbf4 und K-502877), dazwischen der Lauf von Qwen4 mit abgeschnittenem Denken.
+- K-ffd1e3: Tabelle S24. Umfang: 77 von 79, 78 von 80 und 79 von 80 Runden der drei Modelle, bei denen pay-as-bid mehr erreicht.
+- K-2e4505 und K-864861: Festlegung eines Worts und Übergang. Umfang: keine Aussage über Ergebnisse.
+- K-c4983e: was jede Erklärung vorhersagt. Umfang: die Texte von Abschnitt 5, keine Aussage über Ergebnisse.
+- K-967e1a und K-f9f811 (Zusatz S2): `qwen4_denken.py --roh`, 148 von 148. Umfang: ein Lauf, zwei Texte.
+- K-016d8b: Grenze des Aufbaus, Tabelle 1. Umfang: die Arme von 6.4 außer dem Lauf mit eigenem Denken.
+- K-daf12e: Tabelle 8 und 6.5.1. Umfang: haiku und opus unter doppelter und halber Zahlung (44 von 48 gegen 2 von 46, 14 von 15 gegen 0 von 15).
+- K-f740c6 und K-5444a6: Tabelle 9, Arm B (216, 216 und 220 von 222). Umfang: haiku, sonnet und opus; Beträge aus höchstens zwei Teilen.
+- K-81fa7a: `masse.py nachziehen`, mindestens 99.6 %. Umfang: elf Modelle, kleine Runden.
+- K-c80e43: Wortlaut in Anhang B. Umfang: alle Fragen dieses Artikels, eine Runde ohne Wiederholung.
+- K-f1b241: Tabelle 8. Umfang: fünf Modelle, kleine Runden, Pivot-Regel, zwei Ausnahmen bei haiku.
+- K-2aec20: `kontrollen_genau.py`. Umfang: fünf Modelle ohne genannte Zahlung. Zählweise: opus 95 und 19 von 222 Antworten, gemini-neon-high 45 von 55 Käufern.
+- K-89cbf4 und K-502877: Tabelle 1 und S1. Umfang: die Arme dieses Artikels. Zählweise: „one of the eight“ benennt gemma3-27b.
+- K-1b7cf0 und K-4fe7fe (Zusatz S10): Wortlaut in Anhang B. Umfang: alle Arme außer B, C und D von 6.5.3.
+- K-58fd72 (Zusatz S2): Nachtrag 4, Änderung nach der Probe. Umfang: 2 Probefragen.
+- K-fe6379 und K-b9155c (Zusatz S2): Tabellenkopf und `qwen4_denken.py`. Umfang: 28 und 30 Runden; vier Zellen mit 72, 74, 221 und 220 Antworten.
+- K-2f3456 (Zusatz S2): Angabe zur Zeit der Auswertung. Umfang: die Zählung unter 5 %.
+- K-75b52e (Zusatz S2): Tabelle 8. Umfang: Qwen4-35B-A3B ohne Denken, zwei Texte.
+- K-abe836 (Zusatz S10): Versuchsprotokoll; Ausnahmen im Satz genannt. Umfang: alle Arme ab 16. Dezember.
+
+### Neuntes Lesen und was daraus wurde
+
+Derselbe Leser; gelesen: der ganze Unterschied, Einleitung, 5, 6.4 bis 6.5.3, die betroffenen Teile von 6.1, 7, 8 und 9, Table 1, S1, S2, S4, S5 und S10, `qwen4_denken.py`, der letzte Abschnitt des README, Nachtrag 4. Nicht gelesen: die Rohantworten, die Anhänge (nur nach Wörtern durchsucht), der Rest von 6.1 bis 6.3 und des Zusatzes, das PDF. Alle nachgerechneten Zahlen gleich.
+
+1. Überschuss von Qwen4 mit Denken: Der größte Teil des Unterschieds kommt aus einem der drei Läufe ohne Denken (94.71, 98.10 und 83.68 %). Steht jetzt in 6.4, S2 und A119 und wird nicht als Wirkung des Denkens gelesen; `qwen4_denken.py` druckt die Werte je Lauf.
+2. haiku: Unter pay-as-bid weicht es ab; 6.5.1 und 6.5.2 sprechen jetzt von der skalierten Pivot-Zahlung.
+3. 7, „Check the agent first“: „states the truth under the rule“ statt „follows the rule“.
+4. S2: Vorhersagen vor der Probe und für Denken ohne diese Grenze geschrieben.
+5. 6.4: Median unter doppelter Zahlung ergänzt; Differenz mit ihrer Grundlage.
+6. Schluss: ein Satz zur falsch beschriebenen Zahlung.
+7. „return“ und „keep“ nach der Festlegung in Abschnitt 5 angeglichen (6.5.1, 8, S8, S10).
+8. Punkte 8 bis 16 (letzter Absatz von 6.4, S10, Übergang in 6.4, sonnet in 7, Zahl der Runden in der Einleitung): nach Vorschlag geändert.
+
+Die danach geänderten Sätze sind nicht noch einmal gelesen.
