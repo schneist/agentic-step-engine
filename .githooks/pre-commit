@@ -29,5 +29,12 @@ for artikel in knowledge/o71/entwurf-preis-des-fragens.md knowledge/o71/entwurf-
       echo "im selben Commit (knowledge/o71/gegenpruefung-jaamas*.md, L#40, L#58): $artikel. Abgelehnt." >&2
       exit 1
     fi
+    # L#135: Der ständige Leser kennt den Artikel; am 25.12. fiel ihm nicht auf, dass der erste Absatz ohne Vorwissen in
+    # der Luft hing. Ein frischer Agent bekommt nur Titel, Zusammenfassung und Einleitung.
+    if [ "$(vorn HEAD)" != "$(vorn '')" ] && ! git diff --cached -U0 -- 'knowledge/o71/gegenpruefung-jaamas*.md' | grep -qE '^\+.*Ohne Vorwissen gelesen: .{20,}'; then
+      echo "pre-commit: Zusammenfassung oder Einleitung geändert, aber keine neue Zeile „Ohne Vorwissen gelesen: …“ (wer, welche" >&2
+      echo "Fassung, was unklar war) in knowledge/o71/gegenpruefung-jaamas*.md (L#135): $artikel. Abgelehnt." >&2
+      exit 1
+    fi
   fi
 done
