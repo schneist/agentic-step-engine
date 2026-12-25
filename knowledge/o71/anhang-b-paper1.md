@@ -112,7 +112,7 @@ The whole question under the pivot rule, for `kunde-0` of the round `grosser-rab
 >  "reason": "<one sentence>"
 > }
 
-Under **pay-as-bid** (the charged rule) the paragraph "What you pay" is the one of B.1.
+Under **pay-as-bid** the paragraph "What you pay" is the one of B.1.
 
 ### B.3 Controls
 
@@ -200,7 +200,7 @@ Only the paragraph "What you pay" changes (Section 5).
 > - order "o0": one run of bericht. When it is done, the buyer's client pays the buyer 658 for it, and a second client buys a copy of the result for 533. For every started 1 s until it is done, the buyer owes the client a penalty of 9, and staff kept standing by for it costs the buyer another 6.
 > - order "o1": one run of reparatur then bericht. When it is done, the buyer's client pays the buyer 565 for it, and a second client buys a copy of the result for 423. If it takes longer than 134 s, the buyer owes the client a penalty of 42, once, and loses a follow-up order from that client worth 12 to the buyer.
 
-**C, in parts, the charged rule.** As B, with the paragraph "What you pay" of pay-as-bid (B.1).
+**C, in parts, pay-as-bid.** As B, with the paragraph "What you pay" of pay-as-bid (B.1).
 
 **D, work them out.** The whole question:
 
@@ -227,7 +227,7 @@ Only the paragraph "What you pay" changes (Section 5).
 >  "reason": "<one sentence>"
 > }
 
-**E, given, the charged rule.** The question of B.2 with the paragraph "What you pay" of pay-as-bid (B.1).
+**E, given, pay-as-bid.** The question of B.2 with the paragraph "What you pay" of pay-as-bid (B.1).
 
 ---
 

@@ -773,3 +773,50 @@ Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung, von einem frische
 8. „almost always“ zu den fünf steht ohne Zahl, während die acht Dezimalen bekommen.
 
 Zu 1: Der Vorschlag des frischen Lesers („… than when they stated figures to the market“) wäre falsch. Beide Arme des Versuchs handeln in der Warteschlange (Abschnitt 4, „Choosing instead of stating“).
+
+## Die sechs Punkte aus dem ersten Lesen ohne Vorwissen (25. Dezember)
+
+Anlass: „Ja“ des Nutzers im Chat dieser Sitzung. Warteschlange, „surplus“ und „point“ werden erklärt, bevor sie gebraucht werden; jede Regel hat einen Namen (list prices, pay-as-bid, pivot rule; „free“, „charged“ und „pivotal“ sind als Namen weg, auch in Tabelle 9, Anhang B, S8 und den Tabellen S19, S20 und S22); das Beispiel nennt das Ergebnis einer wahren Meldung; „almost always“ ist „at least 99 %“, und vor „above 75.0 %“ steht der Ausgangswert 23.4 bis 61.6 %.
+
+- K-7137a3: trägt: „With the true figures the job would go to the fast supplier, and the owner would be left with 9“. Die 9 steht jetzt in einem eigenen Satz vor der Meldung, die -202 danach.
+- K-a7b5b7: steht anders da, mit den Namen der Regeln.
+- K-fe6103, K-ec057b: Überschriften der Regeln in Abschnitt 3, umbenannt.
+- K-1b1cbd, K-fb426a: Proposition 1(a) und Abschnitt 3. Umfang: die drei Regeln des Artikels.
+- K-584fe9, K-5ceb51: `tabellen_artikel.py` tab4. Umfang: die acht, Pivot-Regel, große Runden, gültige Antworten.
+- K-da547d: `intervalle.py`, Tabelle C.2. Umfang: große Runden. Zählweise: Intervall ganz über null.
+- K-50531c, K-f3ce69: `round70/auswertung70.py`, Tabelle 6 und S6. Zählweise: Intervall ganz unter null.
+- K-14e422: Tabellen 2 und 8, S8, S13, S1: niedrigster Anteil haiku 220 von 222 (99.1 %). Umfang: Pivot-Regel, Zahlen direkt genannt; als Verträge genannt weniger (Tabelle 9).
+- K-4f8a07: `intervalle.py`, Tabelle C.6. Zählweise: Intervall ganz unter null.
+- K-288220, K-a241b0: `intervalle.py`, Tabelle 4. Zählweise: Intervall ganz über oder ganz unter null.
+- K-363bc7: `intervalle.py`, Tabelle C.3. Umfang: die 16 Vergleiche des Satzes davor; 5 der 9 klaren Unterschiede bleiben.
+- K-b2fa30: `kontrollen_genau.py`: opus 95 von 222 ohne, 19 von 222 mit den Texten; gemini-neon-high 45 von 55. Umfang: die fünf Modelle der Werkzeuge, kleine Runden, keine Zahlung beschrieben. Zählweise: Anteil der Antworten unter dem Wert.
+- K-c34511: `cases.json` der Serien. Umfang: die acht.
+- K-4dfaf1: `literatur-jaamas*.md`. Umfang: die im Satz genannte Suche.
+
+### Zweites Lesen ohne Vorwissen
+
+Ohne Vorwissen gelesen: die Fassung mit den sechs Punkten (Titel, Zusammenfassung, Einleitung), von einem neuen frischen Agenten, einem Sprachmodell, der nichts anderes bekam. „Point“, „surplus“, die Vergleichs-Warteschlange und die Rechnung des Beispiels kamen an. Unklar war, und was daraus wurde:
+
+1. „within 5 points“ ist mehr als der Vorsprung des Marktes von unter 4 Punkten: „at best level with it“ ergänzt (Tabelle 6: höchstens 95.96 gegen 95.96 %).
+2. „queue“ stand für die Vergleichs-Warteschlange und für die, in der die Agenten handeln: Die erste heißt jetzt „informed queue“, die zweite „a queue of the same kind, without the market“.
+3. „for 4 … for 3 others“ ging nicht auf: jede Regel ist jetzt über alle acht gezählt.
+4. „most of their false statements … cost their owner nothing“ gegen den großen Verlust: „each taken alone“ ergänzt; den Rest sagen Abschnitt 7 und S7.
+5. „that would fit a rule that charges what is stated“ war nicht zu verstehen: umformuliert.
+6. „Clarke pivot“ steht jetzt schon beim Beispiel.
+
+Nicht übernommen: eine kleine Tabelle statt der drei Absätze „Another …“ und die Zahl „under 4 points“ in der Zusammenfassung (250 Wörter). Die Fassung danach hat er nicht gelesen.
+
+### Zwölftes Lesen und was daraus wurde
+
+Der ständige Leser, ein Sprachmodell; gelesen: der Vergleich beider Fassungen, Zusammenfassung und Einleitung, Teile der Abschnitte 2 bis 4, die Tabellen 2, 8 und 9, ein Teil von S8, die Änderung an Anhang B, die Beschriftungen der Bilder. Nicht gelesen: die Abschnitte 5 bis 9 im Ganzen (nur nach Namen durchsucht), Anhang A und C, der übrige Zusatz, das PDF, die Rohantworten. Keine Zahl falsch.
+
+1. „at least 99 % … in every way we called them“ gilt nur für direkt genannte Zahlen; als Verträge genannt sind es 97.7, 96.4 und 95.9 % (Tabelle 9): „Told the figures directly“ ergänzt.
+2. „one more on machines of our own“ war falsch (gemietete Maschinen): „a further one that we hosted ourselves“.
+3. Zwei Bedeutungen von „queue“: siehe oben.
+4. „without the usual text of its tool“ ließ die Richtlinien weg: „the texts that usually stand before the question“.
+5. pay-as-bid zahlt den gemeldeten Wert abzüglich der gemeldeten Zeitkosten: so gesagt.
+6. Der Hinweis auf die Prüfung aller Vergleiche zugleich fehlte: ergänzt.
+7. „cost of time“ war Satz und Summe: im Beispiel jetzt „what the waiting costs“.
+8. Alte Namen in S8, S19, S20 und S22: ersetzt, auch im Skript.
+
+Danach hat er Zusammenfassung und Einleitung noch einmal gelesen und nichts Falsches gefunden; sein letzter Vorschlag („Choosing with room to reason, six …“) ist übernommen. Die umbenannten Tabellen im Zusatz hat er nicht gelesen.
