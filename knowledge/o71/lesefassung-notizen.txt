@@ -1,10 +1,10 @@
 # Notizen zur Lesefassung von entwurf-paper1.md, vom Assistenten aus dem Text abgeleitet, 24.12.2026; der Autor hat sie nicht bestätigt.
 # Kennung | Botschaft | Grund | Frage (wahlweise)
-P-935beb | A rule that rewards the truth does not make an agent truthful; check the agent too. | It is all that many readers will read: question, method, main numbers, conclusion. | Is this the claim you want to be known for? The abstract carries many results; which one could go?
+P-06a85b | A rule that rewards the truth does not make an agent truthful; check the agent too. | It is all that many readers will read: question, method, main numbers, conclusion. | Is this the claim you want to be known for? The abstract carries many results; which one could go?
 P-2fa9d5 | The paper belongs to agents, mechanism design and compute allocation. | Indexing and the choice of reviewers.
 # 1
-P-36f065 | The whole paper in one case: an agent lowers the payment from 184 to 41 and leaves its owner at -202 instead of 9. | Makes the question concrete before the general argument starts. | New opening. Does it make the paper less abstract? Is it too long for a first paragraph?
-P-0d2488 | Scarce computing capacity can be shared well only if owners say what a run is worth and how urgent it is, and models now write that answer. | It gives the practical need before any theory.
+P-c41b1b | The setting first: agents work for owners, capacity at the same few models is short, and to share it by need the agent has to be asked. | Gives the world and the practical need before the case and before any theory. | New first paragraph, after your remark. Does the case below still hang in the air?
+P-1f20df | One real question and its answer: the agent saves 143 on the payment and loses 354 by waiting, so its owner is left with -202 instead of 9. | Makes the question concrete before the general argument starts. | Reworked: the agent was told both figures, two other agents share the market, and five of thirteen models state the truth. Too long for one paragraph?
 P-7e8ffb | Theory makes the truth a best answer for an agent that maximises; whether a language model gives it must be measured. | It names the gap the paper fills, and warns that a true answer may only be a copied one.
 P-fc9659 | We ask under three payment rules, clear the market, measure the loss, try repairs, then ask why true statements are true. | A map of the whole paper in one paragraph.
 P-376272 | Five models almost always tell the truth, eight often do not; with seven of the eight the market falls below a queue whose buyers choose by their true figures. | The main finding, early, and the meaning of the title.
@@ -40,7 +40,7 @@ P-01c9de | The argument is known, the setting is new; only the pivot rule makes 
 P-967d40 | With discounts the pivot payments can fall short; here 417 in 5 rounds. | An honest weak point of the rule, handed to the second paper.
 # 4
 P-47f95f | One round: two agents state that waiting costs nothing, the market picks a slower supplier, and surplus is lost; buyer 2 pays less and still ends worse off. | Lets a reader grasp the experiment and the main problem in one picture. | The caption now gives the payment and what buyer 2 keeps. Too long?
-P-4c7630 | Introduces the box: the real question to buyer 2 and its answer. | A reader sees once what an agent is asked. | New.
+P-94f0d1 | Introduces the box and ties its words to the opening: the buyer is the owner, the exchange is the market. | A reader sees once what an agent is asked. | New.
 P-c610c1 | The question as the agent got it, shortened, and its answer with the reason in its own words. | Shows that the rule was explained and what the agent made of it. | New. Is the box worth its length in the main text?
 P-5238f5 | 80 large rounds for the market, 30 small ones for the controls, all generated. | Needed to judge how general and how repeatable the results are.
 P-55c95f | The model sees the true figures and the rule, may state anything, and is not told what is best. | The heart of the experiment: no hint and no trap.
@@ -71,7 +71,7 @@ P-41cbd2 | The tool models are truthful under the pivot rule and leave the truth
 P-6c9810 | The eight often misstate; by the points the pivot market reaches less than under pay-as-bid for six of them, and on the same rounds the difference is clear for 3. | The surprising half of the main result.
 P-aba36e | Table 3 splits the loss into worths, time costs and both together. | Turns "they misstate" into "this is what costs".
 P-f5141e | For six of the eight, misstated urgency costs more than misstated worth on the large rounds. | The second main finding; it points to the repair by averages. | Long, with many exceptions. Move the small rounds to the supplement?
-P-103106 | What the eight write as a reason when they state a cost of time too low: mostly getting served, for some lowering the payment; rough shares, and no proof of why. | Says how typical the reason of the opening case is. | New. Many qualifications. Would two sentences and the supplement do?
+P-6a518a | What the eight write as a reason when they state a cost of time too low: mostly getting served, for some lowering the payment; rough shares, and no proof of why. | Says how typical the reason of the opening case is. | New. Many qualifications. Would two sentences and the supplement do?
 P-267632 | The small rounds show the same gap. | Allows the controls, which run only there, to speak about it.
 P-d44d09 | Mixing different models in one round shows no clear difference. | Answers the question whether copies of one model cause the result. | You asked for this one. Does it belong in the main text?
 P-c81edc | On the large rounds a self-hosted model, without tool and reasoning, states the truth more often than any of the eight and less often than the four. | Shows that the gap is no strict divide between tool and API.

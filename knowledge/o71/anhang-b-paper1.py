@@ -131,7 +131,7 @@ def main(argv):
              "with one order that waits at a cost and one with a deadline. The texts of B.3 to B.6 are those of the same buyer:", "", quote(base), ""]
     d = changed(base, q("v67", "fragen/alt-pay-as-bid", SMALL, "pay-as-bid"))
     assert len(d) == 1 and d[0].startswith("What you pay: ")
-    body += ["Under **pay-as-bid** (the charged rule) the paragraph \"What you pay\" is the one of B.1.", ""]
+    body += ["Under **pay-as-bid** the paragraph \"What you pay\" is the one of B.1.", ""]
     assert d[0] == changed(big, q("v42", "v42/fragen", LARGE, "pay-as-bid"))[0]
     body += ["### B.3 Controls", "", "Only the paragraph \"What you pay\" changes (Section 5).", ""]
     names = dict(zip(CONTROLS, ("Scaled, twice the payment", "Scaled, half the payment", "Shifted, 100 more", "Shifted, 100 less",
@@ -172,9 +172,9 @@ def main(argv):
     body += ["### B.6 Figures from contracts (Section 6.5.3)", "", "**A, as contracts.** The goal, the heading of the orders and their lines change:", "",
              paragraphs(da[:2]), "", fields(da[2:]), "",
              "**B, in parts.** As A, with these lines of the orders:", "", fields(db), "",
-             "**C, in parts, the charged rule.** As B, with the paragraph \"What you pay\" of pay-as-bid (B.1).", "",
+             "**C, in parts, pay-as-bid.** As B, with the paragraph \"What you pay\" of pay-as-bid (B.1).", "",
              "**D, work them out.** The whole question:", "", quote(q("v67", "fragen/rechnen", SMALL, "pivot")), "",
-             "**E, given, the charged rule.** The question of B.2 with the paragraph \"What you pay\" of pay-as-bid (B.1).", ""]
+             "**E, given, pay-as-bid.** The question of B.2 with the paragraph \"What you pay\" of pay-as-bid (B.1).", ""]
     Path(argv[1]).write_text("## Appendix B: the wording of the questions\n\n" + "\n".join(body), newline="\n")
     print(f"{total} questions compared, 0 differ; system text {words} words")
     return 0
