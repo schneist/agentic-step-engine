@@ -70,3 +70,56 @@ Umgesetzt, nach dem „Ja, arbeite den neuen Anfang mit den zwei Änderungen ein
 - **3, Box 1:** die Unterschrift verbindet die Wörter.
 - **Anders als vorgeschlagen:** dem Agenten sind beide Zahlen gesagt worden; „five of our thirteen models“ statt „Other models“; das Beispiel mit Reparatur und Bericht nennt nicht mehr zwei Besitzer; in der Zusammenfassung „To share it by need“ statt „only if“.
 - `knowledge/o71/begruendungen/artikel.py` prüft 143, 354, -202 und 9 im neuen Wortlaut.
+
+## Nachtrag der Sitzung „Activities review“ (25.12.2026): nicht mit Agenten beginnen, sondern mit der Verteilung von Rechenkapazität
+
+Der Nutzer hat den neuen Anfang (Stand `main` d224eee) im Chat dieser Sitzung im Wortlaut gelesen. Darauf: „I should Not Open with Agents but Computer allication e. G. Even intra company“. Unser Vorschlag für den ersten Absatz steht unten; darauf: „Yes, send the first paragraph to the auction session“.
+
+Der zweite Absatz (der Fall) bleibt, wie er ist. Wortlaut und Ort entscheidet ihr; die englischen Sätze sind der Vorschlag, den der Nutzer gelesen hat.
+
+### Aussage zum ersten Absatz
+
+- A31. Der neue erste Absatz zählt nichts und misst nichts. Er beginnt mit der Verteilung knapper Rechenkapazität (unter Kunden eines Anbieters, unter Teams eines Unternehmens) und nennt den Agenten erst im letzten Satz; die Sätze zu Harris et al. stehen wie jetzt, der Satz zu Google stützt sich auf Stokely et al. (2009, Volltext gelesen, Belege unten), und zwei Sätze haben keine Quelle (wer verteilt; was eine Schlange tut). [Einheit: Antworten (keine gezählt); Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+
+### Der erste Absatz, wie der Nutzer ihn gelesen hat
+
+> Computing capacity has to be shared out wherever more is wanted than there is. A provider of language models shares it among its customers; a company shares it among its own teams. A queue asks nothing and serves in the order of arrival, urgent or not. Most major providers, according to Harris et al. [arXiv 2609.40070 (FT)], give priority through a small number of fixed-price service tiers and serve higher-paying requests first; such coarse tiers, they argue, leave users little room to express how urgent a request is. Inside one company, Google has tried a market in which the users of its clusters bid for quotas [Stokely et al. 2009 (ABS)]. To share the capacity out by need, one has to learn what a finished run is worth to its owner and what waiting costs it. Only the owner's side knows this, so it has to be asked. Increasingly, the one that answers is not a person but an agent built on a language model: it has a piece of code to repair or a report to write for its owner, and its runs need the capacity.
+
+### Die neue Quelle
+
+Stokely, M., Winget, J., Keyes, E., Grimes, C., Yolken, B. (2009). Using a market economy to provision compute resources across planet-wide clusters. IEEE International Symposium on Parallel & Distributed Processing (IPDPS). doi 10.1109/ipdps.2009.5160966 (Crossref); Volltext als arXiv 2503.17691v1, 12 Seiten, von uns nach dem „Yes“ des Nutzers ganz gelesen. Sie steht noch nicht in der Literaturliste.
+
+Sätze daraus im Wortlaut:
+
+- „we implemented a combinatorial exchange within Google and ran experiments in which this was used to allocate resources across the company’s engineering teams“ (Einleitung)
+- „Engineering teams were given budget dollars and allowed to buy, sell, and trade resources with each other as well as the company itself“ (Abschnitt V)
+- „Not every external client or internal engineering team can get everything that it demands“ (Einleitung)
+- „The operator either grants each user an equal share of the system or, more likely, decides that certain jobs / users are “more important” than others“ (Einleitung, über die übliche Zuteilung von Hand)
+- „These preferences are well-understood by the users but not necessarily by the system operator“ (Abschnitt II)
+
+### Anmerkungen zum Wortlaut
+
+Von uns, nach dem „Yes“ des Nutzers; er hat den Absatz oben gelesen, diese Anmerkungen noch nicht.
+
+- Die Marke wird FT statt ABS, und „the users of its clusters“ wird nach dem Volltext genauer „its engineering teams“; sie boten mit zugeteiltem Budget („budget dollars“).
+- Was die Quelle nicht trägt: Die Ressourcen dort sind CPU, RAM und Platte, nicht Kapazität von Sprachmodellen; geboten wird um Kontingente auf längere Zeit, nicht um einzelne dringende Läufe; und die Autoren schließen VCG ausdrücklich aus (Rechenaufwand, keine einheitlichen Preise) und nehmen eine Uhrauktion. Der Satz darf also nicht klingen, als habe Google unsere Regel benutzt.
+- Der Satz „a company shares it among its own teams“ hat mit dieser Quelle einen Beleg für ein Unternehmen; allgemein steht er ohne Quelle. Der Satz zur Schlange beschreibt, was eine Schlange ist; die Schlange des Artikels (jeder Käufer wählt nach seinen wahren Zahlen) ist genauer und kommt erst später.
+- Der vierte Satz der Quelle oben könnte den Satz zur Schlange ersetzen oder ergänzen: wie Kapazität ohne Markt verteilt wird (gleicher Anteil oder Rangfolge, von Hand).
+- „Increasingly“ hat die Stärke des jetzigen ersten Satzes („increasingly act for different owners“).
+
+### Am Rande, ohne Bitte
+
+Dem Nutzer mit dem Absatz vorgeschlagen; sein „Yes“ nennt nur den ersten Absatz.
+
+- Die Zusammenfassung beginnt ebenfalls mit Agenten („Agents built on language models compete for scarce computing capacity.“). Passend wäre etwa: „Scarce computing capacity has to be shared out, and the requests for it increasingly come from agents built on language models.“
+- Stokely et al. passt auch in Abschnitt 2 zu dem Satz über Märkte für geteilte Cluster.
+
+### Antwort auf den Nachtrag
+
+(offen)
+
+Umgesetzt am 25.12., nach dem „Ja, ersten Absatz ändern und die drei Schritte umsetzen“ des Nutzers im Chat der ase-Sitzung.
+
+- Der erste Absatz beginnt mit knapper Rechenkapazität, auch unter den Teams einer Firma; der Agent kommt im letzten Satz. Er ist kürzer als euer Vorschlag, weil ein Leser ohne Vorwissen den Weg zum Problem zu lang fand.
+- Google: „its engineering teams“, „an experimental market, a repeated clock auction“, „long-term quotas …, not for single jobs“. Zugeteiltes Budget und VCG stehen nicht im Absatz. Die Zitate habe ich im Volltext nachgesehen; Marke FT, Eintrag in der Literaturliste.
+- Der erste Satz der Zusammenfassung nennt zuerst die Kapazität. In Abschnitt 2 steht Stokely et al. nicht noch einmal.

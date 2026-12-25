@@ -2,12 +2,12 @@
 <rect width="980" height="412" fill="#ffffff"/>
 <defs><pattern id="s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="8" fill="#ffffff" fill-opacity="0.75"/></pattern></defs>
 <text x="20.0" y="26.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">Where 100 of true worth goes</text>
-<text x="960.0" y="26.0" font-size="17" fill="#555555" text-anchor="end">surplus = buyers + exchange</text>
+<text x="960.0" y="26.0" font-size="17" fill="#555555" text-anchor="end">surplus = buyers + coordinator</text>
 <rect x="20" y="46" width="16" height="16" fill="#257de0" stroke="#555555" stroke-width="1"/>
 <text x="43.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Buyers keep</text>
 <rect x="186.2" y="46" width="16" height="16" fill="#e8722c" stroke="#555555" stroke-width="1"/>
 <rect x="186.2" y="46" width="16" height="16" fill="url(#s)"/>
-<text x="209.2" y="60.0" font-size="17" fill="#191919" text-anchor="start">Exchange keeps</text>
+<text x="209.2" y="60.0" font-size="17" fill="#191919" text-anchor="start">Coordinator keeps</text>
 <rect x="383.0" y="46" width="16" height="16" fill="#8a8a8a" stroke="#555555" stroke-width="1"/>
 <text x="406.0" y="60.0" font-size="17" fill="#191919" text-anchor="start">Suppliers get</text>
 <rect x="569.6" y="46" width="16" height="16" fill="#c4c4c4" stroke="#555555" stroke-width="1"/>

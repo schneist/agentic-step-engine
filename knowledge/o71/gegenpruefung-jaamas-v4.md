@@ -820,3 +820,65 @@ Der ständige Leser, ein Sprachmodell; gelesen: der Vergleich beider Fassungen, 
 8. Alte Namen in S8, S19, S20 und S22: ersetzt, auch im Skript.
 
 Danach hat er Zusammenfassung und Einleitung noch einmal gelesen und nichts Falsches gefunden; sein letzter Vorschlag („Choosing with room to reason, six …“) ist übernommen. Die umbenannten Tabellen im Zusatz hat er nicht gelesen.
+
+## Der neue Anfang mit knapper Kapazität, feste Namen, Einstiege und Übersichten (25. Dezember)
+
+Anlass: „Ja, ersten Absatz ändern und die drei Schritte umsetzen“ des Nutzers im Chat dieser Sitzung; Vorlagen `knowledge/o71/ANFRAGE_ANFANG.md` (Nachtrag) und `knowledge/o71/ANFRAGE_ABSCHNITTE_OHNE_VORWISSEN.md`. Der Artikel beginnt mit knapper Rechenkapazität, auch in der Firma (Stokely u. a. 2009, von dieser Sitzung im Volltext nachgesehen); ein Name je Sache (Kasten 2); jeder Abschnitt sagt zuerst seine Frage; Kasten 3 (Versuche) und Kasten 4 (Erklärungen) ersetzen Fließtext; Abschnitt 6.4 ist geteilt, Abschnitt 7 beginnt mit dem, was der Koordinator in der Hand hat, Abschnitt 8 ist in drei Gruppen geordnet.
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung von zwei neuen Lesern nacheinander, je einmal. Unklar waren der Weg zum Problem im ersten Absatz, „price of asking“, der Widerspruch zwischen „cost their owner nothing“ und dem Verlust des Markts, wer bei pay-as-bid mehr behält, und dass die Einleitung zu „what a true statement rests on“ kein Ergebnis nannte. Daraus wurden der kürzere erste Absatz, „what is lost when they do not is the price of asking“, „The market loses all the same“, „went to the coordinator, not to the buyers“ und ein Satz zu den Kontrollen. Nicht übernommen: drei verschiedene „six“ auseinanderziehen (bräuchte Namen in der Zusammenfassung) und „the agent is not told“ in der Zusammenfassung (250 Wörter). Die Fassung danach haben sie nicht gelesen.
+
+### Was gestrichen ist und wo es noch steht
+
+Einschränkungen:
+
+- K-4d99e5, K-89c3be: entbehrlich: Der neue erste Absatz sagt es mit Harris u. a.; „scheduled as if it could wait“ steht in 3 und 6.1.
+- K-b2fa30, K-2aec20, K-d67db9: trägt: 6.5.2 mit den Zahlen je Modell; Abschnitt 5: „the round is settled as under the pivot rule“.
+- K-c34511, K-8292a4, K-f2c9c8: trägt: Kasten 3 und der Absatz darunter.
+- K-cce9d6: trägt: 6.3, „with the true worths, average amounts reach 96.81 %“, und die Beschriftung von Tabelle 5 (16 und 200).
+- K-e6b5c3: trägt: 4, „moves no share or value of the eight … by more than 2.40 points“; die Zahl der Antworten steht in S4.
+- K-602259, K-2e4505, K-6f69af, K-150faa: trägt: Kasten 4 und die Absätze davor.
+- K-fdbae7: trägt: 6.1, „We start with the large rounds, where orders wait for each other“.
+- K-700d28: trägt: Tabelle 2 (574 von 1784) und 6.1 für die 27.9 Punkte.
+- K-d7e324, K-101542: trägt: 6.1, „An agent is not told who answers for the others“ und „Under none of the three rules is a difference shown“; die Intervalle stehen in S7.
+- K-5970ca, K-47991e: trägt: 6.1 zu Qwen4 und die Beschriftung von Tabelle 4 („none of their differences can be above zero“).
+- K-574c62: trägt: 6.2, „Table C.4 compares the two simpler rules with each other“.
+- K-074299, K-f9c751: trägt: der Anfang von 6.3.
+- K-87907e: trägt: 6.3, „With room to reason it holds for few of them“, und Tabelle 6.
+- K-bbc5ca: trägt: 6.3, „the two are not separated“.
+- K-f34050: trägt: 6.4.1, „For none of the eight is this shown (Table S2)“.
+- K-7c52a3: entbehrlich: Tabelle 7 zeigt es; für welche das Intervall null ausschließt, sagt der Anfang von 6.4.1.
+- K-864861: trägt: Überschrift und erster Absatz von 6.4.2.
+- K-d78d1f, K-9e38c0: trägt: 6.4.2, „115 of its 222“ und „101 of 595“ (60 von 123 und 41 von 472, zusammen gezählt), „more often on 16 of these“; Runden, Tag, Fassung und Ort stehen in S13.
+- K-b37e72: trägt: 6.4.2, „one of the three runs without it makes most of the difference“.
+- K-784919: trägt: 6.4.2, „We had predicted that, if these two parts carry the gap …“.
+- K-d7a169: trägt: der Anfang von 6.5 als drei Fragen.
+- K-b65aad: trägt: 6.5.1, „Without it haiku still stays and opus still follows“.
+- K-18ce5b, K-8a96cd: trägt: 6.5.1, „the draws do not cover such a case“, und 7, „We do not call this a finished test“.
+- K-bbe47b: trägt: 6.3, „choosing with room is the highest for the 6 models“, und Tabelle 6; entbehrlich in 7.
+- K-568d79: trägt: 6.4.2, „222 of 222 answers each on the small rounds and in 595 of 595 each on the large ones“.
+- K-fdce26, K-5e79eb: trägt: 8, „How much it would change if the same question were asked again …“.
+- K-35bc6a, K-1586d2: entbehrlich: Der Absatz „Stating outside the market“ (gemeldet für die Warteschlange gegen gemeldet für den Markt) steht in S6; er vergleicht Ungleiches und trägt keine Aussage des Artikels.
+- K-35fc96: trägt: 8, „averages that come from our generator“, und 6.3, „Proposition 1 does not cover this market“.
+
+Ohne Einschränkung, umbenannt oder in einen Kasten, eine Tabelle oder einen anderen Abschnitt gegangen: K-dfce6c, K-88fa7b, K-7152fe, K-a098a2, K-9fd190, K-322441, K-d89499, K-523bcf, K-43380a, K-1822db, K-584b5e, K-c4983e, K-2d4f4d, K-4e47bb, K-108b4f, K-cc7fa9, K-1865de, K-d99b90, K-db3518, K-7bbd1a, K-175ca4, K-1586d2, K-956995, K-220bee, K-75ee78, K-70c39f, K-dd01f7, K-bbdcea, K-e58f43, K-6ef020, K-af1d97, K-c4be05, K-bbc2eb, K-a39a08, K-32085e, K-8b633f, K-d2d3c0, K-ae82db, K-c40b5f, K-a9d4fa, K-792810, K-7f5cb8, K-b9d89c, K-ba8e19, K-dd5e9d, K-5ac171, K-d6ffcb, K-3cc385, K-ce78e1, K-d6c0cf.
+
+
+### Dreizehntes Lesen, drei Leser ohne Vorwissen und was daraus wurde
+
+Der ständige Leser (ein Sprachmodell) hat den Vergleich beider Fassungen, die Abschnitte 1 bis 5, 6.4.2 bis 6.5.2 und 7 ganz, S1 bis S3, S7, S8, S10, C.5, C.6, C.10 und C.11 in Teilen, das Versuchsprotokoll zu 61, 62 und 65 und Stellen aus Stokely u. a. gelesen. Nicht gelesen: Anhang B, die neu gezeichneten Bilder, das PDF, die Rohantworten; Intervalle hat er nicht nachgerechnet. Keine Zahl falsch. Zwei neue Leser lasen die Abschnitte 3 bis 6.2 und 6.3 bis 9.
+
+Berichtigt, weil es falsch oder zu stark war:
+
+1. Abschnitt 7 riet, nach weniger zu fragen. Lässt man die Zeitkosten in der Frage weg, melden vier der acht den Wert seltener wahr (Tabelle S2). Jetzt: die Frage behalten und statt der gemeldeten Zeitkosten Mittelwerte einsetzen, nicht null.
+2. „recognises the rule“ sagt ohne beschriebene Regel nichts vorher; die Vorhersagen für haiku, sonnet und opus waren nur zum Teil vorher geschrieben: Kasten 4 und der Absatz davor.
+3. Für die meisten Käufer bleiben die wahren Zahlen auch unter den veränderten Zahlungen eine beste Meldung: steht jetzt vor Kasten 4.
+4. Die 54.41 % von gpt-oss-120b und die Abstände 40.01 bis 82.71 gelten für die Runden mit lesbaren Antworten in beiden Armen, nicht für Tabelle 6: gesagt.
+5. „the gap does not rest on these two parts“: „as we added them“ ergänzt; von den zwei Vorhersagen in 6.4.2 traf ein Teil zu.
+6. 6.5.2: Der Vergleich mit und ohne beschriebene Zahlung nennt die Wiederholung im gekreuzten Versuch (deepseek-v3.2 wechselt die Seite; `round68/serie-a0.json.gz`, nachgezählt). „mostly state costs of time as 0“ ist gestrichen.
+7. Mit Platz zum Rechnen gewinnt nur kimi-k2.5 in beiden Versuchen; weniger wahre Meldungen und doch weniger Verlust bei zwei Modellen: neu im Text.
+8. „point“ hat zwei Bedeutungen: Kasten 2; „by the points“ heißt „by the estimates“.
+9. Die drei Modelle, die den früheren schwächeren ähneln, sind genannt (kimi-k2.5, glm-5, mistral-large-3; Tabelle C.5).
+
+Nicht übernommen: „Decided after the results“ als Tabelle, „Compared with earlier work“ nach Abschnitt 2 (es vergleicht Ergebnisse), die Spalte „sum of the parts“ (sie zeigt die Probe). Die Stellen nach dem zweiten Blick des ständigen Lesers hat er nicht gelesen.
+
+Länge: gezählt mit einem Skript am Ende des Umbaus, siehe die Antwort in `ANFRAGE_ABSCHNITTE_OHNE_VORWISSEN.md`.
