@@ -287,9 +287,11 @@ Section 6.3 where agents choose in a queue, the steps differ.
 > Your only goal: the buyer ends with as much as possible, that is the true worth of its orders that are done, minus what waiting truly costs it, minus what it pays.
 >
 > The buyer's orders, as they truly are:
+>
 > - order "o0": one run of bericht. Done, it is worth 475 to the buyer. Waiting costs the buyer 6 for every started 1 s until the order is done.
 >
 > The offers of the suppliers, known to everybody:
+>
 > - supplier "gross": […] bericht: 184 a run, takes 47 s, at most 12 runs […]
 > - supplier "klein": […] bericht: 41 a run, takes 106 s, at most 12 runs
 >
