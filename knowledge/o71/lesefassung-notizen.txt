@@ -1,5 +1,8 @@
+# Notizen zur Lesefassung von entwurf-paper1.md, vom Assistenten aus dem Text abgeleitet, 24.12.2026; der Autor hat sie nicht bestätigt.
+# Kennung | Botschaft | Grund | Frage (wahlweise)
 P-935beb | A rule that rewards the truth does not make an agent truthful; check the agent too. | It is all that many readers will read: question, method, main numbers, conclusion. | Is this the claim you want to be known for? The abstract carries many results; which one could go?
 P-2fa9d5 | The paper belongs to agents, mechanism design and compute allocation. | Indexing and the choice of reviewers.
+# 1
 P-36f065 | The whole paper in one case: an agent lowers the payment from 184 to 41 and leaves its owner at -202 instead of 9. | Makes the question concrete before the general argument starts. | New opening. Does it make the paper less abstract? Is it too long for a first paragraph?
 P-0d2488 | Scarce computing capacity can be shared well only if owners say what a run is worth and how urgent it is, and models now write that answer. | It gives the practical need before any theory.
 P-7e8ffb | Theory makes the truth a best answer for an agent that maximises; whether a language model gives it must be measured. | It names the gap the paper fills, and warns that a true answer may only be a copied one.
@@ -12,6 +15,7 @@ P-ba7b2c | Leaving the rule out is risky, and we cannot say whether model or way
 P-ac765f | Contribution 1: a market with worth and urgency, and the measured cost of untrue statements. | Tells a reviewer what is new and where it stands.
 P-1116cb | Contribution 2: three kinds of repair, compared. | As above. | The three contributions repeat the paragraphs before them. Keep both, or shorten one?
 P-2897db | Contribution 3: controls that show what a true statement rests on. | As above.
+# 2
 P-262da2 | Others tested models in single-item auctions; we add urgency, controls and the efficiency lost. | The closest line of work; it must be clear what we add.
 P-d58c0d | Models have also been tested for truth in matching without payments. | Shows that a strategy-proof rule does not always bring more truth, as with us.
 P-50b76f | People do not always tell the truth under such rules either, even under the pivot rule. | A reviewer from economics will expect it, and it stops us from claiming too much. | It is one of the longest paragraphs here. Is every study in it needed?
@@ -21,6 +25,7 @@ P-126f02 | Markets for compute are old, but in none of these does a language mod
 P-a978be | Recent markets for inference use simulated or trained bidders, or assume truthful bids. | Shows that our question is open exactly where such markets are being built.
 P-77f0d8 | With strategic agents on both sides no mechanism has all good properties, so we fix the suppliers. | Justifies the one-sided market; leads to the second paper.
 P-cef58a | To our knowledge nobody has done this combination. | The claim of novelty, with the search it rests on.
+# 3
 P-0939fa | Suppliers post prices, durations, capacity and perhaps a discount, and are not strategic. | Defines one side of the market. | The cache remark is motive only, as you decided. Is it too long for that?
 P-f86221 | Buyers submit orders with a worth and perhaps an urgency; utility is worth less time costs less payment. | Defines the other side and the figures agents must state.
 P-cc8698 | The market picks the award with the greatest stated surplus, exactly; we judge it by the true figures. | Without an exact solver neither the theorem nor the measure would hold.
@@ -33,6 +38,7 @@ P-136977 | The three rules at a glance: same award, three bills, and only under 
 P-531295 | Under the pivot rule truth is a best answer, nobody pays more than stated, and without discounts suppliers are covered. | The formal basis for saying that a departure can never pay off.
 P-01c9de | The argument is known, the setting is new; only the pivot rule makes truth always best. | Avoids overclaiming the theorem.
 P-967d40 | With discounts the pivot payments can fall short; here 417 in 5 rounds. | An honest weak point of the rule, handed to the second paper.
+# 4
 P-47f95f | One round: two agents state that waiting costs nothing, the market picks a slower supplier, and surplus is lost; buyer 2 pays less and still ends worse off. | Lets a reader grasp the experiment and the main problem in one picture. | The caption now gives the payment and what buyer 2 keeps. Too long?
 P-4c7630 | Introduces the box: the real question to buyer 2 and its answer. | A reader sees once what an agent is asked. | New.
 P-c610c1 | The question as the agent got it, shortened, and its answer with the reason in its own words. | Shows that the rule was explained and what the agent made of it. | New. Is the box worth its length in the main text?
@@ -48,6 +54,7 @@ P-a45be2 | How the rules are compared fairly, and corrected for many tests. | Pr
 P-59bf8f | How answers are read, a flaw we found later, and that it changes little. | Openness about a decision that could have moved results.
 P-48c7b9 | The solver, the counts and the checks themselves were checked. | Trust in the numbers.
 P-c599e3 | Language models helped to make this paper; the author is responsible. | The disclosure of AI use, in the wording you approved.
+# 5
 P-22745c | A true statement can come from working out the payment or from returning the figures given; we change only the payment to tell them apart. | Explains why controls are needed at all.
 P-0a1543 | Twice or half the payment makes half or double the true figures best. | A model that follows the payment must now leave the truth.
 P-ffb9b7 | A fixed surcharge makes a shifted statement best. | Rules out mere rescaling.
@@ -55,6 +62,7 @@ P-da78d8 | A sentence that changes nothing. | Tests whether extra words alone mo
 P-eac578 | No payment is described. | Shows what a model assumes by itself.
 P-980104 | What each explanation predicts, written before the calls. | Makes the controls a test and not a story told afterwards.
 P-b18a78 | Two measures per model: truth under the pivot rule, and movement under the scaled payment. | The first serves coordinators, the second explains.
+# 6.1
 P-fdbae7 | Large rounds first, then small ones. | Guides the reader.
 P-dfcf71 | The four tool models asked on the large rounds: all true and at the optimum (the fifth was asked on small rounds only). The eight: 40.77 to 98.17 % of it under the pivot rule. | The central table of the paper.
 P-434247 | Points to Figure 3. | Leads from the tables to the picture.
@@ -67,12 +75,14 @@ P-103106 | What the eight write as a reason when they state a cost of time too l
 P-267632 | The small rounds show the same gap. | Allows the controls, which run only there, to speak about it.
 P-d44d09 | Mixing different models in one round shows no clear difference. | Answers the question whether copies of one model cause the result. | You asked for this one. Does it belong in the main text?
 P-c81edc | On the large rounds a self-hosted model, without tool and reasoning, states the truth more often than any of the eight and less often than the four. | Shows that the gap is no strict divide between tool and API.
+# 6.2
 P-7daf3e | For four of the eight a simpler rule beats the pivot rule; three remain under the strict test. | The strongest form of the main claim: the right rule can do worse.
 P-64f174 | Differences between the rules per model, on the same rounds. | Evidence for the claim above, also where nothing is shown.
 P-aeea39 | Which simpler rule is better depends on the model. | Prevents the wrong conclusion "use list prices".
 P-80d37f | The rule also decides who keeps the surplus: under pay-as-bid the surplus of mistral-large-3 rises, but its buyers lose money. | Shows that a higher surplus can hide worse off buyers. | Now led by mistral-large-3 instead of opus. Still many numbers; would fewer do?
 P-0410d8 | The picture of that split, for mistral-large-3 under all three rules. | More surplus, but the exchange takes it and the buyers pay in.
 P-519c7b | Why this is so, we did not measure; understated time costs alone do not explain it. | Blocks an explanation that readers would guess.
+# 6.3
 P-cb4ed4 | Instead of a new rule, use the agents differently: queue, averages, or own choice. | Opens the second repair and says what is calculated and what is a trial.
 P-166114 | Market against three alternatives, per model. | Evidence for the next four paragraphs.
 P-53d08d | With seven of the eight, asking is worse than a queue whose buyers know their true figures. | This is "the price of asking" in numbers.
@@ -87,6 +97,7 @@ P-c0c19b | No way is best for all eight, but each has one that comes within 5 po
 P-2e02bc | Two repairs help most models, average costs of time and choosing with room, but none helps all eight. | Answers in one place what helps when agents misstate. | New. Is this the message you want readers to keep?
 P-a73b77 | The picture of all repairs, model by model. | Replaces reading three tables side by side. | New. Is the caption too long?
 P-918e04 | Asked order by order for a queue, some do better than in the market and some worse. | Completes the comparison. | Weak on its own and the reason is open. Move to the supplement?
+# 6.4
 P-8fcf58 | The third repair is the question itself, which may also explain the gap. | Lists the arms, so the reader knows what each one tests.
 P-27f294 | By surplus, each change of the question helps some models and hurts others. | The result of the section first.
 P-2d2b51 | True statements and loss under three forms of the question. | Evidence, including that fewer true statements can go with a smaller loss.
@@ -98,6 +109,7 @@ P-c138ce | On the small rounds the same self-hosted model states the truth in mo
 P-dd6ba4 | With its built-in reasoning, cut off after 2048 tokens, the self-hosted model shows neither a change nor its absence. | Tries the open question of built-in reasoning on one model. | New. A detail with an unclear result. Supplement?
 P-5479dc | A system text and room to reason together do not close the gap. | The cleanest test of the two parts, all on one day.
 P-6757e5 | Each arm only shows that one part is not enough; we speak of a model "as called". | The honest conclusion of the section.
+# 6.5
 P-d7a169 | Now: why is a true statement true? | Opens the third contribution.
 P-9c1992 | Truth under the pivot rule beside movement under twice and half the payment. | One table that shows keepers and movers.
 P-2fd03b | When the pivot payment is scaled, haiku keeps the given figures, opus moves to the new best ones, sonnet is in between. | The key finding: equal truth, different reasons.
@@ -123,6 +135,7 @@ P-9769be | What this means for the surplus. | Keeps the link to the market.
 P-175faf | One prediction held for some models and failed for others. | Honest record of predictions. | Only one sentence; join it to a neighbour?
 P-262a02 | haiku, sonnet and opus do not just return figures: they state sums they had to work out. Tested only for sums that are fully written out. | Closes the section and marks its limit.
 P-eb965d | haiku does not just return figures and does react to pay-as-bid, yet it does not follow a scaled pivot payment. | Clears up what keeping the figures means for haiku. | New.
+# 7
 P-4e8bb1 | The guarantee speaks about the best answer, not about agents that miss it; most departures are free, together they are costly. | Turns the results into the lesson of the paper.
 P-affed9 | Advice 1: test whether the agent states the truth under the rule with known answers, and clear once to see the cost. | The main practical message.
 P-2901fe | Advice 2: choose the rule with the agents in mind, and look at who keeps the surplus, not only at how large it is. | Use of Section 6.2.
@@ -130,6 +143,7 @@ P-00ff3b | Advice 3: ask for less, or let agents choose with room to reason. | U
 P-cad03d | Advice 4: watch the time costs. | Use of Table 3; urgency is what a market is for.
 P-11d83f | Advice 5: state the rule, and state it correctly; a check under the pivot rule does not show what a wrong or missing description would do. | Use of Sections 6.5.1 and 6.5.2. | New: ties this advice to keeping and moving.
 P-791e88 | Our results fit earlier work and add urgency, cost and a comparison of rules. | Closes the circle to Section 2. | Partly repeats Section 2. Shorten?
+# 8
 P-5495b8 | We cannot separate model and way of calling. | The most serious limit, so it stands first.
 P-774132 | Room to reason was not tested in the large market. | An obvious gap a reviewer will see.
 P-44089c | "Truthful" here means passing on known figures. | Limits what the paper claims.
@@ -144,6 +158,7 @@ P-8ca30f | The rounds are generated, not taken from practice. | The limit on use
 P-0e51ee | Two of the alternatives are calculations, not trials. | Marks their weight.
 P-422116 | The trial of choosing has unequal runs and lost pairs. | Marks its weight.
 P-96a609 | The theorem is known, and the rule can run a deficit. | Repeats the limit of the theory in the place where it is looked for.
+# 9
 P-e4ad77 | The right rule is not enough: five models follow it, eight often do not. | The main claim once more, with its evidence.
 P-d5b320 | Repairs help some and cure not all; what pay-as-bid adds does not reach the buyers. | The sum of the three repairs.
 P-a446bf | Truth also depends on what the agent is told: a scaled payment moves some models, a missing one lowers two, and three still add up contracts truthfully. | The sum of Section 6.5.
