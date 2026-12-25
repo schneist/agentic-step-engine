@@ -964,6 +964,11 @@ lessons:
   - { id: "L#124", type: lesson, status: recorded, source: "findings.md#L#124", verified: 2026-12-23, title: "kuerzungsprobe.py --neu listet Zählungen über Modelle" }
   - { id: "L#125", type: lesson, status: recorded, source: "findings.md#L#125", verified: 2026-12-24, title: "Text vor der Frage: vorspann-probe.py vergleicht die Eingabe-Tokens, ohne bestandene Probe keine Serie (wieder L#82)", files: [tools/vorspann-probe.py, tools/vorspann-probe-test.sh, knowledge/o71/harrysole-ohne-texte.sh] }
   - { id: "L#126", type: lesson, status: recorded, source: "findings.md#L#126", verified: 2026-12-24, title: "archiv-suche.py nennt die durchsuchten Dateien; keine durchsucht ist Exit 2", files: [tools/archiv-suche.py, tools/probe-auction-commit.sh] }
+  - { id: "L#131", type: lesson, status: recorded, source: "findings.md#L#131", verified: 2026-12-25, title: "kuerzungsprobe.py: Umfang mit Zahl von Modellen nur, wenn der Satz sie nennt", files: [tools/kuerzungsprobe.py] }
+  - { id: "L#132", type: lesson, status: recorded, source: "findings.md#L#132", verified: 2026-12-25, title: "vorlage-probe.py: wer in jeder Gruppe den Fall haben kann", files: [tools/vorlage-probe.py] }
+  - { id: "L#133", type: lesson, status: recorded, source: "findings.md#L#133", verified: 2026-12-25, title: "Wortmuster: gefunden und übersehen je Merkmal statt gleicher Etiketten", files: [knowledge/o71/begruendungen/zaehlen.py] }
+  - { id: "L#134", type: lesson, status: recorded, source: "findings.md#L#134", verified: 2026-12-25, title: "vorlage-probe.py: verschieden viele Läufe nur mit den Zahlen je Lauf", files: [tools/vorlage-probe.py] }
+  - { id: "L#135", type: lesson, status: recorded, source: "findings.md#L#135", verified: 2026-12-25, title: "pre-commit: Einleitung und Zusammenfassung ohne Vorwissen gelesen", files: [.githooks/pre-commit] }
 evals:
   - id: eval.1
     type: eval
