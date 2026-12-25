@@ -31,15 +31,15 @@ Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.
 ## Abstract
 
 Agents built on language models compete for scarce computing capacity. To share it by need, a market has to learn what each
-request is worth and what waiting costs. Under one payment rule, the Clarke pivot, the truth is always a best answer. Do
-language models then give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
-Five, called through their providers' tools, almost always stated the truth. Eight, called through a cloud API, did so in only
-20.7 to 68.9 % of their valid answers on our larger rounds; for six of them, misstated costs of time lost more surplus than
+request is worth and what waiting costs (its cost of time). Under one rule, the Clarke pivot, the truth is always a best answer. Do
+language models give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
+Told the figures directly, five, called through their providers' tools, stated them in at least 99 % of their answers; eight, called through a cloud API, in only
+20.7 to 68.9 % of their valid answers on large rounds; for six of them, misstated costs of time lost more surplus (worth less all costs) than
 misstated worths. Several changes helped some of the eight, but none repaired all: not two simpler payment rules, not average costs of time in place of the
-stated ones, not, on small rounds, a different question. When the agents chose a supplier in a queue themselves, six of the
-eight did far worse than when they stated figures there. With room to write out their reasoning first, six (not the same six)
-came within 5 points of a queue whose buyers know their true figures; the other two did not. Models and ways of calling vary
-together, so why the two groups differ is open. A rule that rewards the truth does not by itself make an agent truthful: check
+stated ones, not, on small rounds, a different question. In a first-come queue instead of the market, six of the eight did far worse when each agent chose its supplier than when it stated figures
+and a program chose. Choosing with room to reason, six (not the same six)
+came within 5 percentage points of a queue whose buyers know their true figures; two did not. Models and ways of calling vary
+together: why the groups differ is open. A rule that rewards the truth does not by itself make an agent truthful: check
 the agent, not only the rule.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
@@ -52,15 +52,16 @@ compute allocation · multi-agent coordination
 Agents built on language models increasingly act for different owners, each with work to be done: a piece of code to be repaired, a report to be written. Their runs need capacity at
 the same few strong models, and at busy times there is not enough of it for everyone. Most major providers, according to Harris et al. [arXiv 2609.40070 (FT)], then give priority through a small number of
 fixed-price service tiers and serve higher-paying requests first; such coarse tiers, they argue, leave users little room to express how urgent a request is. To share the capacity out by need, one has
-to learn what a finished run is worth to its owner and what waiting costs it. Only the owner's side knows this. A market can ask for it, and the one that answers is the agent.
+to learn what a finished run is worth to its owner and what waiting costs it, its *cost of time*. Only the owner's side knows this. A market can ask for it, and the one that answers is the agent.
 
 Here is one such question and its answer, from our experiment. An agent has to get a report written for its owner. Finished, the report is worth 475 to the owner, and
 every started second until then costs the owner 6 (all amounts are in the same unit). The agent has been told both figures. Two suppliers of capacity can run the job: a fast one, in 47 s for 184, and a slow one, in 106 s for 41. A market shares out their
-capacity among this agent and two others. It asks each of them for its two figures, the worth and the cost of waiting, and tells it how its payment will be worked out. The payment is built so that the true figures are
-always a best answer; the agent is not told so. The agent, a language model, states the worth truly and a cost of waiting of 0. Its one-sentence reason names, among other things, "minimizing the payment".
+capacity among this agent and two others. It asks each of them for its two figures, the worth and the cost of time, and tells it how its payment will be worked out. The payment is built so that the true figures are
+always a best answer; the agent is not told so. With the true figures the job would go to the fast supplier, and the owner would be left with 9 (worth less what the waiting costs less payment).
+The agent, a language model, states the worth truly and a cost of time of 0. Its one-sentence reason names, among other things, "minimizing the payment".
 Taking the job as one that can wait, the market gives it to the slow supplier. The payment, which here equals the supplier's price, falls from 184 to 41, a saving of 143. But the report is
-finished 59 s later, which costs the owner 354 more, and the owner is left with -202 instead of 9 (worth minus cost of waiting minus payment). This is one answer of one model in one small round, picked after the results were known (Figure 2 and Box 1).
-Under this rule five of our thirteen models state the truth in almost every answer; the other eight, this one among them, often do not, though most of their false statements on our larger rounds cost their owner nothing.
+finished 59 s later, which costs the owner 354 more, and the owner is left with -202. This is one answer of one model in one small round, picked after the results were known (Figure 2 and Box 1).
+Told the figures like this and under this rule, the *Clarke pivot*, five of our thirteen models state the truth in at least 99 % of their answers; the other eight, this one among them, often do not, though most of their false statements on our large rounds, each taken alone, cost their owner nothing.
 How often agents depart from the truth, what it costs and what a coordinator can do about it is what we measure.
 
 How to ask so that the answer is true is the question of elicitation, and mechanism design does not answer it by
@@ -70,46 +71,45 @@ is given the rule in a few plain sentences and writes an answer; whether the rul
 to be measured, and a count of true statements alone cannot say why they are true. A model may work out that the truth
 is best, or it may simply return the figures it was given.
 
-We give thirteen models a buyer's true figures and ask what they state, under three prices of a statement: free (list
-prices), charged (the buyer pays what it states) and pivotal (the Clarke pivot). Then we clear the market with what they
-stated and count the surplus with the true figures. This shows who states the truth and what it costs when they do not. After that we try what a
+We give thirteen models the true figures of a *buyer*, as the owner of a job is called in the market, and ask what they state. A *round* is one such market, with 4 to 12 buyers in our 80 large rounds and
+two or three in the 30 small ones. We compare three payment rules: *list prices* (the buyer pays the supplier's price, whatever it states), *pay-as-bid* (it pays the worth it states less the cost of time it states) and the *pivot rule* of the example (it pays
+what its presence costs the others). Then we clear the market with what they stated and count the *surplus* with the true figures: the worth of the jobs done, less their costs of time and what the suppliers are paid.
+We give it as a share of the surplus at true statements; a difference of one *point* is 1 % of that. As a yardstick we use a queue: the jobs are served as they arrive, at list prices, and each buyer chooses the supplier
+that is best for it by its true figures, so nobody is asked. We call it the *informed queue*. This shows who states the truth and what it costs when they do not. After that we try what a
 coordinator could change: the payment rule, the use made of the figures, and the question. Last, we ask what a true
 statement rests on, with payments scaled or shifted so that figures other than the true ones become a best
 answer, a sentence that names the stated worth and changes nothing, a question that describes no payment, and figures that have to be worked out.
 
-Under the pivot rule five models, called through their providers' tools, state the true figures in almost every case, whatever
-they do when the payment changes. Eight further models, called through a cloud API and answering with a short JSON object, state
-them in only 20.7 to 68.9 % of their valid answers on our larger rounds. For six of the eight, misstated costs of time alone
-cost more surplus there than misstated worths alone. With truthful agents the market gains under 4 points over a queue in which each
-buyer chooses by its true figures; with seven of the eight it falls below that queue. Asking pays only if the agents answer
+Told the figures directly, five models, called through their providers' tools, state them under the pivot rule in at least 99 % of their answers, in every way we called them. Eight further models, called through a cloud API and answering with a short JSON object, state
+them in only 20.7 to 68.9 % of their valid answers (those that can be read as figures) on the large rounds. For six of the eight, misstated costs of time alone
+cost more surplus there than misstated worths alone. With truthful agents the market gains under 4 points over the informed queue; with seven of the eight it falls below it. Asking pays only if the agents answer
 well: that is the price of asking.
 
-*Another rule* helps some of them. In a comparison added after these results were known, for 4 of the eight at least one of two
-simpler rules reached more surplus than the pivot rule (3 when all 16 comparisons are tested at once), and for 3 others list
-prices reached less. Which of the two does better depends on the model. What pay-as-bid added did not reach the buyers: in nearly every round they
+*Another rule* helps some of them. Against the pivot rule, list prices reached more surplus for 3 of the eight and less for 3, and for 2 the difference is not clear; pay-as-bid
+reached more for 3, and for the other 5 the difference is not clear. Together, 4 of the eight gain from at least one of the two. We made this comparison after the results were known (Section 6.2; fewer differences stay clear when all are tested at once). What pay-as-bid added did not reach the buyers: in nearly every round they
 together kept less than under the pivot rule.
 
 *Another way to use the agents* can help most of them. For six of the eight, the market would have reached more with average
-amounts in place of the costs of time they stated. Asked to choose a supplier themselves in a queue, 6 of the eight (not the
-same six) ended far below what they reached by stating figures there. With room to write out reasoning first, 6 came within 5
-points of a queue whose buyers know their true figures; the other two came within 5 points of it by stating figures without that
+amounts in place of the costs of time they stated. We also let the agents themselves act in a queue of the same kind, without the market. Asked to choose a supplier, 6 of the eight (not the
+same six) ended far below what they reached by stating figures from which a program chose for them. With room to write out reasoning first, 6 came within 5
+points of the informed queue, at best level with it; the other two came within 5 points of it by stating figures without that
 room.
 
-*Another question* helps some and hurts others. On the small rounds neither the costs of time explained nor room to reason nor a
+*Another question* helps some and hurts others. On the small rounds, where the eight at first state the truth in 23.4 to 61.6 % of their valid answers, neither the costs of time explained nor room to reason nor a
 short system text brought any of the eight above 75.0 % true statements among its valid answers.
 
-Two limits appear. Leaving the rule unstated is not safe: where no payment is described, two of the five (opus mainly without its tool's text and the guidelines) often state less than the worth, as if the unknown rule charged what is stated. And making the truth a best answer does not make an agent give it. Whether
+Two limits appear. Leaving the rule unstated is not safe: where no payment is described, two of the five often state less than the worth, one of them mainly when called without the texts that usually stand before the question. Stating less can pay when a buyer is charged what it states, but the question says nothing about that. And making the truth a best answer does not make an agent give it. Whether
 the gap between the five and the eight lies in the models or in the way they are called (the tool, built-in reasoning) we cannot
 yet say.
 
 **Contributions.**
 
 1. *Who states the truth, and what it costs when they do not* (Sections 3, 4 and 6.1): a market for agent work in which a
-   buyer states worth and urgency, with an exact clearing and a rule under which the truth is a best answer (Proposition 1, the
-   Vickrey–Clarke–Groves argument in this setting); thirteen models and a self-hosted check under three prices of a statement, and the surplus
+   buyer states worth and cost of time, with an exact clearing and a rule under which the truth is a best answer (Proposition 1, the
+   Vickrey–Clarke–Groves argument in this setting); thirteen models, and a further one that we hosted ourselves, under three payment rules, and the surplus
    lost through misstated worths and misstated costs of time.
 2. *What a coordinator can change* (Sections 6.2 to 6.4): another payment rule, compared on the same rounds; another way to use the
-   agents, in two calculations and a trial of its own with and without room to reason; another question, in five arms (those on the eight ran on the small rounds only).
+   agents, in two calculations and a trial of its own with and without room to reason; another question, in five variants (those on the eight ran on the small rounds only).
 3. *What a true statement rests on* (Sections 5 and 6.5): scaled and shifted payments, an inert sentence, no payment,
    and contracts whose amounts add up to the true figures, with predictions written before most of the calls (the exceptions are in the supplementary material, S10).
 
@@ -187,12 +187,12 @@ incentive-compatible, individually rational and free of subsidies [Myerson and S
 suppliers non-strategic.
 
 To our knowledge, from a search of arXiv, AAMAS 2023 to 2026, IJCAI 2023 to 2025 and the titles and abstracts of EC 2023
-to 2025 (not EC 2026), no published work puts language-model agents under a free, a charged and a pivotal price of a statement of
+to 2025 (not EC 2026), no published work puts language-model agents under list prices, pay-as-bid and a pivot rule for a statement of
 worth and urgency, with controls that make other statements best, and measures the efficiency lost.
 
 ---
 
-## 3 The market and three prices for a statement
+## 3 The market and three payment rules
 
 A round has a fixed set of *items*, the kinds of work a stage can be (here: repairing code, and writing a report on
 the repair). A *supplier* posts a unit price for each item, the duration of a run, a capacity, and optionally a number
@@ -226,14 +226,14 @@ A rule makes the truth a *best answer* (dominant-strategy incentive compatibilit
 better off than its truthful one, whatever the others state; it is *voluntary* (ex-post individual rationality) if a
 truthful buyer is never worse off than by staying away.
 
-**Free (list-price payment).** The buyer pays the suppliers' undiscounted unit prices for the stages of its orders
+**List prices.** The buyer pays the suppliers' undiscounted unit prices for the stages of its orders
 done, whatever it stated. Since a higher statement costs nothing, the market announces ceilings (10000 for a worth, 300
 for a cost of waiting, 4000 for a cost of being late) and reads a figure above a ceiling as the ceiling. "List prices"
 below means this payment with these ceilings.
 
-**Charged (pay-as-bid).** p_b = v_b(x*) as stated: everything its done orders are worth to it by its own statement.
+**Pay-as-bid.** p_b = v_b(x*) as stated: everything its done orders are worth to it by its own statement.
 
-**Pivotal (the Clarke pivot).** p_b = W_−b − (W* − v_b(x*)): what the presence of b costs the others.
+**Pivot rule (the Clarke pivot).** p_b = W_−b − (W* − v_b(x*)): what the presence of b costs the others.
 
 Figure 1 shows the three rules on one example.
 
@@ -257,7 +257,7 @@ buyer pays at least the unit prices of its stages, so the payments cover the sup
 This is the Vickrey–Clarke–Groves argument on the buyer side of the market; the setting is new, the argument is not.
 It holds with places, because the sequence on a place is part of the award. The proof is in Appendix A. Under list
 prices a buyer whose order is worth more than its price gains by any statement that gets it served; under pay-as-bid a
-truthful buyer is left with nothing. Of the three rules, truth is always a best answer only under the pivotal one.
+truthful buyer is left with nothing. Of the three rules, truth is always a best answer only under the pivot rule.
 
 Part (c) needs additive prices. Under a quantity discount the pivot payments can fall short of what the suppliers
 receive: on our 80 large rounds the market is short 417 in 5 rounds. Clearing and settling as if there were no
@@ -924,11 +924,11 @@ text" of Table 8. The eight answer A to E through the cloud API as before.
 
 **Table 9.** Figures from contracts (the 74 buyers of the small rounds, three runs): statements that equal the true
 figures, of the valid answers. "given": the figures given as in the trials before (pivot: Tables 7 and 8, 16
-December; "charged" is pay-as-bid: for haiku, sonnet and opus an earlier trial of 7 December, for the eight arm E of 20 December).
+December; pay-as-bid: for haiku, sonnet and opus an earlier trial of 7 December, for the eight arm E of 20 December).
 Differences below are paired by buyer, over the buyers with valid
 answers in both arms, with 95 % intervals from 2000 draws of these buyers.
 
-| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, charged | C parts, charged |
+| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, pay-as-bid | C parts, pay-as-bid |
 |---|---|---|---|---|---|---|
 | haiku | 220 of 222 (99.1 %) | 217 of 222 (97.7 %) | 216 of 222 (97.3 %) | 221 of 222 (99.5 %) | 43 of 222 (19.4 %) | 50 of 222 (22.5 %) |
 | sonnet | 222 of 222 (100.0 %) | 214 of 222 (96.4 %) | 216 of 222 (97.3 %) | 222 of 222 (100.0 %) | 5 of 222 (2.3 %) | 0 of 222 (0.0 %) |

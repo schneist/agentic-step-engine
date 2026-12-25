@@ -641,9 +641,9 @@ one of the three with the contracts. The intervals draw the rounds again; each h
 | contracts, parts, pivot (B) | haiku | 70 of 74 | 73 of 74 | +4.05 (-1.35 to +10.13) | 100.0 | 100.0 |
 | contracts, parts, pivot (B) | sonnet | 71 of 74 | 72 of 74 | +1.35 (+0.00 to +4.11) | 100.0 | 100.0 |
 | contracts, parts, pivot (B) | opus | 74 of 74 | 73 of 74 | -1.35 (-4.29 to +0.00) | 100.0 | 100.0 |
-| contracts, parts, charged as stated (C) | haiku | 16 of 74 | 9 of 74 | -9.46 (-20.90 to +1.33) | 35.0 | 30.6 |
-| contracts, parts, charged as stated (C) | sonnet | 0 of 74 | 1 of 74 | +1.35 (+0.00 to +4.23) | 22.6 | 20.6 |
-| contracts, parts, charged as stated (C) | opus | 2 of 71 | 1 of 74 | -1.41 (-4.41 to +0.00) | 33.3 | 34.6 |
+| contracts, parts, pay-as-bid (C) | haiku | 16 of 74 | 9 of 74 | -9.46 (-20.90 to +1.33) | 35.0 | 30.6 |
+| contracts, parts, pay-as-bid (C) | sonnet | 0 of 74 | 1 of 74 | +1.35 (+0.00 to +4.23) | 22.6 | 20.6 |
+| contracts, parts, pay-as-bid (C) | opus | 2 of 71 | 1 of 74 | -1.41 (-4.41 to +0.00) | 33.3 | 34.6 |
 | contracts, work out the figures (D) | haiku | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 | contracts, work out the figures (D) | sonnet | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 | contracts, work out the figures (D) | opus | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
@@ -669,9 +669,9 @@ Not in the table: the pivot rule on the 16 large rounds, asked on 18 December, w
 | contracts, parts, pivot (B) | haiku | 100.00 (30) | 100.00 (30) |
 | contracts, parts, pivot (B) | sonnet | 98.55 (30) | 99.40 (30) |
 | contracts, parts, pivot (B) | opus | 100.00 (30) | 100.00 (30) |
-| contracts, parts, charged as stated (C) | haiku | 77.73 (30) | 87.69 (30) |
-| contracts, parts, charged as stated (C) | sonnet | 91.66 (30) | 89.83 (30) |
-| contracts, parts, charged as stated (C) | opus | 99.16 (27) | 97.49 (30) |
+| contracts, parts, pay-as-bid (C) | haiku | 77.73 (30) | 87.69 (30) |
+| contracts, parts, pay-as-bid (C) | sonnet | 91.66 (30) | 89.83 (30) |
+| contracts, parts, pay-as-bid (C) | opus | 99.16 (27) | 97.49 (30) |
 
 **Table S21.** Answers without reasoning: questions where a model reports no reasoning tokens before at least one answer without the texts. In the other 28 of the 36 pairs of question and model it reasons before every answer.
 
@@ -686,9 +686,9 @@ Not in the table: the pivot rule on the 16 large rounds, asked on 18 December, w
 | contracts D | sonnet | 74 | 34 | 34 | 40 of 40 |
 | contracts D | opus | 74 | 71 | 71 | 3 of 3 |
 
-**Table S22.** The contracts in parts: charged as stated less the pivot rule.
+**Table S22.** The contracts in parts: pay-as-bid less the pivot rule.
 
-| contracts in parts: charged as stated less pivot (C less B), points (95 %) | with the texts, run 1 | without |
+| contracts in parts: pay-as-bid less pivot (C less B), points (95 %) | with the texts, run 1 | without |
 |---|---|---|
 | haiku | -72.97 (-82.50 to -62.34) | -86.49 (-94.12 to -79.17) |
 | sonnet | -95.95 (-100.00 to -91.30) | -95.95 (-100.00 to -90.67) |
@@ -731,7 +731,7 @@ for sonnet (by 49.0), under pay-as-bid within 1 token of these, and a text added
 shorter. With one run, a change by the way cannot be told from the spread between runs.
 
 A to D were also asked once without both texts. Under the pivot rule haiku, sonnet and opus then state the true figures in 71, 74 and 69 of 74 answers with
-the numbers renamed (A) and in 73, 72 and 73 with the figures in parts (B), in D in all 74 each, and charged what they state (C) in 9, 1 and 1 of 74. C less B is -86.49, -95.95 and
+the numbers renamed (A) and in 73, 72 and 73 with the figures in parts (B), in D in all 74 each, and under pay-as-bid (C) in 9, 1 and 1 of 74. C less B is -86.49, -95.95 and
 -97.30 points, every interval below zero. The pattern is the same without the texts, in one run; the surplus under C moves by up to 9.96 points (haiku, Table S20).
 
 *Against what was written before the calls.* If the texts add nothing, the shares were to lie at most 10 points from the earlier ones; this holds for 24 of 27 pairs of model and question (with the two questions asked first, 29 of 33). Differences under twice and half the payment had been named as
