@@ -758,3 +758,18 @@ Derselbe Leser, ein Sprachmodell; gelesen: die Einleitung bis zu den Beiträgen,
 10. kimi-k2.5 63 statt 62 % (genau 62.5): Text, Tabelle S29 und Skript runden halbe Prozente jetzt nach oben.
 
 Die danach geänderten Sätze (Punkte 1 bis 10) sind fast alle Vorschläge des Lesers; er hat sie im Text nicht noch einmal gelesen.
+
+### Erstes Lesen ohne Vorwissen (25. Dezember, ase main 26bac44)
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung, von einem frischen Agenten, einem Sprachmodell, der nichts anderes bekam. Aufbau, Beispiel und Hauptergebnis kamen an, auch die Rechnung zu 9 und -202. Am Text ist noch nichts geändert; die Vorschläge gehen an den Nutzer. Unklar war, das Wichtigste zuerst:
+
+1. Die Warteschlange wird benutzt, bevor sie erklärt ist; „there“ in der Zusammenfassung lässt offen, ob Markt oder Warteschlange gemeint ist.
+2. „surplus“ und „points“ sind weder in der Zusammenfassung noch in der Einleitung erklärt.
+3. Dieselben Dinge heißen verschieden: „cost of waiting“, „costs of time“, „urgency“; „Clarke pivot“, „pivotal“, „pivot rule“; „free“ und „list prices“; „charged“ und „pay-as-bid“.
+4. „opus“, „its tool's text and the guidelines“, „self-hosted check“, „five arms“ und „valid answers“ stehen ohne Erklärung.
+5. Der Absatz zu den anderen Regeln ist mit „3 when all 16 comparisons …“ nicht beim ersten Lesen zu verstehen.
+6. „above 75.0 %“ auf den kleinen Runden steht ohne den Wert davor.
+7. Im Beispiel steht nicht, was eine wahre Meldung gebracht hätte.
+8. „almost always“ zu den fünf steht ohne Zahl, während die acht Dezimalen bekommen.
+
+Zu 1: Der Vorschlag des frischen Lesers („… than when they stated figures to the market“) wäre falsch. Beide Arme des Versuchs handeln in der Warteschlange (Abschnitt 4, „Choosing instead of stating“).

@@ -38,4 +38,16 @@ case "$out" in *"Bericht nennt nicht"*) ;; *) echo "test bericht: Meldung fehlt:
 printf '## Teil 2: Bericht des unabhängigen Lesers zu Teil 1\n\nVom Leser nicht gelesen: der letzte Satz.\n\n%s\n' "$gut" > "$d/bericht-gut.md"
 "$here/vorlage-probe.py" "$d/bericht-gut.md" > /dev/null || { echo "test: Bericht mit Angabe abgelehnt"; exit 1; }
 printf 'kein Satz\n' > "$d/leer.md"; "$here/vorlage-probe.py" "$d/leer.md" > /dev/null 2>&1; [ $? -eq 2 ] || { echo "test: ohne Aussage muss Exit 2 kommen"; exit 1; }
-echo "vorlage-probe: 19 Proben grün"
+# L#132: Anteile zweier Gruppen, L#134: verschieden viele Läufe
+A5='- A5. Vom Senken der Zahlung spricht auch der Grund wahrer Meldungen, in 1872 von 6549 (28.6 %).'
+B5='[Einheit: Anteil der Antworten; Nenner: 6549 wahre Meldungen und 4609 mit zu niedrigen Kosten der Zeit; Art: Befund; Vergleich: ungleich (verschiedene Antworten desselben Modells)]'
+pruefe faelle "$A5 $B5" 'Anteile verglichen ohne „Kann den Fall haben'
+pruefe faelle-halb "$A5 Kann den Fall haben: alle. $B5" 'Anteile verglichen ohne „Kann den Fall haben'
+A119='- A119. The surplus is higher with the reasoning on, 98.61 against 92.17 %.'
+F='Kann den Fall haben: every round; every round.'
+B119='[Einheit: Anteil am besten Überschuss; Nenner: 28 und 30 Runden; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte; andere Tage, 1 Lauf gegen 3)]'
+pruefe laeufe "$A119 $F $B119" '„1 Lauf gegen 3“ ohne „je Lauf'
+printf '%s\n' "$A119 $F per run: 94.71, 98.10, 83.68 %. $B119" "$A5 Kann den Fall haben: Käufer mit Zeitkosten; dieselben. $B5" "${B119/1 Lauf gegen 3/3 Läufe gegen 3}" > "$d/laeufe-gut.md"
+sed -i "3s/^/- A3. x. Kann den Fall haben: entfällt (dieselben Runden). /" "$d/laeufe-gut.md"
+out=$("$here/vorlage-probe.py" "$d/laeufe-gut.md") || { echo "test laeufe-gut: abgelehnt: $out"; exit 1; }
+echo "vorlage-probe: 23 Proben grün"

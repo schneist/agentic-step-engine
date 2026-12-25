@@ -31,6 +31,9 @@ höchstens 5 Kennungen. Was in der Zeile stehen muss, hängt vom Satz ab:
   Form 2 und 3, Satz mit only, never, no …   „Umfang: …“, also worüber der Satz spricht und worüber gezählt ist, oder
       warum er keine Zählung ist. „No arm brings any of the eight above 75.0 %“ war mit „Tabellen 6 und 7“ und
       „unverändert“ beantwortet; eine dritte Tabelle zeigte 77.9 % (L#123).
+      Nennt der Umfang eine Zahl von Modellen („fünf Modelle“) und spricht der Satz von Modellen oder „others“, ohne eine
+      Zahl zu nennen, wird die Antwort abgelehnt (L#131: „Other models state the truth in almost every answer“ galt für
+      fünf von dreizehn). Ist die Zahl im Satz nicht nötig: „Zahl im Satz entbehrlich: <Grund>“.
   Form 2 und 3, Satz mit „<Zahl> of the eight“   „Zählweise: …“, also Skript und ob nach Punkten, Intervallen oder anders
       (L#124). Ein Satz mit beidem braucht beides.
 
@@ -46,6 +49,10 @@ from pathlib import Path
 EINSCHRAENKUNG = r"\b(not|no|nor|neither|none|never|only|but|except|unless|although|though|however|without|cannot|whether|less|fewer|merely|alone)\b|n't\b"
 ALLAUSSAGE = r"\b(only|never|no|none|every|all|always)\b"
 MODELLZAHL = r"\b(\d+|one|two|three|four|five|six|seven|half|most|some|both) of (the|those|these) (other )?(three|four|five|six|seven|eight|\d+)\b"
+ZAHLWORT = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen)"
+VON_MODELLEN = r"\b(models?|others?|agents)\b"
+ZAHL_DE = r"(?:\d+|einem?|eines|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn)"
+UMFANG_ZAHL = rf"\b{ZAHL_DE}\b(?: (?:von|der) \w+)?(?: \w+)? Modelle?[ns]?\b|\bdie {ZAHL_DE}\b"
 JE_ZEILE = 5
 SCHWELLE = 0.7
 FUELL = set("""a an the and or of in on at to for from by with as is are was were be been it its this that these those they
@@ -128,6 +135,10 @@ def fehlt(satz, zeilen, form2):
     kurz = [z for z in da if len(set(re.findall(r"K-[0-9a-f]{6}", z))) <= JE_ZEILE]
     if not kurz:
         return f"nur Sammelantwort für mehr als {JE_ZEILE} Kennungen"
+    umfang = [m.group(1) for z in kurz if (m := re.search(r"Umfang:(.*?)(?=Zählweise:|$)", z))]
+    if form2 and umfang and re.search(VON_MODELLEN, satz, re.I) and not re.search(rf"\b{ZAHLWORT}\b", satz, re.I) \
+            and all(re.search(UMFANG_ZAHL, u, re.I) for u in umfang) and not any("Zahl im Satz entbehrlich: " in z for z in kurz):
+        return "der Umfang nennt eine Zahl von Modellen, der Satz nicht"
     offen = [" oder ".join(w) for w in soll if not any(x in z for z in kurz for x in w)]
     return "Antwort ohne „" + "“ und „".join(offen) + "“" if offen else None
 
