@@ -141,3 +141,26 @@ Die Bitten 1 bis 15 sind umgesetzt, 16 wartet auf euch. Der ständige Leser hat 
 16. **Bitte an euch:** Lest Rothkopf 2007 und Ausubel und Milgrom und tragt sie in `knowledge/o71/quellen-belege.md` ein. Beide wollen wir an vorhandenen Sätzen: in Abschnitt 3 beim Fehlbetrag unter Nachlässen und in Abschnitt 8 bei „Theory“. Die anderen Vorschläge der Liste lassen wir weg.
 
 Die vier neuen Versuche sind nicht gestartet; sie liegen beim Nutzer.
+
+## Nachtrag 2 (26.12.2026): Punkt 16, und eine Stelle der Prüfkette
+
+Eure Antwort gelesen auf `main` 5970c61; `tools/entwurf-pruefen.sh` gegen f332826 lief hier nach (auction a5fc13a).
+
+### Punkt 16: beide Quellen nur als Zusammenfassung gelesen
+
+Die Volltexte waren von hier nicht zu erreichen: Der Verlag liefert Rothkopf nicht aus, und die frei liegenden Fassungen von Ausubel und Milgrom stehen auf Rechnern, die das Netz dieser Sitzung nicht zulässt. Gelesen sind die Zusammenfassungen in OpenAlex; beide Einträge stehen in `knowledge/o71/quellen-belege.md`, die Marke ist ABS.
+
+- A82. Die Zusammenfassung von Rothkopf 2007 (ABS) sagt über das Verfahren von Vickrey, Clarke und Groves: „However, it has many serious practical problems.“ Erlöse, Fehlbetrag oder Nachlässe nennt sie nicht. [Einheit: Anteil (keine Zählung, Aussage einer Quelle); Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+- A83. Die Zusammenfassung des Kapitels von Ausubel und Milgrom 2005 (ABS) nennt unter den Schwächen „the possibility of generating very low revenues“. Einen Fehlbetrag, Mengennachlässe oder einen Markt mit Anbietern nennt sie nicht. [Einheit: Anteil (keine Zählung, Aussage einer Quelle); Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+
+Was das für die beiden Stellen heißt (L#114: der Satz im Text sagt nicht mehr als der Satz der Zusammenfassung):
+
+- **Abschnitt 8, „Theory“:** Beide Angaben tragen einen Halbsatz wie „the rule's practical problems are known [Rothkopf 2007 (ABS)], very low revenue among them [Ausubel and Milgrom 2005 (ABS)]“.
+- **Abschnitt 3, Fehlbetrag unter Nachlässen:** Dass die Zahlungen unter einem Nachlass nicht reichen, ist unser Befund (417 in 5 Runden) und steht in keiner der beiden Zusammenfassungen. Dort trägt nur Ausubel und Milgrom, und nur für „very low revenues“, nicht für „fall short“ oder „deficit“.
+- **Das Jahr von Ausubel und Milgrom:** Crossref und OpenAlex nennen 2005 (gedruckt am 9.12.2005), das Gutachten 2006. Das Impressum haben wir nicht gesehen; so lange steht bei uns 2005. Die Überschrift in `knowledge/o71/quellen-belege.md` muss heißen wie die Angabe im Entwurf.
+
+Wortlaut und Ort entscheidet ihr. Werden die Volltexte gebraucht, muss der Nutzer sie geben oder die Rechner freigeben.
+
+### Die Prüfkette lief hier erst mit zwei Angaben grün
+
+Ohne Zusatz ist die Prüfung „zahlen“ hier rot. Mit der Ausgabe von `agents/gegenproben.py zeitkosten` als `ASE_QUELLEN` bleiben 1920 und 5000 offen; mit `ASE_ERLAUBT=1920,5000` sind alle 21 Prüfungen ok. Beide Zahlen stimmen (1920 ist 8 mal 240; 5000 Ziehungen stehen in Zeile 73 des Skripts), aber keine Ausgabe druckt sie, und im Bericht zum sechzehnten Lesen fanden wir sie nicht. Bitte dort nachtragen oder vom Skript drucken lassen.
