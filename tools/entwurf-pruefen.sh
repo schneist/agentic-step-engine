@@ -4,7 +4,8 @@
 #   tools/entwurf-pruefen.sh <auction-klon> <alter commit>
 # <alter commit>: die Fassung, gegen die gekürzt oder geändert wurde (meist origin/main). Gelesen wird knowledge/o71/ im Arbeitsstand.
 # ASE_ROH=<ordner>   fragen/ und serie/ aus v62.tgz (Zweig rohdaten von auction); fehlt er, packt das Skript sie selbst aus.
-# ASE_QUELLEN=<datei> Ausgabe eines Skripts, das hier nicht läuft (gegenproben.py zeitkosten, braucht v61.tgz), als Quelle für die Zahlen.
+# ASE_QUELLEN=<datei> Ausgaben von Skripten, die hier nicht laufen, aneinandergehängt, als Quelle für die Zahlen: gegenproben.py zeitkosten
+#                    (braucht v61.tgz). eingabe_zaehlen.py läuft hier selbst und braucht origin/rohdaten im Klon von auction.
 # ASE_ERLAUBT=Z,Z    im neuen Text gerechnete Zahlen, für tools/zahlenprobe.py; die Rechnung steht im Bericht.
 # Druckt je Prüfung „ok“ oder „ROT“ mit dem Ende ihrer Ausgabe. Sind alle ok, merkt es sich den Stand der geprüften Dateien
 # (.git/entwurf-pruefen.gruen); tools/entwurf-pdf.sh macht ohne diesen Stand kein PDF dieses Entwurfs. --stand druckt ihn nur.
@@ -27,7 +28,7 @@ roh() {
   [ -n "${ASE_ROH:-}" ] || { mkdir "$d/roh" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v62.tgz | tar -xz -C "$d/roh" fragen serie || return 1; }
   python3 "$k/begruendungen/artikel.py" "$auction" "${ASE_ROH:-$d/roh}"
 }
-zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
+zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
 tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$1" "$2"); }
 namen=(); pids=()
 start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!); }
@@ -46,10 +47,13 @@ start tab3b        tabelle tab3b "$z"
 start ungueltig    python3 "$auction/agents/gegenprobe_ungueltig.py" tabelle "$z" "$e" "$k/anhang-c-paper1.md"
 start knappheit    python3 "$auction/agents/gegenproben.py" knappheit "$z"
 start zwanzig      python3 "$auction/agents/gegenproben.py" zwanzig
+start ausrechnen   python3 "$auction/agents/gegenproben.py" ausrechnen "$z"
+start rabattsatz   python3 "$auction/agents/gegenproben.py" rabattsatz "$z"
 start s3c          python3 "$auction/agents/frage_ueberschuss.py" "$z"
 start kosten       python3 "$auction/agents/kosten_artikel.py" --check "$z"
 wait "${pids[@]}"   # die zwei langen danach, damit nicht mehr Prozesse laufen als nötig
 start runden       python3 "$auction/agents/gegenproben.py" runden "$z"
+start eingabe      python3 "$auction/agents/eingabe_zaehlen.py" --artikel "$z"
 start anhang-c     python3 "$k/anhang-c-paper1.py" "$auction" --entwurf "$e"
 start intervalle   bash -c 'cd "$1" && python3 agents/intervalle.py agents/README.md' _ "$auction"
 wait "${pids[@]}"   # die Zahlen zuletzt: Ihre Quellen sind auch die Ausgaben oben

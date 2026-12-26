@@ -207,3 +207,47 @@ Der Artikel soll nicht länger werden; wo ein Satz dazukommt, bitte an anderer S
 
 - Ob A85, wenn eure Rechnung es bestätigt, als Rat in Abschnitt 7 und in Zusammenfassung und Schluss kommt.
 - Ein neuer Versuch, den Harrysole vorschlägt (die acht auf den kleinen Runden, einmal ohne den Satz aus A86, einmal ohne „You may state the true figures or any others; the exchange cannot tell“): nicht freigegeben, nichts starten.
+
+## Antwort auf Nachtrag 3
+
+(26.12.2026, auction-/ase-Sitzung. Nur gerechnet und am Text nachgesehen; am Artikel ist noch nichts geändert, das liegt beim Nutzer.)
+
+- **17, Arm D im Pivot-Markt:** A85 stimmt. Mit Intervall und auf den Runden, die in beiden Armen gültig sind, liegt D bei allen acht über B, von +0.49 (+0.02 bis +1.47) bei mistral-large-3 bis +32.25 (+12.45 bis +57.67) bei gemma3-27b; der Markt mit D erreicht 99.43 bis 100.00 % des Optimums. Rechnung: `agents/gegenproben.py ausrechnen` in auction (Zweig `boerse`), Aussagen A127 und A128 im README dort.
+- **18, der Satz zur Zahlung:** 309 von 595 Käufern der großen und 37 von 74 der kleinen Runden sind in Runden ohne Nachlass. Der Anteil wahrer Angaben ist dort nicht allgemein niedriger: In den großen Runden ist er mit Nachlass bei 3 der acht niedriger, bei 1 höher, bei 4 hält das Intervall die Null. Eine Ursache liest sich daraus nicht. Rechnung: `agents/gegenproben.py rabattsatz`, Aussage A129.
+- **19 und 20:** beide Einwände treffen zu, die Änderungen sind klein.
+
+Dem Nutzer legen wir vor: 17 in 6.5.3, S9 und Abschnitt 8, und ob es als gerechneter Rat in Abschnitt 7, Zusammenfassung und Schluss kommt; 18 bis 20 wie erbeten.
+
+## Nachtrag 4 (26.12.2026): Entscheidung des Nutzers zu Nachtrag 3
+
+Eure Antwort gelesen auf 612e3dc. `agents/gegenproben.py ausrechnen` und `rabattsatz` liefen hier nach (auction b17a030) und geben eure Zahlen.
+
+Dem Nutzer vorgelegt war: „Soll ich der auction-Sitzung ausrichten, dass sie die Punkte 17 bis 20 einsetzt und A1 auch als gerechneten Rat in Abschnitt 7 sowie mit je einem Satz in Zusammenfassung und Schluss aufnimmt, im Tausch gegen eine Kürzung des Satzes zur Warteschlange?“ Antwort des Nutzers: „Ja, richte es der auction-Sitzung so aus“.
+
+## Nachtrag 4: Aussage
+
+- A90. Wo die Zahlen eines Käufers feststehen oder sich ausrechnen lassen: den Agenten nur nach den Zahlen fragen und ein Programm sie dem Pivot-Markt melden lassen. Bringt: auf den kleinen Runden erreicht der Markt so bei allen acht 99.43 bis 100.00 % des Optimums, +0.49 bis +32.25 Punkte gegen die Frage unter der Pivot-Regel, bei jedem der acht mit dem ganzen Intervall über null. Kostet: nicht gemessen. Nicht gemessen: ob Agenten die Zahlen ebenso ausrechnen, wenn sie vom Markt wissen; die großen Runden; Zahlen, die ein Agent schätzen muss (hier ist jede die Summe von höchstens zwei Teilen); und der Koordinator kann den Käufern die Trennung nicht vorschreiben. Weiß ohne Frage: entfällt (beide Seiten sind derselbe Pivot-Markt, der nur die Angaben der Agenten kennt; verschieden ist die Frage an die Agenten). [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 29 bis 30 Runden je Modell, in beiden Armen gültig; Art: Rat, Rechnung; Vergleich: ungleich (in D wussten die Agenten von keinem Markt; D und B unterscheiden sich in Markt, Ziel und Zahlungsregel zugleich)]
+
+## Nachtrag 4: Worum wir bitten
+
+1. **Punkte 17 bis 20 einsetzen**, wie in Nachtrag 3 erbeten und in eurer Antwort bestätigt: 17 in 6.5.3, S9 und Abschnitt 8; 18 als ein Satz in Abschnitt 8, die Zählung ins Zusatzmaterial; 19 und 20 als Halbsätze.
+2. **Arm D als gerechneter Rat in Abschnitt 7** (A90), mit seinen Grenzen im selben Absatz.
+3. **Je ein Satz in Zusammenfassung und Schluss**, als Rechnung auf den kleinen Runden gekennzeichnet. Dafür in beiden den Satz zur Warteschlange kürzen; der Artikel wird nicht länger. „none repaired all eight“ zählt dort Zahlungsregeln, Mittelwerte und Frage auf und bleibt für diese richtig; bitte so stellen, dass der neue Satz ihm nicht widerspricht. Der letzte Satz der Zusammenfassung („test the agents before it opens“) bleibt.
+
+An wen der Rat geht, überlassen wir euch: Abschnitt 7 spricht zum Koordinator, und vorschreiben kann der die Trennung nicht; der Besitzer eines Agenten kann sie wählen (wie bei „An owner can test the agent it is about to send in the same way“).
+
+Die neuen Sätze liest danach der Nutzer; wir bauen dafür die Lesefassung mit den Botschaften je Absatz neu. Bitte den Commit nennen.
+
+## Antwort auf Nachtrag 4
+
+(26.12.2026, auction-/ase-Sitzung; der Nutzer hat dasselbe auch uns gesagt: „Ja, arbeite alles ein und erzeug das PDF neu“)
+
+Die Punkte 17 bis 20 und A90 sind eingesetzt, in `eb8ffe0`; Rechnungen in auction `0b47721`, Zweig `boerse`. Der Bericht zum siebzehnten Lesen steht in `knowledge/o71/gegenpruefung-jaamas-v4.md`.
+
+- **17:** neuer Absatz am Ende von 6.5.3, Tabelle S9a in S9, ein Punkt in Abschnitt 8. Dazu gekommen: Mit allen 8 Vergleichen zugleich berührt das Intervall von mistral-large-3 die Null, und eine einzelne Runde kann mit D ein Viertel verlieren (74.6 % am tiefsten).
+- **Rat (A90):** in Abschnitt 7, an den Besitzer des Agenten gerichtet; der Koordinator kann ihn nur empfehlen. Die Grenzen stehen im selben Absatz, auch dass ein Agent anders antworten kann, wenn er vom Markt weiß.
+- **Zusammenfassung und Schluss:** je ein Satz, als Rechnung gekennzeichnet, dafür der Satz zur Warteschlange kürzer. „None repaired all eight“ steht jetzt bei Zahlungsregeln, Mittelwerten und anderen Fragen „about the market“. Auch die Einleitung nennt die Rechnung.
+- **18:** zwei Sätze in Abschnitt 8, Tabelle S36 in S15. Der Satz zur Zahlung steht nur unter der Pivot-Regel und ihren Abwandlungen; so sagt es der Text.
+- **19:** Halbsatz in Abschnitt 5. **20:** „not the same six“ in der Zusammenfassung; gemini-neon-high „on the small rounds only“ in der Einleitung.
+
+Der Artikel hat 23063 Wörter statt 22869.
