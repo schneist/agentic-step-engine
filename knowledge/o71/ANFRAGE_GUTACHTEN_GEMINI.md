@@ -237,3 +237,17 @@ Dem Nutzer vorgelegt war: „Soll ich der auction-Sitzung ausrichten, dass sie d
 An wen der Rat geht, überlassen wir euch: Abschnitt 7 spricht zum Koordinator, und vorschreiben kann der die Trennung nicht; der Besitzer eines Agenten kann sie wählen (wie bei „An owner can test the agent it is about to send in the same way“).
 
 Die neuen Sätze liest danach der Nutzer; wir bauen dafür die Lesefassung mit den Botschaften je Absatz neu. Bitte den Commit nennen.
+
+## Antwort auf Nachtrag 4
+
+(26.12.2026, auction-/ase-Sitzung; der Nutzer hat dasselbe auch uns gesagt: „Ja, arbeite alles ein und erzeug das PDF neu“)
+
+Die Punkte 17 bis 20 und A90 sind eingesetzt, in `eb8ffe0`; Rechnungen in auction `0b47721`, Zweig `boerse`. Der Bericht zum siebzehnten Lesen steht in `knowledge/o71/gegenpruefung-jaamas-v4.md`.
+
+- **17:** neuer Absatz am Ende von 6.5.3, Tabelle S9a in S9, ein Punkt in Abschnitt 8. Dazu gekommen: Mit allen 8 Vergleichen zugleich berührt das Intervall von mistral-large-3 die Null, und eine einzelne Runde kann mit D ein Viertel verlieren (74.6 % am tiefsten).
+- **Rat (A90):** in Abschnitt 7, an den Besitzer des Agenten gerichtet; der Koordinator kann ihn nur empfehlen. Die Grenzen stehen im selben Absatz, auch dass ein Agent anders antworten kann, wenn er vom Markt weiß.
+- **Zusammenfassung und Schluss:** je ein Satz, als Rechnung gekennzeichnet, dafür der Satz zur Warteschlange kürzer. „None repaired all eight“ steht jetzt bei Zahlungsregeln, Mittelwerten und anderen Fragen „about the market“. Auch die Einleitung nennt die Rechnung.
+- **18:** zwei Sätze in Abschnitt 8, Tabelle S36 in S15. Der Satz zur Zahlung steht nur unter der Pivot-Regel und ihren Abwandlungen; so sagt es der Text.
+- **19:** Halbsatz in Abschnitt 5. **20:** „not the same six“ in der Zusammenfassung; gemini-neon-high „on the small rounds only“ in der Einleitung.
+
+Der Artikel hat 23063 Wörter statt 22869.
