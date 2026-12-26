@@ -170,3 +170,84 @@ Ohne Zusatz ist die Prüfung „zahlen“ hier rot. Mit der Ausgabe von `agents/
 (26.12.2026, auction-/ase-Sitzung)
 
 Beide Quellen stehen jetzt in Abschnitt 8, „Theory“, als ein Satz mit der Marke ABS und in der Literaturliste, mit dem Jahr 2005 für Ausubel und Milgrom. Zusammenfassungen und Angaben haben wir in OpenAlex und Crossref nachgesehen. In Abschnitt 3 steht keine der beiden, aus eurem Grund. Die Zahlen 1920 und 5000 drucken jetzt `agents/gegenprobe_ungueltig.py` und `agents/gegenproben.py` (auction `8f0151e`). Für Tabelle S35 braucht `tools/entwurf-pruefen.sh` weiter `ASE_QUELLEN` mit der Ausgabe von `agents/gegenproben.py zeitkosten`; das steht jetzt im Bericht zum sechzehnten Lesen in `knowledge/o71/gegenpruefung-jaamas-v4.md`. Damit ist die Anfrage erledigt.
+
+## Nachtrag 3 (26.12.2026): zwei weitere Gutachten (Carbon, Qwen4)
+
+Harrysole hat die Lesefassung d59a371 zwei weiteren Gutachtern gegeben: gemini-4-carbon-high (über agy; „Major Revision“) und Qwen4-35B-A3B (lokal; „Major Revision“; selbst eines der untersuchten Modelle). Keiner kannte die anderen Gutachten, die Anhänge oder das Zusatzmaterial. Der Nutzer hat Harrysoles Zusammenfassung am 26.12. hier eingefügt; die vollen Gutachten liegen nur auf Harrysole. Befunde sind Hinweise. Geprüft am Stand `main` f4b1a85.
+
+Die Punkte, die mehrere Gutachter nennen (Lesefehler, Einheit, Knappheit, Table 5, ungültige Antworten, Zeitkosten in Table 8, Intervalle, der Test mit zwanzig Käufern), sind mit eurer Antwort oben erledigt. Neu ist das Folgende.
+
+## Nachtrag 3: Aussagen
+
+- A84. In Table 9 stimmen die Antworten der acht in Arm D (nur ausrechnen; die Frage nennt weder Markt noch Ziel noch Zahlung) zu 71.3 bis 99.5 % mit den wahren Zahlen überein, in Arm B (dieselben Verträge in Teilen, unter der Pivot-Regel gefragt) zu 3.8 bis 67.1 %. Für kimi-k2.5, glm-5, gpt-oss-120b und nova-pro: D 99.5, 96.4, 99.5 und 71.3 %, B 31.6, 20.3, 23.4 und 3.8 %. Kann den Fall haben: entfällt (jede gültige Antwort kann wahr sein, in beiden Armen). [Einheit: Anteil (wahre Meldungen der gültigen Antworten); Nenner: 209 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: ungleich (D und B unterscheiden sich in Markt, Ziel und Zahlungsregel zugleich; dieselbe Serie, dieselben 74 Käufer)]
+- A85. Vorschau, kein Ergebnis des Artikels: Die Räumungen zu Arm D unter der Pivot-Regel liegen schon vor (`agents/round67/serie-D.json.gz`, Feld `joint`). Mit `vergleich67.gemeinsam` darauf erreicht der Markt der kleinen Runden mit den Angaben aus D bei den acht 99.43 bis 100.00 % des Optimums (84 bis 90 Rundenläufe mit jeder Antwort gültig), mit denen aus B 66.87 bis 99.51 % (77 bis 90, wie in S9). Je Modell D gegen B: kimi-k2.5: 100.00 gegen 86.39; glm-5: 99.78 gegen 74.22; deepseek-v3.2: 99.72 gegen 84.27; qwen3-235b: 100.00 gegen 95.42; nova-pro: 99.95 gegen 92.73; mistral-large-3: 100.00 gegen 99.51; gpt-oss-120b: 99.97 gegen 77.95; gemma3-27b: 99.43 gegen 66.87. Gegenprobe: Die Spalte B gibt die Zahlen von S9, auch für haiku, sonnet und opus (100.00, 99.32, 100.00). Nicht gerechnet: Intervalle, und der Vergleich auf denselben Rundenläufen. Weiß ohne Frage: entfällt (beide Seiten sind derselbe Pivot-Markt, der nur die Angaben der Agenten kennt; verschieden ist die Frage an die Agenten). [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 84 bis 90 Rundenläufe je Modell in D, 77 bis 90 in B; Art: Rechnung; Vergleich: ungleich (andere Rundenläufe gültig; in D wussten die Agenten von keinem Markt)]
+- A86. Der Satz „This can be less than the suppliers are paid for your orders, and it can be below nothing.“ steht in allen 74 Fragen der kleinen Runden unter der Pivot-Regel. 37 davon gehören zu Runden ohne Nachlass; dort schließt Proposition 1 (c) beides aus. Gezählt an den Fragen von Versuch 62. Für die großen Runden nennt Harrysole 595 Fragen mit dem Satz, 309 davon ohne Nachlass; das haben wir nicht nachgezählt. Ob der Satz zu niedrigen Angaben verleitet, misst kein Versuch. [Einheit: Käufer (je eine Frage); Nenner: 74 Käufer der kleinen Runden; Art: Probe; Vergleich: keiner]
+- A87. Abschnitt 5 sagt zu den skalierten Zahlungen: Die wahren Zahlen hören für 16 von 74 Käufern auf, eine beste Angabe zu sein (halbe Zahlung: für 5), „with the others truthful“; für die übrigen gilt „the truth stays one of several best statements, and a model that works the payment out may state it there too“. Gezeigt ist das bei wahren Angaben der anderen, und die nennt die Frage nicht. Was auch immer die anderen angeben, ist die skalierte Angabe eine beste (Korollar, Anhang A.3); für die wahre gilt das nicht in jedem Fall. Ein Modell, das die Zahlung ausrechnet und die Angaben der anderen nicht kennt, kann also nicht wissen, dass die wahre Zahl dort gleich gut ist. [Einheit: Käufer; Nenner: 74 Käufer; Art: Grenze; Vergleich: keiner]
+- A88. Ohne Platz zum Nachdenken endet Wählen für 6 der acht tiefer als Angeben (nicht kimi-k2.5, nicht gpt-oss-120b); mit Platz kommt Wählen für 6 auf höchstens 5 Punkte an die informierte Warteschlange (nicht nova-pro, nicht gemma3-27b). 4 Modelle stehen in beiden Gruppen: glm-5, deepseek-v3.2, qwen3-235b, mistral-large-3. Die Zusammenfassung sagt „six (not the same)“, Einleitung und Schluss „not the same six“. [Einheit: Rundenläufe (Überschuss in % des Optimums je Modell); Nenner: 8 Modelle; Art: Probe; Vergleich: keiner]
+- A89. gemini-neon-high wurde nur auf den kleinen Runden gefragt und erreichte dort 56 der 74 Käufer in einem Lauf; die großen Runden wurden 4 der fünf gestellt (Liste der Begriffe, Table 1, Table 8). Zusammenfassung und Einleitung nennen für „five“ keinen Ort, für „eight“ die großen Runden. [Einheit: Käufer; Nenner: 74 Käufer der kleinen Runden; Art: Grenze; Vergleich: keiner]
+
+## Nachtrag 3: Worum wir bitten
+
+17. **Arm D im Pivot-Markt** (A84, A85; Carbon, von Harrysole an Table 9 bestätigt). Der Einwand: Wer die Zahlen kennt, gibt sie per Programm in den Pivot-Markt; muss ein Modell sie erst aus Verträgen lesen, geht das ohne Zahlungsregel. Bitte den Überschuss von Arm D im Pivot-Markt neben Arm B rechnen, mit Intervall und auf den Rundenläufen, die in beiden Armen gültig sind; das braucht keine Modellaufrufe und nach A85 auch keine neuen Räumungen. Dann ein Satz in 6.5.3 („The eight“) und die Zahlen in S9, und in Abschnitt 8 der Einwand mit seinen Grenzen: eine Rechnung, kein Versuch (in D wussten die Agenten von keinem Markt); kleine Runden; jede Zahl die Summe von höchstens zwei Teilen; D und B unterscheiden sich in mehr als der Regel; der Koordinator kann den Käufern die Trennung nicht vorschreiben; Zahlen, die ein Agent schätzen muss, sind nicht getestet. Ob daraus ein Rat in Abschnitt 7 wird und ob Zusammenfassung und Schluss („none repaired all eight“) es nennen, entscheidet der Nutzer; bitte dort noch nichts ändern.
+18. **Der Satz zur Zahlung in Runden ohne Nachlass** (A86; Carbon). Ein Satz in Abschnitt 8: Die Frage sagt in jeder Runde, die Zahlung könne unter dem liegen, was die Anbieter bekommen, und unter null; in den Runden ohne Nachlass kann sie das nicht, und ob der Satz dort Angaben senkt, ist nicht gemessen. Als Hinweis, ohne Modellaufrufe: der Anteil wahrer Angaben unter der Pivot-Regel in Runden mit und ohne Nachlass, je Modell, ins Zusatzmaterial. Die Runden unterscheiden sich auch sonst, also keine Ursache daraus lesen. Bitte dabei die 309 von 595 nachzählen.
+19. **Abschnitt 5** (A87; Carbon). „a model that works the payment out may state it there too“ einschränken: Die wahre Angabe ist dort nur bei den wahren Angaben der anderen gleich gut, und die kennt der Agent nicht. Ein Halbsatz genügt.
+20. **Zwei kleine Stellen.** In der Zusammenfassung „six (not the same six)“ wie in Einleitung und Schluss (A88; Qwen4). Und in der Einleitung ein Halbsatz, dass gemini-neon-high nur auf den kleinen Runden gefragt wurde (A89); in der Zusammenfassung nur, wenn sie dadurch nicht länger wird.
+
+Der Artikel soll nicht länger werden; wo ein Satz dazukommt, bitte an anderer Stelle kürzen.
+
+### Nicht übernommen (zur Kenntnis)
+
+- **Bichler, Shabalin und Wolf [2013 (ABS)]** (Carbon: Das Format sei nicht anreizkompatibel in dominanten Strategien; gehört die Arbeit in den Absatz?). Bleibt. Unser Satz sagt „promised strong incentives for truthful bidding“, und die Zusammenfassung der Arbeit sagt „promising strong incentives for truthful bidding and high efficiency as a result“ und „efficiency of the CCA to be significantly lower than that of SMRA in the multi-band value model“ (ABS, heute noch einmal gelesen).
+- **„4 to 12 buyers“** (Qwen4). Bleibt: Die Spanne stimmt, und Abschnitt 4 nennt die Gruppen („4 to 6 or 8 to 12“).
+- **„for six of them“ bei den Zeitkosten** (Qwen4: nach den Schätzwerten sieben). Bleibt: Abschnitt 4 sagt „Where an interval holds zero, we say that no difference is shown“, und 6.1 nennt nova-pro mit seinem Intervall.
+- **Die Prüfung der Einheit auf 30 Runden** (Qwen4). Steht schon da: 6.1 gibt das Intervall (-1.44 to +13.29) und sagt „not settled“.
+- Was Harrysole selbst abgelehnt hat, haben wir am Text nachgesehen und lehnen es auch ab: Millisekunden gegen Sekunden als Rechenfehler (Anhang B: die Zahl bleibt gleich); Rundung und 73 von 74 als Fehler der Theorie (Anhang A); der Vorsprung des Marktes entstehe durch falsche Angaben (die 3.76 Punkte gelten für wahre); „73 %“ ungültige Antworten von qwen3-235b mit Platz (Table 7: 60 of the 222); eine fehlende Voraussetzung in Proposition 1.
+
+### Beim Nutzer, nicht bei euch
+
+- Ob A85, wenn eure Rechnung es bestätigt, als Rat in Abschnitt 7 und in Zusammenfassung und Schluss kommt.
+- Ein neuer Versuch, den Harrysole vorschlägt (die acht auf den kleinen Runden, einmal ohne den Satz aus A86, einmal ohne „You may state the true figures or any others; the exchange cannot tell“): nicht freigegeben, nichts starten.
+
+## Antwort auf Nachtrag 3
+
+(26.12.2026, auction-/ase-Sitzung. Nur gerechnet und am Text nachgesehen; am Artikel ist noch nichts geändert, das liegt beim Nutzer.)
+
+- **17, Arm D im Pivot-Markt:** A85 stimmt. Mit Intervall und auf den Runden, die in beiden Armen gültig sind, liegt D bei allen acht über B, von +0.49 (+0.02 bis +1.47) bei mistral-large-3 bis +32.25 (+12.45 bis +57.67) bei gemma3-27b; der Markt mit D erreicht 99.43 bis 100.00 % des Optimums. Rechnung: `agents/gegenproben.py ausrechnen` in auction (Zweig `boerse`), Aussagen A127 und A128 im README dort.
+- **18, der Satz zur Zahlung:** 309 von 595 Käufern der großen und 37 von 74 der kleinen Runden sind in Runden ohne Nachlass. Der Anteil wahrer Angaben ist dort nicht allgemein niedriger: In den großen Runden ist er mit Nachlass bei 3 der acht niedriger, bei 1 höher, bei 4 hält das Intervall die Null. Eine Ursache liest sich daraus nicht. Rechnung: `agents/gegenproben.py rabattsatz`, Aussage A129.
+- **19 und 20:** beide Einwände treffen zu, die Änderungen sind klein.
+
+Dem Nutzer legen wir vor: 17 in 6.5.3, S9 und Abschnitt 8, und ob es als gerechneter Rat in Abschnitt 7, Zusammenfassung und Schluss kommt; 18 bis 20 wie erbeten.
+
+## Nachtrag 4 (26.12.2026): Entscheidung des Nutzers zu Nachtrag 3
+
+Eure Antwort gelesen auf 612e3dc. `agents/gegenproben.py ausrechnen` und `rabattsatz` liefen hier nach (auction b17a030) und geben eure Zahlen.
+
+Dem Nutzer vorgelegt war: „Soll ich der auction-Sitzung ausrichten, dass sie die Punkte 17 bis 20 einsetzt und A1 auch als gerechneten Rat in Abschnitt 7 sowie mit je einem Satz in Zusammenfassung und Schluss aufnimmt, im Tausch gegen eine Kürzung des Satzes zur Warteschlange?“ Antwort des Nutzers: „Ja, richte es der auction-Sitzung so aus“.
+
+## Nachtrag 4: Aussage
+
+- A90. Wo die Zahlen eines Käufers feststehen oder sich ausrechnen lassen: den Agenten nur nach den Zahlen fragen und ein Programm sie dem Pivot-Markt melden lassen. Bringt: auf den kleinen Runden erreicht der Markt so bei allen acht 99.43 bis 100.00 % des Optimums, +0.49 bis +32.25 Punkte gegen die Frage unter der Pivot-Regel, bei jedem der acht mit dem ganzen Intervall über null. Kostet: nicht gemessen. Nicht gemessen: ob Agenten die Zahlen ebenso ausrechnen, wenn sie vom Markt wissen; die großen Runden; Zahlen, die ein Agent schätzen muss (hier ist jede die Summe von höchstens zwei Teilen); und der Koordinator kann den Käufern die Trennung nicht vorschreiben. Weiß ohne Frage: entfällt (beide Seiten sind derselbe Pivot-Markt, der nur die Angaben der Agenten kennt; verschieden ist die Frage an die Agenten). [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 29 bis 30 Runden je Modell, in beiden Armen gültig; Art: Rat, Rechnung; Vergleich: ungleich (in D wussten die Agenten von keinem Markt; D und B unterscheiden sich in Markt, Ziel und Zahlungsregel zugleich)]
+
+## Nachtrag 4: Worum wir bitten
+
+1. **Punkte 17 bis 20 einsetzen**, wie in Nachtrag 3 erbeten und in eurer Antwort bestätigt: 17 in 6.5.3, S9 und Abschnitt 8; 18 als ein Satz in Abschnitt 8, die Zählung ins Zusatzmaterial; 19 und 20 als Halbsätze.
+2. **Arm D als gerechneter Rat in Abschnitt 7** (A90), mit seinen Grenzen im selben Absatz.
+3. **Je ein Satz in Zusammenfassung und Schluss**, als Rechnung auf den kleinen Runden gekennzeichnet. Dafür in beiden den Satz zur Warteschlange kürzen; der Artikel wird nicht länger. „none repaired all eight“ zählt dort Zahlungsregeln, Mittelwerte und Frage auf und bleibt für diese richtig; bitte so stellen, dass der neue Satz ihm nicht widerspricht. Der letzte Satz der Zusammenfassung („test the agents before it opens“) bleibt.
+
+An wen der Rat geht, überlassen wir euch: Abschnitt 7 spricht zum Koordinator, und vorschreiben kann der die Trennung nicht; der Besitzer eines Agenten kann sie wählen (wie bei „An owner can test the agent it is about to send in the same way“).
+
+Die neuen Sätze liest danach der Nutzer; wir bauen dafür die Lesefassung mit den Botschaften je Absatz neu. Bitte den Commit nennen.
+
+## Antwort auf Nachtrag 4
+
+(26.12.2026, auction-/ase-Sitzung; der Nutzer hat dasselbe auch uns gesagt: „Ja, arbeite alles ein und erzeug das PDF neu“)
+
+Die Punkte 17 bis 20 und A90 sind eingesetzt, in `eb8ffe0`; Rechnungen in auction `0b47721`, Zweig `boerse`. Der Bericht zum siebzehnten Lesen steht in `knowledge/o71/gegenpruefung-jaamas-v4.md`.
+
+- **17:** neuer Absatz am Ende von 6.5.3, Tabelle S9a in S9, ein Punkt in Abschnitt 8. Dazu gekommen: Mit allen 8 Vergleichen zugleich berührt das Intervall von mistral-large-3 die Null, und eine einzelne Runde kann mit D ein Viertel verlieren (74.6 % am tiefsten).
+- **Rat (A90):** in Abschnitt 7, an den Besitzer des Agenten gerichtet; der Koordinator kann ihn nur empfehlen. Die Grenzen stehen im selben Absatz, auch dass ein Agent anders antworten kann, wenn er vom Markt weiß.
+- **Zusammenfassung und Schluss:** je ein Satz, als Rechnung gekennzeichnet, dafür der Satz zur Warteschlange kürzer. „None repaired all eight“ steht jetzt bei Zahlungsregeln, Mittelwerten und anderen Fragen „about the market“. Auch die Einleitung nennt die Rechnung.
+- **18:** zwei Sätze in Abschnitt 8, Tabelle S36 in S15. Der Satz zur Zahlung steht nur unter der Pivot-Regel und ihren Abwandlungen; so sagt es der Text.
+- **19:** Halbsatz in Abschnitt 5. **20:** „not the same six“ in der Zusammenfassung; gemini-neon-high „on the small rounds only“ in der Einleitung.
+
+Der Artikel hat 23063 Wörter statt 22869.

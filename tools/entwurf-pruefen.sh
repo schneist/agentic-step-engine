@@ -27,7 +27,7 @@ roh() {
   [ -n "${ASE_ROH:-}" ] || { mkdir "$d/roh" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v62.tgz | tar -xz -C "$d/roh" fragen serie || return 1; }
   python3 "$k/begruendungen/artikel.py" "$auction" "${ASE_ROH:-$d/roh}"
 }
-zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
+zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
 tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$1" "$2"); }
 namen=(); pids=()
 start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!); }
@@ -46,6 +46,8 @@ start tab3b        tabelle tab3b "$z"
 start ungueltig    python3 "$auction/agents/gegenprobe_ungueltig.py" tabelle "$z" "$e" "$k/anhang-c-paper1.md"
 start knappheit    python3 "$auction/agents/gegenproben.py" knappheit "$z"
 start zwanzig      python3 "$auction/agents/gegenproben.py" zwanzig
+start ausrechnen   python3 "$auction/agents/gegenproben.py" ausrechnen "$z"
+start rabattsatz   python3 "$auction/agents/gegenproben.py" rabattsatz "$z"
 start s3c          python3 "$auction/agents/frage_ueberschuss.py" "$z"
 start kosten       python3 "$auction/agents/kosten_artikel.py" --check "$z"
 wait "${pids[@]}"   # die zwei langen danach, damit nicht mehr Prozesse laufen als nötig

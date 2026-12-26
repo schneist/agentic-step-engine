@@ -804,7 +804,7 @@ tolerance; for haiku, sonnet and opus the gaps lie within 4.95 points of those w
 the gap with the figures given comes from other days, and we do not assess it.
 
 *haiku, sonnet and opus.* With the numbers renamed as contracts (A) they state them in 217, 214 and 213 of 222, against 220 to 222 with the figures given; for sonnet and opus the fall is
-small, but its interval lies below zero (-3.60 points, -6.76 to -1.35; -4.05, -7.66 to -0.90). Asked only to work the figures out (D) they give them in 221, 222 and 222 of 222. C less B is -74.77,
+small, but its interval lies below zero (-3.60 points, -6.76 to -1.35; -4.05, -7.66 to -0.90). Asked only to work the figures out (D) they give them in 221, 222 and 222 of 222. Under pay-as-bid with the figures in parts (C) they state them in 50 of 222, 0 of 222 and 8 of 218 valid answers. C less B is -74.77,
 -97.30 and -95.43 points; between pay-as-bid and the pivot rule with the figures given it was -79.73, -97.75 and
 -97.29 points (the earlier trials of 7 and 16 December). haiku departs under pay-as-bid here as it did with the figures given (43 of 222).
 
@@ -812,6 +812,26 @@ small, but its interval lies below zero (-3.60 points, -6.76 to -1.35; -4.05, -7
 99.32 and 100.00 % of the optimum under the pivot rule and 81.50, 92.93 and 98.90 % under pay-as-bid (90
 round-runs each, opus under pay-as-bid 86); the eight reach 66.87 to 99.51 % under the pivot rule (77 to 90
 round-runs).
+
+*The market with figures only worked out.* Decided on after the results were known; it needed no new call and no new clearing (`agents/gegenproben.py ausrechnen`). Table S9a clears the figures of D as if they had been stated, and sets them against the statements of B: the same pivot market, buyers and contracts, another question to the agents.
+
+**Table S9a.** Surplus of the pivot market on the small rounds, in % of the optimum, over the round-runs in which every answer is valid (their number in brackets). The difference is over the rounds with such a run in both arms, each counted once with the mean of its runs, with 95 % intervals from drawing the rounds again.
+
+| model | worked out only (D), % of the optimum | asked under the pivot rule (B), % of the optimum | D less B, points | rounds in both |
+|---|---|---|---|---|
+| haiku | 100.00 (90) | 100.00 (90) | 0.00 (0.00 to 0.00) | 30 |
+| sonnet | 100.00 (90) | 99.32 (90) | +0.68 (0.00 to +1.90) | 30 |
+| opus | 100.00 (90) | 100.00 (90) | 0.00 (0.00 to 0.00) | 30 |
+| kimi-k2.5 | 100.00 (87) | 86.39 (77) | +14.94 (+6.84 to +25.91) | 30 |
+| glm-5 | 99.78 (90) | 74.22 (85) | +25.69 (+14.29 to +38.81) | 30 |
+| deepseek-v3.2 | 99.72 (85) | 84.27 (83) | +15.60 (+9.62 to +22.90) | 30 |
+| qwen3-235b | 100.00 (90) | 95.42 (90) | +4.58 (+1.27 to +9.68) | 30 |
+| nova-pro | 99.95 (84) | 92.73 (78) | +8.36 (+0.86 to +22.15) | 29 |
+| mistral-large-3 | 100.00 (90) | 99.51 (90) | +0.49 (+0.02 to +1.47) | 30 |
+| gpt-oss-120b | 99.97 (90) | 77.95 (90) | +22.02 (+14.64 to +31.46) | 30 |
+| gemma3-27b | 99.43 (90) | 66.87 (89) | +32.25 (+12.45 to +57.67) | 30 |
+
+With all 8 comparisons of the eight tested at once the interval of mistral-large-3 reaches zero (0.00 to +2.03); the other seven stay above it. The averages hide single rounds: the lowest round-run in D reaches 74.6 % of its optimum (glm-5 and gemma3-27b, the same round), the next model's lowest 77.0 % (deepseek-v3.2), and the other five stay at 98.2 % or above. Taken alone, with the others truthful, 0 to 5 answers of each of the eight in D cost their own buyer something (at most 315), against 5 to 61 in B.
 
 *The parts.* Of the 180 figures, 2 are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price or a part of another figure. The second part is a fifth to a half of the figure.
 
@@ -1186,3 +1206,18 @@ haiku, sonnet and opus with their tool's text, three runs; the Gemini models one
 | gemini-neon-high | half | 55 of 55 | 42 | 42 | 0 |
 
 *Twenty answers near the line.* A model that states the truth in 88.0 % of its answers gives at least 18 true ones among 20, so passes the line of 90 %, in 56.3 % of all samples of 20; at the 88.2 % of Qwen4-35B-A3B it is 57.6 % (binomial distribution, answers taken as independent).
+
+*What the question says about the payment.* Under the pivot rule every question says that the payment "can be less than the suppliers are paid for your orders, and it can be below nothing". In rounds without a quantity discount neither can happen (Proposition 1 (c)). These are the rounds of 37 of the 74 buyers of the small rounds and of 309 of the 595 of the large ones. Table S36 counts true statements in both kinds of round (`agents/gegenproben.py rabattsatz`). On the large rounds the share is lower with a discount for 3 of the eight, higher for 1, and the interval holds zero for 4. The two kinds of round differ in their suppliers and buyers as well, and no arm leaves the sentence out, so this does not show what the sentence does.
+
+**Table S36.** True statements of the valid answers under the pivot rule, by whether the suppliers of the round give a quantity discount. The difference in points, with 95 % intervals from drawing the 40 rounds of each kind again.
+
+| model | small, no discount | small, discount | large, no discount | large, discount | large: discount less none, points |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 68 of 109 (62.4 %) | 60 of 105 (57.1 %) | 613 of 916 (66.9 %) | 602 of 848 (71.0 %) | +4.07 (+0.24 to +7.92) |
+| glm-5 | 45 of 110 (40.9 %) | 37 of 111 (33.3 %) | 408 of 918 (44.4 %) | 300 of 851 (35.3 %) | -9.19 (-13.59 to -4.77) |
+| deepseek-v3.2 | 68 of 108 (63.0 %) | 65 of 108 (60.2 %) | 614 of 916 (67.0 %) | 522 of 848 (61.6 %) | -5.47 (-10.23 to -0.72) |
+| qwen3-235b | 40 of 111 (36.0 %) | 46 of 111 (41.4 %) | 476 of 922 (51.6 %) | 442 of 857 (51.6 %) | -0.05 (-6.42 to +6.30) |
+| nova-pro | 52 of 110 (47.3 %) | 57 of 110 (51.8 %) | 506 of 922 (54.9 %) | 452 of 855 (52.9 %) | -2.02 (-7.85 to +3.85) |
+| mistral-large-3 | 25 of 111 (22.5 %) | 27 of 111 (24.3 %) | 185 of 926 (20.0 %) | 185 of 858 (21.6 %) | +1.58 (-2.82 to +6.01) |
+| gpt-oss-120b | 36 of 111 (32.4 %) | 36 of 111 (32.4 %) | 322 of 927 (34.7 %) | 252 of 857 (29.4 %) | -5.33 (-9.82 to -0.86) |
+| gemma3-27b | 24 of 111 (21.6 %) | 32 of 111 (28.8 %) | 329 of 927 (35.5 %) | 341 of 858 (39.7 %) | +4.25 (-2.69 to +11.10) |
