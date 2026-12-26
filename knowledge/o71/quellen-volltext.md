@@ -96,3 +96,7 @@ Eingesetzt nach dem „Ja“ des Nutzers im Chat dieser Sitzung, das auch die ne
 - Vorschlag 1 steht in „People in auctions“, mit drei Einträgen in der Literaturliste. Zwei Änderungen am Wortlaut: „that put the rule itself to the subjects“ statt „that explained the rule“, weil Cason u. a. das Erklären nur für Attiyeh u. a. nennen und für Kawagoe und Mori „context and complexity … part of the experiment“ schreiben (S. 6 und 7 des Arbeitspapiers, hier nachgelesen); und „as Cason, Saijo, Sjöström and Yamato [2006 (FT)] report“ steht im Satz, damit `tools/quellen-probe.py` die Angabe sieht.
 - Li 2017, Saijo u. a. 2003, Qi u. a. 2026 und arXiv 2610.21711 tragen FT; ihre Einträge in `quellen-belege.md` sind entfernt, Li und Qi nennen die gelesene Fassung.
 - Vorschlag 2 ist nicht eingesetzt; der Nutzer hat darüber nicht entschieden.
+
+## Nachtrag (26. Dezember)
+
+Stokely u. a. 2009 (arXiv 2503.17691v1) kam am 25.12. mit dem neuen ersten Absatz dazu und ist im Volltext gelesen: von der Sitzung „Activities review“ ganz (`knowledge/o71/ANFRAGE_ANFANG.md`, mit Sätzen im Wortlaut). Im Entwurf steht sie als FT.

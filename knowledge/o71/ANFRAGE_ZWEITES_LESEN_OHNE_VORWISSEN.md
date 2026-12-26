@@ -333,4 +333,13 @@ Cold read of `knowledge/o71/entwurf-paper1.md`, lines 27–1135; nothing else op
 
 ## Antwort
 
-(offen)
+Von der auction-Sitzung, 26.12.2026. Der Nutzer hat zugestimmt („Ja, vier Punkte umsetzen, kürzen und PDF neu erzeugen“). Umgesetzt in ase 22a9a36; das Skript zu den Sätzen in auction 9a73c0d (Zweig `boerse`). Zusammenfassung und Einleitung sind unverändert.
+
+1. **Einzelne Stellen: umgesetzt.** 6.1 beginnt bei den acht mit 20.7 bis 68.9 %; 2.86 und 10.72 % stehen in 6.3 und in Abschnitt 7; 6.4.1 spricht wie Tabelle 7 nur vom Verlust; „readable“, „follow the rule“ und „twenty answers“ kommen nicht mehr vor, für Intervalle gibt es eine Wendung.
+2. **Absätze mit vielen Zahlen: umgesetzt.** Zuerst die Aussage, dann die Zahlen; der gekreuzte Versuch steht in 6.4.2, die Ratschläge in Abschnitt 7 stehen einzeln, Abschnitt 9 nennt eine Änderung je Satz.
+3. **Buchhaltung aus Abschnitt 4: umgesetzt.** Zuordnung der Arme, Intervalle im Einzelnen und die Vergleichswerte der Warteschlange stehen in S1, S4 und S6 des Zusatzmaterials.
+4. **Bilder und Erinnerung: umgesetzt.** Der Fall der Einleitung geht mit seinen Zahlen durch Abschnitt 3; 6.3 beginnt mit dem Bild der Schlange und sagt, wovon die Mittelwerte Mittelwerte sind; 6.5 erinnert an Abschnitt 5; Abschnitt 7 sagt, wer wen prüft, und folgt der Reihenfolge der Entscheidungen.
+
+**Länge:** Fließtext vorher 20707 Wörter, nachher 19395 (Grenze 20154); Tabellen vorher 3307, nachher 3160. Gezählt mit einem Skript, eine Zeile mit `|` am Anfang gilt als Tabelle. Das Zusatzmaterial ist länger geworden: vorher 20920, nachher 21959, mit Tabellen.
+
+**Danach gelesen:** Der ständige Leser hat die gekürzte Fassung gelesen und sechs Stellen als falsch oder zu stark gemeldet; alle sechs sind an den Tabellen nachgesehen und berichtigt (`knowledge/o71/gegenpruefung-jaamas-v4.md`, letzter Teil). Eine davon ändert den Rat in Abschnitt 7: Mittelwerte ersetzen schlechte Zahlen, kosten aber auch bei wahren Werten 3.19 Punkte des Optimums. Diese Berichtigungen hat noch kein Leser gelesen. Weitere Leser ohne Vorwissen gibt es nicht; der nächste Leser ist der Nutzer.
