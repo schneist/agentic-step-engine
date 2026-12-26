@@ -28,7 +28,8 @@ roh() {
   [ -n "${ASE_ROH:-}" ] || { mkdir "$d/roh" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v62.tgz | tar -xz -C "$d/roh" fragen serie || return 1; }
   python3 "$k/begruendungen/artikel.py" "$auction" "${ASE_ROH:-$d/roh}"
 }
-zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
+fehler73() { mkdir "$d/roh73" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v73.tgz | tar -xz -C "$d/roh73" && python3 "$auction/agents/round73/fehler73.py" "$d/roh73/v73"; }
+zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe,versuch73,ungueltig73,fehler73,kosten}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
 tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$1" "$2"); }
 namen=(); pids=()
 start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!); }
@@ -52,6 +53,9 @@ start rabattsatz   python3 "$auction/agents/gegenproben.py" rabattsatz "$z"
 start s3c          python3 "$auction/agents/frage_ueberschuss.py" "$z"
 start kosten       python3 "$auction/agents/kosten_artikel.py" --check "$z"
 wait "${pids[@]}"   # die zwei langen danach, damit nicht mehr Prozesse laufen als nötig
+start versuch73    python3 "$auction/agents/round73/auswertung73.py" --steht-in "$z"
+start ungueltig73  python3 "$auction/agents/round73/ungueltig73.py" tabelle "$z"
+start fehler73     fehler73
 start runden       python3 "$auction/agents/gegenproben.py" runden "$z"
 start eingabe      python3 "$auction/agents/eingabe_zaehlen.py" --artikel "$z"
 start anhang-c     python3 "$k/anhang-c-paper1.py" "$auction" --entwurf "$e"

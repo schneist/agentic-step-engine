@@ -35,6 +35,9 @@ ARMS = (
     ("v67", "fragen/zusammen", "round67/zusammen.json", False),
     ("v67", "fragen/rechnen", "round67/rechnen.json", False),
     ("v67", "fragen/alt-pay-as-bid", "round67/alt-pay-as-bid.json", False),
+    ("v73", "v73/fragen/melden", "round73/melden.json", True),
+    ("v73", "v73/fragen/rechnen", "round73/rechnen.json", True),
+    ("v73", "v73/fragen/gemeldet", "round73/gemeldet.json", True),
 )
 
 
@@ -90,7 +93,11 @@ def main(argv):
             # the text of a large question needs the round as the exchange loads it (stage times), not its clearing
             regeln.cleared = lambda bids, orders: (*regeln.load(bids, orders), None)
             rounds = planer.draw_gross(json.loads((repo / spec["round40"]).read_text()))
-            make = lambda r, n, rule: melden_gross.prompt(r, n, rule, cap if rule == "list-price" else None)
+            if spec.get("lage"):
+                rounds = melden.lage_teile(rounds, spec["lageSeed"])
+                make = lambda r, n, rule: melden_gross.lage_prompt(r, n, rule, rechnen=bool(spec.get("rechnen")), gemeldet=bool(spec.get("gemeldet")))
+            else:
+                make = lambda r, n, rule: melden_gross.prompt(r, n, rule, cap if rule == "list-price" else None)
         else:
             regeln.cleared = clearing  # drawing the small rounds again needs the solver
             rounds = melden.draw(spec)
@@ -175,6 +182,14 @@ def main(argv):
              "**C, in parts, pay-as-bid.** As B, with the paragraph \"What you pay\" of pay-as-bid (B.1).", "",
              "**D, work them out.** The whole question:", "", quote(q("v67", "fragen/rechnen", SMALL, "pivot")), "",
              "**E, given, pay-as-bid.** The question of B.2 with the paragraph \"What you pay\" of pay-as-bid (B.1).", ""]
+    lb, ld, lg = (q("v73", f"v73/fragen/{x}", LARGE, "pivot") for x in ("melden", "rechnen", "gemeldet"))
+    extra = changed(ld, lg)
+    assert len(extra) == 1 and lg.replace(extra[0] + "\n", "", 1) == ld
+    lines = [x for x in ld.split("\n") if x.startswith("- order")]
+    assert lines and all(any(y.startswith(x) for y in lb.split("\n")) for x in lines)  # B adds the time of each stage
+    body += [f"**On the large rounds** B and D are worded the same way, with the periods in milliseconds; B, a question to the market, also gives the time of each stage at each supplier, as in B.1. In D the orders of `kunde-{BUYER}` of the round `{LARGE}` read:", "",
+             fields(lines), "",
+             "**D', work them out, told of the exchange.** As D, with one paragraph more, after the first:", "", quote(extra[0]), ""]
     Path(argv[1]).write_text("## Appendix B: the wording of the questions\n\n" + "\n".join(body), newline="\n")
     print(f"{total} questions compared, 0 differ; system text {words} words")
     return 0

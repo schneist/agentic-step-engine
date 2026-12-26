@@ -18,7 +18,7 @@ Zu [entwurf-paper1.md](entwurf-paper1.md), seit 22.12. statt [anhang-b.md](anhan
 
 ## Appendix B: the wording of the questions
 
-Every call sends one question as one text, with no further turn. The texts are written by a script from the functions that made the questions of the series; before writing, it built all 3487 questions of these arms again and found each the same, byte for byte, as the file that was sent. What a tool or a platform puts before the question is in Table 1. The names of the stages are German: *reparatur* is a repair, *bericht* a report; *gross* and *klein* mean large and small.
+Every call sends one question as one text, with no further turn. The texts are written by a script from the functions that made the questions of the series; before writing, it built all 5272 questions of these arms again and found each the same, byte for byte, as the file that was sent. What a tool or a platform puts before the question is in Table 1. The names of the stages are German: *reparatur* is a repair, *bericht* a report; *gross* and *klein* mean large and small.
 
 ### B.1 Large rounds
 
@@ -229,11 +229,19 @@ Only the paragraph "What you pay" changes (Section 5).
 
 **E, given, pay-as-bid.** The question of B.2 with the paragraph "What you pay" of pay-as-bid (B.1).
 
+**On the large rounds** B and D are worded the same way, with the periods in milliseconds; B, a question to the market, also gives the time of each stage at each supplier, as in B.1. In D the orders of `kunde-0` of the round `klein-3p-grosser-rabatt-0` read:
+
+> - order "o0": one run of bericht. When it is done, the buyer's client pays the buyer 735 for it, and a second client buys a copy of the result for 691. For every started 7000 ms until it is done, the buyer owes the client a penalty of 15, and staff kept standing by for it costs the buyer another 13.
+
+**D', work them out, told of the exchange.** As D, with one paragraph more, after the first:
+
+> A program will pass your figures on, as they are, to an exchange for agent work as the buyer's statement. The exchange decides by the statements of all buyers which orders are done, when, and what each buyer pays.
+
 ---
 
 ## Prüfvermerk
 
-- Alle 3487 Fragen der Versuche 42, 45, 61 bis 65 und 67 neu gebaut und Byte für Byte mit den gesendeten Fragedateien in den Archiven auf `rohdaten` verglichen: 0 Abweichungen (Ausgabe des Skripts). Der alte Anhang verglich 7 Fragen.
+- Alle 5272 Fragen der Versuche 42, 45, 61 bis 65, 67 und 73 neu gebaut und Byte für Byte mit den gesendeten Fragedateien in den Archiven auf `rohdaten` verglichen: 0 Abweichungen (Ausgabe des Skripts). Der alte Anhang verglich 7 Fragen.
 - Gegenprobe (`tools/gegenprobe.sh`): ein geändertes Wort im Text der doppelten Zahlung wird rot („questions are not as they were sent“).
 - Versuch 68 (seit 22.12. als `v68.tgz` auf `rohdaten`, `edd0838`): Seine Fragen sind dieselben Dateien wie die der Versuche 62 und 65 (`diff -r`, kein Unterschied); der Systemtext ist über seine SHA-256 geprüft. Nicht verglichen: die Kopien der Fragen auf dem Rechner des Autors.
 - Nicht enthalten: die Texte der Werkzeuge und die KI-Richtlinien der Organisation, die vor manchen Fragen standen. Sie sind nicht unsere Texte; Tabelle 1 nennt sie.
