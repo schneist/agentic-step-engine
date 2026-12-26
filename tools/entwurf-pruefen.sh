@@ -4,7 +4,8 @@
 #   tools/entwurf-pruefen.sh <auction-klon> <alter commit>
 # <alter commit>: die Fassung, gegen die gekürzt oder geändert wurde (meist origin/main). Gelesen wird knowledge/o71/ im Arbeitsstand.
 # ASE_ROH=<ordner>   fragen/ und serie/ aus v62.tgz (Zweig rohdaten von auction); fehlt er, packt das Skript sie selbst aus.
-# ASE_QUELLEN=<datei> Ausgabe eines Skripts, das hier nicht läuft (gegenproben.py zeitkosten, braucht v61.tgz), als Quelle für die Zahlen.
+# ASE_QUELLEN=<datei> Ausgaben von Skripten, die hier nicht laufen, aneinandergehängt, als Quelle für die Zahlen: gegenproben.py zeitkosten
+#                    (braucht v61.tgz) und eingabe_zaehlen.py origin/rohdaten (braucht den Zweig rohdaten; für die zwei Sätze in S8).
 # ASE_ERLAUBT=Z,Z    im neuen Text gerechnete Zahlen, für tools/zahlenprobe.py; die Rechnung steht im Bericht.
 # Druckt je Prüfung „ok“ oder „ROT“ mit dem Ende ihrer Ausgabe. Sind alle ok, merkt es sich den Stand der geprüften Dateien
 # (.git/entwurf-pruefen.gruen); tools/entwurf-pdf.sh macht ohne diesen Stand kein PDF dieses Entwurfs. --stand druckt ihn nur.
