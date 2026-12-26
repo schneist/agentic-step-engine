@@ -969,6 +969,12 @@ lessons:
   - { id: "L#133", type: lesson, status: recorded, source: "findings.md#L#133", verified: 2026-12-25, title: "Wortmuster: gefunden und übersehen je Merkmal statt gleicher Etiketten", files: [knowledge/o71/begruendungen/zaehlen.py] }
   - { id: "L#134", type: lesson, status: recorded, source: "findings.md#L#134", verified: 2026-12-25, title: "vorlage-probe.py: verschieden viele Läufe nur mit den Zahlen je Lauf", files: [tools/vorlage-probe.py] }
   - { id: "L#135", type: lesson, status: recorded, source: "findings.md#L#135", verified: 2026-12-25, title: "pre-commit: Einleitung und Zusammenfassung ohne Vorwissen gelesen", files: [.githooks/pre-commit] }
+  - { id: "L#136", type: lesson, status: recorded, source: "findings.md#L#136", verified: 2026-12-26, title: "kuerzungsprobe: eine wortgleiche alte Antwort zu einem geänderten Satz braucht „neu geprüft“", files: [tools/kuerzungsprobe.py] }
+  - { id: "L#137", type: lesson, status: recorded, source: "findings.md#L#137", verified: 2026-12-26, title: "kuerzungsprobe: neuer Satz mit Größenwort ohne Zahl braucht ein Maß", files: [tools/kuerzungsprobe.py] }
+  - { id: "L#138", type: lesson, status: recorded, source: "findings.md#L#138", verified: 2026-12-26, title: "vorlage-probe: ein Rat nennt, was er bringt, was er kostet und was nicht gemessen ist", files: [tools/vorlage-probe.py] }
+  - { id: "L#139", type: lesson, status: recorded, source: "findings.md#L#139", verified: 2026-12-26, title: "entwurf-pdf: jede Dezimalzahl des Anfangs steht in den Ergebnissen", files: [tools/entwurf-pdf.sh] }
+  - { id: "L#140", type: lesson, status: recorded, source: "findings.md#L#140", verified: 2026-12-26, title: "Ein Befehl für alle Prüfungen des Entwurfs, zugleich, vor dem PDF", files: [tools/entwurf-pdf.sh] }
+  - { id: "L#141", type: lesson, status: recorded, source: "findings.md#L#141", verified: 2026-12-26, title: "zweig-stand meldet einen fehlenden Hook; Wirkung des Stop-Hooks prüfen", files: [tools/zweig-stand.sh] }
 evals:
   - id: eval.1
     type: eval
