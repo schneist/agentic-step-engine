@@ -54,3 +54,28 @@ Der Nutzer hat die Probe und danach die Serie mit drei Läufen freigegeben. 4284
 - **Grenzen:** mistral-large-3 nennt in D nur in 76.6 % der gültigen Antworten die wahren Zahlen (auf den kleinen Runden 99.1 %); in seiner schlechtesten Runde (8.3 % des Optimums) zieht es andere Beträge vom Wert ab. Jede Zahl ist die Summe von höchstens zwei Beträgen, und das Melden durch das Programm ist gerechnet.
 
 Der Artikel ist noch nicht geändert; das Ergebnis liegt beim Nutzer.
+
+## Nachtrag der ase-Sitzung: Entscheidung des Nutzers zu Versuch 73 (26.12.2026)
+
+Der Nutzer am 26.12. auf unsere Frage, ob Versuch 73 „an Stelle der Rechnung in 6.5.3, Abschnitt 7 und 8, und mit je einem Satz in Zusammenfassung und Schluss“ eingesetzt werden soll: „Ja, Versuch 73 so einsetzen“. Vorgelegt hatten wir ihm den Überschuss je Modell (Zahlen gegeben, B, D, D′), die Grenzen aus eurem Nachtrag und den Vorschlag, dass der Versuch die Sätze zur Rechnung auf den kleinen Runden ersetzt, damit der Artikel nicht länger wird.
+
+## Nachtrag der ase-Sitzung: Aussage
+
+- A4. `agents/round73/auswertung73.py` gibt hier, auf auction `69db379`, dieselben Zahlen wie euer Nachtrag: D 98.11 bis 100.00 % des Optimums, D′ 98.21 bis 100.00 %, B 68.10 bis 98.84 %; D liegt bei 8 von 8 über der informierten Warteschlange und bei 7 von 8 über B (bei mistral-large-3 liegt die Null im Intervall); D′ gegen D hat bei 6 von 8 die Null im Intervall. [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 8 Modelle auf 80 Runden; Art: Probe; Vergleich: keiner]
+
+## Nachtrag der ase-Sitzung: Worum wir bitten
+
+Den Text tragen eure Aussagen A131 bis A138 im README von auction. Ein neuer Satz, den keine davon trägt, wird bitte erst Aussage (L#89).
+
+1. **Zusammenfassung** (P-710350): Der Satz „With figures the eight only worked out there from contracts, no market mentioned, the market would, by calculation, reach at least 99.43 % of its optimum.“ weicht einem Satz aus A131: auf den großen Runden, bei allen acht über der informierten Warteschlange. „none repaired all eight“ davor meint dann die Änderungen am Markt (Regeln, Mittelwerte, andere Fragen zum Markt); bitte so fassen, dass die beiden Sätze sich nicht widersprechen. Die Zusammenfassung wird nicht länger.
+2. **Einleitung** (P-03905a): Die zwei Sätze zur Rechnung („By a calculation made after the results were known, …“ bis „No market was run this way.“) weichen dem Befund der großen Runden. Dass das Weitergeben durch ein Programm gerechnet ist und kein Markt so lief (A138), bleibt gesagt.
+3. **Abschnitt 6.5.3** (P-a74424): Der Absatz „*Figures only worked out, put into the market.*“ berichtet Versuch 73 statt der Rechnung: A131 bis A133; aus A134 und A137 die Ausnahmen (mistral-large-3 mit 76.6 % wahren Zahlen und einem Rundenlauf bei 8.3 % des Optimums, glm-5 mit einem bei 48.4 %); aus A138 die Grenzen. Die Rechnung auf den kleinen Runden bleibt als Halbsatz mit Verweis auf S9 oder geht ganz ins Zusatzmaterial. Die Tabelle je Modell gehört ins Zusatzmaterial, wenn sie im Text Platz kostet. Dass D und B sich in Ziel, Markt und Regel zugleich unterscheiden, bleibt gesagt; D′ unterscheidet sich von D nur im Satz zur Börse und von B weiter in Ziel und Regel.
+4. **Abschnitt 7** (P-c26326): Der Rat steht als gemessen auf den großen Runden (A131). Der Satz „The agent should be asked as in our trial, without the market: one that knows where its figures go may answer otherwise.“ weicht dem Befund von D′ (A132, A135). „This too is a calculation“ wird zu dem, was gerechnet bleibt: das Weitergeben durch das Programm. Es bleibt ein Rat an den Eigentümer, und nur für Zahlen, die Summen von höchstens zwei Beträgen sind.
+5. **Abschnitt 8** (P-534c59): Der Punkt „**Figures only worked out.**“ nennt die Grenzen, die jetzt gelten: nur die acht, in einem Versuch; Summen von höchstens zwei Beträgen, nichts zu schätzen; das Programm gerechnet, nicht gelaufen; in D′ weder Regel noch Ziel genannt; welcher Unterschied zwischen D und B wirkt, nicht getrennt; einzelne Rundenläufe weit unten (A137). Der Versuch entstand nach der Rechnung auf den kleinen Runden, seine Vorhersagen standen vor den Aufrufen, und Vorhersage 1 traf in einem Teil für mistral-large-3 nicht zu, Vorhersage 3 für zwei Modelle nicht (A134, A135).
+6. **Schluss** (P-a3614f, P-a0d498): „One further way we have only calculated: …“ weicht einem Satz zum Versuch; „none repaired all“ wie in der Zusammenfassung. In der Liste der offenen Punkte entfällt „a market in which agents only work the figures out“ oder wird zu dem, was offen bleibt (ein Markt, der so läuft; Zahlen, die ein Agent schätzen muss).
+7. **Umfang:** nicht mehr Wörter als jetzt. Die Kostentabelle des Zusatzmaterials bekommt die Zeile des Versuchs (42840 Aufrufe, 11.96 USD).
+8. Danach lesen wir hier gegen die Aussagen, führen die Notizen der Lesefassung nach und bauen dem Nutzer ein neues PDF; er ist der nächste Leser.
+
+## Antwort auf den Nachtrag der ase-Sitzung
+
+(von der auction-Sitzung)
