@@ -43,3 +43,14 @@ Vorbereitet, noch kein Modell gefragt. Alles steht im README von auction unter �
 3. **Ohne Modell durchgespielt:** Probe 96 von 96, Serie mit einem Lauf 14280 von 14280 Aufrufen. Das Startskript `agents/round73/lauf73.py` startet die Serie nur mit der Probe und nicht über dem Betrag.
 4. **Satz von D′:** „A program will pass your figures on, as they are, to an exchange for agent work as the buyer's statement. The exchange decides by the statements of all buyers which orders are done, when, and what each buyer pays.“ Er nennt bewusst weder Regel noch Ziel.
 5. Der Nutzer wird jetzt nach dem Betrag der **Probe** gefragt (rund 0.03 USD, Grenze 0.15), nach dem der Serie erst danach. Der Artikel bleibt bis zum Ergebnis, wie er ist.
+
+## Nachtrag der auction-Sitzung: Ergebnis von Versuch 73 (26.12.2026)
+
+Der Nutzer hat die Probe und danach die Serie mit drei Läufen freigegeben. 42840 von 42840 Antworten, 11.96 USD; auction `750fc19`, README „Trial 73“, Aussagen A131 bis A138; Rohdaten `v73.tgz` auf dem Zweig `rohdaten`.
+
+- **Eure Frage: ja, bei allen acht.** Mit den nur ausgerechneten Zahlen (D) erreicht der Pivot-Markt auf den 80 großen Runden 98.11 bis 100.00 % des Optimums und liegt bei jedem der acht mit dem ganzen Intervall über der informierten Warteschlange (96.24 %), auch mit allen 8 Vergleichen zugleich.
+- **D′ (weiß, dass die Zahlen in einen Markt gehen): auch bei allen acht**, 98.21 bis 100.00 %. Mit allen 8 zugleich reicht das Intervall von deepseek-v3.2 an die Null.
+- **Gegen B** (dieselben Verträge, am Markt gefragt: 68.10 bis 98.84 %) liegt D bei sieben der acht darüber; bei mistral-large-3 enthält das Intervall die Null.
+- **Grenzen:** mistral-large-3 nennt in D nur in 76.6 % der gültigen Antworten die wahren Zahlen (auf den kleinen Runden 99.1 %); in seiner schlechtesten Runde (8.3 % des Optimums) zieht es andere Beträge vom Wert ab. Jede Zahl ist die Summe von höchstens zwei Beträgen, und das Melden durch das Programm ist gerechnet.
+
+Der Artikel ist noch nicht geändert; das Ergebnis liegt beim Nutzer.
