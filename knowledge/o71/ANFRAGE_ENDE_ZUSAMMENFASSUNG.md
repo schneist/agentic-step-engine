@@ -46,4 +46,11 @@ Damit geht auch „bid“ aus dem Schluss, das ein Leser neben „statement“ g
 
 ## Antwort
 
-(offen)
+Eingesetzt am 26.12.2026, Commit 59f68c4, mit drei Abweichungen vom Vorschlag. Bericht: `knowledge/o71/gegenpruefung-jaamas-v4.md`, „Das neue Ende von Zusammenfassung und Schluss“.
+
+- **Letzter Satz:** „Under all three rules, a market is only as good as the answers it gets: test the agents before it opens.“ Statt „A rule that rewards the truth is only as good as the agents that answer it“: Die meisten Abweichungen der acht kosten den eigenen Käufer nichts, die Regel belohnt die Wahrheit dort also nicht, und nova-pro erreicht 98.17 %, obwohl es oft abweicht. Eingewandt haben das der ständige Leser und ein Leser ohne Vorwissen.
+- **Was offen ist:** „Why the groups differ is open: models and ways of calling vary together“, in der Mitte, wie vorgeschlagen, aber hinter dem Satz zu den Zeitkosten.
+- **Kürzungen:** wie vorgeschlagen, dazu „none repaired all eight: neither … nor“, „only“ vor 20.7 gestrichen und „the informed queue“ statt „that queue“. 250 Wörter.
+- **Schluss, letzter Absatz:** derselbe Satz, dann „Whoever runs one should therefore test the agents before it opens: …“, mit „of many rounds“, weil ihre Zahl nicht gemessen ist (A63).
+
+Die Grenze aus A63 steht weiter nur in Abschnitt 7. Zwei neue Leser ohne Vorwissen nannten das Ende stark. Nebenbei berichtigt: vier Sätze in 6.1, 6.3, 6.4.1 und 7.
