@@ -152,11 +152,11 @@ P-eb965d | haiku does not just return figures and does react to pay-as-bid, yet 
 P-42691d | Who the coordinator is, what it decides and what it does not see. | Says whom the advice is for. | New opening. Is "an office of a company" the picture you had in mind?
 P-12eb95 | Why advice is needed: the guarantee of the rule says nothing about agents that do not give the best answer. | Turns the results into the lesson of the paper.
 P-2ea87d | The advice follows the order of the decisions: test; use the pivot rule if the figures are good enough; otherwise change the rule, the use of the figures, or the task. | A map of the section. | New. Is this the order in which you would decide?
-P-a7bd98 | Advice 1: test whether the agent states the truth under the rule with known answers, and clear once to see the cost. | The main practical message.
+P-a7bd98 | Advice: test the agent first, in two tests: does it state the truth where the answer is known, and what do its errors cost when its stated figures are cleared. | The main practical message. | Now says who is tested and how. Clear enough to act on?
 P-d18873 | Advice: choose the rule for the agents that come; a coordinator who knows which models answer can test them under each rule. | Use of Section 6.2.
 P-12ca6e | Advice: if the costs of time come out wrong, use averages in their place, not zero, and keep the question as it is. | Use of Section 6.3. | Now one piece of advice per paragraph. Is it clear what a coordinator should do?
 P-dfe893 | Advice: or let the agents choose in a queue, with room to reason. | Use of the agent queue in Section 6.3.
-P-f5d314 | Advice 5: state the rule, and state it correctly; a check under the pivot rule does not show what a wrong or missing description would do. | Use of Sections 6.5.1 and 6.5.2. | New: ties this advice to keeping and moving.
+P-f5d314 | Advice: state the rule, and state it correctly; a check under the pivot rule does not show what a wrong or missing description would do. | Use of Sections 6.5.1 and 6.5.2. | New: ties this advice to keeping and moving.
 P-3e1296 | Our results fit earlier work and add urgency, cost and a comparison of rules. | Closes the circle to Section 2. | Partly repeats Section 2. Shorten?
 # 8
 P-3cbf41 | The limitations come in three groups: who states the truth, the repairs, and what was decided when. | Guides the reader through a long list. | New.
