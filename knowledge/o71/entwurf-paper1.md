@@ -33,10 +33,10 @@ Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.
 Scarce computing capacity is increasingly requested by agents built on language models. To share it by need, a market has to learn
 what each request is worth and what waiting costs (its cost of time). Under one rule, the Clarke pivot, the truth is always a best
 answer. Do language models give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
-Five, called through their providers' tools, stated them in at least 99 % of their answers; eight, called through a cloud API, in
-20.7 to 68.9 % of their valid answers on large rounds; for six of them, misstated costs of time lost more surplus (worth minus all
+Asked this way, five, called through their providers' tools, stated them in at least 99 % of answers; eight, called through a cloud API, in
+20.7 to 68.9 % of valid answers on large rounds; for six of them, misstated costs of time lost more surplus (worth minus all
 costs) than misstated worths. Why the groups differ is open: models and ways of calling vary together. Several changes helped
-some; none repaired all eight: neither two simpler payment rules, nor averages in place of the stated costs of time, nor, on small
+some; none repaired all eight: neither two simpler payment rules, nor averages in place of stated costs of time, nor, on small
 rounds, a different question. In a first-come queue instead of the market, six did far worse choosing a supplier than stating
 figures from which a program chose; with room to reason, six (not the same) came within 5 percentage points of a queue informed of
 the true figures. With truthful agents the market beat the informed queue by under 4 points; with seven of the eight it fell
@@ -82,13 +82,13 @@ coordinator could change: the payment rule, the use made of the figures, and the
 statement rests on, with payments scaled or shifted so that figures other than the true ones become a best
 answer, a sentence that names the stated worth and changes nothing, a question that describes no payment, and figures that have to be worked out.
 
-Told the figures directly, five models, called through their providers' tools, state them under the pivot rule in at least 99 % of their answers, in every way we called them. Eight further models, called through a cloud API and answering with a short JSON object, state
+Told the figures as in the example above, five models, called through their providers' tools, state them under the pivot rule in at least 99 % of their answers, in every way we called them. Eight further models, called through a cloud API and answering with a short JSON object, state
 them in only 20.7 to 68.9 % of their valid answers (those that can be read as figures) on the large rounds. For six of the eight, misstated costs of time alone
 cost more surplus there than misstated worths alone. With truthful agents the market gains under 4 points over the informed queue; with seven of the eight it falls below it. Asking pays only if the agents answer
 well; what is lost when they do not is the price of asking.
 
 *Another rule* helps some of them. Against the pivot rule, list prices reached more surplus for 3 of the eight and less for 3, and for 2 the difference is not clear; pay-as-bid
-reached more for 3, and for the other 5 the difference is not clear. Together, 4 of the eight gain from at least one of the two. We made this comparison after the results were known (Section 6.2; fewer differences stay clear when all are tested at once). What pay-as-bid added went to the coordinator, not to the buyers: in nearly every round they
+reached more for 3, and for the other 5 the difference is not clear. Together, 4 of the eight gain from at least one of the two. We made this comparison after the results were known (Section 6.2; fewer differences stay clear when all are tested at once, or when rounds with an invalid answer are not left out). What pay-as-bid added went to the coordinator, not to the buyers: in nearly every round they
 together kept less than under the pivot rule.
 
 *Another way to use the agents* can help most of them. For six of the eight, the market would have reached more with average
@@ -215,7 +215,7 @@ by which supplier and when. For a buyer b, v_b(x) is the worth of its orders don
 payment.
 
 The coordinator chooses the award by what is stated; we value it by what is true. The choice is called the *clearing*. Among
-feasible awards it takes the one with the largest *stated surplus* W(x) = Σ_b v_b(x) − c(x), with v_b(x) from the stated amounts and c(x) what the suppliers ask. We write x* for this award, W* for its stated surplus,
+feasible awards it takes the one with the largest *stated surplus* W(x) = Σ_b v_b(x) − c(x), with v_b(x) from the stated amounts and c(x) what the suppliers ask; if several tie, which one is taken can depend on the order in which the buyers are listed. We write x* for this award, W* for its stated surplus,
 and W_−b for the largest one without the orders of b. The problem is
 solved as a mixed-integer programme; every reported quantity is recomputed in exact integer arithmetic.
 All buyers of a round state at once and compete for the suppliers' capacity and places; an order whose cost of time is stated as 0 is
@@ -394,7 +394,7 @@ only moves it between them: a higher figure does not say that the buyers are bet
 the 80 large rounds. Where only some round-runs count, its value on these is given (95.96 to 96.42 %).
 
 **Intervals.** The 95 % intervals draw the rounds
-again with replacement. The answers and runs of a round stay together, because its buyers share suppliers and setting. Some intervals of Section 6.4 and those of Section 6.5.3 draw buyers instead (supplementary material S4). Where an interval holds zero, we say that no difference is shown.
+again with replacement. The answers and runs of a round stay together, because its buyers share suppliers and setting. That of gemma3-27b in two ways (Section 6.4.2) and those of Section 6.5.3 draw buyers instead (supplementary material S4). Where an interval holds zero, we say that no difference is shown.
 
 **Comparing the rules.** Table 4 compares the rules for each model on the same rounds: the surplus under pay-as-bid and under
 list prices less that under the pivot rule. It uses the rounds that have a round-run with every answer valid under both
@@ -403,6 +403,8 @@ better rule, we also give the result with all 16 comparisons tested at once (Bon
 
 **Reading the answers.** An answer is read from its first brace to its last. One with a formula or a draft in braces before its final JSON object is therefore invalid. We noticed this after the results were known and kept the reading. Reading the last whole object instead moves no share or value of the eight in Tables 2, 3, 7, 8, 9 and S3a by more than 2.40 points; one fall in Section 6.4.2,
 that of deepseek-v3.2 with room to reason, weakens (supplementary material S4). The trials of Table 6 read the last whole object from the start.
+
+**Invalid answers.** In Tables 2 to 5 a round-run with an invalid answer is left out. After the results were known we also counted it, with the buyer of that answer staying away: for 4 of 64 comparisons of the eight this changes whether a difference is shown (supplementary material S15). Where that weakens a finding, Section 6 says so.
 
 **Checks.** The solver is checked against complete enumeration on small rounds, and a second solver of another code base reaches the same optimum on all 80 large rounds. 23587 clearings were solved again afterwards: each award passed a check that does not call
 the solver, and each surplus was the stored one (S4 names them and those not solved again). Every count of a table comes from a script in the
@@ -422,9 +424,9 @@ the paragraph on what the buyer pays changes; the clearing stays as it is. The r
 
 - **Scaled.** The buyer pays twice, or half, the pivot payment. A best statement is then half, or
   double, the true figures (Corollary, Appendix A.3). Checked with the solver, with the others truthful: under twice the payment the scaled statement is a best one for
-  73 of the 74 buyers of our small rounds, and the true figures stop being one for 16 of them; under half of it for 74 and for 5.
+  73 of the 74 buyers of our small rounds (the program takes whole amounts, and an odd one has no exact half), and the true figures stop being one for 16 of them; under half of it for 74 and for 5.
 - **Shifted.** The buyer pays the pivot payment and 100 more, or 100 less, for each of its orders done. A best
-  statement is every worth less, or plus, 100 (Corollary, Appendix A.3): a shift, which no rescaling gives. A worth of
+  statement is every worth less, or plus, 100, with the costs of time unchanged (Corollary, Appendix A.3): a shift, which no rescaling gives. A worth of
   100 or less, which 7 of the 74 buyers have, is stated as 1 under the surcharge; the corollary does not cover this. Checked
   with the solver, it is a best one for 74 of 74 buyers under both; the true figures stop being one for 6 of them with 100 more and for 2 with 100 less.
 - **An inert sentence** that names the stated worth and says that it changes nothing. It shows whether a model moves as soon as the paragraph names the worth.
@@ -488,7 +490,7 @@ true surplus when every buyer of a round states at once, as a share of the optim
 80 large rounds (Qwen4-35B-A3B one run on rented machines, the eight three; Table 1). Lines: 95 % intervals from 2000 draws of the rounds with replacement (other draws than in Appendix C). The dot at the upper right stands
 for 10 models as called in (a), at 99.1 to 100.0 % and 100.0 % (haiku, sonnet and opus with and without the tool's text,
 gemini-hydrogen-low, gemini-neon-high on 23 rounds, 22 of them with every buyer, opus-low and sonnet-low in a second tool on 15 rounds), and for 4 in
-(b). Dashed in (b): the informed queue, 96.24 % over the 80 rounds. Shape and
+(b), where haiku, sonnet and opus without the tool's text, not drawn, would lie at the same point (S13). Dashed in (b): the informed queue, 96.24 % over the 80 rounds. Shape and
 colour: the way of calling, which is not separated from the model.
 
 *Four of the five.* haiku, sonnet, opus and gemini-hydrogen-low state the truth under the pivot rule in all 2380 answers, and the market is
@@ -500,7 +502,7 @@ statements true), while under pay-as-bid one round with sonnet ends at 100, 96.4
 the three are at the optimum under the pivot rule too, and at most 1.19 points from Table 2 under the other two rules (one run; supplementary material S13).
 
 *The eight.* Under the pivot rule the eight state the truth in 20.7 (mistral-large-3) to 68.9 % (kimi-k2.5) of their valid answers. With all buyers stating at once the market reaches 40.77 to 98.17 % of the optimum, for six of the
-eight less than under pay-as-bid; on the same rounds the interval of this difference does not hold zero for 3 of them (Table 4). Under pay-as-bid their shares of true statements fall less than those of the four, or rise (Table C.1), and seven of the eight understate a worth about as often there as under the pivot rule (at most 5.5 points
+eight less than under pay-as-bid; on the same rounds the interval of this difference does not hold zero for 3 of them (Table 4; for 2 if buyers with an invalid answer stay away). Under pay-as-bid their shares of true statements fall less than those of the four, or rise (Table C.1), and seven of the eight understate a worth about as often there as under the pivot rule (at most 5.5 points
 apart, Table C.5; six keep a median of 100.0 % of the worth); gpt-oss-120b does so 27.9 points more often. Four even state the
 truth more often under pay-as-bid (glm-5, qwen3-235b, mistral-large-3, gemma3-27b). Under
 list prices three overstate as sonnet and opus do (deepseek-v3.2, nova-pro, gpt-oss-120b; medians 843.9, 1157.4 and
@@ -563,7 +565,7 @@ pivot rule is not shown to come from the rule rather than from returning the fig
 The first repair to try is the rule itself. With agents that do not do what the pivot rule rewards, a rule without its guarantee may do better. In this comparison, decided on after Table 2 was known, at least one of the two simpler
 rules reaches more of the optimum than the pivot rule for 4 of the eight, with the whole interval above zero: qwen3-235b
 and gemma3-27b under both, mistral-large-3 under pay-as-bid, glm-5 under list prices. With all 16 comparisons tested at
-once this stays for 3: qwen3-235b and gemma3-27b under list prices, mistral-large-3 under pay-as-bid. The better rule of
+once this stays for 3: qwen3-235b and gemma3-27b under list prices, mistral-large-3 under pay-as-bid. The gain of qwen3-235b under pay-as-bid is no longer shown if buyers with an invalid answer stay away (+4.82 points, -0.22 to +10.13). The better rule of
 each of the 4 is ahead of the pivot rule in each of the 3 runs (Table C.4).
 
 **Table 4.** The rules on the same rounds: the surplus under pay-as-bid and under list prices less that under the pivot rule,
@@ -599,15 +601,14 @@ surplus than the pivot rule, 85.05 against 74.42 % of the optimum, but its buyer
 all orders to losing 7.01 % (Figure 4). With the eight, the buyers of a round together end below zero in 1331 of 1840
 round-runs under pay-as-bid, against 145 of 1846 under the pivot rule and 135 of
 1771 under list prices. The surplus that pay-as-bid adds for qwen3-235b, mistral-large-3 and gemma3-27b does
-not reach their buyers: they keep less than under the pivot rule in 77 of 79, 78 of 80 and 79 of 80 rounds. Under list prices the
-buyers keep more than under the pivot rule in 52 to 57 of 80 rounds for qwen3-235b, gemma3-27b and gpt-oss-120b, and in at most 42 of 80 for the other five (supplementary material S11). We decided on this calculation after the results were known.
+not reach their buyers: they keep less than under the pivot rule in 77 of 79, 78 of 80 and 79 of 80 rounds. Under list prices, whether the buyers keep more or less than under the pivot rule differs by model (supplementary material S11). We decided on this calculation after the results were known.
 
 ![Figure 4](abbildung-geldfluss-paper1.svg)
 
 **Figure 4.** Where the true worth of all orders goes, in %: mistral-large-3 on the 80 large rounds under the three rules, all buyers of a round
 at once, over all round-runs of three runs with every answer valid. We chose the model after the results, as
 the only one of the eight for which the gain under pay-as-bid stays with all 16 comparisons tested at once (Table 4). Left of the line: what
-the buyers together lose. "Coordinator keeps": what the buyers pay less what the suppliers get. "Orders not done" is no loss by itself: at the optimum
+the buyers together lose. "Coordinator keeps": what the buyers pay less what the suppliers get; under list prices these are the quantity discounts, which the coordinator does not pass on. "Orders not done" is no loss by itself: at the optimum
 16.81 % of the worth is not done either.
 
 *Against the informed queue.* The informed queue reaches about 96 % of the optimum (Section 4). For none of the 4 models with which a simpler rule reached more does the better simpler rule reach
@@ -617,7 +618,7 @@ informed queue under each of the three rules; nova-pro stays below it under list
 C.6). haiku, at the optimum under the pivot rule, falls below it under pay-as-bid
 (-3.43 points, -6.30 to -1.08).
 
-Why a simpler rule reaches more with some of these models is not measured. Under list prices five of the eight understate a cost of time less often than under the pivot rule, with the whole interval below zero (Table C.5, second part): glm-5, qwen3-235b and gemma3-27b, for which list prices reach more; mistral-large-3, for which no difference is shown; and deepseek-v3.2, for which they reach less. How often costs of time are understated therefore does not account for the difference by itself.
+Why a simpler rule reaches more with some of these models is not measured. How often costs of time are understated does not account for it by itself: under list prices such understatements are rarer for five of the eight, among them deepseek-v3.2, for which list prices reach less (Table C.5, second part).
 
 ### 6.3 Another way to use the agents
 
@@ -628,7 +629,7 @@ answers of Table 2, decided on after its results were known (Table 5); the agent
 **Table 5.** The pivot market with the figures the eight state (large rounds, three runs), and its difference to the informed queue, to the stated queue, and to the pivot market with the same stated worths and
 average amounts for the costs of time. In points of the optimum, with 95 % intervals from
 drawing the rounds again; a round counts once. † the interval does not hold zero with the 8 comparisons of the column tested at once either
-(not calculated for the first difference). A negative figure means that the alternative reaches more.
+(not calculated for the first difference). A negative figure means that the alternative reaches more. The first column counts round-runs and the differences count rounds, so subtracting one from the other does not give exactly what the alternative reaches.
 
 | model | market, % of optimum | less the informed queue, points | less the stated queue | less the market with average amounts for the costs of time |
 |---|---|---|---|---|
@@ -644,8 +645,7 @@ drawing the rounds again; a round counts once. † the interval does not hold ze
 *The market against the informed queue.* With truthful agents
 the market gains under 4 points over the informed queue. The pivot market with the statements of seven of the eight reaches 40.77 to
 87.40 %; with nova-pro 98.17 against 96.40 %. For the seven the whole 95 % interval of the difference lies below zero (from
--9.66 points for kimi-k2.5 to -55.47 for gemma3-27b), for nova-pro above it (+1.94, +0.43 to +3.47; Table C.6, where each round counts once). This comparison is not like with like, since the buyers of the informed queue know their true figures; it says what is at stake: with
-agents that answer like these seven, a market that asks does worse than a queue whose buyers know the truth.
+-9.66 points for kimi-k2.5 to -55.47 for gemma3-27b), for nova-pro above it (+1.94, +0.43 to +3.47; Table C.6, where each round counts once). If buyers with an invalid answer stay away, this last difference is no longer shown (+1.18, -0.35 to +2.68), and the seven stay below. This comparison is not like with like, since the buyers of the informed queue know their true figures.
 
 *The stated queue.* With the figures the agents stated to the market, a queue reaches 24.83 to 94.11 % of the
 optimum. The market is above it for 4 of the eight (3 with all 8 comparisons at once), for the other 4 the interval holds zero, and it is
@@ -669,7 +669,7 @@ is for one order at a time, not for the market. All arms serve the same orders i
 answered. *Choosing* ends lower than *stating* for 6 of the eight, by 40.28 to 82.71 points of the optimum, higher for gpt-oss-120b, by
 40.01 (25.56 to 60.07), and for kimi-k2.5 the interval holds zero (+1.07, -7.12 to +10.14); all 8 tested at once give the same. These differences are over three runs and the round-runs with every answer valid in both arms, so they are not those of the columns of Table 6. The six take the best option in 34.1 to 53.8 % of the
 decisions in which the cost of time changes it, and in 35.3 to 62.8 % of the others; gpt-oss-120b takes it in 99.7 and 98.8 %. Its large gain also reflects the lowest result by stating on these round-runs (54.41 %).
-The reading we had written down for this outcome before the calls was: let a program do the calculation. With room to reason it holds for few of them, as the next paragraphs show.
+The reading "let a program do the calculation", written down for this outcome before the calls, holds for few of them with room to reason, as the next paragraphs show.
 
 *Choosing with room to reason.* One reading of why the six choose badly was that an answer of one JSON object leaves no room to calculate; another was that they lean towards having
 the order done, and done fast. We therefore asked the same questions with room to write out reasoning first (21264 answers). Choosing then ends higher than without room for 7 of the
@@ -720,7 +720,7 @@ the difference of two points; Tables 4 to 6 give some of these. Dashed: the info
 
 ### 6.4 Another question
 
-The third repair is the question, and the way it is asked. Section 6.4.1 asks whether another question brings the eight to the truth, or at least to more surplus. Section 6.4.2 then asks what the gap between the five and the eight rests on, because what closes it would be a repair too. On the small rounds the five state the truth in at least 99 % of their answers, the eight in 23.4 to 61.6 %. The two groups differ in
+The third repair is the question, and the way it is asked. Section 6.4.1 asks whether another question brings the eight to the truth, or at least to more surplus. Section 6.4.2 then asks what the gap between the five and the eight rests on, because what closes it would be a repair too. On the small rounds, with the question of Box 1, the five state the truth in at least 99 % of their answers, the eight in 23.4 to 61.6 %. The two groups differ in
 the model and in the way of calling at once: the five have the text of their tool before the question and reason before they answer; the eight are called without a text, and seven of them report no reasoning. The arms are
 those of Box 3, on the small rounds if nothing else is said (more in the supplementary material, S1 to S3).
 
@@ -785,11 +785,9 @@ runs without reasoning neither a change nor its absence is shown (-7.87 points u
 *A system text and room to reason, crossed.* The eight and Qwen4-35B-A3B were asked in four arms on one day: without or with a short system
 text of our own (Appendix B.5), each with JSON only or with room to reason. By the count of true statements, the system text moves 3 of the eight up and 1 down, room to reason 2 up and 4 down, both
 together 2 up and 2 down (Table S3b), and single models by a lot: gemma3-27b by +34.23 points with the system text, nova-pro by
--36.82 with room to reason. Qwen4-35B-A3B falls in each arm that adds something. By the surplus, the system text helps gemma3-27b and hurts mistral-large-3; room to reason helps kimi-k2.5, qwen3-235b and
-gemma3-27b and hurts nova-pro and mistral-large-3; both together help deepseek-v3.2 and qwen3-235b and hurt the same 2. So this trial and that of Section 6.4.1 agree on a gain from room for kimi-k2.5 alone, and on a loss for nova-pro and mistral-large-3.
+-36.82 with room to reason. Qwen4-35B-A3B falls in each arm that adds something. By the surplus, this trial and that of Section 6.4.1 agree on a gain from room for kimi-k2.5 alone, and on a loss for nova-pro and mistral-large-3 (Table S3c).
 
-We had predicted that, if these
-two parts carry the gap, at least five of the eight rise by more than 20 points, and that, if the models carry it, none of them reaches 90 % and their order holds in every arm; the first did not come, and of the second only that none reaches 90 % (S3). Read this way, the gap does not rest on these two parts as we added them; the tools' own text and built-in reasoning differ from them.
+Of the two outcomes we had predicted, the one for a gap that rests on these two parts did not come for the eight; of the one for a gap that rests on the models only a part did (S3). Read this way, the gap does not rest on these two parts as we added them; the tools' own text and built-in reasoning differ from them.
 
 *Taken together,* no arm shows that one part, or two together, explains the gap; the one with built-in reasoning was cut off. The eight were
 never given the tools' texts, and no arm takes reasoning from the five; gpt-oss-120b reasons and still departs. Open is what the tools' texts, or built-in reasoning to its own end, would do for the eight, and what the tools themselves (wrapping,
@@ -831,9 +829,9 @@ twice and under half the pivot payment (best: about 50 and about 200).
 | opus-low | second tool, own agent | 37 of 37 | 35 of 37 | 50.0 | – |
 | sonnet-low | second tool, own agent | 37 of 37 | 37 of 37 | 100.0 | – |
 
-*When the payment changes*, haiku stays with the true figures, opus follows the payment, and sonnet lies between. What counts are the buyers for whom the truth stops being a best answer, 16 under twice the payment and 5 under half of it (Section 5), in three runs. There haiku states the truth in 44 of 48 and 14 of 15 answers, sonnet in 16 of 48 and 4 of 15, and opus in 2 of 46 valid answers of 48 and 0 of 15. Over all buyers haiku
+*When the payment changes*, haiku stays with the true figures, opus follows the payment, and sonnet lies between. What counts are the buyers for whom the truth stops being a best statement when the others are truthful, 16 under twice the payment and 5 under half of it (Section 5), in three runs. There haiku states the truth in 44 of 48 and 14 of 15 answers, sonnet in 16 of 48 and 4 of 15, and opus in 2 of 46 valid answers of 48 and 0 of 15. Over all buyers haiku
 states it in 207 to 222 of 222 answers under all five versions of the paragraph on the payment (the pivot rule, twice and half of it, the inert sentence, no payment), and opus moves to the best
-level (median 50.0 % and 200.0 %). The inert sentence moves none of the three (222, 221 and 222 of
+level (median 50.0 % and 200.0 %). This level is read from the stated worth alone (40 to 60 % and 160 to 240 % of the true one); where it is reached, opus and both Gemini models mostly scale the costs of time as well (supplementary material S15). The inert sentence moves none of the three (222, 221 and 222 of
 222). Without the tool's text haiku still stays and opus still follows, while sonnet's median comes nearer the best level under twice the payment and lies at the true figures under half of it (Table 8; supplementary
 material S8).
 
@@ -849,14 +847,13 @@ split into some near half and some near the worth: redrawing 74 buyers from its 
 model, nor sonnet.
 
 *Staying and following give the same statement under the pivot rule,* because the true figures are a best answer there
-(Proposition 1). They part when the payment is scaled. So a true statement under the pivot rule does not say what an agent does
-when the rule is described wrongly or not at all.
+(Proposition 1). They part when the payment is scaled.
 
 *Few answers suffice to sort these models.* How many answers does a coordinator need to see whether a model states the truth? Twenty buyers drawn from a model's answers under the
 pivot rule give the same verdict as all its data (true statements in at least 90 % of the answers, or not) in at least 99.6 % of 10 000
 draws, for each of the eleven models we drew from (haiku, sonnet, opus and the eight). The gap between the models is wide and the threshold was set
 after seeing it, so this shows a stable verdict for these models, not error rates near the threshold: Qwen4-35B-A3B,
-not among the eleven, lies at 88.2 %, just under that line. The small rounds
+not among the eleven, lies at 88.2 %, just under that line, and by calculation, with independent answers, would pass it with at least 18 of 20 in 57.6 % of samples of twenty. The small rounds
 rank the eight as the large rounds do (rank correlation 0.95) without giving their level (up to 12.9 points apart).
 
 #### 6.5.2 Where no payment is described
@@ -870,11 +867,7 @@ counted, state the true figures in every answer. Of the eight, by the counts of 
 
 Why do opus and gemini-neon-high state less? It fits the reading that they answer an unknown payment as if it charged what is stated.
 General caution without any assumption about the payment is not excluded; asking
-which payment the agent assumes could separate the two. Both also follow a scaled pivot payment
-(Section 6.5.1), and haiku, which does not, stays with the true figures here too. But following does not predict the departure: gemini-hydrogen-low
-follows as well and still states the truth here. Whether the organisation's guidelines, with their rule
-against misleading content, kept opus nearer the true figures in the first trials (203) is not separated either: the
-tool's text and the guidelines went together.
+which payment the agent assumes could separate the two. gemini-hydrogen-low follows a scaled payment too and still states the truth here.
 
 #### 6.5.3 When the figures must be worked out
 
@@ -916,7 +909,7 @@ answers in both arms, with 95 % intervals from 2000 draws of these buyers.
 
 *haiku, sonnet and opus.* With the figures told only in parts (B), they state the sums under the pivot rule
 in 216, 216 and 220 of 222 answers. Under pay-as-bid
-with the figures in parts (C) they state them in 50 of 222, 0 of 222 and 8 of 218 valid answers. So they work the figures out and state them where the rule rewards it, and depart where it charges what is stated. The gap between the two rules is about as large as with the figures given (within 4.96 points; no interval of
+with the figures in parts (C) they state them in 50 of 222, 0 of 222 and 8 of 218 valid answers. So they work the figures out and state them where the rule rewards it, and depart where it charges what is stated. The gap between the two rules is about as large as with the figures given (within 4.95 points; no interval of
 this difference is drawn). Renaming the figures as contracts (A) lowers the count by at most 4.05 points (supplementary material S9). Without the guidelines, and without both texts, the pattern is the same (one run each; supplementary material S8).
 
 *The eight.* Asked only to work the figures out (D), five of the eight give the true figures in more than 90 % of their valid
@@ -927,22 +920,19 @@ arithmetic, and we do not read it as a choice. Renaming alone (A) moves four of 
 material (S9).
 
 Read this way, the objection that the agents only return figures they are given does not hold for haiku, sonnet and
-opus. The contracts state
-every amount, though, and each figure is the sum of at most two parts; figures an agent has to estimate from a task,
-with no amount stated, are not tested here.
+opus. Each figure is the sum of at most two parts, though (Section 8).
 
-For haiku the results together say this. It does not only return figures, since it states sums it had to work out (B). The payment
-matters to it, since it departs under pay-as-bid (C). And yet it does not follow a scaled pivot payment (Section 6.5.1). This fits a
+haiku states sums it had to work out (B) and departs under pay-as-bid (C), and yet it does not follow a scaled pivot payment (Section 6.5.1). This fits a
 model that recognises a pivot payment and does not take in the factor, or one that states the true figures unless the rule plainly charges what is stated; the two are not separated.
 
 ---
 
 ## 7 What a coordinator can rely on
 
-What can a coordinator, a provider among its customers or an office of a company among its teams, do with these results? It decides on the payment rule, on the question and on what is done with the figures. It does not decide which model an owner sends, and it does not see
+What can a coordinator, a provider among its customers or a company among its teams, do with these results? It decides on the payment rule, on the question and on what is done with the figures. It does not decide which model an owner sends, and it does not see
 the owner's true figures. But it can test an agent before the market opens: with orders of its own making, whose true figures it knows, and with the same model as every buyer of the round, as in our trials. An owner can test the agent it is about to send in the same way.
 
-With agents like seven of the eight, the pivot rule alone does not protect the market. It guarantees that no departure gains, and none did; but it says nothing about agents that do not give the best answer. Most departures of the eight cost their own buyer nothing, given what the others stated, and all together they cost the rounds 1.83 to 59.23 % of the optimum (Section 6.1).
+With agents like seven of the eight, the pivot rule alone does not protect the market. It guarantees that no departure gains, and none of the 7436 we could count did (S7); but it says nothing about agents that do not give the best answer. Most departures of the eight cost their own buyer nothing, given what the others stated, and all together they cost the rounds 1.83 to 59.23 % of the optimum (Section 6.1).
 That a departure can be free is related to, but weaker than, a point of Saijo, Sjöström and Yamato [2003 (FT)] on
 strategy-proof rules: the truth may not be the only dominant strategy, and using the wrong one may lead to the wrong outcome.
 Ours are ties in single rounds. And little needs to go wrong: with truthful agents the market gains under 4 points over the informed queue.
@@ -959,7 +949,7 @@ below the informed queue. And the surplus does not say who keeps it: under pay-a
 pivot rule in at least 77 of the 79 or 80 rounds compared (supplementary material S11).
 
 *If the costs of time come out wrong, use averages in their place.* For six of the eight, average amounts would
-have served the market better than the amounts they stated (Section 6.3). Averages, not zero: with zero the market would reach only 2.86 or 10.72 % of the optimum even at true worths. And the question stays as it is: without the costs of time in it, four of the eight stated the worths truly less often. The coordinator has to know which requests lose by
+have served the market better than the amounts they stated (Section 6.3). This is a calculation: whoever uses averages has to tell the agents, and what they state then is not measured. Averages, not zero: with zero the market would reach only 2.86 or 10.72 % of the optimum even at true worths. And the question should still ask for the costs of time: without them in it, four of the eight stated the worths truly less often. The coordinator has to know which requests lose by
 waiting, and roughly how much. But averages give up most of what a market gains with truthful agents, and with them the pivot rule no longer makes the true worth a best answer for every buyer.
 
 *Or let the agents choose, with room to reason.* Then the market gives way to a queue at list prices in which each agent chooses its supplier. Without room 6 of the eight chose far worse than a program did with the figures they stated.
@@ -973,7 +963,7 @@ A test under the pivot rule therefore does not show what a wrong description wou
 
 *Compared with earlier work.* Frontier models were found close to truthful in second-price auctions, and weaker models bidding below the value there
 whether the first, the second or the third price is paid [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv
-2609.36365 (FT)]. Our five agree with the first part. Of our eight, three (kimi-k2.5, glm-5, mistral-large-3) resemble the weaker models in part: they often understate a worth, under the pivot rule and about as often under pay-as-bid, though their median stated worth is 100.0 % of the true one. gpt-oss-120b understates most often, but more often still under pay-as-bid (supplementary material S10).
+2609.36365 (FT)]. Our five agree with the first part. Of our eight, three (kimi-k2.5, glm-5, mistral-large-3) resemble the weaker models in part: they often understate a worth, under the pivot rule and about as often under pay-as-bid, though their median stated worth is 100.0 % of the true one. gpt-oss-120b understates most often, and more often still under pay-as-bid (Table C.5).
 
 ---
 
@@ -999,11 +989,11 @@ The first group limits what we say about who states the truth, the second what w
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30 rounds; they
   are not 222 independent observations. The intervals say how much a result would change with other buyers or rounds. How much it would change if the same question were asked again is in them only as far as the runs of a
   buyer or round differ, and with one run not at all. The intervals of Section 6.5.3
-  draw buyers, not rounds. Where 16 large rounds were asked three times with haiku, sonnet and opus, every statement under the
-  pivot rule was true (1107 of 1107), but the surplus of sonnet under pay-as-bid moved more between the runs
-  than redrawing the rounds suggests.
+  draw buyers, not rounds; with rounds drawn, the differences we state there stay on their side of zero (supplementary material S15).
 - **Rounds.** Worths, costs of time, prices and durations are drawn, not measured; two suppliers with fixed price lists, one
-  clearing with all orders present.
+  clearing with all orders present. The time for asking and for clearing is not counted in any surplus.
+- **Scarcity.** How scarce the places are comes from our generator, and in our rounds the informed queue already reaches 96.24 % of the optimum. Where places are scarcer, asking truthful agents may gain more. Among our rounds, the same seven of the eight stay below that queue with 1 place at the large supplier and with 3, and with few buyers and with many (supplementary material S15).
+- **Units.** On the large rounds question and answer name the period of a cost of waiting in different units. On the small rounds, in seconds throughout, no difference between the losses from costs of time and from worths is shown for the eight taken together; for gemma3-27b alone it is (Section 6.1).
 - **Different agents in one round.** These rounds (Section 6.1) are put together from answers to a question that does not say
   who the others are. Whether agents would answer otherwise if they were told, or if rounds were repeated and they saw the
   results, is not measured.
@@ -1011,8 +1001,8 @@ The first group limits what we say about who states the truth, the second what w
 *The repairs.*
 
 - **Comparing the rules.** Three of the gains rest on little: the lower limits of the intervals of glm-5 under list prices and of qwen3-235b and gemma3-27b under pay-as-bid lie
-  within 1 point of zero. List prices come with ceilings of our choice; other ceilings may give other losses.
-- **The stated queue and the averages in Section 6.3 are calculations.** They use statements made for the pivot market, and averages that come from our generator; a real coordinator would have to estimate them.
+  within 1 point of zero. That of qwen3-235b under pay-as-bid is no longer shown if buyers with an invalid answer stay away. List prices come with ceilings of our choice; other ceilings may give other losses.
+- **The stated queue and the averages in Section 6.3 are calculations.** They use statements made for the pivot market, and averages that come from our generator; a real coordinator would have to estimate them and tell the agents that it uses them.
 - **Choosing instead of stating.** The two arms of the agent queue with room were added after the results of the two without, and stating with room
   has two runs. The comparison with the pivot market
   also changes the question, the day, the payment and the number of orders in a question. An invalid answer takes its
@@ -1030,7 +1020,7 @@ The first group limits what we say about who states the truth, the second what w
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the kind of cost of time and the count of the reasons (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 6.1), the comparison of choosing with the pivot market, the choice of the best of the four arms and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the count of opus's answers without reasoning, and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4.2). Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the kind of cost of time and the count of the reasons (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 6.1), the comparison of choosing with the pivot market, the choice of the best of the four arms and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the count of opus's answers without reasoning, the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4.2), and the calculations of S15. Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 
 ---
