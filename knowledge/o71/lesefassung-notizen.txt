@@ -1,6 +1,6 @@
 # Notizen zur Lesefassung von entwurf-paper1.md, vom Assistenten aus dem Text abgeleitet, 24.12.2026; der Autor hat sie nicht bestätigt.
 # Kennung | Botschaft | Grund | Frage (wahlweise)
-P-756629 | A rule that rewards the truth does not make an agent truthful; check the agent too. | It is all that many readers will read: question, method, main numbers, conclusion. | Is this the claim you want to be known for? The abstract carries many results; which one could go?
+P-f15788 | A market is only as good as the answers it gets, under all three rules; test the agents before it opens. | It is all that many readers will read: question, method, main numbers, conclusion. | New ending after your remark, and the open question moved to the middle. Strong enough now?
 P-2fa9d5 | The paper belongs to agents, mechanism design and compute allocation. | Indexing and the choice of reviewers.
 # 1
 P-31357e | When computing capacity is scarce, someone must decide whose work runs first, at a provider or inside a company; to share it by need, the agent has to be asked. | Gives the world and the practical need before the case and before any theory. | New opening after your remark: capacity first, the agent last, Google's internal market as the example. Does it stand on its own now?
@@ -78,7 +78,7 @@ P-ba9ef4 | The four tool models asked on the large rounds: all true and at the o
 P-1d3962 | Points to Figure 3. | Leads from the tables to the picture.
 P-35c6c2 | The picture of the gap: true statements against surplus reached. | It shows that few true statements can still go with a high surplus.
 P-7c7423 | The tool models are truthful under the pivot rule and leave the truth under the other rules. | Shows that they do react to the payment rule. | Many numbers. The part without the texts now covers all 80 large rounds; would one sentence do?
-P-0b2be3 | The eight state the truth in 20.7 to 68.9 % of their answers, and for six of them the pivot market reaches less than under pay-as-bid. | The surprising half of the main result. | Now starts with the headline number.
+P-1968be | The eight state the truth in 20.7 to 68.9 % of their answers, and for six of them the pivot market reaches less than under pay-as-bid. | The surprising half of the main result. | Now starts with the headline number.
 P-aba36e | Table 3 splits the loss into worths, time costs and both together. | Turns "they misstate" into "this is what costs".
 P-7fd3ea | For six of the eight, misstated urgency costs more than misstated worth on the large rounds. | The second main finding; it points to the repair by averages. | Now the claim first, then the checks. Easier to follow?
 P-9029cd | A check on the unit: on the small rounds, in seconds throughout, the direction is the same but no difference is shown. | Says how far the finding could rest on the unit of the question. | Split off from the paragraph before.
@@ -101,7 +101,7 @@ P-a50567 | Market against three alternatives, per model. | Evidence for the next
 P-c62456 | With seven of the eight, asking is worse than a queue whose buyers know their true figures. | This is "the price of asking" in numbers.
 P-09beeb | Putting the same stated figures into a queue is not shown to save the loss. | Shows that the figures are the problem, not the market. | Could be one sentence.
 P-db7ba9 | Taking averages for the time costs would have helped six of the eight, at the price of the guarantee. | The cheapest practical advice in the paper, with its catch.
-P-27ef21 | Averages repair bad figures but do not replace good ones: even with true worths they give up 3.19 of the 3.76 points by which a truthful market beats the informed queue. | Keeps the advice from overselling the averages. | New after a correction by the standing reader. Is the limit of the averages clear?
+P-19a163 | Averages help six of the eight but do not replace good figures: even with true worths they give up 3.19 of the 3.76 points by which a truthful market beats the informed queue. | Keeps the advice from overselling the averages. | New after a correction by the standing reader. Is the limit of the averages clear?
 P-63567d | The averages have a price: the guarantee no longer covers the market, the question still has to ask for the costs of time, and the coordinator must know the averages. | Keeps the repair honest.
 P-5e363a | The agent queue: without room to reason, six of the eight choose far worse than a program does with their stated figures. | Tests the obvious idea "just let the agent decide". | Now also describes the four arms.
 P-cac7c9 | With room to write out reasoning, choosing improves strongly for seven. | Shows that the first result was partly due to the answer format.
@@ -113,7 +113,7 @@ P-376978 | Two repairs help most models, average costs of time and choosing with
 P-be43b9 | The picture of all repairs, model by model. | Replaces reading three tables side by side. | New. Is the caption too long?
 # 6.4
 P-9f0005 | The third repair is the question; the section now asks two things in turn: does another question help the eight, and what does the gap between the five and the eight rest on. | Opens the section and says why the gap belongs here. | Section 6.4 is now split into 6.4.1 and 6.4.2.
-P-84c5b0 | The question was changed in three ways; none of them brings the eight near the truth. | Says what was tried before the results.
+P-ee26b1 | The question was changed in three ways; none of them brings the eight near the truth. | Says what was tried before the results.
 P-35d3c0 | True statements and loss under three forms of the question. | Evidence, including that fewer true statements can go with a smaller loss.
 P-989bdb | Clearer wording of urgency is not shown to be the cure, except for nova-pro. | Answers "you just asked badly".
 P-80a042 | Room to reason does not bring the eight to the level of the tool models. | Answers "they just could not think".
@@ -150,7 +150,7 @@ P-47c1ea | haiku, sonnet and opus do not just return figures: they state sums th
 P-eb965d | haiku does not just return figures and does react to pay-as-bid, yet it does not follow a scaled pivot payment. | Clears up what keeping the figures means for haiku. | New.
 # 7
 P-42691d | Who the coordinator is, what it decides and what it does not see. | Says whom the advice is for. | New opening. Is "an office of a company" the picture you had in mind?
-P-12eb95 | Why advice is needed: the guarantee of the rule says nothing about agents that do not give the best answer. | Turns the results into the lesson of the paper.
+P-c9bdf3 | Why advice is needed: with agents like seven of the eight, the guarantee of the rule does not protect the market. | Turns the results into the lesson of the paper.
 P-2ea87d | The advice follows the order of the decisions: test; use the pivot rule if the figures are good enough; otherwise change the rule, the use of the figures, or the task. | A map of the section. | New. Is this the order in which you would decide?
 P-a7bd98 | Advice: test the agent first, in two tests: does it state the truth where the answer is known, and what do its errors cost when its stated figures are cleared. | The main practical message. | Now says who is tested and how. Clear enough to act on?
 P-d18873 | Advice: choose the rule for the agents that come; a coordinator who knows which models answer can test them under each rule. | Use of Section 6.2.
@@ -181,4 +181,4 @@ P-abcb28 | A list of what we decided after seeing results. | Lets a reader disco
 P-fa9f86 | The right rule is not enough: five models follow it, eight often do not. | The main claim once more, with its evidence.
 P-ab9807 | Repairs help some and cure not all; what pay-as-bid adds does not reach the buyers. | The sum of the three repairs.
 P-a446bf | Truth also depends on what the agent is told: a scaled payment moves some models, a missing one lowers two, and three still add up contracts truthfully. | The sum of Section 6.5.
-P-ce06ab | Check the agent and not only the rule; what is still open. | The sentence to remember, and the way to further work.
+P-089ec5 | A market is only as good as the answers it gets: test the agents before it opens; and what is still open. | The sentence to remember, and the way to further work. | Now ends like the abstract.
