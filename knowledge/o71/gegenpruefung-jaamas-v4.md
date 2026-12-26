@@ -969,6 +969,38 @@ Der ständige Leser (ein Sprachmodell) hat jeden Satz gelesen, der sich seit dem
 
 Nicht gelesen hat er die unveränderten Teile, das Zusatzmaterial, die Bilder und das PDF. Den Satz zu 2 und die Worte „Under all three rules“ hat er selbst vorgeschlagen und nicht noch einmal im Text gesehen.
 
+### Versuch 73 eingearbeitet, achtzehntes Lesen, 26.12.2026
+
+Anlass: `knowledge/o71/ANFRAGE_VERSUCH_AUSRECHNEN_GROSS.md`; der Nutzer gab Probe und Serie frei und nach dem Ergebnis das Einarbeiten („Dann machen wir es doch hier“, nach der Frage, ob das Ergebnis mit beiden Lesern und neuem PDF in den Artikel soll). Alt ist die Fassung auf `main` 79cea83. Die Aussagen stehen als A131 bis A141 im README von auction („Trial 73“).
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung der neuen Fassung von einem neuen Leser (Sprachmodell), einmal, vor den letzten Änderungen. Frage, Befund und Rat zum Testen kamen an. Unklar waren „contracts“ in der Zusammenfassung ohne den fehlenden Markt (jetzt „no market mentioned“), der Wert der Warteschlange in der Einleitung (jetzt 96.24 %), wer in der Schlange wählt (jetzt „Choosing suppliers themselves“), und „can help“ für eine Rechnung (jetzt „could have helped“). Nicht übernommen: ein anderer letzter Satz der Zusammenfassung (diese Fassung hat der Nutzer gewählt) und das vierzehnte Modell schon im ersten Absatz.
+
+Der ständige Leser (ein Sprachmodell) hat den Wort-Diff, das README zu Versuch 73, S4, S9, S10 und B.6 gelesen und S9c und S9d für alle acht auf eigenem Weg nachgerechnet; alles stimmt. Übernommen:
+
+1. Schwer: „above the informed queue for each of the eight“ hält der zweiten Zählweise des Artikels nicht stand. Bleiben Käufer mit ungültiger Antwort weg, ist es für fünf gezeigt (D) und für sechs (D'). Mit eigenem Skript nachgerechnet (`agents/round73/ungueltig73.py`), dieselben Punktwerte. Es steht jetzt in Zusammenfassung, Einleitung, 6.5.3, 7, 8, 9 und als Tabelle S32b in S15.
+2. „also with all 8 tested at once“ gilt für mistral-large-3 nur an der Grenze und hängt von der Ziehung ab; in 6.5.3 gestrichen, in S9 gesagt.
+3. 7: „slips in the arithmetic“ war falsch; meist fehlt ein Teil der Summe, oder die Antwort ist nicht lesbar.
+4. 7: verglichen wird jetzt mit denselben Verträgen (B), nicht mit den angegebenen Zahlen; „Under every rule seven of the eight stayed below“ steht wieder beim Rat zur Regel.
+5. 6.5.3: „changes little“ jetzt als Zahl für den Überschuss (unter 2 Punkte, in beiden Zählweisen); die wahren Angaben bewegen sich bis 14.5 Punkte (S9).
+6. 6.5: Der letzte Teil betrifft auch die acht.
+
+Zweiter Durchgang: Der ständige Leser hat die Fassung danach im Wort-Diff ganz gelesen und fünf Stellen berichtigt, alle übernommen: 38.47 statt 36.82 Punkte in 6.4.2 (ein Fehler aus meiner Kürzung), „less than 2 points“ und „at least six“ für beide Zählweisen, der Bezug beim Kostenvergleich in 7, und in der Zusammenfassung „rounds in which every answer was valid“ und „averages replacing stated costs of time“. Diese letzten Wendungen hat danach niemand mehr gelesen.
+
+**Aussagen, geändert:**
+
+- A90. Rat (neu gefasst): Den Agenten die Zahlen nur ausrechnen lassen, und ein Programm meldet sie. Bringt: Auf den 80 großen Runden liegt der Pivot-Markt mit diesen Zahlen bei jedem der acht 1.97 bis 3.76 Punkte über der informierten Schlange, für fünf auch, wenn Käufer mit ungültiger Antwort wegbleiben. Kostet: 0.20 statt 0.42 USD je 1000 Aufrufe (kein Aufruf nutzte einen Cache). Nicht gemessen: Zahlen, die der Agent schätzen muss, und ein Eigentümer, der andere Verträge angibt als seine. [Einheit: Betrag (Überschuss in Punkten des Optimums und USD je 1000 Aufrufe); Nenner: 80 große Runden je Modell, drei Läufe; Art: Rat; Vergleich: ungleich (D und B unterscheiden sich in Ziel, Markt und Regel zugleich)]
+
+**Gestrichen:**
+
+- K-158fc2, K-b030e0, K-9b06f4, K-083cc6: entbehrlich: Die Rechnung auf den kleinen Runden ist durch den Versuch auf den großen ersetzt; sie steht noch in 6.5.3 und S9.
+- K-eab233: entbehrlich: Die drei Änderungen folgen in der Einleitung je mit eigenem Absatz.
+- K-6860a3, K-baf6ba, K-b65ecb: entbehrlich: Arm D' fragt genau das; der Markt liegt auch mit seinen Zahlen über der Schlange (6.5.3).
+- K-453a39: entbehrlich: Der Vergleich auf den kleinen Runden steht in Tabelle S9a, auch der Zusatz zu mistral-large-3.
+- K-c3ab24, K-839362: trägt: 6.5.3, „a single round can fall to 8.3 % of its optimum“; die Zahlen der kleinen Runden stehen in S9.
+- K-654d51: trägt: 7, „Under every rule seven of the eight stayed below the informed queue. And the surplus does not say who keeps it“.
+- K-ed257b: entbehrlich: Welches Modell sich wie weit bewegt, steht in Tabelle S3b; der Satz nennt weiter den größten Betrag.
+- K-30c2d7: trägt: 7, „whoever uses averages has to tell the agents, and what they state then is not measured“.
+
 ### Nachtrag 3 der Gutachten eingearbeitet, siebzehntes Lesen, 26.12.2026
 
 Anlass: `knowledge/o71/ANFRAGE_GUTACHTEN_GEMINI.md`, Nachtrag 3 (Bitten 17 bis 20, Gutachten von Gemini Carbon und Qwen4); der Nutzer: „Ja, arbeite alles ein und erzeug das PDF neu“. Alt ist die Fassung auf `main` f4b1a85. Die Rechnungen stehen als A127 bis A129 im README von auction, der Rat als A90 unten.

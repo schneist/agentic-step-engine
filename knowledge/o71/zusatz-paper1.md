@@ -255,7 +255,7 @@ parts for the eight and held for Qwen4-35B-A3B, downward; of the second, the par
 Costs of haiku, sonnet and opus are the list price that their tool reports for a call; it measures use and is not a bill. Costs of the eight are tokens times the platform's
 price per token (flex tier), not compared with the bill. Rented
 machines: machine hours times 0.1566 USD, disks not counted. Probes before a series are not counted. Printed by
-`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 16 series
+`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 17 series
 of the first account and the cloud platform (two calls of the crossed trial ended without an answer).
 
 | series | models | calls | cost, USD |
@@ -276,6 +276,7 @@ of the first account and the cloud platform (two calls of the crossed trial ende
 | Costs of time explained | the eight | 1776 | 0.60 |
 | Room to reason | the eight | 3552 | 5.24 |
 | Section 6.5.3: arms A to E | the eight | 8880 | 3.21 |
+| Section 6.5.3: arms B, D and D' on the large rounds | the eight | 42840 | 11.96 |
 | System text and room to reason crossed | the eight | 14208 | 11.19 |
 | Section 6.3: choose or state, large rounds | the eight | 42528 | 8.01 |
 | Section 6.3: choose with room to reason | the eight | 21264 | 8.17 |
@@ -291,7 +292,7 @@ of the first account and the cloud platform (two calls of the crossed trial ende
 | Large rounds, rented machines: three rules | Qwen4-35B-A3B | 1785 | about 1.5 |
 | System text and room to reason crossed, rented machines | Qwen4-35B-A3B | 1776 | about 2.2 |
 | **sum, list price** | | 24912 | 306.0 |
-| **sum, the platform's price per token** | | 166984 | 69.7 |
+| **sum, the platform's price per token** | | 209824 | 81.7 |
 | **sum, rented machines** | | 3561 | about 3.7 |
 
 *Which clearings were checked without the solver.* The scripts recompute each award in exact integers; for the clearings in
@@ -833,7 +834,54 @@ round-runs).
 
 With all 8 comparisons of the eight tested at once the interval of mistral-large-3 reaches zero (0.00 to +2.03); the other seven stay above it. The averages hide single rounds: the lowest round-run in D reaches 74.6 % of its optimum (glm-5 and gemma3-27b, the same round), the next model's lowest 77.0 % (deepseek-v3.2), and the other five stay at 98.2 % or above. Taken alone, with the others truthful, 0 to 5 answers of each of the eight in D cost their own buyer something (at most 315), against 5 to 61 in B.
 
-*The parts.* Of the 180 figures, 2 are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price or a part of another figure. The second part is a fifth to a half of the figure.
+*The market with figures only worked out, on the large rounds.* The 595 buyers of the 80 large rounds were asked with their figures told in parts, three runs, all on 26 December: B, D, and D', which adds one paragraph to D (Appendix B.6). "Given" is the question of the earlier trials with the figures told directly (pivot rule, 16 December; Table 3). Tables S9b to S9d are printed by `agents/round73/auswertung73.py`, which finds the shares of Table 3 again for "given"; every answer was read a second time by another program (`agents/round73/fehler73.py`), with the same verdict in every valid answer.
+
+**Table S9b.** Statements that equal the true figures, of the valid answers, large rounds, three runs.
+
+| model | true statements: given | contracts, on the exchange (B) | only worked out (D) | worked out, told of the exchange (D') |
+|---|---|---|---|---|
+| kimi-k2.5 | 1215 of 1764 (68.9 %) | 640 of 1734 (36.9 %) | 1700 of 1754 (96.9 %) | 1688 of 1766 (95.6 %) |
+| glm-5 | 708 of 1769 (40.0 %) | 385 of 1768 (21.8 %) | 1654 of 1780 (92.9 %) | 1621 of 1780 (91.1 %) |
+| deepseek-v3.2 | 1136 of 1764 (64.4 %) | 564 of 1768 (31.9 %) | 1366 of 1766 (77.3 %) | 1201 of 1760 (68.2 %) |
+| qwen3-235b | 918 of 1779 (51.6 %) | 1165 of 1776 (65.6 %) | 1593 of 1765 (90.3 %) | 1517 of 1774 (85.5 %) |
+| nova-pro | 958 of 1777 (53.9 %) | 56 of 1743 (3.2 %) | 1118 of 1711 (65.3 %) | 1349 of 1690 (79.8 %) |
+| mistral-large-3 | 370 of 1784 (20.7 %) | 1154 of 1784 (64.7 %) | 1351 of 1764 (76.6 %) | 1587 of 1773 (89.5 %) |
+| gpt-oss-120b | 574 of 1784 (32.2 %) | 254 of 1785 (14.2 %) | 1781 of 1785 (99.8 %) | 1776 of 1785 (99.5 %) |
+| gemma3-27b | 670 of 1785 (37.5 %) | 29 of 1782 (1.6 %) | 1514 of 1784 (84.9 %) | 1549 of 1782 (86.9 %) |
+
+**Table S9c.** Surplus of the pivot market on the large rounds, in % of the optimum, over the round-runs in which every answer is valid (their number of 240 in brackets), and the lowest round-run in D.
+
+| model | surplus: given | B | D | D' | lowest round in D |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 87.40 (219) | 84.87 (194) | 99.96 (213) | 99.84 (221) | 94.6 |
+| glm-5 | 75.11 (224) | 73.57 (223) | 99.58 (235) | 99.61 (235) | 48.4 |
+| deepseek-v3.2 | 80.18 (219) | 79.50 (223) | 99.52 (222) | 98.21 (218) | 83.2 |
+| qwen3-235b | 68.90 (234) | 94.37 (231) | 100.00 (220) | 99.92 (229) | 99.2 |
+| nova-pro | 98.17 (232) | 96.62 (201) | 99.72 (176) | 99.76 (158) | 92.9 |
+| mistral-large-3 | 74.42 (239) | 98.84 (239) | 98.11 (220) | 99.72 (229) | 8.3 |
+| gpt-oss-120b | 67.26 (239) | 68.10 (240) | 100.00 (240) | 100.00 (240) | 99.3 |
+| gemma3-27b | 40.77 (240) | 69.49 (237) | 99.82 (239) | 99.80 (237) | 93.1 |
+
+**Table S9d.** Differences of the surplus in points of the optimum, over the rounds with a valid round-run on both sides, each counted once with the mean of its runs, with 95 % intervals from drawing the rounds again; in square brackets the number of rounds where it is below 80.
+
+| model | D less B | D less informed queue | D' less informed queue | D' less D | D less given |
+|---|---|---|---|---|---|
+| kimi-k2.5 | +14.63 (+10.42 to +19.90) | +3.72 (+2.57 to +5.02) | +3.60 (+2.42 to +4.92) | -0.12 (-0.34 to +0.05) | +13.38 (+10.09 to +17.17) |
+| glm-5 | +26.75 (+19.45 to +35.72) | +3.36 (+2.11 to +4.73) | +3.34 (+2.12 to +4.70) | -0.01 (-0.56 to +0.56) | +25.27 (+17.33 to +35.07) |
+| deepseek-v3.2 | +21.50 (+13.75 to +32.24) | +3.15 (+1.95 to +4.49) | +2.07 (+0.07 to +3.82) | -1.08 (-2.69 to +0.02) | +18.01 (+11.62 to +25.67) |
+| qwen3-235b | +5.81 (+2.88 to +9.75) | +3.76 (+2.63 to +5.06) | +3.68 (+2.54 to +4.99) [79] | -0.07 (-0.15 to -0.01) [79] | +30.94 (+19.21 to +47.19) |
+| nova-pro | +3.02 (+1.92 to +4.28) [70] | +3.10 (+2.11 to +4.20) [70] | +2.73 (+1.91 to +3.61) [73] | +0.01 (-0.11 to +0.12) [65] | +1.63 (+0.64 to +2.99) [70] |
+| mistral-large-3 | -0.64 (-1.59 to +0.25) | +1.97 (+0.56 to +3.45) | +3.48 (+2.37 to +4.76) | +1.51 (+0.73 to +2.41) | +23.69 (+16.74 to +31.96) |
+| gpt-oss-120b | +31.90 (+25.16 to +40.93) | +3.76 (+2.63 to +5.06) | +3.76 (+2.63 to +5.06) | 0.00 (0.00 to 0.00) | +32.73 (+29.11 to +36.45) |
+| gemma3-27b | +30.12 (+19.95 to +42.70) | +3.59 (+2.52 to +4.83) | +3.57 (+2.49 to +4.81) | -0.02 (-0.08 to +0.01) | +59.05 (+42.17 to +79.93) |
+
+With all 8 comparisons tested at once, D stays above the informed queue for seven of the eight, and for mistral-large-3 the lower limit is 0.00 and depends on the draw; D' stays above it for all but deepseek-v3.2, whose interval then reaches zero. If buyers with an invalid answer stay away, less is shown (Table S32b). In B itself nova-pro and mistral-large-3 lie above the queue (96.24 %) by the points.
+
+*The errors that remain.* In D the costs of waiting are wrong in 64 of 7551 figures, the worths in 1713 of 21027 and the costs of being late in 549 of 6837; in B in 3424 of 7558, 11405 of 21031 and 4557 of 6829. In the lowest round-run (mistral-large-3, 8.3 %) the model takes other amounts off the worth of three orders. Taken alone, with the others truthful, 1 to 63 answers of each of the eight in D cost their own buyer something (at most 5250), against 59 to 607 in B.
+
+*Against the predictions written before the calls.* The first had two parts. That D brings the market above the informed queue with the whole interval for each of the eight held. That D gives the true figures within 10 points of the small rounds held for seven, not for mistral-large-3 (76.6 against 99.1 %). The second prediction, that D brings the market higher than B for at least seven of the eight, held for seven. The third, that D' stays within 10 points of D in true statements, held for six; nova-pro and mistral-large-3 gave more true figures with the added paragraph, by 14.5 and 12.9 points.
+
+*The parts.* Of the 180 figures of the small rounds, 2 are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price or a part of another figure. The second part is a fifth to a half of the figure.
 
 ### S10 Earlier work and the limitations in detail (to Sections 7 and 8)
 
@@ -855,8 +903,8 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   figures in 222 of 222 answers each (220, 222 and 222 with both), and on the large ones in 595 of 595 each, as with both. B and C of Section 6.5.3, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
   account; that way differs in more than the guidelines, and it is one run. Without both texts, 4 of the 33 pairs of model and question in Table S19 differ by more than 10 points from those with them, none under the pivot rule; over all 80 large rounds (Table S26) it is 2 of 9, both of them haiku's under the two simpler rules. Whether the texts, the account, the day, the version of the tool or the spread between runs moved them is not separated.
-- **What truthful means here.** In every arm but B, C and D of Section 6.5.3 the agent is given the true figures (in A
-  renamed as contract terms), and a truthful statement repeats them. In B, C and D it works them out from contracts
+- **What truthful means here.** In every arm but B, C, D and D' of Section 6.5.3 the agent is given the true figures (in A
+  renamed as contract terms), and a truthful statement repeats them. In those four it works them out from contracts
   that state every amount, each figure the sum of at most two parts; figures an agent has to estimate from a task are
   another question.
 - **Runs and coverage.** One run on the large rounds for the four models of the tools and for Qwen4-35B-A3B (on rented
@@ -864,7 +912,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   and the same script asked the other 235), three for the eight; the second provider's larger
   model on 387 of 518 small cases; the controls only on the small rounds; for the eight, the
   three rules, the texts of Section 5 and the arm with the costs of time taken out were asked on one day (16 December), the arms with the costs of time explained and with
-  room to reason (Section 6.4) two days later; the crossed trial, the arms A to E of Section 6.5.3 and the trial of Section 6.3 were asked within one day each. For haiku, sonnet
+  room to reason (Section 6.4) two days later; the crossed trial, the arms A to E of Section 6.5.3, its arms on the large rounds (26 December) and the trial of Section 6.3 were asked within one day each. For haiku, sonnet
   and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text on other days (Section 4).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
@@ -1159,6 +1207,21 @@ In the stated queue such a buyer does not come either.
 | mistral-large-3 | +10.67 (+4.04 to +17.59) | -8.19 (-23.02 to +4.11) | +21.20 (+12.33 to +32.19) | +7.58 (+0.69 to +17.07) | -17.52 (-25.55 to -10.91) |
 | gpt-oss-120b | -2.55 (-13.36 to +5.25) | -1.75 (-16.56 to +9.28) | -6.12 (-10.92 to -0.91) | +1.77 (+0.85 to +2.68) | -1.88 (-4.21 to +0.24) |
 | gemma3-27b | +7.88 (+0.17 to +16.08) | +39.26 (+26.49 to +53.39) | +57.18 (+39.50 to +79.81) | +15.94 (-0.04 to +36.94) | -55.01 (-75.75 to -38.30) |
+
+**Table S32b.** The same for the trial with figures only worked out (Section 6.5.3): 1920 round-runs in each of the arms B, D and D', a buyer with an invalid answer staying away. Surplus in % of the optimum, differences in points. Printed by `agents/round73/ungueltig73.py`.
+
+| model | round-runs with an invalid answer: B, D, D' | surplus: B | D | D' | D less informed queue | D' less informed queue | D less B |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 46, 27, 19 | 82.36 | 97.84 | 98.43 | +1.61 (-0.07 to +3.29) | +2.20 (+0.94 to +3.53) | +15.49 (+11.09 to +20.92) |
+| glm-5 | 17, 5, 5 | 71.99 | 99.29 | 99.26 | +3.06 (+1.77 to +4.48) | +3.03 (+1.83 to +4.34) | +27.30 (+20.16 to +36.18) |
+| deepseek-v3.2 | 17, 18, 22 | 77.55 | 98.51 | 96.96 | +2.27 (+1.01 to +3.65) | +0.72 (-1.37 to +2.59) | +20.96 (+13.92 to +30.41) |
+| qwen3-235b | 9, 20, 11 | 93.83 | 99.09 | 99.27 | +2.85 (+1.56 to +4.29) | +3.03 (+1.76 to +4.42) | +5.26 (+2.36 to +9.14) |
+| nova-pro | 39, 64, 82 | 93.57 | 96.92 | 95.54 | +0.68 (-0.88 to +2.20) | -0.69 (-2.30 to +0.87) | +3.35 (+1.52 to +5.24) |
+| mistral-large-3 | 1, 20, 11 | 98.78 | 97.05 | 99.03 | +0.81 (-0.65 to +2.34) | +2.79 (+1.61 to +4.09) | -1.74 (-2.81 to -0.73) |
+| gpt-oss-120b | 0, 0, 0 | 68.10 | 100.00 | 100.00 | +3.76 (+2.63 to +5.06) | +3.76 (+2.63 to +5.06) | +31.90 (+25.16 to +40.93) |
+| gemma3-27b | 3, 1, 3 | 69.76 | 99.79 | 99.60 | +3.56 (+2.48 to +4.80) | +3.36 (+2.24 to +4.63) | +30.03 (+19.87 to +42.65) |
+
+By the estimates D stays above the informed queue for each of the eight, shown for five; D' for seven, shown for six. Against B the same seven stay higher in D, and mistral-large-3 is lower.
 
 *How scarce the places are.* A round of the large set has 4 to 6 or 8 to 12 buyers, and the large supplier has 1 or 3 places. The informed queue reaches 94.71 % of the optimum on the 20 rounds with 1 place and 8 to 12 buyers, where the places are scarcest,
 and 95.37 to 97.29 % on the halves of Table S33. In each half the same seven of the eight stay below it with the whole interval, and nova-pro is above it by the estimates. Scarcer places than these were not tried.

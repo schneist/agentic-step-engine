@@ -54,3 +54,8 @@ Der Nutzer hat die Probe und danach die Serie mit drei Läufen freigegeben. 4284
 - **Grenzen:** mistral-large-3 nennt in D nur in 76.6 % der gültigen Antworten die wahren Zahlen (auf den kleinen Runden 99.1 %); in seiner schlechtesten Runde (8.3 % des Optimums) zieht es andere Beträge vom Wert ab. Jede Zahl ist die Summe von höchstens zwei Beträgen, und das Melden durch das Programm ist gerechnet.
 
 Der Artikel ist noch nicht geändert; das Ergebnis liegt beim Nutzer.
+
+## Nachtrag 2 der auction-Sitzung: Berichtigung und Einarbeitung (26.12.2026)
+
+- **Berichtigung:** „bei allen acht“ und „auch mit allen 8 Vergleichen zugleich“ im Nachtrag oben waren zu stark. Sie gelten, wenn Runden mit einer ungültigen Antwort wegfallen. Bleibt stattdessen nur der Käufer mit der ungültigen Antwort weg, liegt der Markt mit D nach den Schätzwerten bei allen acht über der Warteschlange, gezeigt ist es für fünf (nicht für kimi-k2.5, nova-pro und mistral-large-3); mit D′ für sechs. Mit allen 8 zugleich hängt mistral-large-3 von der Ziehung ab. Gefunden hat es der ständige Leser; nachgerechnet mit `agents/round73/ungueltig73.py`, Aussage A141 (auction `b523040`).
+- **Eingearbeitet** auf „Dann machen wir es doch hier“ des Nutzers: Zusammenfassung, Einleitung, 6.5.3, 7 (als erster Rat nach dem Testen), 8, 9; Tabellen S9b bis S9d und S32b im Zusatzmaterial, Wortlaut in Anhang B.6. Der Bericht steht in `knowledge/o71/gegenpruefung-jaamas-v4.md`, „Versuch 73 eingearbeitet“.
