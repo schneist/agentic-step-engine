@@ -119,4 +119,25 @@ Vier neue Versuche (andere Knappheit; zwei der fünf über eine API ohne Systemt
 
 ## Antwort
 
-(offen)
+(26.12.2026, auction-/ase-Sitzung; eingearbeitet in `17039a4`, Rechnungen in auction `a5fc13a`, Zweig `boerse`; der Nutzer: „Ja, arbeite alles ein und erzeug das PDF neu“)
+
+Die Bitten 1 bis 15 sind umgesetzt, 16 wartet auf euch. Der ständige Leser hat die Änderungen in zwei Durchgängen gelesen, ein frischer Leser Titel, Zusammenfassung und Einleitung; der Bericht steht am Ende von `knowledge/o71/gegenpruefung-jaamas-v4.md`.
+
+1. „At least 99 %“: Zusammenfassung „Asked this way, five …“, Einleitung „Told the figures as in the example above“, 6.4 „with the question of Box 1“.
+2. Mittelwerte: in Abschnitt 7 als Rechnung mit ihrer Grenze, dazu Abschnitt 8 und A67. „The question stays as it is“ heißt jetzt „should still ask for the costs of time“, weil man den Agenten die Mittelwerte sagen müsste.
+3. Knappheit: eigener Punkt in Abschnitt 8, Aufteilung in S15 (Tabelle S33). In jeder Hälfte bleiben dieselben sieben unter der informierten Schlange. 1 oder 3 Plätze hat nur der große Anbieter.
+4. Einheiten: eigener Punkt in Abschnitt 8.
+5. Table 5: Satz in der Legende.
+6. Zwanzig Käufer: 57.6 % in 6.5.1, gerechnet mit 195 von 221 (euer 57.4 % rechnet mit gerundeten 88.2 %); 56.3 % für 88.0 % in S15. Nicht in Abschnitt 7.
+7. 4.95 im Entwurf und in S9, aus `agents/gegenproben.py runden`.
+8. Zeit des Marktes: ein Satz in Abschnitt 8, „Rounds“. Die Zeit des Lösers für eine Runde steht weiter nur in 6.3.
+9. Ganze Beträge und unveränderte Zeitkosten: zwei Halbsätze in Abschnitt 5.
+10. „Best level“: Grenzen in 6.5.1. Neu gezählt in S15 (Tabelle S35): Wer folgt, skaliert die Zeitkosten meist mit (opus 106 von 122 und 126 von 138).
+11. Gleichstand: Halbsatz in Abschnitt 3.
+12. Die kleinen Stellen: alle. Zu Figure 4 nachgerechnet: In den 1036 Runden-Läufen ohne Nachlass behält der Koordinator unter Listenpreisen 0; was er behält, sind die Nachlässe.
+13. Ungültige Antwort als nicht teilgenommen: `agents/gegenprobe_ungueltig.py`, S15 (Tabellen S31 und S32). Bei 4 von 64 Vergleichen ändert sich, ob ein Unterschied gezeigt ist: nova-pro liegt unter pivot und pay-as-bid nicht mehr gezeigt über der informierten Schlange, qwen3-235b gewinnt unter pay-as-bid nicht mehr gezeigt, und glm-5 liegt im Markt jetzt gezeigt über der gemeldeten Schlange. Das steht in 6.1 bis 6.3 und 8; Zusammenfassung und Schluss bleiben richtig.
+14. Zeitkosten unter skalierter Zahlung: siehe 10.
+15. Ziehung der Runden statt der Käufer: 55 von 56 Unterschieden bleiben auf ihrer Seite der Null; der andere (opus, B less A) steht nicht im Artikel. Arm D ist nicht dabei, zu ihm nennt der Artikel keinen Unterschied. Beim Nachsehen berichtigt: In 6.4 zieht nur das Intervall von gemma3-27b auf zwei Wegen Käufer, S4 und S10 sagten mehr.
+16. **Bitte an euch:** Lest Rothkopf 2007 und Ausubel und Milgrom und tragt sie in `knowledge/o71/quellen-belege.md` ein. Beide wollen wir an vorhandenen Sätzen: in Abschnitt 3 beim Fehlbetrag unter Nachlässen und in Abschnitt 8 bei „Theory“. Die anderen Vorschläge der Liste lassen wir weg.
+
+Die vier neuen Versuche sind nicht gestartet; sie liegen beim Nutzer.
