@@ -6,6 +6,8 @@
 # auch der eigene Zweig geändert hat (dort droht ein Konflikt). Danach je anderem Zweig die Commits seit dem letzten
 # Aufruf, höchstens 5 mit Zeit und die Zahl aller; Commits, die ein lokaler Zweig schon trägt, zählen nicht. Der Stand
 # liegt in .git/zweig-stand.refs; ein Eintrag gilt nach dem Drucken als gesehen. Der erste Aufruf legt ihn nur an.
+# Am Ende nennt es Hooks von ase, die im Projekt der Sitzung fehlen (L#141; tools/sitzung-hooks.sh --pruefe, ASE_PROJEKT nennt
+# einen anderen Projektordner); auch das ändert den Exit nicht.
 # Exit 0: nichts zurück. Exit 3: mindestens ein Repository liegt hinter main (neue Commits auf anderen Zweigen ändern den
 # Exit nicht). Exit 1: git fetch gescheitert oder kein Repository. Exit 2: falscher Aufruf.
 set -euo pipefail
@@ -46,4 +48,5 @@ for repo in "$@"; do
   fi
   printf '%s\n' "$jetzt" > "$stand"
 done
+"$(cd "$(dirname "$0")" && pwd)/sitzung-hooks.sh" --pruefe ${ASE_PROJEKT:+"$ASE_PROJEKT"} || true
 [ "$zurueck" -eq 0 ] || exit 3

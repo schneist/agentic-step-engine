@@ -3,7 +3,7 @@
 eine Zählung brauchen (L#112).
 
   tools/kuerzungsprobe.py <alt.md> <neu.md> [<weitere.md> …] [--alle] [--abschnitt <Überschrift>] [--bericht <datei>]
-  tools/kuerzungsprobe.py --neu <alt.md> <neu.md …> [--abschnitt <Überschrift>] [--bericht <datei>]
+  tools/kuerzungsprobe.py --neu <alt.md> <neu.md …> [--abschnitt <Überschrift>] [--bericht <datei>] [--bericht-alt <datei>]
   tools/kuerzungsprobe.py --ganz <text.md> [--bericht <datei> …]
 
 Erste Form: jeder Satz der alten Fassung mit einem einschränkenden Wort (not, only, but, except, no, unless, although,
@@ -22,6 +22,13 @@ stand vier Tage im Entwurf, weil er älter war als die zweite Form. tools/entwur
 Form 2 und 3 listen auch Sätze, die Modelle zählen („six of the eight“), denn dieselben Daten geben nach Punkten sechs
 und nach Intervallen drei (L#124).
 
+Form 2 listet auch neue Sätze mit einem Größenwort (little, small, cheap, once, less than, far …) ohne Ziffer (L#137): Beim
+Kürzen wurde aus „3.19 der 3.76 Punkte“ ein „would lose little“, und weder die Zahlenprobe noch „no, all, every“ sah es.
+Mit --bericht-alt (dem Bericht zur alten Fassung) lehnt Form 2 eine Antwort ab, die wortgleich schon dort bei einem anderen
+Satz stand, und druckt sie neben den neuen Satz (L#136: „none of these changes … above 75.0 %“ war zum zweiten Mal falsch,
+seine übernommene Antwort nahm den Fall, der es falsch machte, ausdrücklich aus). Wer Satz und Antwort nebeneinander gelesen
+hat, ergänzt „neu geprüft: <was nachgesehen ist>“.
+
 Jeder Treffer trägt eine Kennung (K-xxxxxx aus seinem Wortlaut). Der Bericht zum Text nennt sie in einer Zeile mit
 höchstens 5 Kennungen. Was in der Zeile stehen muss, hängt vom Satz ab:
   Form 1, Satz mit einschränkendem Wort   „trägt: …“ (der Satz oder Abschnitt des Artikels, der die Einschränkung noch
@@ -36,6 +43,8 @@ höchstens 5 Kennungen. Was in der Zeile stehen muss, hängt vom Satz ab:
       fünf von dreizehn). Ist die Zahl im Satz nicht nötig: „Zahl im Satz entbehrlich: <Grund>“.
   Form 2 und 3, Satz mit „<Zahl> of the eight“   „Zählweise: …“, also Skript und ob nach Punkten, Intervallen oder anders
       (L#124). Ein Satz mit beidem braucht beides.
+  Form 2, Satz mit Größenwort ohne Ziffer   „Maß: <Zahl und woher>“ oder „kein Maß nötig: <Grund>“ (L#137). Ist die Größe nicht
+      gemessen, wird der Satz geändert, nicht die Antwort.
 
 Exit 0: kein Treffer, oder jeder hat im Bericht eine Antwort dieser Form. Exit 1: Treffer ohne Antwort. Exit 2:
 falscher Aufruf oder Abschnitt nicht gefunden. Grenze: Das Werkzeug vergleicht Wörter, nicht Bedeutung. Ein Satz, der
@@ -49,6 +58,8 @@ from pathlib import Path
 EINSCHRAENKUNG = r"\b(not|no|nor|neither|none|never|only|but|except|unless|although|though|however|without|cannot|whether|less|fewer|merely|alone)\b|n't\b"
 ALLAUSSAGE = r"\b(only|never|no|none|every|all|always)\b"
 MODELLZAHL = r"\b(\d+|one|two|three|four|five|six|seven|half|most|some|both) of (the|those|these) (other )?(three|four|five|six|seven|eight|\d+)\b"
+GROESSE = r"\b(little|small|cheap(?:ly)?|costly|expensive|far|much|slightly|strongly|hardly|barely|roughly|once|negligible|substantial(?:ly)?|considerabl[ey]|less than|more than|similar|close to|about as)\b"
+KEINE_GROESSE = r"\b(?:small|large)(?:er)? (?:rounds?|cases?|ones|models?)\b|\b(?:Sections?|Tables?|Figures?|Box|Appendix) [\w.]+|\b(?:so|as) far as\b|\bat once\b"
 ZAHLWORT = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen)"
 VON_MODELLEN = r"\b(models?|others?|agents)\b"
 ZAHL_DE = r"(?:\d+|einem?|eines|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn)"
@@ -110,26 +121,43 @@ def verloren(alt, neu, weitere, alle):
     return out
 
 
-def allaussagen(alt, neu):
+def groesse(satz):
+    """Die Größenwörter der Satzteile (am Doppelpunkt getrennt) ohne Ziffer (L#137): „would lose little here: … 96.81 %“ hat eine Zahl,
+    aber nicht für „little“; ohne die Trennung blieb gerade dieser Satz ungenannt."""
+    return [x.lower() for teil in re.sub(KEINE_GROESSE, " ", satz, flags=re.I).split(": ") if not re.search(r"\d", teil)
+            for x in re.findall(GROESSE, teil, re.I)]
+
+
+def rumpf(zeile):
+    """Eine Antwort ohne Kennungen und Zitate des Satzes, zum Vergleich zweier Berichte (L#136)."""
+    return re.sub(r"\s+", " ", re.sub(r"\(„[^“]*“\)", "", re.sub(r"K-[0-9a-f]{6}", "", zeile))).lstrip(" -,;:").strip()
+
+
+def allaussagen(alt, neu, mass=False):
     bekannt = set(alt)
     return [(s, ", ".join(sorted({x.lower() for x in re.findall(ALLAUSSAGE, s, re.I)}
-                                 | {m.group(0).lower() for m in re.finditer(MODELLZAHL, s, re.I)}))) for s in neu
-            if s not in bekannt and re.search(ALLAUSSAGE + "|" + MODELLZAHL, s, re.I)]
+                                 | {m.group(0).lower() for m in re.finditer(MODELLZAHL, s, re.I)}
+                                 | (set(groesse(s)) if mass else set())))) for s in neu
+            if s not in bekannt and (re.search(ALLAUSSAGE + "|" + MODELLZAHL, s, re.I) or mass and groesse(s))]
 
 
-def verlangt(satz, form2):
+def verlangt(satz, form2, mass=False):
     """Je Eintrag eine Menge von Wörtern, von denen eines in der Zeile stehen muss."""
     if not form2:
         return [("trägt:", "entbehrlich:")] if re.search(EINSCHRAENKUNG, satz, re.I) else []
-    return [(w,) for w, muster in (("Umfang:", ALLAUSSAGE), ("Zählweise:", MODELLZAHL)) if re.search(muster, satz, re.I)]
+    return [(w,) for w, muster in (("Umfang:", ALLAUSSAGE), ("Zählweise:", MODELLZAHL)) if re.search(muster, satz, re.I)] \
+        + ([("Maß:", "kein Maß nötig:")] if mass and groesse(satz) else [])
 
 
-def fehlt(satz, zeilen, form2):
+def fehlt(satz, zeilen, form2, mass=False, alte=frozenset()):
     """None, wenn eine Zeile des Berichts den Satz beantwortet; sonst, woran es liegt."""
-    k, soll = kennung(satz), verlangt(satz, form2)
+    k, soll = kennung(satz), verlangt(satz, form2, mass)
     da = [z for z in zeilen if k in z]
     if not da:
         return "keine Antwort"
+    gleich = [r for z in da if (r := rumpf(z)) in alte]
+    if gleich and len(gleich) == len(da):
+        return f"wortgleich die Antwort zu einem anderen Satz der alten Fassung, „neu geprüft: …“ fehlt; sie lautet: {gleich[0]}\n     "
     if not soll:
         return None
     kurz = [z for z in da if len(set(re.findall(r"K-[0-9a-f]{6}", z))) <= JE_ZEILE]
@@ -139,12 +167,14 @@ def fehlt(satz, zeilen, form2):
     if form2 and umfang and re.search(VON_MODELLEN, satz, re.I) and not re.search(rf"\b{ZAHLWORT}\b", satz, re.I) \
             and all(re.search(UMFANG_ZAHL, u, re.I) for u in umfang) and not any("Zahl im Satz entbehrlich: " in z for z in kurz):
         return "der Umfang nennt eine Zahl von Modellen, der Satz nicht"
+    if mass and groesse(satz) and (m := [z for z in kurz if "Maß:" in z]) and not any(re.search(r"(?<!kein )Maß:[^„]*\d", z) for z in m):
+        return "„Maß:“ ohne Zahl"
     offen = [" oder ".join(w) for w in soll if not any(x in z for z in kurz for x in w)]
     return "Antwort ohne „" + "“ und „".join(offen) + "“" if offen else None
 
 
 def main(argv):
-    werte, pfade, form2, ganz, alle, i, berichte = {}, [], False, False, False, 0, []
+    werte, pfade, form2, ganz, alle, i, berichte, frueher = {}, [], False, False, False, 0, [], []
     while i < len(argv):
         if argv[i] == "--neu":
             form2 = True
@@ -152,16 +182,18 @@ def main(argv):
             form2 = ganz = True
         elif argv[i] == "--alle":
             alle = True
-        elif argv[i] in ("--abschnitt", "--bericht") and i + 1 < len(argv):
+        elif argv[i] in ("--abschnitt", "--bericht", "--bericht-alt") and i + 1 < len(argv):
             if argv[i] == "--bericht":
                 berichte.append(argv[i + 1])
+            elif argv[i] == "--bericht-alt":
+                frueher.append(argv[i + 1])
             else:
                 werte[argv[i]] = argv[i + 1]
             i += 1
         else:
             pfade.append(argv[i])
         i += 1
-    if (len(pfade) != 1 if ganz else len(pfade) < 2) or not all(Path(p).is_file() for p in pfade + berichte):
+    if (len(pfade) != 1 if ganz else len(pfade) < 2) or not all(Path(p).is_file() for p in pfade + berichte + frueher) or frueher and (ganz or not form2):
         print(__doc__, file=sys.stderr)
         return 2
     texte = ([""] if ganz else []) + [Path(p).read_text() for p in pfade]
@@ -172,11 +204,12 @@ def main(argv):
             print(f"kuerzungsprobe: „{werte['--abschnitt']}“ steht nicht genau einmal als Überschrift in {pfade[k]}", file=sys.stderr)
             return 2
     alt, *neu = [saetze(t) for t in texte]
-    treffer = allaussagen(alt, [s for t in neu for s in t]) if form2 \
+    treffer = allaussagen(alt, [s for t in neu for s in t], not ganz) if form2 \
         else verloren(alt, neu[0], [(Path(p).name, t) for p, t in zip(pfade[2:], neu[1:])], alle)
     zeilen = [z for b in berichte for z in Path(b).read_text().splitlines()]
-    offen = [(s, g, f) for s, g in treffer if (f := fehlt(s, zeilen, form2))]
-    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all oder always oder einer Zahl von Modellen" if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
+    alte = {rumpf(z) for b in frueher for z in Path(b).read_text().splitlines() if re.search(r"K-[0-9a-f]{6}", z)}
+    offen = [(s, g, f) for s, g in treffer if (f := fehlt(s, zeilen, form2, form2 and not ganz, alte))]
+    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all oder always oder einer Zahl von Modellen" + ("" if ganz else " oder einem Größenwort ohne Zahl") if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
     print(f"kuerzungsprobe: {len(treffer)} {was}, {len(offen)} ohne Antwort im Bericht")
     for s, g, f in offen:
         print(f"  {kennung(s)} ({g}{'; ' + f if f != 'keine Antwort' else ''}): {s}")

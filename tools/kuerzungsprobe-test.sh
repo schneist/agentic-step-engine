@@ -57,6 +57,18 @@ echo "- $k: Tabellen 2 und 8. Umfang: fünf Modelle unter der Pivot-Regel." > "$
 echo "- $k: Tabellen 2 und 8. Umfang: fünf Modelle. Zahl im Satz entbehrlich: sie steht davor." > "$d/z.md"; probe andere-ja 0 "0 ohne Antwort" --ganz "$d/o.md" --bericht "$d/z.md"
 printf '# T\nFive of our thirteen models state the truth in almost every answer.\n' > "$d/o.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/o.md" | grep -o 'K-[0-9a-f]*')
 echo "- $k: Tabelle 2. Umfang: fünf von dreizehn Modellen." > "$d/z.md"; probe fuenf 0 "0 ohne Antwort" --ganz "$d/o.md" --bericht "$d/z.md"
+# L#137: Größenwort ohne Zahl, nur bei neuen Sätzen
+printf '# T\nWith averages the market would lose little here: they reach 96.81 %%. On the small rounds the count is 5 of 9.\n' > "$d/w.md"; k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/w.md" | grep -o 'K-[0-9a-f]*')
+probe groesse 1 "1 neue Sätze" --neu "$d/alt.md" "$d/w.md"; probe groesse-ganz 0 "0 Sätze" --ganz "$d/w.md"
+echo "- $k: Tabelle 5." > "$d/z.md"; probe groesse-ohne 1 "Antwort ohne „Maß: oder kein Maß nötig:“" --neu "$d/alt.md" "$d/w.md" --bericht "$d/z.md"
+echo "- $k: Maß: wenig." > "$d/z.md"; probe groesse-wort 1 "„Maß:“ ohne Zahl" --neu "$d/alt.md" "$d/w.md" --bericht "$d/z.md"
+echo "- $k: Maß: 3.19 Punkte, Tabelle 5." > "$d/z.md"; probe groesse-ja 0 "0 ohne Antwort" --neu "$d/alt.md" "$d/w.md" --bericht "$d/z.md"
+# L#136: wortgleiche Antwort der alten Fassung bei einem geänderten Satz
+k=$("$here/kuerzungsprobe.py" --neu "$d/alt.md" "$d/neu.md" | grep -o 'K-[0-9a-f]*'); echo "- $k („Only the small …“): x.py. Umfang: zwei Arme." > "$d/z.md"
+echo "- K-0123ab („No arm falls …“); K-0123ac („All …“): x.py. Umfang: zwei Arme." > "$d/alt-r.md"
+probe uebernommen 1 "„neu geprüft: …“ fehlt; sie lautet: x.py. Umfang: zwei Arme." --neu "$d/alt.md" "$d/neu.md" --bericht "$d/z.md" --bericht-alt "$d/alt-r.md"
+sed -i 's/$/ neu geprüft: beide Arme gezählt./' "$d/z.md"; probe neu-geprueft 0 "0 ohne Antwort" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/z.md" --bericht-alt "$d/alt-r.md"
+probe alt-ganz 2 "tools/kuerzungsprobe.py" --ganz "$d/neu.md" --bericht-alt "$d/alt-r.md"
 g() { git -C "$here/.." show "$1:knowledge/o71/$2" > "$d/$3" 2> /dev/null; }
 if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d2dbe7 zusatz-paper1.md c.md; then
   probe echt-ausgabe 1 "median 485 to 6717 output tokens" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2"

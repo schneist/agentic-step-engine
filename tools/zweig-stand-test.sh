@@ -25,4 +25,9 @@ g b checkout -q main; c b haupt; g b push -q origin main
 probe main 3 "main: " "neu auf main" "$d/a"
 probe kein-repo 1 "ist kein Repository" "" "$d"
 probe aufruf 2 "Aufruf" ""
+# L#141: Hooks, die im Projekt der Sitzung fehlen
+mkdir -p "$d/p/.claude"; echo '{"hooks": {}}' > "$d/p/.claude/settings.json"; export ASE_PROJEKT="$d/p"
+probe hook-fehlt 3 "Stop-Hook chat-zahlenprobe.py fehlt in" "" "$d/a"
+"$here/sitzung-hooks.sh" "$d/p" > /dev/null || { echo "test: sitzung-hooks scheitert"; exit 1; }
+probe hook-da 3 "main: " "fehlt in" "$d/a"
 echo "zweig-stand: $n Proben grün"

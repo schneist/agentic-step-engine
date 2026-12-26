@@ -946,3 +946,33 @@ Berichtigt, weil es falsch oder zu stark war (an den Tabellen und mit einer Rech
 Ergänzt: 54.41 % von gpt-oss-120b wieder in 6.3; die Umbenennung allein (A) bewegt vier der acht um mehr als 10 Punkte (6.5.3, aus Tabelle 9); sonnet ohne den Text des Werkzeugs (6.5.1); ein Modell auf allen Plätzen zeigt nicht, was der Agent unter anderen kostet (7); „The stated queue and the averages“ statt „the first two ways“ (8).
 
 Diese Berichtigungen hat nach dem Einarbeiten kein Leser mehr gelesen. Keine weiteren Leser ohne Vorwissen; der nächste Leser ist der Nutzer.
+
+### Das neue Ende von Zusammenfassung und Schluss, fünfzehntes Lesen, 26.12.2026
+
+Anlass: `knowledge/o71/ANFRAGE_ENDE_ZUSAMMENFASSUNG.md`; der Nutzer: „Ja, Lehren umsetzen, neues Ende einsetzen und PDF neu erzeugen“. Alt ist die Fassung auf `main` 7665008. Die Aussagen A61 bis A64 der Anfrage tragen das Ende; A62 heißt jetzt „Under all three rules, a market is only as good as the answers it gets“.
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung von zwei neuen Lesern (Sprachmodelle), je eine Fassung, je einmal. Frage, Befund und Rat kamen bei beiden an; beide nennen das Ende stark. Unklar waren „there“ bei den Zeitkosten (jetzt „for six of them“ im selben Satz), „that queue“ (jetzt „the informed queue“), „repaired all“ (jetzt „all eight“) und die Kette aus „not“ (jetzt „neither … nor“). Der erste fand „a rule that rewards the truth“, der zweite „whatever the rule“ zu weit; jetzt „Under all three rules“. Nicht übernommen: der Satz über die zwei Schlangen als ein einfacher Befund und die Spanne des Verlusts (250 Wörter; beides steht in der Einleitung). Die letzte Fassung haben sie nicht gelesen.
+
+Einschränkung der alten Fassung, die es nicht mehr als eigenen Satz gibt:
+
+- K-1a45e1: trägt: 7, „It guarantees that no departure gains, and none did; but it says nothing about agents that do not give the best answer“, und der erste Absatz des Schlusses.
+- K-af4be7: trägt: 6.3, „they do not replace good figures“, derselbe Satz mit einem anderen Wort.
+
+Der ständige Leser (ein Sprachmodell) hat jeden Satz gelesen, der sich seit dem vierzehnten Lesen geändert hat, in zwei Durchgängen. Berichtigt, jedes an den Tabellen nachgesehen:
+
+1. „A rule that rewards the truth is only as good as the agents that answer it“: Die meisten Abweichungen kosten den eigenen Käufer nichts, und nova-pro erreicht 98.17 %, obwohl es oft abweicht. Jetzt spricht der Satz vom Markt und von den Antworten.
+2. 6.3: „Averages repair bad figures“ galt für sechs der acht. Jetzt „Averages help six of the eight; they do not replace good figures“. Der erste Vorschlag des Lesers („where the stated costs of time are bad“) war ebenfalls falsch: gpt-oss-120b, Tabelle 3.
+3. 7: „With agents like seven of the eight“ statt „the eight“; der Markt mit nova-pro bleibt über der informierten Schlange.
+4. 6.4.1: „the first change helps some, and the third helps some and hurts others“.
+5. 6.1: das Maß genannt, „their shares of true statements fall less than those of the four, or rise (Table C.1)“.
+6. Schluss: „of many rounds“ ergänzt.
+
+Nicht gelesen hat er die unveränderten Teile, das Zusatzmaterial, die Bilder und das PDF. Den Satz zu 2 und die Worte „Under all three rules“ hat er selbst vorgeschlagen und nicht noch einmal im Text gesehen.
+
+### Die Ratschläge von Abschnitt 7 mit ihrem Preis (L#138)
+
+- A65. Rat: Den Agenten zuerst prüfen, mit Fragen, deren wahre Antwort bekannt ist, und die Meldungen vieler Runden zuteilen. Bringt: mit zwanzig Käufern in mindestens 99.6 % der Ziehungen dasselbe Urteil wie alle Antworten eines Modells. Kostet: nicht gemessen. Nicht gemessen: wie viele Runden der zweite Test braucht und die Fehlerraten nahe 90 %. [Einheit: Anteil der Ziehungen; Nenner: 10 000 Ziehungen je Modell, 11 Modelle; Art: Rat; Vergleich: keiner]
+- A66. Rat: Die Regel nach den Agenten wählen, die kommen. Bringt: 4 der acht gewinnen mit mindestens einer der zwei einfacheren Regeln Überschuss. Kostet: Unter pay-as-bid behalten die Käufer in mindestens 77 der verglichenen 79 oder 80 Runden weniger. Nicht gemessen: wie viele Runden die Wahl braucht. [Einheit: Anteil (Überschuss in % des Optimums), gezählt nach Modellen; Nenner: 8 Modelle, je 69 bis 80 große Runden; Art: Rat; Vergleich: gleich (dieselben Runden je Modell, Intervalle)]
+- A67. Rat: Sind die Zeitkosten falsch gemeldet, Mittelwerte einsetzen, die Frage aber behalten. Bringt: mehr Überschuss für 6 der acht. Kostet: Mit wahren Werten fehlen 3.19 Punkte, und eine wahre Meldung ist nicht mehr für jeden Käufer eine beste. Nicht gemessen: Mittelwerte, die nicht aus unserem Generator stammen. [Einheit: Anteil (Überschuss in % des Optimums), gezählt nach Modellen; Nenner: 80 große Runden; Art: Rat; Vergleich: gleich (dieselben Runden und Meldungen)]
+- A68. Rat: Oder die Agenten selbst wählen lassen, mit Platz zum Denken. Bringt: 6 der acht kommen der informierten Schlange auf 5 Punkte nahe. Kostet: auf den kleinen Runden mit Platz zum Denken im Median 485 bis 6717 Ausgabe-Tokens je Aufruf, wo 7 der acht vorher 71 bis 98 schrieben; für das Wählen selbst nennt der Artikel „longer answers“ ohne Zahl. Nicht gemessen: ob man vorher sieht, welcher der zwei Wege für ein Modell der bessere ist. [Einheit: Anteil (Überschuss in % des Optimums) und Tokens je Aufruf, Median über Aufrufe; Nenner: 80 große Runden, für die Tokens 222 Antworten je Modell aus drei Läufen; Art: Rat; Vergleich: ungleich (Wählen auf großen, Tokens auf kleinen Runden)]
+- A69. Rat: Die Regel nennen und richtig nennen. Bringt: 3 der fünf Modelle melden bei halb oder doppelt beschriebener Zahlung meist den halben oder doppelten Wert, sonst fast immer den wahren. Kostet: nicht gemessen. Nicht gemessen: was die falschen Meldungen den Markt kosten. [Einheit: Anteil der Antworten, gezählt nach Modellen; Nenner: 5 Modelle, kleine Runden; Art: Rat; Vergleich: gleich (dieselben Käufer, andere Beschreibung)]
