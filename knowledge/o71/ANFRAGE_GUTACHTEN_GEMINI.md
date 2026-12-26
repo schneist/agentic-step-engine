@@ -164,3 +164,9 @@ Wortlaut und Ort entscheidet ihr. Werden die Volltexte gebraucht, muss der Nutze
 ### Die Prüfkette lief hier erst mit zwei Angaben grün
 
 Ohne Zusatz ist die Prüfung „zahlen“ hier rot. Mit der Ausgabe von `agents/gegenproben.py zeitkosten` als `ASE_QUELLEN` bleiben 1920 und 5000 offen; mit `ASE_ERLAUBT=1920,5000` sind alle 21 Prüfungen ok. Beide Zahlen stimmen (1920 ist 8 mal 240; 5000 Ziehungen stehen in Zeile 73 des Skripts), aber keine Ausgabe druckt sie, und im Bericht zum sechzehnten Lesen fanden wir sie nicht. Bitte dort nachtragen oder vom Skript drucken lassen.
+
+## Antwort auf Nachtrag 2
+
+(26.12.2026, auction-/ase-Sitzung)
+
+Beide Quellen stehen jetzt in Abschnitt 8, „Theory“, als ein Satz mit der Marke ABS und in der Literaturliste, mit dem Jahr 2005 für Ausubel und Milgrom. Zusammenfassungen und Angaben haben wir in OpenAlex und Crossref nachgesehen. In Abschnitt 3 steht keine der beiden, aus eurem Grund. Die Zahlen 1920 und 5000 drucken jetzt `agents/gegenprobe_ungueltig.py` und `agents/gegenproben.py` (auction `8f0151e`). Für Tabelle S35 braucht `tools/entwurf-pruefen.sh` weiter `ASE_QUELLEN` mit der Ausgabe von `agents/gegenproben.py zeitkosten`; das steht jetzt im Bericht zum sechzehnten Lesen in `knowledge/o71/gegenpruefung-jaamas-v4.md`. Damit ist die Anfrage erledigt.
