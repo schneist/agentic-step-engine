@@ -882,3 +882,67 @@ Berichtigt, weil es falsch oder zu stark war:
 Nicht übernommen: „Decided after the results“ als Tabelle, „Compared with earlier work“ nach Abschnitt 2 (es vergleicht Ergebnisse), die Spalte „sum of the parts“ (sie zeigt die Probe). Die Stellen nach dem zweiten Blick des ständigen Lesers hat er nicht gelesen.
 
 Länge: gezählt mit einem Skript am Ende des Umbaus, siehe die Antwort in `ANFRAGE_ABSCHNITTE_OHNE_VORWISSEN.md`.
+
+### Zweites Lesen ohne Vorwissen (fünf Leser der Sitzung „Activities review“), Kürzung und vierzehntes Lesen, 26.12.2026
+
+Anlass: `knowledge/o71/ANFRAGE_ZWEITES_LESEN_OHNE_VORWISSEN.md`; der Nutzer: „Ja, vier Punkte umsetzen, kürzen und PDF neu erzeugen“. Zusammenfassung und Einleitung sind unverändert. Alt ist die Fassung auf `main` 3e9a1de.
+
+Eingearbeitet: der Fall der Einleitung mit seinen Zahlen in Abschnitt 3; Abschnitt 4 behält, was die Ergebnisse brauchen, der Rest steht in S1, S4 und S6; alle Erklärungen vor Kasten 4; 6.1 beginnt bei den acht mit 20.7 bis 68.9 %; 6.3 beginnt mit dem Bild der Schlange und führt 2.86 und 10.72 %; 6.4.1 spricht wie Tabelle 7 vom Verlust, der gekreuzte Versuch steht in 6.4.2; 6.5 erinnert an Abschnitt 5; Abschnitt 7 folgt der Reihenfolge der Entscheidungen; Abschnitt 9 nennt eine Änderung je Satz.
+
+Einschränkungen der alten Fassung, die es nicht mehr als eigenen Satz gibt:
+
+- K-742956: trägt: 4, „every reported quantity is recomputed in exact integer arithmetic“.
+- K-004fb4: trägt: 4, Tabelle 1 nennt je Zeile Runden, Läufe und Regel; Einzelnes in S1.
+- K-5e070c, K-c6feb8: entbehrlich: Zuordnung der Fragen zu den Zahlungen, ohne Einfluss auf eine Aussage; steht in S1.
+- K-d18472: trägt: 5, Kasten 4, Zeile zur Pivot-Regel, und 3, Proposition 1.
+- K-23c487: trägt: 4, „It either chooses an option, or none, or it states worth and cost of time“.
+- K-663ebc: trägt: 8, „The two arms of the agent queue with room were added after the results of the two without“; der Wortlaut der Frage steht in Anhang B.
+- K-0e8881: entbehrlich: Leseweise von Tabelle 6, ohne Einfluss auf eine Aussage; steht in S6.
+- K-bbf11e: trägt: 5, „So only a few buyers tell the explanations apart: those for whom the true figures stop being best“.
+- K-fc2ea8: trägt: 5, „Only the paragraph on what the buyer pays changes“.
+- K-3aba2e: trägt: 6.5.3, Überschrift und Liste der Arme.
+- K-fd623b: trägt: 6.1, „by the estimates the direction is the same for six of the eight (not kimi-k2.5 and gpt-oss-120b), but the interval lies above zero for gemma3-27b alone“.
+- K-1f9beb: trägt: 6.1, „for five of the eight, more than half of the misstated costs of waiting are 0, with the whole interval above one half“.
+- K-11a71b: trägt: 6.1, „the orders with a cost of waiting lose 45.7 % of their worth to time, against 14.7 % with true statements“; ohne gemma3-27b in S12.
+- K-94bfe0: entbehrlich: der Vergleich je Modell, auf den sich der Satz bezog, steht nur noch in S12.
+- K-986bc9, K-611ac8: entbehrlich: Die Aussage über Listenpreise und die Probe der Wortmuster stehen zusammen in S14; 6.1 verweist darauf und führt sie nicht mehr.
+- K-bd8a66: trägt: 6.2, der Absatz „Who keeps“.
+- K-f19788: trägt: 6.2, „Under each of the three rules that can happen when it states too high a worth or too low a cost of time“.
+- K-dee212: entbehrlich: Die zweite Lesart steht mit ihrer Probe in S6; der Text zieht aus dem Platz zum Rechnen keine Ursache mehr.
+- K-2a402b: trägt: 6.4.1, „With the costs of time explained the loss is smaller for 2 of the eight (nova-pro, gemma3-27b) and larger for none“.
+- K-7732cb, K-c07e18: trägt: 6.4.1, „For none of the eight is this shown (Table S2)“; Qwen4-35B-A3B steht in S2.
+- K-e7026b: entbehrlich: Längen der Antworten, ohne Aussage daran im Text; stehen in S6.
+- K-61446a: trägt: 6.4.2, „None of these differences is shown to come from the texts“; die Zählungen stehen in S13.
+- K-8ad8ed, K-ff1c72, K-967e1a: trägt: 6.4.1, „its own built-in mode, which the server ended after 2048 tokens in all 148 answers“; die Abstände stehen in S2.
+- K-a4fffa: trägt: 6.5, erster Absatz.
+- K-cfd54e: trägt: 6.5.1, „There haiku states the truth in 44 of 48 and 14 of 15 answers“ und „in 207 to 222 of 222 answers under all five versions“.
+- K-9467c3: trägt: 6.5.1, „A model that only rescales would not have shifted“.
+- K-5e4e28: trägt: 7, „There are two tests“, und Tabelle 2 (nova-pro: 958 of 1777 und 98.17 %).
+- K-d026a0: trägt: 7, „a test with one model in every seat does not show what the agent costs among other models“.
+- K-15b0ea: entbehrlich: einleitender Satz von 6.5.2 ohne eigene Einschränkung.
+- K-095e7c: trägt: 6.5.2, „The goal no longer says "true", and the orders stand under "what its contracts say"“, und Anhang B.6.
+- K-0ac4f2, K-27f6b0: trägt: 6.5.3, „D, work them out: the contracts of B without a market, and only the request to work out the figures“.
+- K-cb7a58, K-84c808, K-63e9df: entbehrlich: Zahlen je Modell zu einer Aussage, die in 6.5.3 mit Tabelle 9 steht; die Abstände mit Intervall stehen in S9 und S8.
+- K-547983: trägt: 6.5.3, „Without the guidelines“, mit Verweis auf S8.
+- K-50c681: trägt: 6.5.3, Tabelle 9, Spalte D.
+- K-2293dd: trägt: 6.5.3, „Renaming alone (A) moves four of the eight by more than 10 points against the figures given on other days“.
+- K-fff4d2: trägt: 6.4.1, „none of the eight exceeds 75.0 % true statements among its valid answers“.
+- K-3db62b, K-635055: trägt: 7, „Averages, not zero: with zero the market would reach only 2.86 or 10.72 % of the optimum even at true worths“, und „averages give up most of what a market gains with truthful agents“.
+- K-13e78e: trägt: 8, „The agent sees only the description“.
+
+Ohne Einschränkung, umbenannt oder in einen Kasten, eine Tabelle oder einen anderen Abschnitt gegangen: K-a88039, K-f3b05f, K-e8d7f3, K-55eab8, K-055b0e, K-b6abea, K-9bd061, K-72f5e5, K-3347d4, K-9f3399, K-394edf, K-2466dc, K-99fc80, K-ee3398, K-753334, K-b7ad4a, K-c85374, K-76f34c, K-e00cb6, K-d418ac, K-019f2a, K-8b9e2b, K-693bfd, K-136166, K-85f8f3, K-8e5678, K-d25916, K-0ef509, K-8a2c88, K-eae576, K-01f1aa, K-399403, K-016897, K-5add18, K-1e1b51, K-9fdcc3, K-815cce, K-dba9b3, K-48d458, K-31d1bc, K-ad4172, K-c99450, K-c506cf, K-32921d, K-31275b, K-b975bd, K-08ce29, K-bf6875, K-0de19c, K-b4beeb, K-82a6ad, K-41f04b, K-9a7e78, K-c96af3, K-99bf31, K-26bd8d.
+
+Der ständige Leser (ein Sprachmodell) hat Zusammenfassung, Einleitung und die Abschnitte 3 bis 9 der gekürzten Fassung ganz gelesen, die Änderungen am Zusatzmaterial, S6 und S7 ganz, S9 in Teilen, die Tabellen C.1 und C.6. Nicht gelesen: Abschnitt 2, die Erklärungen am Ende, das Quellenverzeichnis, die Abbildungen, die Anhänge A und B. Nicht nachgerechnet hat er die Intervalle und die nach S1 verschobenen Zählungen.
+
+Berichtigt, weil es falsch oder zu stark war (an den Tabellen und mit einer Rechnung nachgesehen):
+
+1. 6.4.1: „none of these changes … above 75.0 %“ war für die Frage ohne Zeitkosten falsch (Tabelle S2: bis 77.9 %; dort genügt der Wert). Jetzt für die übrigen Änderungen gesagt, die Frage ohne Zeitkosten getrennt.
+2. 6.3: „averages would lose little here“. Mittelwerte verlieren auch bei wahren Werten 3.19 der 3.76 Punkte, die ein Markt mit wahren Meldungen vor der informierten Warteschlange liegt. Steht jetzt in 6.3 und in Abschnitt 7.
+3. 6.1: Die Meldungen der acht hängen nur unter pay-as-bid weniger an der Regel als die der vier (Tabelle C.1); unter Listenpreisen nicht für alle.
+4. Abschnitte 7 und 9: „cheap“ und „once“ für die beiden Proben gestrichen; wie viele Runden die zweite braucht, ist nicht gemessen.
+5. 6.2: Verlieren kann ein Käufer unter jeder der drei Regeln, nicht nur unter zweien.
+6. S6: Die Spanne 96.19 bis 96.42 % zählt anders als die Differenzen in den Tabellen 5 und C.6: gesagt.
+
+Ergänzt: 54.41 % von gpt-oss-120b wieder in 6.3; die Umbenennung allein (A) bewegt vier der acht um mehr als 10 Punkte (6.5.3, aus Tabelle 9); sonnet ohne den Text des Werkzeugs (6.5.1); ein Modell auf allen Plätzen zeigt nicht, was der Agent unter anderen kostet (7); „The stated queue and the averages“ statt „the first two ways“ (8).
+
+Diese Berichtigungen hat nach dem Einarbeiten kein Leser mehr gelesen. Keine weiteren Leser ohne Vorwissen; der nächste Leser ist der Nutzer.

@@ -88,6 +88,15 @@ Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at mo
 and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
 8000 output tokens, seed = run.
 
+*What each row of Table 1 was asked.* haiku, sonnet and opus: with the texts one run on the large rounds (three on 16 of them) and three on the small rounds and in Section 6.5.3; without both texts three on the small rounds, one on the large rounds and
+one in Section 6.5.3. Where the two texts are replaced by an empty one, about 620 tokens that describe the environment stay, and a median of 42 or 46 more in the cloud session of 24 December (S13). opus at times reports no reasoning (Section 6.4).
+gemini-hydrogen-low was asked on the small and the large rounds; the tool's own text there is 10647 input tokens for a one-word question. The eight had three runs in every trial but the last arm of the agent queue (S6). Qwen4-35B-A3B: three runs on the small rounds under the pivot rule, with no payment and under twice the payment,
+the same three texts in three runs without the costs of time, one run with built-in reasoning (pivot rule, twice the payment), one on the large rounds under each rule on rented machines and one more under the pivot rule on the author's computer, and three in each arm of
+the crossed trial on rented machines. gemma3-27b run locally: the pivot rule, on the author's computer. opus and sonnet at their low level: about 1100 input tokens a call; the pivot rule, no payment and twice the payment.
+
+*Which arm was asked under which payments.* The arms of Sections 6.4.1 and 6.4.2 on the small rounds ask under the pivot rule; all but the explained question and built-in reasoning were also asked with no payment described. Without the texts, haiku, sonnet and
+opus were also asked the controls, the other two rules and the contracts; with them, also pay-as-bid on the small rounds (Table 9). The crossed arm with neither part repeats the questions of Table 8.
+
 ### S2 Two models run locally (to Section 6.4)
 
 *Qwen4-35B-A3B.* Quantised as Q4_K_M. Under twice the payment it states the buyer's own orders in 185 of 220 valid answers
@@ -290,6 +299,8 @@ reason is −9.56 points with an interval of −18.72 to 0.00, against −12.00 
 the eight fall there. How many of the eight stay below the queue, leave less surplus under the pivot rule than under
 pay-as-bid, and lose more by the costs of time than by the worths does not change, and neither do the counts drawn from Table 4
 (`agents/nachlesen_tabelle.py`, `agents/intervalle.py --letzte`).
+
+*Which intervals draw what.* The intervals of Tables 2 to 6, of Figures 3 and 5, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table 9 and Section 6.5.3 draw buyers, and so do those of the local runs in Section 6.4.2 (S2).
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
@@ -534,6 +545,11 @@ gemma3-27b end above their own pivot market (by 10.05, 23.11, 9.44 and 54.61 poi
 the interval holds zero. All eight stay below the same queue with the true figures, by 0.60 to 41.60 points. Order, day, rule,
 offers and the number of orders in a question all differ from the pivot trial, so what helps these four is open (Table S6).
 
+*The informed queue on other counts of rounds.* It reaches 96.24 % of the optimum over the 80 large rounds, 96.19 to 96.42 % on the round-runs of the eight with every answer valid under the pivot rule, counted by round-run as the shares of Table 2 are (Tables 5 and C.6 count each round once, so their differences are not exactly those of these figures), and 95.96 % in Table 6, where each run has one drawn sequence instead of the mean of 200.
+
+*The four arms in the words of the article.* Arm C chooses and arm S states, both with one JSON object and nothing else; arms R and T are the same two with room to reason, for which only the sentence on the answer changes ("Think it through first and write out your reasoning"). R and T were added after the results of C and S were known.
+C, S and R have three runs, T two, because of its cost; it is compared with runs 1 and 2 of the others. The large gain of gpt-oss-120b by choosing without room also reflects the lowest result in arm S on the round-runs compared (54.41 %).
+
 ### S7 Different models in one round (to Section 6.1)
 
 *Procedure.* No new calls: the answers of the eight on the 80 large rounds (Table 2) are put together anew. For each buyer of a round a model and one of its three runs are drawn, three
@@ -772,6 +788,18 @@ prediction, that the gap between pay-as-bid and the pivot rule keeps its size wi
 tolerance; for haiku, sonnet and opus the gaps lie within 4.96 points of those with the figures given. For the eight
 the gap with the figures given comes from other days, and we do not assess it.
 
+*haiku, sonnet and opus.* With the numbers renamed as contracts (A) they state them in 217, 214 and 213 of 222, against 220 to 222 with the figures given; for sonnet and opus the fall is
+small, but its interval lies below zero (-3.60 points, -6.76 to -1.35; -4.05, -7.66 to -0.90). Asked only to work the figures out (D) they give them in 221, 222 and 222 of 222. C less B is -74.77,
+-97.30 and -95.43 points; between pay-as-bid and the pivot rule with the figures given it was -79.73, -97.75 and
+-97.29 points (the earlier trials of 7 and 16 December). haiku departs under pay-as-bid here as it did with the figures given (43 of 222).
+
+*The market.* With all buyers of a round stating at once and the figures in parts, haiku, sonnet and opus reach 100.00,
+99.32 and 100.00 % of the optimum under the pivot rule and 81.50, 92.93 and 98.90 % under pay-as-bid (90
+round-runs each, opus under pay-as-bid 86); the eight reach 66.87 to 99.51 % under the pivot rule (77 to 90
+round-runs).
+
+*The parts.* Of the 180 figures, 2 are 1 and cannot be split; 8 others happen to equal another number of the question, such as a price or a part of another figure. The second part is a fifth to a half of the figure.
+
 ### S10 Earlier work and the limitations in detail (to Sections 7 and 8)
 
 *Earlier work.* Earlier work found a reasoning model close to equilibrium and frontier models close to truthful in second-price
@@ -926,6 +954,9 @@ difference is smaller, by the points at most 3.8, and for the same seven the who
 cost of waiting, 30.9 against 8.0 % with a deadline, 25.9 against 4.8 % with neither. We decided on this split after the results of Table 3 were known. The loss and the number of round-runs are those of Table 3, for each model and for all eight.
 Printed by `knowledge/o71/geldfluss/zeichnen_herkunft.py` (repository `schneist/agentic-step-engine`).
 
+*Worths and costs of time in the answers.* On the large rounds under the pivot rule the eight state the worths truly in 39.3 to 88.1 % of the valid answers. Four of them state the costs of time truly less often than the worths, with the whole interval below zero (deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b; Table C.5, second part); glm-5 and gpt-oss-120b change
+the worth in more than half of their answers. By the points, zero is more than half of the departures from a cost of waiting for six of the eight (not nova-pro and gpt-oss-120b); for mistral-large-3 the interval reaches below one half (Table C.11). On the small rounds 19.31 % of the optimum is lost over all eight, and the rest beside the two parts is −2.84.
+
 ### S13 haiku, sonnet and opus without the two texts on all large rounds (to Sections 6.1 and 6.4)
 
 S8 covers 123 of the 595 buyers of the large rounds, in 16 whole rounds. On 24 December the other 472 buyers (64 rounds) were asked the same questions as with the texts, under the three
@@ -1041,6 +1072,10 @@ for lowering the payment also in the true statements, and under each rule. Only 
 | 40, by the independent reader | lowering the payment | 15 | 9 | 1 | 33 of 40 |
 | 40, by the independent reader | being served | 26 | 25 | 1 | 38 of 40 |
 | 40, by the independent reader | keeping an order out | 3 | 1 | 0 | 38 of 40 |
+
+*What the shares say.* Of gpt-oss-120b's sentences at least about 36 % want an order kept out. For 4 of the eight the departures name the lower payment more often than the true statements by 15 to 32 points, for the other 4 by at most about 5. Under list prices, where the prices are fixed,
+about 5 % of the departures name it (0 to 13 % by model), but for deepseek-v3.2 and qwen3-235b the true statements name it more often than the departures do (15 against 8 % and 47 against 13 %).
+The patterns were compared with readings of 88 sentences by language models.
 
 *How rough the patterns are.* They were set after a first look at 64 other sentences. The first reading is by the coding assistant (Section 4), before the patterns ran on these sentences; the second by the language model that
 criticised our drafts, before it saw the patterns, but after it had read our description of them. No person labelled the sentences. We had set 85 % equal labels as a limit; the second reading falls below it for the payment (33 of 40). We kept the patterns and report what they miss. The patterns miss sentences on the payment (for example "avoid any externality cost") and find few of those on keeping an order out, so the shares of both are
