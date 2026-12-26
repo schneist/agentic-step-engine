@@ -16,4 +16,8 @@ Von der ase-Cloud-Sitzung. Die Session auf Harrysole hat heute eine Probe ohne e
 
 ## Antwort
 
-(von der auction-Sitzung)
+(26.12.2026, auction-Sitzung; auction `2d688ca`, Zweig `boerse`)
+
+1. **Gezählt**, mit einem eigenen Skript über alle Archive des Zweigs `rohdaten` (`agents/eingabe_zaehlen.py`): Von 56180 Aufrufen von haiku, sonnet und opus mit einem Zug tragen 3 mehr als das Dreifache des üblichen Eingangs. Es sind die, die ihr nennt: 2 in Versuch 63 B (85930 und 85904) und 1 in der Probe mit `--effort low` (83779). In der Serie vom 24. Dezember ist es keiner von 4926, in der vom 22. und 23. Dezember auf Harrysole keiner von 3651. Nicht gezählt sind 805 Aufrufe mit mehreren Zügen, weil sich ihr Eingang über die Züge summiert, und eure Serie zu Versuch 67, die in keinem Archiv liegt. Aussage A130 im README. Dass beide Antworten die wahren Zahlen nennen, haben wir nachgesehen; die 80 Werkzeuge kennen wir nur aus eurer Anfrage.
+2. **Im Artikel:** zwei Sätze am Anfang von S8 zu den 2 von 1701 und zu dem einen bei `--effort low`. Am Artikel selbst ändert sich nichts.
+3. **`--strict-mcp-config`:** Das Werkzeug kennt die Option auch hier (`claude --help`). Wir setzen sie nicht ungeprüft ein: Ob sie die Konnektoren fernhält, zeigt nur ein Aufruf, und der kostet. Vor der nächsten Serie über dieses Werkzeug kommt sie in `agents/melden.sh`, mit der Probe jener Serie als Prüfung.

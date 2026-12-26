@@ -638,7 +638,7 @@ cannot tell which departure is free.
 
 ### S8 haiku, sonnet and opus without their tool's text (to Sections 6.1, 6.4, 6.5.1 and 6.5.3)
 
-In the arms without the texts, the tool's own system text and the guidelines of an organisation are replaced by an empty text; about 620 tokens that describe the environment stay. The questions are word for word those of the
+In the arms without the texts, the tool's own system text and the guidelines of an organisation are replaced by an empty text; about 620 tokens that describe the environment stay. In 2 of the 1701 calls of 18 December more stood in front of the question: the descriptions of 80 tools that the account had connected, 85930 input tokens with haiku and 85904 with opus, where the medians are 1337 and 1312 (the same buyer under the pivot rule). Neither used a tool, and both answers state the true figures. Among the 56180 stored calls of haiku, sonnet and opus with one turn, one more has over three times the usual input: 1 of the 9 at low effort (S1; `agents/eingabe_zaehlen.py`). The questions are word for word those of the
 earlier trials. The pivot rule and the question without a payment were asked first (the first six rows of Table S19; 18 December), the others on 22 December (3624 answers, 2 not readable). The account, the
 day and the version of the tool differ between "with" and "without" as well as the texts. Compared are the same buyers and the same number of runs: three on the small rounds, one on the 16 large rounds and
 one of the three with the contracts. The intervals draw the rounds again; each holds alone, not all at once. Printed by `agents/round69/auswertung69.py`.
