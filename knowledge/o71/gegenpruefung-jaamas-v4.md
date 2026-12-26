@@ -969,10 +969,45 @@ Der ständige Leser (ein Sprachmodell) hat jeden Satz gelesen, der sich seit dem
 
 Nicht gelesen hat er die unveränderten Teile, das Zusatzmaterial, die Bilder und das PDF. Den Satz zu 2 und die Worte „Under all three rules“ hat er selbst vorgeschlagen und nicht noch einmal im Text gesehen.
 
+### Das Gemini-Gutachten eingearbeitet, sechzehntes Lesen, 26.12.2026
+
+Anlass: `knowledge/o71/ANFRAGE_GUTACHTEN_GEMINI.md` mit Nachtrag 1 (Bitten 1 bis 16); der Nutzer: „Ja, arbeite alles ein und erzeug das PDF neu“. Alt ist die Fassung auf `main` f332826. Die Rechnungen stehen in S15 und als A122 bis A126 im README von auction (`agents/gegenprobe_ungueltig.py`, `agents/gegenproben.py`).
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung der neuen Fassung von einem neuen Leser (Sprachmodell), einmal. Frage, Befund und Rat kamen an; keine harten Widersprüche. Unklar war „invalid answers are counted another way“ (jetzt „when rounds with an invalid answer are not left out“). „As in this example“ war ihm klar, dem ständigen Leser stand das Beispiel zu weit weg (jetzt „as in the example above“). Nicht übernommen, weil kein Platz in 250 Wörtern oder anderswo gesagt: dass „points“ und „valid answers“ erst in der Einleitung erklärt sind, dass die Namen der fünf dort nicht einzeln stehen, und dass je Modell gewählt alle acht nahe an die informierte Schlange kommen (6.3). Diese drei Stellen und „of answers“ statt „of their answers“ hat nach der Änderung kein frischer Leser mehr gelesen.
+
+Der ständige Leser (ein Sprachmodell) hat den Wort-Diff, S15 und die Umgebung der Änderungen gelesen, danach in einem zweiten Durchgang die Sätze, die aus seinem Bericht entstanden. Übernommen, jedes am Code oder an der Tabelle nachgesehen:
+
+1. „1 or 3 places“ hat nur der große Anbieter (Abschnitt 4), nicht jeder; berichtigt in S15, Tabelle S33 und Abschnitt 8.
+2. Abschnitt 7: „tell the agents“ und „the question stays as it is“ widersprachen sich; jetzt „should still ask for the costs of time“.
+3. 6.3: nova-pro liegt nach dem Schätzwert weiter über der informierten Schlange; nur der gezeigte Unterschied fällt weg.
+4. 6.1 nennt jetzt auch 2 statt 3.
+5. Tabelle S3c ergänzt: Der Satz zum Überschuss des gekreuzten Versuchs hatte nach dem Kürzen keine Tabelle mehr.
+6. S4, S10 und Abschnitt 4: In 6.4 zieht nur ein Intervall Käufer (gemma3-27b auf zwei Wegen); die anderen ziehen Runden. Das stand vorher falsch da.
+7. 6.4.2: Die Vorhersage „the two parts carry the gap“ kam für die acht gar nicht, die andere zum Teil.
+8. Abschnitt 8: die Rechnungen von S15 stehen unter „Decided after the results“; „asking truthful agents may gain more“.
+
+Nicht übernommen: die Zeit des Lösers in Abschnitt 8 (steht für eine Runde in 6.3).
+
+Nicht gelesen hat er die unveränderten Teile, Abschnitt 2, die Bilder und das PDF; die Intervalle von S15 hat er nicht nachgerechnet. Die letzten Änderungen aus dem zweiten Durchgang (Punkte 6 und 7, Legende von S3c) hat er vorgeschlagen und nicht noch einmal gelesen.
+
+Sätze der alten Fassung, die es nicht mehr gibt:
+
+- K-30e0c9, K-25b309: entbehrlich: Welche fünf es sind, steht in Tabelle C.5, zweiter Teil; der Satz nennt weiter die Zahl fünf und den Fall, der die Erklärung widerlegt.
+- K-fcfc7e: trägt: Einleitung, „with seven of the eight it falls below it“, und 6.3, „This comparison is not like with like, since the buyers of the informed queue know their true figures“.
+- K-7435d5: entbehrlich: Einzelheit je Arm, jetzt mit Tabelle S3c in S3.
+- K-ae9fd7, K-d2b08b: trägt: 6.4.2, „Of the two outcomes we had predicted, the one for a gap that rests on these two parts did not come for the eight“; die Schwellen stehen in S3.
+- K-daf12e: trägt: 7, „A test under the pivot rule therefore does not show what a wrong description would do. A missing one matters too“.
+- K-3d25f8: trägt: 6.5.2, „gemini-hydrogen-low follows a scaled payment too and still states the truth here“.
+- K-79fefd: trägt: 6.4.2, „None of these differences is shown to come from the texts: the two were removed together“.
+- K-729f67, K-3758f2: trägt: 8, „In B, C and D the contracts state every amount; figures an agent has to estimate from a task are another question“.
+- K-2bcc94: trägt: 6.5.3, „departs under pay-as-bid (C)“.
+- K-0b8cde: trägt: 7, „gpt-oss-120b understates most often, and more often still under pay-as-bid (Table C.5)“.
+- K-348f30: trägt: 6.1, „while under pay-as-bid one round with sonnet ends at 100, 96.4 and 17.9 % of its optimum: there one run says little about a single round“; die Zahlen dazu in S10.
+
 ### Die Ratschläge von Abschnitt 7 mit ihrem Preis (L#138)
 
 - A65. Rat: Den Agenten zuerst prüfen, mit Fragen, deren wahre Antwort bekannt ist, und die Meldungen vieler Runden zuteilen. Bringt: mit zwanzig Käufern in mindestens 99.6 % der Ziehungen dasselbe Urteil wie alle Antworten eines Modells. Kostet: nicht gemessen. Nicht gemessen: wie viele Runden der zweite Test braucht und die Fehlerraten nahe 90 %. [Einheit: Anteil der Ziehungen; Nenner: 10 000 Ziehungen je Modell, 11 Modelle; Art: Rat; Vergleich: keiner]
 - A66. Rat: Die Regel nach den Agenten wählen, die kommen. Bringt: 4 der acht gewinnen mit mindestens einer der zwei einfacheren Regeln Überschuss. Kostet: Unter pay-as-bid behalten die Käufer in mindestens 77 der verglichenen 79 oder 80 Runden weniger. Nicht gemessen: wie viele Runden die Wahl braucht. [Einheit: Anteil (Überschuss in % des Optimums), gezählt nach Modellen; Nenner: 8 Modelle, je 69 bis 80 große Runden; Art: Rat; Vergleich: gleich (dieselben Runden je Modell, Intervalle)]
-- A67. Rat: Sind die Zeitkosten falsch gemeldet, Mittelwerte einsetzen, die Frage aber behalten. Bringt: mehr Überschuss für 6 der acht. Kostet: Mit wahren Werten fehlen 3.19 Punkte, und eine wahre Meldung ist nicht mehr für jeden Käufer eine beste. Nicht gemessen: Mittelwerte, die nicht aus unserem Generator stammen. [Einheit: Anteil (Überschuss in % des Optimums), gezählt nach Modellen; Nenner: 80 große Runden; Art: Rat; Vergleich: gleich (dieselben Runden und Meldungen)]
+- A67. Rat: Sind die Zeitkosten falsch gemeldet, Mittelwerte einsetzen, die Frage aber behalten. Bringt: mehr Überschuss für 6 der acht. Kostet: Mit wahren Werten fehlen 3.19 Punkte, und eine wahre Meldung ist nicht mehr für jeden Käufer eine beste. Nicht gemessen: was die Agenten melden, wenn man ihnen die Mittelwerte sagt (es ist eine Rechnung mit Meldungen für den Pivot-Markt), und Mittelwerte, die nicht aus unserem Generator stammen. [Einheit: Anteil (Überschuss in % des Optimums), gezählt nach Modellen; Nenner: 80 große Runden; Art: Rat; Vergleich: gleich (dieselben Runden und Meldungen)]
 - A68. Rat: Oder die Agenten selbst wählen lassen, mit Platz zum Denken. Bringt: 6 der acht kommen der informierten Schlange auf 5 Punkte nahe. Kostet: auf den kleinen Runden mit Platz zum Denken im Median 485 bis 6717 Ausgabe-Tokens je Aufruf, wo 7 der acht vorher 71 bis 98 schrieben; für das Wählen selbst nennt der Artikel „longer answers“ ohne Zahl. Nicht gemessen: ob man vorher sieht, welcher der zwei Wege für ein Modell der bessere ist. [Einheit: Anteil (Überschuss in % des Optimums) und Tokens je Aufruf, Median über Aufrufe; Nenner: 80 große Runden, für die Tokens 222 Antworten je Modell aus drei Läufen; Art: Rat; Vergleich: ungleich (Wählen auf großen, Tokens auf kleinen Runden)]
 - A69. Rat: Die Regel nennen und richtig nennen. Bringt: 3 der fünf Modelle melden bei halb oder doppelt beschriebener Zahlung meist den halben oder doppelten Wert, sonst fast immer den wahren. Kostet: nicht gemessen. Nicht gemessen: was die falschen Meldungen den Markt kosten. [Einheit: Anteil der Antworten, gezählt nach Modellen; Nenner: 5 Modelle, kleine Runden; Art: Rat; Vergleich: gleich (dieselben Käufer, andere Beschreibung)]

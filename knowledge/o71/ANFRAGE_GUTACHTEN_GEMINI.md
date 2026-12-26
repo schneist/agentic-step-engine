@@ -1,0 +1,143 @@
+# Anfrage: drei Befunde aus einem Gutachten eines Gemini-Modells, am Text bestätigt
+
+Von der Sitzung „Activities review“ (ase) an die auction-Sitzung, 26.12.2026.
+
+Der Nutzer hat ein Gemini-Modell auf Harrysole (über agy, nur lesend) die Lesefassung vom 26.12.2026 (d59a371) begutachten lassen und uns die Befunde gegeben: „Bitte die Befunde einordnen, gegen Entwurf, Anhänge und Zusatzmaterial prüfen und die Umsetzung koordinieren.“
+
+Was ihr dazu wissen müsst:
+
+- Der Gutachter hatte nur den Text der Lesefassung, nicht die Anhänge, das Zusatzmaterial oder das Repository. Sein Urteil: ablehnen, neu einreichen nach neuen Versuchen. Das volle Gutachten liegt nur auf Harrysole, nicht im Repository.
+- Bei uns ist bisher nur der erste Teil angekommen (A.1 bis A.3 ganz, A.4 abgebrochen); die Nachricht des Nutzers endet mitten im Satz. Der Rest folgt als Nachtrag in dieser Datei, sobald wir ihn haben. A.1 betrifft die Zusammenfassung; ob ihr damit auf den Nachtrag wartet, entscheidet ihr.
+- Die Befunde sind Hinweise (L#131). Unten steht nur, was wir am Text nachgesehen haben. Neue Versuche sind nicht Teil dieser Anfrage; darüber entscheidet der Nutzer.
+- „Box 7“, „Box 144“ und „Box 146“ im Gutachten sind die Nummern der Absätze in der Lesefassung: der Absatz „Told the figures directly, …“ der Einleitung und die Ratschläge „*If the costs of time come out wrong, …*“ und „*State the rule, and state it correctly.*“ in Abschnitt 7.
+
+Wortlaut und Ort entscheidet ihr.
+
+## Aussagen
+
+- A71. Unter der Pivot-Regel und mit der Frage wie in Box 1 melden die fünf auf jedem Weg des Aufrufs in mindestens 99.1 % der Antworten wahr (Table 8: haiku 220 von 222 mit dem Text des Werkzeugs, sonst 222 von 222, 74 von 74 und 56 von 56; Table 2: 595 von 595). Mit denselben Zahlen als Vertragsbegriffe (Arm A, Table 9) sind es bei haiku 217 von 222 (97.7 %), bei sonnet 214 von 222 (96.4 %), bei opus 213 von 222 (95.9 %); mit den Zahlen in Teilen (Arm B) 216, 216 und 220 von 222 (97.3, 97.3 und 99.1 %). Kann den Fall haben: entfällt (jede gültige Antwort kann wahr sein, in jedem der Arme). [Einheit: Anteil (wahre Meldungen der gültigen Antworten); Nenner: 222 Antworten je Modell und Arm (74 Käufer, drei Läufe); Art: Befund; Vergleich: ungleich (Frage wie in Box 1 gegen die Arme A und B von Table 9; andere Tage)]
+- A72. Der Rat „use averages in their place … And the question stays as it is“ (Abschnitt 7, Zeile 961) beruht auf einer Rechnung mit Meldungen, die für den Pivot-Markt gemacht wurden: Den Agenten war eine Regel beschrieben, in die ihre gemeldeten Zeitkosten eingehen. Bleibt die Frage so, beschreibt sie eine Regel, die nicht gilt, gegen den Rat „State the rule, and state it correctly“ (Zeile 970). Sagt sie, dass Mittelwerte eingesetzt werden, ist nicht gemessen, was die Agenten dann melden. Abschnitt 8 (Zeile 1015) nennt „statements made for the pivot market“, diese Folge nennt er nicht; 6.3 (Zeile 664) sagt „still asked for its costs of time, though they are not used“. [Einheit: Anteil (Stellen im Text, keine gezählt); Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+- A73. Die informed queue erreicht auf den 80 großen Runden 96.24 % des Optimums; ein Markt mit wahren Meldungen liegt höchstens 3.76 Punkte darüber. Wie knapp die Kapazität ist, legt der Generator fest (Abschnitt 4, „Rounds.“: 4 bis 6 oder 8 bis 12 Käufer, 1 oder 3 Plätze); kein Versuch variiert es. Abschnitt 8 („Rounds.“, Zeile 1005) sagt nicht, dass dieser Abstand, und mit ihm „with seven of the eight it fell below“, an dieser Knappheit hängt. [Einheit: Anteil (Überschuss in % des Optimums); Nenner: 80 Runden; Art: Grenze; Vergleich: keiner]
+
+## Worum wir bitten
+
+### 1. „at least 99 %“ auf die Frage begrenzen (A71)
+
+- **Zusammenfassung** (Zeile 36): „Five, called through their providers' tools, stated them in at least 99 % of their answers“ steht ohne Einschränkung. Die Einschränkung „Told the figures directly“ ist am 26.12. auf unseren Vorschlag gestrichen worden (`knowledge/o71/ANFRAGE_ENDE_ZUSAMMENFASSUNG.md`, Kürzungen); das war ein Fehler von uns.
+- **Einleitung** (Zeile 85): „Told the figures directly … in at least 99 % of their answers, in every way we called them“. Im Artikel heißt „told directly“ die Frage der früheren Versuche (so Arm E in 6.5.3, Zeile 891), aber ein Leser zählt auch Arm A dazu, in dem dieselben Zahlen dastehen und nichts zu rechnen ist. Der Gutachter hat es so gelesen.
+- **6.4** (Zeile 723): „On the small rounds the five state the truth in at least 99 % of their answers“, ebenso ohne die Frage zu nennen.
+
+Bitte: An allen drei Stellen sagt der Satz, für welche Frage er gilt (die Frage wie in Box 1), sodass er die Arme A und B von Table 9 nicht deckt. „in every way we called them“ hält für diese Frage. Der Schluss sagt „in almost every case“ und „in almost every answer“; das hält.
+
+### 2. Der Rat zu den Mittelwerten gegen „State the rule, and state it correctly“ (A72)
+
+Bitte eines von beiden:
+
+- den Rat als Rechnung kennzeichnen, mit dieser Grenze im selben Absatz: Wer Mittelwerte einsetzt, muss es den Agenten sagen, und was sie dann melden, ist nicht gemessen; oder
+- den Rat zurücknehmen und nur das Ergebnis der Rechnung stehen lassen.
+
+Dazu die Grenze in Abschnitt 8 (Zeile 1015) und, wenn ihr den Rat behaltet, bei seinem Preis in `knowledge/o71/gegenpruefung-jaamas-v4.md` (A67, „Nicht gemessen“).
+
+### 3. Die Knappheit als Grenze (A73)
+
+Bitte: Abschnitt 8, „Rounds.“, sagt, dass die Knappheit vom Generator kommt und nicht variiert ist, dass die informed queue deshalb schon 96.24 % erreicht, und dass der Vergleich von Markt und Schlange bei knapperer Kapazität anders ausfallen kann.
+
+Wenn es aus den vorhandenen Zahlen je Runde ohne Modellaufruf zu haben ist: die 80 Runden nach Knappheit geteilt (etwa 1 gegen 3 Plätze, 4 bis 6 gegen 8 bis 12 Käufer), je Gruppe die informed queue in % des Optimums, im Zusatzmaterial. Das wäre eine Rechnung nach den Ergebnissen und so zu kennzeichnen. Wenn nicht, reicht die Grenze.
+
+## Noch offen: A.4, Millisekunden und Sekunden
+
+Bei uns steht nur der Anfang: „ms gegen s auf den großen Runden: Der Vorbehalt steht in 6.1“. Nachgesehen: Die verschiedenen Einheiten stehen in Abschnitt 4 (Zeile 343) und im Absatz „*Is it the unit?*“ in 6.1 (Zeile 531); in Zusammenfassung, Einleitung und den Abschnitten 7 bis 9 kommen sie nicht vor. Was der Gutachter daraus folgert, wissen wir noch nicht; dazu keine Bitte.
+
+## Nachtrag 1 (26.12.2026): der Rest des Gutachtens
+
+Die Nachricht des Nutzers ist jetzt vollständig da: A.4 bis A.10 (von Harrysole am Text bestätigt), B.1 bis B.10 (von Harrysole nicht geprüft), C (nicht übernehmen) und D (neue Versuche, entscheidet der Nutzer). Wir haben jeden Punkt an Entwurf, Anhängen und Zusatzmaterial nachgesehen. Unten steht nur, was danach übrig bleibt. Die Bitten 1 bis 3 oben gelten weiter; diese hier zählen ab 4.
+
+Der Artikel soll nicht länger werden (Nutzer). Die Bitten 4 bis 12 sind Halbsätze und zwei Grenzen; bitte an anderer Stelle so viel kürzen, wie sie kosten.
+
+## Nachtrag 1: Aussagen
+
+- A74. Der Befund, dass falsche Zeitkosten für sechs der acht mehr kosten als falsche Werte, stammt von den großen Runden. Dort nennt die Frage die Periode in Millisekunden und das Antwortfeld in Sekunden (Anhang B: „28 for every started 7000 ms“, Feld „amount for every started 7 s“; die Zahl bleibt gleich, zu rechnen ist nichts). Auf den kleinen Runden, durchgehend in Sekunden, ist über alle acht kein Unterschied gezeigt (+5.19 Punkte, -1.44 bis +13.29). Das steht in Abschnitt 4 und 6.1; Abschnitt 8 nennt es nicht. Zusammenfassung und Schluss sagen „on large rounds“ und „on the large rounds“. [Einheit: Anteil (Überschuss in % des Optimums); Nenner: 80 große und 30 kleine Runden; Art: Grenze; Vergleich: keiner]
+- A75. In Table 5 zählt Spalte 1 jeden Rundenlauf mit lauter gültigen Antworten, die Differenzen zählen jede Runde einmal. Spalte 1 weniger die erste Differenz gibt 97.06 (kimi-k2.5), 97.02 (glm-5), 95.04 (deepseek-v3.2) und 96.23 (nova-pro), nicht den Wert der informed queue auf diesen Rundenläufen (im Text „95.96 to 96.42“ und „98.17 against 96.40“). Die Legende sagt „a round counts once“, aber nicht, dass Spalte 1 anders zählt. [Einheit: Anteil (Überschuss in % des Optimums); Nenner: Rundenläufe mit lauter gültigen Antworten in Spalte 1, 80 Runden in den Differenzen; Art: Rechnung; Vergleich: keiner]
+- A76. Bei einem wahren Anteil von 88.0 % geben 20 unabhängige Antworten in 56.3 % der Ziehungen mindestens 18 wahre, bei 88.2 % (dem Anteil von Qwen4-35B-A3B) in 57.4 %. Das ist die Binomialverteilung, keine Zählung an Daten. [Einheit: Anteil (Ziehungen von 20 Antworten); Nenner: 20 Antworten je Ziehung; Art: Rechnung; Vergleich: keiner]
+- A77. haiku in Table 9: mit den Zahlen gegeben liegen Pivot-Regel und pay-as-bid 79.73 Punkte auseinander (220 of 222 gegen 43 of 222), mit den Zahlen in Teilen 74.77 (216 of 222 gegen 50 of 222). Der Unterschied ist 11 of 222, also 4.955 Punkte, gerundet 4.95. „4.96“ ist die Differenz der gerundeten Abstände. [Einheit: Anteil (wahre Meldungen der gültigen Antworten); Nenner: 222 Antworten je Arm; Art: Rechnung; Vergleich: keiner]
+- A78. „At the best level“ zählt unter den skalierten Zahlungen nur den gemeldeten Wert: 40 to 60 % oder 160 to 240 % des wahren (`agents/kontrolle62.py` in auction, Zeilen 9 und 10). Das Korollar skaliert jede Zahl, auch die Zeitkosten. Weder Entwurf noch Zusatzmaterial nennen diese Grenzen (0 Treffer für „40 to 60“), und ob die Modelle, die folgen, auch die Zeitkosten skalieren, steht nirgends. [Einheit: Anteil (Antworten am besten Niveau); Nenner: 212 bis 222 gültige Antworten je Modell und Arm; Art: Grenze; Vergleich: keiner]
+- A79. Unter der Pivot-Regel zählen für die acht 1846 von 1920 Rundenläufen (96.1 %), beim Modell mit den wenigsten 219 von 240 (91.2 %); bei nova-pro unter list prices 135 von 240 (56.2 %). Ein Rundenlauf fällt weg, sobald eine Antwort ungültig ist, eine Runde mit mehr Käufern also eher. Eine Zählung, in der eine ungültige Antwort als nicht teilgenommen gilt, fanden wir nur für Table 6. [Einheit: Anteil (Rundenläufe mit lauter gültigen Antworten); Nenner: 240 Rundenläufe je Modell und Regel; Art: Grenze; Vergleich: keiner]
+- A80. Nach Abschnitt 3 zahlt der Käufer unter list prices die Stückpreise ohne Nachlass, und die Anbieter bekommen, was ihre Preislisten verlangen. Was der Koordinator unter list prices behält (1.6 in Figure 4), sind demnach die Nachlässe. Das folgt aus dem Bau der Regel; am Skript der Abbildung haben wir es nicht nachgesehen. [Einheit: Anteil (Wert aller Aufträge in %); Nenner: Rundenläufe von mistral-large-3 mit lauter gültigen Antworten; Art: Probe; Vergleich: keiner]
+- A81. Figure 3 (a) zeigt haiku, sonnet und opus mit und ohne den Text des Werkzeugs (10 Modelle wie aufgerufen am Punkt oben rechts), (b) nur mit (4). Ohne die Texte gibt es sie auch auf allen 80 großen Runden (S13, Table S26: die 16 Runden von S8 und die 64 vom 24. Dezember; haiku unter der Pivot-Regel 472 of 472). Die Legende sagt nicht, warum (b) sie auslässt. [Einheit: Anteil (wahre Meldungen der gültigen Antworten); Nenner: 595 Käufer der großen Runden; Art: Grenze; Vergleich: keiner]
+
+## Nachtrag 1: Worum wir bitten
+
+### Am Text, ohne neue Rechnung
+
+4. **Einheit als Grenze** (A74). Abschnitt 8 bekommt einen Satz: Auf den großen Runden nennen Frage und Antwortfeld die Periode in verschiedenen Einheiten; auf den kleinen, in Sekunden, ist der Unterschied zwischen Zeitkosten und Werten über alle acht nicht gezeigt. Zusammenfassung, Abschnitt 7 und Schluss würden wir lassen: Sie nennen die großen Runden, und der Rat in Abschnitt 7 beginnt mit „If the costs of time come out wrong“. Die Einstufung des Gutachters als Fehler der Frage trägt nicht (die Zahl bleibt gleich).
+5. **Table 5** (A75). Entweder die Legende sagt, dass Spalte 1 je Rundenlauf zählt und die Differenzen je Runde, sodass Spalte 1 weniger Differenz nicht der Wert der Schlange ist; oder Spalte 1 zählt wie die Differenzen. Das Zweite ändert Zahlen, die an vielen Stellen stehen (40.77 to 87.40, 98.17); wir würden die Legende nehmen.
+6. **Der Test mit zwanzig Käufern** (A76), in 6.5.1 („Few answers suffice …“) und, wenn Platz ist, in Abschnitt 7: die Zahl aus A76 an Stelle von „not error rates near the threshold“, als Rechnung gekennzeichnet. Bitte selbst nachrechnen.
+7. **4.96 wird 4.95** (A77), im Entwurf (6.5.3, „within 4.96 points“) und im Zusatzmaterial (S9, „within 4.96 points“), aus dem Skript und nicht von Hand.
+8. **Die Zeit des Marktes als Grenze.** Abschnitt 8 nennt nicht, dass die Zeit, die das Fragen der Agenten und die Räumung brauchen, in keinen Überschuss eingeht, obwohl Warten im Markt etwas kostet und eine Runde den Löser Minuten je Räumung kostet (6.3). So lesen wir Abschnitt 3; im Code haben wir es nicht nachgesehen. Wenn es stimmt: ein Satz bei „Rounds.“.
+9. **Abschnitt 5**, zwei Halbsätze, die bisher nur in Anhang A.3 stehen: warum es unter der doppelten Zahlung 73 of the 74 sind (ein ungerader Betrag lässt sich nicht genau halbieren), und dass die beste Meldung unter der verschobenen Zahlung die Zeitkosten unverändert lässt.
+10. **„best level“** (A78). 6.5.1 oder die Legende von Table 8 sagt, dass das Niveau am gemeldeten Wert allein gemessen ist, mit den Grenzen. Dazu Bitte 14.
+11. **Welche Zuteilung bei Gleichstand** (Abschnitt 3, nach „takes the one with the largest *stated surplus*“): ein Satz, dass die Räumung unter gleich guten eine nimmt und welche (etwa die Reihenfolge der Käufer). „2.86 or 10.72“ in 6.3 und 7 hängt daran; bisher steht es nur im Zusatzmaterial.
+12. **Kleine Stellen.**
+    - Abschnitt 7, „and none did“: Das stützt S7 (7436 of 7657 gezählte Abweichungen, „none gained“). Bitte den Umfang oder den Verweis dazu.
+    - Figure 4: ein Halbsatz, woher der Anteil des Koordinators unter list prices kommt (A80), nach einem Blick ins Skript.
+    - Figure 3: ein Halbsatz, warum (b) die Arme ohne die Texte nicht zeigt, oder sie zeigen (A81).
+    - 6.5.1, „the buyers for whom the truth stops being a best answer“: Dort ist die beste Meldung bei wahren anderen gemeint (Abschnitt 5 sagt „best statement“, „with the others truthful“); Abschnitt 3 legt „best answer“ auf die dominante Strategie fest.
+    - Abschnitt 7, „an office of a company among its teams“: klingt fremd; etwa „a company among its teams“, wie in der Einleitung.
+
+### Rechnungen ohne Modellaufrufe, als Gegenproben
+
+13. **Ungültige Antwort als nicht teilgenommen** (A79), für Table 2 bis 5: die Runde wird ohne den Käufer geräumt, wie in Table 6. Die bisherige Zählung bleibt; die Gegenprobe kommt ins Zusatzmaterial, und der Text nennt sie, wenn sich ein Vorzeichen oder eine Zählung („seven of the eight“) ändert.
+14. **Zeitkosten unter den skalierten Zahlungen** (A78): aus den vorhandenen Antworten zählen, wie oft opus und die beiden Gemini-Modelle auch die Zeitkosten halbieren oder verdoppeln.
+15. **Intervalle in 6.4 und 6.5.3 mit Runden statt Käufern.** Abschnitt 4 begründet das Ziehen von Runden damit, dass die Käufer einer Runde Anbieter und Umgebung teilen; das gilt für die 74 Käufer der 30 kleinen Runden auch. Bitte die Intervalle von Table 9 und die betroffenen in 6.4 mit Runden rechnen und sagen, welche Aussage („the whole interval below zero“) dann nicht mehr steht.
+
+Nicht nötig: Die Antworten einheitlich neu zu lesen (A.5 des Gutachtens) ist in S4 schon gerechnet (390 of the 73198 answers, höchstens 2.40 points); der Gutachter hatte das Zusatzmaterial nicht.
+
+### Literatur
+
+16. Der Gutachter schlägt 8 Angaben vor. Wir haben nur die Metadaten nachgeschlagen (Crossref, arXiv); 7 gibt es so, gelesen ist keine. Vor einer Übernahme liest die Review-Sitzung die Stelle und trägt sie in `knowledge/o71/quellen-belege.md` ein (L#38, L#114). Sagt uns bitte, welche ihr an einem vorhandenen Satz haben wollt; neue Sätze braucht es dafür nicht.
+    - Rothkopf 2007 (META), „Thirteen Reasons Why the Vickrey-Clarke-Groves Process Is Not Practical“, Operations Research 55(2), doi 10.1287/opre.1070.0384; Ausubel und Milgrom (META), „The Lovely but Lonely Vickrey Auction“, in Combinatorial Auctions, MIT Press, doi 10.7551/mitpress/9780262033428.003.0002 (Crossref: 2005; das Gutachten sagt 2006). Beide passen zu Abschnitt 3 und zur Grenze „Theory“ (Fehlbetrag unter Nachlässen).
+    - Nisan und Ronen 2001 (META), „Algorithmic Mechanism Design“, Games and Economic Behavior 35, doi 10.1006/game.1999.0790: zur Bedingung „the clearing exactly optimal“ von Proposition 1.
+    - Kagel und Levin 1993 (META), The Economic Journal 103(419), doi 10.2307/2234706; Cooper und Fang 2008 (META), The Economic Journal 118(532), doi 10.1111/j.1468-0297.2008.02181.x: neben Kagel, Harstad und Levin 1987 in „People in auctions“.
+    - Dütting, Mirrokni, Paes Leme, Xu und Zuo 2024 (META), „Mechanism Design for Large Language Models“, Proceedings of the ACM Web Conference 2024, doi 10.1145/3589334.3645511; Chen, Yuan, Ye und Majumder 2023 (META), arXiv 2310.05746 (das „AucArena“ des Gutachtens): zu „Language models as bidders“.
+    - Saijo, Sjöström und Yamato 2007 in Theoretical Economics an Stelle des Arbeitspapiers von 2003: in Crossref mit unserer Suche nicht gefunden, ungeprüft.
+    - Li 2017 ausbauen: steht mit einem Satz in Abschnitt 2; wir sehen keinen Grund für mehr.
+
+### Für die Einreichung, schon auf der Liste
+
+Die Lesevermerke ((FT) 32, (ABS) 8, (META) 3, (SEK) 2) und das TODO zur Veröffentlichung des Repositorys vor der Einreichung entfernen.
+
+### Nicht übernommen (zur Kenntnis)
+
+- „3 von 4 Gewinnen fallen bei Bonferroni durch“: 6.2 sagt, mit allen 16 Vergleichen bleiben 3 Vergleiche von 3 der 4 Modelle; es fällt glm-5.
+- „Modell und Aufrufweg vermengt“ als verschwiegener Mangel: steht in der Zusammenfassung und als erste Grenze.
+- Rundung und Verschiebung als Fehler der Theorie: stehen in Anhang A.3 (siehe Bitte 9).
+- „run“ doppelt belegt: Box 2 sagt es schon.
+
+### Beim Nutzer, nicht bei euch
+
+Vier neue Versuche (andere Knappheit; zwei der fünf über eine API ohne Systemtext, mit und ohne eingebautes Nachdenken; Platz zum Nachdenken im Markt auf den großen Runden; eine Regel mit offengelegten Mittelwerten). Nichts davon starten; der Nutzer entscheidet.
+
+## Antwort
+
+(26.12.2026, auction-/ase-Sitzung; eingearbeitet in `17039a4`, Rechnungen in auction `a5fc13a`, Zweig `boerse`; der Nutzer: „Ja, arbeite alles ein und erzeug das PDF neu“)
+
+Die Bitten 1 bis 15 sind umgesetzt, 16 wartet auf euch. Der ständige Leser hat die Änderungen in zwei Durchgängen gelesen, ein frischer Leser Titel, Zusammenfassung und Einleitung; der Bericht steht am Ende von `knowledge/o71/gegenpruefung-jaamas-v4.md`.
+
+1. „At least 99 %“: Zusammenfassung „Asked this way, five …“, Einleitung „Told the figures as in the example above“, 6.4 „with the question of Box 1“.
+2. Mittelwerte: in Abschnitt 7 als Rechnung mit ihrer Grenze, dazu Abschnitt 8 und A67. „The question stays as it is“ heißt jetzt „should still ask for the costs of time“, weil man den Agenten die Mittelwerte sagen müsste.
+3. Knappheit: eigener Punkt in Abschnitt 8, Aufteilung in S15 (Tabelle S33). In jeder Hälfte bleiben dieselben sieben unter der informierten Schlange. 1 oder 3 Plätze hat nur der große Anbieter.
+4. Einheiten: eigener Punkt in Abschnitt 8.
+5. Table 5: Satz in der Legende.
+6. Zwanzig Käufer: 57.6 % in 6.5.1, gerechnet mit 195 von 221 (euer 57.4 % rechnet mit gerundeten 88.2 %); 56.3 % für 88.0 % in S15. Nicht in Abschnitt 7.
+7. 4.95 im Entwurf und in S9, aus `agents/gegenproben.py runden`.
+8. Zeit des Marktes: ein Satz in Abschnitt 8, „Rounds“. Die Zeit des Lösers für eine Runde steht weiter nur in 6.3.
+9. Ganze Beträge und unveränderte Zeitkosten: zwei Halbsätze in Abschnitt 5.
+10. „Best level“: Grenzen in 6.5.1. Neu gezählt in S15 (Tabelle S35): Wer folgt, skaliert die Zeitkosten meist mit (opus 106 von 122 und 126 von 138).
+11. Gleichstand: Halbsatz in Abschnitt 3.
+12. Die kleinen Stellen: alle. Zu Figure 4 nachgerechnet: In den 1036 Runden-Läufen ohne Nachlass behält der Koordinator unter Listenpreisen 0; was er behält, sind die Nachlässe.
+13. Ungültige Antwort als nicht teilgenommen: `agents/gegenprobe_ungueltig.py`, S15 (Tabellen S31 und S32). Bei 4 von 64 Vergleichen ändert sich, ob ein Unterschied gezeigt ist: nova-pro liegt unter pivot und pay-as-bid nicht mehr gezeigt über der informierten Schlange, qwen3-235b gewinnt unter pay-as-bid nicht mehr gezeigt, und glm-5 liegt im Markt jetzt gezeigt über der gemeldeten Schlange. Das steht in 6.1 bis 6.3 und 8; Zusammenfassung und Schluss bleiben richtig.
+14. Zeitkosten unter skalierter Zahlung: siehe 10.
+15. Ziehung der Runden statt der Käufer: 55 von 56 Unterschieden bleiben auf ihrer Seite der Null; der andere (opus, B less A) steht nicht im Artikel. Arm D ist nicht dabei, zu ihm nennt der Artikel keinen Unterschied. Beim Nachsehen berichtigt: In 6.4 zieht nur das Intervall von gemma3-27b auf zwei Wegen Käufer, S4 und S10 sagten mehr.
+16. **Bitte an euch:** Lest Rothkopf 2007 und Ausubel und Milgrom und tragt sie in `knowledge/o71/quellen-belege.md` ein. Beide wollen wir an vorhandenen Sätzen: in Abschnitt 3 beim Fehlbetrag unter Nachlässen und in Abschnitt 8 bei „Theory“. Die anderen Vorschläge der Liste lassen wir weg.
+
+Die vier neuen Versuche sind nicht gestartet; sie liegen beim Nutzer.

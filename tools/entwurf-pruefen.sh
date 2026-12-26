@@ -4,6 +4,7 @@
 #   tools/entwurf-pruefen.sh <auction-klon> <alter commit>
 # <alter commit>: die Fassung, gegen die gekürzt oder geändert wurde (meist origin/main). Gelesen wird knowledge/o71/ im Arbeitsstand.
 # ASE_ROH=<ordner>   fragen/ und serie/ aus v62.tgz (Zweig rohdaten von auction); fehlt er, packt das Skript sie selbst aus.
+# ASE_QUELLEN=<datei> Ausgabe eines Skripts, das hier nicht läuft (gegenproben.py zeitkosten, braucht v61.tgz), als Quelle für die Zahlen.
 # ASE_ERLAUBT=Z,Z    im neuen Text gerechnete Zahlen, für tools/zahlenprobe.py; die Rechnung steht im Bericht.
 # Druckt je Prüfung „ok“ oder „ROT“ mit dem Ende ihrer Ausgabe. Sind alle ok, merkt es sich den Stand der geprüften Dateien
 # (.git/entwurf-pruefen.gruen); tools/entwurf-pdf.sh macht ohne diesen Stand kein PDF dieses Entwurfs. --stand druckt ihn nur.
@@ -26,7 +27,7 @@ roh() {
   [ -n "${ASE_ROH:-}" ] || { mkdir "$d/roh" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v62.tgz | tar -xz -C "$d/roh" fragen serie || return 1; }
   python3 "$k/begruendungen/artikel.py" "$auction" "${ASE_ROH:-$d/roh}"
 }
-zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md"; }
+zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
 tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$1" "$2"); }
 namen=(); pids=()
 start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!); }
@@ -34,7 +35,6 @@ start gekuerzt     python3 "$t/kuerzungsprobe.py" "$d/entwurf.md" "$e" "$z" --al
 start neue-saetze  python3 "$t/kuerzungsprobe.py" --neu "$d/entwurf.md" "$e" --bericht "$k/allaussagen-paper1.md" --bericht-alt "$d/allaussagen.md"
 start alle-saetze  python3 "$t/kuerzungsprobe.py" --ganz "$e" --bericht "$k/allaussagen-paper1.md"
 start anfang       python3 "$t/anfang-zahlen.py" "$e"
-start zahlen       zahlen
 start quellen      python3 "$t/quellen-probe.py" "$e" --belege "$k/quellen-belege.md"
 start namen        python3 "$k/begriffe-paper1.py" --verboten "readable,without zero,separated from zero,exclude zero,follow the rule,twenty answers,fourteen" "$e"
 start saetze       python3 "$auction/agents/saetze_artikel.py" "$e" "$k/infoblatt-jaamas.md" "$z"
@@ -43,10 +43,17 @@ start tab2         tabelle tab2 "$e"
 start tab3         tabelle tab3 "$e"
 start tab4         tabelle tab4 "$e"
 start tab3b        tabelle tab3b "$z"
+start ungueltig    python3 "$auction/agents/gegenprobe_ungueltig.py" tabelle "$z" "$e" "$k/anhang-c-paper1.md"
+start knappheit    python3 "$auction/agents/gegenproben.py" knappheit "$z"
+start zwanzig      python3 "$auction/agents/gegenproben.py" zwanzig
+start s3c          python3 "$auction/agents/frage_ueberschuss.py" "$z"
 start kosten       python3 "$auction/agents/kosten_artikel.py" --check "$z"
 wait "${pids[@]}"   # die zwei langen danach, damit nicht mehr Prozesse laufen als nötig
+start runden       python3 "$auction/agents/gegenproben.py" runden "$z"
 start anhang-c     python3 "$k/anhang-c-paper1.py" "$auction" --entwurf "$e"
 start intervalle   bash -c 'cd "$1" && python3 agents/intervalle.py agents/README.md' _ "$auction"
+wait "${pids[@]}"   # die Zahlen zuletzt: Ihre Quellen sind auch die Ausgaben oben
+start zahlen       zahlen
 rot=0
 for i in "${!namen[@]}"; do
   if wait "${pids[$i]}"; then echo "ok   ${namen[$i]}: $(grep -v '^$' "$d/${namen[$i]}.aus" | tail -1 | cut -c1-160)"

@@ -207,6 +207,19 @@ the shorter reasoning is not separated. With both, the median output tokens a ca
 for seven of the eight; Qwen4-35B-A3B writes longer (600 against 495). With no payment described Qwen4-35B-A3B falls in the
 same order of cells (91.0, 86.0, 55.5 and 39.3 %).
 
+**Table S3c.** The surplus when all buyers of a round state at once, small rounds, pivot rule: each arm less the plain question of its own comparison, in points of the optimum, with 95 % intervals from drawing the rounds again (each round counted once, over the rounds with every answer valid in both). The first two arms are those of Section 6.4.1, compared with the plain question of 16 December, asked on another day; the other three are those of the crossed trial, compared with the plain question asked on the same day.
+
+| model | costs of time explained | rounds | room to reason | rounds | system text, one day | rounds | room to reason, one day | rounds | both, one day | rounds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | -1.51 (-10.33 to +7.69) | 30 | +8.91 (+2.44 to +16.20) | 30 | +3.71 (-7.10 to +15.60) | 30 | +14.09 (+4.77 to +24.77) | 30 | +9.00 (-1.10 to +20.61) | 30 |
+| glm-5 | +8.58 (-6.51 to +25.14) | 30 | +16.07 (+4.31 to +29.78) | 30 | +0.15 (-10.04 to +9.68) | 30 | +8.84 (-0.14 to +18.34) | 30 | -3.57 (-20.96 to +12.77) | 30 |
+| deepseek-v3.2 | -4.80 (-15.00 to +4.85) | 30 | +9.71 (+1.96 to +19.17) | 29 | +2.34 (-8.57 to +13.18) | 30 | +6.61 (-3.57 to +17.96) | 29 | +13.43 (+5.83 to +22.73) | 30 |
+| qwen3-235b | -0.85 (-9.06 to +8.95) | 30 | +16.51 (-0.26 to +40.91) | 23 | +2.79 (-6.00 to +10.04) | 30 | +7.91 (+1.54 to +15.25) | 23 | +15.11 (+0.18 to +34.97) | 27 |
+| nova-pro | +0.83 (+0.05 to +2.19) | 30 | -7.77 (-14.64 to -2.34) | 30 | -0.71 (-2.07 to +0.07) | 30 | -6.07 (-10.48 to -2.05) | 30 | -2.87 (-5.92 to -0.63) | 30 |
+| mistral-large-3 | +2.00 (-5.29 to +9.42) | 30 | -15.72 (-32.98 to -1.95) | 30 | -18.55 (-41.97 to -3.55) | 30 | -15.97 (-34.27 to -0.92) | 30 | -11.26 (-20.80 to -2.10) | 30 |
+| gpt-oss-120b | -2.88 (-12.16 to +8.00) | 30 | +0.46 (-8.26 to +8.77) | 30 | -0.72 (-11.17 to +9.60) | 30 | -6.03 (-17.16 to +4.86) | 30 | -4.36 (-13.60 to +5.88) | 30 |
+| gemma3-27b | +5.04 (+1.72 to +9.82) | 30 | +16.49 (-4.17 to +43.96) | 30 | +16.53 (+6.84 to +30.68) | 30 | +18.52 (+5.23 to +35.80) | 30 | +7.58 (-12.11 to +31.48) | 30 |
+
 *What the arm says about the gap.*
 
 *Two parts crossed on one day.* The eight and Qwen4-35B-A3B were asked in four cells on one day (Table S3a): without or with a
@@ -215,6 +228,8 @@ strategy, and asks for short answers), each with JSON only or with room to write
 75.0 % of its valid answers in any cell (78.8 % at most with invalid answers counted as own orders). The system text moves 3
 of the eight up and 1 down, room to reason 2 up and 4 down, both together 2 up and 2 down (95 % intervals, rounds
 drawn again; Table S3b), and single models by a lot: gemma3-27b by +34.23 points with the system text, nova-pro by -36.82 with room to reason.
+By the surplus (Table S3c), the system text helps gemma3-27b and hurts mistral-large-3; room to reason helps kimi-k2.5, qwen3-235b and
+gemma3-27b and hurts nova-pro and mistral-large-3; both together help deepseek-v3.2 and qwen3-235b and hurt nova-pro and mistral-large-3.
 With both, seven of the eight write less than with room to reason alone, so that cell does not simply add the two parts.
 The order of the eight does not hold within the day (rank correlation with the cell with neither 0.28 to 0.69; between days, for the
 same cell, 0.90 and 0.95). We had predicted that, if these two parts carried the gap, at least five of the eight would rise by more
@@ -300,7 +315,7 @@ the eight fall there. How many of the eight stay below the queue, leave less sur
 pay-as-bid, and lose more by the costs of time than by the worths does not change, and neither do the counts drawn from Table 4
 (`agents/nachlesen_tabelle.py`, `agents/intervalle.py --letzte`).
 
-*Which intervals draw what.* The intervals of Tables 2 to 6, of Figures 3 and 5, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table 9 and Section 6.5.3 draw buyers, and so do those of the local runs in Section 6.4.2 (S2).
+*Which intervals draw what.* The intervals of Tables 2 to 6, of Figures 3 and 5, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table 9 and Section 6.5.3 draw buyers. In Section 6.4 only the interval for the true statements of gemma3-27b in two ways does (S2); the others there draw rounds.
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
@@ -785,7 +800,7 @@ true, differs from the figures given (other days) by more than 10 points for fou
 sonnet, opus and four of the eight, not for mistral-large-3, qwen3-235b, nova-pro and glm-5. That a fall from A to B is
 not read as a slip in adding where D is above 90 % applies to kimi-k2.5 only among the four that fall. The third
 prediction, that the gap between pay-as-bid and the pivot rule keeps its size with the figures in parts, named no
-tolerance; for haiku, sonnet and opus the gaps lie within 4.96 points of those with the figures given. For the eight
+tolerance; for haiku, sonnet and opus the gaps lie within 4.95 points of those with the figures given. For the eight
 the gap with the figures given comes from other days, and we do not assess it.
 
 *haiku, sonnet and opus.* With the numbers renamed as contracts (A) they state them in 217, 214 and 213 of 222, against 220 to 222 with the figures given; for sonnet and opus the fall is
@@ -833,8 +848,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text on other days (Section 4).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
-  intervals hold the runs of a buyer or round fixed (Appendix C, Table 4, Figures 3 and 5 and the crossed trial of Section 6.4 draw
-  rounds; the other intervals of Section 6.4 and those of Section 6.5.3 draw buyers, not rounds) and cover the variation between repeated calls only as far as it shows within what is drawn; with
+  intervals hold the runs of a buyer or round fixed (most draw rounds; those of Section 6.5.3 and that for the true statements of gemma3-27b in two ways in Section 6.4 draw buyers) and cover the variation between repeated calls only as far as it shows within what is drawn; with
   one run they contain none. Of the large rounds, 16 were asked three times with haiku, sonnet and opus (Table 1): under the pivot rule every statement in every run was the
   buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
   standard deviation from redrawing the rounds of run 1 was at least as large as that between the three runs in four
@@ -1084,3 +1098,91 @@ not a payment is not counted as payment. The true statements and the other two r
 
 *What the count does not show.* The sentence is what a model writes with its answer, not evidence of what led to the figures. The answers under the three rules, and the true and the false statements, are different answers of the
 same models. We decided on the count after the results were known; the sentences of haiku, sonnet, opus, the Gemini models and Qwen4-35B-A3B and those of the small rounds are not counted.
+
+### S15 The results counted another way (to Sections 4, 6.1 to 6.3, 6.5 and 8)
+
+We decided on the calculations of this section on 26 December, after all results were known and the article was written; none needed a new call
+(`agents/gegenprobe_ungueltig.py` and `agents/gegenproben.py`).
+
+*A buyer with an invalid answer stays away.* The article leaves a round-run out as soon as one answer in it is invalid. Here such a round-run counts: it is cleared without the orders
+of the buyers that gave no valid answer, and its surplus is compared with the optimum of the whole round. So an invalid answer costs what the missing orders would have brought. Of the 1920 round-runs of
+the eight under each rule, 74 (pivot), 80 (pay-as-bid) and 149 (list prices) come in this way, 105 of the last from nova-pro. Tables S31 and S32 repeat the comparisons of Tables 3 to 5 and C.6. Of these 64 comparisons, 4 change whether a difference is shown:
+
+- nova-pro is no longer shown above the informed queue, under the pivot rule (+1.94 points in the article) or under pay-as-bid (+1.77).
+- qwen3-235b is no longer shown to gain under pay-as-bid (+5.41 in Table 4), so 2 instead of 3 of the eight gain there. It still gains under list prices, so 4 of the eight still gain from at least one of the two simpler rules.
+- glm-5 is now shown to reach more in the market than in the stated queue (+2.86 with an interval that holds zero in Table 5), so 5 instead of 4 of the eight do.
+
+**Table S31.** The eight on the 80 large rounds, all 240 round-runs a rule, a buyer with an invalid answer staying away: how many round-runs have one, the surplus of the pivot market, and the difference of each rule to the
+informed queue, in points of the optimum with 95 % intervals from drawing the rounds again.
+
+| model | round-runs with an invalid answer: pivot, pay-as-bid, list prices | pivot market, % of optimum | less the informed queue: pivot | pay-as-bid | list prices |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 21, 32, 17 | 85.48 | -10.75 (-14.91 to -7.04) | -8.13 (-11.25 to -5.25) | -26.23 (-41.78 to -15.48) |
+| glm-5 | 16, 7, 10 | 75.32 | -20.92 (-29.65 to -13.92) | -20.46 (-30.21 to -12.81) | -12.92 (-16.91 to -9.50) |
+| deepseek-v3.2 | 21, 16, 7 | 79.93 | -16.31 (-24.03 to -9.77) | -13.82 (-18.87 to -9.39) | -28.63 (-42.17 to -18.51) |
+| qwen3-235b | 6, 15, 8 | 68.77 | -27.47 (-43.80 to -15.68) | -22.65 (-37.09 to -12.17) | -5.38 (-8.00 to -3.06) |
+| nova-pro | 8, 8, 105 | 97.41 | +1.18 (-0.35 to +2.68) | +1.13 (-0.61 to +2.76) | -40.91 (-52.47 to -31.11) |
+| mistral-large-3 | 1, 0, 2 | 74.39 | -21.85 (-30.15 to -14.84) | -11.18 (-16.29 to -6.86) | -30.04 (-47.06 to -17.15) |
+| gpt-oss-120b | 1, 1, 0 | 67.32 | -28.92 (-32.60 to -25.39) | -31.46 (-43.18 to -23.85) | -30.67 (-45.59 to -19.66) |
+| gemma3-27b | 0, 1, 0 | 40.77 | -55.47 (-76.25 to -38.66) | -47.59 (-64.55 to -32.98) | -16.21 (-26.12 to -8.97) |
+
+**Table S32.** The same round-runs: the simpler rules less the pivot rule (as in Table 4), how much more surplus the costs of time alone lose than the worths alone (as in Table C.2, but each round counted once), and the pivot market less the stated queue and less the market with average amounts for the costs of time (as in Table 5).
+In the stated queue such a buyer does not come either.
+
+| model | pay-as-bid less pivot | list prices less pivot | pivot: costs of time alone lose more than worths alone by | less the stated queue | less the market with average amounts |
+|---|---|---|---|---|---|
+| kimi-k2.5 | +2.62 (-0.87 to +6.46) | -15.48 (-30.11 to -5.85) | +5.40 (+1.90 to +9.37) | +3.93 (+1.58 to +6.84) | -5.14 (-8.70 to -2.18) |
+| glm-5 | +0.45 (-7.77 to +9.39) | +8.00 (+1.38 to +15.99) | +8.30 (+2.66 to +14.92) | +3.24 (+0.27 to +6.10) | -12.84 (-21.03 to -6.34) |
+| deepseek-v3.2 | +2.49 (-4.00 to +9.43) | -12.32 (-26.56 to -0.77) | +13.30 (+6.33 to +21.41) | +2.22 (-0.28 to +4.49) | -11.36 (-18.70 to -5.25) |
+| qwen3-235b | +4.82 (-0.22 to +10.13) | +22.09 (+10.44 to +38.05) | +18.36 (+7.16 to +33.93) | +3.35 (-0.26 to +6.90) | -21.89 (-37.68 to -10.73) |
+| nova-pro | -0.05 (-1.37 to +1.32) | -42.08 (-53.08 to -32.75) | +0.38 (-0.43 to +1.51) | +4.17 (+2.94 to +5.54) | +1.77 (+0.51 to +2.97) |
+| mistral-large-3 | +10.67 (+4.04 to +17.59) | -8.19 (-23.02 to +4.11) | +21.20 (+12.33 to +32.19) | +7.58 (+0.69 to +17.07) | -17.52 (-25.55 to -10.91) |
+| gpt-oss-120b | -2.55 (-13.36 to +5.25) | -1.75 (-16.56 to +9.28) | -6.12 (-10.92 to -0.91) | +1.77 (+0.85 to +2.68) | -1.88 (-4.21 to +0.24) |
+| gemma3-27b | +7.88 (+0.17 to +16.08) | +39.26 (+26.49 to +53.39) | +57.18 (+39.50 to +79.81) | +15.94 (-0.04 to +36.94) | -55.01 (-75.75 to -38.30) |
+
+*How scarce the places are.* A round of the large set has 4 to 6 or 8 to 12 buyers, and the large supplier has 1 or 3 places. The informed queue reaches 94.71 % of the optimum on the 20 rounds with 1 place and 8 to 12 buyers, where the places are scarcest,
+and 95.37 to 97.29 % on the halves of Table S33. In each half the same seven of the eight stay below it with the whole interval, and nova-pro is above it by the estimates. Scarcer places than these were not tried.
+
+**Table S33.** The pivot market with the figures the eight state less the informed queue, by the number of places of the large supplier and by the number of buyers (40 of the 80 rounds each; the two splits overlap). In points of the optimum, with 95 % intervals from drawing the rounds again.
+
+| | 1 place | 3 places | 4 to 6 buyers | 8 to 12 buyers |
+|---|---|---|---|---|
+| informed queue, % of the optimum | 95.37 | 97.29 | 96.80 | 95.92 |
+| kimi-k2.5, less the informed queue | -7.73 (-13.88 to -2.59) | -12.04 (-17.49 to -7.43) | -9.95 (-16.56 to -4.97) | -9.51 (-14.96 to -4.75) |
+| glm-5, less the informed queue | -19.49 (-34.63 to -8.63) | -24.88 (-37.38 to -15.06) | -19.81 (-30.79 to -11.31) | -23.10 (-37.62 to -12.27) |
+| deepseek-v3.2, less the informed queue | -14.10 (-26.11 to -4.70) | -15.80 (-26.01 to -7.95) | -9.46 (-16.86 to -3.80) | -17.90 (-29.74 to -8.48) |
+| qwen3-235b, less the informed queue | -18.70 (-30.54 to -9.39) | -37.57 (-71.08 to -15.49) | -27.48 (-43.43 to -14.27) | -27.01 (-51.74 to -11.13) |
+| nova-pro, less the informed queue | +2.35 (-0.15 to +4.84) | +1.44 (-0.02 to +2.94) | +1.99 (+0.45 to +3.52) | +1.91 (-0.31 to +4.15) |
+| mistral-large-3, less the informed queue | -22.37 (-34.48 to -12.94) | -20.92 (-33.10 to -11.63) | -18.72 (-29.79 to -10.88) | -23.41 (-35.46 to -13.79) |
+| gpt-oss-120b, less the informed queue | -29.96 (-35.45 to -24.81) | -27.75 (-32.51 to -23.14) | -26.32 (-32.30 to -21.03) | -30.45 (-35.15 to -25.95) |
+| gemma3-27b, less the informed queue | -51.58 (-70.00 to -35.16) | -60.22 (-102.49 to -30.86) | -43.40 (-63.75 to -25.91) | -62.26 (-94.21 to -38.86) |
+
+*Rounds drawn instead of buyers.* The intervals of Section 6.5.3 and that of gemma3-27b in two ways (S2) draw the 74 buyers of the small rounds. Buyers of one round share the suppliers and the setting, so we drew the 30 rounds as well. Of the 56 differences,
+between the arms given, A, B and C of the eleven models and between the two ways of gemma3-27b, 55 stay on the side of zero they are on. The other is in Table S34; the article does not claim it. The arm that only asks to work the figures out (D) is not among them; no difference to it is stated.
+
+**Table S34.** The one difference that changes when rounds are drawn instead of buyers: true statements, points, 95 % intervals from 5000 draws.
+
+| model | arms | difference, points | buyers drawn | rounds drawn |
+|---|---|---|---|---|
+| opus | B less A | +3.15 | 0.45 to 6.31 | 0.00 to 6.67 |
+
+*The costs of time under twice and half the payment.* The best level of Section 6.5.1 is read from the stated worth. By the corollary of Appendix A.3 a best statement scales the costs of time too. Table S35 counts, among the answers with the stated
+worth at the best level, whether the stated cost of time lies in the same band. Mostly it does: for opus in 106 of 122 and 126 of 138 answers. So those that follow the payment mostly scale the whole statement, not the worth alone.
+
+**Table S35.** Answers whose stated worth is at the best level (twice the payment: 40 to 60 % of the true worth; half: 160 to 240 %), of the valid ones; how many of them are of buyers with a cost of time; and in how many of these the stated cost of time, summed over the buyer's orders, lies in the same band, and in how many every cost of time is stated truly.
+haiku, sonnet and opus with their tool's text, three runs; the Gemini models one run.
+
+| model | payment | stated worth at the best level | of these with a cost of time | cost of time in the same band | cost of time true |
+|---|---|---|---|---|---|
+| haiku | twice | 4 of 222 | 3 | 1 | 2 |
+| haiku | half | 4 of 222 | 4 | 1 | 2 |
+| sonnet | twice | 76 of 222 | 61 | 45 | 10 |
+| sonnet | half | 107 of 222 | 81 | 74 | 6 |
+| opus | twice | 161 of 220 | 122 | 106 | 14 |
+| opus | half | 188 of 221 | 138 | 126 | 6 |
+| gemini-hydrogen-low | twice | 65 of 74 | 48 | 43 | 3 |
+| gemini-hydrogen-low | half | 66 of 74 | 49 | 44 | 4 |
+| gemini-neon-high | twice | 54 of 55 | 41 | 40 | 0 |
+| gemini-neon-high | half | 55 of 55 | 42 | 42 | 0 |
+
+*Twenty answers near the line.* A model that states the truth in 88.0 % of its answers gives at least 18 true ones among 20, so passes the line of 90 %, in 56.3 % of all samples of 20; at the 88.2 % of Qwen4-35B-A3B it is 57.6 % (binomial distribution, answers taken as independent).
