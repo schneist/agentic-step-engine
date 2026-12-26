@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102, L#118, L#132, L#134).
+"""Jede Aussage einer Vorlage an den unabhängigen Leser nennt, was sie zählt (L#40, L#48, L#50, L#67, L#68, L#70, L#95, L#102, L#118, L#132, L#134, L#138).
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
@@ -7,7 +7,7 @@ Eine Aussage ist eine Zeile, die mit „- A<n>.“ oder „<n>.“ beginnt. Sie 
     [Einheit: …; Nenner: …; Art: …; Vergleich: …]
 - Einheit: was gezählt ist (Antworten, Käufer, Runden, Läufe, Meldungen, Aufrufe, Betrag, Anteil).
 - Nenner: die Zahl der Fälle, die das Gegenteil hätten zeigen können (mit Ziffer), oder „entfällt“.
-- Art: Befund (gezählt), Probe (folgt aus dem Bau einer Regel), Rechnung (ohne Modell), Lesart (nicht gemessen) oder Grenze.
+- Art: Befund (gezählt), Probe (folgt aus dem Bau einer Regel), Rechnung (ohne Modell), Lesart (nicht gemessen), Grenze oder Rat.
 - Vergleich: „keiner“, „gleich (…)“ oder „ungleich (…)“ mit dem, was auf beiden Seiten steht (Modell, Läufe, Käufer, Maß);
   bei „ungleich“ steht in der Klammer, warum der Satz trotzdem so stehen darf.
 Eine Aussage der Art Lesart nennt vor dem Block die nächstliegende andere Lesart und die Probe, die beide trennt:
@@ -26,6 +26,10 @@ Ein Befund der Einheit Anteil mit einem Vergleich sagt vor dem Block, wer in jed
 waren es 25.1 %.) Kommt es darauf nicht an: „Kann den Fall haben: entfällt (<Grund>).“
 Nennt der Block eines Befunds verschieden viele Läufe („1 Lauf gegen 3“), gibt die Aussage die Zahlen je Lauf der Seite mit mehr
 Läufen: „je Lauf: 94.71, 98.10, 83.68 %“. (L#134: Das Intervall zog Runden; der Unterschied kam aus einem der drei Läufe.)
+Eine Aussage der Art Rat nennt vor dem Block, was er bringt, was er kostet und was daran nicht gemessen ist:
+    … Bringt: <mit Zahl>. Kostet: <mit Zahl, oder „nicht gemessen“>. Nicht gemessen: <was, oder „nichts“ mit Grund>.
+(L#138: Der Rat, gemeldete Zeitkosten durch Mittelwerte zu ersetzen, sagte nicht, dass auch dem Markt mit wahren Werten so 3.19
+Punkte fehlen; einen Tag davor riet der Entwurf, weniger zu fragen, und verschwieg, dass dann weniger wahr gemeldet wird.)
 Beginnt der geprüfte Text mit der Überschrift eines Berichts („## … Bericht des … Lesers …“), nennt er, was der Leser
 von der Fassung nach seinem Bericht gelesen hat: einen Absatz „Zweites Lesen …“ oder „Zweiter Blick“, oder
 „Vom Leser nicht gelesen: …“ mit dem, was danach noch geändert wurde. (L#70: Zwei Sätze, die beim Einarbeiten eines
@@ -47,7 +51,7 @@ import sys
 from pathlib import Path
 
 EINHEITEN = ("Antworten", "Käufer", "Runden", "Läufe", "Meldungen", "Aufrufe", "Betrag", "Anteil")
-ARTEN = ("Befund", "Probe", "Rechnung", "Lesart", "Grenze")
+ARTEN = ("Befund", "Probe", "Rechnung", "Lesart", "Grenze", "Rat")
 BERICHT = re.compile(r"^## .*Bericht des (\w+ )?Lesers")
 GELESEN = ("Zweites Lesen", "Zweiter Blick", "Vom Leser nicht gelesen:")
 AUSSAGE = re.compile(r"^(- A\d+\.|\d+\.) ")
@@ -73,6 +77,9 @@ def maengel(zeile, readme=False):
         out.append("Lesart ohne „Andere Lesart: …. Probe: …“ vor dem Block")
     elif any(a.strip() == "Lesart" for a in m["art"].split(",")) and "Probe: nicht getrennt" in zeile[:m.start()] and not re.search(r"Im Text: „[^“]{3,}“", zeile[:m.start()]):
         out.append("Lesart „nicht getrennt“ ohne „Im Text: „…““ (die Wendung, die sie im Text als Lesart kennzeichnet)")
+    if any(a.strip() == "Rat" for a in m["art"].split(",")) and not re.search(
+            r"Bringt: .*?\d.*?\. Kostet: (?:.*?\d.*?|.*?nicht gemessen.*?)\. Nicht gemessen: .{4,}", zeile[:m.start()]):
+        out.append("Rat ohne „Bringt: …. Kostet: …. Nicht gemessen: ….“ vor dem Block")
     alle = ALLE.search(zeile[:m.start()])
     if readme and alle and "Befund" in m["art"] and not SKRIPT.search(zeile[:m.start()]):
         out.append(f"„{alle.group(0)}“ ohne das Skript, das über alle zählt (in Backticks)")

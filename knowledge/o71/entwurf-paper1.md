@@ -30,17 +30,17 @@ Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.
 
 ## Abstract
 
-Scarce computing capacity is increasingly requested by agents built on language models. To share it by need, a market has to learn what each
-request is worth and what waiting costs (its cost of time). Under one rule, the Clarke pivot, the truth is always a best answer. Do
-language models give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
-Told the figures directly, five, called through their providers' tools, stated them in at least 99 % of their answers; eight, called through a cloud API, in only
-20.7 to 68.9 % of their valid answers on large rounds; for six of them, misstated costs of time lost more surplus (worth minus all costs) than
-misstated worths. Several changes helped some of the eight, but none repaired all: not two simpler payment rules, not average costs of time in place of the
-stated ones, not, on small rounds, a different question. In a first-come queue instead of the market, six of the eight did far worse when each agent chose its supplier than when it stated figures
-and a program chose. Choosing with room to reason, six (not the same six)
-came within 5 percentage points of a queue informed of the true figures; two did not. Models and ways of calling vary
-together: why the groups differ is open. A rule that rewards the truth does not by itself make an agent truthful: check
-the agent, not only the rule.
+Scarce computing capacity is increasingly requested by agents built on language models. To share it by need, a market has to learn
+what each request is worth and what waiting costs (its cost of time). Under one rule, the Clarke pivot, the truth is always a best
+answer. Do language models give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state.
+Five, called through their providers' tools, stated them in at least 99 % of their answers; eight, called through a cloud API, in
+20.7 to 68.9 % of their valid answers on large rounds; for six of them, misstated costs of time lost more surplus (worth minus all
+costs) than misstated worths. Why the groups differ is open: models and ways of calling vary together. Several changes helped
+some; none repaired all eight: neither two simpler payment rules, nor averages in place of the stated costs of time, nor, on small
+rounds, a different question. In a first-come queue instead of the market, six did far worse choosing a supplier than stating
+figures from which a program chose; with room to reason, six (not the same) came within 5 percentage points of a queue informed of
+the true figures. With truthful agents the market beat the informed queue by under 4 points; with seven of the eight it fell
+below. Under all three rules, a market is only as good as the answers it gets: test the agents before it opens.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
 compute allocation · multi-agent coordination
@@ -500,7 +500,7 @@ statements true), while under pay-as-bid one round with sonnet ends at 100, 96.4
 the three are at the optimum under the pivot rule too, and at most 1.19 points from Table 2 under the other two rules (one run; supplementary material S13).
 
 *The eight.* Under the pivot rule the eight state the truth in 20.7 (mistral-large-3) to 68.9 % (kimi-k2.5) of their valid answers. With all buyers stating at once the market reaches 40.77 to 98.17 % of the optimum, for six of the
-eight less than under pay-as-bid; on the same rounds the interval of this difference does not hold zero for 3 of them (Table 4). Under pay-as-bid their statements change less than those of the four: seven of the eight understate a worth about as often there as under the pivot rule (at most 5.5 points
+eight less than under pay-as-bid; on the same rounds the interval of this difference does not hold zero for 3 of them (Table 4). Under pay-as-bid their shares of true statements fall less than those of the four, or rise (Table C.1), and seven of the eight understate a worth about as often there as under the pivot rule (at most 5.5 points
 apart, Table C.5; six keep a median of 100.0 % of the worth); gpt-oss-120b does so 27.9 points more often. Four even state the
 truth more often under pay-as-bid (glm-5, qwen3-235b, mistral-large-3, gemma3-27b). Under
 list prices three overstate as sonnet and opus do (deepseek-v3.2, nova-pro, gpt-oss-120b; medians 843.9, 1157.4 and
@@ -657,7 +657,7 @@ and average amounts the market reaches 69.09 to 96.43 % of the optimum. That is 
 (by 5.00 to 55.01 points, also with all 8 comparisons at once) and less for nova-pro (by 1.76, not with all 8 at once); for gpt-oss-120b the interval holds zero. With half or twice these
 averages it stays so for 5 of the six, not for kimi-k2.5 (both without one round that takes the solver minutes a clearing).
 
-Averages repair bad figures; they do not replace good ones. Even with the true worths, average amounts reach 96.81 % of the optimum, 3.19 points below what true statements reach. That is most of the 3.76 points by which a market with truthful agents beats the informed queue. With half and twice these amounts it is 93.92 and 94.62 %, below that queue. Average amounts are not the same as none. If every cost of time is taken as 0, many schedules are equally good for the clearing, and
+Averages help six of the eight; they do not replace good figures. Even with the true worths, average amounts reach 96.81 % of the optimum, 3.19 points below what true statements reach. That is most of the 3.76 points by which a market with truthful agents beats the informed queue. With half and twice these amounts it is 93.92 and 94.62 %, below that queue. Average amounts are not the same as none. If every cost of time is taken as 0, many schedules are equally good for the clearing, and
 the market ends at 2.86 or 10.72 % of the optimum, depending on which it takes.
 
 The averages have a price of their own. Proposition 1 does not cover this market: a buyer's true worth need not be its best
@@ -727,7 +727,7 @@ those of Box 3, on the small rounds if nothing else is said (more in the supplem
 #### 6.4.1 Does another question help the eight?
 
 We changed the question in three ways, each time for all eight: the costs of time are explained; they are left out; or the agent may write out its reasoning first. With the costs of time explained or with room to reason, and in the crossed trial of Section 6.4.2, none of the eight exceeds 75.0 % true statements among its valid answers (Tables 7 and S3a). With the costs of time left out, a true statement needs only the worth, so we compare it with the worths below.
-By the surplus lost, the first and the third change help some and hurt others. With the costs of time explained the loss is smaller for 2 of the eight (nova-pro, gemma3-27b) and larger for none. With room to reason
+By the surplus lost, the first change helps some, and the third helps some and hurts others. With the costs of time explained the loss is smaller for 2 of the eight (nova-pro, gemma3-27b) and larger for none. With room to reason
 it is smaller for 3 (kimi-k2.5, glm-5, deepseek-v3.2) and larger for 2 (nova-pro, mistral-large-3). For the
 others the interval of the difference holds zero (the same rounds, 23 to 30 with every answer valid).
 
@@ -942,7 +942,7 @@ model that recognises a pivot payment and does not take in the factor, or one th
 What can a coordinator, a provider among its customers or an office of a company among its teams, do with these results? It decides on the payment rule, on the question and on what is done with the figures. It does not decide which model an owner sends, and it does not see
 the owner's true figures. But it can test an agent before the market opens: with orders of its own making, whose true figures it knows, and with the same model as every buyer of the round, as in our trials. An owner can test the agent it is about to send in the same way.
 
-With agents like the eight, the pivot rule alone does not protect the market. It guarantees that no departure gains, and none did; but it says nothing about agents that do not give the best answer. Most departures of the eight cost their own buyer nothing, given what the others stated, and all together they cost the rounds 1.83 to 59.23 % of the optimum (Section 6.1).
+With agents like seven of the eight, the pivot rule alone does not protect the market. It guarantees that no departure gains, and none did; but it says nothing about agents that do not give the best answer. Most departures of the eight cost their own buyer nothing, given what the others stated, and all together they cost the rounds 1.83 to 59.23 % of the optimum (Section 6.1).
 That a departure can be free is related to, but weaker than, a point of Saijo, Sjöström and Yamato [2003 (FT)] on
 strategy-proof rules: the truth may not be the only dominant strategy, and using the wrong one may lead to the wrong outcome.
 Ours are ties in single rounds. And little needs to go wrong: with truthful agents the market gains under 4 points over the informed queue.
@@ -1050,8 +1050,8 @@ without it. Which way suits which model we know only after the fact.
 A true statement also rests on what the agent is told. With twice or half the pivot payment described, opus and both Gemini models mostly followed the description, and haiku mostly stayed with the true figures. With the payment left out, two of the five often stated less than the worth, one of them mainly without its tool's text and the guidelines.
 With only contracts to add up, haiku, sonnet and opus still stated the truth under the pivot rule in almost every answer.
 
-Whoever lets such agents bid should therefore check the agent and not only the rule: ask questions whose true answer is known,
-and clear the stated figures to see what the errors cost. Open are figures an agent has to estimate, the part of built-in
+Under all three rules, a market is only as good as the answers it gets. Whoever runs one should therefore test the agents before it opens:
+ask questions whose true answer is known, and clear the stated figures of many rounds to see what the errors cost. Open are figures an agent has to estimate, the part of built-in
 reasoning, agents that meet again, and suppliers that are strategic too.
 
 ---

@@ -14,6 +14,8 @@
 # gemeldet hatte). Angesehene Commits nennt der nächste Aufruf: ASE_GESEHEN="<commit> …"; sie und alle davor gelten danach als
 # gesehen (.git/entwurf-pdf.gesehen). Ebenso (L#117), wenn ein Satz des Entwurfs mit only, never, no, none, every, all oder
 # always keine Antwort hat: tools/kuerzungsprobe.py --ganz gegen gegenpruefung*.md und allaussagen*.md im selben Ordner.
+# Ebenso, wenn eine Zahl aus Zusammenfassung oder Einleitung nicht in den Ergebnissen steht (L#139, tools/anfang-zahlen.py), und beim Artikel
+# entwurf-paper1.md, wenn tools/entwurf-pruefen.sh für genau diesen Stand nicht grün war (L#140).
 # ASE_NOTIZEN=<datei>: Lesefassung, nach jedem Absatz seine Botschaft und sein Grund (knowledge/o71/lesefassung.py); die Proben oben
 # laufen gegen den Entwurf ohne die Notizen.
 # Exit 0 mit dem PDF; 1, wenn ein Schritt scheitert; 2 bei falschem Aufruf.
@@ -34,6 +36,11 @@ if git remote get-url origin > /dev/null 2>&1; then
 fi
 belege=(); for b in gegenpruefung*.md allaussagen*.md; do [ -f "$b" ] && belege+=(--bericht "$b"); done
 offen=$("$hier/kuerzungsprobe.py" --ganz "$md" "${belege[@]}") || { printf 'entwurf-pdf: Sätze ohne Antwort in gegenpruefung*.md oder allaussagen*.md (L#117):\n%s\n' "$offen" >&2; exit 1; }
+anfang=$("$hier/anfang-zahlen.py" "$md") || { echo "entwurf-pdf: Zahlen des Anfangs fehlen in den Ergebnissen (L#139): $anfang" >&2; exit 1; }
+if [ "$md" -ef "$hier/../knowledge/o71/entwurf-paper1.md" ]; then
+  grep -qx "$("$hier/entwurf-pruefen.sh" --stand)" "$(git rev-parse --path-format=absolute --git-common-dir)/entwurf-pruefen.gruen" 2> /dev/null ||
+    { echo "entwurf-pdf: dieser Stand des Artikels ist nicht geprüft (L#140): erst tools/entwurf-pruefen.sh <auction-klon> <alter commit>" >&2; exit 1; }
+fi
 sha=$(git rev-parse --short HEAD) && zweig=$(git symbolic-ref --short -q HEAD || echo detached) || exit 1
 titel=$(awk '/^## Title/{f=1;next} f&&NF{gsub(/^\*|\*$/,"");print;exit}' "$md")
 [ -n "$titel" ] || { echo "entwurf-pdf: kein Abschnitt '## Title' mit Titel" >&2; exit 1; }

@@ -24,4 +24,8 @@ printf '## Abstract\nThe five never ran without reasoning.\n' > o71/e.md; git co
 probe satz 1 "The five never ran without reasoning."
 echo "- $("$here/kuerzungsprobe.py" --ganz o71/e.md | grep -o 'K-[0-9a-f]*'): gezählt. Umfang: ein Satz." > o71/allaussagen-e.md; git add -A; git commit -qm antwort
 probe satz-beantwortet 1 "kein Abschnitt '## Title'"
+# L#139: eine Zahl des Anfangs fehlt in den Ergebnissen
+printf '## Abstract\nEight reach 20.7 to 68.9 %% [arXiv 2507.09083].\n\n## 1 Introduction\nA case.\n\n## 2 Work\nIt is 68.9.\n\n## 6 Results\nThe lowest is 20.7 %%.\n' > o71/e.md; git commit -qam zahlen
+probe anfang 1 "1 nicht in den Ergebnissen: 68.9"
+sed -i 's/lowest is/range is 68.9 to/' o71/e.md; git commit -qam zahlen2; probe anfang-da 1 "kein Abschnitt '## Title'"
 echo "entwurf-pdf: $n Proben grün"

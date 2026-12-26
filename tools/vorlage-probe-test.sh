@@ -50,4 +50,10 @@ pruefe laeufe "$A119 $F $B119" '„1 Lauf gegen 3“ ohne „je Lauf'
 printf '%s\n' "$A119 $F per run: 94.71, 98.10, 83.68 %. $B119" "$A5 Kann den Fall haben: Käufer mit Zeitkosten; dieselben. $B5" "${B119/1 Lauf gegen 3/3 Läufe gegen 3}" > "$d/laeufe-gut.md"
 sed -i "3s/^/- A3. x. Kann den Fall haben: entfällt (dieselben Runden). /" "$d/laeufe-gut.md"
 out=$("$here/vorlage-probe.py" "$d/laeufe-gut.md") || { echo "test laeufe-gut: abgelehnt: $out"; exit 1; }
-echo "vorlage-probe: 23 Proben grün"
+# L#138: ein Rat nennt, was er bringt, kostet und was nicht gemessen ist
+R='- A1. Setze Mittelwerte an die Stelle der gemeldeten Zeitkosten.'; BR='[Einheit: Anteil am besten Überschuss; Nenner: 80 Runden; Art: Rat; Vergleich: keiner]'
+pruefe rat "$R $BR" 'Rat ohne „Bringt'
+pruefe rat-ohne-preis "$R Bringt: 6 der acht mehr Überschuss. Nicht gemessen: andere Generatoren. $BR" 'Rat ohne „Bringt'
+printf '%s\n' "$R Bringt: 6 der acht mehr Überschuss. Kostet: mit wahren Werten 3.19 Punkte. Nicht gemessen: andere Generatoren. $BR" > "$d/rat-gut.md"
+"$here/vorlage-probe.py" "$d/rat-gut.md" > /dev/null || { echo "test: Rat mit Preis abgelehnt"; exit 1; }
+echo "vorlage-probe: 26 Proben grün"
