@@ -5,6 +5,7 @@
     begriffe-paper1.py --verboten "wort,wort" [ENTWURF]  Exit 1, wenn eines der Wörter im Text der Abschnitte steht
 
 Anlass: Fünf Leser ohne Vorwissen verloren den Faden an Wörtern, die wechseln (ANFRAGE_ABSCHNITTE_OHNE_VORWISSEN.md).
+Die letzten vier Familien kamen nach dem zweiten Lesen dazu (ANFRAGE_ZWEITES_LESEN_OHNE_VORWISSEN.md).
 Gezählt ist das Wort, gleich in welchem Sinn es dasteht; die Tabelle sagt, wo nachzusehen ist, nicht, was gemeint ist.
 Gezählt wird von „## Title“ bis vor „## Declarations“, ohne Groß- und Kleinschreibung, Zeilenumbrüche als Leerzeichen.
 Mit --verboten wird daraus eine Probe, wenn ein Name festgelegt ist und die anderen nicht mehr vorkommen sollen.
@@ -22,6 +23,11 @@ FAMILIEN = [
     ("groups of models", ["the five", "the four models of the tools", "the eight", "thirteen", "fourteen"]),
     ("parts of a trial", ["arms?", "series", "trials?", "cells?", "round-runs?", "runs?"]),
     ("what a model does with the figures", ["keeps?|kept", "returns?", "moves?", "follows?", "best level"]),
+    # Nach dem zweiten Lesen ohne Vorwissen (ANFRAGE_ZWEITES_LESEN_OHNE_VORWISSEN.md):
+    ("one word, two senses", ["discounts?", "follows? the rule", "crossed|crosses", "verdicts?", "twenty answers", "twenty buyers"]),
+    ("whether an answer counts", ["valid", "readable"]),
+    ("what is asked for", ["requests?", "jobs?", "orders?"]),
+    ("an interval and zero", ["holds? zero", "without zero", "separated from zero", "excludes? zero", "not shown"]),
 ]
 
 

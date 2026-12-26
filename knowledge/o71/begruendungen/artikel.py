@@ -71,17 +71,18 @@ for l in t + u:
     steht(l, z, "Tables S29 and S30")
 spanne = lambda werte: "{} to {} % by model".format(*(p(x(werte)) for x in (min, max)))
 acht, sieben = modelle[:-1], [m for m in modelle[:-1] if m != "gpt-oss-120b"]
-steht(f"({d[('pivot', True, g)]['n']} valid answers on the large rounds), about {p(an('pivot', True, g, 'Z'))} % of these sentences speak of lowering the payment ({spanne([an('pivot', True, m, 'Z') for m in acht])})", e, "reasons, payment")
+steht(f"({d[('pivot', True, g)]['n']} valid answers on the large rounds), about {p(an('pivot', True, g, 'Z'))} % of their one-sentence reasons speak of lowering the payment ({spanne([an('pivot', True, m, 'Z') for m in acht])})", e, "reasons, payment")
 s7 = sum(d[("pivot", True, m)]["B"] for m in sieben) / sum(d[("pivot", True, m)]["n"] for m in sieben)
 print(f"\nserved, the seven without gpt-oss-120b: {p(s7)} %")
-steht(f"about {p(s7)} % speak of getting the order served ({spanne([an('pivot', True, m, 'B') for m in sieben])}); of gpt-oss-120b's sentences at least about {p(an('pivot', True, 'gpt-oss-120b', 'H'))} % want an order kept out", e, "reasons, served")
-steht(f"about {p(an('pivot', False, g, 'Z'))} % of the true statements of buyers with a cost of time ({spanne([an('pivot', False, m, 'Z') for m in acht])})", e, "reasons, true statements")
+steht(f"about {p(s7)} % speak of getting the order served ({spanne([an('pivot', True, m, 'B') for m in sieben])})", e, "reasons, served")
+steht(f"Of gpt-oss-120b's sentences at least about {p(an('pivot', True, 'gpt-oss-120b', 'H'))} % want an order kept out", flach(z), "S14, kept out")
+steht(f"about {p(an('pivot', False, g, 'Z'))} % of the true statements of buyers with a cost of time ({spanne([an('pivot', False, m, 'Z') for m in acht])};", e, "reasons, true statements")
 ab = sorted(100 * (an("pivot", True, m, "Z") - an("pivot", False, m, "Z")) for m in acht)
-steht(f"for 4 of the eight the departures name it more often by {ab[4]:.0f} to {ab[7]:.0f} points, for the other 4 by at most about {ab[3]:.0f}", e, "reasons, distance")
+steht(f"For 4 of the eight the departures name the lower payment more often than the true statements by {ab[4]:.0f} to {ab[7]:.0f} points, for the other 4 by at most about {ab[3]:.0f}", flach(z), "S14, distance")
 assert ab[0] > 0
-steht(f"about {p(an('list-price', True, g, 'Z'))} % of the departures name it ({spanne([an('list-price', True, m, 'Z') for m in acht])}), but for deepseek-v3.2 and qwen3-235b the true statements name it more often than the departures do ({p(an('list-price', False, 'deepseek-v3.2', 'Z'))} against {p(an('list-price', True, 'deepseek-v3.2', 'Z'))} % and {p(an('list-price', False, 'qwen3-235b', 'Z'))} against {p(an('list-price', True, 'qwen3-235b', 'Z'))} %)", e, "reasons, list prices")
+steht(f"about {p(an('list-price', True, g, 'Z'))} % of the departures name it ({spanne([an('list-price', True, m, 'Z') for m in acht])}), but for deepseek-v3.2 and qwen3-235b the true statements name it more often than the departures do ({p(an('list-price', False, 'deepseek-v3.2', 'Z'))} against {p(an('list-price', True, 'deepseek-v3.2', 'Z'))} % and {p(an('list-price', False, 'qwen3-235b', 'Z'))} against {p(an('list-price', True, 'qwen3-235b', 'Z'))} %)", flach(z), "S14, list prices")
 assert all(an("list-price", False, m, "Z") > an("list-price", True, m, "Z") for m in ("deepseek-v3.2", "qwen3-235b"))
-steht(f"readings of {summe['Z'][4]} sentences by language models", e, "reasons, readings")
+steht(f"readings of {summe['Z'][4]} sentences by language models", flach(z), "S14, readings")
 
 # Kasten 1
 name = "kein-rabatt-2-k1-pivot"
@@ -118,8 +119,10 @@ assert bw == 475 - zw - 6 * dauer["gross"] and bi == 475 - zi - 6 * dauer["klein
 steht(f"a fast one, in {dauer['gross']} s for {zw}, and a slow one, in {dauer['klein']} s for {zi}.", e, "introduction, offers")
 assert (zw - zi) - 6 * spaeter == bi - bw, "saving less the cost of the delay is what the owner loses"
 steht(f"and the owner would be left with {bw} (worth less what the waiting costs less payment)", e, "introduction, true figures")
+steht(f"the buyer pays the {zw} of the fast supplier under list prices and under the pivot rule, and is left with {bw}. Under pay-as-bid it pays {475 - 6 * dauer['gross']}, its worth less {6 * dauer['gross']} for the waiting, and is left with nothing.", e, "Section 3, the case")
+steht(f"One asks {zw} for the report and takes {dauer['gross']} s, the other asks {zi} and takes {dauer['klein']} s.", e, "Section 3, offers")
 steht(f"The payment, which here equals the supplier's price, falls from {zw} to {zi}, a saving of {zw - zi}. But the report is finished {spaeter} s later, which costs the owner {6 * spaeter} more, and the owner is left with {bi}.", e, "introduction")
 steht(f"buyer 2's answer lowers its own payment from {zw} to {zi} and leaves it with {bi} instead of {bw}", e, "caption of Figure 2")
 steht("minimizing the payment", antwort, "quoted reason")
-print("\n".join(fehler) if fehler else "\nTables S29 and S30, the paragraph on the reasons, Box 1, the introduction and the caption of Figure 2 agree with the data")
+print("\n".join(fehler) if fehler else "\nTables S29 and S30, the paragraphs on the reasons, the case in Section 3, Box 1, the introduction and the caption of Figure 2 agree with the data")
 sys.exit(bool(fehler))
