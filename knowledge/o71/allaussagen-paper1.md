@@ -32,10 +32,11 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 ## Zählung aus einem Skript (Pfade in auction, `agents/`)
 
 - K-361319 („the agent decides on two amounts only, …“): Anhang B.1: worth und cost of time je Auftrag. Umfang: die Meldung eines Käufers mit einem Auftrag; der Rest steht im Vertrag und im Angebot.
-- K-1b3c52 („But with figures each of the eight …“): round73/auswertung73.py, Zusatz Tabellen S9b bis S9d: +1.97 bis +3.76, jedes Intervall über null. Umfang: die acht, 80 große Runden, Runden-Läufe mit nur gültigen Antworten; wie anders gezählt, steht in Einleitung, 6.5.3 und 8.
+- K-8521a5 („Cleared with these figures, on rounds with …“): round73/auswertung73.py, Tabelle S9c; round73/ungueltig73.py, Zusatz Tabelle S32b: 5 über null. Umfang: die acht, Arm D, 80 große Runden; zuerst nur Runden-Läufe mit lauter gültigen Antworten, dann alle ohne die Käufer mit ungültiger. Zählweise: nach Intervallen: 8 und 5.
+- K-8b4555 („But asked only to work out figures …“): round73/auswertung73.py, Zusatz Tabellen S9b bis S9d: +1.97 bis +3.76, jedes Intervall über null. Umfang: die acht, 80 große Runden, Runden-Läufe mit nur gültigen Antworten; wie anders gezählt, steht in Einleitung, 6.5.3 und 8.
 - K-d64d06 („Under all three rules, a market is …“): Tabelle 2: die Räumung wird aus den Meldungen gerechnet (Abschnitt 3). Umfang: die drei Regeln des Artikels, 80 große Runden.
 - K-2cea2f („We told the figures as contracts and …“): melden_gross.py, lage_prompt; Wortlaut in Anhang B.6. Umfang: alle 595 Fragen von Arm D der großen Runden.
-- K-58e1c4 („What a true statement rests on (Sections …“): Versuchsprotokoll in auction; Ausnahmen in S10. Umfang: die Arme von 5 und 6.5.
+- K-6f6285 („What a true statement rests on (Sections …“): Versuchsprotokoll in auction; Ausnahmen in S10. Umfang: die Arme von 5 und 6.5.
 - K-cf15df („- E, given, pay-as-bid: the question of …“): round67, Arm E. Umfang: nur bei den acht gefragt; haiku, sonnet und opus hatten diese Frage am 7.12..
 - K-804b78 („D is higher for seven of the …“): round73/auswertung73.py, Zusatz Tabellen S9b bis S9d; round73/ungueltig73.py, Zusatz Tabelle S32b. Umfang: die acht, 80 große Runden, beide Zählweisen. Zählweise: nach Intervallen: beide Male dieselben 7 über null.
 - K-85ce6a („With figures the eight only worked out …“): round73/auswertung73.py, Zusatz Tabellen S9b bis S9d; round73/ungueltig73.py, Zusatz Tabelle S32b: 5 über null. Umfang: die acht, Arm D; five sind die, deren Intervall in beiden Zählweisen über null liegt.
@@ -43,7 +44,8 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-7067c0 („we know it only for sums of …“): melden.py, lage_teile: jede Zahl ab 2 in zwei Teile geteilt. Umfang: alle Zahlen der Arme B, C, D und D'.
 - K-595747 („In every arm but B, C, D …“); K-3eb911 („In those four the contracts state every …“): melden.py und melden_gross.py, Wortlaut in Anhang B.6. Umfang: alle Arme des Artikels; ausgenommen sind die vier genannten.
 - K-bca1c7 („For three of the eight the market …“): round73/ungueltig73.py, Zusatz Tabelle S32b: kimi-k2.5, nova-pro und mistral-large-3 mit null im Intervall. Umfang: 3 der acht, Arm D; ausgeschlossen ist die andere Zählweise, in der ihr Intervall null enthält. Zählweise: nach Intervallen.
-- K-638aaf („We decided on these after the results …“): git log der Skripte und README der Versuche; keine Zählung. Umfang: die im Satz genannten Rechnungen; die auf den großen Runden (Versuch 73) hatte vorher aufgeschriebene Vorhersagen und steht nicht darin.
+- K-fa80ae („We decided on these after the results …“): git log der Skripte und README der Versuche; keine Zählung. Umfang: die im Satz genannten Rechnungen; die auf den großen Runden (Versuch 73) hatte vorher aufgeschriebene Vorhersagen und steht nicht darin.
+- K-6edae0 („Its questions, D' included, name neither rule …“): melden_gross.py, Wortlaut in Anhang B.6; geräumt wird aus den Antworten (melden_gross.py auswerten). Umfang: Arme D und D' der großen Runden; kein Versuch des Artikels ließ ein Programm Zahlen an einen laufenden Markt melden.
 - K-b81f5c („Several of the changes we tried helped …“): Tabellen 4, 5, 6 und S3c. Zählweise: nach Intervallen: jede genannte Änderung hilft mindestens einem und nicht allen acht.
 - K-f44b16 („Which of these ways suits which model …“): Tabellen 4 bis 6: welche Hilfe einem Modell nützt, wurde aus denselben Runden abgelesen. Umfang: die Regeln, die Mittelwerte und die Schlange ohne und mit Platz zum Rechnen.
 - K-2d1246 („By the estimates, one change brought the …“): round73/auswertung73.py, Zusatz Tabellen S9b bis S9d; round73/ungueltig73.py, Zusatz Tabelle S32b: in beiden Zählweisen alle acht Punktwerte über null (+0.68 bis +3.76). Umfang: die acht, Arm D, 80 große Runden; nach den Punktwerten, wie der Satz sagt.
@@ -62,7 +64,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-3aa77e („By the criterion we had written down …“): README „Trial 64“, S1, Tabelle S1: 1.0 % Nullen, 15.8 und 21.8 Punkte weniger Abweichungen. Umfang: acht Modelle, kleine Runden, Pivot-Regel; die anderen 7 verfehlen mindestens eine der beiden Bedingungen.
 - K-032139 („We asked other questions in this way …“): README, Aussage A95 zu Versuch 69; Zusatz S8, Tabelle S19. Umfang: die Paare aus 3 Modellen und 9 Fragen, die Frage ohne Zahlung nicht darin. Zählweise: Paare, nicht Modelle: Punktwerte, 24 von 27 höchstens 10 Punkte auseinander.
 - K-26ee45 („We name no cause. …“): keine Zählung: der Satz sagt, was nicht gemessen ist. Umfang: die Richtungen ohne beschriebene Zahlung bei den acht.
-- K-3311d9 („Renaming alone (A) moves four of the …“): vergleich67.py, Zusatz S9: +43.24, +15.77, -14.06, -10.53. Zählweise: nach Punkten: 4 über 10 Punkte, 2 höher und 2 niedriger.
+- K-3311d9 („? …“): vergleich67.py, Zusatz S9: +43.24, +15.77, -14.06, -10.53. Zählweise: nach Punkten: 4 über 10 Punkte, 2 höher und 2 niedriger.
 - K-f4ae69 („Figures only worked out, put into the …“); K-540df4 („- Figures only worked out. …“): Überschrift, keine Aussage. Umfang: Arm D von Tabelle 9.
 - K-c3ab24 („? …“): gegenproben.py ausrechnen, Zusatz Tabelle S9a. Maß: im Mittel fehlen 0.05 Punkte bei nova-pro, höchstens 0.57 (gemma3-27b). Umfang: Arm D, 30 kleine Runden, drei Läufe.
 - K-33d865 („? …“): melden.py, Wortlaut von D in Anhang B.6. Umfang: alle 74 Fragen von Arm D.
@@ -293,7 +295,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-15c789 („The goal no longer says "true", and …“): Wortlaut in Anhang B, gebaut von `melden.py` und `round67`; Zeiten der Antworten vom 20.12.. Umfang: fünf Arme von 6.5.3, keine Zählung über Antworten.
 - K-7a9202 („? …“); K-1b7cf0 („? …“); K-0eee1b („? …“); K-729f67 („? …“); K-3758f2 („? …“): Wortlaut in Anhang B; Grenze des Aufbaus. Umfang: Arme von 6.5.3 gegen alle anderen, aus dem Bau.
 - K-ee4349 („The eight were never given the tools' …“); K-96f04a („? …“); K-cdf02e („We decided on this comparison after the …“): Grenze des Aufbaus; Tabelle 1 und S1. Umfang: die gerechneten Arme; „no arm“ zählt alle Zeilen von Tabelle 1.
-- K-567eec („Read this way, the way of calling …“); K-d50442 („we name no cause. …“): Einschränkung, die eine Aussage zurücknimmt. Umfang: keine Behauptung; bei 7e8488 als Lesart gekennzeichnet („read this way“).
+- K-567eec („Read this way, the way of calling …“); K-d50442 („? …“): Einschränkung, die eine Aussage zurücknimmt. Umfang: keine Behauptung; bei 7e8488 als Lesart gekennzeichnet („read this way“).
 - K-4c933a („None of the outcomes we had given …“): Vorhersagen in versuch-wahl-statt-meldung.md gegen round72/auswertung72.py: 3, 4 und 1 statt 5. Umfang: die drei Ausgänge mit aufgeschriebener Lesart.
 - K-ef280b („One reading of why the six choose …“); K-206ea7 („We know this only after the fact: …“); K-1e1aa5 („? …“): Lesart oder Folge aus dem Aufbau, so gekennzeichnet. Umfang: keine Zählung.
 - K-daf12e („? …“): kontrollen_genau.py: unter der Pivot-Regel melden haiku und opus gleich, unter doppelter Zahlung 44 von 48 gegen 2 von 46. Umfang: haiku und opus; falsch beschrieben heißt hier: doppelte oder halbe Zahlung.

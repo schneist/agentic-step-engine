@@ -975,6 +975,8 @@ Anlass: `knowledge/o71/ANFRAGE_VERSUCH_AUSRECHNEN_GROSS.md`; der Nutzer gab Prob
 
 Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung der neuen Fassung von einem neuen Leser (Sprachmodell), einmal, vor den letzten Änderungen. Frage, Befund und Rat zum Testen kamen an. Unklar waren „contracts“ in der Zusammenfassung ohne den fehlenden Markt (jetzt „no market mentioned“), der Wert der Warteschlange in der Einleitung (jetzt 96.24 %), wer in der Schlange wählt (jetzt „Choosing suppliers themselves“), und „can help“ für eine Rechnung (jetzt „could have helped“). Nicht übernommen: ein anderer letzter Satz der Zusammenfassung (diese Fassung hat der Nutzer gewählt) und das vierzehnte Modell schon im ersten Absatz.
 
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung noch einmal von einem weiteren neuen Leser (Sprachmodell), nach dem zweiten Durchgang des ständigen Lesers. Frage, Befund, Rat und die Stärke des Belegs („shown for five“) kamen an. Zwei Mängel, beide behoben: In der Einleitung fehlte beim Überschuss „on rounds with all answers valid“, so dass der zweite Halbsatz zu widersprechen schien, und dass der Markt aus den Antworten geräumt wird (jetzt „Cleared with these figures“); in der Zusammenfassung war „only worked out“ schwer zuzuordnen (jetzt „asked only to work out figures“). Diese zwei Sätze hat danach niemand mehr gelesen.
+
 Der ständige Leser (ein Sprachmodell) hat den Wort-Diff, das README zu Versuch 73, S4, S9, S10 und B.6 gelesen und S9c und S9d für alle acht auf eigenem Weg nachgerechnet; alles stimmt. Übernommen:
 
 1. Schwer: „above the informed queue for each of the eight“ hält der zweiten Zählweise des Artikels nicht stand. Bleiben Käufer mit ungültiger Antwort weg, ist es für fünf gezeigt (D) und für sechs (D'). Mit eigenem Skript nachgerechnet (`agents/round73/ungueltig73.py`), dieselben Punktwerte. Es steht jetzt in Zusammenfassung, Einleitung, 6.5.3, 7, 8, 9 und als Tabelle S32b in S15.
@@ -984,7 +986,7 @@ Der ständige Leser (ein Sprachmodell) hat den Wort-Diff, das README zu Versuch 
 5. 6.5.3: „changes little“ jetzt als Zahl für den Überschuss (unter 2 Punkte, in beiden Zählweisen); die wahren Angaben bewegen sich bis 14.5 Punkte (S9).
 6. 6.5: Der letzte Teil betrifft auch die acht.
 
-Zweiter Durchgang: Der ständige Leser hat die Fassung danach im Wort-Diff ganz gelesen und fünf Stellen berichtigt, alle übernommen: 38.47 statt 36.82 Punkte in 6.4.2 (ein Fehler aus meiner Kürzung), „less than 2 points“ und „at least six“ für beide Zählweisen, der Bezug beim Kostenvergleich in 7, und in der Zusammenfassung „rounds in which every answer was valid“ und „averages replacing stated costs of time“. Diese letzten Wendungen hat danach niemand mehr gelesen.
+Zweiter Durchgang: Der ständige Leser hat die Fassung danach im Wort-Diff ganz gelesen und fünf Stellen berichtigt, alle übernommen: 38.47 statt 36.82 Punkte in 6.4.2 (ein Fehler aus meiner Kürzung), „less than 2 points“ und „at least six“ für beide Zählweisen, der Bezug beim Kostenvergleich in 7, und in der Zusammenfassung „rounds in which every answer was valid“ und „averages replacing stated costs of time“. Danach kamen auf den Nachtrag der Review-Sitzung zwei Grenzen in 7, 8 und 9 hinzu (kein Programm hat die Zahlen bisher gemeldet; die Fragen nennen weder Regel noch Ziel), und 6.5.3 wurde um Doppeltes gekürzt. Diese letzten Änderungen hat danach niemand mehr gelesen. Umfang: Zusammenfassung 250 Wörter wie vorher, 1 bis 9 21052 statt 20959 Wörter (`wc -w`, mit Tabellen).
 
 **Aussagen, geändert:**
 
@@ -998,6 +1000,7 @@ Zweiter Durchgang: Der ständige Leser hat die Fassung danach im Wort-Diff ganz 
 - K-453a39: entbehrlich: Der Vergleich auf den kleinen Runden steht in Tabelle S9a, auch der Zusatz zu mistral-large-3.
 - K-c3ab24, K-839362: trägt: 6.5.3, „a single round can fall to 8.3 % of its optimum“; die Zahlen der kleinen Runden stehen in S9.
 - K-654d51: trägt: 7, „Under every rule seven of the eight stayed below the informed queue. And the surplus does not say who keeps it“.
+- K-3311d9: entbehrlich: steht mit den vier Zahlen und ohne genannte Ursache in S9, erster Absatz; 6.5.3 verweist für den Unterschied von A zu den angegebenen Zahlen dorthin.
 - K-ed257b: entbehrlich: Welches Modell sich wie weit bewegt, steht in Tabelle S3b; der Satz nennt weiter den größten Betrag.
 - K-30c2d7: trägt: 7, „whoever uses averages has to tell the agents, and what they state then is not measured“.
 
