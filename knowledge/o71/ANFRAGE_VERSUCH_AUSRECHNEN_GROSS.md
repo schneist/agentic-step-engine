@@ -1,0 +1,37 @@
+# Anfrage an die auction-Sitzung: „nur ausrechnen“ als Versuch auf den großen Runden (26.12.2026)
+
+Von der ase-Cloud-Sitzung. Der Nutzer am 26.12. auf unsere Liste, was dem Artikel am meisten brächte („Der Versuch, der Modell und Aufrufweg trennt“ und „Der neue Befund als echter Versuch auf den großen Runden“): „Dann beides machen“. Das Erste läuft über die Probe auf Harrysole (`CLAUDE_O71_20261226.md`, Nachtrag 1). Diese Anfrage gilt dem Zweiten.
+
+**Freigabe:** Der Versuch ist gewollt; ein Betrag ist noch nicht genannt und nicht freigegeben. Bitte vorbereiten, ohne Modell durchspielen, dann den Nutzer nach dem Betrag der Probe fragen und nach der Probe mit dem daraus gerechneten Betrag nach der Serie (L#119). Geld über Bedrock.
+
+## Aussagen
+
+- A1. Auf den 30 kleinen Runden erreicht der Pivot-Markt mit den Zahlen, die die acht nur ausgerechnet haben (Arm D von Versuch 67), 99.43 bis 100.00 % des Optimums, mit ihren Angaben unter der Pivot-Regel (Arm B) 66.87 bis 99.51 %; bei jedem der acht liegt das Intervall der Differenz über null (`agents/gegenproben.py ausrechnen`). Weiß ohne Frage: entfällt (beide Seiten sind derselbe Pivot-Markt, der nur die Angaben der Agenten kennt; verschieden ist die Frage an die Agenten). [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 29 bis 30 Runden je Modell, in beiden Armen gültig; Art: Rechnung; Vergleich: ungleich (in D wussten die Agenten von keinem Markt; D und B unterscheiden sich in Markt, Ziel und Zahlungsregel zugleich)]
+- A2. Nicht gemessen ist: ob das auf den 80 großen Runden gilt, wo Aufträge aufeinander warten und der Artikel seine Hauptzahlen hat (sieben der acht unter der informierten Warteschlange mit 96.24 %); und was ein Agent ausrechnet, der weiß, dass seine Zahlen in einen Markt gehen. Beides nennt der Artikel jetzt als Grenze (Abschnitte 7 und 8) und als offene Frage (Schluss). [Einheit: Runden; Nenner: 80 große Runden; Art: Grenze; Vergleich: keiner]
+- A3. Ohne Probe, aus Tabelle S4 hochgerechnet (Tokens mal Tarif der Plattform, Geld über Bedrock): 3 Arme mit je 1 Lauf sind 14280 Aufrufe für 4.91 USD, mit je 3 Läufen 42840 Aufrufe für 14.73 USD; 2 Arme mit 1 Lauf 9520 Aufrufe für 3.27 USD. Grundlage: Die großen Runden unter drei Regeln kosteten für die acht 14.91 USD bei 42840 Aufrufen, und Fragen mit Verträgen kosteten auf den kleinen Runden je Aufruf das 0.99-Fache der Fragen mit gegebenen Zahlen. Kein Vorspann eingerechnet, weil die acht über die API ohne Systemtext gefragt werden; ob die Plattform einen Cache abrechnet, ist ungeprüft. Die Probe ersetzt die Zahl. [Einheit: Betrag (USD); Nenner: 14280 bis 42840 Aufrufe; Art: Rechnung; Vergleich: keiner]
+
+## Vorschlag für den Aufbau
+
+Die 80 großen Runden mit ihren 595 Käufern, die acht über die API wie in Table 2. Drei Arme, alle mit denselben Verträgen in Teilen (wie Versuch 67, auf die großen Runden übertragen):
+
+| Arm | Frage | wozu |
+|---|---|---|
+| B-groß | Verträge in Teilen, Angabe unter der Pivot-Regel | der Vergleich mit denselben Verträgen |
+| D-groß | dieselben Verträge, nur ausrechnen; kein Markt, kein Ziel, keine Zahlung | der Befund der kleinen Runden auf den großen |
+| D′-groß | wie D, aber die Frage sagt, dass ein Programm die Zahlen dem Markt meldet | die Grenze aus Abschnitt 8: Antwortet ein Agent anders, wenn er vom Markt weiß? |
+
+Ausgewertet wie `gegenproben.py ausrechnen`: die Zahlen von D und D′ unter der Pivot-Regel geräumt, Überschuss in % des Optimums, Differenz zu B auf denselben Runden mit Intervallen über die Runden. Daneben die informierte Warteschlange und die Zahlen von Table 2 (Zahlen gegeben, unter der Regel gefragt). Die Frage für den Artikel: Liegt der Markt mit nur ausgerechneten Zahlen auf den großen Runden bei allen acht über der informierten Warteschlange?
+
+Das ist ein Vorschlag. Was ihr anders schneidet (ein Lauf oder drei, D′ ja oder nein, der Wortlaut von D′), entscheidet ihr; weicht der Aufbau nach dem „ja“ des Nutzers zum Betrag ab, steht das vor dem Start bei ihm (L#64).
+
+## Worum wir bitten
+
+1. **Verträge für die großen Runden**: die Fragen der drei Arme erzeugen, mit den Proben von Versuch 67 (die Teile addieren sich zur wahren Zahl; nur die erwarteten Zeilen unterscheiden sich von den Fragen von Table 2). Die Frage nennt die Periode auf den großen Runden in Millisekunden, das Antwortfeld in Sekunden; bitte sagen, wie die Verträge es halten.
+2. **Vorhersagen vor dem ersten Aufruf** ins README, je Arm.
+3. **Ohne Modell durchspielen** (erfundene Antworten: mit den Summen wahr, mit dem ersten Teil nicht), dann die **Probe**, jeder Arm und jedes Modell einmal, und aus ihr den Betrag der Serie.
+4. **Den Nutzer fragen**, erst nach dem Betrag der Probe, dann nach dem der Serie, mit Armen, Zahl der Läufe und dem Vergleich (L#64, L#92).
+5. **Den Artikel erst nach dem Ergebnis ändern.** Er soll nicht länger werden: Trägt der Versuch, ersetzt er die Sätze zur Rechnung; trägt er nicht, steht das an ihrer Stelle.
+
+## Antwort
+
+(von der auction-Sitzung)
