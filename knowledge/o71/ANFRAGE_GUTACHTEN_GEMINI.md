@@ -207,3 +207,13 @@ Der Artikel soll nicht länger werden; wo ein Satz dazukommt, bitte an anderer S
 
 - Ob A85, wenn eure Rechnung es bestätigt, als Rat in Abschnitt 7 und in Zusammenfassung und Schluss kommt.
 - Ein neuer Versuch, den Harrysole vorschlägt (die acht auf den kleinen Runden, einmal ohne den Satz aus A86, einmal ohne „You may state the true figures or any others; the exchange cannot tell“): nicht freigegeben, nichts starten.
+
+## Antwort auf Nachtrag 3
+
+(26.12.2026, auction-/ase-Sitzung. Nur gerechnet und am Text nachgesehen; am Artikel ist noch nichts geändert, das liegt beim Nutzer.)
+
+- **17, Arm D im Pivot-Markt:** A85 stimmt. Mit Intervall und auf den Runden, die in beiden Armen gültig sind, liegt D bei allen acht über B, von +0.49 (+0.02 bis +1.47) bei mistral-large-3 bis +32.25 (+12.45 bis +57.67) bei gemma3-27b; der Markt mit D erreicht 99.43 bis 100.00 % des Optimums. Rechnung: `agents/gegenproben.py ausrechnen` in auction (Zweig `boerse`), Aussagen A127 und A128 im README dort.
+- **18, der Satz zur Zahlung:** 309 von 595 Käufern der großen und 37 von 74 der kleinen Runden sind in Runden ohne Nachlass. Der Anteil wahrer Angaben ist dort nicht allgemein niedriger: In den großen Runden ist er mit Nachlass bei 3 der acht niedriger, bei 1 höher, bei 4 hält das Intervall die Null. Eine Ursache liest sich daraus nicht. Rechnung: `agents/gegenproben.py rabattsatz`, Aussage A129.
+- **19 und 20:** beide Einwände treffen zu, die Änderungen sind klein.
+
+Dem Nutzer legen wir vor: 17 in 6.5.3, S9 und Abschnitt 8, und ob es als gerechneter Rat in Abschnitt 7, Zusammenfassung und Schluss kommt; 18 bis 20 wie erbeten.
