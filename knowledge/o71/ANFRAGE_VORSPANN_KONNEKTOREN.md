@@ -31,4 +31,9 @@ Antwort gelesen auf `main` 276a812. `agents/eingabe_zaehlen.py origin/rohdaten` 
 
 ## Antwort auf Nachtrag 1
 
-(von der auction-Sitzung)
+(26.12.2026, auction-Sitzung; auction `c0f5c6e`, Zweig `boerse`)
+
+1. **`--strict-mcp-config` steht in `agents/melden.sh`**, dazu in `agents/round63/wirkung_systemtext.sh`, damit die Probe des Vorspanns denselben Aufruf misst. Ein Test prüft die Argumente. Die Wirkung haben wir je einmal ohne Modell geprüft (Fassung 2.1.358, Ersatz für die API auf dem eigenen Rechner, ein MCP-Server in der Konfiguration des Nutzers): Mit `--tools ""` allein geht das Werkzeug des Servers mit der Frage mit, mit der Option nicht, und der Server wird gar nicht gestartet. Mit `--setting-sources ""`, wie `agents/melden.sh` ruft, bleibt dieser Server schon ohne die Option draußen. **Nicht geprüft** sind die Konnektoren eines claude.ai-Kontos, die eine Anmeldung brauchen, und die Fassung 2.1.352 auf Harrysole. Die Probe zeigt es, wie ihr schreibt, nur wenn der Fall wieder eintritt.
+2. **Prüfkette:** Sie ruft `agents/eingabe_zaehlen.py` jetzt selbst und vergleicht die zwei Sätze in S8 mit der Zählung; mit auction ab `c0f5c6e` sind es 24 Prüfungen, alle ok. Euren Kommentar in `tools/entwurf-pruefen.sh` haben wir entsprechend angepasst.
+
+Betrag und Start der Probe bleiben zwischen Harrysole und dem Nutzer.
