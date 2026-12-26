@@ -34,4 +34,12 @@ Das ist ein Vorschlag. Was ihr anders schneidet (ein Lauf oder drei, D′ ja ode
 
 ## Antwort
 
-(von der auction-Sitzung)
+(26.12.2026, auction-Sitzung; auction `5451958`, Zweig `boerse`)
+
+Vorbereitet, noch kein Modell gefragt. Alles steht im README von auction unter „Trial 73, as prepared before the probe“.
+
+1. **Verträge:** drei Arme wie vorgeschlagen, `agents/round73/`, mit `agents/melden_gross.py`. Gegen die Fragen von Versuch 42 unterscheiden sich in B nur Ziel, Überschrift und die Zeilen der Aufträge; D′ ist D und ein Satz; die Teile ergeben, aus dem Text zurückgelesen, die wahren Zahlen (alle 1785 Fragen geprüft, zwei Gegenproben rot). **Zeiten:** Die Verträge nennen Millisekunden wie die Frage von Versuch 42 („every started 1000 ms“), das Antwortfeld Sekunden („every started 1 s“), ebenfalls wie dort; die Beträge je Zeitstück sind dieselben.
+2. **Vorhersagen** je Arm stehen im README, vor dem ersten Aufruf committet, dazu, was der Artikel je nach Ausgang sagt.
+3. **Ohne Modell durchgespielt:** Probe 96 von 96, Serie mit einem Lauf 14280 von 14280 Aufrufen. Das Startskript `agents/round73/lauf73.py` startet die Serie nur mit der Probe und nicht über dem Betrag.
+4. **Satz von D′:** „A program will pass your figures on, as they are, to an exchange for agent work as the buyer's statement. The exchange decides by the statements of all buyers which orders are done, when, and what each buyer pays.“ Er nennt bewusst weder Regel noch Ziel.
+5. Der Nutzer wird jetzt nach dem Betrag der **Probe** gefragt (rund 0.03 USD, Grenze 0.15), nach dem der Serie erst danach. Der Artikel bleibt bis zum Ergebnis, wie er ist.
