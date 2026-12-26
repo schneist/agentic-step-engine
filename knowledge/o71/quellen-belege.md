@@ -53,6 +53,18 @@ doi 10.1109/tnet.2016.2609844
 
 > Each bid includes: 1) a utility, reflecting the amount that the user is willing to pay for executing its job and 2) a soft deadline, specifying the preferred finish time of the job, as well as a penalty function that characterizes the cost of violating the deadline.
 
+## Rothkopf 2007
+
+doi 10.1287/opre.1070.0384; Zusammenfassung in OpenAlex (W2085901354), gelesen am 26.12.2026. Der Volltext war nicht erreichbar.
+
+> In theory, the mathematically elegant Vickrey-Clarke-Groves process offers perfect efficiency with dominant truth-revealing strategies. However, it has many serious practical problems.
+
+## Ausubel and Milgrom 2005
+
+doi 10.7551/mitpress/9780262033428.003.0002; Zusammenfassung des Kapitels in OpenAlex (W1558004581), gelesen am 26.12.2026. Der Volltext war nicht erreichbar. Jahr: Crossref und OpenAlex nennen 2005 (gedruckt am 9.12.2005); das Impressum des Buchs ist nicht gesehen.
+
+> These shortcomings include the possibility of generating very low revenues and the chances of discouraging value-creating mergers among bidders.
+
 ## Seit dem 23.12.2026 im Volltext gelesen
 
 Li 2017, Qi et al. 2026, Saijo, Sjöström and Yamato 2003 und arXiv 2610.21711: gelesen von der Review-Sitzung, die genannten Stellen und eine Wortsuche im Rest; Seiten und Fassungen in [quellen-volltext.md](quellen-volltext.md).

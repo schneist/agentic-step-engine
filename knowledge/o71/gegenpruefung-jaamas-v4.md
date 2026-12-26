@@ -988,6 +988,8 @@ Der ständige Leser (ein Sprachmodell) hat den Wort-Diff, S15 und die Umgebung d
 
 Nicht übernommen: die Zeit des Lösers in Abschnitt 8 (steht für eine Runde in 6.3).
 
+Danach, ohne neues Lesen: ein Satz in Abschnitt 8, „Theory“, mit Rothkopf 2007 und Ausubel und Milgrom 2005 (beide ABS, Bitte 16; Zusammenfassungen und Angaben in OpenAlex und Crossref selbst nachgesehen). In Abschnitt 3 steht keine der beiden: Den Fehlbetrag unter Nachlässen nennt keine der zwei Zusammenfassungen. Die Zahlen 1920 (Runden-Läufe der acht je Regel) und 5000 (Ziehungen) in S15 drucken jetzt die Skripte; die Prüfkette braucht für die Zahlen von Tabelle S35 weiter `ASE_QUELLEN` mit der Ausgabe von `agents/gegenproben.py zeitkosten`.
+
 Nicht gelesen hat er die unveränderten Teile, Abschnitt 2, die Bilder und das PDF; die Intervalle von S15 hat er nicht nachgerechnet. Die letzten Änderungen aus dem zweiten Durchgang (Punkte 6 und 7, Legende von S3c) hat er vorgeschlagen und nicht noch einmal gelesen.
 
 Sätze der alten Fassung, die es nicht mehr gibt:

@@ -1011,7 +1011,7 @@ The first group limits what we say about who states the truth, the second what w
 - **Room to reason in the market.** On the large rounds the eight answered the questions of the market without room to write out
   reasoning. How they would do in the large market with it is not measured.
 - **Theory.** Proposition 1 is the Vickrey–Clarke–Groves argument in a new setting; under quantity discounts the pivot rule can
-  run a deficit (Section 3).
+  run a deficit (Section 3). Outside our setting too, rules of this kind are known for serious practical problems [Rothkopf 2007 (ABS)], the possibility of very low revenues among them [Ausubel and Milgrom 2005 (ABS)].
 
 *Before and after the results.*
 
@@ -1075,6 +1075,7 @@ earlier work and the limitations in detail (S10), who keeps the surplus under ea
 ## References
 
 - Attiyeh, G., Franciosi, R., Isaac, R. M. (2000). Experiments with the Pivot Process for Providing Public Goods. *Public Choice* 102(1–2), 93–112. doi 10.1023/a:1005025416722.
+- Ausubel, L. M., Milgrom, P. R. (2005). The Lovely but Lonely Vickrey Auction. In: *Combinatorial Auctions*, 17–40. MIT Press. doi 10.7551/mitpress/9780262033428.003.0002.
 - Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 3935–3951 (read as arXiv 2402.05863).
 - Bichler, M., Hierhager, P., Köck, K., Pieroth, F. (2026). How language model agents reshape price competition. arXiv 2610.21711.
 - Bichler, M., Schneider, S., Güler, K., Sayal, M. (2011). Compact bidding languages and supplier selection for markets with economies of scale and scope. *European Journal of Operational Research* 214(1), 67–77. doi 10.1016/j.ejor.2011.03.048.
@@ -1103,6 +1104,7 @@ earlier work and the limitations in detail (S10), who keeps the surplus under ea
 - Myerson, R. B., Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. *Journal of Economic Theory* 29(2), 265–281. doi 10.1016/0022-0531(83)90048-0.
 - Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486 (read as arXiv 2509.16736).
 - Raman, N., Lundy, T., Amouyal, S., Levine, Y., Leyton-Brown, K., Tennenholtz, M. (2024). STEER: Assessing the Economic Rationality of Large Language Models. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 42026–42047 (read as arXiv 2402.09552).
+- Rothkopf, M. H. (2007). Thirteen Reasons Why the Vickrey-Clarke-Groves Process Is Not Practical. *Operations Research* 55(2), 191–197. doi 10.1287/opre.1070.0384.
 - Saijo, T., Sjöström, T., Yamato, T. (2003). Secure Implementation: Strategy-Proof Mechanisms Reconsidered. Working paper, California Institute of Technology. doi 10.7907/2zwtm-v1486.
 - Sandholm, T. (1993). An implementation of the contract net protocol based on marginal cost calculations. *Proc. AAAI-93*, 256–262.
 - Scheffel, T., Ziegler, G., Bichler, M. (2012). On the impact of package selection in combinatorial auctions: an experimental study in the context of spectrum auction design. *Experimental Economics* 15(4), 667–692. doi 10.1007/s10683-012-9321-0.
