@@ -192,8 +192,8 @@ worth and cost of time, with controls that make other statements best, and measu
 ## 3 The market and three payment rules
 
 This section defines the market and the three rules, with the case of the Introduction as the example. The report is an *order*, and its owner is a *buyer*. The two *suppliers* have the capacity on which such
-work is run: a provider of language models, or a company with machines of its own. One asks 184 for the report and takes 47 s, the other asks 41 and takes 106 s. What has to be done, and by when, is known from the order; the agent decides on two amounts only, the
-worth (475) and the cost of time (6 a second) it states. The coordinator collects the statements, decides which supplier does what and when, takes the payments and pays the suppliers. The case leaves out, among other things, orders of two stages, suppliers that do one piece of work after the other, and discounts.
+work is run: a provider of language models, or a company with machines of its own. What has to be done, and by when, is known from the order; the agent decides on two amounts only, the
+worth (475) and the cost of time (6 a second) it states. The coordinator collects the statements, decides which supplier does what and when, takes the payments and pays the suppliers.
 
 A round has a fixed set of *items*, the kinds of work a stage of an order can be (here: repairing code, and writing a report on
 the repair). A supplier posts for each item a unit price and a duration, and a capacity, and optionally a number
@@ -336,7 +336,7 @@ With the figures of run 1, and the other two buyers truthful, opus's buyer pays 
 chance, a cost of waiting, a deadline or neither. The 80 *large rounds* have 4 to 6 or 8 to 12 buyers; the large
 supplier runs up to 12 stages on 1 or 3 places, so that orders wait for each other; 595 buyers, up to 24 orders a
 round. Thirty *small rounds* (two or three buyers, no places, 74 buyers) serve for the controls and for most other questions. On the small rounds times
-are given in seconds; on the large rounds the question gives the period of a cost of waiting in milliseconds, and the field of the answer names the same period in seconds.
+are given in seconds; on the large rounds the question gives the period of a cost of waiting in milliseconds, and the field of the answer names the same period in seconds. That misstated costs of time cost more than misstated worths may rest on this change, except for gemma3-27b (Section 6.1).
 
 **Questions.** As in Box 1, the model is given the buyer's orders with their true figures (in Section 6.5.3 told as
 contracts instead), the suppliers' offers,
@@ -543,16 +543,11 @@ about 76 % speak of getting the order served (63 to 86 % by model). The shares a
 *The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five, through their tools, state the true figures in every answer but two
 (haiku 220 of 222 with the tool's text). The eight state them in 52 to 133 of 214 to 222 valid answers.
 
-*Different models in one round.* In every round so far all buyers have the same model. An agent is not told who answers for the others, so the answers of different models can be put into one round without new calls (decided on
-after the results of Table 2 were known; supplementary material S7). With models drawn from the eight, the surplus is not shown to differ from the mean of the eight models alone under any of the
-three rules; the intervals are wide. A truthful buyer among the eight is not shown to lose under the pivot rule, and keeps about 1 % less under list prices than among truthful buyers. And the more buyers of a model's round state the truth (about a quarter, half
-or three quarters), the higher the surplus, for each of the eight under each rule (one draw a round, no intervals; for nova-pro under the pivot rule each step is below 1 point).
+*Different models in one round.* In every round so far all buyers have the same model. When the same answers are put together anew (decided on after the results of Table 2 were known), with models drawn from the eight, the surplus is not shown to differ from the mean of the eight models alone under any of the
+three rules; the intervals are wide (supplementary material S7). The more buyers of a model's round state the truth, the higher the surplus, for each of the eight under each rule (about a quarter, half or three quarters of them; one draw a round, no intervals).
 
-*A self-hosted model.* Qwen4-35B-A3B, run on rented machines without a system text and without reasoning, was asked the same
-questions in one run. Under the pivot rule it states the truth in 83.5 % of its valid answers, more than any of the
-eight and less than the four of the five asked here. Its pivot market reaches 92.92 % of the optimum, and no difference from the
-informed queue is shown (Table C.6). It states the truth only somewhat less often under the other two rules; so its count under the
-pivot rule is not shown to come from the rule rather than from returning the figures it was given (supplementary material S5).
+*A self-hosted model.* Qwen4-35B-A3B, run on rented machines without a system text and without reasoning, states the truth under the pivot rule in 83.5 % of its valid answers on the large rounds, more than any of the
+eight and less than the four of the five asked here (one run; supplementary material S5). It does so in 74.6 and 74.5 % under pay-as-bid and list prices, so the count is not shown to come from the rule. Its market reaches 92.92 % of the optimum, and no difference from the informed queue is shown (Table C.6).
 
 ### 6.2 Another rule
 
@@ -699,7 +694,7 @@ ended within 5 points of the informed queue: choosing with room for 6, stating w
 holds zero. We decided on this comparison after the results, and it is not like with like: the questions of the market gave no room to reason on these rounds, and concern all orders of a buyer at once.
 Room costs more: over the eight, 1000 calls cost 0.38 instead of 0.16 USD for choosing and 0.86 instead of 0.22 USD for stating, because the models write more.
 
-*What each repair reaches.* Figure 5 puts the repairs of Sections 6.2 and 6.3 side by side; we decided on it after the results.
+*What each repair reaches.* Figure 5 puts the repairs of Sections 6.2 and 6.3 side by side; we decided on it after the results. A change of the task follows in Section 6.5.3 and is not in the figure.
 By the estimates, average amounts for the costs of time reach the highest of the four shares in the market for 6 of the eight (not nova-pro, where the pivot rule does,
 nor qwen3-235b, where list prices do), but for gpt-oss-120b that is only 69.09 %, and no gain over the pivot rule is shown. They end within 5 points of
 the informed queue for 5. In the agent queue, choosing with room is the highest for the 6 models that it brings within 5 points. None of the four arms there and none of the four ways in the market (the three rules and the averages) comes within 5 points
@@ -827,12 +822,8 @@ model, nor sonnet.
 *Staying and following give the same statement under the pivot rule,* because the true figures are a best answer there
 (Proposition 1). They part when the payment is scaled.
 
-*Few answers suffice to sort these models.* How many answers does a coordinator need to see whether a model states the truth? Twenty buyers drawn from a model's answers under the
-pivot rule give the same verdict as all its data (true statements in at least 90 % of the answers, or not) in at least 99.6 % of 10 000
-draws, for each of the eleven models we drew from (haiku, sonnet, opus and the eight). The gap between the models is wide and the threshold was set
-after seeing it, so this shows a stable verdict for these models, not error rates near the threshold: Qwen4-35B-A3B,
-not among the eleven, lies at 88.2 %, just under that line, and by calculation, with independent answers, would pass it with at least 18 of 20 in 57.6 % of samples of twenty. The small rounds
-rank the eight as the large rounds do (rank correlation 0.95) without giving their level (up to 12.9 points apart).
+*Few answers suffice to sort these models.* Twenty buyers of the small rounds drawn from a model's answers under the pivot rule give the same verdict as all its data (true statements in at least 90 % of the answers, or not) in at least 99.6 % of 10 000
+draws, for each of the eleven models we drew from (haiku, sonnet, opus and the eight). The gap between them is wide, and the threshold was set after seeing it. Near the line twenty say little: Qwen4-35B-A3B, at 88.2 %, would pass in 57.6 % of samples by calculation (supplementary material S15).
 
 #### 6.5.2 Where no payment is described
 
@@ -858,7 +849,7 @@ figures stay those of the small rounds. The goal no longer says "true", and the 
   by.
 - C, *in parts*, pay-as-bid: as B, under the rule that charges the stated figures.
 - D, *work them out*: the contracts of B without a market, and only the request to work out the
-  figures. This is how often a model gets them right when nothing speaks for stating others.
+  figures. This is how often a model gets them right when nothing speaks for stating others. On the large rounds the eight's figures from this arm are also put into the market, at the end of this section.
 - E, *given*, pay-as-bid: the question of the earlier trials with the figures told directly, for the eight only.
 
 **Table 9.** Figures from contracts (the 74 buyers of the small rounds, three runs): statements that equal the true
@@ -960,34 +951,30 @@ The first group limits what we say about who states the truth, the second what w
   removes that sentence. Under the pivot rule it also says, in every round, that the payment can be less than the suppliers are paid, and below nothing. In rounds without a discount, those of 309 of the 595 buyers of the large rounds, neither can happen (Proposition 1); whether the sentence lowers statements there is not measured (counts in the supplementary material, S15). The one-sentence reasons are counted by patterns of words, for the eight on the large rounds only, which does not show why a model departs (Section 6.1). A short system text with nothing on
   payment moved the counts of true statements of the eight by up to 34.23 points; their counts elsewhere come from one framing, without a system
   text.
-- **Runs and coverage.** The large rounds have one run for haiku, sonnet, opus, gemini-hydrogen-low and Qwen4-35B-A3B, and three for the
-  eight. The second provider's larger model answered 387 of 518 small cases. The controls and the arms of Section 6.4.1 ran only on the small rounds. Some
+- **Runs and coverage.** On the large rounds the eight have three runs and each other model asked there has one on all 80, and the second provider's larger model answered 387 of 518 small cases (Table 1). The controls and the arms of Section 6.4.1 ran only on the small rounds. Some
   arms that we compare ran on different days (supplementary material S10).
-- **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30 rounds; they
-  are not 222 independent observations. The intervals say how much a result would change with other buyers or rounds. How much it would change if the same question were asked again is in them only as far as the runs of a
+- **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30 rounds and are not independent. The intervals say how much a result would change with other buyers or rounds; how much it would change if the same question were asked again is in them only as far as the runs of a
   buyer or round differ, and with one run not at all. The intervals of Section 6.5.3
-  draw buyers, not rounds; with rounds drawn, the differences we state there stay on their side of zero (supplementary material S15).
+  draw buyers; with rounds drawn, the differences we state there stay on their side of zero (supplementary material S15).
 - **Rounds.** Worths, costs of time, prices and durations are drawn, not measured; two suppliers with fixed price lists, one
   clearing with all orders present. The time for asking and for clearing is not counted in any surplus.
 - **Scarcity.** How scarce the places are comes from our generator, and in our rounds the informed queue already reaches 96.24 % of the optimum. Where places are scarcer, asking truthful agents may gain more. Among our rounds, the same seven of the eight stay below that queue with 1 place at the large supplier and with 3, and with few buyers and with many (supplementary material S15).
-- **Units.** On the large rounds question and answer name the period of a cost of waiting in different units. On the small rounds, in seconds throughout, no difference between the losses from costs of time and from worths is shown for the eight taken together; for gemma3-27b alone it is (Section 6.1).
+- **Units.** That misstated costs of time cost more than misstated worths may, except for gemma3-27b, rest on the change of unit between question and answer on the large rounds; on the small rounds, without it, this is shown for that model alone (Section 6.1).
 - **Different agents in one round.** These rounds (Section 6.1) are put together from answers to a question that does not say
-  who the others are. Whether agents would answer otherwise if they were told, or if rounds were repeated and they saw the
-  results, is not measured.
+  who the others are. Whether agents would answer otherwise if they were told, or if rounds were repeated, is not measured.
 
 *The repairs.*
 
 - **Comparing the rules.** Three of the gains rest on little: the lower limits of the intervals of glm-5 under list prices and of qwen3-235b and gemma3-27b under pay-as-bid lie
   within 1 point of zero.  List prices come with ceilings of our choice; other ceilings may give other losses.
-- **The stated queue and the averages in Section 6.3 are calculations.** They use statements made for the pivot market, and averages that come from our generator; a real coordinator would have to estimate them.
-- **Figures only worked out.** On the large rounds this was asked of the eight in one trial. Its questions, D' included, name neither rule nor goal, and no program has yet stated such figures to a market that runs: we clear it from the answers. Two of its three predictions failed in part (supplementary material S9). For three of the eight the market is shown above the informed queue only if rounds with an invalid answer are left out.
+- **The stated queue and the averages in Section 6.3 are calculations.** They use statements made for the pivot market, and averages from our generator that a real coordinator would have to estimate.
+- **Figures only worked out.** On the large rounds this rests on one trial. Its questions, D' included, name neither rule nor goal, and no program has yet stated such figures to a market that runs: we clear it from the answers. Two of its three predictions failed in part (supplementary material S9).
 - **Choosing instead of stating.** The two arms of the agent queue with room were added after the results of the two without, and stating with room
   has two runs. The comparison with the pivot market
   also changes the question, the day, the payment and the number of orders in a question. An invalid answer takes its
   pair out (170 of 240 pairs of glm-5 are left without room); with every round-run counted (Table 6) each difference keeps its
   sign.
-- **Room to reason in the market.** On the large rounds the eight answered the questions of the market without room to write out
-  reasoning. How they would do in the large market with it is not measured.
+- **Room to reason in the market.** How the eight would do in the market of the large rounds with room to write out reasoning is not measured.
 - **Theory.** Proposition 1 is the Vickrey–Clarke–Groves argument applied to our market; under quantity discounts the pivot rule can
   run a deficit (Section 3). Outside our setting too, rules of this kind are known for serious practical problems [Rothkopf 2007 (ABS)], the possibility of very low revenues among them [Ausubel and Milgrom 2005 (ABS)].
 
@@ -998,7 +985,7 @@ The first group limits what we say about who states the truth, the second what w
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the kind of cost of time and the count of the reasons (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 6.1), the comparison of choosing with the pivot market, the choice of the best of the four arms and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the surplus of Qwen4-35B-A3B with built-in reasoning (S2), the market of the small rounds with figures only worked out (S9), and the calculations of S15. Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3), the counts of reasons and of departures that cost nothing and the rounds with different models (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus, the calculations of Table 5, the comparison of choosing with the pivot market and the choice of the best arm and the limit of 5 points to the queue (Table 6), Figure 5, the round and the model that Figures 2 and 4 show, and calculations in the supplementary material, which has the full list (S10). Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 
 ---
