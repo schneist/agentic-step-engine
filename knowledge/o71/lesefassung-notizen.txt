@@ -19,13 +19,13 @@ P-52ae0e | Contribution 2: what a coordinator can change: the payment rule, the 
 P-15f545 | Contribution 3: controls that show what a true statement rests on. | As above.
 # 2
 P-074a8d | The question the literature is searched for, and the five strands that follow. | Tells the reader what to look for in the section. | New opening.
-P-92a8c4 | Others tested models in single-item auctions; we add urgency, controls and the efficiency lost. | The closest line of work; it must be clear what we add.
+P-6ae153 | Others tested models in single-item auctions, some repeated with the earlier outcomes shown; we ask without earlier outcomes and add a statement of worth and cost of time, controls and the efficiency lost. | The closest line of work; it must be clear what we add. | New after the outside review: the studies of Lotfi and Ghrayeb, of Yan, Du and Jaques and of Fish, Gonczarowski and Shorrer.
 P-d58c0d | Models have also been tested for truth in matching without payments. | Shows that a strategy-proof rule does not always bring more truth, as with us.
 P-50b76f | People do not always tell the truth under such rules either, even under the pivot rule. | A reviewer from economics will expect it, and it stops us from claiming too much. | It is one of the longest paragraphs here. Is every study in it needed?
-P-668a7f | Work on models as economic agents asks how they choose, bargain or compete, not whether they report truly. | Places us next to a large, neighbouring field.
+P-1f0cbe | Work on models as economic agents asks how they choose or compete, not whether they report truly. | Places us next to a large, neighbouring field. | Shortened: the studies on negotiation are gone, to make room for the new ones.
 P-ce6509 | The nearest study asks for confidence, with a table of payoffs; ours asks for worth and urgency, with the rule in words. | The paper a reviewer may name as "already done".
-P-9a3010 | Markets for compute are old, but in none of these does a language model write the bid. | Links to the classical literature.
-P-6c147f | Recent markets for inference use simulated or trained bidders, or assume truthful bids. | Shows that our question is open exactly where such markets are being built.
+P-724e63 | Markets for compute are old, and so are mechanisms for jobs whose owners can misstate a value and a deadline; in none of these does a language model write the bid. | Links to the classical literature. | New after the outside review: Wellman et al. 2001, Porter 2004 and Hajiaghayi et al. 2005.
+P-bd62f8 | Recent markets for inference use simulated or trained bidders, or assume truthful bids. | Shows that our question is open exactly where such markets are being built. | Shortened: the study of Qi et al. is gone.
 P-77f0d8 | With strategic agents on both sides no mechanism has all good properties, so we fix the suppliers. | Justifies the one-sided market; leads to the second paper.
 P-ef38fe | To our knowledge nobody has done this combination. | The claim of novelty, with the search it rests on.
 # 3
@@ -62,7 +62,7 @@ P-d20e24 | The two measures: true statements, and true surplus as a share of the
 P-c33562 | How the uncertainty is calculated. | Needed to read the intervals.
 P-3e29c5 | How the rules are compared fairly, and corrected for many tests. | Protects the claim about simpler rules against the charge of picking winners.
 P-9da541 | How answers are read, a flaw we found later, and that it changes little. | Openness about a decision that could have moved results.
-P-4f1441 | Rounds with an invalid answer are left out of Tables 2 to 5; counted with that buyer staying away, 4 of 64 comparisons change. | Tells the reader how much the tables depend on this choice. | New after the outside review.
+P-a67d0b | Round-runs with an invalid answer are left out of Tables 2 to 5, and Table 2 says how many are left; a second way of counting, in which only the buyer of that answer stays away, came after the results, so the tables keep the first; it changes 4 of 64 comparisons. | Tells the reader how much the tables depend on this choice, and why they keep it. | New: the reason, as you had decided.
 P-89022e | The solver, the counts and the checks themselves were checked. | Trust in the numbers.
 P-c599e3 | Language models helped to make this paper; the author is responsible. | The disclosure of AI use, in the wording you approved.
 # 5
@@ -78,7 +78,7 @@ P-940fb4 | The statement each explanation predicts under each control. | The rea
 P-4def70 | Two measures per model: truth under the pivot rule, and movement under the scaled payment. | The first serves coordinators, the second explains.
 # 6.1
 P-354584 | The question of Section 6.1, the two measures, and who the rows of Table 2 are. | The section started without saying what it asks. | New opening.
-P-ba9ef4 | The four tool models asked on the large rounds: all true and at the optimum (the fifth was asked on small rounds only). The eight: 40.77 to 98.17 % of it under the pivot rule. | The central table of the paper.
+P-2ffd33 | The four tool models asked on the large rounds: all true and at the optimum (the fifth was asked on small rounds only). The eight: 40.77 to 98.17 % of it under the pivot rule. In parentheses: the round-runs with every answer valid, over which the surplus is taken. | The central table of the paper. | New: the numbers in parentheses, as you had decided; the fewest are 135 for nova-pro under list prices.
 P-537752 | Points to Figure 3. | Leads from the tables to the picture.
 P-252b71 | The picture of the gap: true statements against surplus reached. | It shows that few true statements can still go with a high surplus. | The legend now says that the way of calling is separated from the model only in part, and that the three through the API are not drawn.
 P-7c7423 | The four tool models asked on the large rounds are truthful under the pivot rule in all 2380 answers; under pay-as-bid all four understate, and under list prices sonnet, opus and gemini-hydrogen-low mostly leave the truth. | Shows that they do react to the payment rule. | Many numbers. The part without the texts now covers all 80 large rounds; would one sentence do?
