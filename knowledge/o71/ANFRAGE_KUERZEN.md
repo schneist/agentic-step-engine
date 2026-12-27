@@ -123,4 +123,69 @@ Keine Kürzungen. Jede kostet einige Wörter und gehört deshalb in denselben Du
 - b) Legt Gruppe 2 und die vier Punkte aus Abschnitt 6 dem Nutzer mit eurer Sicht vor, zusammen mit P14 und P15, oder sagt uns, dass wir es tun sollen.
 - c) Wenn die Karte beim Kürzen etwas Falsches zeigt (ein Satz der Art W, der im Hauptteil nicht steht), schreibt es in die Antwort; wir bessern das Skript nach.
 
+## Nachtrag 1 (27.12.2026): Stand 34086e5, ihr habt schon gekürzt
+
+Die Anfrage oben rechnet mit dem Entwurf 8247a51. Beim Bau der Lesefassung zeigte `tools/entwurf-pdf.sh` euren Commit 34086e5 auf `claude/asi-agent-coordination-scw32j` (Gutachten eingearbeitet, Einleitung, 6.4.2 und 7 gekürzt). Hier dieselbe Rechnung auf diesem Stand; die Absatznummern unten sind die dieses Stands.
+
+## Nachtrag 1: Aussagen
+
+- A375. Der Fließtext hat im Stand 34086e5 16623 Wörter in 175 Absätzen, 199 weniger als in 8247a51 und 545 mehr als vor Versuch 73 (79cea83). Gekürzt sind Einleitung, 6.4.2 und Abschnitt 7 um zusammen 382 Wörter, in sechs anderen Abschnitten kamen 183 dazu. Zählung: `kuerzungskarte.py abschnitte` auf den drei Ständen. Weiß ohne Frage: entfällt (drei Stände desselben Texts, niemand wird gefragt). [Einheit: Anteil (Wörter, durch Leerraum getrennt); Nenner: entfällt; Art: Rechnung; Vergleich: gleich (dieselbe Zählung auf den Ständen 79cea83, 8247a51 und 34086e5)]
+- A376. Von Gruppe 1 sind in diesem Stand noch 4 Vorschläge offen; sie sparen nach unseren Zielwerten 436 von 981 Wörtern. Danach läge der Fließtext noch 109 Wörter über dem Stand vor Versuch 73. Mit den 6 Vorschlägen der Gruppe 2 (859 von 2059 Wörtern) läge er 750 darunter. Die Zielwerte sind geschätzt. Zählung: `kuerzungskarte.py vorschlag` mit `knowledge/o71/kuerzen-vorschlag-34086e5.tsv`. [Einheit: Anteil (Wörter); Nenner: 981 und 2059 Wörter der betroffenen Absätze; Art: Rechnung; Vergleich: keiner]
+
+## Nachtrag 1: was erledigt ist und was offen
+
+| Abschnitt | Absätze 8247a51 | Wörter 8247a51 | Absätze 34086e5 | Wörter 34086e5 | Unterschied |
+|---|---|---|---|---|---|
+| 1 Introduction | 14 | 1887 | 13 | 1790 | -97 |
+| 3 The market and three payment rules | 14 | 1200 | 14 | 1210 | +10 |
+| 4 Experimental design | 21 | 1945 | 21 | 1987 | +42 |
+| 6.3 Another way to use the agents | 15 | 1576 | 15 | 1634 | +58 |
+| 6.4.2 What does the gap between the five and the eig | 8 | 848 | 5 | 713 | -135 |
+| 6.5.3 When the figures must be worked out | 14 | 788 | 14 | 816 | +28 |
+| 7 What a coordinator can rely on | 10 | 1135 | 10 | 985 | -150 |
+| 8 Limitations | 21 | 1294 | 21 | 1311 | +17 |
+| 9 Conclusion | 4 | 455 | 4 | 483 | +28 |
+| zusammen | 179 | 16822 | 175 | 16623 | -199 |
+
+- **1a erledigt, anders als vorgeschlagen.** Der Satz zu den fünf Modellen ist aus dem Fall heraus. Absatz 4 trägt jetzt aber den Fall und die Lücke der Theorie zusammen und hat 461 Wörter; unsere Frage im Kurzblock („Too long for one paragraph?“) gilt mehr als vorher.
+- **1b zum Teil.** Die drei Reparaturen (Absätze 7 bis 9) haben 257 Wörter statt 309; unser Zielwert war 150.
+- **1c zum Teil.** Die Beiträge (13 bis 15) haben 152 Wörter statt 177; unser Zielwert war 40.
+- **1d und 1e erledigt.** Abschnitt 7 hat 985 Wörter statt 1135; unser Zielwert für den ganzen Abschnitt war 918. „at least six of the eight stayed below it by the estimates“ steht weiter nur dort (Absatz 145).
+- **1f und 1g offen.** Abschnitt 8 ist um 17 Wörter gewachsen.
+- **Punkt a aus Abschnitt 6 erledigt** (Einheit, jetzt in Absatz 6 der Einleitung). Die Punkte b, c und d haben wir im neuen Stand nicht nachgesehen; ihre Absätze sind jetzt 105, 125 und 131.
+- **2a zum Teil.** 6.4.2 fasst das selbst betriebene Modell in „Other arms“ (115) zusammen; offen ist nur noch der Absatz in 6.1 (84). In 2d ist Absatz 99 durch den neuen Befund aus P10 auf 321 Wörter gewachsen.
+
+Noch offen aus Gruppe 1:
+
+| Maßnahme | Absätze | Wörter jetzt | Wörter danach (Vorschlag) | Ersparnis |
+|---|---|---|---|---|
+| 1b Einleitung: die drei Reparaturen in einem Absatz | 7 bis 9 | 257 | 150 | 107 |
+| 1c Einleitung: Liste der Beiträge auf einen Satz | 13 bis 15 | 152 | 40 | 112 |
+| 1f Abschnitt 8: was an seiner Stelle schon steht, kürzer | 156, 157, 160, 161, 164, 165, 167 | 416 | 265 | 151 |
+| 1g Abschnitt 8: Liste des nachträglich Beschlossenen | 171 | 156 | 90 | 66 |
+| zusammen | | 981 | 545 | 436 |
+
+Gruppe 2 auf diesem Stand:
+
+| Maßnahme | Absätze | Wörter jetzt | Wörter danach (Vorschlag) | Ersparnis |
+|---|---|---|---|---|
+| 2a Selbst betriebenes Modell in 6.1: zwei Sätze, der Rest steht in 6.4.2 | 84 | 114 | 40 | 74 |
+| 2b Wenige Antworten genügen: ins Zusatzmaterial, zwei Sätze bleiben | 124 | 165 | 50 | 115 |
+| 2c Verschiedene Modelle in einer Runde: zwei Sätze bleiben | 83 | 161 | 60 | 101 |
+| 2d Agenten-Schlange: vier Absätze straffen | 99, 102 bis 104 | 682 | 440 | 242 |
+| 2e Verwandte Arbeiten: vier lange Absätze um ein Drittel | 19, 20, 22, 23 | 790 | 520 | 270 |
+| 2f Der Fall in Abschnitt 3: nicht noch einmal erzählen | 26 | 147 | 90 | 57 |
+| zusammen | | 2059 | 1200 | 859 |
+
+Die Karte auf diesem Stand:
+
+| Abschnitt | Absätze Nr. | Wörter | W wörtlich im Hauptteil | Z Zahlen im Hauptteil | E eigene Zahl | N nur hier | einschränkende Sätze in E und N |
+|---|---|---|---|---|---|---|---|
+| Einleitung | 3 bis 15 | 1790 | 407 | 297 | 26 | 1060 | 22 |
+| Abschnitt 7 | 141 bis 150 | 985 | 136 | 40 | 19 | 790 | 21 |
+| Abschnitt 8 | 151 bis 171 | 1311 | 246 | 85 | 60 | 920 | 26 |
+| Abschnitt 9 | 172 bis 175 | 483 | 53 | 0 | 0 | 430 | 12 |
+
+Die Kurzblöcke der Lesefassung passen noch zum Stand 8247a51: 39 Absätze von 34086e5 haben eine neue Kennung und damit keinen Block. Wir schreiben sie, sobald der Stand auf `main` liegt.
+
 ## Antwort
