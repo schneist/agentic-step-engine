@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Runden-Läufe mit lauter gültigen Antworten je Modell und Regel, für die Legende von Tabelle 2 (Anfrage ANFRAGE_GUTACHTEN_REST.md).
+"""Runden-Läufe mit lauter gültigen Antworten je Modell und Regel, für Tabelle 2 (Anfrage ANFRAGE_GUTACHTEN_REST.md).
 
     rundenlaeufe-aus-s31.py <entwurf.md> <zusatz.md>
 
 Liest aus Tabelle S31 des Zusatzmaterials, wie viele der 240 Runden-Läufe eines Modells unter jeder Regel eine ungültige
 Antwort haben, und druckt den Rest. Proben aus einem zweiten Weg, bei Abweichung Abbruch: je Modell die Spalte
 „round-runs“ von Tabelle 3 des Entwurfs (Pivot-Regel), über alle acht die Summen im Absatz „Who keeps the surplus“
-(1846, 1840, 1771), und für nova-pro unter list prices die Zahl in der Legende von Tabelle 2.
+(1846, 1840, 1771), und die 24 Zahlen in Klammern in Tabelle 2.
 """
 import re, sys
 
@@ -31,11 +31,12 @@ def main():
     if not absatz: sys.exit("Absatz 'Who keeps the surplus': Satz mit den drei Summen nicht gefunden")
     erwartet = [int(absatz.group(2)), int(absatz.group(1)), int(absatz.group(3))]
     if summen != erwartet: sys.exit(f"Summen {summen} aus S31, der Entwurf nennt {erwartet}")
-    nova = re.search(r"nova-pro under list prices: (\d+) of 240 round-runs", entwurf)
-    if not nova or int(nova.group(1)) != gut["nova-pro"][2]: sys.exit("Legende von Tabelle 2: nova-pro unter list prices passt nicht zu S31")
+    t2 = {z[0]: [int(re.fullmatch(r"\d+\.\d\d \((\d+)\)", c).group(1)) for c in z[5:8]] for z in zeilen(entwurf, "**Table 2.**")}
+    for m, v in gut.items():
+        if t2[m] != v: sys.exit(f"{m}: Tabelle 2 nennt {t2[m]} Runden-Läufe in Klammern, aus S31 folgen {v}")
     print("| model | round-runs with every answer valid, of 240: pivot | pay-as-bid | list prices |\n|---|---|---|---|")
     for m, v in gut.items(): print(f"| {m} | {v[0]} | {v[1]} | {v[2]} |")
     print(f"| all eight, of 1920 | {summen[0]} | {summen[1]} | {summen[2]} |")
-    print(f"Proben: Tabelle 3 nennt für jedes der 8 Modelle dieselbe Zahl unter der Pivot-Regel; die Summen stehen so im Absatz 'Who keeps the surplus'; nova-pro unter list prices steht so in der Legende von Tabelle 2.")
+    print(f"Proben: Tabelle 3 nennt für jedes der 8 Modelle dieselbe Zahl unter der Pivot-Regel; die Summen stehen so im Absatz 'Who keeps the surplus'; die 24 Zahlen in Klammern in Tabelle 2 sind dieselben.")
 
 if __name__ == "__main__": main()

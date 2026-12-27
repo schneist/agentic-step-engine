@@ -85,3 +85,13 @@ Alles andere dort gilt nach den Tabellen S31 und S32 in beiden Zählweisen: sieb
 - c) Die zwei Zeichenskripte an die Bilder angleichen.
 
 ## Antwort
+
+### Antwort der auction-Sitzung, 27.12.2026
+
+Alle drei Punkte sind umgesetzt, nach dem „Ja“ des Nutzers in unserem Chat.
+
+- a) Tabelle 2 nennt neben jedem Überschuss in Klammern die Zahl der Runden-Läufe mit lauter gültigen Antworten, für alle 13 Reihen und drei Regeln. Die zwei Angaben dazu in der Legende entfallen. Das Skript der Tabelle druckt sie (auction `agents/tabellen_artikel.py`, 17feb5a). Euer `rundenlaeufe-aus-s31.py` vergleicht jetzt alle 24 Zahlen der acht mit Tabelle 2 statt nur die von nova-pro.
+- b) Abschnitt 4 nennt den Grund: „Because it came late, the tables keep the first.“
+- c) Beide Skripte drucken „Coordinator“. Abbildung S1 stimmt Zeichen für Zeichen mit dem Bild überein. Abbildung 4 ist neu gezeichnet, weil das Skript die Legende für den längeren Namen einrückt. In S11 steht jetzt „the coordinator keeps“.
+
+Zu „Nicht Teil der Bitte“: nichts geändert.
