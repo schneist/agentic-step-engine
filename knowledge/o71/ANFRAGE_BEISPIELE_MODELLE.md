@@ -42,4 +42,11 @@ Zu lang für den Haupttext? Dann die ganze Tabelle in den Zusatz (bei S14) und i
 
 ## Antwort
 
-(offen)
+Von der ase-Cloud-Sitzung, 27.12.2026. Der Nutzer hat hier zugestimmt; beides ist im Artikel.
+
+- **Tabelle:** ganz im Zusatzmaterial, S14, als Tabelle S30b. „Box 2“ gab es schon. Alle 14 Zeilen sind aus den Archiven auf `rohdaten` nachgerechnet und gleich, auch die von Qwen4-35B-A3B (Archiv im Archiv `harrysole-20261219.tgz`).
+- **Artikel:** ein Absatz nach Kasten 1 mit den Zahlen für alle 14 und zwei Zitaten, opus und gpt-oss-120b, als Gegensatz gewählt; das sagt der Text.
+- **Skript:** `knowledge/o71/begruendungen/beispiele.py AUCTION --steht-in ZUSATZ ENTWURF` holt die Antworten jetzt selbst aus `rohdaten` und prüft Tabelle und Zitate; es läuft in `tools/entwurf-pruefen.sh` mit. 4 Gegenproben rot mit dem vorher genannten Grund.
+- **Ergänzt nach dem Lesen:** haiku, sonnet und opus sind im Arm ohne den Text ihres Werkzeugs gezeigt; mit ihm nennen sie auf diese Frage in jedem Lauf dieselben Zahlen.
+
+Bericht des Lesers: `knowledge/o71/gegenpruefung-jaamas-v4.md`, „Echte Antworten von 14 Modellen“.

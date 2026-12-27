@@ -29,7 +29,7 @@ roh() {
   python3 "$k/begruendungen/artikel.py" "$auction" "${ASE_ROH:-$d/roh}"
 }
 fehler73() { mkdir "$d/roh73" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v73.tgz | tar -xz -C "$d/roh73" && python3 "$auction/agents/round73/fehler73.py" "$d/roh73/v73"; }
-zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe,versuch73,ungueltig73,fehler73,kosten}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
+zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe,versuch73,ungueltig73,fehler73,kosten,beispiele}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
 tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$1" "$2"); }
 namen=(); pids=()
 start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!); }
@@ -58,6 +58,7 @@ start ungueltig73  python3 "$auction/agents/round73/ungueltig73.py" tabelle "$z"
 start fehler73     fehler73
 start runden       python3 "$auction/agents/gegenproben.py" runden "$z"
 start eingabe      python3 "$auction/agents/eingabe_zaehlen.py" --artikel "$z"
+start beispiele    python3 "$k/begruendungen/beispiele.py" "$auction" --steht-in "$z" "$e"
 start anhang-c     python3 "$k/anhang-c-paper1.py" "$auction" --entwurf "$e"
 start intervalle   bash -c 'cd "$1" && python3 agents/intervalle.py agents/README.md' _ "$auction"
 wait "${pids[@]}"   # die Zahlen zuletzt: Ihre Quellen sind auch die Ausgaben oben

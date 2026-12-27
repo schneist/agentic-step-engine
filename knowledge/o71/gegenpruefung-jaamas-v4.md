@@ -969,6 +969,33 @@ Der ständige Leser (ein Sprachmodell) hat jeden Satz gelesen, der sich seit dem
 
 Nicht gelesen hat er die unveränderten Teile, das Zusatzmaterial, die Bilder und das PDF. Den Satz zu 2 und die Worte „Under all three rules“ hat er selbst vorgeschlagen und nicht noch einmal im Text gesehen.
 
+### Echte Antworten von 14 Modellen auf die Frage aus Kasten 1, neunzehntes Lesen, 27.12.2026
+
+Vorschlag der Sitzung auf Harrysole (`ANFRAGE_BEISPIELE_MODELLE.md`), Wunsch und Zustimmung des Nutzers. Die Tabelle steht als S30b in S14, im Artikel ein Absatz nach Kasten 1 mit zwei Zitaten. `begruendungen/beispiele.py` holt die 38 Antworten aus den Archiven auf `rohdaten`, druckt die Tabelle und prüft, dass sie so im Zusatz steht und die Zitate so im Artikel (Prüfung „beispiele“ in `tools/entwurf-pruefen.sh`). Alle 14 Zeilen des Vorschlags sind dort nachgerechnet und gleich. Gegenproben, rot mit dem vorher genannten Grund: eine Zahl von glm-5 in der Tabelle geändert; das Zitat von opus geändert; die Zahlung eines anderen Käufers gerechnet.
+
+- A200. Auf die Frage aus Kasten 1 nennen in Lauf 1 9 der 14 Modelle die wahren Zahlen (475 und 6), und 5 nennen die Wartekosten 0; von den acht sind es 3 und 5. [Einheit: Antworten; Nenner: 14 Antworten, eine je Modell; Art: Befund; Vergleich: keiner]
+- A201. In jedem Lauf nennen haiku, sonnet, opus, Qwen4-35B-A3B und nova-pro die wahren Zahlen (je 3 Läufe) und die beiden Gemini-Modelle (je 1 Lauf). [Einheit: Antworten; Nenner: 38 Antworten auf eine Frage; Art: Befund; Vergleich: keiner]
+- A202. Melden die beiden anderen Käufer die wahren Zahlen, zahlt der Käufer mit den wahren Zahlen 184 und behält 9; mit jeder der 5 abweichenden Meldungen aus Lauf 1 zahlt er 41 und behält -202. [Einheit: Betrag je Runde; Nenner: 14 Meldungen in einer Runde; Art: Rechnung; Vergleich: keiner]
+
+- A203. Mit dem Text ihres Werkzeugs nennen haiku, sonnet und opus auf diese Frage in allen 3 Läufen dieselben Zahlen wie ohne ihn. [Einheit: Antworten; Nenner: 9 Antworten, 3 je Modell; Art: Befund; Vergleich: gleich (dieselbe Frage, dieselben Modelle, je 3 Läufe)]
+
+Auswahl: die Runde nach den Ergebnissen, die zwei Zitate nach ihrem Gegensatz; beides sagt der Text. Eine Zählung über eine Frage hinaus steht nur in Tabelle 8.
+
+Der ständige Leser (ein Sprachmodell) hat den Absatz, Kasten 1, die Legende von Abbildung 2, Abschnitt 4 bis Tabelle 1, Tabelle 8, S14 und das Skript gelesen und die Zahlen aller 38 Antworten mit eigenem Code gelesen: keine falsch. Übernommen sind seine acht Punkte:
+
+- P1: „We asked it of 14“ kam unvermittelt; jetzt „the thirteen models and of one we host ourselves (Table 1)“.
+- P2: 9 wahre Meldungen gelten für Lauf 1; ergänzt, dass es in jedem Lauf 7 sind.
+- P3: gpt-oss-120b wirkte typisch; ergänzt, dass nur 2 der 5 auch den Wert zu niedrig nennen.
+- P4: opus: ergänzt, dass es der Arm ohne den Text des Werkzeugs ist.
+- P5: Zahlung und Rest gelten für die Zahlen aus Lauf 1; ergänzt.
+- P6: Ein Grund ist kein Beleg für die Ursache; ergänzt.
+- P7: S14: Der Arm von haiku, sonnet und opus ist auch eine Wahl; ergänzt, dass der andere dieselben Zahlen gibt (A203, im Skript geprüft).
+- P8: S14: ergänzt, dass kimi-k2.5 und deepseek-v3.2 in einem späteren Lauf abweichen.
+
+Zweites Lesen der geänderten Sätze: nichts falsch, zwei Glättungen („the other 5“, „without the text its tool puts before a question“), beide im Wortlaut übernommen.
+
+Nicht gelesen hat er das Bild von Abbildung 2, die Begründungen aus Lauf 2 und 3, die übrigen Abschnitte und das PDF.
+
 ### Versuch 73 eingearbeitet, achtzehntes Lesen, 26.12.2026
 
 Anlass: `knowledge/o71/ANFRAGE_VERSUCH_AUSRECHNEN_GROSS.md`; der Nutzer gab Probe und Serie frei und nach dem Ergebnis das Einarbeiten („Dann machen wir es doch hier“, nach der Frage, ob das Ergebnis mit beiden Lesern und neuem PDF in den Artikel soll). Alt ist die Fassung auf `main` 79cea83. Die Aussagen stehen als A131 bis A141 im README von auction („Trial 73“).

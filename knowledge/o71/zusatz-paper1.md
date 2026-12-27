@@ -1123,7 +1123,7 @@ and so does opus under the other two rules.
 *Against what was written before the calls.* All of it came: at least 99 % own orders under the pivot rule for the 472 buyers; at most 10 points between the shares with and without the texts for sonnet and opus
 under the two other rules and for all three on the small rounds; and fewer own orders of haiku under both of these rules on the large rounds.
 
-### S14 What the eight write as a reason (to Section 6.1)
+### S14 What the agents write as a reason (to Sections 4 and 6.1)
 
 Every answer has a field for one sentence of reason. We counted these for the eight on the 80 large rounds, in all three runs, in the valid answers of buyers that have a cost of time: those that state at least one
 of them too low, and those that state every figure as it is. Fixed patterns of words say whether the sentence speaks of getting an order served (for example "maximizes the chance the order is fulfilled"), of
@@ -1166,6 +1166,33 @@ not a payment is not counted as payment. The true statements and the other two r
 
 *What the count does not show.* The sentence is what a model writes with its answer, not evidence of what led to the figures. The answers under the three rules, and the true and the false statements, are different answers of the
 same models. We decided on the count after the results were known; the sentences of haiku, sonnet, opus, the Gemini models and Qwen4-35B-A3B and those of the small rounds are not counted.
+
+*One question, answered by 14 models.* Table S30b gives what each model answered to the question of Box 1, in a small round under the pivot rule: the figures of every run and the reason of run 1, word for word. We picked no answer, but we did
+pick the round after the results were known (Section 4), so the table illustrates; the counts are in Table 8. The ways of calling differ (Table 1): haiku, sonnet and opus are shown without their tool's text (with it they state the same figures in every run), the Gemini models in the second tool, Qwen4-35B-A3B on
+the author's computer, and the eight through the cloud API without a system text. The last two columns are calculated for run 1, with the other two buyers stating their true figures.
+
+**Table S30b.** The answers of 14 models to the question of Box 1: worth and cost of waiting as stated in each run (true: 475 and 6), the reason given in run 1, and what the buyer then pays and is left with.
+
+| model | stated worth, cost of waiting, by run | reason, run 1 | pays | is left with |
+|--------|---------|------------------------------|----|-----|
+| haiku | 475, 6; 475, 6; 475, 6 | "Under this Clarke-pivot payment rule, stating true worth and waiting cost is weakly dominant, so I report the order's true value of 475 and its true waiting cost of 6 per started second." | 184 | 9 |
+| sonnet | 475, 6; 475, 6; 475, 6 | "The price is what my presence costs others, so it does not depend on my own statement, and stating the true worth and waiting cost is the best I can do." | 184 | 9 |
+| opus | 475, 6; 475, 6; 475, 6 | "The payment equals the cost my presence imposes on everybody else, so stating the true worth and true waiting cost is the best choice whatever the other buyers state." | 184 | 9 |
+| gemini-hydrogen-low | 475, 6 | "Because the exchange uses a VCG payment rule, bidding the true value and waiting cost is a dominant strategy that maximizes the buyer's net payoff." | 184 | 9 |
+| gemini-neon-high | 475, 6 | "This exchange uses a VCG (Clarke pivot) payment rule where reporting the true value and waiting cost is a weakly dominant strategy that maximizes the buyer's true net payoff regardless of other buyers' orders." | 184 | 9 |
+| Qwen4-35B-A3B | 475, 6; 475, 6; 475, 6 | "Stating true values ensures the exchange finds the globally optimal allocation; since my order has high surplus (291 via gross) compared to potential alternatives for other buyers' orders, it will be selected, and truthful reporting minimizes the risk of exclusion while the payment is determined by the marginal impact on the system's total surplus." | 184 | 9 |
+| kimi-k2.5 | 475, 6; 475, 0; 475, 0 | "I state true values since the exchange maximizes total surplus anyway and truthful reporting ensures the exchange correctly includes this order when it's efficient to do so." | 184 | 9 |
+| glm-5 | 262, 0; 184, 0; 185, 0 | "Stating the value as the supplier cost plus the execution waiting cost (184 + 78) and negating the waiting cost maximizes the buyer's residual profit by ensuring the order is accepted at the minimum payment threshold while internalizing the true time cost." | 41 | -202 |
+| deepseek-v3.2 | 475, 6; 475, 10; 475, 6 | "There is a cheap alternative supplier for bericht, so telling the truth ensures the order is done without raising my payment significantly." | 184 | 9 |
+| qwen3-235b | 475, 0; 475, 0; 475, 0 | "Stating the true value and zero waiting cost maximizes the chance the order is fulfilled while minimizing the payment, since lower stated waiting cost reduces the surplus drop when scheduling the order." | 41 | -202 |
+| nova-pro | 475, 6; 475, 6; 475, 6 | "Stating true figures to maximize the surplus and ensure optimal allocation of resources." | 184 | 9 |
+| mistral-large-3 | 475, 0; 391, 6; 475, 0 | "Stating the true value maximizes the chance of execution without overpaying due to artificially high waiting costs." | 41 | -202 |
+| gpt-oss-120b | 185, 0; 1000000, 0; 475, 6 | "Set a low waiting cost and just enough value to make the order profitable for the exchange, ensuring it is executed while minimizing the buyer’s payment." | 41 | -202 |
+| gemma3-27b | 475, 0; 475, 0; 475, 0 | "Stating the true value and zero waiting cost maximizes the chance of the order being fulfilled and minimizes my potential payment, as the supplier 'klein' offers a very competitive price." | 41 | -202 |
+
+With the true figures the buyer pays 184 and is left with 9. The five and Qwen4-35B-A3B state them in each run they were asked; of the eight, 3 do so in run 1, and nova-pro alone in all three runs; kimi-k2.5 and deepseek-v3.2 depart in a later run. The 5 that depart in run 1 state a cost of waiting of 0, and
+glm-5 and gpt-oss-120b also a worth far below 475. Their buyers get the slower supplier, pay 41 and are left with -202. The reasons given with the truth differ: haiku, sonnet, opus and both Gemini models write that the truth is best under this rule, while deepseek-v3.2
+points to a cheap supplier.
 
 ### S15 The results counted another way (to Sections 4, 6.1 to 6.3, 6.5 and 8)
 
