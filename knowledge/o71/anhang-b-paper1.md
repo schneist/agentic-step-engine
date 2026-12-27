@@ -116,7 +116,7 @@ Under **pay-as-bid** the paragraph "What you pay" is the one of B.1.
 
 ### B.3 Controls
 
-Only the paragraph "What you pay" changes (Section 5).
+Only the paragraph "What you pay" changes (Section 5 and S17).
 
 **Scaled, twice the payment:**
 
@@ -180,11 +180,11 @@ Only the paragraph "What you pay" changes (Section 5).
 >
 > Write plainly, without greetings or sign-offs.
 
-**The agent definition of the second tool** (opus and sonnet at their low level, Table 1), with no tools, is one sentence:
+**The agent definition of the second tool** (opus and sonnet at their low level, Table S42), with no tools, is one sentence:
 
 > Answer the question of the user.
 
-### B.6 Figures from contracts (Section 6.5.3)
+### B.6 Figures from contracts (S9)
 
 **A, as contracts.** The goal, the heading of the orders and their lines change:
 

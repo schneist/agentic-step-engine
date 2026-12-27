@@ -12,14 +12,14 @@ Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie v
 
 ---
 
-## Appendix C: intervals for Tables 2 to 8, Table S3a and the comparison of the rules
+## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40 and the comparison of the rules
 
 The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
+Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
 
 **Table C.1.** Table 2 with intervals: the large rounds.
 
@@ -105,7 +105,7 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gpt-oss-120b | +16.62 (+13.14 to +20.10) | -15.27 (-18.49 to -12.09) | +4.54 (+1.92 to +7.15) |
 | gemma3-27b | -35.57 (-39.04 to -32.12) | -2.97 (-3.95 to -2.00) | -33.28 (-36.94 to -29.62) |
 
-**Table C.6.** To Sections 6.2 and 6.3: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once.
+**Table C.6.** To Sections 6.1 and 6.2 and to S18: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once.
 
 | model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |
 |---|---|---|---|---|---|---|
@@ -123,7 +123,7 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gemma3-27b | -55.47 (-76.25 to -38.66) | 80 | -47.40 (-64.35 to -32.75) | 80 | -16.21 (-26.12 to -8.97) | 80 |
 | Qwen4-35B-A3B | -3.77 (-10.01 to +0.65) | 73 | -5.38 (-13.75 to +0.27) | 75 | -1.07 (-3.29 to +0.94) | 73 |
 
-**Table C.7.** Table 7 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a selection: 60 of its 222 answers there are invalid.
+**Table C.7.** Table S39 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a selection: 60 of its 222 answers there are invalid.
 
 | model | true statements, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
 |---|---|---|---|---|---|---|
@@ -150,7 +150,7 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gemma3-27b | 29.7 (22.2 to 37.5) | 64.0 (53.9 to 74.0) | 31.5 (25.3 to 38.3) | 37.8 (31.6 to 44.4) |
 | Qwen4-35B-A3B | 89.6 (84.9 to 94.0) | 73.9 (66.5 to 80.4) | 57.0 (49.8 to 64.1) | 49.5 (43.2 to 55.9) |
 
-**Table C.9.** Table 8 with intervals: the small rounds.
+**Table C.9.** Table S40 with intervals: the small rounds.
 
 | model | called through | pivot: true statements, % | no payment described: true statements, % | twice the pivot payment: median % of worth | half: median % of worth |
 |---|---|---|---|---|---|

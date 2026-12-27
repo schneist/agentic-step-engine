@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Appendix C of Paper 1: the intervals for Tables 2 to 8 and S3a, printed by agents/intervalle.py in auction (branch boerse); the
+"""Appendix C of Paper 1: the intervals for Tables 2 to 4, S3a, S39 and S40, printed by agents/intervalle.py in auction (branch boerse); the
 second part of Table C.5 and Tables C.10 and C.11 by agents/zaehlweise.py there.
 
     python3 knowledge/o71/anhang-c-paper1.py <auction clone> OUT.md
-    python3 knowledge/o71/anhang-c-paper1.py <auction clone> --entwurf entwurf-paper1.md
+    python3 knowledge/o71/anhang-c-paper1.py <auction clone> --entwurf entwurf-paper1.md [zusatz-paper1.md]
 
 The first form writes the English part (put into anhang-c-paper1.md with tools/anhang-einsetzen.py). The second checks
-that every row of Table 4 stands in the draft as printed (L#39, L#53); exit 1 if not. No model calls.
+that every row of Table 4 stands in one of the files as printed (L#39, L#53; Qwen4-35B-A3B in the supplement); exit 1 if not. No model calls.
 """
 import subprocess
 import sys
@@ -21,11 +21,11 @@ TABLES = (
                        "nor is Qwen4-35B-A3B, the check outside the eight"),
     ("runs", "C.4", "To Section 6.2: the differences of Table 4 in each run alone, and list prices less pay-as-bid over all runs with its interval"),
     ("down", "C.5", "To Sections 6.1 and 6.2: valid answers that understate a cost of time or a worth of at least one order"),
-    ("queue", "C.6", "To Sections 6.2 and 6.3: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once"),
-    ("tab3", "C.7", "Table 7 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a "
+    ("queue", "C.6", "To Sections 6.1 and 6.2 and to S18: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once"),
+    ("tab3", "C.7", "Table S39 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a "
                     "selection: 60 of its 222 answers there are invalid"),
     ("tab3b", "C.8", "Table S3a with intervals: true statements in the four arms of the crossed trial, of the valid answers (invalid answers: see Table S3a)"),
-    ("tab2", "C.9", "Table 8 with intervals: the small rounds"),
+    ("tab2", "C.9", "Table S40 with intervals: the small rounds"),
 )
 ZWEITER = ("Differences in points behind two counts of the text, for the eight. First and second: list prices less the pivot rule, of the "
            "shares above (Section 6.2). Third: the share of answers that keep every cost of time less the share that keep every worth, under "
@@ -40,21 +40,21 @@ runs of a round stay together, because its buyers share suppliers and setting. E
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons."""
+Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons."""
 
 
 def main(argv):
-    if len(argv) not in (2, 3) or (len(argv) == 3 and argv[1] != "--entwurf"):
+    if len(argv) not in (2, 3, 4) or (len(argv) > 2 and argv[1] != "--entwurf"):
         print(__doc__, file=sys.stderr)
         return 2
     r = subprocess.run([sys.executable, str(Path(argv[0]) / "agents" / "intervalle.py")], capture_output=True, text=True, check=True)
     t = {b.split("\n", 1)[0]: b.split("\n", 1)[1] for b in r.stdout.strip().split("\n\n")}
-    if len(argv) == 3:
-        text = Path(argv[2]).read_text()
+    if len(argv) > 2:
+        text = "\n".join(Path(f).read_text() for f in argv[2:])
         missing = [x for x in t["rules"].split("\n") if x not in text]
         print(f"draft: {len(missing)} lines of Table 4 missing, first {missing[0]}" if missing else "draft: Table 4 stands there as printed")
         return 1 if missing else 0
-    out = ["## Appendix C: intervals for Tables 2 to 8, Table S3a and the comparison of the rules", "", INTRO, ""]
+    out = ["## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40 and the comparison of the rules", "", INTRO, ""]
     z = subprocess.run([sys.executable, str(Path(argv[0]) / "agents" / "zaehlweise.py")], capture_output=True, text=True, check=True).stdout
     zeilen = [x[:x.index("| kept ")] + "|" for x in z.split("\n") if "| kept " in x]
     zeilen = [x.replace(": below zero", "").replace(": above zero", "").replace(": zero inside", "") for x in zeilen]
