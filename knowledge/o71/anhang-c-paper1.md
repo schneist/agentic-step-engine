@@ -2,7 +2,7 @@
 type: draft
 title: "Anhang C zu Paper 1 „The Price of Asking“: Intervalle zu Tabelle 2 bis 5 und Regelvergleich (englisch)"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-27
 topic: O#71
 ---
 
@@ -12,14 +12,14 @@ Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie v
 
 ---
 
-## Appendix C: intervals for Tables 2 to 8, Table S3a and the comparison of the rules
+## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40, the comparison of the rules and the wordings of the question
 
 The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 to Tables 7, S3a and 8, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
+Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, Tables C.10 and C.11 to Section 6.1, and Tables C.12 to C.16 to Section 6.3. Only Table C.3 is adjusted for several comparisons; Tables C.12 to C.15 mark what an adjustment changes.
 
 **Table C.1.** Table 2 with intervals: the large rounds.
 
@@ -105,7 +105,7 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gpt-oss-120b | +16.62 (+13.14 to +20.10) | -15.27 (-18.49 to -12.09) | +4.54 (+1.92 to +7.15) |
 | gemma3-27b | -35.57 (-39.04 to -32.12) | -2.97 (-3.95 to -2.00) | -33.28 (-36.94 to -29.62) |
 
-**Table C.6.** To Sections 6.2 and 6.3: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once.
+**Table C.6.** To Sections 6.1 and 6.2 and to S18: the surplus under each rule less that of the informed queue, on the same rounds, each round counted once.
 
 | model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |
 |---|---|---|---|---|---|---|
@@ -123,7 +123,7 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gemma3-27b | -55.47 (-76.25 to -38.66) | 80 | -47.40 (-64.35 to -32.75) | 80 | -16.21 (-26.12 to -8.97) | 80 |
 | Qwen4-35B-A3B | -3.77 (-10.01 to +0.65) | 73 | -5.38 (-13.75 to +0.27) | 75 | -1.07 (-3.29 to +0.94) | 73 |
 
-**Table C.7.** Table 7 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a selection: 60 of its 222 answers there are invalid.
+**Table C.7.** Table S39 with intervals: the eight on the small rounds under the pivot rule. The cells of qwen3-235b with room to reason are a selection: 60 of its 222 answers there are invalid.
 
 | model | true statements, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
 |---|---|---|---|---|---|---|
@@ -150,7 +150,7 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gemma3-27b | 29.7 (22.2 to 37.5) | 64.0 (53.9 to 74.0) | 31.5 (25.3 to 38.3) | 37.8 (31.6 to 44.4) |
 | Qwen4-35B-A3B | 89.6 (84.9 to 94.0) | 73.9 (66.5 to 80.4) | 57.0 (49.8 to 64.1) | 49.5 (43.2 to 55.9) |
 
-**Table C.9.** Table 8 with intervals: the small rounds.
+**Table C.9.** Table S40 with intervals: the small rounds.
 
 | model | called through | pivot: true statements, % | no payment described: true statements, % | twice the pivot payment: median % of worth | half: median % of worth |
 |---|---|---|---|---|---|
@@ -202,9 +202,75 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.2 and 6.3, and Tables C.7 to C.9 t
 | gpt-oss-120b | 665 | 205 | 30.8 % (27.4 to 34.3) |
 | gemma3-27b | 788 | 643 | 81.6 % (77.5 to 85.4) |
 
+**Table C.12.** To Section 6.3: true statements of the eight on the small rounds in the four wordings of the question, differences in points. ‡: the interval does not hold zero, but it does with the 8 comparisons of the column tested at once.
+
+| model | consequence said less as before | without the permission less as before | truth told less as before | truth told less consequence said | truth told less without the permission |
+|---|---|---|---|---|---|
+| kimi-k2.5 | +23.67 (+16.33 to +30.86) | +7.98 (+0.53 to +15.67) ‡ | +33.94 (+26.98 to +40.73) | +10.28 (+6.73 to +14.13) | +25.96 (+19.23 to +32.58) |
+| glm-5 | +11.07 (+1.21 to +20.61) ‡ | +3.80 (-4.40 to +11.94) | +59.28 (+52.61 to +65.68) | +48.21 (+39.55 to +56.89) | +55.48 (+47.11 to +63.15) |
+| deepseek-v3.2 | +14.08 (+5.14 to +23.14) | +26.93 (+19.75 to +34.21) | +40.51 (+34.69 to +46.63) | +26.43 (+21.07 to +32.06) | +13.58 (+8.69 to +18.35) |
+| qwen3-235b | +58.84 (+50.01 to +67.82) | +47.13 (+38.24 to +56.34) | +61.99 (+53.33 to +70.56) | +3.15 (+0.46 to +6.31) ‡ | +14.86 (+9.70 to +20.37) |
+| nova-pro | +42.92 (+35.56 to +51.00) | +0.60 (-8.15 to +9.23) | +46.54 (+38.77 to +54.82) | +3.62 (+0.89 to +7.24) ‡ | +45.95 (+37.75 to +53.95) |
+| mistral-large-3 | +10.86 (+2.88 to +19.07) ‡ | +24.65 (+17.38 to +32.26) | +60.63 (+53.68 to +67.49) | +49.77 (+43.11 to +56.44) | +35.98 (+29.33 to +42.77) |
+| gpt-oss-120b | +49.55 (+43.84 to +55.25) | +4.05 (-3.60 to +12.28) | +59.91 (+53.42 to +66.21) | +10.36 (+6.02 to +15.00) | +55.86 (+47.55 to +63.56) |
+| gemma3-27b | +4.05 (-2.25 to +10.67) | +25.68 (+16.24 to +35.21) | +68.02 (+58.22 to +77.29) | +63.96 (+54.76 to +73.00) | +42.34 (+32.42 to +52.38) |
+
+**Table C.13.** To Section 6.3: the surplus in the same trial, in % of the optimum, differences in points, over the rounds with a run in which every answer is valid in both wordings, each round counted once. ‡ as in Table C.12 (not calculated for truth told less as before).
+
+| model | consequence said less as before | without the permission less as before | truth told less as before | truth told less without the permission |
+|---|---|---|---|---|
+| kimi-k2.5 | +6.26 (+1.09 to +12.88) ‡ | +0.59 (-9.96 to +8.90) | +10.65 (+5.01 to +17.98) | +10.06 (+1.77 to +21.42) |
+| glm-5 | +0.54 (-11.60 to +13.63) | -0.22 (-12.25 to +11.66) | +18.88 (+8.99 to +31.11) | +19.11 (+10.85 to +28.88) |
+| deepseek-v3.2 | +1.56 (-8.00 to +10.01) | +12.84 (+5.03 to +21.68) | +15.52 (+8.39 to +24.20) | +2.69 (+0.35 to +5.54) ‡ |
+| qwen3-235b | +15.85 (+3.94 to +35.08) | +13.48 (+1.77 to +31.33) ‡ | +17.18 (+5.05 to +36.37) | +3.70 (+0.13 to +9.86) ‡ |
+| nova-pro | +4.04 (+0.23 to +11.03) ‡ | +3.51 (-0.09 to +10.40) | +4.04 (+0.23 to +11.03) | +0.53 (+0.04 to +1.22) ‡ |
+| mistral-large-3 | +7.95 (-0.62 to +17.95) | +19.09 (+9.27 to +31.43) | +21.41 (+10.97 to +34.27) | +2.33 (+0.82 to +4.29) |
+| gpt-oss-120b | +24.68 (+17.45 to +32.67) | +12.04 (+2.73 to +21.41) ‡ | +25.94 (+18.28 to +34.39) | +13.90 (+9.21 to +18.92) |
+| gemma3-27b | -6.33 (-18.08 to +2.11) | +20.35 (+7.75 to +37.63) | +30.64 (+12.38 to +55.90) | +10.29 (+3.34 to +19.34) |
+
+**Table C.14.** To Section 6.3: true statements of the eight on the 80 large rounds in three wordings of the question (one day, two runs), differences in points. ‡ as in Table C.12; it marks no cell here.
+
+| model | without the permission less as before | truth told less as before | truth told less without the permission |
+|---|---|---|---|
+| kimi-k2.5 | -1.14 (-5.07 to +2.81) | +25.28 (+22.32 to +28.26) | +26.43 (+23.33 to +29.50) |
+| glm-5 | +3.14 (-0.36 to +6.58) | +55.38 (+52.23 to +58.50) | +52.25 (+49.20 to +55.33) |
+| deepseek-v3.2 | +12.00 (+8.46 to +15.47) | +33.85 (+30.82 to +36.75) | +21.85 (+19.16 to +24.49) |
+| qwen3-235b | +44.39 (+40.85 to +47.90) | +48.61 (+45.41 to +51.84) | +4.22 (+3.08 to +5.41) |
+| nova-pro | +8.20 (+4.16 to +12.31) | +47.26 (+44.01 to +50.54) | +39.06 (+35.85 to +42.26) |
+| mistral-large-3 | +26.75 (+22.80 to +30.59) | +57.80 (+54.42 to +61.25) | +31.05 (+27.19 to +34.91) |
+| gpt-oss-120b | +10.17 (+6.69 to +13.65) | +62.60 (+59.76 to +65.46) | +52.43 (+49.39 to +55.48) |
+| gemma3-27b | +31.09 (+27.47 to +34.82) | +52.61 (+48.32 to +56.88) | +21.51 (+18.17 to +24.83) |
+
+**Table C.15.** To Section 6.3: the surplus of the pivot market in the same trial, over the round-runs with every answer valid (in brackets, of 160), and its differences in points, each round counted once (kimi-k2.5 on 78 rounds, the others on 80). ‡ as in Table C.12.
+
+| model | surplus, % of optimum: as before | without the permission | truth told | without the permission less as before, points | truth told less as before | truth told less without the permission |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 85.34 (137) | 91.99 (147) | 99.29 (148) | +6.18 (+0.37 to +13.45) ‡ | +14.60 (+8.19 to +22.95) | +8.09 (+5.40 to +11.16) |
+| glm-5 | 79.04 (148) | 87.21 (155) | 99.11 (158) | +7.41 (+1.51 to +13.93) ‡ | +19.38 (+13.40 to +26.35) | +11.97 (+8.99 to +15.29) |
+| deepseek-v3.2 | 82.06 (147) | 87.26 (155) | 99.82 (153) | +5.68 (-0.62 to +11.91) | +17.74 (+12.85 to +23.38) | +12.06 (+6.82 to +18.98) |
+| qwen3-235b | 73.85 (157) | 99.32 (156) | 100.00 (157) | +24.85 (+15.69 to +37.42) | +25.51 (+16.34 to +38.09) | +0.66 (+0.10 to +1.41) |
+| nova-pro | 98.43 (153) | 99.09 (158) | 99.82 (160) | +0.58 (-0.07 to +1.28) | +1.33 (+0.71 to +2.07) | +0.75 (+0.34 to +1.27) |
+| mistral-large-3 | 69.26 (159) | 93.45 (159) | 98.59 (160) | +24.23 (+15.17 to +35.53) | +29.33 (+19.82 to +40.96) | +5.10 (+2.67 to +8.09) |
+| gpt-oss-120b | 63.51 (160) | 70.64 (160) | 98.41 (159) | +7.13 (-4.09 to +16.10) | +34.92 (+30.69 to +39.78) | +27.79 (+20.67 to +38.44) |
+| gemma3-27b | 29.88 (160) | 87.98 (160) | 96.64 (160) | +58.10 (+40.32 to +79.01) | +66.76 (+45.95 to +91.97) | +8.66 (+3.30 to +15.66) |
+
+**Table C.16.** To Section 6.3: the same trial with every round-run counted, a buyer with an invalid answer staying away: how many of the 160 round-runs have one, and differences in points of the optimum. Against the informed queue the differences of nova-pro as before and of mistral-large-3 without the permission hold zero with all 8 comparisons at once.
+
+| model | round-runs with an invalid answer: as before, without the permission, truth told | less the informed queue: as before | without the permission | truth told | truth told less as before |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 23, 13, 12 | -11.54 (-18.08 to -6.35) | -5.05 (-8.15 to -2.27) | +2.13 (+0.63 to +3.72) | +13.68 (+8.46 to +20.29) |
+| glm-5 | 12, 5, 2 | -18.81 (-26.58 to -12.29) | -9.48 (-13.21 to -6.05) | +2.89 (+1.66 to +4.20) | +21.70 (+14.95 to +29.71) |
+| deepseek-v3.2 | 13, 5, 7 | -17.41 (-24.06 to -11.74) | -9.14 (-16.08 to -3.75) | +2.89 (+1.56 to +4.29) | +20.30 (+14.47 to +27.12) |
+| qwen3-235b | 3, 4, 3 | -22.26 (-34.86 to -13.10) | +2.78 (+1.38 to +4.24) | +3.54 (+2.30 to +4.92) | +25.81 (+16.64 to +38.37) |
+| nova-pro | 7, 2, 0 | +1.61 (+0.05 to +3.13) | +2.53 (+1.09 to +4.04) | +3.58 (+2.45 to +4.88) | +1.98 (+1.14 to +3.01) |
+| mistral-large-3 | 1, 1, 0 | -26.97 (-38.61 to -17.42) | -2.87 (-6.06 to -0.15) | +2.35 (+1.13 to +3.72) | +29.32 (+19.81 to +40.96) |
+| gpt-oss-120b | 0, 0, 1 | -32.73 (-38.21 to -28.05) | -25.59 (-36.58 to -18.25) | +2.08 (+0.70 to +3.52) | +34.81 (+30.54 to +39.70) |
+| gemma3-27b | 0, 0, 0 | -66.36 (-91.81 to -45.14) | -8.25 (-15.63 to -2.52) | +0.41 (-2.83 to +3.14) | +66.76 (+45.95 to +91.97) |
+
 ---
 
 ## Prüfvermerk
 
+- C.12 bis C.16 (27.12.): aus `agents/round75/auswertung75.py`, `round76/auswertung76.py` und `round76/ungueltig76.py`; der ständige Leser hat C.14 bis C.16 gelesen und die Zellen mit der Ausgabe verglichen, keine falsche Zahl.
 - Die Punkte jeder Tabelle sind die Zahlen des Entwurfs (im Skript geprüft); die Intervalle der Pivot-Spalten liegen höchstens 1.5 Punkte neben denen aus Abbildung 3, die aus anderen Ziehungen stammen. Tests und Gegenproben: `tests/test_intervalle.py` und `agents/README.md` in auction, „Intervals for Tables 2 to 5“ (alte Nummern).
 - Der frühere Entwurf hat einen eigenen Anhang C (`anhang-c.md`); er gehört nicht zu Paper 1.

@@ -29,8 +29,8 @@ roh() {
   python3 "$k/begruendungen/artikel.py" "$auction" "${ASE_ROH:-$d/roh}"
 }
 fehler73() { mkdir "$d/roh73" && git -C "$auction" show origin/rohdaten:agents/rohdaten/v73.tgz | tar -xz -C "$d/roh73" && python3 "$auction/agents/round73/fehler73.py" "$d/roh73/v73"; }
-zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe,versuch73,ungueltig73,fehler73,kosten,beispiele,versuch74,generator,abstand}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
-tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$1" "$2"); }
+zahlen() { [ ! -s "$d/neu.md" ] || python3 "$t/zahlenprobe.py" ${ASE_ERLAUBT:+--erlaubt "$ASE_ERLAUBT"} "$d/neu.md" "$d/entwurf.md" "$d/zusatz.md" "$k/anhang-c-paper1.md" "$d"/{ungueltig,knappheit,runden,zwanzig,s3c,ausrechnen,rabattsatz,eingabe,versuch73,ungueltig73,fehler73,kosten,beispiele,versuch74,generator,abstand,tab5,tab5b,versuch76}.aus ${ASE_QUELLEN:+"$ASE_QUELLEN"}; }
+tabelle() { (cd "$auction" && python3 agents/tabellen_artikel.py "$@"); }
 namen=(); pids=()
 start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!); }
 start gekuerzt     python3 "$t/kuerzungsprobe.py" "$d/entwurf.md" "$e" "$z" --alle "${berichte[@]}"
@@ -41,9 +41,13 @@ start quellen      python3 "$t/quellen-probe.py" "$e" --belege "$k/quellen-beleg
 start namen        python3 "$k/begriffe-paper1.py" --verboten "readable,without zero,separated from zero,exclude zero,follow the rule,twenty answers,fourteen" "$e"
 start saetze       python3 "$auction/agents/saetze_artikel.py" "$e" "$k/infoblatt-jaamas.md" "$z"
 start begruendungen roh
-start tab2         tabelle tab2 "$e"
-start tab3         tabelle tab3 "$e"
-start tab4         tabelle tab4 "$e"
+start tab2         tabelle tab2 "$z"
+start tab3         tabelle tab3 "$z"
+start tab4         tabelle tab4 "$e" "$z"
+start tab5         tabelle tab5 "$e"
+start tab5b        tabelle tab5b "$z"
+start versuch76    python3 "$auction/agents/round76/auswertung76.py"
+start ungueltig76  python3 "$auction/agents/round76/ungueltig76.py" tabelle "$k/anhang-c-paper1.md"
 start tab3b        tabelle tab3b "$z"
 start ungueltig    python3 "$auction/agents/gegenprobe_ungueltig.py" tabelle "$z" "$e" "$k/anhang-c-paper1.md"
 start knappheit    python3 "$auction/agents/gegenproben.py" knappheit "$z"
@@ -62,7 +66,7 @@ start runden       python3 "$auction/agents/gegenproben.py" runden "$z"
 start eingabe      python3 "$auction/agents/eingabe_zaehlen.py" --artikel "$z"
 start beispiele    python3 "$k/begruendungen/beispiele.py" "$auction" --steht-in "$z" "$e"
 start versuch74    python3 "$auction/agents/round74/artikel74.py" "$z"
-start anhang-c     python3 "$k/anhang-c-paper1.py" "$auction" --entwurf "$e"
+start anhang-c     python3 "$k/anhang-c-paper1.py" "$auction" --entwurf "$e" "$z"
 start intervalle   bash -c 'cd "$1" && python3 agents/intervalle.py agents/README.md' _ "$auction"
 wait "${pids[@]}"   # die Zahlen zuletzt: Ihre Quellen sind auch die Ausgaben oben
 start zahlen       zahlen
