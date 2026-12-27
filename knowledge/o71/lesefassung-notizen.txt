@@ -1,18 +1,19 @@
 # Notizen zur Lesefassung von entwurf-paper1.md, vom Assistenten aus dem Text abgeleitet, 24.12.2026; der Autor hat sie nicht bestätigt.
 # Kennung | Botschaft | Grund | Frage (wahlweise)
-P-10252d | A market is only as good as the answers it gets, under all three rules; test agents before it opens. | It is all that many readers will read: question, method, main numbers, conclusion. | Changed after trial 73: the last finding is now that, asked only to work out figures from contracts, each of the eight brought the market above the informed queue on large rounds with all answers valid. The sentences on the queue changed places. Is 'with all answers valid' enough of a caveat here?
+P-38b035 | A market is only as good as the answers it gets, under all three rules; test agents before it opens. | It is all that many readers will read: question, method, main numbers, conclusion. | Changed after trial 74: one new sentence says that on small rounds three of the five stayed truthful without their tool (at least 95 %) and that why the groups differ is open. The old half sentence that models and ways of calling vary together is gone. Still 250 words; 'Do models give it?' was cut to make room.
 P-2fa9d5 | The paper belongs to agents, mechanism design and compute allocation. | Indexing and the choice of reviewers.
 # 1
 P-31357e | When computing capacity is scarce, someone must decide whose work runs first, at a provider or inside a company; to share it by need, the agent has to be asked. | Gives the world and the practical need before the case and before any theory. | New opening after your remark: capacity first, the agent last, Google's internal market as the example. Does it stand on its own now?
-P-19c286 | One real question and its answer: the agent saves 143 on the payment and loses 354 by waiting, so its owner is left with -202 instead of 9. | Makes the question concrete before the general argument starts. | Reworked: the agent was told both figures, two other agents share the market, and five of thirteen models state the truth. Too long for one paragraph?
+P-925bdb | One real question and its answer: the agent saves 143 on the payment and loses 354 by waiting, so its owner is left with -202 instead of 9. | Makes the question concrete before the general argument starts. | Reworked: the agent was told both figures, two other agents share the market, and five of thirteen models state the truth. Too long for one paragraph?
 P-7e8ffb | Theory makes the truth a best answer for an agent that maximises; whether a language model gives it must be measured. | It names the gap the paper fills, and warns that a true answer may only be a copied one.
 P-77d726 | We ask under three payment rules, clear the market, measure the loss, try repairs, then ask why true statements are true. | A map of the whole paper in one paragraph.
-P-a300f5 | Five models almost always tell the truth, eight often do not; with seven of the eight the market falls below a queue whose buyers choose by their true figures. | The main finding, early, and the meaning of the title. | New: one of the five was asked on the small rounds only.
-P-2ea48e | A simpler payment rule helps some models: 4 of the eight gain from at least one of the two. | First of three repairs a reader would propose.
-P-67e795 | Average time costs, or choosing with room to reason, could have helped most models. | Second repair; it is the most useful one in practice.
+P-ce2b4f | Five models almost always tell the truth, eight often do not; with seven of the eight the market falls below a queue whose buyers choose by their true figures. | The main finding, early, and the meaning of the title. | New: one of the five was asked on the small rounds only.
+P-1ae27e | A simpler payment rule helps some models: 4 of the eight gain from at least one of the two. | First of three repairs a reader would propose.
+P-a6a46b | Average time costs, or choosing with room to reason, could have helped most models. | Second repair; it is the most useful one in practice.
 P-6de4df | Changing the question about the market brought none of the eight above 75 % true statements. | Third repair, and it fails for all eight. | The second half moved into the next paragraph.
 P-1ca294 | Another task brings the market above the informed queue: asked only to work the figures out from contracts, the eight give figures with which the pivot market of the large rounds reaches 98.11 to 100.00 % of its optimum; this holds for each of the eight on rounds with all answers valid and is shown for five if only the buyers with an invalid answer stay away. | The one change that helped all eight, now measured on the large rounds (trial 73). | New. Does the caveat on invalid answers belong in the introduction, or is it too much detail here?
-P-e55ff0 | What a true statement rests on differs among the five, and whether the gap lies in the models or in the way of calling is open. | Honest limits before the contributions, so nobody reads more into them.
+P-4d0d1d | What a true statement rests on differs among the five, and they are not always truthful. | Honest limits before the contributions, so nobody reads more into them. | The sentence on the open gap moved into the new paragraph that follows; added which figures are best under half or double the payment.
+P-c16bad | What sets the five apart from the eight is settled only in part: through their own provider's API, without tool or text, haiku, sonnet and opus state the truth on the small rounds in at least 95 % of answers, haiku in all 222 with reasoning off; what is left may lie in the models, in reasoning (except for haiku), or in platforms and settings. | The answer to the strongest objection of the reviews, stated early and with its limits. | New (trial 74). It replaces the sentence that we cannot say whether the gap lies in the models or in the way of calling. Does 'settled only in part' say enough, or too little?
 P-e07428 | Contribution 1: a market with worth and urgency, and the measured cost of untrue statements. | Tells a reviewer what is new and where it stands.
 P-b64db2 | Contribution 2: three kinds of repair, compared. | As above. | The three contributions repeat the paragraphs before them. Keep both, or shorten one?
 P-15f545 | Contribution 3: controls that show what a true statement rests on. | As above.
@@ -52,10 +53,10 @@ P-8b6739 | Introduces the box of names. | Readers lost the thread on changing wo
 P-bd7513 | One name for each thing, with the word the questions use where it differs. | From here on every thing has one name. | New. Are these the names you would use?
 P-0cfa02 | 80 large rounds for the market, 30 small ones for the controls, all generated. | Needed to judge how general and how repeatable the results are.
 P-c9d607 | The model sees the true figures and the rule, may state anything, and is not told what is best. | The heart of the experiment: no hint and no trap.
-P-bf6ce4 | Which models were called, how, with what text before the question, and how often. | Shows openly that model and way of calling vary together.
+P-f5232b | Which models were called, how, with what text before the question, and how often. | Shows openly what varies with the model and what does not. | New row for trial 74: haiku, sonnet and opus through their provider's API, without a text before the question, reasoning on and off.
 P-792cdd | What we do not know or control about the calls, including the organisation's guidelines. | A reviewer will ask for exactly this.
 P-f06133 | Introduces the overview of the trials. | Replaces the list of arms in the order they were added. | New.
-P-b2bcaf | All trials at a glance: what changes, who was asked, on which rounds and what it is for. | The reader can place every later result. | The last row now names arm D' and the large rounds. Is the table readable, or too wide?
+P-69ee5a | All trials at a glance: what changes, who was asked, on which rounds and what it is for. | The reader can place every later result. | New row for trial 74 (without the tool, small rounds). The last row now names arm D' and the large rounds. Is the table readable, or too wide?
 P-efd1f7 | What is left of the bookkeeping: where the arms are listed, what the system text of the crossed trial is, and from when predictions came first. | The rest moved to the supplementary material. | Shortened. Is anything missing here?
 P-d20e24 | The two measures: true statements, and true surplus as a share of the optimum, against the informed queue. | Every results table uses them.
 P-93457b | How the uncertainty is calculated. | Needed to read the intervals.
@@ -79,7 +80,7 @@ P-4def70 | Two measures per model: truth under the pivot rule, and movement unde
 P-354584 | The question of Section 6.1, the two measures, and who the rows of Table 2 are. | The section started without saying what it asks. | New opening.
 P-ba9ef4 | The four tool models asked on the large rounds: all true and at the optimum (the fifth was asked on small rounds only). The eight: 40.77 to 98.17 % of it under the pivot rule. | The central table of the paper.
 P-537752 | Points to Figure 3. | Leads from the tables to the picture.
-P-872d3c | The picture of the gap: true statements against surplus reached. | It shows that few true statements can still go with a high surplus.
+P-252b71 | The picture of the gap: true statements against surplus reached. | It shows that few true statements can still go with a high surplus. | The legend now says that the way of calling is separated from the model only in part, and that the three through the API are not drawn.
 P-7c7423 | The tool models are truthful under the pivot rule and leave the truth under the other rules. | Shows that they do react to the payment rule. | Many numbers. The part without the texts now covers all 80 large rounds; would one sentence do?
 P-5630d6 | The eight state the truth in 20.7 to 68.9 % of their answers, and for six of them the pivot market reaches less than under pay-as-bid. | The surprising half of the main result. | Now starts with the headline number.
 P-aba36e | Table 3 splits the loss into worths, time costs and both together. | Turns "they misstate" into "this is what costs".
@@ -87,7 +88,7 @@ P-7fd3ea | For six of the eight, misstated urgency costs more than misstated wor
 P-9029cd | A check on the unit: on the small rounds, in seconds throughout, the direction is the same but no difference is shown. | Says how far the finding could rest on the unit of the question. | Split off from the paragraph before.
 P-6056d5 | Most departures cost their own buyer nothing, and together they still cost the round much. | Explains why the guarantee of the rule does not protect the market. | Moved here from Section 7.
 P-b267a7 | What the eight write as a reason when they state a cost of time too low: mostly getting served, for some lowering the payment; rough shares, and no proof of why. | Says how typical the reason of the opening case is. | New. Many qualifications. Would two sentences and the supplement do?
-P-8e769d | The small rounds show the same gap. | Allows the controls, which run only there, to speak about it.
+P-260076 | The small rounds show the same gap. | Allows the controls, which run only there, to speak about it.
 P-27f5fe | Mixing different models in one round shows no clear difference. | Answers the question whether copies of one model cause the result. | You asked for this one. Does it belong in the main text?
 P-b8b7a7 | On the large rounds a self-hosted model, without tool and reasoning, states the truth more often than any of the eight and less often than the four. | Shows that the gap is no strict divide between tool and API.
 # 6.2
@@ -115,19 +116,19 @@ P-5943cc | Choosing with room ends above the pivot market for 6 of the eight, bu
 P-376978 | Two repairs help most models, average costs of time and choosing with room, but none helps all eight. | Answers in one place what helps when agents misstate. | New. Is this the message you want readers to keep?
 P-be43b9 | The picture of all repairs, model by model. | Replaces reading three tables side by side. | New. Is the caption too long?
 # 6.4
-P-eb101d | The third repair is the question; the section asks two things in turn: does another question help the eight, and what does the gap between the five and the eight rest on. | Opens the section and says why the gap belongs here.
+P-0fad7f | The third repair is the question; the section asks two things in turn: does another question help the eight, and what does the gap between the five and the eight rest on. | Opens the section and says why the gap belongs here.
 P-ee26b1 | The question was changed in three ways; none of them brings the eight near the truth. | Says what was tried before the results.
 P-35d3c0 | True statements and loss under three forms of the question. | Evidence, including that fewer true statements can go with a smaller loss.
 P-b697c2 | Clearer wording of urgency is not shown to be the cure, except for nova-pro. | Answers "you just asked badly".
 P-80a042 | Room to reason does not bring the eight to the level of the tool models. | Answers "they just could not think".
-P-cc23e1 | Each arm removes one difference between the two groups; if the gap rested on it alone, it should close. | Gives the logic of the arms before their results. | New.
+P-62f4b0 | Each arm removes one or more differences between the two groups; if the gap rested on those alone, it should close. | Gives the logic of the arms before their results. | 'One or more', because the new arm takes the tool, its text and, for haiku, the reasoning away together.
 P-c5e8c9 | From here on the question is what the gap rests on. Without the tool's text and the guidelines, the three stay truthful under the pivot rule. | Answers "the guidelines made them honest". | New first sentence marks the change of question. Still many numbers on haiku; too many for the main text?
-P-bb3d55 | opus can state the truth here without reasoning first. | Shows that reasoning is not always needed. | A detail. Supplement?
+P-0e0228 | Without the tool: through their provider's API, with no text before the question, haiku, sonnet and opus state the truth in 213, 222 and 222 of 222 answers with reasoning on; haiku in all 222 with reasoning off, where we had predicted less than 90 %; for sonnet the two arms say nothing about reasoning. Seven of the eight, also without tool, text or reported reasoning, state it in 23.4 to 61.6 %. | The trial the reviews asked for: it takes the tool away from three of the five. | New (trial 74, 1332 answers). It replaces the paragraph on opus answering without reasoning in the tool. opus at low effort has no sentence of its own here, only Table S23b. haiku's 4.05 points below the tool is named; is that enough weight for it?
 P-fe15d3 | On the small rounds the same self-hosted model states the truth in most answers, so tool and built-in reasoning are not needed for that; for gemma3-27b the way of calling makes a difference. | Shows that both model and way of calling may matter.
 P-d0a1c5 | With its built-in reasoning, cut off after 2048 tokens, the self-hosted model shows neither a change nor its absence. | Tries the open question of built-in reasoning on one model. | New. A detail with an unclear result. Supplement?
 P-63d10a | A system text and room to reason together do not close the gap. | The cleanest test of the two parts, all on one day.
 P-0e18c4 | What we had predicted for the crossed trial and what came: the gap does not rest on these two parts as we added them. | Honest record of the predictions.
-P-a69a6f | Each arm only shows that one part is not enough; we speak of a model "as called". | The honest conclusion of the section.
+P-3a724e | Taken together: no arm shows that one part, or two together, explains the gap; haiku, sonnet and opus need neither the tool nor its text, and haiku not the built-in reasoning; for haiku what still differs from the eight are the model, the platform and the settings of a call, which we cannot separate. | The honest conclusion of the section. | Rewritten after trial 74. What a tool's text or built-in reasoning would do for the eight stays open.
 # 6.5
 P-6f364a | The last question: why do the five state the truth? Recalls the two answers of Section 5 and gives the three steps of this section. | Opens the third contribution and recalls Section 5. | The last step now says that it concerns the eight too.
 P-05ff7e | What following and staying look like under twice and half the payment, and what Table 8 shows. | The reader needs the two behaviours before the table.
@@ -167,7 +168,7 @@ P-b76c27 | Our results fit earlier work and add urgency, cost and a comparison o
 # 8
 P-3cbf41 | The limitations come in three groups: who states the truth, the repairs, and what was decided when. | Guides the reader through a long list. | New.
 P-d51259 | Heading of the first group of limitations. | Groups the list.
-P-b5dc4a | We cannot separate model and way of calling. | The most serious limit, so it stands first. | Shortened.
+P-fda07d | Model and way of calling are separated only in part: three of the five stay truthful without their tool on the small rounds, haiku without reasoning; not tried on the large rounds, for the Gemini models, or by giving the eight a tool. | Still the most serious limit, so it stands first, but weaker than before. | Rewritten after trial 74; before it said 'not separated'.
 P-86bf86 | "Truthful" here means passing on known figures. | Limits what the paper claims.
 P-e5800e | One family of wordings; the reasons are counted by word patterns only; and one sentence of the question cannot come true in rounds without a discount. | Other wordings may give other counts. | New: the sentence on the payment, from the second outside review. No effect of it is shown, and none is measured.
 P-93ce32 | Some models have one run or few cases. | Limits the precision.
@@ -185,9 +186,9 @@ P-0b04e4 | Room to reason was not tested in the large market. | An obvious gap a
 P-1fed38 | The theorem is known, the rule can run a deficit, and rules of this kind are known for practical problems. | Repeats the limit of the theory in the place where it is looked for. | New: two sources, read as abstracts only.
 P-153bc3 | Heading of the third group of limitations. | Groups the list.
 P-f77667 | Predictions were written before most calls, but not registered outside. | Says how strong the evidence of prediction is.
-P-826a0c | A list of what we decided after seeing results. | Lets a reader discount these parts.
+P-5340e9 | A list of what we decided after seeing results. | Lets a reader discount these parts.
 # 9
-P-fa9f86 | The right rule is not enough: five models follow it, eight often do not. | The main claim once more, with its evidence.
+P-244b18 | The right rule is not enough: five models follow it, eight often do not; three of the five do so without their tool too, and what is left of the difference no trial separates. | The main claim once more, with its evidence. | Two sentences changed after trial 74.
 P-ac7af0 | Changes to the market help some of the eight; what pay-as-bid adds does not reach the buyers; by the estimates one change brought the market above the informed queue with each of the eight: the agent only works the figures out. | The sum of the repairs. | Changed last sentence: the trial replaces the calculation.
 P-a446bf | Truth also depends on what the agent is told: a scaled payment moves some models, a missing one lowers two, and three still add up contracts truthfully. | The sum of Section 6.5.
 P-715e8c | A market is only as good as the answers it gets: test the agents before it opens; and what is still open. | The sentence to remember, and the way to further work. | Among the open points now: a market that runs this way.
