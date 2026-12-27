@@ -996,6 +996,53 @@ Zweites Lesen der geänderten Sätze: nichts falsch, zwei Glättungen („the ot
 
 Nicht gelesen hat er das Bild von Abbildung 2, die Begründungen aus Lauf 2 und 3, die übrigen Abschnitte und das PDF.
 
+### Gutachten des Gemini-Advisors eingearbeitet und gekürzt, einundzwanzigstes Lesen, 27.12.2026
+
+Wunsch und Zustimmung des Nutzers („Ja, arbeite die Textpunkte ein, kürze und erzeug das PDF neu“). Das Gutachten und die Einordnung P1 bis P15 stehen in `GEMINI_REVIEW_O71_20261227.md`. Eingearbeitet sind P1 bis P13 und die Rechnung zu 3.5; die Haupttabellen bleiben, wie sie sind (P14). Alt ist die Fassung auf `main` 6b66f6e.
+
+Neu aus eigener Prüfung, nicht aus dem Gutachten: Abschnitt 4 nannte für alle Runden Dauern von 5 bis 120 s. Auf den großen Runden ist die Zeit bei 447 von 886 Aufträgen länger (bis 192.3 s), weil sie durch eine gezogene Erfolgsquote geteilt ist. Die Fragen nannten die richtigen Zeiten, der Artikel nicht. Steht jetzt in Abschnitt 4 und S16; kein Ergebnis ändert sich.
+
+Neu im Repository von auction: `generator_artikel.py` (S16) und die Intervalle in `abstand_qwen4.py` (S2), Aussagen A150 bis A152; beide als Prüfungen „generator“ und „abstand“ in `tools/entwurf-pruefen.sh`. Gegenproben: 5 rot mit dem erwarteten Grund; ein weiterer Versuch war rot aus einem anderen Grund (die Zahl der Käufer, eine schärfere Prüfung greift vorher) und ist mit dem richtigen Grund wiederholt.
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung der gekürzten Fassung von einem neuen frischen Agenten, einem Sprachmodell, der nichts anderes bekam. Frage, Aufbau, Befund, Offenes und Rat kamen an. Unklar waren „none repaired“ (jetzt „helped“), die günstigere Zählung allein in der Zusammenfassung (jetzt „otherwise shown for five“), „if only the buyers with an invalid answer are“ (jetzt „stay away“), wer in der Schlange wählt, welche zwei Rechnungen gemeint sind, wie viel bei gemeinsamem Prüfen übrig bleibt (jetzt „3 gain and 2 lose“) und ob die Runden erfunden sind (jetzt gesagt). Nicht übernommen: der Satz zu Google bleibt, und die verschiedenen Nenner bei fünf und acht sind im Satz genannt.
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung noch einmal von einem weiteren neuen Agenten (Sprachmodell), nach den Vorschlägen beider Leser. Kein Widerspruch und kein Rechenfehler. Übernommen: wer in einer Runde antwortet, „unlike there“ bei den Einheiten, „3 of the eight“, „over all 80 rounds“, ein unverbundener Satzanfang. Nicht übernommen: Die Zusammenfassung sagt weiter nicht, dass eines der fünf nur auf kleinen Runden gefragt wurde (250 Wörter; die Einleitung sagt es). Diese letzten Änderungen hat kein Leser mehr gelesen.
+
+Der ständige Leser (ein Sprachmodell) hat den Wort-Diff und die geänderten Abschnitte gelesen und die neuen Zahlen mit eigenen Skripten nachgerechnet: keine Zahl falsch. Nicht gelesen hat er Anhang B, S7, S11, S12, S14, S15, die Zählung von 56180 und das PDF; seine übernommenen Vorschläge stehen seitdem im Text, ohne weiteres Lesen durch ihn. Übernommen, jedes an der Quelle nachgesehen:
+
+- P1: 6.3: „without any rule on payments“ widersprach den Listenpreisen; jetzt „at list prices and without a pivot payment“.
+- P2: 6.4.2: Die 115 und 101 Antworten von opus stammen aus dem Werkzeug ohne die Texte; eine weitere kam über die API.
+- P3: S16: Die Erfolgsquote ist in Schritten von 0.1 % gezogen, nicht in ganzen Prozent.
+- P4: 6.5.3: Auch D' hat mit allen 8 zugleich eine Einschränkung (deepseek-v3.2).
+- P5: Abschnitt 3: „gains“ brauchte einen Bezug (ein Auftrag, der sonst liegen bleibt).
+- P6: Einleitung und Schluss: der Vergleich mit den kleinen Runden zählt jetzt dieselben sechs Modelle.
+- P7: Sechs tote Verweise auf 6.4, seit gemma3-27b in S2 steht; der Bezug zu Saijo und anderen in Abschnitt 7.
+- P8: S2: das Intervall auch mit in jeder Ziehung neu gewähltem nächsten Modell.
+
+Gestrichene Sätze:
+
+- K-a0be4e: trägt: Zusammenfassung, „none helped all eight“.
+- K-4f33c0: steht kürzer da: „falls from 184 to 41“; die Gleichheit mit dem Preis des Anbieters sagt Abschnitt 3.
+- K-a0bca8: Wegweiser; die Absätze danach und die Beiträge sagen es.
+- K-e871de, K-a503f9: trägt: 6.2, „List prices also reach less than the pivot rule for 3 of the eight“, und Tabelle 4 mit jedem Intervall.
+- K-c7b8e8: trägt: Einleitung, „with all 16 comparisons tested at once, 3 gain and 2 lose“; bei der anderen Zählweise bleiben es dieselben 4 der acht (S15), Abschnitt 4 nennt sie.
+- K-2c8431: trägt: Beitrag 2, „in two calculations (averages, and a queue by the stated figures) and a trial of its own“.
+- K-41f1b6: trägt: Abschnitt 3, „we only apply it to this setting“.
+- K-53d46e: trägt: 6.5.2, „opus without the tool's text and the guidelines states it in 127 of 222 answers (203 with them)“; 6.4.2 verweist darauf.
+- K-33953d, K-3618e1: entbehrlich: Zahlen in S2, dort jetzt mit Intervall; der Artikel zieht keinen Schluss mehr daraus.
+- K-567eec, K-9e679b: entbehrlich: Einschränkungen eines Schlusses über den Aufrufweg, den der Artikel nicht mehr zieht; beide stehen in S2.
+- K-ddff4c, K-3101bd: entbehrlich: der Artikel sagt nichts mehr über diesen Lauf; Lauf mit abgeschnittenem Nachdenken, in S2 mit Tabelle S2b.
+- K-1e9848, K-dffcde: trägt: 6.4.2, „What a tool's text, or built-in reasoning to its own end, would do for the eight is open“; für Qwen4 in S2.
+- K-679baa, K-b00fa7: trägt: 6.4.2, „Giving the eight a short system text of our own, room to reason, or both moves some of them up and some down“; Aufbau und Zählung in S3.
+- K-9ddc02: steht anders da: „With a short system text or room to reason added it does so less often (S3)“.
+- K-d1d5b3: entbehrlich: Vergleich zweier Versuche nach dem Überschuss, in S3 mit Tabelle S3c.
+- K-6a6850: trägt: 6.1, „63.4 % cost their buyer nothing … still lose 1.83 to 59.23 % of the optimum“, und Abschnitt 7, „as most of those of the eight do“.
+- K-2029c8: der Grund folgt aus Satz 1 (Abschnitt 3).
+- K-9eda26: trägt: Tabelle 4, beide Intervalle von gpt-oss-120b enthalten die Null.
+- K-2cd5d1: trägt: Tabelle 6 und 6.3, „below for nova-pro (by 13.04)“.
+- K-83c1bc: trägt: Abschnitt 7, „mostly stated half or double the worth, though under the pivot rule they had stated the truth in almost every answer“.
+- K-20fe3f, K-37e53b: trägt: Abschnitt 7, „resemble in part“; Einzelheiten zum Vergleich mit früheren Arbeiten; stehen in S10 und Tabelle C.5.
+
 ### Versuch 74 eingearbeitet (ohne Werkzeug), zwanzigstes Lesen, 27.12.2026
 
 Wunsch und Zustimmung des Nutzers („Ja, arbeite Versuch 74 ein“). haiku, sonnet und opus haben die Frage der kleinen Runden über die API ihres Anbieters beantwortet, ohne Werkzeug und ohne Text davor. Die Aussagen A144 bis A149 stehen in `agents/README.md` von auction (Versuch 74); Tabelle S23b druckt `round74/artikel74.py`, das jede Antwort ein zweites Mal selbst liest. Neue Prüfung „versuch74“ in `tools/entwurf-pruefen.sh`; Gegenprobe rot mit dem erwarteten Grund (haiku 214 statt 213 im Zusatz: „1 lines missing“).
