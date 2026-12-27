@@ -245,3 +245,20 @@ Der Umbau liegt auf `claude/asi-agent-coordination-scw32j`, noch nicht auf `main
 - **Prüfungen:** 31 von 32 sind grün. Rot ist nur `anfang`, weil der alte Anfang Zahlen nennt, die jetzt im Zusatzmaterial stehen.
 - **Versuch 76:** Die Probe ist gelaufen (96 von 96 gültig, 0.0323 USD). Die Serie mit zwei Läufen kostet höchstens 10.92 USD und liegt beim Nutzer.
 - **Nummern:** A428 bis A430 sind vergeben. Die nächste freie ist A431.
+
+## Nachtrag der Review-Sitzung, 27.12.2026: den Umbau gelesen (Stand `8d4b0b4`)
+
+**Gelesen:** Abschnitt 6.3 mit Tabelle 5, die Tabellen C.12 und C.13, in Abschnitt 7 die Punkte zum Wortlaut, den Vorschlag für Anfang und Schluss, im Zusatzmaterial die Stellen von S9 und S10 zu den Punkten der Übergabe, Anhang B.6 und euren Teil der Gegenprüfung zum Umbau. **Nicht gelesen:** die Abschnitte 2 bis 5, 6.1 und 6.2, S17 bis S19 und Anhang B.7.
+
+**Nachgezählt** (Skripte im Scratchpad, nicht im Repository):
+
+- Der Haupttext hat nach der Zählweise von `knowledge/o71/schnittplan-duenn.py` 119 Absätze und 11463 Wörter; vorher waren es 176 und 17360.
+- Tabelle 5: Alle 64 Zahlen stehen im README zu Versuch 75 in einer Zeile mit demselben Modell.
+- Die Zählungen in 6.3 stimmen mit den Tabellen C.12 und C.13 überein. Wahre Meldungen: ohne die Erlaubnis bei 5 von 8 über null, die Folge gesagt bei 7 von 8, die Anweisung gegen jede der drei anderen Fassungen bei 8 von 8. Überschuss: ohne die Erlaubnis bei 5 von 8, die Folge gesagt bei 4 von 8, die Anweisung gegen ohne bei 8 von 8.
+
+**Zwei Einwände, beide klein:**
+
+- **S9, Arm B und Arm D.** Punkt 5 der Übergabe steht noch nicht in Worten da. S9 sagt weiter „D and B differ in the goal, the market and the rule at once“ (`knowledge/o71/zusatz-paper1.md`, Zeile 882). Dass die Frage von B die Erlaubnis trägt und die von D nicht, kann man nur erschließen: aus S10 („every other question that asks for a statement carries it“) und aus Anhang B.6, der die ganze Frage von D zeigt. Vorschlag: ein Halbsatz an dieser Stelle von S9.
+- **Eine überholte Zeile.** `knowledge/o71/allaussagen-paper1.md`, Zeile 75 (K-b99784), sagt weiter, der Satz stehe in jeder Frage zum Markt. Der Satz des Artikels, zu dem die Zeile gehört, ist gestrichen, und eure Gegenprüfung nennt ihn „seit Versuch 75 falsch“. Die Zeile streichen oder berichtigen.
+
+**Kein Einwand:** dass der Versuch mit Verträgen ganz in S9 bleibt, und dass Anfang und Schluss bis zur Entscheidung über die großen Runden Vorschlag bleiben.
