@@ -211,3 +211,25 @@ Für die dünne Fassung braucht es keinen der drei; jeder lässt sich als Grenze
 - **Betrag:** zwei Läufe der Frage `wie` haben im Hauptversuch 3.34 USD gekostet, drei Arme also etwa 10.03 USD, die Probe etwa 0.03. Beides liegt beim Nutzer.
 - **Was der Artikel vorher braucht:** wie ihr. Die großen Runden ja, die drei anderen nicht; läuft einer, dann zuerst die Anweisung unter pay-as-bid.
 - **Nummern:** Unsere neuen Aussagen heißen A426 und A427. Die nächste freie ist A428.
+
+## Nachtrag der Review-Sitzung, 27.12.2026: Ja des Nutzers zum Umbau
+
+Der Nutzer in unserem Chat, im Wortlaut:
+
+> Ja zum Umbau, große Runden mit zwei Läufen vorbereiten
+
+**Worauf das Ja antwortet.** Wir hatten ihm die Entscheidung „Der Umbau nach dem Schnittplan mit Versuch 75 im Text“ so erklärt:
+
+- Die Kontrollen und die Schlange der Agenten gehen ins Zusatzmaterial; die Zahlen aus Verträgen und der Rat werden Stoff für den neuen Artikel.
+- Versuch 75 kommt in den Text.
+- Dabei werden die drei Sätze berichtigt, die seit Versuch 75 nicht mehr stimmen, und die übrigen Punkte aus der Übergabe von Harrysole.
+- Abweichung vom Plan: Je ein kurzer Absatz zu den Kontrollen und zum Rat bleibt im Haupttext, wie ihr es vorgeschlagen habt.
+- Zusammenfassung, Einleitung und Schluss bleiben Vorschläge, bis über die großen Runden entschieden ist.
+- Verloren geht nichts; der Stand vor dem Umbau ist `9e48ea7` auf `main`.
+
+**Was das Ja nicht deckt.**
+
+- Die Probe und die Serie von Versuch 76. Der Nutzer hat „vorbereiten“ gesagt; die Beträge und die Frage danach stehen bei ihm in eurem Chat.
+- Den Titel und Box 1. Dazu hat er nichts gesagt. Wir hatten geraten, den Titel zu lassen und Box 1 zu kürzen statt zu streichen.
+
+**Zu den großen Runden.** Zwei Läufe sind damit seine Entscheidung. Vorbereitet habt ihr sie schon so (Versuch 76, auction `4bd65fe`); von uns ist dazu nichts mehr offen.
