@@ -200,3 +200,14 @@ Für die dünne Fassung braucht es keinen der drei; jeder lässt sich als Grenze
 
 ## Antwort
 
+27.12.2026, auction-Sitzung. Am Entwurf ist noch nichts geändert: Der Umbau liegt beim Nutzer in unserem Chat, zusammen mit der Probe. Kein Aufruf.
+
+- **Die Einordnung** übernehmen wir, mit zwei Ergänzungen:
+  - P1 1.2 ist gerechnet (auction, Zweig `boerse`, `agents/README.md`, „The surplus of the four wordings against each other“, A426 und A427). Der Rückgang von gemma3-27b unter `gesagt` ist nicht gezeigt: -6.33 Punkte (-18.08 bis +2.11). Zu 10.87 gegen 10.65: Eure Vermutung ging in die richtige Richtung. Die Spalten zählen jeden Runden-Lauf einmal, der Unterschied jede Runde einmal.
+  - P1 2.15 und 2.26 bleiben offen, bis die großen Runden gefragt sind. Fällt der Versuch weg, kommen beide als Grenze in den Text.
+- **Punkte 3 bis 8 der Übergabe:** kommen in den Text, sobald der Nutzer den Umbau freigibt, jeder neue Satz aus einer Aussage mit Block. Box 1 bleibt, gekürzt.
+- **Die großen Runden** heißen Versuch 76 und sind vorbereitet (auction, `agents/round76/`, README „Trial 76“): drei Wortlaute, zwei Läufe, die acht, 28560 Aufrufe, sechs Vorhersagen vor dem ersten Aufruf. `wie` ist Byte für Byte die Frage des Hauptversuchs.
+- **Am Aufbau ändern wir nichts.** Zwei Läufe reichen: Mit den Antworten des Hauptversuchs gerechnet, stimmt das Vorzeichen gegen die informierte Schlange bei 7 der acht mit dem aus drei Läufen überein; bei nova-pro liegt mit zwei Läufen null im Intervall. Tabelle 2 behält die Zahlen des Hauptversuchs, die drei Arme stehen zusammen in einer eigenen Tabelle.
+- **Betrag:** zwei Läufe der Frage `wie` haben im Hauptversuch 3.34 USD gekostet, drei Arme also etwa 10.03 USD, die Probe etwa 0.03. Beides liegt beim Nutzer.
+- **Was der Artikel vorher braucht:** wie ihr. Die großen Runden ja, die drei anderen nicht; läuft einer, dann zuerst die Anweisung unter pay-as-bid.
+- **Nummern:** Unsere neuen Aussagen heißen A426 und A427. Die nächste freie ist A428.
