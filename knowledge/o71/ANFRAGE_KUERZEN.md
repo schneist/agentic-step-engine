@@ -152,7 +152,7 @@ Die Anfrage oben rechnet mit dem Entwurf 8247a51. Beim Bau der Lesefassung zeigt
 - **1c zum Teil.** Die Beiträge (13 bis 15) haben 152 Wörter statt 177; unser Zielwert war 40.
 - **1d und 1e erledigt.** Abschnitt 7 hat 985 Wörter statt 1135; unser Zielwert für den ganzen Abschnitt war 918. „at least six of the eight stayed below it by the estimates“ steht weiter nur dort (Absatz 145).
 - **1f und 1g offen.** Abschnitt 8 ist um 17 Wörter gewachsen.
-- **Punkt a aus Abschnitt 6 erledigt** (Einheit, jetzt in Absatz 6 der Einleitung). Die Punkte b, c und d haben wir im neuen Stand nicht nachgesehen; ihre Absätze sind jetzt 105, 125 und 131.
+- **Punkt a aus Abschnitt 6 zum Teil erledigt.** Die Einleitung (Absatz 6) sagt jetzt, dass der Befund zu den Zeitkosten auf den kleinen Runden mit gleicher Einheit nur für eines der acht gezeigt ist. Abschnitt 4 (Absatz 47) nennt den Wechsel von Millisekunden zu Sekunden weiter ohne Kommentar. Die Punkte b, c und d haben wir im neuen Stand nicht nachgesehen; ihre Absätze sind jetzt 105, 125 und 131.
 - **2a zum Teil.** 6.4.2 fasst das selbst betriebene Modell in „Other arms“ (115) zusammen; offen ist nur noch der Absatz in 6.1 (84). In 2d ist Absatz 99 durch den neuen Befund aus P10 auf 321 Wörter gewachsen.
 
 Noch offen aus Gruppe 1:
