@@ -1314,4 +1314,4 @@ Gelesen hat er die Abschnitte 2 bis 7 mit Tabellen, S17 bis S19 und den Vorschla
 - Punkt 6 (Satz zur Neuheit): die weggefallene Bedingung „with controls that make other statements best“ steht wieder da; neu gesucht ist nicht.
 - Punkt 9: Für Tabelle 5 sind die zweite Leseweise und die zweite Zählweise nicht gerechnet; der Text sagt es.
 - Nicht übernommen: 14 (Kasten 3 verweist für den Satz ohne Wirkung auf S17, wo das Ergebnis steht) und 18 (S19 grenzt sich im ersten Satz schon ab).
-- Die Sätze, die beim Einarbeiten neu entstanden sind, hat er noch nicht gelesen.
+- Zweites Lesen: Die neuen Sätze in 4, 5, 6.3 und 7, Anhang B.7, C.12, C.13 und den Vorschlag hat er noch einmal gelesen. Kein Satz falsch; zwei Widersprüche behoben (das Zeichen † hieß in C.12 und C.13 das Gegenteil von Tabelle 4, jetzt ‡; „work out“ ist nach S9 nicht offen).

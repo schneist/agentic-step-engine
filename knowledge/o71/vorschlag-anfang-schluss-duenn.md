@@ -38,7 +38,7 @@ A simpler payment rule helped 4 of the eight and hurt others, in comparisons add
 
 *What this means for a coordinator.* Do not rely on the rule alone. Ask for the true figures in plain words, and do not add that other figures are allowed (leaving that sentence out is shown to help 5 of the eight). Keep a rule under which the truth is a best answer, so that the instruction asks for nothing that costs the owner; whether agents follow it where it does is not measured. And test the agents before the market opens, with questions whose true answer is known and in the wording the market will use: even when told, two of the eight stayed below 95 %.
 
-Open are the same wordings under other rules and against an owner's instruction, figures an agent has to work out or estimate, agents that meet again, and suppliers that are strategic too.
+Open are the same wordings under other rules and against an owner's instruction, figures an agent has to estimate, agents that meet again, and suppliers that are strategic too.
 
 ## Die neuen Sätze als Aussagen
 

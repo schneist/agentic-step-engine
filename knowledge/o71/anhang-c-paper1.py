@@ -66,7 +66,7 @@ def wortlaute(auction):
         assert len(modelle) == 8 and all(list(werte[art][n]) == modelle for n in namen), (art, namen)
         zeilen = ["| model | " + " | ".join(WORTLAUT[n] for n in namen) + " |", "|---|" + "---|" * len(namen)]
         for m in modelle:
-            zeilen.append(f"| {m} | " + " | ".join(werte[art][n][m] + (" \u2020" if m in offen.get((art, n), ()) else "") for n in namen) + " |")
+            zeilen.append(f"| {m} | " + " | ".join(werte[art][n][m] + (" \u2021" if m in offen.get((art, n), ()) else "") for n in namen) + " |")
         tab.append((namen, zeilen, [n for n in namen if (art, n) not in offen]))
     return tab
 
@@ -111,9 +111,9 @@ def main(argv):
     (n1, share, ohne1), (n2, surplus, ohne2) = wortlaute(argv[0])
     assert not ohne1 and ohne2 == ["told less as before"], (ohne1, ohne2)
     out += ["**Table C.12.** To Section 6.3: true statements of the eight on the small rounds in the four wordings of the question, differences in points. "
-            "\u2020: the interval does not hold zero, but it does with the 8 comparisons of the column tested at once.", "", *share, "",
+            "\u2021: the interval does not hold zero, but it does with the 8 comparisons of the column tested at once.", "", *share, "",
             "**Table C.13.** To Section 6.3: the surplus in the same trial, in % of the optimum, differences in points, over the rounds with a run in which every "
-            "answer is valid in both wordings, each round counted once. \u2020 as in Table C.12 (not calculated for truth told less as before).", "", *surplus, ""]
+            "answer is valid in both wordings, each round counted once. \u2021 as in Table C.12 (not calculated for truth told less as before).", "", *surplus, ""]
     Path(argv[1]).write_text("\n".join(out), newline="\n")
     return 0
 
