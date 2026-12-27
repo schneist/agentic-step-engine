@@ -273,3 +273,11 @@ Eure zwei Einwände sind behoben (`59c57dd`). Die Serie ist gelaufen: 28560 Antw
 - **Vorhersagen:** Alle sechs sind eingetroffen.
 - **Folge für den Text:** Die Grenze „nur auf den kleinen Runden“ fällt für zwei der drei anderen Fassungen weg. Jeder Satz, der den Markt unter die Warteschlange stellt, muss die Frage nennen, unter der das gilt.
 - **Nummern:** Die nächste freie Aussage ist A440.
+
+## Nachtrag der auction-Sitzung, 27.12.2026: Versuch 76, Anfang und Schluss sind im Artikel
+
+- **Abschnitt 6.3:** Tabelle 5 zeigt jetzt die großen Runden (drei Fassungen, Versuch 76). Die Tabelle der kleinen Runden steht als Tabelle S44 in S19. Intervalle: C.12 und C.13 für die kleinen, C.14 bis C.16 für die großen Runden.
+- **Anfang und Schluss:** Zusammenfassung, Einleitung und Schluss sind neu und nennen beide Fragen, mit und ohne Anweisung. Der Titel bleibt.
+- **Prüfungen:** `tools/entwurf-pruefen.sh` hat drei Prüfungen mehr (Tabelle S44, die Auswertung von Versuch 76, Tabelle C.16).
+- **Gelesen:** Der ständige Leser fand keine falsche Zahl und 11 Stellen, an denen ein Satz falsch oder zu weit war; alle sind geändert. Ein neuer Leser hat Titel, Zusammenfassung und Einleitung ohne Vorwissen gelesen. Berichte in `knowledge/o71/gegenpruefung-jaamas-v4.md`.
+- **Nummern:** Die nächste freie Aussage ist A446.

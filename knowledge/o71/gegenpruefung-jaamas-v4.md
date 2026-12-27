@@ -1240,8 +1240,23 @@ Sätze der alten Fassung, die es nicht mehr gibt:
 
 ## Umbau zur dünnen Fassung (27. Dezember)
 
-Gegen den Stand 9e48ea7. 320 Sätze der alten Fassung haben keinen ähnlichen Satz im neuen Entwurf, 235 davon stehen im Zusatzmaterial. Die Zeilen mit mehreren Kennungen sind je Abschnitt vergeben, nachdem die Sätze des Abschnitts durchgesehen waren; einzeln steht, was eine Aussage des Haupttexts betrifft.
+Gegen den Stand 9e48ea7. 378 Sätze der alten Fassung haben keinen ähnlichen Satz im neuen Entwurf, 252 davon stehen im Zusatzmaterial. Die Zeilen mit mehreren Kennungen sind je Abschnitt vergeben, nachdem die Sätze des Abschnitts durchgesehen waren; einzeln steht, was eine Aussage des Haupttexts betrifft.
 
+- K-01e3dd („On small rounds three of the five …“): entbehrlich: Abschnitt 6.3 sagt es mit den Zahlen; die Zusammenfassung sagt nur „partly open“.
+- K-a035c8 („with room to reason, six (not the …“): entbehrlich: der Vergleich mit Platz zum Überlegen steht in S19 und S18; Zusammenfassung und Schluss nennen dieses Ergebnis nicht mehr.
+- K-04c7e5 („Asked only to work out figures from …“): entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9; die Zusammenfassung nennt ihn nicht mehr.
+- K-e44c87 („Under all three rules, a market is …“): trägt: Zusammenfassung, „A coordinator should ask plainly and test the agents first“.
+- K-a06a18 („What pay-as-bid added went to the coordinator, …“): trägt: Einleitung, „What pay-as-bid added went to the coordinator, not to the buyers (Section 6.2)“; „in nearly every round“ steht in 6.2.
+- K-25ffac („We also let the agents themselves act …“): entbehrlich: die Schlange der Agenten steht in S18, kein Ergebnis davon im Haupttext.
+- K-74f9fd („Asked to choose a supplier, 6 of …“): entbehrlich: wie K-25ffac, S18.
+- K-9a84a2 („the other two came that close when …“): entbehrlich: wie K-25ffac, S18.
+- K-aeaecd („Another question about the market makes none …“): entbehrlich: mit Versuch 75 und 76 überholt; 6.3 sagt je Fassung, wie viele 95 % erreichen.
+- K-e3ab54 („On the small rounds, where they first …“): trägt: 6.3, „none of the eight exceeds 75.0 % true statements (small rounds, the permission kept)“.
+- K-2cea2f („We told the figures as contracts and …“): entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9.
+- K-4799a1 („And the five are not always truthful: …“): trägt: Abschnitt 5, „The truth is not every model's answer without a payment“ mit beiden Zählungen.
+- K-d41e63 („So for these three, on these rounds, …“): trägt: 6.3, „What sets the five apart from the eight is settled only in part“.
+- K-a14dd3 („Whether what is left of the gap …“): trägt: 6.3, letzter Teil, „these we cannot separate“.
+- K-6f6285 („What a true statement rests on (Sections …“): trägt: Einleitung, Beitrag 3; die Vorhersagen in Abschnitt 7 und S10.
 - K-f3ce24 („Bichler, Shabalin and Wolf [2013 (ABS)] find …“): entbehrlich: die Quelle ist gestrichen; sie trug den Absatz über Versuche mit Menschen, nicht unsere Ergebnisse.
 - K-d18190 („Pricing menus for latency [McDougall and Sankaralingam, …“): entbehrlich: zwei Arbeiten ohne Auktion, gestrichen; der Absatz über Rechenleistung nennt weiter die nächsten Arbeiten.
 - K-dba138 („"Markets, Not Planners" [X. Liu et al., …“): entbehrlich: gestrichen; keine Aussage des Artikels stützt sich darauf.
@@ -1253,12 +1268,22 @@ Gegen den Stand 9e48ea7. 320 Sätze der alten Fassung haben keinen ähnlichen Sa
 - K-888bcf („"Coordinator keeps": what the buyers pay less …“): entbehrlich: Erklärung einer Spalte, die mit Abbildung S2 nach S11 gegangen ist.
 - K-ec01ae („under list prices these are the quantity …“): entbehrlich: Erklärung einer Spalte, die mit Abbildung S2 nach S11 gegangen ist.
 - K-f6a6e0 („"Orders not done" is no loss by …“): entbehrlich: Erklärung einer Spalte, die mit Abbildung S2 nach S11 gegangen ist.
-- K-cbe6d5 („The question says that the agent may …“): trägt: Abschnitt 4, „The question grants the permission“, 6.3 und 7, „a question that grants the permission to state any figures“.
-- K-b99784 („no arm removes that sentence. …“): entbehrlich: seit Versuch 75 falsch; zwei Arme lassen den Satz weg oder ersetzen ihn (Abschnitt 6.3), auf den großen Runden bleibt er: 7, „One wording on the large rounds“.
+- K-2635a2 („What is left of the gap between …“): trägt: 6.3, letzter Teil, „these we cannot separate“.
+- K-b99784 („no arm removes that sentence. …“): entbehrlich: seit Versuch 75 falsch; zwei Arme lassen den Satz weg oder ersetzen ihn (Abschnitt 6.3), auf den großen Runden bleibt er: 7, „One wording under the other rules“.
 - K-eb90b1 („their counts elsewhere come from one framing, …“): trägt: 7, „The figures of Tables 2 to 4 hold for a question that grants the permission“.
 - K-6edae0 („Its questions, D' included, name neither rule …“): entbehrlich: der Versuch mit Verträgen steht im Zusatzmaterial (S9), seine Grenzen in S10; 7 nennt nur, dass er es gibt.
 - K-f53446 („The two arms of the agent queue …“): entbehrlich: die Arme der Schlange stehen im Zusatzmaterial (S18), ihre Grenze in S10; der Haupttext nennt kein Ergebnis davon.
 - K-a21a09 („An invalid answer takes its pair out …“): entbehrlich: wie K-f53446, S18 und S10.
+- K-49cd96 („How the eight would do in the …“): trägt: Abschnitt 7, „with room to reason ran only on the small rounds“.
+- K-f7f2b0 („There three of the five stayed truthful …“): trägt: 6.3, letzter Teil, mit den Zählungen; der Schluss nennt es nicht mehr.
+- K-c1b599 („Whether what is left of the difference …“): trägt: 6.3, „settled only in part“, und die Zusammenfassung, „partly open“.
+- K-f484dd („In a queue without the market and …“): entbehrlich: die Schlange der Agenten steht in S18, kein Ergebnis davon im Haupttext.
+- K-410b28 („With that room, six (not the same …“): entbehrlich: wie K-f484dd, S18.
+- K-f44b16 („Which of these ways suits which model …“): entbehrlich: die Wege, unter denen man wählen müsste, nennt der Schluss nicht mehr; der Rat ist jetzt für alle acht derselbe.
+- K-2d1246 („By the estimates, one change brought the …“): entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, der Schluss nennt ihn nicht.
+- K-e7ed2b („With the payment left out, two of …“): trägt: Abschnitt 5, „The truth is not every model's answer without a payment“ mit beiden Zählungen.
+- K-d5a158 („With only contracts to add up, haiku, …“): entbehrlich: steht in S9; der Schluss nennt den Versuch mit Verträgen nicht.
+- K-70b395 („Under all three rules, a market is …“): trägt: Einleitung, „Asking pays only if the agents answer well“.
 - K-beffcd („- Supplementary material: the counts, probes, machines …“): trägt: die Übersicht der Anhänge nennt die Teile S1 bis S19 in kürzerer Form.
 - K-8ab20b, K-769b57, K-9db185, K-7d0a59, K-84c6f5: entbehrlich: Aufbau und Vorhersagen der Kontrollen stehen ganz in S17; der Haupttext nennt die Zahlungen, die 16 und 5 Käufer, an denen man sie unterscheidet, und dass Ausrechnen und Rückrechnen nicht getrennt sind (alter Abschnitt 5).
 - K-5c6b58, K-fa87fc, K-37389d, K-4908ff, K-507d6c: entbehrlich: Aufbau und Vorhersagen der Kontrollen stehen ganz in S17; der Haupttext nennt die Zahlungen, die 16 und 5 Käufer, an denen man sie unterscheidet, und dass Ausrechnen und Rückrechnen nicht getrennt sind (alter Abschnitt 5).
@@ -1269,41 +1294,45 @@ Gegen den Stand 9e48ea7. 320 Sätze der alten Fassung haben keinen ähnlichen Sa
 - K-a6c735, K-0e29ef, K-947e91, K-7b6ec1, K-f4f9ed: entbehrlich: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis (alter Abschnitt 6.3).
 - K-42c8a0, K-98892d, K-5a77f3, K-4c933a, K-872a80: entbehrlich: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis (alter Abschnitt 6.3).
 - K-e6d5b8, K-f597e1, K-cdf02e, K-51c196, K-be29d9: entbehrlich: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis (alter Abschnitt 6.3).
-- K-6c740d, K-2b3b38, K-7f63a2: entbehrlich: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis (alter Abschnitt 6.3).
+- K-6c740d, K-10da3a, K-2b3b38, K-7f63a2: entbehrlich: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis (alter Abschnitt 6.3).
 - K-cce436, K-ebb6b7: entbehrlich: Überleitung des alten Abschnitts 6.4, jetzt in S19 (alter Abschnitt 6.4).
 - K-c3b4ce, K-ac6adc, K-956a79, K-3aa77e, K-a2add7: entbehrlich: steht in S19; Abschnitt 6.3 sagt dazu nur „none of the eight exceeds 75.0 %“ und zählt den Überschuss nach Intervallen (alter Abschnitt 6.4.1).
 - K-e08366, K-81f741, K-13be8d, K-32165c: entbehrlich: steht in S19; Abschnitt 6.3 sagt dazu nur „none of the eight exceeds 75.0 %“ und zählt den Überschuss nach Intervallen (alter Abschnitt 6.4.1).
 - K-73b4ec, K-d2c4a1, K-b97b91, K-ac3327, K-dbffd9: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
-- K-0e8ef5, K-7a52a9, K-140dd0, K-d68e6c, K-b038c1: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
-- K-9fc701, K-677125, K-da3b17, K-660fa7, K-c936c3: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
-- K-e1a569: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
+- K-cfe99d, K-0e8ef5, K-7a52a9, K-140dd0, K-d68e6c: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
+- K-b038c1, K-9fc701, K-677125, K-da3b17, K-660fa7: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
+- K-c936c3, K-e1a569, K-276f4c: entbehrlich: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache (alter Abschnitt 6.4.2).
 - K-30afc3: entbehrlich: Überleitung des alten Abschnitts 6.5, jetzt in S17 (alter Abschnitt 6.5).
 - K-adf260, K-66d128, K-df2c7b, K-32a98b, K-fb7b33: entbehrlich: Einzelheit zu den Kontrollen in S17; der Haupttext sagt mit „mostly“ und den Zählungen der 16 und 5 Käufer nur, was dort gezählt ist (alter Abschnitt 6.5.1).
 - K-9c9923, K-428a47, K-e1f449, K-2341c6, K-efa653: entbehrlich: Einzelheit zu den Kontrollen in S17; der Haupttext sagt mit „mostly“ und den Zählungen der 16 und 5 Käufer nur, was dort gezählt ist (alter Abschnitt 6.5.1).
 - K-3bdc14, K-0563b3, K-0b8cf8, K-26ee45, K-07e60d: entbehrlich: Einzelheit zum Arm ohne beschriebene Zahlung in S17; der Haupttext nennt die zwei Modelle mit ihren Zählungen und keine Ursache (alter Abschnitt 6.5.2).
-- K-e18f1c, K-46168a, K-15c789, K-cf15df, K-ef452e: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
-- K-566bfc, K-54b2ae, K-fefda3, K-30c293, K-9d3ca8: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
-- K-9d01e3, K-556690, K-70cf84, K-b3f1fa, K-6e07f0: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
+- K-e18f1c, K-46168a, K-15c789, K-39b399, K-cf15df: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
+- K-ef452e, K-566bfc, K-dac35e, K-54b2ae, K-fefda3: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
+- K-30c293, K-9d3ca8, K-9d01e3, K-556690, K-70cf84: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
+- K-b3f1fa, K-6e07f0: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
 - K-3bd664, K-02e90e, K-0168b9, K-2704b0, K-b22da7: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
 - K-7c6da4, K-22129c, K-171c92, K-a31097, K-45bc2f: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
-- K-5ccd3b, K-58db08, K-7dabea, K-7067c0, K-877a3e: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
-- K-4d9efe, K-1340b0, K-14113d, K-206ea7, K-8f4883: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
-- K-10b71e: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
+- K-6a9403, K-5ccd3b, K-58db08, K-7dabea, K-7067c0: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
+- K-877a3e, K-4d9efe, K-1340b0, K-14113d, K-bb9fec: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
+- K-206ea7, K-8f4883, K-10b71e, K-953895: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
+- K-4a71d3, K-3927f4: Sätze ohne einschränkendes Wort, alter Abschnitt ## Abstract: neu geschrieben.
+- K-f763e3, K-441781, K-c5b489, K-80e831, K-ca9f31, K-cbfd1e, K-3ae11d, K-7b3b46: Sätze ohne einschränkendes Wort, alter Abschnitt 1: Einleitung neu geschrieben.
 - K-e73ba4, K-be164f, K-2c454e, K-c1a34a, K-07ebcc, K-dab323, K-1d0bb1, K-90460f, K-236b96: Sätze ohne einschränkendes Wort, alter Abschnitt 2: mit den gestrichenen Arbeiten entfallen.
 - K-2aa4a4, K-948805, K-973607, K-e9417e, K-342e1b, K-d9673c, K-a97a13, K-6adc96, K-c9315c, K-98b913: Sätze ohne einschränkendes Wort, alter Abschnitt 4: Kasten 1 und Tabelle 1 gekürzt; ganz in Anhang B und Tabelle S42.
 - K-de7b27, K-c16481, K-01d652, K-b358bb, K-60d029, K-6481a5, K-4f573e, K-50b733, K-b30f13, K-c7c4fe, K-71c25a: Sätze ohne einschränkendes Wort, alter Abschnitt 5: Aufbau und Vorhersagen der Kontrollen stehen ganz in S17; der Haupttext nennt die Zahlungen, die 16 und 5 Käufer, an denen man sie unterscheidet, und dass Ausrechnen und Rückrechnen nicht getrennt sind.
 - K-388062: Sätze ohne einschränkendes Wort, alter Abschnitt 6.1: Verweis.
 - K-ec47ce, K-d68247: Sätze ohne einschränkendes Wort, alter Abschnitt 6.2: mit Abbildung S2 in S11.
-- K-7aa58b, K-9be051, K-d5f7fe, K-6a47fd, K-656923, K-15c559, K-ac5516, K-111c42, K-c3cd94, K-4fe787, K-0fd12b, K-7badae, K-9e9bc4, K-f1e1ae, K-4c4ae0, K-6c6bc6, K-b2834e, K-4d4b8c, K-7fadea, K-4218e0, K-232956, K-cf0802, K-db1dd3, K-d76edc, K-02331d, K-604513, K-b64d7c, K-e2577c, K-31d295, K-6f753a, K-a6dc10, K-0c8b80, K-d5d653, K-abc736, K-b17b17, K-9e4800, K-8befc5, K-eb488f, K-408180, K-c18147, K-1ab795, K-f546af: Sätze ohne einschränkendes Wort, alter Abschnitt 6.3: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis.
+- K-7aa58b, K-9be051, K-d5f7fe, K-bd8b12, K-6a47fd, K-656923, K-15c559, K-ac5516, K-111c42, K-c3cd94, K-685e88, K-4fe787, K-0fd12b, K-7badae, K-9e9bc4, K-f1e1ae, K-4c4ae0, K-6c6bc6, K-b2834e, K-4d4b8c, K-7fadea, K-4218e0, K-232956, K-cf0802, K-db1dd3, K-d76edc, K-7f1961, K-02331d, K-604513, K-b64d7c, K-e2577c, K-31d295, K-1a750a, K-6f753a, K-a6dc10, K-0c8b80, K-d5d653, K-abc736, K-b17b17, K-9e4800, K-6bed0a, K-8befc5, K-408180, K-c18147, K-1ab795, K-f546af: Sätze ohne einschränkendes Wort, alter Abschnitt 6.3: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis.
 - K-942273, K-825e5b, K-cf40c6, K-eecd1d, K-4836ba: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4: Überleitung des alten Abschnitts 6.4, jetzt in S19.
-- K-d00a3e, K-b5374c, K-fd8916, K-a2c377, K-40d881, K-48760f, K-910a01, K-f1a3af, K-050582, K-40eaaa, K-ccf932, K-0e5aca: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4.1: steht in S19; Abschnitt 6.3 sagt dazu nur „none of the eight exceeds 75.0 %“ und zählt den Überschuss nach Intervallen.
+- K-d00a3e, K-b5374c, K-fd8916, K-a2c377, K-40d881, K-48760f, K-910a01, K-f1a3af, K-477745, K-050582, K-40eaaa, K-ccf932, K-0e5aca: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4.1: steht in S19; Abschnitt 6.3 sagt dazu nur „none of the eight exceeds 75.0 %“ und zählt den Überschuss nach Intervallen.
 - K-2a7b41, K-032139, K-cc7080, K-290887, K-0ac65b, K-2e562d: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4.2: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache.
-- K-8132d3, K-53766c, K-75ed1f: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5: Überleitung des alten Abschnitts 6.5, jetzt in S17.
+- K-8132d3, K-75ed1f: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5: Überleitung des alten Abschnitts 6.5, jetzt in S17.
 - K-23ca26, K-038b6b, K-2ce6d9, K-2ab59d, K-e6a8b4, K-d53bd4, K-9f3a1c, K-95832f: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.1: Einzelheit zu den Kontrollen in S17; der Haupttext sagt mit „mostly“ und den Zählungen der 16 und 5 Käufer nur, was dort gezählt ist.
 - K-e77712, K-6c6ac4, K-78a240, K-2b3674, K-d5dc7a, K-f85b08, K-ccee80: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.2: Einzelheit zum Arm ohne beschriebene Zahlung in S17; der Haupttext nennt die zwei Modelle mit ihren Zählungen und keine Ursache.
-- K-ff1fde, K-dff863, K-563aa3, K-9a6e00, K-7aeb6d, K-6fc142, K-ef3fb8, K-650038, K-532c06, K-72691a, K-8b8d24, K-725176, K-8c7391, K-eef40a, K-9bb323, K-22b407, K-066621, K-854551, K-7f2bb4, K-804b78, K-3a1223, K-2603c7, K-1f87b5: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.3: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon.
-- K-59c90a, K-869d5d, K-42935a, K-8e25af, K-82447a, K-f95832, K-2a01bd, K-e4a563, K-c35b34, K-afe51f, K-850ef6, K-b3c304, K-b05ab9, K-5c96dc, K-f0a7d3, K-2c04fd, K-f1b9f8, K-02db2d, K-e32903, K-082658, K-036bab, K-1f9af4, K-7682ff, K-f0c080: Sätze ohne einschränkendes Wort, alter Abschnitt 7: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block.
-- K-9e7a4b, K-8737d5, K-3eb911, K-9df321, K-309785, K-0a912b, K-a89a87, K-9f7bcd, K-13791d, K-c1a710, K-00058f, K-b5b708: Sätze ohne einschränkendes Wort, alter Abschnitt 8: Grenzen gestrafft; ausführlich in S10.
+- K-ff1fde, K-dff863, K-563aa3, K-9a6e00, K-7aeb6d, K-6fc142, K-24cb20, K-ef3fb8, K-650038, K-532c06, K-72691a, K-8b8d24, K-725176, K-8c7391, K-eef40a, K-9bb323, K-c70811, K-22b407, K-518141, K-066621, K-854551, K-7f2bb4, K-804b78, K-3a1223, K-2603c7, K-1f87b5: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.3: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon.
+- K-59c90a, K-869d5d, K-42935a, K-8e25af, K-82447a, K-f95832, K-2a01bd, K-e4a563, K-c35b34, K-afe51f, K-850ef6, K-b3c304, K-b05ab9, K-5c96dc, K-f0a7d3, K-2c04fd, K-f1b9f8, K-02db2d, K-e32903, K-082658, K-036bab, K-2cd958, K-1f9af4, K-7682ff, K-f0c080: Sätze ohne einschränkendes Wort, alter Abschnitt 7: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block.
+- K-9e7a4b, K-8737d5, K-3eb911, K-9df321, K-309785, K-0a912b, K-199350, K-a89a87, K-9f7bcd, K-13791d, K-c1a710, K-00058f, K-6e9150, K-b5b708: Sätze ohne einschränkendes Wort, alter Abschnitt 8: Grenzen gestrafft; ausführlich in S10.
+- K-b81f5c, K-024f9f, K-8ef777, K-eb4f0d, K-38e6f8: Sätze ohne einschränkendes Wort, alter Abschnitt 9: Schluss neu geschrieben.
 - K-9b5a34: Sätze ohne einschränkendes Wort, alter Abschnitt ## Appendices: Übersicht gekürzt.
 
 ### Der ständige Leser zur dünnen Fassung (27. Dezember)
@@ -1315,3 +1344,14 @@ Gelesen hat er die Abschnitte 2 bis 7 mit Tabellen, S17 bis S19 und den Vorschla
 - Punkt 9: Für Tabelle 5 sind die zweite Leseweise und die zweite Zählweise nicht gerechnet; der Text sagt es.
 - Nicht übernommen: 14 (Kasten 3 verweist für den Satz ohne Wirkung auf S17, wo das Ergebnis steht) und 18 (S19 grenzt sich im ersten Satz schon ab).
 - Zweites Lesen: Die neuen Sätze in 4, 5, 6.3 und 7, Anhang B.7, C.12, C.13 und den Vorschlag hat er noch einmal gelesen. Kein Satz falsch; zwei Widersprüche behoben (das Zeichen † hieß in C.12 und C.13 das Gegenteil von Tabelle 4, jetzt ‡; „work out“ ist nach S9 nicht offen).
+
+### Beide Leser zu Versuch 76, Anfang und Schluss (27. Dezember)
+
+Der ständige Leser hat gelesen: Zusammenfassung, Einleitung ab „Five models“, in 4 die Teile zur Leseweise und zu ungültigen Antworten und Kasten 3, in 6.1 „Four of the five“, 6.3 ganz, in 7 die ersten zwei Punkte, „Runs and coverage“ und den letzten, 8, Tabelle S4, S44, die Stellen in S10 und S17, C.14 bis C.16. Nicht gelesen: der übrige Artikel, die Bilder, das Informationsblatt, die Rohantworten. Keine falsche Zahl; 11 Punkte zu Sätzen, an den Daten nachgesehen und alle übernommen:
+
+- Falsch und berichtigt: „rose above the queue“ (nova-pro lag schon darüber, jetzt „lay above …, against one“); S1 und S10 nannten für die acht überall drei Läufe.
+- Enger gefasst: die zwei verschiedenen sechs; „these models“ (jetzt sieben auf mindestens einem Satz Runden, vier auf beiden, glm-5 auf keinem); 5 der 6 mit allen 8 zugleich; die zweite Leseweise nur für die Anteile; nova-pro in C.16; die Arme allein auf den kleinen Runden; D und D' in S10.
+- Ergänzt: der Rat, auch den Überschuss der gemeldeten Zahlen zu rechnen.
+- Zweites Lesen: die Sätze, die daraus und aus dem Bericht des neuen Lesers entstanden (Zusammenfassung, Einleitung ab „Five models“, 4 zur Leseweise, 6.3, „Runs and coverage“, 8, S1, S10, die Beschriftung von C.16). Kein falscher Satz im Haupttext; zwei Änderungen übernommen (mistral-large-3 in der Beschriftung von C.16, „the 6 that state the truth more often“). Danach geändert und nicht gelesen: der Zusatz „asked with the permission“ in 6.1 und in 7 bei der Knappheit.
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung mit Versuch 76 von einem neuen Leser (Sprachmodell), einmal, vor den letzten Änderungen. Frage, Befund und Rat kamen an. Unklar und geändert: die Einheit der Zeit auf den großen Runden (jetzt ein eigener Satz), doppelte und halbe Zahlung (jetzt mit Zuordnung), die zwei Zählungen beim Regelvergleich (jetzt „3 of these 4“, „2 of these 3“), die Warteschlange in der Zusammenfassung, „the sentence“ (jetzt „one sentence“), „helped all of them“ (jetzt der Überschuss, der bei allen acht stieg), „open“ gegen „in part“. Nicht geändert, weil es weiter hinten steht: Namen der acht, warum zwei Wege des Aufrufs, gemischte Runden, andere Regeln unter der Anweisung.

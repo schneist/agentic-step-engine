@@ -142,6 +142,22 @@ def main(argv):
         total += len(here)
         built["v75", arm] = here
 
+    # trial 76: the questions of the main trial with the change of `hinweis`, held by agents/round76/fragen.sha256
+    want = dict(reversed(x.split()) for x in (agents / "round76/fragen.sha256").read_text().splitlines())
+    large = {k: v for k, v in next(d for (a, _), d in built.items() if a == "v42" and len(d) > 1000).items() if k.endswith("-pivot")}
+    for arm in want:
+        old, new = melden.HINWEISE.get(json.loads((agents / f"round76/{arm}.json").read_text()).get("hinweis"), ("", ""))
+        assert not old or all(v.count(old) == 1 for v in large.values()), "trial 76: the place to change is not there once"
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "prompts").mkdir()
+            for k, v in large.items():
+                (Path(tmp) / "prompts" / f"{k}.txt").write_text(v.replace(old, new) if old else v, newline="\n")
+            if lauf75.digest(Path(tmp)) != want[arm]:
+                print(f"trial 76 {arm}: not the questions that were sent; nothing written", file=sys.stderr)
+                return 1
+        print(f"trial 76 {arm}: {len(large)} questions with the sum of those sent")
+        total += len(large)
+
     def q(archive, folder, rnd, rule):
         return built[archive, folder][f"{rnd}-k{BUYER}-{rule}"]
 
@@ -219,7 +235,7 @@ def main(argv):
     permission = melden.FREI
     assert permission in base and permission not in without and permission not in told and permission in said
     body += ["### B.7 Four wordings of the question (Section 6.3)", "", f"**As before.** The question of B.2. The permission is its sentence \"{permission}\" "
-             "In each of the other three one paragraph changes.", "", "**Without the permission:**", "", quote(diffs[0][0]), "",
+             "In each of the other three one paragraph changes. On the large rounds the first, the second and the fourth were asked, with the same changes to the question of B.1.", "", "**Without the permission:**", "", quote(diffs[0][0]), "",
              "**Consequence said**, the permission kept:", "", quote(diffs[1][0]), "", "**Truth told**, in the place of the permission:", "", quote(diffs[2][0]), ""]
     Path(argv[1]).write_text("## Appendix B: the wording of the questions\n\n" + "\n".join(body), newline="\n")
     print(f"{total} questions compared, 0 differ; system text {words} words")

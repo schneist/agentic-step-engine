@@ -71,13 +71,41 @@ def wortlaute(auction):
     return tab
 
 
+def gross(auction):
+    """Tables C.14 to C.16: trial 76, the wordings on the large rounds, from the tables of round76/auswertung76.py and round76/ungueltig76.py."""
+    def lauf(*teile):
+        return subprocess.run([sys.executable, *map(str, teile)], capture_output=True, text=True, check=True).stdout
+    agents = Path(auction) / "agents"
+    out, weg = lauf(agents / "round76/auswertung76.py"), lauf(agents / "round76/ungueltig76.py", "tabelle").split("\n\n")[0].split("\n")
+
+    def block(kopf):
+        return [[c.strip() for c in z.strip("| ").split(" | ")] for z in out[out.index(kopf):].split("\n\n")[0].split("\n") if not z.startswith("|---")]
+    share, level = block("| model | true statements, points: without"), block("| model | surplus: main trial")
+    queue, two = block("| model | surplus less informed queue"), block("| model | surplus: without less as before")
+    nicht = {}
+    for z in out.split("\n"):
+        for name in ("true: without less as before", "true: told less as before", "true: told less without", "surplus: without less as before", "surplus: told less as before", "surplus: told less without"):
+            if z.startswith(name + ": "):
+                nicht[name] = {m for m in (y[0] for y in share[1:]) if f"{m} (not with all 8 at once)" in z}
+    assert len(nicht) == 6 and all(len(x) == 9 for x in (share, level, queue, two)) and len(weg) == 10, (nicht, len(weg))
+    z14 = ["| model | without the permission less as before | truth told less as before | truth told less without the permission |", "|---|---|---|---|"]
+    z15 = ["| model | surplus, % of optimum: as before | without the permission | truth told | without the permission less as before, points | truth told less as before | truth told less without the permission |", "|---|---|---|---|---|---|---|"]
+    for a, b, c, d in zip(share[1:], level[1:], queue[1:], two[1:]):
+        m = a[0]
+        assert m == b[0] == c[0] == d[0]
+        mark = lambda name, v: v.split(" [")[0] + (" \u2021" if m in nicht[name] else "")
+        z14.append(f"| {m} | " + " | ".join(mark("true: " + n, v) for n, v in zip(("without less as before", "told less as before", "told less without"), a[1:])) + " |")
+        z15.append(f"| {m} | " + " | ".join(b[2:]) + " | " + " | ".join(mark("surplus: " + n, v) for n, v in (("without less as before", d[1]), ("told less as before", c[4]), ("told less without", d[2]))) + " |")
+    return z14, z15, weg
+
+
 KOPF = ("| model | a cost of time understated | a worth understated | costs of time kept less worths kept |", "|---|---|---|---|")
 INTRO = """The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, Tables C.10 and C.11 to Section 6.1, and Tables C.12 and C.13 to Section 6.3. Only Table C.3 is adjusted for several comparisons; Tables C.12 and C.13 mark what an adjustment changes."""
+Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, Tables C.10 and C.11 to Section 6.1, and Tables C.12 to C.16 to Section 6.3. Only Table C.3 is adjusted for several comparisons; Tables C.12 to C.15 mark what an adjustment changes."""
 
 
 def main(argv):
@@ -114,6 +142,18 @@ def main(argv):
             "\u2021: the interval does not hold zero, but it does with the 8 comparisons of the column tested at once.", "", *share, "",
             "**Table C.13.** To Section 6.3: the surplus in the same trial, in % of the optimum, differences in points, over the rounds with a run in which every "
             "answer is valid in both wordings, each round counted once. \u2021 as in Table C.12 (not calculated for truth told less as before).", "", *surplus, ""]
+    z14, z15, z16 = gross(argv[0])
+    out += ["**Table C.14.** To Section 6.3: true statements of the eight on the 80 large rounds in three wordings of the question (one day, two runs), differences in points. "
+            "\u2021 as in Table C.12; it marks no cell here.", "", *z14, "",
+            "**Table C.15.** To Section 6.3: the surplus of the pivot market in the same trial, over the round-runs with every answer valid (in brackets, of 160), and its differences "
+            "in points, each round counted once (kimi-k2.5 on 78 rounds, the others on 80). \u2021 as in Table C.12.", "", *z15, "",
+            "**Table C.16.** To Section 6.3: the same trial with every round-run counted, a buyer with an invalid answer staying away: how many of the 160 round-runs have one, and "
+            "differences in points of the optimum. Against the informed queue the differences of nova-pro as before and of mistral-large-3 without the permission hold zero with all 8 comparisons at once.", "", *z16, ""]
+    lines = subprocess.run([sys.executable, str(Path(argv[0]) / "agents/round76/ungueltig76.py"), "tabelle"], capture_output=True, text=True, check=True).stdout.split("\n")
+    queue = {z.split(" less queue:")[0]: z for z in lines if " less queue: " in z}   # the caption of C.16 names these two and no other
+    assert "nova-pro (not with all 8 at once)" in queue["as before"] and "mistral-large-3 (not with all 8 at once)" in queue["without"]
+    assert len(queue) == 3 and sum(z.count("not with all 8 at once") for z in queue.values()) == 2, queue
+    assert "\u2021" not in "".join(z14) and "[78]" in subprocess.run([sys.executable, str(Path(argv[0]) / "agents/round76/auswertung76.py")], capture_output=True, text=True, check=True).stdout
     Path(argv[1]).write_text("\n".join(out), newline="\n")
     return 0
 
