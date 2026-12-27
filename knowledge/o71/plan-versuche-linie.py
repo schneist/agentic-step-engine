@@ -55,6 +55,15 @@ def main(readme, entwurf):
     print()
     print(f"Versuch 73 zum Vergleich: 3 Arme, {3 * je_arm} Aufrufe, {gesamt:.2f} USD gemessen (B {b:.2f}, D {d:.2f}, D' {d_strich:.2f}).")
     print(f"Proben: {kaeufer} Käufer mal {laeufe} Läufe mal {modelle} Modelle sind die {je_arm} Aufrufe je Arm des README; drei Arme sind die {hoch_aufrufe}, für die es hochrechnet; B und D kosten je 1000 Aufrufe {nennen} und {rechnen} USD wie in Abschnitt 7 des Entwurfs.")
+    # Firmentext gegen Spartentext (ANFRAGE_VERSUCH_FIRMA.md): haiku, sonnet und opus auf den kleinen Runden
+    (klein,) = such(r"Thirty \*small rounds\* \([^)]*?(\d+) buyers\)", e, "Käufer der kleinen Runden im Entwurf")
+    v74, v74_usd = such(r"Series: (\d+) answers of \d+, none invalid,\s+([\d.]+) USD", r, "Antworten und Betrag von Versuch 74 im README")
+    klein, v74 = int(klein), int(v74)
+    drei = klein * laeufe * 3
+    if 2 * drei != v74:
+        sys.exit(f"zwei Arme mit {klein} Käufern, {laeufe} Läufen und 3 Modellen sind {2 * drei} Aufrufe, Versuch 74 hatte {v74} Antworten")
+    print()
+    print(f"Firmentext gegen Spartentext, haiku, sonnet und opus auf den kleinen Runden: {klein} Käufer mal {laeufe} Läufe mal 3 Modelle sind {drei} Aufrufe je Arm, {3 * drei} für drei Arme. Zum Vergleich Versuch 74: 2 Arme, {v74} Antworten, {v74_usd} USD. Die acht auf den großen Runden: {je_arm} Aufrufe je Arm.")
 
 
 if __name__ == "__main__":
