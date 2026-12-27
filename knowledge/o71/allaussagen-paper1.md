@@ -393,3 +393,9 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-3cc998 („On the large rounds the eight have …“): Tabelle 1 und S10. Umfang: vier der fünf und Qwen4-35B-A3B; auf 16 der 80 Runden haben haiku, sonnet und opus drei Läufe.
 - K-5e59bc („The intervals say how much a result …“): kein Maß nötig: sagt, was ein Intervall angibt.
 - K-e59495 („how much it would change if the …“): kein Maß nötig: folgt aus der Ziehung (Runden oder Käufer mit allen ihren Läufen). Umfang: die Intervalle des Artikels.
+
+## Nach dem Einsetzen der Arbeiten aus Frage 9 am 27.12.
+
+- K-b1ed2f („True statements of the valid answers under …“): tabellen_artikel.py tab4. Umfang: Legende von Tabelle 2, dreizehn Reihen, 80 große Runden; „all“ sind die Käufer einer Runde.
+- K-6d121a („In parentheses: the round-runs with every answer …“): tabellen_artikel.py tab4; rundenlaeufe-aus-s31.py vergleicht die 24 Zahlen der acht mit Tabelle S31. Umfang: Tabelle 2, 80 Runden je Lauf.
+- K-261fff („Lotfi and Ghrayeb [arXiv 2604.24156 (FT)] let one …“): kein Maß nötig: gibt die Quelle wieder, „achieving nearly identical win rates and utilities“ (Abschnitt IV.A).

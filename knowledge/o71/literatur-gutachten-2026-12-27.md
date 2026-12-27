@@ -2,7 +2,7 @@
 
 Anlass: `GEMINI_REVIEW_O71_20261227.md`, Frage 9; Nutzer am 27.12.: „Ja, schlag die Arbeiten aus dem Gutachten nach“.
 Abgerufen am 27.12. über api.openalex.org, api.crossref.org und arxiv.org. Marken wie bisher (FT, ABS, META, SNIP, SEK).
-Am Artikel ist nichts geändert; die Sätze unten sind Vorschläge.
+Eingesetzt am 27.12. nach dem „Ja“ des Nutzers; die Sätze unten sind die Vorschläge davor, der Artikel weicht nach dem Lesen davon ab ([Bericht](gegenpruefung-jaamas-v4.md), dreiundzwanzigstes Lesen).
 
 ## Die 11 genannten Arbeiten
 
@@ -11,7 +11,7 @@ Alle 11 gibt es. Bei Pycia und Troyan heißt der Titel „A Theory of Simplicity
 | Arbeit | Fundstelle | Marke | Vorschlag |
 |---|---|---|---|
 | Porter 2004, Mechanism design for online real-time scheduling | EC 2004, 61–70, doi 10.1145/988772.988783 | ABS | aufnehmen: Aufträge mit Wert und Frist, die ein Agent falsch angeben kann, und eine Zahlung je Agent |
-| Hajiaghayi et al. 2005, Online auctions with re-usable goods | EC 2005, 165–174, doi 10.1145/1064009.1064027 | ABS | aufnehmen: wiederverwendbare Kapazität wie Rechenzeit; wahre Angabe von Wert, Ankunft und Abgang ist dominante Strategie. Crossref und OpenAlex nennen nur den ersten Autor; Mitautoren vor dem Einsetzen an der Titelseite prüfen |
+| Hajiaghayi et al. 2005, Online auctions with re-usable goods | EC 2005, 165–174, doi 10.1145/1064009.1064027 | ABS | aufnehmen: wiederverwendbare Kapazität wie Rechenzeit; wahre Angabe von Wert, Ankunft und Abgang ist dominante Strategie. Crossref und OpenAlex nennen nur den ersten Autor; die Mitautoren nach dem Eintrag der Harvard-Bibliothek und der Seite von Parkes (SNIP) |
 | Wellman, Walsh, Wurman, MacKie-Mason 2001, Auction Protocols for Decentralized Scheduling | GEB 35(1–2), 271–303, doi 10.1006/game.2000.0822 | META (Zusammenfassung nur SNIP) | aufnehmen, nur als Nennung neben Wellman 1993 |
 | Fish, Gonczarowski, Shorrer 2024, Algorithmic Collusion by Large Language Models | arXiv 2404.00806 | FT (Anhang A.6; früher Teile 1 und 2) | aufnehmen: Der Wortlaut des Prompts entscheidet, ob Modelle in Erstpreisauktionen weit unter ihrem Wert bieten |
 | Pycia, Troyan 2023 | Econometrica 91(4), 1495–1526, doi 10.3982/ecta16310 | ABS | weglassen: Li 2017 trägt denselben Punkt |

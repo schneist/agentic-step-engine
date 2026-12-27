@@ -987,7 +987,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
 
 For haiku, sonnet, opus, the eight and Qwen4-35B-A3B, each round-run of the 80 large rounds in which all answers are valid was settled
 again from the raw answers, under each of the three rules. What the buyers of a round keep together is the true worth of their orders done, less their true costs of
-time and less what they pay; the exchange keeps what the buyers pay less what the suppliers get. The first three and
+time and less what they pay; the coordinator keeps what the buyers pay less what the suppliers get. The first three and
 Qwen4-35B-A3B have one run, the eight three. The surplus and the optimum of every round-run equal those stored with the
 trials, and the differences between the rules equal those of Table 4.
 

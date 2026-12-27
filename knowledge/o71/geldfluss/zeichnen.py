@@ -19,7 +19,7 @@ from pathlib import Path
 RULES = [("pivot", "Pivot rule"), ("pay-as-bid", "Pay-as-bid"), ("list-price", "List prices")]
 NAMEN = {"qwen4-35b": "Qwen4-35B-A3B"}
 REIHE = ["haiku", "sonnet", "opus", "kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b", "qwen4-35b"]
-PARTS = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Exchange keeps", "#e8722c"), ("suppliers", "Suppliers get", "#8a8a8a"),
+PARTS = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Coordinator keeps", "#e8722c"), ("suppliers", "Suppliers get", "#8a8a8a"),
          ("time", "Lost to time", "#c4c4c4"), ("undone", "Orders not done", "#f2f2f2")]
 INK, MUTED = "#191919", "#555555"
 
@@ -86,7 +86,7 @@ def main():
     S, H, NULL, o = 6.1, 46, 312, []
     def text(x, y, s, size=17, fill=INK, bold=False, anker="start"):
         o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anker}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{s}</text>')
-    text(20, 26, "Where 100 of true worth goes", 20, INK, True); text(960, 26, "surplus = buyers + exchange", 17, MUTED, anker="end")
+    text(20, 26, "Where 100 of true worth goes", 20, INK, True); text(960, 26, "surplus = buyers + coordinator", 17, MUTED, anker="end")
     x = 20
     for k, name, farbe in PARTS:
         o.append(f'<rect x="{x}" y="46" width="16" height="16" fill="{farbe}" stroke="#555555" stroke-width="1"/>'); 

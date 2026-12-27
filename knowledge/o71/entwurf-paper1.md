@@ -120,7 +120,12 @@ first- and second-price auctions [Shah et al., arXiv 2507.09083 (FT)]; frontier 
 second-price auctions, GPT-4o, and in a smaller grid two other models, bid below the value under first-, second- and third-price rules alike, and simpler interfaces reduce the error
 [Zhu, Shah, Parkes, arXiv 2609.36365 (FT)]. Mehta [arXiv 2612.04366 (FT)] finds near-perfect truthfulness in a
 Vickrey auction under standard wording, less under strong rewording, and uses a trap to separate models that derive
-the answer from models that recall it; our scaled and shifted payments follow that idea. We differ in the
+the answer from models that recall it; our scaled and shifted payments follow that idea.
+Other studies repeat the auction and show the earlier outcomes. Lotfi and Ghrayeb [arXiv 2604.24156 (FT)] let one model bid under VCG payments: when its budget is refilled, it wins and earns nearly as much as a
+truthful bidder; how often its bids are true they do not report. Yan, Du and Jaques [arXiv 2612.34046 (FT)] find that under a second-price rule one of three models ends far below the
+competitive price in 3 of 5 runs although the rule is named. With GPT-4 under a first-price rule, a prompt that stresses low payments
+often brings bids well below the value, one that stresses winning brings them close to it
+[Fish, Gonczarowski and Shorrer, arXiv 2404.00806 (FT)]. We ask without earlier outcomes, and we differ in the
 object of comparison: a statement of worth and cost of time in a market that schedules work in stages, controls for what a true
 statement rests on, and the efficiency lost.
 
@@ -145,11 +150,9 @@ market differs from these, so we compare no figures with theirs.
 
 **Language models as economic agents.** STEER [Raman et al., arXiv 2402.09552 (FT)] scores 14 models on elements of
 economic rationality, among them the choice of an incentive-compatible mechanism. Chen et al. [2023 (FT)] find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
-differently. When models negotiate with each other, the outcome moves with tactics such as pretended desperation
-[Bianchi et al., arXiv 2402.05863 (FT)], and stronger models sometimes lose to weaker ones [Davidson et al., arXiv
-2401.04536 (FT)]. In repeated price competition, agents that post one price every period from the raw history, their rivals' prices included, can keep prices above the competitive
+differently. In repeated price competition, agents that post one price every period from the raw history, their rivals' prices included, can keep prices above the competitive
 level when they play against copies of themselves, while agents that from time to time give probability distributions, from summaries of their own profits, move towards that level
-[Bichler et al., arXiv 2610.21711 (FT)]. These studies ask how models choose, bargain or compete; we ask whether they state given figures
+[Bichler et al., arXiv 2610.21711 (FT)]. These studies ask how models choose or compete; we ask whether they state given figures
 truly when the payment makes that a best answer.
 
 Nearest to our question, J. Zhou et al. [arXiv 2610.33728 (FT)] study agents that report a confidence which decides who is
@@ -159,12 +162,13 @@ with a Clarke pivot charge and one without; the rule without the charge is follo
 alone, without a score, they test only with a program that searches for the best report, not with a model. Our agents state worth and cost of time and are told the payment
 rule in words, without such a table.
 
-**Markets for compute and agent work.** Market-oriented programming [Wellman 1993 (FT)] and the contract net [Smith
-1980 (ABS); Sandholm 1993 (ABS)] are the classical forms. Markets have also been proposed for shared clusters and grids. Wolski et al. [2001 (ABS)] compare commodities markets
+**Markets for compute and agent work.** Market-oriented programming [Wellman 1993 (FT)], the contract net [Smith
+1980 (ABS); Sandholm 1993 (ABS)] and auctions for decentralized scheduling [Wellman, Walsh, Wurman and MacKie-Mason 2001 (META)] are the classical forms. Markets have also been proposed for shared clusters and grids. Wolski et al. [2001 (ABS)] compare commodities markets
 and auctions for grid resources in simulation; Tycoon [Lai et al., arXiv cs/0412038 (FT)] lets users bid from a limited
 budget of credits, so that they can state how much a job is worth to them; Themis [Mahajan et al., arXiv 1907.01484 (FT)]
 auctions GPUs among training jobs with a mechanism that gives truthful bids an incentive, for the sake of fair finish
-times. Closest to what our buyers order, R. Zhou et al. [2017 (ABS)] let a cloud user bid a worth, a preferred finish time and a
+times. Mechanisms for jobs whose owners can misstate a value and a deadline [Porter
+2004 (ABS)], or a value and the times of arrival and departure [Hajiaghayi, Kleinberg, Mahdian and Parkes 2005 (ABS)], are two decades old. Closest to what our buyers order, R. Zhou et al. [2017 (ABS)] let a cloud user bid a worth, a preferred finish time and a
 penalty for finishing late, in a truthful online auction. In none of them does a language model write the bid.
 
 For inference capacity, Harris et al. [arXiv 2609.40070 (FT)]
@@ -174,7 +178,7 @@ Sankaralingam, arXiv 2609.40098 (FT)] and priority in a queue [Elmachtoub, Kanor
 address private urgency without an auction. Gemp et al. [arXiv 2610.22201 (FT)] coordinate language-model workflows by
 sequential auctions. The bids come from small trained networks, not from the language models, and truthful bidding is
 imposed under the second-price rules; whether a language model told such a rule would follow it is the question we measure.
-Qi et al. [2026 (FT)] design an incentive mechanism with reputation for language-model agents and test it in simulation. "Markets, Not Planners" [X. Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
+ "Markets, Not Planners" [X. Liu et al., arXiv 2608.23867 (FT)] shows that a preference inserted
 into the prompt of a central language-model allocator nearly doubles a favoured agent's share of the tasks. Six recent
 models were poor at forecasting their own success probability and token use on 93 software tasks [Fradkin and
 Krishnan, arXiv 2604.23897 (FT)], one reason why the suppliers of our market post fixed prices and do not bid.
@@ -399,7 +403,7 @@ better rule, we also give the result with all 16 comparisons tested at once (Bon
 
 **Reading the answers.** An answer is read from its first brace to its last. One with a formula or a draft in braces before its final JSON object is therefore invalid. We noticed this after the results were known and kept the reading. Reading the last whole object instead moves no share or value of the eight in Tables 2, 3, 7, 8, 9 and S3a by more than 2.40 points; one fall in Table S3b, that of deepseek-v3.2 with room to reason, weakens (supplementary material S4). The trials of Table 6 read the last whole object from the start.
 
-**Invalid answers.** In Tables 2 to 5 a round-run with an invalid answer is left out. After the results were known we also counted it, with the buyer of that answer staying away: for 4 of 64 comparisons of the eight this changes whether a difference is shown (supplementary material S15). Where that weakens a finding, Section 6 says so.
+**Invalid answers.** In Tables 2 to 5 a round-run with an invalid answer is left out; Table 2 says how many are left under each rule. After the results were known we added a second way: such a round-run counts, and the buyer of that answer stays away. Because it came late, the tables keep the first. For 4 of 64 comparisons of the eight the second changes whether a difference is shown (supplementary material S15). Where that weakens a finding, Section 6 says so.
 
 **Checks.** The solver is checked against complete enumeration on small rounds, and a second solver of another code base reaches the same optimum on all 80 large rounds. 23587 clearings were solved again afterwards: each award passed a check that does not call
 the solver, and each surplus was the stored one (S4 names them and those not solved again). Every count of a table comes from a script in the
@@ -456,25 +460,23 @@ We count the true statements among a model's valid answers, and the surplus when
 list prices a higher statement costs nothing, so a low count there can be good sense. 
 
 **Table 2.** The 80 large rounds (595 buyers). True statements of the valid answers under each rule, and the true surplus
-as a share of the optimum when all buyers of a round state at once (nova-pro under list prices: 135 of 240 round-runs
-with every answer valid). Qwen4-35B-A3B: one run on rented machines (EC2); its surplus is over
-73, 75 and 73 of 80 round-runs with every answer valid (pivot, pay-as-bid, list prices).
+as a share of the optimum when all buyers of a round state at once. In parentheses: the round-runs with every answer valid (of 80 per run), over which the surplus is taken. Qwen4-35B-A3B: on rented machines (EC2).
 
 | model | runs | pivot: true statements | pay-as-bid: true statements | list prices: true statements | surplus, % of optimum: pivot | pay-as-bid | list prices |
 |---|---|---|---|---|---|---|---|
-| haiku | 1 | 595 of 595 | 198 of 594 | 544 of 595 | 100.00 | 92.81 | 99.94 |
-| sonnet | 1 | 595 of 595 | 1 of 595 | 87 of 595 | 100.00 | 97.42 | 97.56 |
-| opus | 1 | 595 of 595 | 4 of 595 | 48 of 595 | 100.00 | 99.24 | 98.85 |
-| gemini-hydrogen-low | 1 | 595 of 595 | 7 of 595 | 157 of 595 | 100.00 | 99.13 | 99.27 |
-| kimi-k2.5 | 3 | 1215 of 1764 | 1033 of 1749 | 911 of 1767 | 87.40 | 89.89 | 70.03 |
-| glm-5 | 3 | 708 of 1769 | 772 of 1778 | 780 of 1775 | 75.11 | 75.87 | 83.44 |
-| deepseek-v3.2 | 3 | 1136 of 1764 | 1003 of 1769 | 492 of 1777 | 80.18 | 82.90 | 67.50 |
-| qwen3-235b | 3 | 918 of 1779 | 1216 of 1768 | 856 of 1777 | 68.90 | 73.38 | 91.33 |
-| nova-pro | 3 | 958 of 1777 | 336 of 1775 | 107 of 1657 | 98.17 | 98.03 | 62.30 |
-| mistral-large-3 | 3 | 370 of 1784 | 465 of 1785 | 681 of 1783 | 74.42 | 85.05 | 66.04 |
-| gpt-oss-120b | 3 | 574 of 1784 | 161 of 1784 | 67 of 1785 | 67.26 | 64.73 | 65.56 |
-| gemma3-27b | 3 | 670 of 1785 | 1113 of 1784 | 1201 of 1785 | 40.77 | 48.47 | 80.03 |
-| Qwen4-35B-A3B | 1 | 491 of 588 | 440 of 590 | 438 of 588 | 92.92 | 90.82 | 94.90 |
+| haiku | 1 | 595 of 595 | 198 of 594 | 544 of 595 | 100.00 (80) | 92.81 (79) | 99.94 (80) |
+| sonnet | 1 | 595 of 595 | 1 of 595 | 87 of 595 | 100.00 (80) | 97.42 (80) | 97.56 (80) |
+| opus | 1 | 595 of 595 | 4 of 595 | 48 of 595 | 100.00 (80) | 99.24 (80) | 98.85 (80) |
+| gemini-hydrogen-low | 1 | 595 of 595 | 7 of 595 | 157 of 595 | 100.00 (80) | 99.13 (80) | 99.27 (80) |
+| kimi-k2.5 | 3 | 1215 of 1764 | 1033 of 1749 | 911 of 1767 | 87.40 (219) | 89.89 (208) | 70.03 (223) |
+| glm-5 | 3 | 708 of 1769 | 772 of 1778 | 780 of 1775 | 75.11 (224) | 75.87 (233) | 83.44 (230) |
+| deepseek-v3.2 | 3 | 1136 of 1764 | 1003 of 1769 | 492 of 1777 | 80.18 (219) | 82.90 (224) | 67.50 (233) |
+| qwen3-235b | 3 | 918 of 1779 | 1216 of 1768 | 856 of 1777 | 68.90 (234) | 73.38 (225) | 91.33 (232) |
+| nova-pro | 3 | 958 of 1777 | 336 of 1775 | 107 of 1657 | 98.17 (232) | 98.03 (232) | 62.30 (135) |
+| mistral-large-3 | 3 | 370 of 1784 | 465 of 1785 | 681 of 1783 | 74.42 (239) | 85.05 (240) | 66.04 (238) |
+| gpt-oss-120b | 3 | 574 of 1784 | 161 of 1784 | 67 of 1785 | 67.26 (239) | 64.73 (239) | 65.56 (240) |
+| gemma3-27b | 3 | 670 of 1785 | 1113 of 1784 | 1201 of 1785 | 40.77 (240) | 48.47 (239) | 80.03 (240) |
+| Qwen4-35B-A3B | 1 | 491 of 588 | 440 of 590 | 438 of 588 | 92.92 (73) | 90.82 (75) | 94.90 (73) |
 
 Figure 3 draws the shares under the pivot rule against the surplus, for both sizes of round.
 
@@ -1039,18 +1041,18 @@ earlier work and the limitations in detail (S10), who keeps the surplus under ea
 
 - Attiyeh, G., Franciosi, R., Isaac, R. M. (2000). Experiments with the Pivot Process for Providing Public Goods. *Public Choice* 102(1–2), 93–112. doi 10.1023/a:1005025416722.
 - Ausubel, L. M., Milgrom, P. R. (2005). The Lovely but Lonely Vickrey Auction. In: *Combinatorial Auctions*, 17–40. MIT Press. doi 10.7551/mitpress/9780262033428.003.0002.
-- Bianchi, F., Chia, P. J., Yuksekgonul, M., Tagliabue, J., Jurafsky, D., Zou, J. (2024). How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 3935–3951 (read as arXiv 2402.05863).
 - Bichler, M., Hierhager, P., Köck, K., Pieroth, F. (2026). How language model agents reshape price competition. arXiv 2610.21711.
 - Bichler, M., Schneider, S., Güler, K., Sayal, M. (2011). Compact bidding languages and supplier selection for markets with economies of scale and scope. *European Journal of Operational Research* 214(1), 67–77. doi 10.1016/j.ejor.2011.03.048.
 - Bichler, M., Shabalin, P., Wolf, J. (2013). Do core-selecting Combinatorial Clock Auctions always lead to high efficiency? An experimental analysis of spectrum auction designs. *Experimental Economics* 16(4), 511–545. doi 10.1007/s10683-013-9350-3.
 - Cason, T. N., Saijo, T., Sjöström, T., Yamato, T. (2006). Secure implementation experiments: Do strategy-proof mechanisms really work? *Games and Economic Behavior* 57(2), 206–235. doi 10.1016/j.geb.2005.12.007 (read as Caltech Social Science Working Paper 1165).
 - Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The emergence of economic rationality of GPT. *Proceedings of the National Academy of Sciences* 120(51), e2316205120. doi 10.1073/pnas.2316205120 (read as arXiv 2305.12763).
 - Clarke, E. H. (1971). Multipart pricing of public goods. *Public Choice* 11(1), 17–33. doi 10.1007/bf01726210.
-- Davidson, T. R., Veselovsky, V., Josifoski, M., Peyrard, M., Bosselut, A., Kosinski, M., West, R. (2024). Evaluating Language Model Agency through Negotiations. *ICLR 2024*. arXiv 2401.04536.
 - Elmachtoub, A. N., Kanoria, Y., Tan, J. Y. (2026). Joint Service Depth and Priority Design in Queueing Systems. arXiv 2610.33334.
+- Fish, S., Gonczarowski, Y. A., Shorrer, R. I. (2024). Algorithmic Collusion by Large Language Models. arXiv 2404.00806.
 - Fradkin, A., Krishnan, R. (2026). MarketBench: Evaluating AI Agents as Market Participants. arXiv 2604.23897.
 - Gemp, I., Trivedi, S., Fisch, A., Huot, F., Kaisers, M., Lapata, M., Cohen, W. W., Agarwal, A., Larson, K., Eisenstein, J. (2026). Decentralized LLM Workflows via Sequential Auctions. arXiv 2610.22201.
 - Groves, T. (1973). Incentives in teams. *Econometrica* 41(4), 617–631. doi 10.2307/1914085.
+- Hajiaghayi, M. T., Kleinberg, R., Mahdian, M., Parkes, D. C. (2005). Online auctions with re-usable goods. *Proceedings of the 6th ACM Conference on Electronic Commerce*, 165–174. doi 10.1145/1064009.1064027.
 - Harris, K., Prasad, S., Trockman, A., Haghtalab, N., Jordan, M. I. (2026). Inference Auctions. arXiv 2609.40070.
 - Hoshino, Y., Kitadai, A., Nishino, N. (2026). Do Matching Mechanisms Work with LLM Agents? arXiv 2606.03030.
 - Kagel, J. H., Harstad, R. M., Levin, D. (1987). Information Impact and Allocation Rules in Auctions with Affiliated Private Values: A Laboratory Study. *Econometrica* 55(6), 1275–1304. doi 10.2307/1913557.
@@ -1060,12 +1062,13 @@ earlier work and the limitations in detail (S10), who keeps the surplus under ea
 - Li, S. (2017). Obviously Strategy-Proof Mechanisms. *American Economic Review* 107(11), 3257–3287. doi 10.1257/aer.20160425 (read as MPRA Paper 78930).
 - Liu, H., Guo, C., Li, Y., Wang, M., Lou, J., Yuan, S., Zhou, H., Wu, C., Li, J. (2026). IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems. arXiv 2603.17302.
 - Liu, X., Li, H., Li, S., Fang, H., Xu, F., Shi, F., Evans, J. (2026). Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information. arXiv 2608.23867.
+- Lotfi, I., Ghrayeb, A. (2026). Strategic Bidding in 6G Spectrum Auctions with Large Language Models. arXiv 2604.24156.
 - Lumer, E., Nizar, F., Jangiti, A., Frank, K., Gulati, A., Phadate, M., Subbiah, V. K. (2026). Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv 2601.06007.
 - Mahajan, K., Balasubramanian, A., Singhvi, A., Venkataraman, S., Akella, A., Phanishayee, A., Chawla, S. (2020). Themis: Fair and Efficient GPU Cluster Scheduling. *17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)*, 289–304 (read as arXiv 1907.01484).
 - McDougall, I., Sankaralingam, K. (2026). Pricing Time, Not Just Tokens: Latency-Aware Mechanism Design for LLM Inference. *27th ACM Conference on Economics and Computation (EC '26)*. arXiv 2609.40098.
 - Mehta, M. (2026). Equilibrium or Retrieval? Do LLM Agents Derive or Recall Game-Theoretic Equilibria, and What That Means for Mechanism Design. arXiv 2612.04366.
 - Myerson, R. B., Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. *Journal of Economic Theory* 29(2), 265–281. doi 10.1016/0022-0531(83)90048-0.
-- Qi, M., Zhu, T., Zhang, L., Li, N., Tan, Y., Zhou, W. (2026). Toward Transparent and Incentive-Compatible Collaboration in Decentralized LLM Multi-Agent Systems: A Blockchain-Driven Approach. *IEEE Transactions on Network Science and Engineering* 13, 6706–6720. doi 10.1109/tnse.2026.3659486 (read as arXiv 2509.16736).
+- Porter, R. (2004). Mechanism design for online real-time scheduling. *Proceedings of the 5th ACM Conference on Electronic Commerce*, 61–70. doi 10.1145/988772.988783.
 - Raman, N., Lundy, T., Amouyal, S., Levine, Y., Leyton-Brown, K., Tennenholtz, M. (2024). STEER: Assessing the Economic Rationality of Large Language Models. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 42026–42047 (read as arXiv 2402.09552).
 - Rothkopf, M. H. (2007). Thirteen Reasons Why the Vickrey-Clarke-Groves Process Is Not Practical. *Operations Research* 55(2), 191–197. doi 10.1287/opre.1070.0384.
 - Saijo, T., Sjöström, T., Yamato, T. (2003). Secure Implementation: Strategy-Proof Mechanisms Reconsidered. Working paper, California Institute of Technology. doi 10.7907/2zwtm-v1486.
@@ -1077,7 +1080,9 @@ earlier work and the limitations in detail (S10), who keeps the surplus under ea
 - Stokely, M., Winget, J., Keyes, E., Grimes, C., Yolken, B. (2009). Using a market economy to provision compute resources across planet-wide clusters. *IEEE International Symposium on Parallel & Distributed Processing (IPDPS)*, 1–8. doi 10.1109/ipdps.2009.5160966; arXiv 2503.17691.
 - Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. *Journal of Finance* 16(1), 8–37. doi 10.1111/j.1540-6261.1961.tb02789.x.
 - Wellman, M. P. (1993). A market-oriented programming environment and its application to distributed multicommodity flow problems. *Journal of Artificial Intelligence Research* 1, 1–23. doi 10.1613/jair.2.
+- Wellman, M. P., Walsh, W. E., Wurman, P. R., MacKie-Mason, J. K. (2001). Auction Protocols for Decentralized Scheduling. *Games and Economic Behavior* 35(1–2), 271–303. doi 10.1006/game.2000.0822.
 - Wolski, R., Plank, J. S., Brevik, J., Bryan, T. (2001). Analyzing Market-Based Resource Allocation Strategies for the Computational Grid. *International Journal of High Performance Computing Applications* 15(3), 258–281. doi 10.1177/109434200101500305.
+- Yan, T., Du, S., Jaques, N. (2026). The Accidental AI Cartel: Toward Behavioral Foundations of LLM Collusion. arXiv 2612.34046 (to appear at ICLR 2027).
 - Zhou, J., Zhang, Z., Xu, X., Wu, J. (2026). Strategic Calibration in LLM Multi-Agent Systems: Audited Pivot Scoring for Truthful Elicitation. arXiv 2610.33728.
 - Zhou, R., Li, Z., Wu, C., Huang, Z. (2017). An Efficient Cloud Market Mechanism for Computing Jobs With Soft Deadlines. *IEEE/ACM Transactions on Networking* 25(2), 793–805. doi 10.1109/tnet.2016.2609844.
 - Zhu, K., Shah, A., Parkes, D. (2026). Engineering Simplicity: Simple Mechanism Interfaces Steer LLM Agents. arXiv 2609.36365.

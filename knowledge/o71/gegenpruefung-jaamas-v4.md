@@ -996,6 +996,27 @@ Zweites Lesen der geänderten Sätze: nichts falsch, zwei Glättungen („the ot
 
 Nicht gelesen hat er das Bild von Abbildung 2, die Begründungen aus Lauf 2 und 3, die übrigen Abschnitte und das PDF.
 
+### Arbeiten aus Frage 9 des Gutachtens eingesetzt, drei Reste erledigt, dreiundzwanzigstes Lesen, 27.12.2026
+
+Wunsch des Nutzers („Ja“ auf: sechs Arbeiten in Abschnitt 2, zwei Sätze dort streichen, drei Reste der Review-Sitzung, PDF neu), nach `literatur-gutachten-2026-12-27.md` und `ANFRAGE_GUTACHTEN_REST.md`. Alt ist die Fassung auf `main` 4ca94be. Zusammenfassung und Einleitung sind unverändert.
+
+Der ständige Leser (ein Sprachmodell) hat den Diff, Abschnitt 2, „Invalid answers“, die Tabellen 2, 4 und 5 und S15 gelesen, dazu die zitierten Stellen von Lotfi und Ghrayeb, Yan u. a. und Fish u. a. und die Zusammenfassungen von Porter und Hajiaghayi u. a.: kein Satz falsch. Er hat die Klammern in Tabelle 2 für die acht und Qwen4-35B-A3B aus den Rohdaten nachgezählt. Nicht gelesen: der Rest von Yan u. a. und Fish u. a., die Volltexte der drei älteren Arbeiten, die Rohdaten von Gemini, der übrige Artikel und das PDF. Seine Vorschläge, an den Quellen nachgesehen, ohne weiteres Lesen durch ihn:
+
+- L1: Lotfi und Ghrayeb: das Ergebnis mit nachgefülltem Budget genannt.
+- L2: Yan u. a.: 3 von 5 Läufen bei genannter Regel (dort Tabelle 5). Nicht übernommen: der Satz zum Fall, in dem die Regel nicht genannt ist; unsere Fragen nennen sie.
+- L3: Fish u. a.: GPT-4 und „often“ ergänzt.
+- L4: „We ask without earlier outcomes“ ergänzt.
+- L5: Mitautoren von Hajiaghayi 2005: Eintrag der Harvard-Bibliothek (dash.harvard.edu) und Seite von Parkes, über eine Websuche am 27.12. (SNIP); die Titelseite selbst ist von hier nicht erreichbar.
+- L6: Abschnitt 4 klarer. Dass die erste Zählweise vorher feststand, zeigt `agents/melden_gross.py` in auction f84ba72 (Aufbau von Versuch 42, vor den ersten Aufrufen).
+
+Abbildung 4 ist neu gezeichnet: Das Skript rückt die Legende für den längeren Namen „Coordinator keeps“ ein; die Zahlen darin sind dieselben. Im Informationsblatt entfällt Qi u. a., weil der Artikel die Arbeit nicht mehr nennt.
+
+Gestrichene Sätze:
+
+- K-b3ead6: entbehrlich: Verhandlungen zwischen Modellen kommen im Artikel nicht vor.
+- K-0ed39a: entbehrlich: Die Arbeit prüft ihre Regel in einer Simulation und fragt nicht nach wahren Angaben.
+- K-8eee57: trägt: 4, „After the results were known we added a second way: such a round-run counts, and the buyer of that answer stays away“ und „For 4 of 64 comparisons of the eight the second changes whether a difference is shown“.
+
 ### Fünf Stellen gekürzt, drei Hinweise ergänzt, zweiundzwanzigstes Lesen, 27.12.2026
 
 Wunsch des Nutzers („Ja, kürze die fünf Stellen, ergänze die Hinweise, PDF neu“), nach `ANFRAGE_KUERZEN.md` (1f, 1g, 2a, 2b, 2c, 2f) und deren Abschnitt 6 (Punkte a, b, d). Alt ist die Fassung auf `main` 6737db0. Zusammenfassung und Einleitung sind unverändert.

@@ -5,6 +5,18 @@ im Wortlaut. Gelesen am 22.12.2026 in OpenAlex; jedes Zitat ist mit dem Text dor
 wie `tools/quellen-probe.py` sie druckt. Prüfen: `tools/quellen-probe.py knowledge/o71/entwurf-paper1.md --belege knowledge/o71/quellen-belege.md`.
 Ist der Volltext gelesen, wird die Marke im Entwurf FT und der Eintrag hier gelöscht.
 
+## Porter 2004
+
+doi 10.1145/988772.988783
+
+> The agent can then delay releasing the job to the algorithm, inflate its length, and declare an arbitrary value and deadline for the job, while the center determines not only the schedule, but the payment of each agent.
+
+## Hajiaghayi, Kleinberg, Mahdian and Parkes 2005
+
+doi 10.1145/1064009.1064027
+
+> We seek mechanisms that are truthful in the sense that truthful revelation of arrival, departure and value information is a dominant strategy, and that are online in the sense that they make allocation decisions without knowledge of the future.
+
 ## Groves 1973
 
 doi 10.2307/1914085
@@ -67,4 +79,4 @@ doi 10.7551/mitpress/9780262033428.003.0002; Zusammenfassung des Kapitels in Ope
 
 ## Seit dem 23.12.2026 im Volltext gelesen
 
-Li 2017, Qi et al. 2026, Saijo, Sjöström and Yamato 2003 und arXiv 2610.21711: gelesen von der Review-Sitzung, die genannten Stellen und eine Wortsuche im Rest; Seiten und Fassungen in [quellen-volltext.md](quellen-volltext.md).
+Li 2017, Qi et al. 2026 (seit 27.12. nicht mehr im Entwurf), Saijo, Sjöström and Yamato 2003 und arXiv 2610.21711: gelesen von der Review-Sitzung, die genannten Stellen und eine Wortsuche im Rest; Seiten und Fassungen in [quellen-volltext.md](quellen-volltext.md).

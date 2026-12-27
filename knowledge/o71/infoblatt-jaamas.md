@@ -48,7 +48,6 @@ Multi-agent systems allocate tasks and resources by mechanisms whose guarantees 
 - *Scheffel, Ziegler and Bichler (2012), On the impact of package selection in combinatorial auctions, Experimental Economics 15(4), 667–692.* In the laboratory the main source of inefficiency was which packages people chose to bid on, not their strategies or the auction rules. We measure how much surplus the market loses when language models misstate figures, among them urgency.
 - *Li (2017), Obviously strategy-proof mechanisms, American Economic Review 107(11), 3257–3287.* It characterises the mechanisms whose dominant strategy a cognitively limited agent can recognise. We measure how often language models give the dominant answer under a rule that is stated in words, and what the market loses when they do not.
 - *R. Zhou, Li, Wu and Huang (2017), An efficient cloud market mechanism for computing jobs with soft deadlines, IEEE/ACM Transactions on Networking 25(2), 793–805.* Users bid a worth, a preferred finish time and a penalty for lateness in a truthful online auction. Our orders are close to theirs; our question is whether a language model that writes the bid follows the truthful rule.
-- *Qi et al. (2026), Toward transparent and incentive-compatible collaboration in decentralized LLM multi-agent systems, IEEE Transactions on Network Science and Engineering 13, 6706–6720.* It designs an incentive mechanism with reputation for language-model agents and tests it in simulations with GPT-4-based agents. We take a known rule with a proved guarantee and measure whether agents give the answer the guarantee is about.
 
 *Recent preprints:*
 
@@ -69,7 +68,7 @@ No part of this paper has been published. The suppliers' price schedules use an 
 | 4 von 8, 3 von 8, 3 von 8 bei Listenpreisen, vier Modelle der Werkzeuge | auction 98414d9, `agents/README.md`, `agents/intervalle.py`, Aussagen 1 bis 4 |
 | 80 Runden, 595 Käufer; 74 Käufer, 30 Runden; Kontrollen | [entwurf-paper1.md](entwurf-paper1.md), Abschnitte 4, 5 und 8 |
 | Kagel et al. | [literatur-jaamas-3.md](literatur-jaamas-3.md), Nachtrag 12.12. (ABS) |
-| Chen et al., Li, R. Zhou et al., Qi et al. | Daten und Zusammenfassungen aus OpenAlex und Crossref, 22.12.; Li und Qi et al. nur die Zusammenfassung (ABS). Von hier nicht ganz lesbar: Li (Archiv gesperrt); von Qi et al. ist nur die ältere Fassung arXiv 2509.16736 zugänglich, in Teilen gelesen |
+| Chen et al., Li, R. Zhou et al. | Daten und Zusammenfassungen aus OpenAlex und Crossref, 22.12.; Li nur die Zusammenfassung (ABS). Von hier nicht ganz lesbar: Li (Archiv gesperrt). Qi et al. am 27.12. gestrichen, wie im Artikel |
 | Scheffel et al., Bichler et al. 2013 (nur im Entwurf) | Zusammenfassungen aus OpenAlex, 22.12. (ABS); bei Cambridge nur mit Zugang |
 | Bichler et al. 2011 | Daten aus OpenAlex (META); die Gebotssprache nach der Dissertation des Autors (mediaTUM 1070477, Einleitung gelesen), dieselbe Regelform in `auction/less.py` |
 | 1460 von 1462 | Summe über Tabelle 8 (bis 22.12. Tabelle 2) ohne die beiden Zeilen mit niedriger Stufe (22.12., Skript in der Sitzung: 220 + 222 × 5 + 74 + 56 von 222 × 6 + 74 + 56) |
