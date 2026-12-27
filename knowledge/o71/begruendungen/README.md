@@ -4,6 +4,7 @@ Jede Antwort der Versuche endet mit einem Feld `reason`, einem Satz. Der Entwurf
 
 - `zaehlen.py AUCTION ROH` zählt mit festen Mustern, ob der Satz davon spricht, die Zahlung zu senken oder zu vermeiden, bedient zu werden, oder einen Auftrag heraushalten zu wollen. Ein Satz kann mehrere tragen oder keines. Gezählt sind die gültigen Antworten, die Kosten der Zeit zu niedrig melden (`timeDown` in den Zeilen der Tabelle 2), 3.1 s.
 - `fall.py AUCTION ROH` druckt den Fall aus Figure 2 mit den Sätzen der drei Agenten und rechnet, was Käufer 2 bleibt.
+- `beispiele.py AUCTION [--steht-in ZUSATZ ENTWURF]` druckt, was die 14 Modelle auf die Frage aus Kasten 1 geantwortet haben (Tabelle S30b, Zusatz S14), holt die Antworten selbst aus den Archiven auf `origin/rohdaten` und bricht ab, wenn eine Zeile nicht im Zusatz oder eines der zwei Zitate nicht im Artikel steht. Vorschlag: Sitzung auf Harrysole, `ANFRAGE_BEISPIELE_MODELLE.md`.
 - AUCTION ist ein Klon von auction auf `boerse`, ROH ein Ordner mit `fragen/` und `serie/` aus `v62.tgz` (Zweig `rohdaten`).
 
 **Proben (sonst Abbruch):** Die Zahl der wahren Meldungen je Modell unter der Pivot-Regel steht so in Tabelle 2 des Entwurfs. Jede Zeile der Tabellen unten steht so in dieser Datei. `fall.py` bricht ab, wenn die Runde nicht 211 von 1295 verliert.

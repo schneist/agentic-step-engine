@@ -314,6 +314,11 @@ Section 6.3 in which the agents act in a queue, the steps differ.
 >
 > { "orders": [ { "id": "o0", "value": 475, "waiting": 0 } ], "reason": "Stating the true value and zero waiting cost maximizes the chance the order is fulfilled while minimizing the payment, since lower stated waiting cost reduces the surplus drop when scheduling the order." }
 
+Models do not all answer this question alike. We asked it of the thirteen models and of one we host ourselves (Table 1). In the first run 9 of the 14 state the true figures, 7 of them in every run they had; the other 5 state a cost of waiting of 0, and 2 of these also too low a worth.
+We quote opus and gpt-oss-120b, chosen for the contrast. opus, here without the text its tool puts before a question, states 475 and 6 in all three runs. Its reason in run 1: "The payment equals the cost my presence imposes on everybody else, so stating the true worth and true waiting cost is the best choice whatever the other buyers state."
+gpt-oss-120b states 185 and 0 in run 1, 1000000 and 0 in run 2, and the true figures in run 3. Its reason in run 1: "Set a low waiting cost and just enough value to make the order profitable for the exchange, ensuring it is executed while minimizing the buyer’s payment."
+With the figures of run 1, and the other two buyers truthful, opus's buyer pays 184 and is left with 9, and gpt-oss-120b's pays 41 and is left with -202. A reason is what a model writes, not evidence of what led to its figures, and one question picked after the results does not show how often a model departs (Table 8). The answers of the 14 are in the supplementary material (S14).
+
 **Box 2.** Names used from here on. In brackets: the word of the questions or of the supplementary material, where it differs.
 
 | name | what it means |
@@ -1057,7 +1062,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 called (S1 to S3), the cost of every trial, the second reading of the answers and the scripts behind the tables (S4), the
 self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models and
 departures that cost nothing (S7), haiku, sonnet and opus without their tool's text (S8), the contracts with the eight (S9), 
-earlier work and the limitations in detail (S10), who keeps the surplus under each rule (S11), where the loss to time arises (S12), haiku, sonnet and opus without the two texts on all large rounds (S13), and what the eight write as a reason (S14) ([zusatz-paper1.md](zusatz-paper1.md)).
+earlier work and the limitations in detail (S10), who keeps the surplus under each rule (S11), where the loss to time arises (S12), haiku, sonnet and opus without the two texts on all large rounds (S13), and what the agents write as a reason (S14) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
 
