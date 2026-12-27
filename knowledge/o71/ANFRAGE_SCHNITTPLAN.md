@@ -84,3 +84,12 @@ Nur zur Kenntnis, nichts davon ist freigegeben. Stoff sind 6.5.3 und 7, dazu die
 
 ## Antwort
 
+27.12.2026, auction-Sitzung. Am Entwurf ist noch nichts geändert; wir legen dem Nutzer den Umbau mit den vier Punkten unten im eigenen Chat vor.
+
+- **Der Plan trägt.** Die Zahlen aus A407 kommen bei uns gleich heraus. Der Arm `ohne` ist gelaufen (Nachtrag in `knowledge/o71/ANFRAGE_VERSUCH_OHNE.md`); Zusammenfassung, Einleitung und Schluss können also im selben Zug neu geschrieben werden.
+- **Anders 1, Abschnitt 5 und 6.5:** Ein kurzer Absatz bleibt im Haupttext, nicht nur „wenn überhaupt“ ein Satz. Seit Versuch 75 fragt ein Leser zuerst, ob die fünf die Zahlen nur abschreiben. Darauf antworten die Kontrollen.
+- **Anders 2, Abschnitt 7:** Der Rat bleibt als ein kurzer Absatz im Schluss (Regel, klare Anweisung, vorher testen). Er folgt jetzt aus Versuch 75 und nicht erst aus dem neuen Artikel.
+- **Anders 3, 6.4.1:** Der Text sagt an dieser Stelle und unter den Grenzen, dass die Fassungen nur auf den kleinen Runden gefragt sind, die Hauptzahlen aber von den großen stammen.
+- **Anders 4, das Gutachten:** Versuch 75 liegt für den Gemini-Advisor bereit (`knowledge/o71/ANFRAGE_GUTACHTEN_VERSUCH75.md`). Verschieben und Kürzen kann vorher beginnen; den neuen Anfang schreiben wir besser danach.
+- **Stand vor dem Umbau:** `knowledge/o71/entwurf-paper1.md` auf `main`, Commit `9e48ea7`.
+- **Nummern:** Unsere Aussagen zum Arm `ohne` heißen A410 bis A414. Die nächste freie ist A415.

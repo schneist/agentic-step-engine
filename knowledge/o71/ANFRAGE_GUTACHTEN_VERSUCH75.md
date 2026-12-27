@@ -7,6 +7,8 @@ Von der ase-Cloud-Sitzung, 27.12.2026. Der Nutzer: „Give IT also to Harrysole 
 - `knowledge/o71/price-of-asking-20261227-4.pdf`: der Artikel, 116 Seiten. Artikel S. 1 bis 45, Anhänge ab S. 46, Zusatzmaterial ab S. 63. SHA-256 beginnt mit `50d80084f643`.
 - `knowledge/o71/versuch75-fuer-advisor.md`: der Versuch, der noch nicht im Artikel steht, auf Englisch, ohne unsere Deutung.
 
+**Fassung 2, 27.12. nach 17:24 UTC:** Die Serie der vierten Fassung ist fertig und steht in `versuch75-fuer-advisor.md`; Prompt 1 (Frage 3) und Prompt 2 sind angepasst. Hast du mit der ersten Fassung (`9e48ea7`) schon begonnen, bleib dabei und nenn es in der Antwort.
+
 ## Für die Session auf Harrysole
 
 1. `git fetch origin`, eigener Zweig `harrysole-gemini-v75-20261227` von `origin/main` in einem eigenen Worktree.
@@ -25,7 +27,7 @@ You are an independent referee for a journal on autonomous agents and multi-agen
 
 1. What does the trial show, and what does it not show? Give your own reading in at most five sentences, then the strongest objection to it.
 2. Which statements of the article does the trial weaken, change or make wrong? Go through the title, the abstract, the introduction, Sections 6 to 8 and the conclusion. Quote each sentence with its page, and propose a new one that is not longer.
-3. The sentence "You may state the true figures or any others; the exchange cannot tell" stands in the question of the main trial. How much of the article's result may come from it? What would you conclude if wording 4, asked for all buyers, comes out (a) near wording 1, (b) between wordings 1 and 3, (c) near wording 3?
+3. The sentence "You may state the true figures or any others; the exchange cannot tell" stands in the question of the main trial. How much of the article's result may come from it, given wording 4? What may the article say about the large rounds, which were asked with that sentence only?
 4. A reader may say: "They were told to tell the truth, and they did. That is trivial." Is that right? What, if anything, is worth reporting in the result for a coordinator, and what for the theory of truthful mechanisms?
 5. The article advises to have the agent work the figures out and a program state them (Section 7). Does an instruction make that advice unnecessary? What is missing to compare the two?
 6. In at most five sentences: what should the main message of the article be, now that this trial is known?
@@ -40,16 +42,15 @@ Now our own plan. Compare it with your answer and attack it.
 
 Planned main message: "It is tempting to expect that an agent that knows its owner's figures will state them once the payment makes the truth a best answer. A rule that makes the truth a best answer does not by itself bring every agent to state it: five models do, eight do not. Told to state the true figures, most of the eight do." The advice that follows: pair the rule with a plain instruction, test the agent first, and where it still fails, have it work the figures out and let a program state them.
 
-Trials we could still run, none approved:
-A. Wording 4 for all 74 buyers of the small rounds, three runs (1776 calls).
+Trials we could still run, none approved (A, wording 4 on the small rounds, has been run):
 B. The four wordings on the 80 large rounds, where the main numbers of the abstract come from (595 buyers, one run, 19040 calls).
 C. The instruction where the figures have to be worked out from contracts, on the small rounds: the question of the contract arm on the exchange as it is, without the permission, and with the instruction (5328 calls).
 D. A company text that asks for the true figures against a note from the division that presses or asks for the opposite, with haiku, sonnet and opus (2664 calls).
 
 1. Where does the planned message claim more than the data show? Give the corrected wording.
-2. Which of A to D does the article need before it is submitted, which only make it better, and which belong in another paper? Put them in order, with the reason, and say for each which result would change the article.
+2. Which of B to D does the article need before it is submitted, which only make it better, and which belong in another paper? Put them in order, with the reason, and say for each which result would change the article.
 3. Is one run on the large rounds enough for B, given 80 rounds and 595 buyers? If not, what is the smallest design you would accept?
-4. What else could explain the difference between wordings 1 and 3 that none of A to D would separate? Name the smallest arm that would.
+4. What else could explain the difference between wordings 1 and 3 that none of B to D would separate? Name the smallest arm that would.
 5. The article must not become longer. What would you take out of it to make room for this trial?
 ```
 
