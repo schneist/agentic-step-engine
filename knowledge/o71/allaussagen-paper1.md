@@ -342,3 +342,42 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-2cecbf („Whether what is left of the difference …“): Tabelle 1: kein Modell der fünf lief über die Plattform der acht. Umfang: alle Reihen des Artikels.
 - K-6759ad („- Supplementary material: the counts, probes, machines …“): neu geprüft: Liste der Abschnitte im Zusatz; neu ist „and without the tool“ bei S8. Umfang: kein Befund.
 - K-5dc304 („We decided on these after the results …“): neu geprüft: Liste in S10 des Zusatzes; gestrichen ist nur die Zählung von opus' Antworten ohne Nachdenken, die im Artikel nicht mehr vorkommt (S10 nennt sie). Umfang: die Auswertungen des Artikels, nach dem Versuchsprotokoll.
+
+## Nach dem Gutachten vom 27.12. (einundzwanzigstes Lesen)
+
+- K-d9a9de („none helped all eight. …“): Tabellen 4, 5, 7, S3a und S3c. neu geprüft: je Weg mindestens eines der acht ohne gezeigten Gewinn (Listenpreise senken bei 3, Mittelwerte bei nova-pro). Umfang: acht Modelle; zwei Regeln und Mittelwerte auf 80 großen, andere Fragen zum Markt auf 30 kleinen Runden.
+- K-90e592 („Asked only to work out figures from …“): round73/auswertung73.py (S9d), round73/ungueltig73.py (S32b). Umfang: acht Modelle, 80 große Runden, drei Läufe, Arm D; beide Zählweisen stehen im Satz (alle acht; „otherwise shown for five“).
+- K-e44c87 („Under all three rules, a market is …“): neu geprüft: folgt aus dem Verfahren (Zuschlag wird aus den Meldungen gerechnet), Tabelle 2. Umfang: unsere drei Regeln, 80 große Runden. „test agents first“ ist ein Rat, kein Befund.
+- K-b0576a („all are drawn by a generator, not …“): generator_artikel.py. Umfang: 80 große und 30 kleine Runden, alle Runden des Artikels.
+- K-19993e („Five models (haiku, sonnet, opus and two …“): tabellen_artikel.py, Tabellen 2 und 8. Umfang: fünf Modelle im Werkzeug, Pivot-Regel; gemini-neon-high nur kleine Runden, im Satz genannt.
+- K-a700ac („For six of the eight, misstated costs …“): intervalle.py, Tabelle C.2. Umfang: acht Modelle, große Runden, „there“. Zählweise: Intervall ganz über null.
+- K-a1b487 („on the small rounds, where question and …“); K-5fa973 („on the small rounds, asked in one …“): zaehlweise.py, Tabelle C.10. Umfang: die sechs Modelle des Satzes davor auf den kleinen Runden; gezeigt für gemma3-27b (+28.96), bei den anderen fünf enthält das Intervall die Null.
+- K-ab394f („Against the pivot rule, 4 of the …“): tabellen_artikel.py tab4. Umfang: acht Modelle, 80 große Runden. Zählweise: Intervall ganz über null unter mindestens einer der zwei Regeln (glm-5, qwen3-235b, mistral-large-3, gemma3-27b); bleiben Käufer mit ungültiger Antwort weg, sind es dieselben 4 (S15).
+- K-191498 („with all 16 comparisons tested at once, …“): Tabelle 4, Marke †, Tabelle C.3. Umfang: 16 Vergleiche der acht; mehr: qwen3-235b, mistral-large-3, gemma3-27b; weniger: kimi-k2.5, nova-pro.
+- K-74f9fd („Asked to choose a supplier, 6 of …“); K-14113d („Without room 6 of the eight chose …“): round70/auswertung70.py, Tabelle S5. Umfang: acht Modelle, 80 große Runden, drei Läufe. Zählweise: Intervall ganz unter null, 40.28 bis 82.71 Punkte.
+- K-508a91 („Cleared with these figures, the pivot market …“); K-533d9b („if only the buyers with an invalid …“): round73/auswertung73.py, round73/ungueltig73.py. Umfang: acht Modelle, große Runden, Arm D, beide Zählweisen genannt.
+- K-31b5fc („the question, for the eight on the …“): Kasten 3. Umfang: Versuche von 6.4; die Verträge ohne Markt stehen in 6.5.3.
+- K-489159 („we only apply it to this setting. …“): kein Befund, sondern was der Satz leistet; ersetzt „the setting is new“. Umfang: Satz 1.
+- K-ef0733 („Under a quantity discount the pivot payments …“): fehlbetrag_runden.py. Umfang: 80 große Runden mit wahren Angaben, 417 ist die Summe über 5 Runden.
+- K-bd597f („On the large rounds a stage can …“): generator_artikel.py, zweiter Weg nach der Formel, dritter an den Fragen aus v42.tgz. Umfang: 886 Aufträge der großen Runden. Zählweise: Aufträge, keine Modelle.
+- K-60ed43 („Because each of the eight has two …“): Tabellen 4 bis 6, S9. Umfang: die genannten Tabellen und die großen Runden von 6.5.3.
+- K-0163d0 („For the one order asked about, the …“): folgt aus dem Verfahren (S6): Die Möglichkeiten stehen fest, wenn der Auftrag dran ist, das Programm nimmt die beste nach den Angaben oder keine. Umfang: ein Auftrag, nicht der zweite Auftrag desselben Käufers.
+- K-7fadea („Yet the eight state every figure of …“): round70/auswertung70.py, Tabelle S8. Umfang: acht Modelle, Arm S ohne Platz, gültige Antworten.
+- K-b97b91 („On all 80 large rounds haiku has …“): Tabelle S26. Umfang: haiku, 595 Käufer, ein Lauf je Weg; die anderen sieben der 9 Paare liegen höchstens 10 Punkte auseinander.
+- K-b50909 („For the other two the arms say …“): Tabelle S23b. Maß: sonnet 0 Unterschied im gemeldeten Nachdenken (222 und 222 ohne), opus bei wenig Aufwand 1 Antwort ohne beides.
+- K-d68e6c („sonnet reported none in either, and wrote …“): neu geprüft: round74/artikel74.py: 222 und 222 ohne gemeldetes Nachdenken, 222 und 222 mit Text davor. Umfang: sonnet, 444 Antworten.
+- K-b038c1 („In its tool, without the texts, opus …“): Tabellen S21, S23b, S13 (saetze_artikel.py): 115 von 222, 101 von 595. Umfang: opus im Werkzeug, Texte ersetzt, Pivot-Regel; 222 von 222 und 595 von 595 wahr.
+- K-bde6ca („haiku is also the one of the …“): Tabelle 8, saetze_artikel.py. Umfang: fünf Modelle, doppelte und halbe Zahlung. Zählweise: Anteile wahrer Angaben und Median, keine Intervalle; opus und beide Gemini folgen, sonnet liegt dazwischen.
+- K-9fc701 („For opus, which follows the payment, true …“): Tabelle S23b, Spalte „neither“: 115 im Werkzeug, 1 bei wenig Aufwand, 0 mit Nachdenken; große Runden 101 von 595 (S13). Umfang: opus, Pivot-Regel.
+- K-a614ff („Giving the eight a short system text …“): Tabellen S3a und S3b. Umfang: acht Modelle, drei Arme, 30 kleine Runden; größter Anteil 75.0 % (qwen3-235b, beides).
+- K-e1a569 („Taken together, no arm shows that one …“): neu geprüft: Tabellen S3b, S19, S23b. Umfang: die Arme von 6.4.2; die Einschränkung zum abgeschnittenen Nachdenken steht in S2.
+- K-854551 („With all 8 comparisons tested at once, …“): round73/auswertung73.py, S9: 0.00 für mistral-large-3, hängt an der Ziehung. Umfang: Arm D, große Runden.
+- K-b3f1fa („Knowing where the figures go moves the …“): S9: D' mit allen 8 zugleich, deepseek-v3.2 erreicht null; S32b für sechs. Umfang: acht Modelle, große Runden, Arm D'.
+- K-6a9403 („With figures the eight only worked out …“): neu geprüft: S9d, S32b; die Punktspanne steht in 6.5.3. Umfang: acht Modelle, große Runden; „only“ meint die Aufgabe, nicht eine Zählung.
+- K-e32903 („The question should still ask for the …“): Rat; 6.3 nennt den Grund (vier der acht). Maß: 5 der sechs Modelle vertragen Mittelwerte vom Halben bis zum Doppelten (6.3).
+- K-953895 („A missing description matters too: two of …“): Tabelle 8, 6.5.2. Umfang: fünf Modelle, Frage ohne Zahlung. Zählweise: opus (ohne die Texte, 127 von 222 wahr) und gemini-neon-high (10 der 55 Käufer), wie in 6.5.2; keine Intervalle. Maß: opus wahr in 127 von 222 statt 222 von 222, gemini-neon-high Median 53.9 % des Werts.
+- K-7c6da4 („That a departure can cost its own …“): S7: 63.4 % der 7436. Umfang: die acht, große Runden, Pivot-Regel; „only“ gehört zur Aussage der Quelle.
+- K-f7f2b0 („There three of the five stayed truthful …“): round74/artikel74.py. Umfang: haiku, sonnet, opus, kleine Runden, Pivot-Regel. Zählweise: Anteile, mindestens 95.9 %, keine Intervalle.
+- K-c1b599 („Whether what is left of the difference …“): neu geprüft: Tabelle 1. Umfang: alle Reihen des Artikels; für haiku auf den kleinen Runden sagt der Satz davor, dass es ohne Nachdenken wahr bleibt.
+- K-c76dd8 („We decided on these after the results …“): neu geprüft: Liste in S10; geändert ist nur der Verweis (S2 statt 6.4.2). Umfang: die Auswertungen des Artikels, nach dem Versuchsprotokoll.
+- K-beffcd („- Supplementary material: the counts, probes, machines …“): neu geprüft: Liste der Abschnitte im Zusatz, neu S15 und S16. Umfang: kein Befund.
