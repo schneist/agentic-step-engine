@@ -118,7 +118,7 @@ spaeter = dauer["klein"] - dauer["gross"]
 assert bw == 475 - zw - 6 * dauer["gross"] and bi == 475 - zi - 6 * dauer["klein"], "what the buyer keeps, by hand"
 steht(f"a fast one, in {dauer['gross']} s for {zw}, and a slow one, in {dauer['klein']} s for {zi}.", e, "introduction, offers")
 assert (zw - zi) - 6 * spaeter == bi - bw, "saving less the cost of the delay is what the owner loses"
-steht(f"and the owner would be left with {bw} (worth less what the waiting costs less payment)", e, "introduction, true figures")
+steht(f"and the owner would be left with {bw} (475, less {6 * dauer['gross']} for {dauer['gross']} s of waiting, less the payment of {zw})", e, "introduction, true figures")
 steht(f"the buyer pays the {zw} of the fast supplier under list prices and under the pivot rule, and is left with {bw}. Under pay-as-bid it pays {475 - 6 * dauer['gross']}, its worth less {6 * dauer['gross']} for the waiting, and is left with nothing.", e, "Section 3, the case")
 steht(f"One asks {zw} for the report and takes {dauer['gross']} s, the other asks {zi} and takes {dauer['klein']} s.", e, "Section 3, offers")
 steht(f"The payment, which here equals the supplier's price, falls from {zw} to {zi}, a saving of {zw - zi}. But the report is finished {spaeter} s later, which costs the owner {6 * spaeter} more, and the owner is left with {bi}.", e, "introduction")

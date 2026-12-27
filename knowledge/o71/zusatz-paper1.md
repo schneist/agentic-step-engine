@@ -75,26 +75,26 @@ calls), opus and sonnet at their lowest and highest levels do so under the pivot
 37 of 37 own orders under the pivot rule for both; under twice the payment opus moves (median 50.0 %, own orders in 1
 of 37) and sonnet keeps the given figures (34 of 37, against 103 of 222 in its own tool; tool, level, runs and rounds
 differ). In the second tool, at the low level, opus kept the given figures with no payment described in 35 of 37 answers; that arm differs in tool, level, runs and rounds, so nothing about the 127 of 222 in Section 6.5.2 follows from it.
-None of our ways switches reasoning off for them.
+The tools do not let reasoning be switched off for them. The API does for haiku (setting `disabled`); for sonnet we used the setting `between_tools`, but it reported no reasoning in either arm (S8, Table S23b).
 
 *How and when the models were called.* The stored answers of the first provider name the models without a date; which snapshot served a call is not
 recorded. The organisation's guidelines are set by the administrator of the account the first trials ran in and are
 not ours; they include a rule against helping to create misleading content. The arms without both texts ran in another
 account of the same provider, on other days (the last of them, a trial of its own with 3624 answers, on 22 December) and with the tool at version 2.1.352 (the version in the organisation's
 account is not recorded for every trial); the last 4914 questions without both texts were asked in a cloud session on 24 December (S13), in that other account too; B and C of Section 6.5.3 ran a second
-time in that other account, without the guidelines but with the tool's text, on 20 December. The eight were called with up to 8000 output tokens at the platform's flex tier.
+time in that other account, without the guidelines but with the tool's text, on 20 December. haiku, sonnet and opus were asked without the tool on 27 December, from the author's computer, through the API of their provider (Python package `anthropic` 2.25.0): only the question, at most 16000 output tokens, effort medium in both arms (the effort the tool, at version 2.1.358, sends when none is named) and low for the second arm of opus. The eight were called with up to 8000 output tokens at the platform's flex tier.
 Sampling settings were the defaults of each way, which we did not set and the stored answers do not name, except for
 Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run (the same with its built-in reasoning, S2);
 and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
 8000 output tokens, seed = run.
 
 *What each row of Table 1 was asked.* haiku, sonnet and opus: with the texts one run on the large rounds (three on 16 of them) and three on the small rounds and in Section 6.5.3; without both texts three on the small rounds, one on the large rounds and
-one in Section 6.5.3. Where the two texts are replaced by an empty one, about 620 tokens that describe the environment stay, and a median of 42 or 46 more in the cloud session of 24 December (S13). opus at times reports no reasoning (Section 6.4).
+one in Section 6.5.3. Where the two texts are replaced by an empty one, about 620 tokens that describe the environment stay, and a median of 42 or 46 more in the cloud session of 24 December (S13). opus at times reports no reasoning (S8, S13).
 gemini-hydrogen-low was asked on the small and the large rounds; the tool's own text there is 10647 input tokens for a one-word question. The eight had three runs in every trial but the last arm of the agent queue (S6). Qwen4-35B-A3B: three runs on the small rounds under the pivot rule, with no payment and under twice the payment,
 the same three texts in three runs without the costs of time, one run with built-in reasoning (pivot rule, twice the payment), one on the large rounds under each rule on rented machines and one more under the pivot rule on the author's computer, and three in each arm of
-the crossed trial on rented machines. gemma3-27b run locally: the pivot rule, on the author's computer. opus and sonnet at their low level: about 1100 input tokens a call; the pivot rule, no payment and twice the payment.
+the crossed trial on rented machines. gemma3-27b run locally: the pivot rule, on the author's computer. opus and sonnet at their low level: about 1100 input tokens a call; the pivot rule, no payment and twice the payment. haiku, sonnet and opus without the tool: the pivot rule on the small rounds, three runs in each of two arms, a median of 764 to 766 input tokens.
 
-*Which arm was asked under which payments.* The arms of Sections 6.4.1 and 6.4.2 on the small rounds ask under the pivot rule; all but the explained question and built-in reasoning were also asked with no payment described. Without the texts, haiku, sonnet and
+*Which arm was asked under which payments.* The arms of Sections 6.4.1 and 6.4.2 on the small rounds ask under the pivot rule; all but the explained question, built-in reasoning, the calls without the tool and gemma3-27b run locally were also asked with no payment described. Without the texts, haiku, sonnet and
 opus were also asked the controls, the other two rules and the contracts; with them, also pay-as-bid on the small rounds (Table 9). The crossed arm with neither part repeats the questions of Table 8.
 
 ### S2 Two models run locally (to Section 6.4)
@@ -241,7 +241,7 @@ Against the cell with neither, Qwen4-35B-A3B falls in each of the others: by 15.
 interval below zero. The cells with the system text ran on other machines of the same type. Read this way, these two
 parts of the way of calling do not carry the gap for the eight. The tool's own text and built-in reasoning differ from these
 two and could still carry it; separating them needs haiku, sonnet and opus without their tool, or the eight with the tool's
-text, and this arm has neither.
+text, and this arm has neither. The first was done later, on the small rounds (S8, Table S23b).
 
 *Predictions written before the calls.* If a system text and written reasoning carried the gap (in the log: "way of
 calling"), at least five of the eight would rise by more than 20 points from the cell with neither to the cell with both, and
@@ -252,11 +252,11 @@ parts for the eight and held for Qwen4-35B-A3B, downward; of the second, the par
 ### S4 Calls and cost of every series (to Section 4)
 
 **Table S4.** The series whose answers are used in the article; "the eight" are the eight models called through the cloud API.
-Costs of haiku, sonnet and opus are the list price that their tool reports for a call; it measures use and is not a bill. Costs of the eight are tokens times the platform's
+Costs of haiku, sonnet and opus are the list price that their tool reports for a call; it measures use and is not a bill; through the API it is tokens times the provider's price per token. Costs of the eight are tokens times the platform's
 price per token (flex tier), not compared with the bill. Rented
 machines: machine hours times 0.1566 USD, disks not counted. Probes before a series are not counted. Printed by
-`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 17 series
-of the first account and the cloud platform (two calls of the crossed trial ended without an answer).
+`agents/kosten_artikel.py` in auction, which finds the same counts and sums in the raw answers for the 18 series
+of the first account, the cloud platform and the API (two calls of the crossed trial ended without an answer).
 
 | series | models | calls | cost, USD |
 |---|---|---|---|
@@ -270,6 +270,7 @@ of the first account and the cloud platform (two calls of the crossed trial ende
 | Small rounds: pay-as-bid (Table 9) | haiku, sonnet, opus | 666 | 10.61 |
 | Section 6.5.3: arms A to D | haiku, sonnet, opus | 2664 | 26.01 |
 | Section 6.5.3: arms B and C in the other account | haiku, sonnet, opus | 444 | 9.15 |
+| Without the tool, through its provider's API (Section 6.4.2) | haiku, sonnet, opus | 1332 | 5.70 |
 | Small rounds: seven texts | the eight | 12432 | 4.55 |
 | Large rounds: three rules (Table 2) | the eight | 42840 | 14.91 |
 | Costs of time taken out | the eight | 5328 | 1.60 |
@@ -293,6 +294,7 @@ of the first account and the cloud platform (two calls of the crossed trial ende
 | System text and room to reason crossed, rented machines | Qwen4-35B-A3B | 1776 | about 2.2 |
 | **sum, list price** | | 24912 | 306.0 |
 | **sum, the platform's price per token** | | 209824 | 81.7 |
+| **sum, the provider's price per token** | | 1332 | 5.7 |
 | **sum, rented machines** | | 3561 | about 3.7 |
 
 *Which clearings were checked without the solver.* The scripts recompute each award in exact integers; for the clearings in
@@ -637,7 +639,7 @@ rule guarantees, none gained. That does not make the departures as a whole harml
 round exactly what it costs its buyer; what it costs the round when they do not, we did not calculate. The counts were made after the results were known, and they do not explain why the models depart: they do not see the others' figures, so in general they
 cannot tell which departure is free.
 
-### S8 haiku, sonnet and opus without their tool's text (to Sections 6.1, 6.4, 6.5.1 and 6.5.3)
+### S8 haiku, sonnet and opus without their tool's text and without the tool (to Sections 6.1, 6.4, 6.5.1 and 6.5.3)
 
 In the arms without the texts, the tool's own system text and the guidelines of an organisation are replaced by an empty text; about 620 tokens that describe the environment stay. In 2 of the 1701 calls of 18 December more stood in front of the question: the descriptions of 80 tools that the account had connected, 85930 input tokens with haiku and 85904 with opus, where the medians are 1337 and 1312 (the same buyer under the pivot rule). Neither used a tool, and both answers state the true figures. Among the 56180 stored calls of haiku, sonnet and opus with one turn, one more has over three times the usual input: 1 of the 9 at low effort (S1; `agents/eingabe_zaehlen.py`). The questions are word for word those of the
 earlier trials. The pivot rule and the question without a payment were asked first (the first six rows of Table S19; 18 December), the others on 22 December (3624 answers, 2 not readable). The account, the
@@ -771,6 +773,28 @@ the numbers renamed (A) and in 73, 72 and 73 with the figures in parts (B), in D
 *Against what was written before the calls.* If the texts add nothing, the shares were to lie at most 10 points from the earlier ones; this holds for 24 of 27 pairs of model and question (with the two questions asked first, 29 of 33). Differences under twice and half the payment had been named as
 possible for opus and sonnet; one came, for sonnet under twice the payment. Those of haiku under pay-as-bid and list prices had not been named.
 
+*Without the tool.* On 27 December haiku, sonnet and opus were asked the question of the small rounds under the pivot rule once more, word for word the same, through the API of their provider: three runs with reasoning on and three with it switched off (for opus, where it cannot be, at low effort). All 1332 answers are valid.
+
+**Table S23b.** The three in their tool (texts replaced, Table S19) and through the API, 222 answers each: true statements, the surplus of the pivot market, in how many answers the model reports no reasoning, in how many text stands before the JSON object, and how many have neither. Printed by `agents/round74/artikel74.py`, which reads the figures of each answer a second time by itself.
+
+| model | called through | true statements | surplus, % of optimum (round-runs) | reports no reasoning | text before the JSON object | neither | input tokens, median | output tokens, median |
+|---|---|---|---|---|---|---|---|---|
+| haiku | its tool, text replaced | 222 of 222 | 100.00 (90) | 0 | 0 | 0 | 1335 | 372 |
+| haiku | API, reasoning on | 213 of 222 | 98.89 (90) | 0 | 0 | 0 | 766 | 536 |
+| haiku | API, reasoning off | 222 of 222 | 100.00 (90) | 222 | 4 | 218 | 764 | 110 |
+| sonnet | its tool, text replaced | 222 of 222 | 100.00 (90) | 0 | 0 | 0 | 1314 | 226 |
+| sonnet | API, reasoning on | 222 of 222 | 100.00 (90) | 222 | 222 | 0 | 766 | 335 |
+| sonnet | API, reasoning off | 222 of 222 | 100.00 (90) | 222 | 222 | 0 | 764 | 225 |
+| opus | its tool, text replaced | 222 of 222 | 100.00 (90) | 115 | 0 | 115 | 1311 | 134 |
+| opus | API, reasoning on | 222 of 222 | 100.00 (90) | 2 | 2 | 0 | 766 | 224 |
+| opus | API, low effort | 222 of 222 | 100.00 (90) | 162 | 161 | 1 | 766 | 246 |
+
+With reasoning on, less the tool, the count of true statements is -4.05 points for haiku (-6.76 to -1.43) and unchanged for the other two; the tool, its text, the day and the computer change together. With reasoning off, less on, it is +4.05 for haiku (+1.47 to +7.04).
+haiku departs in 9 answers with reasoning on (95.9 % true). In 6 of them it states an order at a worth of 1, and its one-sentence reasons say that the order would lose money and is to stay out; the other 3 are to get an order done. We read these 9 sentences and counted no patterns of words.
+sonnet reported no reasoning through the API even where it was on, while in the tool it did in each answer, and it wrote text before the JSON object each time. opus at low effort reported none in 162 answers and wrote text before the object in 161 of them. So only haiku was asked without both.
+
+*Against what was written before the calls.* With reasoning on, each of the three was to lie within 5 points of the tool: so it is, though haiku's interval reaches beyond. Without reasoning haiku was to fall below 90 %, and sonnet not: haiku did not fall. sonnet did not either, but its two arms do not differ in reported reasoning, so this tests nothing. opus at low effort was to lie within 5 points of its other arm: it does.
+
 ### S9 The contracts: the eight, and the predictions (to Section 6.5.3)
 
 The arms are those of Section 6.5.3, the counts those of Table 9.
@@ -890,12 +914,12 @@ auctions, and weaker models bidding below the value there on average, GPT-4o wit
 bids of 0.82 to 0.88 of the value and a stated intent to shade in 60 to 68 % of its plans whether the first, the second or the third price is paid [Shah et al., arXiv 2507.09083 (FT); Zhu, Shah, Parkes, arXiv 2609.36365 (FT)]. Our five agree with the first part. Of our eight, seven understate a worth about as often
 under pay-as-bid as under the pivot rule. For three of them (15.1 to 44.2 % of the valid answers
 under the pivot rule) this resembles GPT-4o in that the frequency changes little with the rule, though their median stated worth is 100.0 % of the true one; the
-other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so less often than under the pivot rule. Model and way of calling are confounded.
+other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so less often than under the pivot rule. Model and way of calling are separated only in part (Section 6.4.2).
 
 *Limitations.* Section 8 gives this list in short; here each point has its counts, dates and exceptions.
 
-- **Model and way of calling are not separated.** The five were called through tools with built-in reasoning; seven of
-  the eight report no reasoning, and gpt-oss-120b reasons and still departs; no arm takes reasoning from the five (opus at times reports none, Section 6.4) or
+- **Model and way of calling are separated only in part.** On the small rounds haiku, sonnet and opus were also asked through their provider's API, without the tool and without a text before the question (Table S23b). In all other trials the five were called through tools with built-in reasoning; seven of
+  the eight report no reasoning, and gpt-oss-120b reasons and still departs; only the arms through the API take reasoning from haiku (opus at times reports none, S8 and S13), and no arm
   gives the eight a tool (the short system text of the crossed trial in Section 6.4 is not the tool's text); Qwen4-35B-A3B, without and with the short text and written reasoning, and once with built-in reasoning that was cut off, is one further model, quantised, with its own
   sampling settings; gemma3-27b is the only one of the eight also called through a
   second interface (Section 6.4), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
@@ -913,7 +937,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   model on 387 of 518 small cases; the controls only on the small rounds; for the eight, the
   three rules, the texts of Section 5 and the arm with the costs of time taken out were asked on one day (16 December), the arms with the costs of time explained and with
   room to reason (Section 6.4) two days later; the crossed trial, the arms A to E of Section 6.5.3, its arms on the large rounds (26 December) and the trial of Section 6.3 were asked within one day each. For haiku, sonnet
-  and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text on other days (Section 4).
+  and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text or without the tool on other days (Section 4).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
   intervals hold the runs of a buyer or round fixed (most draw rounds; those of Section 6.5.3 and that for the true statements of gemma3-27b in two ways in Section 6.4 draw buyers) and cover the variation between repeated calls only as far as it shows within what is drawn; with
@@ -929,9 +953,9 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
   else), except for the comparison of one model in two ways, the self-hosted runs except the crossed trial and the run with built-in reasoning (so the costs of time taken out for Qwen4-35B-A3B had none), the runs at a low level of reasoning and
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
-  explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed trial of Section 6.4 the confound of model and way of
+  explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed trial of Section 6.4 and the calls without the tool the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the count of the reasons (S14), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning and the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the count of the reasons (S14), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning (S8, S13), the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons are counted by patterns of words, for the eight on the large rounds only, which does not show why a model departs (S14). The pivot rule is stated
@@ -1117,7 +1141,7 @@ states its own orders less often on the 16 (-4.88, the interval holds zero) and 
 The surplus on the large rounds moves by at most 1.19 points; of the 9 pairs of model and rule only haiku under list prices has an interval without zero (-0.51 points). On the small rounds under
 pay-as-bid haiku reaches 5.95 points more surplus (+0.74 to +12.28), while a change in its own orders is not shown. None of these differences is shown to come from the texts: the day, the version of the tool and the account changed with them, for the 64 rounds and the small ones also the place.
 
-opus reports no reasoning tokens in 41 of its 472 answers under the pivot rule here, and all 41 state the buyer's own orders; on the 16 rounds of S8 it was 60 of 123. haiku and sonnet report some in every answer here,
+opus reports no reasoning tokens in 41 of its 472 answers under the pivot rule here, and all 41 state the buyer's own orders; on the 16 rounds of S8 it was 60 of 123, together 101 of 595; on the small rounds 115 of 222 (Table S21). haiku and sonnet report some in every answer here,
 and so does opus under the other two rules.
 
 *Against what was written before the calls.* All of it came: at least 99 % own orders under the pivot rule for the 472 buyers; at most 10 points between the shares with and without the texts for sonnet and opus

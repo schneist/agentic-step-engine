@@ -31,13 +31,13 @@ Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.
 ## Abstract
 
 Language-model agents request scarce computing capacity. To share it by need, a market must learn what each request is
-worth and what waiting costs (its cost of time). Under one rule, the Clarke pivot, the truth is always a best answer. Do models give it? We gave thirteen models a buyer's true figures, explained the rule and asked what they state. Five, through their providers' tools, stated them in at least 99 % of answers; eight, through a cloud API, in 20.7 to 68.9 % of
-valid answers on large rounds; for six, misstated costs of time lost more surplus than misstated worths. Why the groups differ is
-open: models and ways of calling vary together. With truthful agents the market beat a first-come queue informed of the true figures by under 4 percentage points; with
+worth and what waiting costs (its cost of time). Under the Clarke pivot rule, the truth is a best answer. We gave thirteen models a buyer's true figures, explained the rule and asked what they state. Five, through their providers' tools, stated them in at least 99 % of answers; eight, through a cloud API, in 20.7 to 68.9 % of
+valid answers on large rounds; for six, misstated costs of time lost more surplus than misstated worths. On small rounds three
+of the five stayed truthful without their tool (at least 95 %); why the groups differ is open. With truthful agents the market beat a first-come queue given the true figures by under 4 percentage points; with
 seven of the eight it fell below. Simpler payment rules, averages replacing stated costs of time and, on small rounds,
-other questions about the market helped some; none repaired all eight. Choosing suppliers themselves in a queue, six did far worse
+other questions about the market helped some; none repaired all eight. Choosing suppliers in a queue, six did far worse
 than a program using their stated figures; with room to reason, six (not the same six) came within 5 points of the informed queue.
-But asked only to work out figures from contracts, no market mentioned, each of the eight brought the market above that queue on large rounds with all answers valid.
+Asked only to work out figures from contracts, no market mentioned, each of the eight brought the market above that queue on large rounds with all answers valid.
 Under all three rules, a market is only as good as the answers it gets: test agents before it opens.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
@@ -57,11 +57,11 @@ Increasingly, the one that answers is an agent built on a language model: it has
 Here is one such question and its answer, from our experiment. An agent has to get a report written for its owner. Finished, the report is worth 475 to the owner, and
 every started second until then costs the owner 6 (all amounts are in the same unit). The agent has been told both figures. Two suppliers of capacity can run the job: a fast one, in 47 s for 184, and a slow one, in 106 s for 41. A market shares out their
 capacity among this agent and two others. It asks each of them for its two figures, the worth and the cost of time, and tells it how its payment will be worked out. The payment is built so that the true figures are
-always a best answer; the agent is not told so. With the true figures the job would go to the fast supplier, and the owner would be left with 9 (worth less what the waiting costs less payment).
+always a best answer; the agent is not told so. With the true figures the job would go to the fast supplier, and the owner would be left with 9 (475, less 282 for 47 s of waiting, less the payment of 184).
 The agent, a language model, states the worth truly and a cost of time of 0. Its one-sentence reason names, among other things, "minimizing the payment".
 Taking the job as one that can wait, the market gives it to the slow supplier. The payment, which here equals the supplier's price, falls from 184 to 41, a saving of 143. But the report is
 finished 59 s later, which costs the owner 354 more, and the owner is left with -202. This is one answer of one model in one small round, picked after the results were known (Figure 2 and Box 1).
-Told the figures like this and under this rule, the *Clarke pivot*, five of our thirteen models state the truth in at least 99 % of their answers; the other eight, this one among them, often do not, though most of their false statements on our large rounds, each taken alone, cost their owner nothing. The market loses all the same: with all their statements together 1.83 to 59.23 % of its surplus there, by model.
+Told the figures like this and under this rule, the *Clarke pivot*, five of our thirteen models, called through their providers' tools, state the truth in at least 99 % of their answers; the other eight, this one among them, often do not, though most of their false statements on our large rounds, each taken alone, cost their owner nothing. The market loses all the same: with all their statements together 1.83 to 59.23 % of its surplus there, by model.
 How often agents depart from the truth, what it costs and what a coordinator can do about it is what we measure.
 
 How to ask so that the answer is true is the question of elicitation, and mechanism design does not answer it by
@@ -77,19 +77,19 @@ what its presence costs the others). Then we clear the market with what they sta
 We give it as a share of the surplus at true statements; a difference of one *point* is 1 % of that. As a yardstick we use a queue: the jobs are served as they arrive, at list prices, and each buyer chooses the supplier
 that is best for it by its true figures, so nobody is asked. We call it the *informed queue*. After that we try what a coordinator could change, and last we ask what a true statement rests on.
 
-Told the figures as in the example above, five models, called through their providers' tools (one of them on the small rounds only), state them under the pivot rule in at least 99 % of their answers, in every way we called them. Eight further models, called through a cloud API and answering with a short JSON object, state
+Told the figures as in the example above, five models (haiku, sonnet, opus and two Gemini models), called through their providers' tools (one of them on the small rounds only), state them under the pivot rule in at least 99 % of their answers. Eight further models, called through a cloud API and answering with a short JSON object, state
 them in only 20.7 to 68.9 % of their valid answers (those that can be read as figures) on the large rounds. For six of the eight, misstated costs of time alone
 cost more surplus there than misstated worths alone. With truthful agents the market gains under 4 points over the informed queue; with seven of the eight it falls below it. Asking pays only if the agents answer
 well; what is lost when they do not is the price of asking.
 
-*Another rule* helps some of them. Against the pivot rule, list prices reached more surplus for 3 of the eight and less for 3, and for 2 the difference is not clear; pay-as-bid
+*Another rule* helps some of them. Against the pivot rule, list prices reached more surplus for 3 of the eight and less for 3, and for 2 the difference is not clear (its 95 % interval holds zero); pay-as-bid
 reached more for 3, and for the other 5 the difference is not clear. Together, 4 of the eight gain from at least one of the two. We made this comparison after the results were known (Section 6.2; fewer differences stay clear when all are tested at once, or when rounds with an invalid answer are not left out). What pay-as-bid added went to the coordinator, not to the buyers: in nearly every round they
 together kept less than under the pivot rule.
 
 *Another way to use the agents* could have helped most of them. For six of the eight, the market would have reached more with average
 amounts in place of the costs of time they stated. We also let the agents themselves act in a queue of the same kind, without the market. Asked to choose a supplier, 6 of the eight (not the
 same six) ended far below what they reached by stating figures from which a program chose for them. With room to write out reasoning first, 6 came within 5
-points of the informed queue, at best level with it; the other two came within 5 points of it by stating figures without that
+points of the informed queue, at best level with it. The other two came within 5 points of it by stating figures without that
 room.
 
 *Another question* about the market makes none of the eight truthful; by the surplus it helps some and hurts others. On the small rounds, where the eight at first state the truth in 23.4 to 61.6 % of their valid answers, neither the costs of time explained nor room to reason nor a
@@ -97,9 +97,10 @@ short system text brought any of the eight above 75.0 % true statements among it
 
 *Another task* brings the market above the informed queue. We told the figures as contracts and asked only to work them out, each the sum of at most two amounts, with no market, goal or payment mentioned. On the large rounds the eight then gave the true figures in 65.3 to 99.8 % of their valid answers. Cleared with these figures, on rounds with all answers valid, the pivot market reaches 98.11 to 100.00 % of its optimum, above the informed queue (96.24 % over all rounds) with each of the eight; if instead the buyers with an invalid answer stay away, this is shown for five. Asked about the same contracts under the pivot rule, the eight bring it to 68.10 to 98.84 %.
 
-What a true statement rests on differs among the five. With twice or half the pivot payment described, opus and both Gemini models mostly move to the figures that are then best, haiku mostly stays with the true ones, and sonnet lies between. And the five are not always truthful: where no payment is described, two of them often state less than the worth, one of the two mainly when called without the texts that its tool puts before the question.  Whether
-the gap between the five and the eight lies in the models or in the way they are called (the tool, built-in reasoning) we cannot
-yet say.
+What a true statement rests on differs among the five. With twice or half the pivot payment described, half or double the true figures, in that order, are a best statement: opus and both Gemini models mostly move there, haiku mostly stays with the true ones, and sonnet lies between. And the five are not always truthful: where no payment is described, two of them often state less than the worth, one of the two mainly when called without the texts that its tool puts before the question.
+
+What sets the five apart from the eight is settled only in part. On the small rounds we also called haiku, sonnet and opus under the pivot rule through their own provider's API (not the cloud API of the eight), without the tool and without a text before the question. They state the truth there in at least 95 % of their answers too, and haiku does so in all 222 with its reasoning switched off.
+So for these three the gap there does not rest on the tool. The Gemini models and the large rounds were not asked this way. Whether what is left of the gap lies in the models, in reasoning (except for haiku), or in the platforms that serve them and the settings of a call, we cannot yet say.
 
 **Contributions.**
 
@@ -354,7 +355,7 @@ The wording of all questions is in Appendix B.
 
 **Models and ways of calling.**
 
-**Table 1.** The thirteen models, in three rows for the five and the eight, the self-hosted model, and the ways they were called; the last two rows call models of the first rows in another way. Which question each row was asked, with tokens and places, is in the supplementary material (S1).
+**Table 1.** The thirteen models, in three rows for the five and the eight, the self-hosted model, and the ways they were called; the last three rows call models of the first rows in another way. Which question each row was asked, with tokens and places, is in the supplementary material (S1).
 
 | models | called through | text before the question | reasoning before the answer | runs |
 |---|---|---|---|---|
@@ -364,6 +365,7 @@ The wording of all questions is in Appendix B.
 | Qwen4-35B-A3B (quantised, Q4_K_M) | self-hosted (llama.cpp, CPU only) | none; in one arm the same system text | switched off; in one arm built in, ended after 2048 tokens | 1 on the large rounds, 3 on the small; 1 with built-in reasoning |
 | gemma3-27b once more (quantised, Q4_K_M) | as Qwen4-35B-A3B | none | none | 3 on the small rounds |
 | opus and sonnet at their low level | the second provider's tool with an agent definition of its own | a short text of that tool | built in | 1, on the 37 buyers of the small rounds without a discount |
+| haiku, sonnet, opus without the tool | their provider's API | none | on; in a second arm switched off (haiku, sonnet) or at low effort (opus, where it cannot be switched off) | 3 on the small rounds, pivot rule |
 
 The stored answers do not say which snapshot of haiku, sonnet and opus served a call. The organisation's guidelines are set by
 the administrator of the account the first trials ran in and are not ours; they include a rule against helping to create
@@ -381,6 +383,7 @@ for the two models run locally. Settings, dates and versions are in the suppleme
 | costs of time left out | the question gives none and asks for none | the eight; later Qwen4-35B-A3B | small | whether these fields disturb the worths (6.4.1) |
 | stating with room to reason | the agent may write out its reasoning before the JSON object | the eight | small | another question (6.4.1) |
 | without the texts | the tool's text and the guidelines are replaced | haiku, sonnet, opus | small and large | what the gap between the five and the eight rests on (6.4.2) |
+| without the tool | called through the provider's API, with reasoning on, and off or low | haiku, sonnet, opus | small | the same (6.4.2) |
 | crossed | a system text of our own, room to reason, both, or neither, asked on one day | the eight, Qwen4-35B-A3B | small | the same (6.4.2) |
 | built-in reasoning | the model's own mode is switched on | Qwen4-35B-A3B | small | the same (6.4.2) |
 | controls | the payment is as under the pivot rule, scaled, shifted, or not described, or a sentence without effect is added (Section 5) | the five, the eight; the shifted payments not of haiku, sonnet and opus; in part the last rows of Table 1 | small | what a true statement rests on (6.5.1, 6.5.2) |
@@ -490,8 +493,8 @@ true surplus when every buyer of a round states at once, as a share of the optim
 80 large rounds (Qwen4-35B-A3B one run on rented machines, the eight three; Table 1). Lines: 95 % intervals from 2000 draws of the rounds with replacement (other draws than in Appendix C). The dot at the upper right stands
 for 10 models as called in (a), at 99.1 to 100.0 % and 100.0 % (haiku, sonnet and opus with and without the tool's text,
 gemini-hydrogen-low, gemini-neon-high on 23 rounds, 22 of them with every buyer, opus-low and sonnet-low in a second tool on 15 rounds), and for 4 in
-(b), where haiku, sonnet and opus without the tool's text, not drawn, would lie at the same point (S13). Dashed in (b): the informed queue, 96.24 % over the 80 rounds. Shape and
-colour: the way of calling, which is not separated from the model.
+(b), where haiku, sonnet and opus without the tool's text, not drawn, would lie at the same point (S13); the three through the API (Section 6.4.2) are not drawn. Dashed in (b): the informed queue, 96.24 % over the 80 rounds. Shape and
+colour: the way of calling, which is separated from the model only in part (Section 6.4.2).
 
 *Four of the five.* haiku, sonnet, opus and gemini-hydrogen-low state the truth under the pivot rule in all 2380 answers, and the market is
 at its optimum. Under pay-as-bid all four understate (mean stated worth 66.6, 29.6, 35.8 and 35.8 % of the true worth) and
@@ -545,7 +548,7 @@ material S7).
 (4609 valid answers on the large rounds), about 37 % of their one-sentence reasons speak of lowering the payment (6 to 62 % by model). For the seven other than gpt-oss-120b,
 about 76 % speak of getting the order served (63 to 86 % by model). The shares are rough: fixed patterns of words count them, and we decided on the count after the results were known. And a reason does not show why a model states what it does: lowering the payment also stands under about 25 % of the true statements of buyers with a cost of time (5 to 46 % by model; supplementary material S14).
 
-*The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five state the true figures in every answer but two
+*The small rounds show the same gap* (Table 8, Section 6.5.1). Under the pivot rule the five, through their tools, state the true figures in every answer but two
 (haiku 220 of 222 with the tool's text). The eight state them in 52 to 133 of 214 to 222 valid answers.
 
 *Different models in one round.* In every round so far all buyers have the same model. An agent is not told who answers for the others, so the answers of different models can be put into one round without new calls (decided on
@@ -719,7 +722,7 @@ the difference of two points; Tables 4 to 6 give some of these. Dashed: the info
 
 ### 6.4 Another question
 
-The third repair is the question, and the way it is asked. Section 6.4.1 asks whether another question brings the eight to the truth, or at least to more surplus. Section 6.4.2 then asks what the gap between the five and the eight rests on, because what closes it would be a repair too. On the small rounds the five state the truth in at least 99 % of their answers, the eight in 23.4 to 61.6 %. The two groups differ in
+The third repair is the question, and the way it is asked. Section 6.4.1 asks whether another question brings the eight to the truth, or at least to more surplus. Section 6.4.2 then asks what the gap between the five and the eight rests on, because what closes it would be a repair too. On the small rounds the five, through their tools, state the truth in at least 99 % of their answers, the eight in 23.4 to 61.6 %. The two groups differ in
 the model and in the way of calling at once: the five have the text of their tool before the question and reason before they answer; the eight are called without a text, and seven of them report no reasoning. The arms are
 those of Box 3, on the small rounds if nothing else is said (more in the supplementary material, S1 to S3). A question that leaves the market out follows in Section 6.5.3.
 
@@ -757,14 +760,16 @@ glm-5 and, on a selection, for qwen3-235b; the two arms ran on different days, a
 
 #### 6.4.2 What does the gap between the five and the eight rest on?
 
-Each arm here takes one difference between the two groups away, or adds something like it. If the gap rested on that alone, it should then close.
+Each arm here takes one or more differences between the two groups away, or adds something like them. If the gap rested on those alone, it should then close.
 
 *The texts before the question.* Without the tool's system text and the organisation's guidelines, haiku, sonnet and opus state the truth
 under the pivot rule in 222 of 222 answers each on the small rounds and in 595 of 595 each on the large ones. We asked other questions in this way too: in 24 of the 27 pairs of model and question the share of true statements lies at most 10 points from that with the texts; the other 3 have fewer true statements without them (supplementary material S8; on all 80 large rounds S13). Not in this
 count is the question without a payment: there opus fell from 203 to 127 of 222 answers (Section 6.5.2). None of these differences is shown to come from the texts: the two were removed together, and the account, the days and the version of the tool changed with them.
 
-None of our ways switches reasoning off for these three (S1), but opus at times reports none: without the texts, in 115 of its 222 answers under the pivot rule on the small rounds and
-in 101 of 595 on the large ones (more often on 16 of these than on the other 64; S8, S13). All of these are true statements. So opus can state the truth on these rounds without reasoning first; what reasoning adds is not shown, because opus itself chooses when to reason.
+*Without the tool.* We then asked haiku, sonnet and opus the question of the small rounds under the pivot rule through their provider's API: without the tool and without a text before the question, in three runs with reasoning on and three with it switched off or, for opus, at low effort (1332 answers, all valid).
+With reasoning on they state the truth in 213, 222 and 222 of 222 answers. For haiku this is 4.05 points less than in the tool (1.43 to 6.76; the day and the computer changed too), and its market reaches 98.89 % of the optimum.
+With reasoning off haiku states the truth in all 222 answers, 218 of them with neither reported reasoning nor text before the JSON object; we had predicted less than 90 %. For sonnet the two arms say nothing about reasoning: it reported none in either, and wrote text before the JSON object in each answer (Table S23b).
+Seven of the eight had no tool, no text before the question and reported no reasoning either, and they state the truth in 23.4 to 61.6 % of their valid answers.
 
 *Two models run locally.* Qwen4-35B-A3B belongs to neither group. Without a system text and without reasoning it states the truth in 195 of
 221 valid answers (88.2 %). So a model can lack both and still state the truth in most answers. gemma3-27b, one of the eight,
@@ -782,9 +787,8 @@ together 2 up and 2 down (Table S3b), single models by up to 38.47 points. Qwen4
 
 Of the two outcomes we had predicted, the one for a gap that rests on these two parts did not come for the eight; of the one for a gap that rests on the models only a part did (S3). Read this way, the gap does not rest on these two parts as we added them.
 
-*Taken together,* no arm shows that one part, or two together, explains the gap; the one with built-in reasoning was cut off. The eight were
-never given the tools' texts, and no arm takes reasoning from the five; gpt-oss-120b reasons and still departs. Open is what the tools' texts, or built-in reasoning to its own end, would do for the eight, and what the tools themselves (wrapping,
-sampling) and the models contribute.
+*Taken together,* no arm shows that one part, or two together, explains the gap; the one with built-in reasoning was cut off. On the small rounds haiku, sonnet and opus do not need the tool or its text to state the truth, and haiku does not need built-in reasoning. For haiku, what still differs from the eight are the model, the platform that serves it and the settings of a call; these we cannot separate.
+What a tool's text, or built-in reasoning to its own end, would do for the eight is open; gpt-oss-120b reasons and still departs.
 
 ### 6.5 What a true statement rests on
 
@@ -967,8 +971,8 @@ The first group limits what we say about who states the truth, the second what w
 
 *Who states the truth.*
 
-- **Model and way of calling are not separated.** So the gap between the five and the eight is a finding neither about tools or interfaces nor about the models. The five were called through tools with built-in reasoning; seven of the eight
-  report no reasoning. No arm takes reasoning from the five or gives the eight a tool (Section 6.4.2).
+- **Model and way of calling are separated only in part.** On the small rounds haiku, sonnet and opus stay truthful without their tool, and haiku without reasoning (Section 6.4.2). The large rounds were not asked this way, the Gemini models were called through their tool alone, and the eight never through a tool.
+  What is left of the gap between the five and the eight may lie in the models, in reasoning (except for haiku), in the platforms that serve them or in the settings of a call.
 - **What truthful means here.** In every arm but B, C, D and D' of Section 6.5.3 the agent is given the true figures, and a truthful
   statement repeats them. In those four the contracts state every amount, at most two for a figure; figures an agent has to
   estimate from a task are another question.
@@ -1014,7 +1018,7 @@ The first group limits what we say about who states the truth, the second what w
   the predictions of every arm were written in the experiment log under version control before its calls, with four exceptions
   (supplementary material S10); commit times are set by our machines, not attested by anyone else. Thresholds such as 10 points
   are our choice, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
-- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the kind of cost of time and the count of the reasons (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 6.1), the comparison of choosing with the pivot market, the choice of the best of the four arms and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the count of opus's answers without reasoning, the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4.2), the market of the small rounds with figures only worked out (S9), and the calculations of S15. Several arms of
+- **Decided after the results.** We decided on these after the results they use were known: the split of the loss (Table 3) and of the time lost by the kind of cost of time and the count of the reasons (Section 6.1), the comparison of the rules (Table 4), who keeps the surplus and the model that Figure 4 shows, the calculations of Table 5, the rounds with different models, the count of departures that cost nothing (Section 6.1), the comparison of choosing with the pivot market, the choice of the best of the four arms and the limit of 5 points to the queue (Table 6, Figure 5), the round that Figure 2 shows, the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4.2), the market of the small rounds with figures only worked out (S9), and the calculations of S15. Several arms of
   Sections 6.3, 6.4 and 6.5.3 were designed after the results they qualify.
 
 ---
@@ -1024,7 +1028,7 @@ The first group limits what we say about who states the truth, the second what w
 Where capacity is scarce, a market needs to know what a request is worth and what waiting costs, and only the owner knows it. A payment rule that makes the
 truth a best answer does not by itself make a language-model agent give it. Five models called through their providers' tools
 stated the truth under the Clarke pivot in almost every case. Eight models called through an API often did not, and for six of
-them, on the large rounds, the misstated costs of time alone lost more surplus than the misstated worths alone. Whether the difference lies in the models or in the way they were called we cannot say; no trial separates the two.
+them, on the large rounds, the misstated costs of time alone lost more surplus than the misstated worths alone. On the small rounds three of the five stayed truthful without their tool, one of them with its reasoning switched off too. Whether what is left of the difference lies in the models, in reasoning (except for haiku), or in the platforms and the settings of a call, no trial separates.
 
 Several of the changes we tried helped some of the eight. At least one of two simpler payment rules reached more surplus for four, in comparisons added after the results were known; what pay-as-bid added did not reach the buyers. Average costs of time in place of the stated ones would have reached more for six.
 In a queue without the market and without room to reason, six chose their supplier far worse than a program did from their stated figures. With that room, six (not the same six) came within 5 points of an informed queue, whose buyers know their true figures. Which of these ways suits which model we know only after the fact. By the estimates, one change brought the market above the informed queue with each of the eight: the agent only works the figures out from its contracts, and they are cleared as its statement.
@@ -1061,7 +1065,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 - **Supplementary material:** the counts, probes, machines and predictions of Section 6.4 and how and when the models were
 called (S1 to S3), the cost of every trial, the second reading of the answers and the scripts behind the tables (S4), the
 self-hosted model on the large rounds (S5), the trial of choosing instead of stating (S6), rounds with different models and
-departures that cost nothing (S7), haiku, sonnet and opus without their tool's text (S8), the contracts with the eight (S9), 
+departures that cost nothing (S7), haiku, sonnet and opus without their tool's text and without the tool (S8), the contracts with the eight (S9), 
 earlier work and the limitations in detail (S10), who keeps the surplus under each rule (S11), where the loss to time arises (S12), haiku, sonnet and opus without the two texts on all large rounds (S13), and what the agents write as a reason (S14) ([zusatz-paper1.md](zusatz-paper1.md)).
 
 ## References
