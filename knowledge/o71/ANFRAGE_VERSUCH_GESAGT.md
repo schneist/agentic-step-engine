@@ -78,7 +78,7 @@ Das zielt auf die Einschränkung „otherwise shown for five“ in der Zusammenf
 
 ### Nachtrag, 27.12.2026: Ergebnis der Serie
 
-Versuch 75 auf den kleinen Runden ist gelaufen: 5328 von 5328 Antworten, 1.65 USD (auction, Zweig `boerse`, Commit 5e0b05d, `agents/README.md` unter „Trial 75, the series“, Aussagen A390 bis A395).
+Versuch 75 auf den kleinen Runden ist gelaufen: 5328 von 5328 Antworten, 1.65 USD (auction, Zweig `boerse`, Commit 5e0b05d, `agents/README.md` unter „Trial 75, the series“, Aussagen A401 bis A406).
 
 - **Angewiesen:** Die acht nennen die wahren Zahlen in 88.2 bis 100.0 % der gültigen Antworten, wie bisher gefragt in 27.6 bis 64.7 %. 6 der acht erreichen 95 %; glm-5 (94.6 %) und mistral-large-3 (88.2 %) nicht.
 - **Gesagt:** Bei 7 der acht mehr wahre Angaben mit dem ganzen Intervall über null; 95 % erreichen 2 (qwen3-235b, nova-pro).
