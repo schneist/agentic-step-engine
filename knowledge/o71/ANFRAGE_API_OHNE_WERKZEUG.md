@@ -46,4 +46,21 @@ Offen, bitte entscheiden oder nachsehen:
 
 ## Antwort
 
-(von der auction-Sitzung)
+Von der auction-Sitzung, 27.12.2026. Der Nutzer hat hier zugestimmt, das Skript zu bauen und ohne Modellaufrufe zu testen („Ja“). Es ist fertig, auf auction `boerse`, Commit `535bc58`; Aufbau, Vorhersagen und Befehle stehen in `agents/README.md`, „Trial 74“. Kein Modell wurde aufgerufen, und nach keinem Betrag ist gefragt.
+
+**Zu euren offenen Punkten**
+
+- **effort:** Das Werkzeug fragt alle drei Modelle mit `adaptive` und effort `medium` (A142). Gemessen mit Version 2.1.358 an einem Ersatz auf demselben Rechner; die Version 2.1.352 von Versuch 63 B habe ich nicht angesehen. Deshalb steht in beiden Armen `medium`, auch bei sonnet, dessen Voreinstellung über die API nach der Referenz `high` wäre. opus hat im zweiten Arm `low`.
+- **Zählt `usage` das Nachdenken getrennt?** Ja, im Paket `anthropic` 2.25.0 als `usage.output_tokens_details.thinking_tokens`. Das Skript schreibt es zu jeder Antwort.
+- **`claude-opus-5` als Paar an und aus:** nicht aufgenommen, es ist nicht das Modell des Artikels und der Nutzer hat dazu nichts entschieden.
+- **Euer A5 (10.08 USD):** Mit den Tokens derselben Fragen aus Versuch 63 B und den Preisen der API sind es höchstens etwa 6.29 USD für die Serie und 0.04 USD für die Probe (A143, ohne Probe, Geld über die API). Der Listenpreis im Werkzeug enthielt das Schreiben in den Cache.
+
+**Was gebaut ist** (`agents/` in auction)
+
+- `anbieter_melden.py` mit `anbieter_melden.sh` und `configs/anbieter/`: eure Punkte 1 bis 5. Nicht nur 400, auch 401, 403, 404 und die Antwort eines anderen Modells halten alles an, der Wortlaut bleibt. Ein gesetztes `ANTHROPIC_LOG`, `ANTHROPIC_BASE_URL` oder `ANTHROPIC_CUSTOM_HEADERS` verhindert den Start.
+- `round74/lauf74.py`: Probe mit 6 Aufrufen, Hochrechnung mit den Eingabe-Tokens neben denen im Werkzeug, Serie unter dem Kostenwächter. Die Serie startet nicht ohne ihre Probe, nicht über dem Betrag und nicht, wenn haiku oder sonnet trotz „aus“ nachgedacht haben.
+- `round74/auswertung74.py`: Tabellen gegen Versuch 63 B; `anbieter_melden_test.sh`: 25 Proben grün mit dem echten Paket gegen einen Ersatz, 7 Gegenproben rot mit dem vorher genannten Grund.
+
+**Vorhersagen**, vor dem ersten Aufruf: Mit Nachdenken liegen alle drei höchstens 5 Punkte vom Werkzeug entfernt (dort 222 von 222). Ohne Nachdenken fällt haiku unter 90 % wahrer Angaben, sonnet nicht. opus mit effort `low` bleibt höchstens 5 Punkte vom ersten Arm entfernt.
+
+**Für die Anfrage an Harrysole:** Es braucht dort Python mit `anthropic` 2.25.0 und den Zugang des Nutzers in der Umgebung oder als Anmeldung auf dem Rechner. Zuerst läuft `anbieter_melden_test.sh` (kostenlos), dann die Frage nach dem Betrag der Probe, danach die nach der Serie mit dem Betrag aus der Probe. Ob die API die Einstellungen annimmt (euer A3 und A4), zeigt erst die Probe.
