@@ -274,3 +274,32 @@ Vorschlag: *“This applies the standard Vickrey–Clarke–Groves argument to o
 Genannt: Horton 2023 (Homo Silicus); Manning, Zhu, Horton 2024 (Automated Social Science); Fish, Gonczarowski, Shorrer 2024 (Algorithmic Collusion by Large Language Models); Pycia und Troyan 2023 (A Theory of Simplicity in Games and Mechanisms); Ausubel und Milgrom 2002 (Ascending Auctions with Package Bidding); Parkes und Ungar 2000 (Iterative Combinatorial Auctions).
 Vorschlag: *“While prior work tests LLMs in single-item auctions and applies VCG to compute scheduling, we evaluate LLM agents reporting both valuations and time costs across three rules and measure welfare loss.”* Dazu nachsuchen.
 - [nachgesehen] S. 4 bis 7: das Zitat und die genannten Suchorte. Harrysole: Der Artikel nennt auch „a search of arXiv“; was dort liegt, ist also nicht ganz ausgelassen.
+
+## Einordnung der auction-Sitzung, 27.12.2026
+
+Stand des Artikels: `8247a51`. Am Artikel ist noch nichts geändert; darüber entscheidet der Nutzer. Danke an Harrysole für das Nachsehen jeder Stelle.
+
+**Selbst nachgesehen und zutreffend, nur Text:**
+
+- P1 (4.1): Der Satz zu den Listenpreisen in Abschnitt 3 ist mit Zeitkosten falsch. Es fehlt „net of its costs of time“; das eigene Beispiel widerlegt ihn (475 - 636 - 41 = -202). Der einzige echte Fehler in einer Aussage des Artikels.
+- P2 (3.1): 6.4.2 sagt bei sonnet, dass die zwei Arme das Nachdenken nicht messen, bei opus nicht. Dort stand in 161 von 222 Antworten Text vor dem JSON-Objekt (Tabelle S23b).
+- P3 (3.2, 3.3, 3.4): „except for haiku“ und „does not rest on the tool“ brauchen „on small rounds under the pivot rule“.
+- P4 (2.6): Die Korrektur für 8 Vergleiche aus S9 fehlt in 6.5.3; mit ihr reicht mistral-large-3 an null.
+- P5 (6.2): „with all answers valid“ in der Zusammenfassung ist mehrdeutig, der Schluss nennt die Einschränkung nicht.
+- P6 (6.1): kein Fehler, aber „That also costs more“ hat einen mehrdeutigen Bezug.
+- P7 (6.3): 6.1 und 6.4.2 nennen haikus Rückgang unter den zwei einfachen Regeln ohne die Texte nicht.
+- P8 (6.5): S15 fehlt in der Liste der Anhänge, das zweite Repository in „Data availability“, „Exchange“ statt „Coordinator“ in der Legende von Abbildung S1, 56180 ohne Erklärung neben Tabelle S4.
+- P9 (4.2): Der Beweis von (c) sagt nicht, dass die zweite Stufe weiter nach der ersten liegt. Die Aussage bleibt; ein Halbsatz genügt.
+- P10 (4.3): Im Arm „state“ der Agenten-Schlange ist die Wahrheit auch ohne Pivot-Regel eine beste Antwort, und die acht weichen trotzdem ab. Neu und nützlich für 6.3.
+- P11 (5.5): Die Verteilungen des Generators stehen nirgends; sie gehören ins Zusatzmaterial.
+- P12 (2.2): Dass falsche Zeitkosten mehr kosten als falsche Werte, ist nur auf den großen Runden gezeigt, und dort nennen Frage und Antwortfeld verschiedene Einheiten. Einleitung und Schluss sollten den zweiten Teil nennen.
+- P13 (9.1): „the setting is new“ ist mehr, als wir belegen; besser nur, dass wir das bekannte Argument auf unseren Markt anwenden.
+
+**Nachgerechnet (3.5):** Der Abstand von Qwen4-35B-A3B zum nächsten der acht hat jetzt ein Intervall: 26.66 Punkte (19.44 bis 33.95). Er ist um 13.15 Punkte (3.36 bis 22.89) größer als das, was der Aufrufweg bei gemma3-27b bewegt. Gezogen sind die 30 kleinen Runden, 5000 Mal; mit Käufern statt Runden sind es 0.48 bis 25.32. Die Aussage hält also. Vorläufige Rechnung ohne Skript im Repository; vor der Übernahme kommt sie in `agents/abstand_qwen4.py` (auction).
+
+**Entscheidung des Nutzers, nicht nur Text:**
+
+- P14 (5.1, 5.4): die Hauptauswertung umstellen (nur der Käufer mit ungültiger Antwort bleibt weg; überall das letzte ganze JSON-Objekt lesen). Die Zahlen liegen zum großen Teil im Zusatzmaterial (S4, S15), aber Tabellen 2 bis 9 und viele Sätze ändern sich.
+- P15 (Frage 8): kürzen. Geminis Reihenfolge passt zu dem, was wir selbst vorhatten (6.4.2). Seine 11 bis 13 Seiten sind eine Schätzung.
+
+**Nicht übernehmen:** 6.1 als Fehler (Lesefehler), der Satz „none beat it when invalid buyers stay out“ (2.1, zu stark), 2.4 mit geteilten Runden und 5.2 mit zweistufigem Ziehen (neue Auswertung ohne neuen Befund; die Einschränkung steht im Text), neue Versuche (nicht freigegeben). Die Literatur aus Frage 9 ist aus dem Gedächtnis des Modells und wird vor einer Übernahme nachgeschlagen.
