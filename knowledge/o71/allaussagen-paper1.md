@@ -72,7 +72,7 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-731ee9 („? …“): round67: jede Zahl ab 2 ist in zwei Teile geteilt. Umfang: die 180 Zahlen der 74 Käufer.
 - K-fbeb95 („? …“): Abschnitt 2, Zhu, Shah und Parkes (FT). Maß: mindestens 99 % wahre Meldungen bei den fünf. Umfang: die fünf unter der Pivot-Regel; die Modelle der Quelle sind andere.
 - K-82731a („No arm takes reasoning from the five …“): Tabelle 1 und Zusatz S1. Umfang: alle Arme des Artikels; Qwen4-35B-A3B gehört zu keiner der zwei Gruppen.
-- K-b99784 („no arm removes that sentence. …“): melden.py: der Satz „You may state the true figures or any others“ steht in jeder Frage zum Markt. Umfang: alle Arme mit Markt; D fragt nicht nach einer Meldung.
+- K-b99784 („no arm removes that sentence. …“): überholt seit Versuch 75 (Arme `ohne` und `angewiesen`); der Satz ist gestrichen, siehe gegenpruefung-jaamas-v4.md, „Umbau zur dünnen Fassung“.
 - K-0bdd82 („Under the pivot rule it also says, …“): melden.py, RULE_TEXT["pivot"]. kein Maß nötig: Wortlaut der Frage. Umfang: jede Frage unter der Pivot-Regel, große und kleine Runden.
 - K-d21159 („In rounds without a discount, those of …“): gegenproben.py rabattsatz; round40/spec.json. Umfang: Käufer der großen Runden. Zählweise: Käufer, nicht Modelle: 309 ohne und 286 mit Nachlass.
 - K-98c3f7 („The one-sentence reasons are counted by patterns …“): begruendungen/zaehlen.py, Zusatz S14. Umfang: die Sätze der acht auf den großen Runden.
