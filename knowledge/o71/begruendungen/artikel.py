@@ -121,7 +121,7 @@ assert (zw - zi) - 6 * spaeter == bi - bw, "saving less the cost of the delay is
 steht(f"and the owner would be left with {bw} (475, less {6 * dauer['gross']} for {dauer['gross']} s of waiting, less the payment of {zw})", e, "introduction, true figures")
 steht(f"the buyer pays the {zw} of the fast supplier under list prices and under the pivot rule, and is left with {bw}. Under pay-as-bid it pays {475 - 6 * dauer['gross']}, its worth less {6 * dauer['gross']} for the waiting, and is left with nothing.", e, "Section 3, the case")
 steht(f"One asks {zw} for the report and takes {dauer['gross']} s, the other asks {zi} and takes {dauer['klein']} s.", e, "Section 3, offers")
-steht(f"The payment, which here equals the supplier's price, falls from {zw} to {zi}, a saving of {zw - zi}. But the report is finished {spaeter} s later, which costs the owner {6 * spaeter} more, and the owner is left with {bi}.", e, "introduction")
+steht(f"The payment falls from {zw} to {zi}. But the report is finished {spaeter} s later, which costs the owner {6 * spaeter} more, and the owner is left with {bi}.", e, "introduction")
 steht(f"buyer 2's answer lowers its own payment from {zw} to {zi} and leaves it with {bi} instead of {bw}", e, "caption of Figure 2")
 steht("minimizing the payment", antwort, "quoted reason")
 print("\n".join(fehler) if fehler else "\nTables S29 and S30, the paragraphs on the reasons, the case in Section 3, Box 1, the introduction and the caption of Figure 2 agree with the data")

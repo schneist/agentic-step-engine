@@ -146,7 +146,7 @@ way, their absence is not sufficient to explain the low counts of the eight. It 
 locally through the same program as Qwen4-35B-A3B, against 56 of 222 through the cloud API: 13.51 points more (95 % interval
 4.50 to 22.07, buyers drawn again), without more surplus (64.91 against 67.78 % of the optimum, the interval of the
 difference holds zero). The weights, the sampling settings, the interface and the day differ at once. On these rounds
-Qwen4-35B-A3B lies 26.66 points above the nearest of the eight (deepseek-v3.2), more than the upper end of that interval; read this
+Qwen4-35B-A3B lies 26.66 points above the nearest of the eight (deepseek-v3.2), more than the upper end of that interval. With the 30 rounds drawn again the distance is 26.66 points (19.44 to 33.95), and less what the way of calling moves gemma3-27b 13.15 points (3.28 to 22.93); with the 74 buyers drawn again it is 26.66 points (19.02 to 34.26) and 13.15 points (0.48 to 25.32). We chose the nearest after seeing the results; with the nearest chosen anew in each draw of rounds the two intervals are 17.40 to 31.73 and 0.48 to 21.54 (`agents/abstand_qwen4.py`). Read this
 way, the way of calling does not account for all of that distance, unless it acts on Qwen4-35B-A3B more strongly than on
 gemma3-27b, which one model in two ways cannot exclude. On the large rounds the nearest is
 kimi-k2.5, 14.63 points below (one run against three), and the distance no longer lies above that interval (Section 6.1, S5).
@@ -318,7 +318,7 @@ the eight fall there. How many of the eight stay below the queue, leave less sur
 pay-as-bid, and lose more by the costs of time than by the worths does not change, and neither do the counts drawn from Table 4
 (`agents/nachlesen_tabelle.py`, `agents/intervalle.py --letzte`).
 
-*Which intervals draw what.* The intervals of Tables 2 to 6, of Figures 3 and 5, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table 9 and Section 6.5.3 draw buyers. In Section 6.4 only the interval for the true statements of gemma3-27b in two ways does (S2); the others there draw rounds.
+*Which intervals draw what.* The intervals of Tables 2 to 6, of Figures 3 and 5, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table 9 and Section 6.5.3 draw buyers. Of those of S2, the one for the true statements of gemma3-27b in two ways does, and those of the distance to Qwen4-35B-A3B are given both ways; the others there draw rounds.
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, 7, 8 and S3a
 `tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table 5 `tabelle_warteschlangen.py`; Table 6
@@ -345,7 +345,7 @@ shares do not show a change of the model. With all buyers stating at once the ma
 rule (219 to 240 round-runs), and the queue at list prices with true figures (96.24 %, over all 80 rounds) lies inside
 the pivot interval of Qwen4-35B-A3B. The distance to kimi-k2.5 is 14.63 points (12.59 in the run on the author's computer)
 and no longer above the interval of gemma3-27b in two ways (4.50 to 22.07, the difference of one model on the small
-rounds, Section 6.4); the reading there, that the way of calling does not account for all of the distance, is
+rounds, S2); the reading there, that the way of calling does not account for all of the distance, is
 supported on the small rounds only, and on the large rounds the counts do not separate it (`agents/abstand_qwen4.py`). On the same 73
 rounds its pivot market lies 3.77 points below the queue (-10.01 to +0.65, Table C.6), not separated from it.
 
@@ -641,7 +641,7 @@ cannot tell which departure is free.
 
 ### S8 haiku, sonnet and opus without their tool's text and without the tool (to Sections 6.1, 6.4, 6.5.1 and 6.5.3)
 
-In the arms without the texts, the tool's own system text and the guidelines of an organisation are replaced by an empty text; about 620 tokens that describe the environment stay. In 2 of the 1701 calls of 18 December more stood in front of the question: the descriptions of 80 tools that the account had connected, 85930 input tokens with haiku and 85904 with opus, where the medians are 1337 and 1312 (the same buyer under the pivot rule). Neither used a tool, and both answers state the true figures. Among the 56180 stored calls of haiku, sonnet and opus with one turn, one more has over three times the usual input: 1 of the 9 at low effort (S1; `agents/eingabe_zaehlen.py`). The questions are word for word those of the
+In the arms without the texts, the tool's own system text and the guidelines of an organisation are replaced by an empty text; about 620 tokens that describe the environment stay. In 2 of the 1701 calls of 18 December more stood in front of the question: the descriptions of 80 tools that the account had connected, 85930 input tokens with haiku and 85904 with opus, where the medians are 1337 and 1312 (the same buyer under the pivot rule). Neither used a tool, and both answers state the true figures. Among the 56180 stored calls of haiku, sonnet and opus with one turn (more than Table S4 counts, since the archives also hold trials this article does not use), one more has over three times the usual input: 1 of the 9 at low effort (S1; `agents/eingabe_zaehlen.py`). The questions are word for word those of the
 earlier trials. The pivot rule and the question without a payment were asked first (the first six rows of Table S19; 18 December), the others on 22 December (3624 answers, 2 not readable). The account, the
 day and the version of the tool differ between "with" and "without" as well as the texts. Compared are the same buyers and the same number of runs: three on the small rounds, one on the 16 large rounds and
 one of the three with the contracts. The intervals draw the rounds again; each holds alone, not all at once. Printed by `agents/round69/auswertung69.py`.
@@ -922,7 +922,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the eight report no reasoning, and gpt-oss-120b reasons and still departs; only the arms through the API take reasoning from haiku (opus at times reports none, S8 and S13), and no arm
   gives the eight a tool (the short system text of the crossed trial in Section 6.4 is not the tool's text); Qwen4-35B-A3B, without and with the short text and written reasoning, and once with built-in reasoning that was cut off, is one further model, quantised, with its own
   sampling settings; gemma3-27b is the only one of the eight also called through a
-  second interface (Section 6.4), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
+  second interface (S2), on the small rounds only, so what it bounds does not reach the large rounds (Section 6.1). The organisation's guidelines in the first trials of haiku, sonnet and opus and in Section 6.5.3 are a second
   text we did not write; under the pivot rule, without them and without the tool's text, the three stated the given
   figures in 222 of 222 answers each (220, 222 and 222 with both), and on the large ones in 595 of 595 each, as with both. B and C of Section 6.5.3, asked once in the other
   account without them (with the tool's own text), have C less B below zero for all three, as in the organisation's
@@ -940,7 +940,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   and opus, list prices were asked a day after the other two rules on the large rounds, and the arms without the tool's text or without the tool on other days (Section 4).
 - **Dependence and few runs.** A model's 222 answers in three runs on the small rounds come from 74 buyers in 30
   rounds; they are not 222 independent observations, and the buyers of one round share its suppliers and setting. The
-  intervals hold the runs of a buyer or round fixed (most draw rounds; those of Section 6.5.3 and that for the true statements of gemma3-27b in two ways in Section 6.4 draw buyers) and cover the variation between repeated calls only as far as it shows within what is drawn; with
+  intervals hold the runs of a buyer or round fixed (most draw rounds; those of Section 6.5.3 and that for the true statements of gemma3-27b in two ways in S2 draw buyers) and cover the variation between repeated calls only as far as it shows within what is drawn; with
   one run they contain none. Of the large rounds, 16 were asked three times with haiku, sonnet and opus (Table 1): under the pivot rule every statement in every run was the
   buyer's own orders (1107 of 1107); for the surplus with all buyers at once under pay-as-bid and list prices, the
   standard deviation from redrawing the rounds of run 1 was at least as large as that between the three runs in four
@@ -961,7 +961,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   no arm removes that sentence, and the one-sentence reasons are counted by patterns of words, for the eight on the large rounds only, which does not show why a model departs (S14). The pivot rule is stated
   in one dense sentence. One arm rewords the fields of time; Section 6.5.3 tells the orders as contracts and drops
   "true" from the goal and the heading. A short system text with nothing on payment, alone, moved the counts of the eight
-  by up to 34.23 points (Section 6.4); their counts elsewhere come from one framing, without a system text.
+  by up to 34.23 points (S3); their counts elsewhere come from one framing, without a system text.
 - **Comparing the rules.** The intervals hold the three runs fixed;
   the lower limits of glm-5 under list prices and of qwen3-235b and gemma3-27b under pay-as-bid lie within 1 point of zero.
   List prices come with ceilings of our choice; other ceilings may give other losses.
@@ -982,7 +982,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   gives room also asks the models to think it through. Only the stating arms say that any figures may be stated. The comparisons with the pivot market cross the question, the day, the payment and the number of orders in a
   question, and for choosing with room also the room, which the market's questions had on the small rounds only (Section 6.4). An answer that cannot be read takes its pair out: 170 of 240 pairs of glm-5 are left without room, 123 of 160 of mistral-large-3 with it, there mostly because it states a worth of 0;
   with every round-run counted (Table 6) each difference keeps its sign. A worth of 0 may mean "do not have it done"; leaving the order out has that effect.
-- **Theory.** Proposition 1 is the Vickrey–Clarke–Groves argument in a new setting; under quantity discounts the pivot
+- **Theory.** Proposition 1 is the Vickrey–Clarke–Groves argument applied to our market; under quantity discounts the pivot
   rule can run a deficit (Section 3).
 
 ### S11 Who keeps the surplus (to Section 6.2)
@@ -1033,7 +1033,7 @@ the same rounds with true statements, each as often as it is counted for a model
 ![](abbildung-herkunft-acht.svg)
 
 **Figure S1.** Where the true worth of all orders goes under the pivot rule, by the urgency of the order, in %: left with true
-statements, right with those of the eight, all three runs together. "Exchange keeps" is what the buyers pay less what the
+statements, right with those of the eight, all three runs together. "Coordinator keeps" is what the buyers pay less what the
 suppliers get. "Lost to time" is the true cost of waiting and of being late of the orders done. "Orders not done" is no loss by
 itself: some are not done at the optimum either. Payments belong to a buyer and not to an order; the three streams therefore join before they split.
 gemma3-27b weighs heavily in the right half (Table S25).
@@ -1335,3 +1335,23 @@ haiku, sonnet and opus with their tool's text, three runs; the Gemini models one
 | mistral-large-3 | 25 of 111 (22.5 %) | 27 of 111 (24.3 %) | 185 of 926 (20.0 %) | 185 of 858 (21.6 %) | +1.58 (-2.82 to +6.01) |
 | gpt-oss-120b | 36 of 111 (32.4 %) | 36 of 111 (32.4 %) | 322 of 927 (34.7 %) | 252 of 857 (29.4 %) | -5.33 (-9.82 to -0.86) |
 | gemma3-27b | 24 of 111 (21.6 %) | 32 of 111 (28.8 %) | 329 of 927 (35.5 %) | 341 of 858 (39.7 %) | +4.25 (-2.69 to +11.10) |
+
+### S16 How the rounds are drawn (to Section 4)
+
+All draws are uniform over the whole numbers of the range named. Printed by `agents/generator_artikel.py`, which draws the rounds again and checks each number against these ranges.
+
+*Suppliers.* There are two, and two kinds of stage, a repair and a report. For each supplier and stage the price is drawn from 5 to 500 and the time from 5 to 120 s. Each does at most 12 stages of a kind in a round. One of the two has a limit in all as well: 1 to 3 stages on the small rounds (drawn), 12 on the large ones, where it runs them on 1 or 3 places, one after the other on each.
+In half of the rounds, by design, the other supplier gives a discount on every unit once it does at least 2 to 4 stages (drawn). It is 10 to 40 % (drawn) of its cheaper price, rounded down, and at least 1.
+A discount stands in 40 of the 80 large rounds and in 15 of the 30 small ones.
+
+*Buyers.* There are 2 or 3 in a small round, 4 to 6 or 8 to 12 in a large one, each with 1 or 2 orders. An order is a report, or a repair and then a report, with equal chance; its worth is drawn from 1 to 1500. With equal chance it has a cost of waiting, a deadline or neither.
+A cost of waiting is 1 to 30 for every started period of 1 or 7 s. A deadline is 20 to 150 s, and being late costs 1 to 400 once.
+The large rounds have 886 orders: 318 with a cost of waiting, 289 with a deadline and 279 with neither; 441 have two stages.
+The small rounds have 108: 40, 32 and 36; 56 have two stages.
+The period of a cost of waiting is 1 s for 158 and 7 s for 160 orders of the large rounds, and for 27 and 13 of the small ones.
+
+*Longer times on the large rounds.* For each supplier and stage a rate of success from 60.0 to 100.0 %, in steps of 0.1, is drawn too. With equal chance an order asks for its stages to be repeated until they succeed, and its time is then the drawn time divided by that rate, rounded up; the price stays.
+This holds for 447 of the 886 orders; the longest stage told in a question takes 192.3 s for them and 120.0 s for the others.
+The question gives each order its own times and does not name the rate. On the small rounds this is left out.
+
+*Kinds of large rounds.* There are 8, with 10 rounds each: few or many buyers, 1 or 3 places, without or with a discount. A small round in which no order is done at the optimum is drawn anew; a large one is not.

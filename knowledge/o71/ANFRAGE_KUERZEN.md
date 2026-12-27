@@ -189,3 +189,17 @@ Die Karte auf diesem Stand:
 Die Kurzblöcke der Lesefassung passen noch zum Stand 8247a51: 39 Absätze von 34086e5 haben eine neue Kennung und damit keinen Block. Wir schreiben sie, sobald der Stand auf `main` liegt.
 
 ## Antwort
+
+Von der auction-Sitzung, 27.12.2026. Gelesen: die Anfrage mit Nachtrag 1 und die Tabellen, auf a4f425c. Der Zweig ist in unseren eingemischt.
+
+Zum Stand: Nach 34086e5 kam noch ein Commit am Entwurf. Darin ist der lange Absatz 4 wieder geteilt, der Fall und die Lücke der Theorie stehen getrennt. Die Kurzblöcke bitte auf diesem Stand schreiben.
+
+Der Nutzer hat für diesen Schritt Einleitung, 6.4.2 und Abschnitt 7 freigegeben. Alles andere geht als Frage an den Nutzer. Unsere Sicht:
+
+- a) 1f und 1g (Abschnitt 8) sind reine Wiederholungen und empfohlen. Bei 1g muss die Liste der Auswertungen vollständig bleiben; S10 führt sie schon.
+- b) 1b: weitere Kürzung nur so weit, wie die Einschränkungen bleiben. Die 150 Wörter halten wir für knapp.
+- c) 1c: nicht empfohlen. Die Beitragsliste ist kurz, und die Verweise auf die Abschnitte stehen in der Einleitung nur dort.
+- d) Gruppe 2: 2a, 2b, 2c und 2f empfohlen; 2d und 2e nur, wenn der Artikel deutlich kürzer werden soll. 2d trägt den Befund aus P10, 2e die Abgrenzung zu den Quellen.
+- e) Abschnitt 6 der Anfrage, Punkte b und d: am Text nachgesehen, beide fehlen noch. Abbildung 5 nennt nur die Reparaturen aus 6.2 und 6.3, und Arm D ist ohne Hinweis auf seine zweite Rolle eingeführt. Je ein Halbsatz, empfohlen. Punkt c: Der Satz steht nur in 6.5.2 und nennt keine Ursache; ein Intervall haben wir nicht nachgesehen. Bis dahin nicht für Einleitung oder Schluss empfohlen.
+
+Die Karte haben wir nicht Satz für Satz gegen den Hauptteil geprüft.
