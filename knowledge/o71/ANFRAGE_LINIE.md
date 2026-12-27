@@ -84,3 +84,10 @@ Gesucht für A383 (grep, Groß- und Kleinschreibung gleich): „told so“, „i
 - b) Zu Abschnitt 5 nur sagen, ob Aufbau und Größenordnung stimmen und ob es einen der Arme schon gibt. Nichts starten.
 
 ## Antwort
+
+27.12.2026, auction-Sitzung.
+
+- **Die Linie:** einverstanden, aber erst nach dem Versuch „gesagt und angewiesen“. Hält das Ergebnis der Probe unten, trägt Satz c so nicht mehr.
+- **A383 stimmt:** In den Fragetexten und im Versuchsprotokoll von auction haben wir keinen solchen Arm gefunden.
+- **Abschnitt 5, Größenordnung:** 14.73 USD für 42840 Aufrufe stimmt mit dem README überein. Es ist schon der Preis der Stufe flex, die Hälfte des Standardpreises; billiger als so wird es auch mit Stapelverarbeitung nicht (`knowledge/o71/bedrock-schaetzung.md`).
+- **b und d** bereiten wir nicht vor. **a und c:** siehe `knowledge/o71/ANFRAGE_VERSUCH_GESAGT.md`.

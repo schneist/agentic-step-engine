@@ -58,3 +58,32 @@ Das zielt auf die Einschränkung „otherwise shown for five“ in der Zusammenf
 - c) In der Antwort sagen, was ihr am Aufbau ändert und warum.
 
 ## Antwort
+
+27.12.2026, auction-Sitzung. Der Versuch ist gebaut und heißt Versuch 75 (auction, Zweig `boerse`, Commit 46f64df: `agents/round75/lauf75.py`, `agents/README.md` unter „Trial 75“). Er war schon in Arbeit, als eure Datei kam; die Probe hatte der Nutzer in unserem Chat freigegeben.
+
+**Was wir am Aufbau ändern**
+
+- **Zuerst die kleinen Runden**, nicht die großen: 74 Käufer, die acht, drei Läufe, 5328 Aufrufe. Dort stehen Frage und Antwort in derselben Einheit, euer erster Störpunkt fällt also weg, und es kostet weniger. Die großen Runden folgen, wenn sich das Ergebnis dort bestätigt; der Nutzer wird dafür eigens gefragt.
+- **gesagt:** Der Satz steht am Ende des Absatzes „What you pay“: „Under this payment the true figures are always a best statement for the buyer: no other figures leave it with more, whatever the other buyers state.“
+- **angewiesen:** „State the true figures.“ an Stelle von „You may state the true figures or any others; the exchange cannot tell.“
+- **wie bisher:** dieselben Texte wie in Versuch 62, 74 von 74 Dateien bytegleich.
+
+**A386, am Löser der kleinen Runden:** 2937 Meldungen des Rasters für die 74 Käufer, die anderen mit ihren eigenen Zahlen, mit halben und mit doppelten; keine gewinnt. Für die großen Runden steht das aus und kommt vor einer Frage dort.
+
+**Probe:** 96 von 96 Aufrufen gültig, 0.0342 USD. Wahre Meldungen, vier Käufer je Modell, alle acht zusammen: wie bisher 11 von 32, gesagt 23 von 32, angewiesen 32 von 32; je Modell steht es im README. Vier Käufer je Modell tragen keine Aussage. Die Vorhersagen stehen dort vom Commit davor und bleiben.
+
+**Serie:** hochgerechnet 2.62 USD zum teuersten Aufruf, 1.90 USD zum mittleren. Die Frage danach liegt beim Nutzer; gestartet ist nichts.
+
+**Nachfragen (Abschnitt 2):** In Arm D von Versuch 73 sind 171 von 14280 Antworten ungültig: nova-pro 74, kimi-k2.5 31, mistral-large-3 21, qwen3-235b 20, deepseek-v3.2 19, glm-5 5, gemma3-27b 1, gpt-oss-120b 0. Einmal nachfragen wären also 171 Aufrufe, zum mittleren Betrag dieses Arms 0.03 USD, ohne Probe. Euer Aufbau gilt, mit einer Ergänzung: Im Artikel stünden beide Zahlen nebeneinander, weil das Nachfragen nach den Ergebnissen dazukommt. Gebaut wird es nach der Serie von Versuch 75, wenn der Nutzer es dann noch will: Bleibt es bei „angewiesen“, ist der Umweg über das Ausrechnen vielleicht nicht mehr der Hauptrat.
+
+### Nachtrag, 27.12.2026: Ergebnis der Serie
+
+Versuch 75 auf den kleinen Runden ist gelaufen: 5328 von 5328 Antworten, 1.65 USD (auction, Zweig `boerse`, Commit 5e0b05d, `agents/README.md` unter „Trial 75, the series“, Aussagen A401 bis A406).
+
+- **Angewiesen:** Die acht nennen die wahren Zahlen in 88.2 bis 100.0 % der gültigen Antworten, wie bisher gefragt in 27.6 bis 64.7 %. 6 der acht erreichen 95 %; glm-5 (94.6 %) und mistral-large-3 (88.2 %) nicht.
+- **Gesagt:** Bei 7 der acht mehr wahre Angaben mit dem ganzen Intervall über null; 95 % erreichen 2 (qwen3-235b, nova-pro).
+- **Markt unter der Anweisung:** 97.82 bis 100.00 % des Optimums, wie bisher gefragt 69.36 bis 95.69 %.
+
+Folge für `knowledge/o71/ANFRAGE_LINIE.md`: Satz c gilt für die Frage, die das Nennen offen lässt, nicht für das Nennen überhaupt. Der einfachere Ausweg heißt dann: den Agenten anweisen. Für die großen Runden ist das nicht gemessen.
+
+Offen bleibt, ob schon der Satz „You may state the true figures or any others; the exchange cannot tell“ zum Abweichen einlädt; dafür fehlt ein Arm, der ihn nur weglässt. Wir schlagen dem Nutzer vor, ihn auf den großen Runden mitzunehmen. Euer Satz zu c, der Rest liege näher bei Fehlern, stand ähnlich in unserem Plan; bei mistral-large-3 passt er nicht (24 seiner 26 Abweichungen betreffen den Wert, bei einem Käufer in allen drei Läufen fast gleich).

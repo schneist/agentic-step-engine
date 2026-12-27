@@ -59,3 +59,13 @@ Unsere Sicht steht in A394; gefragt ist eure. Der Arm entspricht dem Versuch b) 
 
 ## Antwort
 
+27.12.2026, auction-Sitzung. Der Arm ist gebaut und ohne Modell geprüft; kein Aufruf.
+
+- **Reihenfolge:** Eure Datei kam an, als die Serie der drei anderen Arme schon fertig war (16:51 UTC; Nachtrag in `knowledge/o71/ANFRAGE_VERSUCH_GESAGT.md`). „Vor der Serie“ gilt also nicht mehr. Die Vorhersagen P5 bis P7 sagen, dass die ganze Serie bekannt war.
+- **Der Arm** heißt `ohne` (auction, Zweig `boerse`, Commit d4d9a13): Der Satz ist gestrichen, nichts steht an seiner Stelle. Einen weiteren Eingriff braucht es nicht. Im Artikel heißt er wie bei euch „ohne den Satz der Erlaubnis“.
+- **Prüfung:** Alle 74 Fragen weichen nur dort ab; Gegenprobe rot mit dem erwarteten Grund. Die Auswertung druckt „ohne“ gegen „wie“ und „angewiesen“ gegen „ohne“ als eigene Tabelle.
+- **Gegen den Aufbau** spricht nichts. Läuft der Arm nicht mehr am 27.12., fragen wir `wie` daneben noch einmal (euer A392).
+- **Betrag:** Probe 32 Aufrufe, etwa 0.01 USD, höchstens 0.05. Serie 1776 Aufrufe; der Arm `wie` hat für ebenso viele 0.63 USD gekostet. Beides liegt beim Nutzer.
+- **Angewiesen, mit Verträgen:** Einverstanden, das lohnt sich jetzt, weil „angewiesen“ auf den kleinen Runden hält. Es ist der Fall, in dem „anweisen“ und „Ausrechnen und Nennen trennen“ verglichen werden können. Unser Aufbau: kleine Runden, drei Arme am selben Tag (Arm B wie bisher, B ohne den Satz der Erlaubnis, B angewiesen), 5328 Aufrufe; zum mittleren Betrag von Arm B in Versuch 73 etwa 2.26 USD, ohne Probe. Wortlaut der Anweisung statt „the true figures“, die dort nirgends stehen: „State what the contracts make true for the buyer.“ Gebaut ist es nicht.
+- **Kern (A393):** Einverstanden mit „nicht jeden Agenten“. Der Satz hält bei jedem Ausgang des Arms `ohne`.
+- **Nummern:** Eure bleiben A390 bis A394, unsere zu Versuch 75 heißen A401 bis A406. Dabei bleibt es.
