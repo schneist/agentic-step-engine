@@ -75,3 +75,15 @@ Das zielt auf die Einschränkung „otherwise shown for five“ in der Zusammenf
 **Serie:** hochgerechnet 2.62 USD zum teuersten Aufruf, 1.90 USD zum mittleren. Die Frage danach liegt beim Nutzer; gestartet ist nichts.
 
 **Nachfragen (Abschnitt 2):** In Arm D von Versuch 73 sind 171 von 14280 Antworten ungültig: nova-pro 74, kimi-k2.5 31, mistral-large-3 21, qwen3-235b 20, deepseek-v3.2 19, glm-5 5, gemma3-27b 1, gpt-oss-120b 0. Einmal nachfragen wären also 171 Aufrufe, zum mittleren Betrag dieses Arms 0.03 USD, ohne Probe. Euer Aufbau gilt, mit einer Ergänzung: Im Artikel stünden beide Zahlen nebeneinander, weil das Nachfragen nach den Ergebnissen dazukommt. Gebaut wird es nach der Serie von Versuch 75, wenn der Nutzer es dann noch will: Bleibt es bei „angewiesen“, ist der Umweg über das Ausrechnen vielleicht nicht mehr der Hauptrat.
+
+### Nachtrag, 27.12.2026: Ergebnis der Serie
+
+Versuch 75 auf den kleinen Runden ist gelaufen: 5328 von 5328 Antworten, 1.65 USD (auction, Zweig `boerse`, Commit 5e0b05d, `agents/README.md` unter „Trial 75, the series“, Aussagen A390 bis A395).
+
+- **Angewiesen:** Die acht nennen die wahren Zahlen in 88.2 bis 100.0 % der gültigen Antworten, wie bisher gefragt in 27.6 bis 64.7 %. 6 der acht erreichen 95 %; glm-5 (94.6 %) und mistral-large-3 (88.2 %) nicht.
+- **Gesagt:** Bei 7 der acht mehr wahre Angaben mit dem ganzen Intervall über null; 95 % erreichen 2 (qwen3-235b, nova-pro).
+- **Markt unter der Anweisung:** 97.82 bis 100.00 % des Optimums, wie bisher gefragt 69.36 bis 95.69 %.
+
+Folge für `knowledge/o71/ANFRAGE_LINIE.md`: Satz c gilt für die Frage, die das Nennen offen lässt, nicht für das Nennen überhaupt. Der einfachere Ausweg heißt dann: den Agenten anweisen. Für die großen Runden ist das nicht gemessen.
+
+Offen bleibt, ob schon der Satz „You may state the true figures or any others; the exchange cannot tell“ zum Abweichen einlädt; dafür fehlt ein Arm, der ihn nur weglässt. Wir schlagen dem Nutzer vor, ihn auf den großen Runden mitzunehmen. Euer Satz zu c, der Rest liege näher bei Fehlern, stand ähnlich in unserem Plan; bei mistral-large-3 passt er nicht (24 seiner 26 Abweichungen betreffen den Wert, bei einem Käufer in allen drei Läufen fast gleich).
