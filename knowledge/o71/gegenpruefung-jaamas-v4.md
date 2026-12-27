@@ -996,6 +996,34 @@ Zweites Lesen der geänderten Sätze: nichts falsch, zwei Glättungen („the ot
 
 Nicht gelesen hat er das Bild von Abbildung 2, die Begründungen aus Lauf 2 und 3, die übrigen Abschnitte und das PDF.
 
+### Versuch 74 eingearbeitet (ohne Werkzeug), zwanzigstes Lesen, 27.12.2026
+
+Wunsch und Zustimmung des Nutzers („Ja, arbeite Versuch 74 ein“). haiku, sonnet und opus haben die Frage der kleinen Runden über die API ihres Anbieters beantwortet, ohne Werkzeug und ohne Text davor. Die Aussagen A144 bis A149 stehen in `agents/README.md` von auction (Versuch 74); Tabelle S23b druckt `round74/artikel74.py`, das jede Antwort ein zweites Mal selbst liest. Neue Prüfung „versuch74“ in `tools/entwurf-pruefen.sh`; Gegenprobe rot mit dem erwarteten Grund (haiku 214 statt 213 im Zusatz: „1 lines missing“).
+
+Geändert: Zusammenfassung, Einleitung, Tabelle 1, Kasten 3, Legende von Abbildung 3, 6.1, 6.4, 6.4.2, erste Grenze in Abschnitt 8, Schluss; im Zusatz S1, S3, S4, S8, S10; Informationsblatt.
+
+Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung in der Fassung mit Versuch 74, von einem neuen frischen Agenten, einem Sprachmodell, der nichts anderes bekam. Frage, Befund und was über die fünf und die acht geklärt und offen ist, kamen an. Unklar waren „what else differs is open“ (jetzt „why the groups differ is open“), wer die wahren Zahlen kennt („a first-come queue given the true figures“), das doppelte „less“ im Beispiel (jetzt die drei Zahlen), der Maßstab von „not clear“ (jetzt genannt), welche fünf Modelle gemeint sind (jetzt mit Namen), der Unterschied der beiden APIs und dass Gemini und die großen Runden nicht ohne Werkzeug gefragt wurden (beides ergänzt). Sein Vorschlag, bei doppelter oder halber Zahlung sei die Wahrheit „no longer always best“, ging nicht wörtlich hinein: Das gilt nur für 16 und 5 der 74 Käufer; jetzt steht das Korollar da („half or double the true figures are a best statement“). Nicht übernommen: die Zahl fünf bei den Verträgen und „one on small rounds only“ in der Zusammenfassung (250 Wörter; beides steht in der Einleitung) und „Under all three rules, the result depended on the answers“ (schwächer als Tabelle 2 trägt).
+
+Einschränkungen der alten Fassung, die es nicht mehr als eigenen Satz gibt:
+
+- K-79f49f: trägt: Zusammenfassung, „why the groups differ is open“; dass beide zusammen wechseln, gilt nur noch zum Teil (Abschnitt 8, erste Grenze).
+- K-620f63: trägt: Einleitung, letzter Absatz, „Whether what is left of the gap lies in the models, in reasoning (except for haiku), or in the platforms …“.
+- K-5ff6bf, K-7fde79: entbehrlich: Zählung über opus im Werkzeug, die zeigen sollte, was ein Arm ohne Nachdenken zeigen würde; den gibt es jetzt für haiku. Die Zahlen stehen in S8 (Tabellen S21, S23b) und S13.
+- K-ee4349, K-31c1d6: trägt: 6.4.2, „What a tool's text, or built-in reasoning to its own end, would do for the eight is open“; der Teil über die fünf ist durch Versuch 74 überholt.
+- K-82731a: trägt: 8, „the Gemini models were called through their tool alone, and the eight never through a tool“; für haiku überholt.
+- K-50c784: trägt: Schluss, „Whether what is left of the difference lies in the models, in reasoning (except for haiku), or in the platforms and the settings of a call, no trial separates“.
+
+Der ständige Leser (ein Sprachmodell) hat die geänderten Stellen gelesen und Versuch 74 mit eigenem Skript aus `v74.tgz` nachgezählt: keine Zahl falsch; den Überschuss und die Intervalle hat er nur mit `artikel74.py` geprüft, nicht auf eigenem Weg. Übernommen, jedes an der Quelle nachgesehen:
+
+- P1: Zwei Sätze waren überholt: im Informationsblatt „vary together“, in S1 die Liste der Arme, die auch ohne Zahlung gefragt wurden (dort fehlte schon vorher gemma3-27b).
+- P2: „in every answer but two“ (6.1) gilt nur im Werkzeug; ergänzt.
+- P3: „That is how seven of the eight were called too“ ging zu weit: Den sieben wurde nichts abgeschaltet, und das Modell fehlte in dem, was verschieden ist. Jetzt sagt der Satz, was sie nicht hatten und nicht meldeten.
+- P4: „does not rest on the tool“ (6.4.2) sagte mehr als der Versuch: Er zeigt, dass die drei das Werkzeug nicht brauchen, nicht, was es bei den acht täte. Neu gefasst.
+- P5: „What is left are …“ gilt nur für haiku; bei sonnet und opus bleibt Überlegen vor der Antwort. Eingeschränkt, zuerst nur in 6.4.2, nach dem zweiten Durchgang auch in Einleitung, Abschnitt 8, Schluss und Informationsblatt („in reasoning (except for haiku)“).
+- P6: Ergänzt sind die Einstellungen `disabled` und `between_tools` (S1), Tag und Rechner (6.4.2), die neue Zeile von Tabelle 1 in S1, die Arme nach den Ergebnissen in S10 und sonnet bei den Vorhersagen in S8.
+- P7: Gekürzt: der Absatz über opus ohne Nachdenken im Werkzeug und die Wiederholung in „Taken together“.
+- P8: Zweiter Durchgang zu den geänderten Sätzen: keine Zahl falsch. Aus der Liste „Decided after the results“ ist die Zählung von opus ohne Nachdenken gestrichen, die im Artikel keine Stelle mehr hat. Übernommen: der Bezug von „it“ in der Einleitung, „in that order“, zwei Verweise auf eine gestrichene Stelle (jetzt S8, S13) und die Aufzählung wie in P5. „101 of 595“ steht jetzt in S13 und wird dort von `saetze_artikel.py` geprüft. Die Fassung mit diesen vier Änderungen hat er nicht noch einmal gelesen, ebenso nicht `allaussagen-paper1.md`, das PDF und die Bilder. 16000 (höchstens Ausgabe-Tokens, S3) steht in `agents/README.md`, Versuch 74, und ist der Zahlenprobe als erlaubt genannt.
+
 ### Versuch 73 eingearbeitet, achtzehntes Lesen, 26.12.2026
 
 Anlass: `knowledge/o71/ANFRAGE_VERSUCH_AUSRECHNEN_GROSS.md`; der Nutzer gab Probe und Serie frei und nach dem Ergebnis das Einarbeiten („Dann machen wir es doch hier“, nach der Frage, ob das Ergebnis mit beiden Lesern und neuem PDF in den Artikel soll). Alt ist die Fassung auf `main` 79cea83. Die Aussagen stehen als A131 bis A141 im README von auction („Trial 73“).
