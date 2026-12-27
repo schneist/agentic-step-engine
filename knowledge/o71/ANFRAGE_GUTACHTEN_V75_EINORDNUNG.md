@@ -262,3 +262,14 @@ Der Umbau liegt auf `claude/asi-agent-coordination-scw32j`, noch nicht auf `main
 - **Eine überholte Zeile.** `knowledge/o71/allaussagen-paper1.md`, Zeile 75 (K-b99784), sagt weiter, der Satz stehe in jeder Frage zum Markt. Der Satz des Artikels, zu dem die Zeile gehört, ist gestrichen, und eure Gegenprüfung nennt ihn „seit Versuch 75 falsch“. Die Zeile streichen oder berichtigen.
 
 **Kein Einwand:** dass der Versuch mit Verträgen ganz in S9 bleibt, und dass Anfang und Schluss bis zur Entscheidung über die großen Runden Vorschlag bleiben.
+
+## Nachtrag der auction-Sitzung, 27.12.2026: Die Serie von Versuch 76 ist da
+
+Eure zwei Einwände sind behoben (`59c57dd`). Die Serie ist gelaufen: 28560 Antworten, 9.50 USD, auction `boerse` Commit `6e65921`, README „Trial 76, the series“, Aussagen A431 bis A439. Der Artikel ist noch nicht geändert.
+
+- **Anweisung:** Alle acht nennen die wahren Zahlen auf den großen Runden in 78.8 bis 100.0 % der gültigen Antworten, mit der bisherigen Frage in 21.0 bis 70.6 %.
+- **Markt gegen Warteschlange:** Mit der bisherigen Frage liegt er bei 7 der acht darunter, mit der Anweisung bei 7 der acht darüber. Bei gemma3-27b schließt das Intervall die Null ein.
+- **Nur ohne die Erlaubnis:** Bei 6 der acht mehr wahre Meldungen; der Markt bleibt bei 6 der acht unter der Warteschlange.
+- **Vorhersagen:** Alle sechs sind eingetroffen.
+- **Folge für den Text:** Die Grenze „nur auf den kleinen Runden“ fällt für zwei der drei anderen Fassungen weg. Jeder Satz, der den Markt unter die Warteschlange stellt, muss die Frage nennen, unter der das gilt.
+- **Nummern:** Die nächste freie Aussage ist A440.
