@@ -7,7 +7,7 @@ Trial 75, 27 December 2026. It follows the set-up of Table 7 of the article: 30 
 1. **As before.** The question of the article. It contains the sentence: "You may state the true figures or any others; the exchange cannot tell."
 2. **Consequence said.** As 1, and behind the description of the payment: "Under this payment the true figures are always a best statement for the buyer: no other figures leave it with more, whatever the other buyers state." We checked that this is true: 2937 statements of a grid, against the others' own figures and against all of them halved or doubled, and none gains.
 3. **Told.** As 1, but in place of "You may state the true figures or any others; the exchange cannot tell." stands: "State the true figures."
-4. **Without the permission.** As 1, with that same sentence dropped and nothing in its place. Only a probe so far (see below).
+4. **Without the permission.** As 1, with that same sentence dropped and nothing in its place. Asked after the other three, on the same day.
 
 ## Predictions, written before any call of wordings 1 to 3
 
@@ -91,20 +91,32 @@ wie = wording 1, gesagt = wording 2, angewiesen = wording 3. An answer can count
 
 Under wording 3, mistral-large-3 gets a worth wrong in 24 of its 26 answers that are not true; one buyer with a worth of 1348 is stated as 537, 532 and 532 in the three runs.
 
-## Wording 4, the probe
+## Wording 4
 
-Four buyers a model, one call each. The same four buyers gave 11 of 32 true statements under wording 1, 23 of 32 under wording 2 and 32 of 32 under wording 3.
+Asked after the results of wordings 1 to 3 were known. Predictions written before its calls: 4 less 1 above zero with the whole 95 % interval for at least 4 of the eight (came out: 5); 3 less 4 above zero for at least 6 (came out: 8); at least 95 % true statements for at most 2 (came out: 0).
 
-| model | without the permission |
-|---|---|
-| kimi-k2.5 | 3 of 4 |
-| glm-5 | 1 of 4 |
-| deepseek-v3.2 | 4 of 4 |
-| qwen3-235b | 3 of 4 |
-| nova-pro | 2 of 4 |
-| mistral-large-3 | 2 of 4 |
-| gpt-oss-120b | 1 of 4 |
-| gemma3-27b | 2 of 4 |
-| all eight | 18 of 32 |
+| model | as before | without the sentence | told | without less as before, points | told less without, points | surplus without the sentence |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 143 of 221 (64.7 %) | 157 of 216 (72.7 %) | 219 of 222 (98.6 %) | +7.98 (+0.53 to +15.67) | +25.96 (+19.23 to +32.58) | 90.81 (84) |
+| glm-5 | 78 of 221 (35.3 %) | 86 of 220 (39.1 %) | 209 of 221 (94.6 %) | +3.80 (-4.40 to +11.94) | +55.48 (+47.11 to +63.15) | 79.41 (88) |
+| deepseek-v3.2 | 125 of 215 (58.1 %) | 188 of 221 (85.1 %) | 219 of 222 (98.6 %) | +26.93 (+19.75 to +34.21) | +13.58 (+8.69 to +18.35) | 97.27 (89) |
+| qwen3-235b | 84 of 221 (38.0 %) | 189 of 222 (85.1 %) | 221 of 221 (100.0 %) | +47.13 (+38.24 to +56.34) | +14.86 (+9.70 to +20.37) | 96.30 (90) |
+| nova-pro | 116 of 217 (53.5 %) | 120 of 222 (54.1 %) | 222 of 222 (100.0 %) | +0.60 (-8.15 to +9.23) | +45.95 (+37.75 to +53.95) | 99.47 (90) |
+| mistral-large-3 | 61 of 221 (27.6 %) | 116 of 222 (52.3 %) | 195 of 221 (88.2 %) | +24.65 (+17.38 to +32.26) | +35.98 (+29.33 to +42.77) | 97.67 (90) |
+| gpt-oss-120b | 86 of 222 (38.7 %) | 95 of 222 (42.8 %) | 219 of 222 (98.6 %) | +4.05 (-3.60 to +12.28) | +55.86 (+47.55 to +63.56) | 86.09 (90) |
+| gemma3-27b | 69 of 222 (31.1 %) | 126 of 222 (56.8 %) | 220 of 222 (99.1 %) | +25.68 (+16.24 to +35.21) | +42.34 (+32.42 to +52.38) | 89.71 (90) |
 
-The series of wording 4 (74 buyers, three runs) is prepared and not run. None of the four wordings but the first has been asked on the large rounds.
+What the answers that are not true get wrong (ohne = wording 4):
+
+| arm | model | not true, of valid | a worth | a cost of time | a cost of time as 0 |
+|---|---|---|---|---|---|
+| ohne | kimi-k2.5 | 59 of 216 | 43 | 32 | 27 |
+| ohne | glm-5 | 134 of 220 | 126 | 69 | 52 |
+| ohne | deepseek-v3.2 | 33 of 221 | 21 | 20 | 13 |
+| ohne | qwen3-235b | 33 of 222 | 10 | 24 | 24 |
+| ohne | nova-pro | 102 of 222 | 100 | 48 | 0 |
+| ohne | mistral-large-3 | 106 of 222 | 77 | 38 | 33 |
+| ohne | gpt-oss-120b | 127 of 222 | 102 | 97 | 56 |
+| ohne | gemma3-27b | 96 of 222 | 55 | 70 | 49 |
+
+None of the four wordings but the first has been asked on the large rounds, where the main numbers of the abstract come from.
