@@ -16,11 +16,13 @@ import re
 import subprocess
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 
 LARGE, SMALL, BUYER = "klein-3p-grosser-rabatt-0", "grosser-rabatt-8", 0
 SYSTEMTEXT_68 = "d518c260a44ad5633bb89a8c247d7b814de755aab46a0f15168dc2f7562b6db2"
 AGENT = "17983f6:agents/round66/harrysole/nackt.md"  # branch harrysole-agy-o71-20261218
+WORDINGS = ("wie", "ohne", "gesagt", "angewiesen")  # trial 75
 CONTROLS = ("pivot-doppelt", "pivot-halb", "pivot-aufschlag", "pivot-nachlass", "pivot-vermerk", "ohne-regel")
 # archive, folder of the prompts, spec in agents/, large rounds?
 ARMS = (
@@ -120,6 +122,26 @@ def main(argv):
         total += len(here)
         built[archive, folder] = here
 
+    # trial 75: the archive holds the answers, the questions are held by the sums of agents/round75/fragen.sha256
+    sys.path.insert(0, str(agents / "round75"))
+    import lauf75
+    want = dict(reversed(x.split()) for x in (agents / "round75/fragen.sha256").read_text().splitlines())
+    regeln.cleared = clearing
+    small = melden.draw(json.loads((agents / "round75/wie.json").read_text()))
+    for arm in WORDINGS:
+        spec = json.loads((agents / f"round75/{arm}.json").read_text())
+        here = {f"{r['id']}-k{n}-pivot": melden.prompt(r, n, "pivot", hinweis=spec.get("hinweis")) for r in small for n in range(len(r["orders"]))}
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "prompts").mkdir()
+            for k, v in here.items():
+                (Path(tmp) / "prompts" / f"{k}.txt").write_text(v, newline="\n")
+            if lauf75.digest(Path(tmp)) != want[arm]:
+                print(f"trial 75 {arm}: not the questions that were sent; nothing written", file=sys.stderr)
+                return 1
+        print(f"trial 75 {arm}: {len(here)} questions with the sum of those sent")
+        total += len(here)
+        built["v75", arm] = here
+
     def q(archive, folder, rnd, rule):
         return built[archive, folder][f"{rnd}-k{BUYER}-{rule}"]
 
@@ -127,7 +149,7 @@ def main(argv):
     base = q("v62", "fragen", SMALL, "pivot")
     body = [f"Every call sends one question as one text, with no further turn. The texts are written by a script from the functions that made the "
             f"questions of the series; before writing, it built all {total} questions of these arms again and found each the same, "
-            f"byte for byte, as the file that was sent. What a tool or a platform puts before the question is in Table 1. "
+            f"byte for byte, as the file that was sent (those of B.7 by their checksum). What a tool or a platform puts before the question is in Table 1. "
             f"The names of the stages are German: *reparatur* is a repair, *bericht* a report; *gross* and *klein* mean large and small.", "",
             "### B.1 Large rounds", "", f"The whole question under the pivot rule, for `kunde-{BUYER}` of the round `{LARGE}`:", "", quote(big), ""]
     for name, text in (("pay-as-bid", q("v42", "v42/fragen", LARGE, "pay-as-bid")), ("list prices", q("v45", "v45/fragen", LARGE, "list-price"))):
@@ -140,7 +162,7 @@ def main(argv):
     assert len(d) == 1 and d[0].startswith("What you pay: ")
     body += ["Under **pay-as-bid** the paragraph \"What you pay\" is the one of B.1.", ""]
     assert d[0] == changed(big, q("v42", "v42/fragen", LARGE, "pay-as-bid"))[0]
-    body += ["### B.3 Controls", "", "Only the paragraph \"What you pay\" changes (Section 5).", ""]
+    body += ["### B.3 Controls", "", "Only the paragraph \"What you pay\" changes (Section 5 and S17).", ""]
     names = dict(zip(CONTROLS, ("Scaled, twice the payment", "Scaled, half the payment", "Shifted, 100 more", "Shifted, 100 less",
                                 "The inert sentence", "No payment described")))
     for rule in CONTROLS:
@@ -168,7 +190,7 @@ def main(argv):
     body += ["### B.5 The system text of the crossed arm", "", f"{words} words, sent as the system text; the questions are those of the cells "
              "without it (B.2, or B.4 with room to write out reasoning):", "", quote(st.decode().rstrip("\n")), ""]
     agent = subprocess.run(["git", "-C", str(repo), "show", AGENT], check=True, capture_output=True, text=True).stdout
-    body += ["**The agent definition of the second tool** (opus and sonnet at their low level, Table 1), with no tools, is one sentence:", "",
+    body += ["**The agent definition of the second tool** (opus and sonnet at their low level, Table S42), with no tools, is one sentence:", "",
              quote(agent.split("---\n", 2)[2]), ""]
     a = q("v67", "fragen/einfach", SMALL, "pivot")
     b = q("v67", "fragen/zusammen", SMALL, "pivot")
@@ -176,7 +198,7 @@ def main(argv):
     da, db = changed(base, a), changed(a, b)
     assert len(da) == 4 and all(x.startswith("- order") for x in db + da[2:]) and len(db) == 2
     assert changed(b, c) == changed(base, q("v67", "fragen/alt-pay-as-bid", SMALL, "pay-as-bid"))
-    body += ["### B.6 Figures from contracts (Section 6.5.3)", "", "**A, as contracts.** The goal, the heading of the orders and their lines change:", "",
+    body += ["### B.6 Figures from contracts (S9)", "", "**A, as contracts.** The goal, the heading of the orders and their lines change:", "",
              paragraphs(da[:2]), "", fields(da[2:]), "",
              "**B, in parts.** As A, with these lines of the orders:", "", fields(db), "",
              "**C, in parts, pay-as-bid.** As B, with the paragraph \"What you pay\" of pay-as-bid (B.1).", "",
@@ -190,6 +212,15 @@ def main(argv):
     body += [f"**On the large rounds** B and D are worded the same way, with the periods in milliseconds; B, a question to the market, also gives the time of each stage at each supplier, as in B.1. In D the orders of `kunde-{BUYER}` of the round `{LARGE}` read:", "",
              fields(lines), "",
              "**D', work them out, told of the exchange.** As D, with one paragraph more, after the first:", "", quote(extra[0]), ""]
+    as_before, without, said, told = (q("v75", arm, SMALL, "pivot") for arm in WORDINGS)
+    assert as_before == base, "trial 75: the first wording is not the question of B.2"
+    diffs = [changed(base, x) for x in (without, said, told)]
+    assert all(len(d) == 1 for d in diffs), "trial 75: more than one paragraph changes"
+    permission = melden.FREI
+    assert permission in base and permission not in without and permission not in told and permission in said
+    body += ["### B.7 Four wordings of the question (Section 6.3)", "", f"**As before.** The question of B.2. The permission is its sentence \"{permission}\" "
+             "In each of the other three one paragraph changes.", "", "**Without the permission:**", "", quote(diffs[0][0]), "",
+             "**Consequence said**, the permission kept:", "", quote(diffs[1][0]), "", "**Truth told**, in the place of the permission:", "", quote(diffs[2][0]), ""]
     Path(argv[1]).write_text("## Appendix B: the wording of the questions\n\n" + "\n".join(body), newline="\n")
     print(f"{total} questions compared, 0 differ; system text {words} words")
     return 0

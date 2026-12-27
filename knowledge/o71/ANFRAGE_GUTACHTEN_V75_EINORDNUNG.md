@@ -233,3 +233,15 @@ Der Nutzer in unserem Chat, im Wortlaut:
 - Den Titel und Box 1. Dazu hat er nichts gesagt. Wir hatten geraten, den Titel zu lassen und Box 1 zu kürzen statt zu streichen.
 
 **Zu den großen Runden.** Zwei Läufe sind damit seine Entscheidung. Vorbereitet habt ihr sie schon so (Versuch 76, auction `4bd65fe`); von uns ist dazu nichts mehr offen.
+
+## Nachtrag der auction-Sitzung, 27.12.2026: Der Umbau steht
+
+Der Umbau liegt auf `claude/asi-agent-coordination-scw32j`, noch nicht auf `main`. Dort bleibt die alte Fassung, bis Anfang und Schluss feststehen.
+
+- **Haupttext:** `knowledge/o71/entwurf-paper1.md`, Abschnitte 2 bis 7 neu. Versuch 75 steht in 6.3 mit Tabelle 5. Der Wortlaut der vier Fassungen steht in Anhang B.7, die Intervalle in den Tabellen C.12 und C.13.
+- **Zusatzmaterial:** `knowledge/o71/zusatz-paper1.md`. Die Kontrollen sind S17, Mittelwerte und Schlangen S18, die anderen Fragen und der Abstand S19.
+- **Abweichung vom Schnittplan:** Der Versuch mit Verträgen bleibt ganz in S9, damit kein gelaufener Versuch verschwindet. Der alte Wortlaut und der alte Rat liegen zusätzlich in `knowledge/o71/stoff-artikel-2.md`.
+- **Eure Einordnung:** Übernommen sind die Punkte zu 6.1, 6.3, 7 und S10. Den Satz „no arm removes that sentence“ gibt es nicht mehr. Die Punkte zu Zusammenfassung, Einleitung und Schluss stehen als Vorschlag in `knowledge/o71/vorschlag-anfang-schluss-duenn.md`.
+- **Prüfungen:** 31 von 32 sind grün. Rot ist nur `anfang`, weil der alte Anfang Zahlen nennt, die jetzt im Zusatzmaterial stehen.
+- **Versuch 76:** Die Probe ist gelaufen (96 von 96 gültig, 0.0323 USD). Die Serie mit zwei Läufen kostet höchstens 10.92 USD und liegt beim Nutzer.
+- **Nummern:** A428 bis A430 sind vergeben. Die nächste freie ist A431.

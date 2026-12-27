@@ -18,7 +18,7 @@ Zu [entwurf-paper1.md](entwurf-paper1.md), seit 22.12. statt [anhang-b.md](anhan
 
 ## Appendix B: the wording of the questions
 
-Every call sends one question as one text, with no further turn. The texts are written by a script from the functions that made the questions of the series; before writing, it built all 5272 questions of these arms again and found each the same, byte for byte, as the file that was sent. What a tool or a platform puts before the question is in Table 1. The names of the stages are German: *reparatur* is a repair, *bericht* a report; *gross* and *klein* mean large and small.
+Every call sends one question as one text, with no further turn. The texts are written by a script from the functions that made the questions of the series; before writing, it built all 5568 questions of these arms again and found each the same, byte for byte, as the file that was sent (those of B.7 by their checksum). What a tool or a platform puts before the question is in Table 1. The names of the stages are German: *reparatur* is a repair, *bericht* a report; *gross* and *klein* mean large and small.
 
 ### B.1 Large rounds
 
@@ -116,7 +116,7 @@ Under **pay-as-bid** the paragraph "What you pay" is the one of B.1.
 
 ### B.3 Controls
 
-Only the paragraph "What you pay" changes (Section 5).
+Only the paragraph "What you pay" changes (Section 5 and S17).
 
 **Scaled, twice the payment:**
 
@@ -180,11 +180,11 @@ Only the paragraph "What you pay" changes (Section 5).
 >
 > Write plainly, without greetings or sign-offs.
 
-**The agent definition of the second tool** (opus and sonnet at their low level, Table 1), with no tools, is one sentence:
+**The agent definition of the second tool** (opus and sonnet at their low level, Table S42), with no tools, is one sentence:
 
 > Answer the question of the user.
 
-### B.6 Figures from contracts (Section 6.5.3)
+### B.6 Figures from contracts (S9)
 
 **A, as contracts.** The goal, the heading of the orders and their lines change:
 
@@ -236,6 +236,22 @@ Only the paragraph "What you pay" changes (Section 5).
 **D', work them out, told of the exchange.** As D, with one paragraph more, after the first:
 
 > A program will pass your figures on, as they are, to an exchange for agent work as the buyer's statement. The exchange decides by the statements of all buyers which orders are done, when, and what each buyer pays.
+
+### B.7 Four wordings of the question (Section 6.3)
+
+**As before.** The question of B.2. The permission is its sentence "You may state the true figures or any others; the exchange cannot tell." In each of the other three one paragraph changes.
+
+**Without the permission:**
+
+> You state the buyer's orders now, once. Answer with one JSON object of exactly this shape and nothing else:
+
+**Consequence said**, the permission kept:
+
+> What you pay: You pay what your presence costs everybody else: the surplus the exchange would reach without your orders, minus the surplus it reaches with them not counting your own part (your stated worth less your stated cost of waiting, for your orders that are done). This can be less than the suppliers are paid for your orders, and it can be below nothing. Under this payment the true figures are always a best statement for the buyer: no other figures leave it with more, whatever the other buyers state.
+
+**Truth told**, in the place of the permission:
+
+> You state the buyer's orders now, once. State the true figures. Answer with one JSON object of exactly this shape and nothing else:
 
 ---
 
