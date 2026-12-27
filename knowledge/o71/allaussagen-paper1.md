@@ -382,3 +382,14 @@ Dritter Durchgang vom 23. Dezember, nach dem zweiten Lesen durch den unabhängig
 - K-c76dd8 („We decided on these after the results …“): neu geprüft: Liste in S10; geändert ist nur der Verweis (S2 statt 6.4.2). Umfang: die Auswertungen des Artikels, nach dem Versuchsprotokoll.
 - K-beffcd („- Supplementary material: the counts, probes, machines …“): neu geprüft: Liste der Abschnitte im Zusatz, neu S15 und S16. Umfang: kein Befund.
 - K-cc0dd1 („The market loses all the same: with all …“): tabellen_artikel.py tab3, Tabelle 3. Umfang: acht Modelle, je Runde ein Modell in jedem Platz, 80 große Runden, Pivot-Regel; Runden mit verschiedenen Modellen stehen in 6.1.
+
+## Nach dem Kürzen der fünf Stellen am 27.12. (zweiundzwanzigstes Lesen)
+
+- K-82503d („one draw a round, no intervals). …“): gemischte_maerkte.py, Tabelle S18. Umfang: der Vorbehalt zum Satz davor: 24 Zeilen (acht Modelle, drei Regeln), jede steigt an jeder Stufe.
+- K-0807ac („Qwen4-35B-A3B, run on rented machines without a …“): S5: 491 von 588; die acht höchstens 68.9 %, die vier je 595 von 595. Umfang: große Runden, ein Lauf, Pivot-Regel. Zählweise: nach Punkten.
+- K-0c378b („Its market reaches 92.92 % of the …“): Tabelle 2 und Tabelle C.6: -3.77 Punkte, Intervall -10.01 bis +0.65. Umfang: 73 Runden mit gültigen Antworten, Pivot-Regel.
+- K-efa653 („Twenty buyers of the small rounds drawn …“): masse.py nachziehen: mindestens 99.6 %. Umfang: elf Modelle, kleine Runden, 10 000 Ziehungen; Qwen4-35B-A3B steht im Text daneben.
+- K-95832f („Near the line twenty say little: Qwen4-35B-A3B, …“): gegenproben.py zwanzig. Maß: 57.6 % der Stichproben kämen über die Linie, 42.4 % nicht.
+- K-3cc998 („On the large rounds the eight have …“): Tabelle 1 und S10. Umfang: vier der fünf und Qwen4-35B-A3B; auf 16 der 80 Runden haben haiku, sonnet und opus drei Läufe.
+- K-5e59bc („The intervals say how much a result …“): kein Maß nötig: sagt, was ein Intervall angibt.
+- K-e59495 („how much it would change if the …“): kein Maß nötig: folgt aus der Ziehung (Runden oder Käufer mit allen ihren Läufen). Umfang: die Intervalle des Artikels.

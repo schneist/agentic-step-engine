@@ -337,9 +337,7 @@ under the pivot rule ran to the limit of the context); on the author's computer 
 kimi-k2.5, 1215 of 1764, 68.9 %) and less than the four models of the tools (595 of 595 each). Under pay-as-bid and
 list prices it keeps the given figures 8.93 and 9.01 points less often than under the pivot rule, unlike the four
 models of the tools under pay-as-bid (198 of 594, 1, 4 and 7 of 595); read this way, its count under the pivot rule is
-not shown to come from the rule rather than from returning the figures given, as on the small rounds (Section 6.4). On the small rounds it stated its own orders under the pivot rule in 195 of 221 in
-three runs; these are other rounds with more buyers, so the two
-shares do not show a change of the model. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 %
+not shown to come from the rule rather than from returning the figures given; on the small rounds it states the truth in 205 of 221 answers where no payment is described and in 195 of 221 under the pivot rule (Table 8). The small rounds are other rounds, with fewer buyers, so the two shares under the pivot rule do not show a change of the model. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 %
 (pay-as-bid) and 94.90 % (list prices) of the optimum over the 73, 75 and 73 round-runs with every answer valid
 (pivot: 95 % interval 86.53 to 97.33 from drawing the rounds again); the eight reach 40.77 to 98.17 % under the pivot
 rule (219 to 240 round-runs), and the queue at list prices with true figures (96.24 %, over all 80 rounds) lies inside
@@ -955,7 +953,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   the repetition of B and C of Section 6.5.3 in the other account (20 December), which had none. Two arms of Section 6.4 (the costs of time
   explained, room to write out reasoning) answer objections of reviews of earlier drafts, the crossed trial of Section 6.4 and the calls without the tool the confound of model and way of
   calling, and Section 6.5.3 an objection we expected;
-  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the count of the reasons (S14), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning (S8, S13), the surplus of Qwen4-35B-A3B with built-in reasoning (Section 6.4), and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
+  these arms were designed after the results they qualify were known, and so were the split of the loss (Table 3) and of the time lost by urgency (S12), the count of the reasons (S14), the comparison of the rules in Table 4, who keeps the surplus (S11) and the model that Figure 4 shows, Figure 5, the calculations of Table 5, the rounds with different models and the departures that cost nothing (S7), the comparison of choosing with the pivot market and the choice of the best of the four ways and the limit of 5 points to the queue (Section 6.3), the round that Figure 2 shows, the count of opus's answers without reasoning (S8, S13), the surplus of Qwen4-35B-A3B with built-in reasoning (S2), the market of the small rounds with figures only worked out (S9), the calculations of S15, the choice of the nearest of the eight in S2, and the last questions without the two texts (S13). Thresholds such as 10 points are our choice, not
   derived from a power analysis, and the 90 % threshold of Section 6.5.1 was set after seeing the data.
 - **One family of wordings.** The question says that the agent may state any figures and that the market cannot tell;
   no arm removes that sentence, and the one-sentence reasons are counted by patterns of words, for the eight on the large rounds only, which does not show why a model departs (S14). The pivot rule is stated
@@ -1318,6 +1316,9 @@ haiku, sonnet and opus with their tool's text, three runs; the Gemini models one
 | gemini-hydrogen-low | half | 66 of 74 | 49 | 44 | 4 |
 | gemini-neon-high | twice | 54 of 55 | 41 | 40 | 0 |
 | gemini-neon-high | half | 55 of 55 | 42 | 42 | 0 |
+
+*Few answers suffice to sort these models (to Section 6.5.1).* This draw was made earlier, on 18 December (`agents/masse.py nachziehen`). Twenty buyers drawn from a model's answers under the pivot rule on the small rounds give the same verdict as all its data in at least 99.6 % of 10 000 draws, for each of the eleven models drawn from (haiku, sonnet, opus and the eight). The gap between these models is wide and the threshold of 90 % was set after seeing it, so this shows a stable verdict for these models, not error rates near the threshold. The small rounds
+rank the eight as the large rounds do (rank correlation 0.95) without giving their level (up to 12.9 points apart).
 
 *Twenty answers near the line.* A model that states the truth in 88.0 % of its answers gives at least 18 true ones among 20, so passes the line of 90 %, in 56.3 % of all samples of 20; at the 88.2 % of Qwen4-35B-A3B it is 57.6 % (binomial distribution, answers taken as independent).
 

@@ -996,6 +996,30 @@ Zweites Lesen der geänderten Sätze: nichts falsch, zwei Glättungen („the ot
 
 Nicht gelesen hat er das Bild von Abbildung 2, die Begründungen aus Lauf 2 und 3, die übrigen Abschnitte und das PDF.
 
+### Fünf Stellen gekürzt, drei Hinweise ergänzt, zweiundzwanzigstes Lesen, 27.12.2026
+
+Wunsch des Nutzers („Ja, kürze die fünf Stellen, ergänze die Hinweise, PDF neu“), nach `ANFRAGE_KUERZEN.md` (1f, 1g, 2a, 2b, 2c, 2f) und deren Abschnitt 6 (Punkte a, b, d). Alt ist die Fassung auf `main` 6737db0. Zusammenfassung und Einleitung sind unverändert.
+
+Der Fließtext hat jetzt 16442 Wörter statt 16646 (`kuerzungskarte.py abschnitte`), weniger Ersparnis als die geschätzten 564: Drei Hinweise kamen dazu, und die Einschränkungen in Abschnitt 8 und zu den fünf Stellen blieben.
+
+Der ständige Leser (ein Sprachmodell) hat den Wort-Diff, die geänderten Absätze, Abschnitt 8, 6.5.3 und erstmals Zusammenfassung und Einleitung im heutigen Stand gelesen: keine Zahl falsch, am Anfang nichts falsch. Nicht gelesen: der übrige Artikel, die Anhänge und das PDF; die Ziehung mit 99.6 % hat er nicht nachgerechnet. Seine Vorschläge sind alle übernommen, ohne weiteres Lesen durch ihn:
+
+- R1: Der Hinweis zur Einheit galt zu weit; jetzt nur für den Vergleich der Zeitkosten mit den Werten und nicht für gemma3-27b.
+- R2: Arm D: in den Markt kommen die Zahlen der acht aus dem Versuch auf den großen Runden.
+- R3: Zu Qwen4-35B-A3B steht wieder, dass die Zählung nicht der Regel zugeschrieben werden kann; bei den zwanzig Käufern „small rounds“; die Grenze von 5 Punkten steht wieder in der Liste des nachträglich Beschlossenen.
+- R4: Die vollständige Liste in S10 nennt jetzt auch S9, S15 und die Wahl des nächsten Modells in S2.
+
+Gestrichene Sätze:
+
+- K-2a8cb3: entbehrlich: Die Absätze danach führen Aufträge mit zwei Schritten, Plätze und Rabatte ein.
+- K-a00864: trägt: 6.1, „When the same answers are put together anew (decided on after the results of Table 2 were known)“; dass niemand die anderen kennt, sagt Abschnitt 8.
+- K-d411cc: entbehrlich: Nebenergebnis ohne Folge für Rat oder Schluss; mit Intervallen in Tabelle S17.
+- K-c08b32: trägt: 6.1, „so the count is not shown to come from the rule“.
+- K-43c7ea: entbehrlich: Frage zur Überleitung.
+- K-74dc8e: trägt: 6.5.1, „The gap between them is wide, and the threshold was set after seeing it. Near the line twenty say little“; ganz in S15.
+- K-039c66: entbehrlich: trägt keine Aussage des Artikels; steht in S15.
+- K-d9a509: trägt: Abschnitt 8, „come from 74 buyers in 30 rounds and are not independent“.
+
 ### Gutachten des Gemini-Advisors eingearbeitet und gekürzt, einundzwanzigstes Lesen, 27.12.2026
 
 Wunsch und Zustimmung des Nutzers („Ja, arbeite die Textpunkte ein, kürze und erzeug das PDF neu“). Das Gutachten und die Einordnung P1 bis P15 stehen in `GEMINI_REVIEW_O71_20261227.md`. Eingearbeitet sind P1 bis P13 und die Rechnung zu 3.5; die Haupttabellen bleiben, wie sie sind (P14). Alt ist die Fassung auf `main` 6b66f6e.
