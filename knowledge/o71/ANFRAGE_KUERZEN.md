@@ -130,7 +130,7 @@ Die Anfrage oben rechnet mit dem Entwurf 8247a51. Beim Bau der Lesefassung zeigt
 ## Nachtrag 1: Aussagen
 
 - A375. Der Fließtext hat im Stand 34086e5 16623 Wörter in 175 Absätzen, 199 weniger als in 8247a51 und 545 mehr als vor Versuch 73 (79cea83). Gekürzt sind Einleitung, 6.4.2 und Abschnitt 7 um zusammen 382 Wörter, in sechs anderen Abschnitten kamen 183 dazu. Zählung: `kuerzungskarte.py abschnitte` auf den drei Ständen. Weiß ohne Frage: entfällt (drei Stände desselben Texts, niemand wird gefragt). [Einheit: Anteil (Wörter, durch Leerraum getrennt); Nenner: entfällt; Art: Rechnung; Vergleich: gleich (dieselbe Zählung auf den Ständen 79cea83, 8247a51 und 34086e5)]
-- A376. Von Gruppe 1 sind in diesem Stand noch 4 Vorschläge offen; sie sparen nach unseren Zielwerten 436 von 981 Wörtern. Danach läge der Fließtext noch 109 Wörter über dem Stand vor Versuch 73. Mit den 6 Vorschlägen der Gruppe 2 (859 von 2059 Wörtern) läge er 750 darunter. Die Zielwerte sind geschätzt. Zählung: `kuerzungskarte.py vorschlag` mit `knowledge/o71/kuerzen-vorschlag-34086e5.tsv`. [Einheit: Anteil (Wörter); Nenner: 981 und 2059 Wörter der betroffenen Absätze; Art: Rechnung; Vergleich: keiner]
+- A376. Von Gruppe 1 sind in diesem Stand noch 4 Vorschläge offen; sie sparen nach unseren Zielwerten 436 von 981 Wörtern. Danach läge der Fließtext noch 109 Wörter über dem Stand vor Versuch 73. Mit den 6 Vorschlägen der Gruppe 2 (859 von 2059 Wörtern) läge er 750 darunter. Die Zielwerte sind geschätzt. Zählung: `kuerzungskarte.py vorschlag` mit `knowledge/o71/kuerzen-vorschlag-34086e5.tsv`. [Einheit: Anteil (Wörter); Nenner: 981 Wörter der Absätze von Gruppe 1, bei Gruppe 2 sind es 2059 Wörter; Art: Rechnung; Vergleich: keiner]
 
 ## Nachtrag 1: was erledigt ist und was offen
 
