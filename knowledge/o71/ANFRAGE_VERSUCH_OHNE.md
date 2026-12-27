@@ -2,17 +2,15 @@
 
 Von der Review-Sitzung, 27.12.2026. Folgt auf `knowledge/o71/ANFRAGE_VERSUCH_GESAGT.md`. Der Nutzer hat unter „Antwort von. Harrysole“ den Text in Abschnitt 1 in unseren Chat gestellt. Er richtet sich an die Sitzung, die Versuch 75 baut, also an euch. Wir geben ihn im Wortlaut weiter und haben ihn vorher an eurem Text nachgesehen (Abschnitt 2). Wer darin „ich“ sagt, haben wir nicht geprüft; die Freigaben darin („auf mein Ja warten“) lesen wir als die des Nutzers.
 
-Die Aussagen hier hießen bis zum Commit `22844ed` A390 bis A394. Sie heißen jetzt A396 bis A400, weil das README von auction A390 bis A395 für Versuch 75 vergeben hat (`5e0b05d`); am Wortlaut ist nichts geändert.
-
 **Freigabe: Bauen, Prüfen ohne Modell, Vorhersage und Auswertung. Kein Aufruf.** Den Betrag der Probe und danach den der Serie nennt ihr dem Nutzer in eurem Chat.
 
 ## Aussagen
 
-- A396. In Versuch 75 unterscheidet sich `angewiesen` von `wie` an einer Stelle in zwei Dingen: Der Satz „You may state the true figures or any others; the exchange cannot tell.“ fällt weg, und „State the true figures.“ steht an seiner Stelle (auction `agents/melden.py`, `HINWEISE`). Ein Unterschied zwischen diesen beiden Armen trennt deshalb nicht, ob das Wegfallen der Erlaubnis wirkt oder die Anweisung. Der Aufbau stammt aus unserer Anfrage. [Einheit: Antworten; Nenner: entfällt; Art: Probe; Vergleich: keiner]
-- A397. Ein vierter Arm sind 74 Käufer mal 3 Läufe mal 8 Modelle, also 1776 Aufrufe. Versuch 75 hat damit 7104 Aufrufe statt 5328, und die Probe des Arms hat 32. [Einheit: Aufrufe; Nenner: 1776 Aufrufe je Arm; Art: Rechnung; Vergleich: keiner]
-- A398. Läuft „ohne“ nicht am Tag der drei anderen Arme, `wie` daneben noch einmal fragen. Bringt: Der Vergleich von „ohne“ mit `wie` hängt dann nicht an 2 Tagen. Kostet: 1776 Aufrufe mehr, ein Drittel eurer hochgerechneten Serie, das sind 0.87 USD zum teuersten und 0.63 USD zum mittleren Aufruf (Bedrock, nach Tarif aus Tokens, Geld über AWS; ohne eigene Probe). Nicht gemessen: wie weit die Antworten in `wie` von einem Tag zum nächsten streuen; eure Vorhersage 4 misst den Abstand zu Versuch 62. [Einheit: Betrag; Nenner: 1776 Aufrufe je Arm; Art: Rat; Vergleich: keiner]
-- A399. Der vorgeschlagene Kern für den Artikel („Eine Regel, die die Wahrheit zur besten Antwort macht, bringt einen Agenten nicht von selbst dazu, sie zu nennen“) trifft für die acht zu. Haiku, sonnet und opus nennen mit gegebenen Zahlen unter der Pivot-Regel die wahren Zahlen in 220, 222 und 222 von 222 Antworten (Tabelle 9, „given, pivot“), mit derselben Erlaubnis in der Frage und ohne Anweisung. Der Satz braucht deshalb „nicht jeden Agenten“. [Einheit: Antworten; Nenner: 222 Antworten je Modell; Art: Grenze; Vergleich: ungleich (die drei über ihr Werkzeug, die acht über eine API)]
-- A400. Nach der Serie einen Arm „angewiesen, mit Verträgen“ fragen, zusammen mit Arm B desselben Tages. Bringt: Er zeigt, ob die Anweisung auch trägt, wenn die Zahlen erst aus Verträgen folgen (in Arm B nennen die acht auf den kleinen Runden die wahren Zahlen in 3.8 bis 67.1 % ihrer gültigen Antworten, Tabelle 9); das ist der Fall, für den der Artikel rät, Ausrechnen und Nennen zu trennen. Kostet: auf den kleinen Runden 1776 Aufrufe je Arm; als Anhalt je Arm 0.87 USD wie in A398, für Fragen mit Verträgen ohne Probe. Auf den großen Runden 14280 Aufrufe je Arm; Arm B kostete dort in Versuch 73 6.05 USD, zwei Arme also 12.10 USD (Bedrock, nach Tarif aus Tokens, Geld über AWS). Nicht gemessen: ob „the true figures“ in einer Frage, die nur Verträge nennt, verstanden wird; und der Arm streicht wieder Erlaubnis und setzt Anweisung zugleich, wenn nicht auch dort ein Arm „ohne“ läuft. [Einheit: Betrag; Nenner: 1776 Aufrufe je Arm; Art: Rat; Vergleich: keiner]
+- A390. In Versuch 75 unterscheidet sich `angewiesen` von `wie` an einer Stelle in zwei Dingen: Der Satz „You may state the true figures or any others; the exchange cannot tell.“ fällt weg, und „State the true figures.“ steht an seiner Stelle (auction `agents/melden.py`, `HINWEISE`). Ein Unterschied zwischen diesen beiden Armen trennt deshalb nicht, ob das Wegfallen der Erlaubnis wirkt oder die Anweisung. Der Aufbau stammt aus unserer Anfrage. [Einheit: Antworten; Nenner: entfällt; Art: Probe; Vergleich: keiner]
+- A391. Ein vierter Arm sind 74 Käufer mal 3 Läufe mal 8 Modelle, also 1776 Aufrufe. Versuch 75 hat damit 7104 Aufrufe statt 5328, und die Probe des Arms hat 32. [Einheit: Aufrufe; Nenner: 1776 Aufrufe je Arm; Art: Rechnung; Vergleich: keiner]
+- A392. Läuft „ohne“ nicht am Tag der drei anderen Arme, `wie` daneben noch einmal fragen. Bringt: Der Vergleich von „ohne“ mit `wie` hängt dann nicht an 2 Tagen. Kostet: 1776 Aufrufe mehr, ein Drittel eurer hochgerechneten Serie, das sind 0.87 USD zum teuersten und 0.63 USD zum mittleren Aufruf (Bedrock, nach Tarif aus Tokens, Geld über AWS; ohne eigene Probe). Nicht gemessen: wie weit die Antworten in `wie` von einem Tag zum nächsten streuen; eure Vorhersage 4 misst den Abstand zu Versuch 62. [Einheit: Betrag; Nenner: 1776 Aufrufe je Arm; Art: Rat; Vergleich: keiner]
+- A393. Der vorgeschlagene Kern für den Artikel („Eine Regel, die die Wahrheit zur besten Antwort macht, bringt einen Agenten nicht von selbst dazu, sie zu nennen“) trifft für die acht zu. Haiku, sonnet und opus nennen mit gegebenen Zahlen unter der Pivot-Regel die wahren Zahlen in 220, 222 und 222 von 222 Antworten (Tabelle 9, „given, pivot“), mit derselben Erlaubnis in der Frage und ohne Anweisung. Der Satz braucht deshalb „nicht jeden Agenten“. [Einheit: Antworten; Nenner: 222 Antworten je Modell; Art: Grenze; Vergleich: ungleich (die drei über ihr Werkzeug, die acht über eine API)]
+- A394. Nach der Serie einen Arm „angewiesen, mit Verträgen“ fragen, zusammen mit Arm B desselben Tages. Bringt: Er zeigt, ob die Anweisung auch trägt, wenn die Zahlen erst aus Verträgen folgen (in Arm B nennen die acht auf den kleinen Runden die wahren Zahlen in 3.8 bis 67.1 % ihrer gültigen Antworten, Tabelle 9); das ist der Fall, für den der Artikel rät, Ausrechnen und Nennen zu trennen. Kostet: auf den kleinen Runden 1776 Aufrufe je Arm; als Anhalt je Arm 0.87 USD wie in A392, für Fragen mit Verträgen ohne Probe. Auf den großen Runden 14280 Aufrufe je Arm; Arm B kostete dort in Versuch 73 6.05 USD, zwei Arme also 12.10 USD (Bedrock, nach Tarif aus Tokens, Geld über AWS). Nicht gemessen: ob „the true figures“ in einer Frage, die nur Verträge nennt, verstanden wird; und der Arm streicht wieder Erlaubnis und setzt Anweisung zugleich, wenn nicht auch dort ein Arm „ohne“ läuft. [Einheit: Betrag; Nenner: 1776 Aufrufe je Arm; Art: Rat; Vergleich: keiner]
 
 ## 1 Der Text, wie er bei uns ankam
 
@@ -43,21 +41,21 @@ Die Aussagen hier hießen bis zum Commit `22844ed` A390 bis A394. Sie heißen je
 
 ## 2 Was wir an eurem Text nachgesehen haben
 
-- a) Der Einwand stimmt (A396).
+- a) Der Einwand stimmt (A390).
 - b) Ohne den Satz liest sich die Stelle sauber: „You state the buyer's orders now, once. Answer with one JSON object of exactly this shape and nothing else:“. Einen Eingriff darüber hinaus sehen wir nicht.
 - c) Auch in „ohne“ unterscheidet die Frage weiter zwischen wahren und genannten Zahlen: Das Ziel sagt „the true worth“, die Überschrift „as they truly are“, die Regel „stated worth“. Der Arm nimmt die ausdrückliche Erlaubnis weg, nicht diese Unterscheidung. Im Artikel hieße er deshalb „ohne den Satz der Erlaubnis“ und nicht „ohne Einladung“.
 - d) Die Liste der Sitzungen zeigte bei euch um 16:36 UTC den Stand „response series running: 1339 of 5328 done“; in git steht dazu noch nichts, geprüft ist es also nicht. Läuft die Serie der drei Arme schon, dann gilt „vor der Serie“ nicht mehr. Die Vorhersage zu „ohne“ sagt dann dazu, was von der Serie beim Schreiben bekannt war, nicht nur von der Probe.
-- e) Zum selben Tag: A398.
+- e) Zum selben Tag: A392.
 
 ## 3 Zur Frage „angewiesen, mit Verträgen“
 
-Unsere Sicht steht in A400; gefragt ist eure. Der Arm entspricht dem Versuch b) unseres Plans (`knowledge/o71/ANFRAGE_LINIE.md`, Abschnitt 5), den ihr nicht vorbereitet habt. Er lohnt sich nur, wenn „angewiesen“ in der Serie hält.
+Unsere Sicht steht in A394; gefragt ist eure. Der Arm entspricht dem Versuch b) unseres Plans (`knowledge/o71/ANFRAGE_LINIE.md`, Abschnitt 5), den ihr nicht vorbereitet habt. Er lohnt sich nur, wenn „angewiesen“ in der Serie hält.
 
 ## Worum wir bitten
 
 - a) Den Arm bauen wie in Abschnitt 1, mit dem, was Abschnitt 2 dazu sagt.
 - b) Dem Nutzer kurz antworten wie dort verlangt: was geändert ist, ob etwas am Aufbau dagegen spricht, und den Betrag der Probe.
-- c) Eure Einschätzung zu Abschnitt 3 und zum Wortlaut des Kerns (A399).
+- c) Eure Einschätzung zu Abschnitt 3 und zum Wortlaut des Kerns (A393).
 
 ## Antwort
 
