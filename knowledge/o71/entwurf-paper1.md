@@ -31,13 +31,13 @@ Hoshino u. a. in 2. Was gestrichen ist, steht im [Zusatzmaterial](zusatz-paper1.
 ## Abstract
 
 Language-model agents request scarce computing capacity. To share it by need, a market must learn what each request is
-worth and what waiting costs (its cost of time). Under the Clarke pivot rule, the truth is a best answer. We gave thirteen models a buyer's true figures, explained the rule and asked what they state. Five, through their providers' tools, stated them in at least 99 % of answers; eight, through a cloud API, in 20.7 to 68.9 % of
+worth and what waiting costs (its cost of time). Under the Clarke pivot rule, truth is a best answer. We gave thirteen models a buyer's true figures, explained the rule and asked what they state. Five, through their providers' tools, stated them in at least 99 % of answers; eight, through a cloud API, in 20.7 to 68.9 % of
 valid answers on large rounds; for six, misstated costs of time lost more surplus than misstated worths. On small rounds three
 of the five stayed truthful without their tool (at least 95 %); why the groups differ is open. With truthful agents the market beat a first-come queue given the true figures by under 4 percentage points; with
 seven of the eight it fell below. Simpler payment rules, averages replacing stated costs of time and, on small rounds,
 other questions about the market helped some; none helped all eight. Choosing suppliers in a queue, six did far worse
 than a program using their stated figures; with room to reason, six (not the same six) came within 5 points of the informed queue.
-Asked only to work out figures from contracts, without market, all eight brought the market above that queue on large rounds, not counting rounds with an invalid answer (otherwise shown for five).
+Asked only to work out figures from contracts, without a market, all eight brought the market above that queue on large rounds, not counting rounds with an invalid answer (otherwise shown for five).
 Under all three rules, a market is only as good as its answers: test agents first.
 
 **Keywords:** large language model agents · mechanism design · truthful reporting · Vickrey–Clarke–Groves ·
@@ -61,7 +61,8 @@ always a best answer; the agent is not told so. With the true figures the job wo
 The agent, a language model, states the worth truly and a cost of time of 0. Its one-sentence reason names, among other things, "minimizing the payment".
 Taking the job as one that can wait, the market gives it to the slow supplier. The payment falls from 184 to 41. But the report is
 finished 59 s later, which costs the owner 354 more, and the owner is left with -202. This is one answer in one small round, picked after the results were known (Figure 2 and Box 1).
-Under this rule, the *Clarke pivot*, eight of our thirteen models, this one among them, often depart from the truth. Most of their false statements on our large rounds, each taken alone, cost their owner nothing. The market loses all the same: with all their statements together 1.83 to 59.23 % of its surplus there, by model.
+Under this rule, the *Clarke pivot*, eight of our thirteen models, this one among them, often depart from the truth. Most of their false statements on our large rounds, each taken alone, cost their owner nothing. The market loses all the same: with all their statements together it loses 1.83 to 59.23 % of its surplus there, by model (one model answers for all buyers of a round).
+
 How to ask so that the answer is true is the question of elicitation, and mechanism design does not answer it by
 asking for honesty. It sets the payment so that a true statement is a best answer whatever the others state [Vickrey
 1961 (META); Clarke 1971 (META); Groves 1973 (ABS)]. That argument is made for an agent that maximises. A language model
@@ -76,10 +77,10 @@ We give it as a share of the surplus at true statements; a difference of one *po
 that is best for it by its true figures, so nobody is asked. We call it the *informed queue*. 
 
 Five models (haiku, sonnet, opus and two Gemini models), called through their providers' tools (one of them on the small rounds only), state the true figures under the pivot rule in at least 99 % of their answers. Eight further models, called through a cloud API and answering with a short JSON object, do so
-in 20.7 to 68.9 % of their valid answers (those that can be read as figures) on the large rounds. For six of the eight, misstated costs of time alone cost more surplus there than misstated worths alone; on the small rounds, where question and answer give times in the same unit, this is shown for one of them only. With truthful agents the market gains under 4 points over the informed queue; with seven of the eight it falls below it. Asking pays only if the agents answer
+in 20.7 to 68.9 % of their valid answers (those that can be read as figures) on the large rounds. For six of the eight, misstated costs of time alone cost more surplus there than misstated worths alone; on the small rounds, where question and answer, unlike there, give times in the same unit, this is shown for one of them only. With truthful agents the market gains under 4 points over the informed queue; with seven of the eight it falls below it. Asking pays only if the agents answer
 well; what is lost when they do not is the price of asking.
 
-*Another rule* helps some of them. Against the pivot rule, 4 of the eight reached more surplus under at least one of the other two, list prices or pay-as-bid; under list prices 3 reached less. We made this comparison after the results were known; with all 16 comparisons tested at once, 3 gain and 2 lose (Section 6.2). What pay-as-bid added went to the coordinator, not to the buyers: in nearly every round they
+*Another rule* helps some of them. Against the pivot rule, 4 of the eight reached more surplus under at least one of the other two, list prices or pay-as-bid; under list prices 3 reached less. We made this comparison after the results were known; with all 16 comparisons tested at once, 3 of the eight gain and 2 lose (Section 6.2). What pay-as-bid added went to the coordinator, not to the buyers: in nearly every round they
 together kept less than under the pivot rule.
 
 *Another way to use the agents* could have helped most of them. For six of the eight, the market would have reached more with average
@@ -87,9 +88,9 @@ amounts in place of the costs of time they stated. We also let the agents themse
 same six) ended far below what a program reached with the figures they stated. With room to write out reasoning first, 6 came within 5
 points of the informed queue, at best level with it; the other two came that close when they stated figures without that room and a program chose.
 
-*Another question* about the market makes none of the eight truthful; by the surplus it helps some and hurts others. On the small rounds, from 23.4 to 61.6 % true statements at first, neither the costs of time explained nor room to reason nor a short system text brought any of the eight above 75.0 % of its valid answers.
+*Another question* about the market makes none of the eight truthful; by the surplus it helps some and hurts others. On the small rounds, where they first state the truth in 23.4 to 61.6 % of their valid answers, neither the costs of time explained nor room to reason nor a short system text brought any of the eight above 75.0 % of its valid answers.
 
-*Another task* brings the market above the informed queue. We told the figures as contracts and asked only to work them out, each the sum of at most two amounts, with no market, goal or payment mentioned. On the large rounds the eight then gave the true figures in 65.3 to 99.8 % of their valid answers. Cleared with these figures, the pivot market reaches 98.11 to 100.00 % of its optimum, above the informed queue (96.24 % over all rounds) with each of the eight, if rounds with an invalid answer are left out; if only the buyers with an invalid answer stay away, this is shown for five. Asked about the same contracts under the pivot rule, the eight bring it to 68.10 to 98.84 %.
+*Another task* brings the market above the informed queue. We told the figures as contracts and asked only to work them out, each the sum of at most two amounts, with no market, goal or payment mentioned. On the large rounds the eight then gave the true figures in 65.3 to 99.8 % of their valid answers. Cleared with these figures, the pivot market reaches 98.11 to 100.00 % of its optimum, above the informed queue (96.24 % over all 80 rounds) with each of the eight, if rounds with an invalid answer are left out; if only the buyers with an invalid answer stay away, this is shown for five. Asked about the same contracts under the pivot rule, the eight bring it to 68.10 to 98.84 %.
 
 What a true statement rests on differs among the five. With twice or half the pivot payment described, half or double the true figures, in that order, are a best statement: opus and both Gemini models mostly move there, haiku mostly stays with the true ones, and sonnet lies between. And the five are not always truthful: where no payment is described, two of them often state less than the worth, one of the two mainly when called without the texts that its tool puts before the question.
 
