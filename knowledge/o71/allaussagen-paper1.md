@@ -406,17 +406,20 @@ Der Text ist nach dem Schnittplan gekürzt und Versuch 75 steht in Abschnitt 6.3
 
 - K-5b2b30 („In repeated price competition, agents that post …“): kein Maß nötig: gibt die Quelle wieder. Umfang: „every period“ ist der Ablauf des Spiels in dieser Arbeit (quellen-belege.md, arXiv 2610.21711), keine Zählung von uns.
 - K-6d3234 („In none of these does a language …“): Umfang: die im Absatz davor genannten Arbeiten zu Märkten für Rechenleistung, nach ihren Texten in quellen-belege.md; keine Aussage über andere Arbeiten.
-- K-817936 („To our knowledge, from a search of …“): Umfang: die im Satz genannten Quellen und Jahrgänge; der Satz sagt selbst „to our knowledge“ und nimmt EC 2026 aus.
 - K-2d3d6e („the last row calls three of the …“): Zählweise: abgezählt in Tabelle 1, letzte Reihe: haiku, sonnet, opus ohne ihr Werkzeug.
 - K-de1996 („Box S2 there lists all of them. …“): Umfang: die Arme des Artikels und des Zusatzmaterials; Box S2 hat eine Zeile je Versuch, die Kosten-Tabelle von S4 (kosten_artikel.py) dieselben Versuche.
 - K-94b25b („Because each of the eight has two …“): Umfang: 16 Vergleiche in Tabelle 4 (8 Modelle, 2 Regeln), sonst 8; gerechnet in intervalle.py und round75/auswertung75.py.
 - K-656562 („Reading the last whole object instead moves …“): Umfang: die Anteile und Überschüsse der acht in den genannten Tabellen; gerechnet mit nachlesen_tabelle.py (auction), Ausgabe in agents/README.md dort, größte Änderung 2.40 Punkte. Tabelle 5 ist nicht darunter und im Satz nicht genannt.
+- K-4467da („For Table 5, where at most 7 …“): Zählweise: round75/auswertung75.py, Zeilen „invalid“, höchster Wert 7 (kimi-k2.5 und deepseek-v3.2). Umfang: 32 Zellen, 8 Modelle mal 4 Fassungen.
+- K-f62379 („For 4 of 64 comparisons of the …“): Umfang: 64 Vergleiche in S15, gegenprobe_ungueltig.py, aus den Tabellen 3, 4, S37 und C.6; Tabelle 5 ist nicht darunter.
 - K-7e5db4 („On the small rounds we therefore described …“): Umfang: „only“ meint den Absatz, der sich ändert; anhang-b-paper1.py baut die Fragen aller Kontrollen neu und vergleicht sie Byte für Byte. „every“ gehört zur Meldung nach dem Korollar, Anhang A.3.
 - K-655c17 („Few buyers tell this apart: with the …“): Zählweise: kontrollen_genau.py, am Löser geprüft, abgezählt: 16 und 5 von 74 Käufern der kleinen Runden (S17). kein Maß nötig: die Zahl steht im Satz.
-- K-2d4094 („Whether opus works the payment out or …“): Umfang: opus, sechs Fassungen der Zahlung ohne die verschobenen; Box S1: Ausrechnen und Rückrechnen sagen dort dasselbe voraus. Grenze, keine Zählung.
+- K-e582d7 („Whether opus works the payment out or …“): Umfang: opus, sechs Fassungen der Zahlung ohne die verschobenen; Box S1: Ausrechnen und Rückrechnen sagen dort dasselbe voraus. Grenze, keine Zählung.
+- K-750059 („haiku does not always return the figures …“): Umfang: haiku, große Runden, ein Lauf, pay-as-bid: 198 von 594 (Tabelle 2, tabellen_artikel.py tab4).
 - K-bb770d („The truth is not every model's default …“): Zahl im Satz entbehrlich: der nächste Satz nennt beide Modelle mit Zählung. Umfang: ohne beschriebene Zahlung, opus ohne den Text des Werkzeugs (127 von 222) und gemini-neon-high (10 von 55), im nächsten Satz mit Zahlen; Tabelle S40.
 - K-dfcd03 („With no payment described, opus without its …“): Umfang: die Bedingung „no payment described“ ist der Arm ohne-regel; Zahlen aus kontrollen_genau.py, Tabelle S40.
 - K-1ac8f8 („both then state less than the worth. …“): Maß: opus im Mittel 79.6 und 75.7 % des Werts, gemini-neon-high im Median 53.9 % (S17).
+- K-f838b5 („The other three state it in nearly …“): Umfang: haiku, sonnet und gemini-hydrogen-low ohne beschriebene Zahlung; Tabelle S40. Die Zählungen stehen im Satz.
 - K-379a9b („The rows of Table 2 are the …“): Zählweise: Reihen von Tabelle 2 abgezählt: haiku, sonnet, opus, gemini-hydrogen-low und die acht.
 - K-585832 („Shape and colour: the way of calling, …“): Umfang: „only in part“ ist eine Grenze, keine Zählung; getrennt ist der Weg des Aufrufs für haiku, sonnet und opus auf den kleinen Runden (Abschnitt 6.3).
 - K-64b4eb („Qwen4-35B-A3B, which we ran on rented machines, …“): Zählweise: Reihen von Tabelle 2 und Tabelle S43, nach Punkten: 83.5 % gegen 20.7 bis 68.9 % der acht und mindestens 99 % der vier. Umfang: große Runden, ein Lauf; „no difference … shown“: Tabelle C.6, -3.77 (-10.01 bis +0.65). kein Maß nötig: die Zahl steht im Satz.
@@ -424,17 +427,24 @@ Der Text ist nach dem Schnittplan gekürzt und Versuch 75 steht in Abschnitt 6.3
 - K-0e48ec („- consequence said: the question with the …“): Umfang: Zitat aus melden.py, HINWEISE; „always“ und „no other figures“ gelten nach Satz 1 unter der Pivot-Regel, wie die Frage sie beschreibt.
 - K-b2f2a4 („The eight on the small rounds under …“): Umfang: Legende von Tabelle 5; tabellen_artikel.py tab5 prüft die 74 Käufer, drei Läufe und 83 bis 90 Runden-Läufe.
 - K-0df120 („Without the permission 5 of the eight …“): Zählweise: round75/auswertung75.py, nach Intervallen: 5 der acht mit dem ganzen Intervall, 4 davon auch mit allen 8 zugleich (A410). Umfang: 8 Modelle, je 215 bis 222 gültige Antworten je Arm.
+- K-6be430 („The market gains for 5 as well …“): Umfang: 8 Modelle, nach Intervallen: 5, davon 3 mit allen 8 zugleich (deepseek-v3.2, mistral-large-3, gemma3-27b); Tabelle C.13.
 - K-8bb540 („But none of the eight reaches 95 …“): Umfang: die acht im Arm ohne den Satz, höchster Anteil 85.1 % (A412); Zählweise: nach Punkten.
 - K-88b49c („So the permission has a part in …“): Zahl im Satz entbehrlich: „these models“ sind die im Satz davor gezählten. Umfang: die 5 der acht aus dem Satz davor, „all of them“ die Abweichungen, die auch ohne den Satz bleiben (höchstens 85.1 % wahr; A413).
 - K-4486cd („With the consequence said 7 of the …“): Zählweise: round75/auswertung75.py, nach Intervallen: 7 der acht, 5 auch mit allen 8 zugleich (A403). Umfang: 8 Modelle.
-- K-592db8 („The surplus rises for 4 of the …“): Zählweise: round75/auswertung75.py, nach Intervallen, 30 Runden neu gezogen (A426).
+- K-526424 („The surplus rises for 4 of the …“): Zählweise: round75/auswertung75.py, nach Intervallen, 30 Runden neu gezogen (A426).
+- K-78cdd7 („the second and the last also with …“): Umfang: 8 Modelle, Tabelle C.13: mit allen 8 zugleich qwen3-235b und gpt-oss-120b.
 - K-d604da („Told to state the truth, the eight …“): Umfang: 8 Modelle, je 216 bis 222 gültige Antworten; mit dem ganzen Intervall, auch mit allen 8 zugleich (A401, A411).
+- K-600276 („The market reaches 97.82 to 100.00 % …“): Umfang: 8 Modelle, nach Intervallen: 8, davon 5 mit allen 8 zugleich; Tabelle C.13.
+- K-4c9307 („The instruction brought more true statements than …“): Umfang: 8 Modelle, drei Vergleiche nach Intervallen; Tabelle C.12 (A428).
+- K-25f12a („The consequence was said only together with …“): Umfang: vier Fassungen, melden.py HINWEISE; eine Fassung „Folge ohne Erlaubnis“ gibt es nicht.
+- K-17fdd5 („The rule by itself, with none of …“): Umfang: Arm ohne, die acht, höchster Anteil 85.1 % (A412); „these sentences“ sind Erlaubnis, Folge und Anweisung.
 - K-e37445 („On the large rounds, where the main …“): Umfang: die acht auf den großen Runden; die Serien der Versuche 62 und 70 bis 73 haben zum Markt nur die Frage mit der Erlaubnis (A414). Versuch 76 fragt danach, bisher nur als Probe.
 - K-a60caf („With the costs of time explained, or …“): Umfang: die acht, kleine Runden, zwei Arme; höchster Anteil 75.0 % (Tabelle S39). neu geprüft: die Fassung ohne Kosten der Zeit steht nicht im Satz, der Satz nennt die Erlaubnis als Bedingung.
 - K-29f703 („By the surplus the first helps 2 …“): Zählweise: frage_ueberschuss.py, Tabelle S3c, nach Intervallen: erklärt 2 der acht besser und keines schlechter, mit Platz 3 besser und 2 schlechter. Umfang: 8 Modelle, kleine Runden.
 - K-8b1104 („The five get the same permission and …“): Umfang: haiku, sonnet, opus und die zwei Gemini-Modelle unter der Pivot-Regel, mindestens 99 % der Antworten (Tabelle 2, Tabelle S40); melden.py stellt ihnen dieselbe Frage. „all the same“ heißt trotzdem.
 - K-ba6522 („without the tool, through their provider's API, …“): Umfang: haiku ohne Denken, 222 von 222 Antworten (S8, round74); „all“ ist diese Zählung.
 - K-b084c6 („Giving the eight a short system text, …“): Umfang: die acht in den drei Armen des gekreuzten Versuchs, Tabelle S3a, höchster Anteil 75.0 %. neu geprüft: Tabelle S3a noch einmal angesehen, qwen3-235b mit Systemtext liegt nicht darüber.
+- K-9f686f („On the small rounds the share of …“): Zählweise: round75/auswertung75.py, nach Intervallen: 5 der acht ohne den Satz (A410), alle acht unter der Anweisung (A401). Umfang: 8 Modelle.
 - K-8dc1ba („how much of the departures on the …“): kein Maß nötig: der Satz sagt, dass die Größe nicht gemessen ist (A414).
 - K-388023 („Under the pivot rule the question also …“): Umfang: jede Frage unter der Pivot-Regel, Absatz „What you pay“ (Anhang B.1 und B.2). kein Maß nötig: Wortlaut der Frage.
 - K-478bb0 („The controls and the wordings of Section …“): Umfang: Versuche 61, 62 (Kontrollen) und 75; ihre Aufrufe stehen in kosten_artikel.py unter den kleinen Runden.

@@ -34,13 +34,50 @@ MEHR = (("| model | small rounds:", "C.10", "To Section 6.1: the loss by the cos
          "under the pivot rule, and their difference; the last entry says where the interval lies"),
         ("| model | departing costs", "C.11", "To Section 6.1: the stated costs of waiting that depart from the true one on the large rounds under "
          "the pivot rule, and those of them stated as 0"))
+WORTLAUT = {  # trial 75: name of the difference in auswertung75.py -> column
+    "said less as before": "consequence said less as before", "without less as before": "without the permission less as before",
+    "told less as before": "truth told less as before", "told less said": "truth told less consequence said", "told less without": "truth told less without the permission"}
+
+
+def wortlaute(auction):
+    """Tables C.12 and C.13: the differences between the wordings, read from the tables that round75/auswertung75.py prints."""
+    out = subprocess.run([sys.executable, str(Path(auction) / "agents/round75/auswertung75.py")], capture_output=True, text=True, check=True).stdout
+    werte, kopf = {"share": {}, "surplus": {}}, []
+    for z in out.split("\n"):
+        if z.startswith("| model"):
+            kopf = [x.strip() for x in z.strip("| ").split("|")]
+            art = "surplus" if "surplus: " in z else "share"
+        elif z.startswith("| ") and kopf:
+            zellen = [x.strip() for x in z.strip("| ").split("|")]
+            for k, v in zip(kopf[1:], zellen[1:]):
+                name = k.removeprefix("surplus: ").removesuffix(", points")
+                if name in WORTLAUT:
+                    werte[art].setdefault(name, {})[zellen[0]] = v.split(" [")[0]
+    offen = {}
+    for z in out.split("\n"):
+        name, _, rest = z.partition(": ")
+        art, name = ("surplus", name.removeprefix("surplus, ")) if name.startswith("surplus, ") else ("share", name)
+        if name in WORTLAUT and "zero" in rest:
+            offen[art, name] = {m for m in werte[art][name] if f"{m} (not with all 8 at once)" in rest}
+    tab = []
+    for art in ("share", "surplus"):
+        namen = [n for n in WORTLAUT if n in werte[art]]
+        modelle = list(werte[art][namen[0]])
+        assert len(modelle) == 8 and all(list(werte[art][n]) == modelle for n in namen), (art, namen)
+        zeilen = ["| model | " + " | ".join(WORTLAUT[n] for n in namen) + " |", "|---|" + "---|" * len(namen)]
+        for m in modelle:
+            zeilen.append(f"| {m} | " + " | ".join(werte[art][n][m] + (" \u2020" if m in offen.get((art, n), ()) else "") for n in namen) + " |")
+        tab.append((namen, zeilen, [n for n in namen if (art, n) not in offen]))
+    return tab
+
+
 KOPF = ("| model | a cost of time understated | a worth understated | costs of time kept less worths kept |", "|---|---|---|---|")
 INTRO = """The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons."""
+Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, Tables C.10 and C.11 to Section 6.1, and Tables C.12 and C.13 to Section 6.3. Only Table C.3 is adjusted for several comparisons; Tables C.12 and C.13 mark what an adjustment changes."""
 
 
 def main(argv):
@@ -54,7 +91,7 @@ def main(argv):
         missing = [x for x in t["rules"].split("\n") if x not in text]
         print(f"draft: {len(missing)} lines of Table 4 missing, first {missing[0]}" if missing else "draft: Table 4 stands there as printed")
         return 1 if missing else 0
-    out = ["## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40 and the comparison of the rules", "", INTRO, ""]
+    out = ["## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40, the comparison of the rules and the wordings of the question", "", INTRO, ""]
     z = subprocess.run([sys.executable, str(Path(argv[0]) / "agents" / "zaehlweise.py")], capture_output=True, text=True, check=True).stdout
     zeilen = [x[:x.index("| kept ")] + "|" for x in z.split("\n") if "| kept " in x]
     zeilen = [x.replace(": below zero", "").replace(": above zero", "").replace(": zero inside", "") for x in zeilen]
@@ -71,6 +108,12 @@ def main(argv):
             print(f"zaehlweise.py: {len(block)} tables for {nr} instead of 1", file=sys.stderr)
             return 1
         out += [f"**Table {nr}.** {title}.", "", block[0].strip(), ""]
+    (n1, share, ohne1), (n2, surplus, ohne2) = wortlaute(argv[0])
+    assert not ohne1 and ohne2 == ["told less as before"], (ohne1, ohne2)
+    out += ["**Table C.12.** To Section 6.3: true statements of the eight on the small rounds in the four wordings of the question, differences in points. "
+            "\u2020: the interval does not hold zero, but it does with the 8 comparisons of the column tested at once.", "", *share, "",
+            "**Table C.13.** To Section 6.3: the surplus in the same trial, in % of the optimum, differences in points, over the rounds with a run in which every "
+            "answer is valid in both wordings, each round counted once. \u2020 as in Table C.12 (not calculated for truth told less as before).", "", *surplus, ""]
     Path(argv[1]).write_text("\n".join(out), newline="\n")
     return 0
 

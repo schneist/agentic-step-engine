@@ -88,7 +88,7 @@ Qwen4-35B-A3B: temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at mo
 and for gemma3-27b run locally: temperature 1.0, top_p 0.95, top_k 64 (the defaults of the model developer's reference code), at most
 8000 output tokens, seed = run.
 
-*What each row of Table 1 was asked.* haiku, sonnet and opus: with the texts one run on the large rounds (three on 16 of them) and three on the small rounds and in S9; without both texts three on the small rounds, one on the large rounds and
+*What each row of Tables 1 and S42 was asked.* haiku, sonnet and opus: with the texts one run on the large rounds (three on 16 of them) and three on the small rounds and in S9; without both texts three on the small rounds, one on the large rounds and
 one in S9. Where the two texts are replaced by an empty one, about 620 tokens that describe the environment stay, and a median of 42 or 46 more in the cloud session of 24 December (S13). opus at times reports no reasoning (S8, S13).
 gemini-hydrogen-low was asked on the small and the large rounds; the tool's own text there is 10647 input tokens for a one-word question. The eight had three runs in every trial but the last arm of the agent queue (S6). Qwen4-35B-A3B: three runs on the small rounds under the pivot rule, with no payment and under twice the payment,
 the same three texts in three runs without the costs of time, one run with built-in reasoning (pivot rule, twice the payment), one on the large rounds under each rule on rented machines and one more under the pivot rule on the author's computer, and three in each arm of
@@ -344,10 +344,10 @@ the eight fall there. How many of the eight stay below the queue, leave less sur
 pay-as-bid, and lose more by the costs of time than by the worths does not change, and neither do the counts drawn from Table 4
 (`agents/nachlesen_tabelle.py`, `agents/intervalle.py --letzte`).
 
-*Which intervals draw what.* The intervals of Tables 2 to 5, S37 and S38, of Figures 3 and S3, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table S41 and S9 draw buyers. Of those of S2, the one for the true statements of gemma3-27b in two ways does, and those of the distance to Qwen4-35B-A3B are given both ways; the others there draw rounds.
+*Which intervals draw what.* The intervals of Tables 2 to 4, S37 and S38, of Figures 3 and S3, of Appendix C and of the crossed trial draw rounds; Appendix C describes the draws. The intervals of Table S41 and S9 draw buyers. Of those of S2, the one for the true statements of gemma3-27b in two ways does, and those of the distance to Qwen4-35B-A3B are given both ways; the others there draw rounds.
 
 *Which script prints which table.* All are in the folder `agents` of the repository `schneist/auction`, branch `boerse`: Tables 2, S39, S40 and S3a
-`tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table S37 `tabelle_warteschlangen.py`; Table S38
+`tabellen_artikel.py`; Table 3 `zerlegung_verlust.py`; Table 5 `tabellen_artikel.py`, its differences and intervals in Tables C.12 and C.13 `round75/auswertung75.py`; Table 4 and the tables of Appendix C `intervalle.py`; Table S37 `tabelle_warteschlangen.py`; Table S38
 `round72/auswertung72.py`; Table S41 `vergleich67.py`; the points of Figure 3 `abbildung1_neu.py`; the surplus per question in S19 `frage_ueberschuss.py`; Table S2b `qwen4_denken.py`. Figure 1 is computed and drawn by `knowledge/o71/abbildung-regeln.py` in the repository `schneist/agentic-step-engine`; Figure 2 is drawn, and its figures are checked against the raw answers, by `knowledge/o71/abbildung-ablauf.sh` there; Figure 3 is drawn by `knowledge/o71/abbildung-modelle.py` and Figure S3 computed and drawn in `knowledge/o71/reparaturen` there; Figure S2, Figure S1 and Tables S24 and S25 come from `knowledge/o71/geldfluss` there. Tables S29 and S30 come from `knowledge/o71/begruendungen` there, which also checks Box 1 and the case in the Introduction.
 
 ### S5 A self-hosted model on the large rounds (to Section 6.1)
@@ -867,15 +867,10 @@ answers in both arms, with 95 % intervals from 2000 draws of these buyers.
 in 216, 216 and 220 of 222 answers. Under pay-as-bid with the same contracts (C) they seldom do (Table S41). So they work the figures out and state them where the rule rewards it, and depart where it charges what is stated. The gap between the two rules is about as large as with the figures given (within 4.95 points; no interval of
 this difference is drawn). Renaming the figures as contracts (A) lowers the count by at most 4.05 points (below). Without the guidelines, and without both texts, the pattern is the same (one run each; S8).
 
-*The eight.* Asked only to work the figures out (D), five of the eight give the true figures in more than 90 % of their valid
-answers; deepseek-v3.2, nova-pro and gemma3-27b do so in 71.3 to 88.3 %. Under the pivot rule, telling every figure in two parts
-(B against A, same day) lowers the count for four, with the whole interval below zero: kimi-k2.5, deepseek-v3.2, nova-pro and
-gemma3-27b, by 21.72 to 31.54 points. For kimi-k2.5 adding alone does not explain the fall, read this way: it gives the true figures in 218 of 219 valid answers in D. For the other three part of it may be
-arithmetic, and we do not read it as a choice. The other differences, that of A to the figures given, the surplus and the predictions written before the calls are in the supplementary
-material (below).
+*The eight* follow below, with the difference of A to the figures given, the surplus and the predictions written before the calls.
 
 Read this way, the objection that the agents only return figures they are given does not hold for haiku, sonnet and
-opus. Each figure is the sum of at most two parts, though (Section 7).
+opus. Each figure is the sum of at most two parts, though.
 
 haiku states sums it had to work out (B) and departs under pay-as-bid (C), and yet it does not follow a scaled pivot payment (S17). This fits a
 model that recognises a pivot payment and does not take in the factor, or one that states the true figures unless the rule plainly charges what is stated; the two are not separated.
@@ -886,9 +881,7 @@ With the figures of D the market reaches 98.11 to 100.00 % of the optimum there.
 
 Errors remain. The eight give the true figures in 65.3 to 99.8 % of their valid answers in D, up to 74 of 1785 answers are invalid, and a single round can fall to 8.3 % of its optimum. D and B differ in the goal, the market and the rule at once, so we do not say which of them makes the difference.
 
-*More on the eight, and the predictions.*
-
-The arms are those of S9, the counts those of Table S41.
+*More on the eight, and the predictions.* The counts are those of Table S41.
 
 *The eight.* Asked only to work the figures out (D), five of the eight give the true figures in more than 90 % of their
 valid answers (kimi-k2.5, glm-5, qwen3-235b, mistral-large-3, gpt-oss-120b); deepseek-v3.2, nova-pro and gemma3-27b in
@@ -1038,7 +1031,7 @@ other four do so in at most 7.1 % (Table C.5). Under list prices all eight do so
   of six cases, smaller in one (haiku under list prices, 0.06 against 0.09 points) and much smaller for sonnet under pay-as-bid (1.29 against
   3.12 points); three runs give a rough standard deviation only. For Qwen4-35B-A3B two runs under the pivot rule on two
   machines and days give 491 and 479 of 588 own orders (on the small rounds two machines, three runs each, differ by
-  1.40 points, supplementary material S3); the spread between runs on one machine is not measured on the large rounds; the same program, settings and seed gave no identical answer text on the
+  1.40 points, S3); the spread between runs on one machine is not measured on the large rounds; the same program, settings and seed gave no identical answer text on the
   two machines in a probe of 8 questions.
 - **Predictions written before the calls, not registered outside.** The first trials of the models of the tools, from 7 to 9 December, had no written predictions: with haiku, sonnet and opus the three rules on the large rounds (Table 2), their repetition on 16 of these rounds and pay-as-bid on the small rounds (Table S41), and with gemini-hydrogen-low the pivot rule and pay-as-bid on the large rounds. From 16 December on, the predictions of every arm were written in the
   experiment log under version control before its calls (commit times are set by our machines, not attested by anyone
@@ -1293,7 +1286,7 @@ not a payment is not counted as payment. The true statements and the other two r
 same models. We decided on the count after the results were known; the sentences of haiku, sonnet, opus, the Gemini models and Qwen4-35B-A3B and those of the small rounds are not counted.
 
 *One question, answered by 14 models.* Table S30b gives what each model answered to the question of Box 1, in a small round under the pivot rule: the figures of every run and the reason of run 1, word for word. We picked no answer, but we did
-pick the round after the results were known (Section 4), so the table illustrates; the counts are in Table S40. The ways of calling differ (Table 1): haiku, sonnet and opus are shown without their tool's text (with it they state the same figures in every run), the Gemini models in the second tool, Qwen4-35B-A3B on
+pick the round after the results were known (Section 4), so the table illustrates; the counts are in Table S40. The ways of calling differ (Tables 1 and S42): haiku, sonnet and opus are shown without their tool's text (with it they state the same figures in every run), the Gemini models in the second tool, Qwen4-35B-A3B on
 the author's computer, and the eight through the cloud API without a system text. The last two columns are calculated for run 1, with the other two buyers stating their true figures.
 
 **Table S30b.** The answers of 14 models to the question of Box 1: worth and cost of waiting as stated in each run (true: 475 and 6), the reason given in run 1, and what the buyer then pays and is left with.
@@ -1531,8 +1524,7 @@ twice and under half the pivot payment (best: about 50 and about 200).
 *When the payment changes*, haiku stays with the true figures, opus follows the payment, and sonnet lies between. What counts are the buyers for whom the truth stops being a best statement when the others are truthful, 16 under twice the payment and 5 under half of it, in three runs. There haiku states the truth in 44 of 48 and 14 of 15 answers, sonnet in 16 of 48 and 4 of 15, and opus in 2 of 46 valid answers of 48 and 0 of 15. Over all buyers haiku
 states it in 207 to 222 of 222 answers under all five versions of the paragraph on the payment (the pivot rule, twice and half of it, the inert sentence, no payment), and opus moves to the best
 level (median 50.0 % and 200.0 %). This level is read from the stated worth alone (40 to 60 % and 160 to 240 % of the true one); where it is reached, opus and both Gemini models mostly scale the costs of time as well (S15). The inert sentence moves none of the three (222, 221 and 222 of
-222). Without the tool's text haiku still stays and opus still follows, while sonnet's median comes nearer the best level under twice the payment and lies at the true figures under half of it (Table S40; supplementary
-material S8).
+222). Without the tool's text haiku still stays and opus still follows, while sonnet's median comes nearer the best level under twice the payment and lies at the true figures under half of it (Table S40; S8).
 
 The two Gemini models follow like opus, and they also follow the shifted payments, which haiku, sonnet and opus were not asked: gemini-hydrogen-low
 is at the best level in 72 and 73 of 74 answers there (65 and 66 under the scaled payments), gemini-neon-high
@@ -1549,7 +1541,7 @@ model, nor sonnet.
 (Proposition 1). They part when the payment is scaled.
 
 *Few answers suffice to sort these models.* Twenty buyers of the small rounds drawn from a model's answers under the pivot rule give the same verdict as all its data (true statements in at least 90 % of the answers, or not) in at least 99.6 % of 10 000
-draws, for each of the eleven models we drew from (haiku, sonnet, opus and the eight). The gap between them is wide, and the threshold was set after seeing it. Near the line twenty say little: Qwen4-35B-A3B, at 88.2 %, would pass in 57.6 % of samples by calculation (S15). The verdict holds for the wording that was asked: told to state the true figures, mistral-large-3 states them in 88.2 % of its answers too, against 27.6 % with the question as before (Table 5).
+draws, for each of the eleven models we drew from (haiku, sonnet, opus and the eight). The gap between them is wide, and the threshold was set after seeing it. Near the line twenty say little: Qwen4-35B-A3B, at 88.2 %, would pass in 57.6 % of samples by calculation (S15). The verdict holds for the wording that was asked: told to state the true figures, seven of the eight pass the 90 %; with the question as before none did (Table 5).
 
 *Where no payment is described.* What does a model state when it is not told what it will pay? A model that returns the figures states the truth here too (Box S1); for the others we predicted nothing. The truth is not every model's default. opus without the tool's text and the
 guidelines states it in 127 of 222 answers (203 with them) and gemini-neon-high for 10 of the 55 buyers it
@@ -1644,7 +1636,7 @@ ended within 5 points of the informed queue: choosing with room for 6, stating w
 holds zero. We decided on this comparison after the results, and it is not like with like: the questions of the market gave no room to reason on these rounds, and concern all orders of a buyer at once.
 Room costs more: over the eight, 1000 calls cost 0.38 instead of 0.16 USD for choosing and 0.86 instead of 0.22 USD for stating, because the models write more.
 
-*What each repair reaches.* Figure S3 puts the repairs of Section 6.2 and S18 side by side; we decided on it after the results. A change of the task follows in S9 and is not in the figure.
+*What each repair reaches.* Figure S3 puts the repairs of Section 6.2 and S18 side by side; we decided on it after the results. A change of the task is in S9 and not in the figure.
 By the estimates, average amounts for the costs of time reach the highest of the four shares in the market for 6 of the eight (not nova-pro, where the pivot rule does,
 nor qwen3-235b, where list prices do), but for gpt-oss-120b that is only 69.09 %, and no gain over the pivot rule is shown. They end within 5 points of
 the informed queue for 5. In the agent queue, choosing with room is the highest for the 6 models that it brings within 5 points. None of the four arms there and none of the four ways in the market (the three rules and the averages) comes within 5 points
@@ -1661,7 +1653,7 @@ the difference of two points; Tables 4, S37 and S38 give some of these. Dashed: 
 
 This section holds the changes to the question that came before the four wordings of Section 6.3. It asks first whether they bring the eight to the truth, or at least to more surplus, and then what the gap between the five and the eight rests on, because what closes it would be a repair too. On the small rounds the five, through their tools, state the truth in at least 99 % of their answers, the eight in 23.4 to 61.6 %. The two groups differ in
 the model and in the way of calling at once: the five have the text of their tool before the question and reason before they answer; the eight are called without a text, and seven of them report no reasoning. The arms are
-those of Box S2, on the small rounds if nothing else is said (more in S1 to S3). A question that leaves the market out follows in S9.
+those of Box S2, on the small rounds if nothing else is said (more in S1 to S3). A question that leaves the market out is in S9.
 
 *Does another question help the eight?* We changed the question in three ways, each time for all eight: the costs of time are explained; they are left out; or the agent may write out its reasoning first. With the costs of time explained or with room to reason, and in the crossed trial (S3), none of the eight exceeds 75.0 % true statements among its valid answers (Tables S39 and S3a). With the costs of time left out, a true statement needs only the worth, so we compare it with the worths below.
 By the surplus lost, the first change helps some, and the third helps some and hurts others. With the costs of time explained the loss is smaller for 2 of the eight (nova-pro, gemma3-27b) and larger for none. With room to reason

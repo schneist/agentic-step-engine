@@ -12,14 +12,14 @@ Zu [entwurf-paper1.md](entwurf-paper1.md). Der englische Teil ist erzeugt, nie v
 
 ---
 
-## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40 and the comparison of the rules
+## Appendix C: intervals for Tables 2 to 4, S3a, S39 and S40, the comparison of the rules and the wordings of the question
 
 The rounds are drawn again with replacement (40 000 draws, the same for every model and column of a table); the answers and
 runs of a round stay together, because its buyers share suppliers and setting. Each cell gives the number of the table in the
 text and the 2.5 % and 97.5 % points. The answers are held fixed, so what a further run of the same round would change is not in
 the intervals; where every answer of a cell is the same, the interval has no width, which does not say that a further answer
 could not differ. Tables C.1 and C.2 belong to Tables 2 and 3 of the text, Table C.3 to Table 4, Tables C.4 and C.5 to
-Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, and Tables C.10 and C.11 to Section 6.1. Only Table C.3 is adjusted for several comparisons.
+Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 to C.9 to Tables S39, S3a and S40, Tables C.10 and C.11 to Section 6.1, and Tables C.12 and C.13 to Section 6.3. Only Table C.3 is adjusted for several comparisons; Tables C.12 and C.13 mark what an adjustment changes.
 
 **Table C.1.** Table 2 with intervals: the large rounds.
 
@@ -201,6 +201,32 @@ Sections 6.1 and 6.2, Table C.6 to Sections 6.1 and 6.2 and to S18, Tables C.7 t
 | mistral-large-3 | 568 | 299 | 52.6 % (47.2 to 58.1) |
 | gpt-oss-120b | 665 | 205 | 30.8 % (27.4 to 34.3) |
 | gemma3-27b | 788 | 643 | 81.6 % (77.5 to 85.4) |
+
+**Table C.12.** To Section 6.3: true statements of the eight on the small rounds in the four wordings of the question, differences in points. †: the interval does not hold zero, but it does with the 8 comparisons of the column tested at once.
+
+| model | consequence said less as before | without the permission less as before | truth told less as before | truth told less consequence said | truth told less without the permission |
+|---|---|---|---|---|---|
+| kimi-k2.5 | +23.67 (+16.33 to +30.86) | +7.98 (+0.53 to +15.67) † | +33.94 (+26.98 to +40.73) | +10.28 (+6.73 to +14.13) | +25.96 (+19.23 to +32.58) |
+| glm-5 | +11.07 (+1.21 to +20.61) † | +3.80 (-4.40 to +11.94) | +59.28 (+52.61 to +65.68) | +48.21 (+39.55 to +56.89) | +55.48 (+47.11 to +63.15) |
+| deepseek-v3.2 | +14.08 (+5.14 to +23.14) | +26.93 (+19.75 to +34.21) | +40.51 (+34.69 to +46.63) | +26.43 (+21.07 to +32.06) | +13.58 (+8.69 to +18.35) |
+| qwen3-235b | +58.84 (+50.01 to +67.82) | +47.13 (+38.24 to +56.34) | +61.99 (+53.33 to +70.56) | +3.15 (+0.46 to +6.31) † | +14.86 (+9.70 to +20.37) |
+| nova-pro | +42.92 (+35.56 to +51.00) | +0.60 (-8.15 to +9.23) | +46.54 (+38.77 to +54.82) | +3.62 (+0.89 to +7.24) † | +45.95 (+37.75 to +53.95) |
+| mistral-large-3 | +10.86 (+2.88 to +19.07) † | +24.65 (+17.38 to +32.26) | +60.63 (+53.68 to +67.49) | +49.77 (+43.11 to +56.44) | +35.98 (+29.33 to +42.77) |
+| gpt-oss-120b | +49.55 (+43.84 to +55.25) | +4.05 (-3.60 to +12.28) | +59.91 (+53.42 to +66.21) | +10.36 (+6.02 to +15.00) | +55.86 (+47.55 to +63.56) |
+| gemma3-27b | +4.05 (-2.25 to +10.67) | +25.68 (+16.24 to +35.21) | +68.02 (+58.22 to +77.29) | +63.96 (+54.76 to +73.00) | +42.34 (+32.42 to +52.38) |
+
+**Table C.13.** To Section 6.3: the surplus in the same trial, in % of the optimum, differences in points, over the rounds with a run in which every answer is valid in both wordings, each round counted once. † as in Table C.12 (not calculated for truth told less as before).
+
+| model | consequence said less as before | without the permission less as before | truth told less as before | truth told less without the permission |
+|---|---|---|---|---|
+| kimi-k2.5 | +6.26 (+1.09 to +12.88) † | +0.59 (-9.96 to +8.90) | +10.65 (+5.01 to +17.98) | +10.06 (+1.77 to +21.42) |
+| glm-5 | +0.54 (-11.60 to +13.63) | -0.22 (-12.25 to +11.66) | +18.88 (+8.99 to +31.11) | +19.11 (+10.85 to +28.88) |
+| deepseek-v3.2 | +1.56 (-8.00 to +10.01) | +12.84 (+5.03 to +21.68) | +15.52 (+8.39 to +24.20) | +2.69 (+0.35 to +5.54) † |
+| qwen3-235b | +15.85 (+3.94 to +35.08) | +13.48 (+1.77 to +31.33) † | +17.18 (+5.05 to +36.37) | +3.70 (+0.13 to +9.86) † |
+| nova-pro | +4.04 (+0.23 to +11.03) † | +3.51 (-0.09 to +10.40) | +4.04 (+0.23 to +11.03) | +0.53 (+0.04 to +1.22) † |
+| mistral-large-3 | +7.95 (-0.62 to +17.95) | +19.09 (+9.27 to +31.43) | +21.41 (+10.97 to +34.27) | +2.33 (+0.82 to +4.29) |
+| gpt-oss-120b | +24.68 (+17.45 to +32.67) | +12.04 (+2.73 to +21.41) † | +25.94 (+18.28 to +34.39) | +13.90 (+9.21 to +18.92) |
+| gemma3-27b | -6.33 (-18.08 to +2.11) | +20.35 (+7.75 to +37.63) | +30.64 (+12.38 to +55.90) | +10.29 (+3.34 to +19.34) |
 
 ---
 

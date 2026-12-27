@@ -1240,7 +1240,7 @@ Sätze der alten Fassung, die es nicht mehr gibt:
 
 ## Umbau zur dünnen Fassung (27. Dezember)
 
-Gegen den Stand 9e48ea7. 322 Sätze der alten Fassung haben keinen ähnlichen Satz im neuen Entwurf, 240 davon stehen im Zusatzmaterial. Die Zeilen mit mehreren Kennungen sind je Abschnitt vergeben, nachdem die Sätze des Abschnitts durchgesehen waren; einzeln steht, was eine Aussage des Haupttexts betrifft.
+Gegen den Stand 9e48ea7. 320 Sätze der alten Fassung haben keinen ähnlichen Satz im neuen Entwurf, 235 davon stehen im Zusatzmaterial. Die Zeilen mit mehreren Kennungen sind je Abschnitt vergeben, nachdem die Sätze des Abschnitts durchgesehen waren; einzeln steht, was eine Aussage des Haupttexts betrifft.
 
 - K-f3ce24 („Bichler, Shabalin and Wolf [2013 (ABS)] find …“): entbehrlich: die Quelle ist gestrichen; sie trug den Absatz über Versuche mit Menschen, nicht unsere Ergebnisse.
 - K-d18190 („Pricing menus for latency [McDougall and Sankaralingam, …“): entbehrlich: zwei Arbeiten ohne Auktion, gestrichen; der Absatz über Rechenleistung nennt weiter die nächsten Arbeiten.
@@ -1280,8 +1280,7 @@ Gegen den Stand 9e48ea7. 322 Sätze der alten Fassung haben keinen ähnlichen Sa
 - K-30afc3: entbehrlich: Überleitung des alten Abschnitts 6.5, jetzt in S17 (alter Abschnitt 6.5).
 - K-adf260, K-66d128, K-df2c7b, K-32a98b, K-fb7b33: entbehrlich: Einzelheit zu den Kontrollen in S17; der Haupttext sagt mit „mostly“ und den Zählungen der 16 und 5 Käufer nur, was dort gezählt ist (alter Abschnitt 6.5.1).
 - K-9c9923, K-428a47, K-e1f449, K-2341c6, K-efa653: entbehrlich: Einzelheit zu den Kontrollen in S17; der Haupttext sagt mit „mostly“ und den Zählungen der 16 und 5 Käufer nur, was dort gezählt ist (alter Abschnitt 6.5.1).
-- K-3bdc14, K-0ee2a4, K-0563b3, K-0b8cf8, K-26ee45: entbehrlich: Einzelheit zum Arm ohne beschriebene Zahlung in S17; der Haupttext nennt die zwei Modelle mit ihren Zählungen und keine Ursache (alter Abschnitt 6.5.2).
-- K-07e60d: entbehrlich: Einzelheit zum Arm ohne beschriebene Zahlung in S17; der Haupttext nennt die zwei Modelle mit ihren Zählungen und keine Ursache (alter Abschnitt 6.5.2).
+- K-3bdc14, K-0563b3, K-0b8cf8, K-26ee45, K-07e60d: entbehrlich: Einzelheit zum Arm ohne beschriebene Zahlung in S17; der Haupttext nennt die zwei Modelle mit ihren Zählungen und keine Ursache (alter Abschnitt 6.5.2).
 - K-e18f1c, K-46168a, K-15c789, K-cf15df, K-ef452e: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
 - K-566bfc, K-54b2ae, K-fefda3, K-30c293, K-9d3ca8: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
 - K-9d01e3, K-556690, K-70cf84, K-b3f1fa, K-6e07f0: entbehrlich: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon (alter Abschnitt 6.5.3).
@@ -1291,18 +1290,28 @@ Gegen den Stand 9e48ea7. 322 Sätze der alten Fassung haben keinen ähnlichen Sa
 - K-4d9efe, K-1340b0, K-14113d, K-206ea7, K-8f4883: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
 - K-10b71e: entbehrlich: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block (alter Abschnitt 7).
 - K-e73ba4, K-be164f, K-2c454e, K-c1a34a, K-07ebcc, K-dab323, K-1d0bb1, K-90460f, K-236b96: Sätze ohne einschränkendes Wort, alter Abschnitt 2: mit den gestrichenen Arbeiten entfallen.
-- K-2aa4a4, K-948805, K-973607, K-e9417e, K-342e1b, K-d9673c, K-a97a13, K-6adc96, K-c9315c: Sätze ohne einschränkendes Wort, alter Abschnitt 4: Kasten 1 und Tabelle 1 gekürzt; ganz in Anhang B und Tabelle S42.
+- K-2aa4a4, K-948805, K-973607, K-e9417e, K-342e1b, K-d9673c, K-a97a13, K-6adc96, K-c9315c, K-98b913: Sätze ohne einschränkendes Wort, alter Abschnitt 4: Kasten 1 und Tabelle 1 gekürzt; ganz in Anhang B und Tabelle S42.
 - K-de7b27, K-c16481, K-01d652, K-b358bb, K-60d029, K-6481a5, K-4f573e, K-50b733, K-b30f13, K-c7c4fe, K-71c25a: Sätze ohne einschränkendes Wort, alter Abschnitt 5: Aufbau und Vorhersagen der Kontrollen stehen ganz in S17; der Haupttext nennt die Zahlungen, die 16 und 5 Käufer, an denen man sie unterscheidet, und dass Ausrechnen und Rückrechnen nicht getrennt sind.
 - K-388062: Sätze ohne einschränkendes Wort, alter Abschnitt 6.1: Verweis.
 - K-ec47ce, K-d68247: Sätze ohne einschränkendes Wort, alter Abschnitt 6.2: mit Abbildung S2 in S11.
 - K-7aa58b, K-9be051, K-d5f7fe, K-6a47fd, K-656923, K-15c559, K-ac5516, K-111c42, K-c3cd94, K-4fe787, K-0fd12b, K-7badae, K-9e9bc4, K-f1e1ae, K-4c4ae0, K-6c6bc6, K-b2834e, K-4d4b8c, K-7fadea, K-4218e0, K-232956, K-cf0802, K-db1dd3, K-d76edc, K-02331d, K-604513, K-b64d7c, K-e2577c, K-31d295, K-6f753a, K-a6dc10, K-0c8b80, K-d5d653, K-abc736, K-b17b17, K-9e4800, K-8befc5, K-eb488f, K-408180, K-c18147, K-1ab795, K-f546af: Sätze ohne einschränkendes Wort, alter Abschnitt 6.3: Mittelwerte und Schlangen stehen als Ganzes in S18, mit dieser Einschränkung; Abschnitt 6.2 sagt nur, dass es sie dort gibt, und nennt kein Ergebnis.
 - K-942273, K-825e5b, K-cf40c6, K-eecd1d, K-4836ba: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4: Überleitung des alten Abschnitts 6.4, jetzt in S19.
 - K-d00a3e, K-b5374c, K-fd8916, K-a2c377, K-40d881, K-48760f, K-910a01, K-f1a3af, K-050582, K-40eaaa, K-ccf932, K-0e5aca: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4.1: steht in S19; Abschnitt 6.3 sagt dazu nur „none of the eight exceeds 75.0 %“ und zählt den Überschuss nach Intervallen.
-- K-2a7b41, K-032139, K-cc7080, K-b50909, K-290887, K-0ac65b, K-2e562d: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4.2: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache.
+- K-2a7b41, K-032139, K-cc7080, K-290887, K-0ac65b, K-2e562d: Sätze ohne einschränkendes Wort, alter Abschnitt 6.4.2: steht in S19; Abschnitt 6.3 sagt „settled only in part“ und „these we cannot separate“ und führt keine Ursache.
 - K-8132d3, K-53766c, K-75ed1f: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5: Überleitung des alten Abschnitts 6.5, jetzt in S17.
 - K-23ca26, K-038b6b, K-2ce6d9, K-2ab59d, K-e6a8b4, K-d53bd4, K-9f3a1c, K-95832f: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.1: Einzelheit zu den Kontrollen in S17; der Haupttext sagt mit „mostly“ und den Zählungen der 16 und 5 Käufer nur, was dort gezählt ist.
 - K-e77712, K-6c6ac4, K-78a240, K-2b3674, K-d5dc7a, K-f85b08, K-ccee80: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.2: Einzelheit zum Arm ohne beschriebene Zahlung in S17; der Haupttext nennt die zwei Modelle mit ihren Zählungen und keine Ursache.
-- K-ff1fde, K-dff863, K-563aa3, K-9a6e00, K-1f0fc0, K-7aeb6d, K-6fc142, K-ef3fb8, K-650038, K-532c06, K-72691a, K-8b8d24, K-725176, K-8c7391, K-eef40a, K-9bb323, K-22b407, K-066621, K-854551, K-7f2bb4, K-804b78, K-3a1223, K-2603c7, K-1f87b5: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.3: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon.
+- K-ff1fde, K-dff863, K-563aa3, K-9a6e00, K-7aeb6d, K-6fc142, K-ef3fb8, K-650038, K-532c06, K-72691a, K-8b8d24, K-725176, K-8c7391, K-eef40a, K-9bb323, K-22b407, K-066621, K-854551, K-7f2bb4, K-804b78, K-3a1223, K-2603c7, K-1f87b5: Sätze ohne einschränkendes Wort, alter Abschnitt 6.5.3: der Versuch mit Verträgen steht als Ganzes in S9, mit dieser Einschränkung; der Haupttext nennt kein Ergebnis davon.
 - K-59c90a, K-869d5d, K-42935a, K-8e25af, K-82447a, K-f95832, K-2a01bd, K-e4a563, K-c35b34, K-afe51f, K-850ef6, K-b3c304, K-b05ab9, K-5c96dc, K-f0a7d3, K-2c04fd, K-f1b9f8, K-02db2d, K-e32903, K-082658, K-036bab, K-1f9af4, K-7682ff, K-f0c080: Sätze ohne einschränkendes Wort, alter Abschnitt 7: der Teil mit den Ratschlägen ist aus dem Artikel genommen und liegt im Wortlaut in stoff-artikel-2.md; der Haupttext gibt den Rat nicht mehr, der kurze Absatz im Schluss folgt mit eigenem Block.
 - K-9e7a4b, K-8737d5, K-3eb911, K-9df321, K-309785, K-0a912b, K-a89a87, K-9f7bcd, K-13791d, K-c1a710, K-00058f, K-b5b708: Sätze ohne einschränkendes Wort, alter Abschnitt 8: Grenzen gestrafft; ausführlich in S10.
 - K-9b5a34: Sätze ohne einschränkendes Wort, alter Abschnitt ## Appendices: Übersicht gekürzt.
+
+### Der ständige Leser zur dünnen Fassung (27. Dezember)
+
+Gelesen hat er die Abschnitte 2 bis 7 mit Tabellen, S17 bis S19 und den Vorschlag für Anfang und Schluss ganz, S1, S4, S9, S10, S14, S15 und die Anhänge B und C in Teilen. Nicht gelesen: S2, S3, S5 bis S8, S11 bis S13, S16, Anhang A, die Bilder, die Quellen zu Abschnitt 2. 27 Punkte, alle an den Daten nachgesehen.
+
+- Übernommen: 1 bis 5, 7 bis 13, 15 bis 17, 19 bis 27. Neu dazu gekommen sind Anhang B.7 (Wortlaut der vier Fassungen, geprüft gegen die Prüfsummen der gesendeten Fragen) und die Tabellen C.12 und C.13 (Intervalle).
+- Punkt 6 (Satz zur Neuheit): die weggefallene Bedingung „with controls that make other statements best“ steht wieder da; neu gesucht ist nicht.
+- Punkt 9: Für Tabelle 5 sind die zweite Leseweise und die zweite Zählweise nicht gerechnet; der Text sagt es.
+- Nicht übernommen: 14 (Kasten 3 verweist für den Satz ohne Wirkung auf S17, wo das Ergebnis steht) und 18 (S19 grenzt sich im ersten Satz schon ab).
+- Die Sätze, die beim Einarbeiten neu entstanden sind, hat er noch nicht gelesen.
