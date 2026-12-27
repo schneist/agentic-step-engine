@@ -15,7 +15,7 @@ from pathlib import Path
 
 ORT = Path(__file__).parent
 GRUPPEN = [("none", "No hurry"), ("deadline", "Deadline"), ("waiting", "Waiting costs")]
-ENDEN = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Exchange keeps", "#e8722c"), ("suppliers", "Suppliers get", "#8a8a8a"),
+ENDEN = [("buyers", "Buyers keep", "#257de0"), ("exchange", "Coordinator keeps", "#e8722c"), ("suppliers", "Suppliers get", "#8a8a8a"),
          ("time", "Lost to time", "#00a383"), ("undone", "Orders not done", "#d2d2d2")]
 INK, MUTED = "#191919", "#555555"
 
@@ -119,7 +119,7 @@ def main():
         for x, yy, name, v in schrift:
             text(x, yy, name); text(x, yy + 20, f"{v:.1f}")
         text(x0, TOP + H + 4 * GAP + 24, "True worth of all orders = 100", MUTED)
-    Path(sys.argv[1]).write_text('<svg xmlns="http://www.w3.org/2000/svg" width="980" height="510" viewBox="0 0 980 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
-        f'aria-label="Where the worth of the orders goes, by urgency: {faelle[0][2]} and {faelle[1][2]}">\n<rect width="980" height="510" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
+    Path(sys.argv[1]).write_text('<svg xmlns="http://www.w3.org/2000/svg" width="996" height="510" viewBox="0 0 996 510" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
+        f'aria-label="Where the worth of the orders goes, by urgency: {faelle[0][2]} and {faelle[1][2]}">\n<rect width="996" height="510" fill="#ffffff"/>\n' + "\n".join(o) + "\n</svg>\n")
 
 main()
