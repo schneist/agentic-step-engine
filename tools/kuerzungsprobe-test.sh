@@ -69,6 +69,19 @@ echo "- K-0123ab („No arm falls …“); K-0123ac („All …“): x.py. Umfan
 probe uebernommen 1 "„neu geprüft: …“ fehlt; sie lautet: x.py. Umfang: zwei Arme." --neu "$d/alt.md" "$d/neu.md" --bericht "$d/z.md" --bericht-alt "$d/alt-r.md"
 sed -i 's/$/ neu geprüft: beide Arme gezählt./' "$d/z.md"; probe neu-geprueft 0 "0 ohne Antwort" --neu "$d/alt.md" "$d/neu.md" --bericht "$d/z.md" --bericht-alt "$d/alt-r.md"
 probe alt-ganz 2 "tools/kuerzungsprobe.py" --ganz "$d/neu.md" --bericht-alt "$d/alt-r.md"
+# L#142: any, whatever und cannot zählen, und ein Satz über eine Regel braucht die Suche nach einem Gegenbeispiel
+printf '# T\nUnder list prices such a buyer gains by any statement that gets it served.\n' > "$d/r.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/r.md" | grep -o 'K-[0-9a-f]*'); probe any 1 "(any): Under list prices" --ganz "$d/r.md"
+echo "- $k: Umfang: jede Meldung." > "$d/z.md"; probe any-ohne 1 "Antwort ohne „Gegenbeispiel gesucht: oder keine Regel:“" --ganz "$d/r.md" --bericht "$d/z.md"
+echo "- $k: Umfang: jede Meldung. Gegenbeispiel gesucht: gegenbeispiele.py, 0 von 15." > "$d/z.md"; probe any-ja 0 "0 ohne Antwort" --ganz "$d/r.md" --bericht "$d/z.md"
+printf '# T\nWhatever the arm, the time is counted. The agent cannot see it.\n' > "$d/r.md"; probe whatever-cannot 1 "2 Sätze mit only" --ganz "$d/r.md"
+# L#147: zwei gleiche Zahlen von Modellen
+printf '# T\nWithout it, six of the eight stated the truth more often, but with six the market stayed below.\n' > "$d/s.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/s.md" | grep -o 'K-[0-9a-f]*')
+echo "- $k: Zählweise: Intervalle." > "$d/z.md"; probe sechs 1 "Antwort ohne „dieselben: oder keine Modelle:“" --ganz "$d/s.md" --bericht "$d/z.md"
+echo "- $k: Zählweise: Intervalle. nicht dieselben: x.py." > "$d/z.md"; probe sechs-verschwiegen 1 "nicht dieselben Modelle, und der Satz sagt es nicht" --ganz "$d/s.md" --bericht "$d/z.md"
+echo "- $k: Zählweise: Intervalle. dieselben: x.py." > "$d/z.md"; probe sechs-gleich 0 "0 ohne Antwort" --ganz "$d/s.md" --bericht "$d/z.md"
+printf '# T\nWithout it, six of the eight stated the truth more often, but with six (not the same six) the market stayed below.\n' > "$d/s.md"; k=$("$here/kuerzungsprobe.py" --ganz "$d/s.md" | grep -o 'K-[0-9a-f]*')
+echo "- $k: Zählweise: Intervalle. nicht dieselben: x.py." > "$d/z.md"; probe sechs-gesagt 0 "0 ohne Antwort" --ganz "$d/s.md" --bericht "$d/z.md"
+printf '# T\nTwo of our models gain under two rules, and Section 6.2 and 6.2 say so.\n' > "$d/s.md"; probe sechs-regeln 0 "0 Sätze" --ganz "$d/s.md"
 g() { git -C "$here/.." show "$1:knowledge/o71/$2" > "$d/$3" 2> /dev/null; }
 if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d2dbe7 zusatz-paper1.md c.md; then
   probe echt-ausgabe 1 "median 485 to 6717 output tokens" "$d/a.md" "$d/b.md" "$d/c.md" --abschnitt "### 6.2"
@@ -79,7 +92,7 @@ if g 7d2dbe7^ entwurf-paper1.md a.md && g 7d2dbe7 entwurf-paper1.md b.md && g 7d
   probe echt-only 1 "opus only without its tool's text" --neu "$d/a.md" "$d/b.md"
   g aa22799^ entwurf-paper1.md a.md; g aa22799 entwurf-paper1.md b.md; g aa22799 zusatz-paper1.md c.md; g aa22799 gegenpruefung-jaamas-v4.md r.md
   probe echt-sammel 1 "K-78edd5 (höchstens 50 % seiner Wörter in einem neuen Satz, steht in c.md; nur Sammelantwort" "$d/a.md" "$d/b.md" "$d/c.md" --alle --bericht "$d/r.md"
-  probe echt-unveraendert 1 "K-863518 (no; Antwort ohne „Umfang:“)" --ganz "$d/a.md" --bericht "$d/r.md"
+  probe echt-unveraendert 1 "K-863518 (any, no; Antwort ohne „Umfang:“)" --ganz "$d/a.md" --bericht "$d/r.md"
   probe echt-modelle 1 "lowered the surplus lost for six of the eight" --neu "$d/a.md" "$d/b.md"
 else echo "kuerzungsprobe: Fassungen vom 22.12. nicht in diesem Klon, 6 Proben ausgelassen"; fi
 echo "kuerzungsprobe: $n Proben grün"

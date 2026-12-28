@@ -975,12 +975,12 @@ lessons:
   - { id: "L#139", type: lesson, status: recorded, source: "findings.md#L#139", verified: 2026-12-26, title: "entwurf-pdf: jede Dezimalzahl des Anfangs steht in den Ergebnissen", files: [tools/anfang-zahlen.py, tools/entwurf-pdf.sh] }
   - { id: "L#140", type: lesson, status: recorded, source: "findings.md#L#140", verified: 2026-12-26, title: "Ein Befehl für alle Prüfungen des Entwurfs, zugleich, vor dem PDF", files: [tools/entwurf-pruefen.sh, tools/entwurf-pruefen-test.sh, tools/entwurf-pdf.sh] }
   - { id: "L#141", type: lesson, status: recorded, source: "findings.md#L#141", verified: 2026-12-26, title: "zweig-stand meldet einen fehlenden Hook; Wirkung des Stop-Hooks prüfen", files: [tools/sitzung-hooks.sh, tools/zweig-stand.sh] }
-  - { id: "L#142", type: lesson, status: recorded, source: "findings.md#L#142", verified: 2026-12-27, title: "any, whatever und cannot sind Allaussagen", files: [tools/kuerzungsprobe.py] }
-  - { id: "L#143", type: lesson, status: recorded, source: "findings.md#L#143", verified: 2026-12-27, title: "Jeder Arm nennt Vergleichsarm und Änderungen, Test bei zwei", files: ["schneist/auction:agents/melden.py"] }
-  - { id: "L#144", type: lesson, status: recorded, source: "findings.md#L#144", verified: 2026-12-27, title: "Eigene Nummernreihe je Sitzung, freie A-Nummern im Werkzeug", files: [tools/freie-nummern.sh] }
-  - { id: "L#145", type: lesson, status: recorded, source: "findings.md#L#145", verified: 2026-12-27, title: "Hochrechnung nennt Tarif und billigeren Weg", files: ["schneist/auction:agents"] }
-  - { id: "L#146", type: lesson, status: recorded, source: "findings.md#L#146", verified: 2026-12-27, title: "Neue Reihe in Tabelle S4: alte Sätze zum Aufbau durchgehen", files: [tools/entwurf-pruefen.sh] }
-  - { id: "L#147", type: lesson, status: recorded, source: "findings.md#L#147", verified: 2026-12-27, title: "Zwei gleiche Zählungen: dieselben Modelle oder nicht", files: [tools/kuerzungsprobe.py] }
+  - { id: "L#142", type: lesson, status: recorded, source: "findings.md#L#142", verified: 2026-12-28, title: "any, whatever und cannot sind Allaussagen", files: [tools/kuerzungsprobe.py, "schneist/auction:agents/gegenbeispiele.py"] }
+  - { id: "L#143", type: lesson, status: recorded, source: "findings.md#L#143", verified: 2026-12-28, title: "Jeder Arm nennt Vergleichsarm und Änderungen, Test bei zwei", files: ["schneist/auction:agents/melden.py", "schneist/auction:tests/test_arms.py"] }
+  - { id: "L#144", type: lesson, status: recorded, source: "findings.md#L#144", verified: 2026-12-28, title: "Eigene Nummernreihe je Sitzung, freie A-Nummern im Werkzeug", files: [tools/freie-nummern.sh, tools/freie-nummern-test.sh, knowledge/o71/ANFRAGE_NUMMERN_REVIEW.md] }
+  - { id: "L#145", type: lesson, status: recorded, source: "findings.md#L#145", verified: 2026-12-28, title: "Hochrechnung nennt Tarif und billigeren Weg", files: ["schneist/auction:agents/tarifzeile.py", "schneist/auction:agents/tarife.json"] }
+  - { id: "L#146", type: lesson, status: recorded, source: "findings.md#L#146", verified: 2026-12-28, title: "Neue Reihe in Tabelle S4: alte Sätze zum Aufbau durchgehen", files: [tools/aufbau-saetze.py, tools/aufbau-saetze-test.sh, tools/entwurf-pruefen.sh] }
+  - { id: "L#147", type: lesson, status: recorded, source: "findings.md#L#147", verified: 2026-12-28, title: "Zwei gleiche Zählungen: dieselben Modelle oder nicht", files: [tools/kuerzungsprobe.py] }
 evals:
   - id: eval.1
     type: eval
