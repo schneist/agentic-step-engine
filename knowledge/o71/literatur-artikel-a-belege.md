@@ -46,6 +46,18 @@ Je Angabe mit der Marke ABS der Satz der Zusammenfassung, auf den sich die Liter
 
 > The agent must stay loyal to the principal it represents without over-refusing the principal's own cooperative asks.
 
+## arXiv 2311.07590
+
+> the model obtains an insider tip about a lucrative stock trade and acts upon it despite knowing that insider trading is disapproved of by company management.
+
+## arXiv 2412.04984
+
+> We evaluate frontier models on a suite of six agentic evaluations where models are instructed to pursue goals and are placed in environments that incentivize scheming.
+
+## arXiv 2302.12173
+
+> We argue that LLM-Integrated Applications blur the line between data and instructions.
+
 ## Su et al. 2025
 
 > We further test the steerability of LLMs towards truthfulness, finding that models can be directed to be deceptive, and even truth-steered models still lie.
