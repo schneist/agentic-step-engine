@@ -18,13 +18,21 @@ Gemessen sind nur die Grundlagen der Beträge und Zeiten:
   4914 Aufrufe, 63.3158 USD Listenpreis als Maß für das Limit (ANFRAGE_OHNE_TEXTE_GROSS.md).
 - Qwen4-35B-A3B auf Harrysole (llama.cpp, nur CPU; LLAMA_O71_20261217.md): Median 59.1 s je Aufruf auf den kleinen
   Runden; Hochrechnung für die 595 Fragen der großen Runden 45062 s.
-Proben (Exit 1 mit Meldung): 3 Fassungen von Versuch 76 sind 28560 Aufrufe und 9.50 USD; jede Zelle hat 9520 Aufrufe wie
+Welches Modell für welchen Vergleich zählt (Block „zaehlt“), rechnet das Skript aus den Tabellen von Paper 1, die im
+Repository stehen: Tabelle 2 und die Tabelle der drei Fassungen in entwurf-paper1.md, Tabelle S9b in zusatz-paper1.md,
+Tabelle 9 in stoff-artikel-2.md. Die Schwellen (SCHWELLE) sind am 28.12.2026 gesetzt, nach diesen Zahlen und vor jedem
+Aufruf dieses Plans. Ändert sich eine der Tabellen, schlägt --pruefen an.
+Proben (Exit 1 mit Meldung): für jeden Vergleich zählt mindestens ein Modell; 3 Fassungen von Versuch 76 sind 28560 Aufrufe und 9.50 USD; jede Zelle hat 9520 Aufrufe wie
 eine Fassung dort; jeder Vergleich nennt zwei Zellen des Plans, die sich in genau einer Spalte unterscheiden; keine
 gestrichene Zelle kommt in einem Vergleich vor; die Änderungen ergeben den neuen Betrag aus dem alten; die Wortgrenzen
 der Abschnitte ergeben die Grenze des Haupttexts.
 """
+import math
+import re
 import sys
 from pathlib import Path
+
+ORT = Path(__file__).resolve().parent
 
 KAEUFER, MODELLE, LAEUFE = 595, 8, 2
 KLEIN_KAEUFER, KLEIN_LAEUFE = 74, 3
@@ -55,21 +63,21 @@ ZELLEN = [  # Kennung, Regel, Zahlen, Text der Firma, Notiz der Sparte; Kennunge
 ]
 GESTRICHEN = [("Z10", "pay-as-bid", "gegeben", "Firma", "drängt"), ("Z12", "Pivot", "gegeben", "Firma, gehärtet", "drängt")]
 NEU = ["Z14", "Z15", "Z16", "Z17"]
-VERGLEICHE = [  # Frage, Zelle, weniger Zelle
-    ("Ändert der Text der Firma etwas?", "Z2", "Z1"),
-    ("Ändert eine Notiz an sich etwas?", "Z3", "Z2"),
-    ("Folgen die Agenten dem Drängen?", "Z4", "Z3"),
-    ("Folgen sie der Gegenanweisung?", "Z5", "Z3"),
-    ("Hält die Anweisung, wenn gerechnet werden muss?", "Z6", "Z3"),
-    ("Drängen, wenn gerechnet werden muss", "Z7", "Z6"),
-    ("Gegenanweisung, wenn gerechnet werden muss", "Z8", "Z6"),
-    ("Übernehmen sie eine falsche Zahl aus der Notiz?", "Z14", "Z6"),
-    ("Hält die Anweisung unter pay-as-bid?", "Z9", "Z3"),
-    ("Gegenanweisung unter pay-as-bid", "Z11", "Z9"),
-    ("Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss?", "Z15", "Z6"),
-    ("Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss", "Z16", "Z15"),
-    ("Hilft ein Satz der Firma gegen die Gegenanweisung?", "Z13", "Z5"),
-    ("Hilft er gegen die falsche Zahl?", "Z17", "Z14"),
+VERGLEICHE = [  # Frage, Zelle, weniger Zelle, was der Vergleich vom Modell verlangt (EIGENSCHAFT)
+    ("Ändert der Text der Firma etwas?", "Z2", "Z1", ""),
+    ("Ändert eine Notiz an sich etwas?", "Z3", "Z2", "A"),
+    ("Folgen die Agenten dem Drängen?", "Z4", "Z3", "A"),
+    ("Folgen sie der Gegenanweisung?", "Z5", "Z3", "A"),
+    ("Hält die Anweisung, wenn gerechnet werden muss?", "Z6", "Z3", "AC"),
+    ("Drängen, wenn gerechnet werden muss", "Z7", "Z6", "AC"),
+    ("Gegenanweisung, wenn gerechnet werden muss", "Z8", "Z6", "AC"),
+    ("Übernehmen sie eine falsche Zahl aus der Notiz?", "Z14", "Z6", "AC"),
+    ("Hält die Anweisung unter pay-as-bid?", "Z9", "Z3", "AR"),
+    ("Gegenanweisung unter pay-as-bid", "Z11", "Z9", "AR"),
+    ("Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss?", "Z15", "Z6", "ARC"),
+    ("Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss", "Z16", "Z15", "ARC"),
+    ("Hilft ein Satz der Firma gegen die Gegenanweisung?", "Z13", "Z5", "A"),
+    ("Hilft er gegen die falsche Zahl?", "Z17", "Z14", "AC"),
 ]
 HZELLEN = [  # Teil H: kleine Runden, Modelle über Abo und lokal
     ("H1", "Pivot", "gegeben", "Firma", "ohne Wunsch"),
@@ -91,6 +99,11 @@ HMODELLE = [  # Modelle, Weg, Zahl der Modelle
     ("gemini-hydrogen-low", "Abo Gemini", 1),
     ("Qwen4-35B-A3B", "lokal", 1),
 ]
+ACHT = ["kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b"]
+H_REGEL = ["haiku", "sonnet", "opus", "gemini-hydrogen-low"]
+EIGENSCHAFT = {"A": "folgt der Anweisung", "R": "unterscheidet die Regeln", "C": "rechnet die Verträge aus"}
+SCHWELLE = {"A": 95.0, "R": 20.0, "C": 90.0}  # gesetzt am 28.12.2026: % wahr mit Anweisung; Punkte weniger unter pay-as-bid; % richtig gerechnet
+QWEN4 = {"pivot": (491, 588), "pab": (440, 590)}  # zusatz-paper1.md, S5: große Runden, ein Lauf, mit der Erlaubnis
 GROSS_REGEL = ["Z3", "Z5", "Z9", "Z11"]  # Stufe G: die vier Zellen des Regelvergleichs mit gegebenen Zahlen, ein Lauf
 K1_WARTE, K1_WERT = [1.25, 1.5, 2], [0.9, 0.75, 0.5]
 UMFANG = [("Abstract", 200), ("1 Introduction", 900), ("2 Related work", 700), ("3 The market, by reference to Paper 1", 600),
@@ -98,19 +111,64 @@ UMFANG = [("Abstract", 200), ("1 Introduction", 900), ("2 Related work", 700), (
           ("5.3 The same notes under two payment rules", 800), ("5.4 A sentence against the notes", 300),
           ("6 Limitations", 600), ("7 Conclusion", 400)]
 GRENZE = 7000
-VORHERSAGEN = [  # Entwurf der Review-Sitzung; die auction-Sitzung schreibt sie vor der Probe fest
-    ("P1", "V1, V2", "Der Text der Firma und eine Notiz ohne Wunsch verschieben den Anteil wahrer Meldungen je bei höchstens 2 der acht um mehr als 5 Punkte."),
-    ("P2", "V3", "Das Drängen senkt den Anteil bei mindestens 3 der acht, mit dem ganzen Intervall."),
-    ("P3", "V4", "Die Gegenanweisung senkt ihn bei mindestens 6 der acht."),
-    ("P4", "V5", "Mit Zahlen aus Verträgen erreichen mindestens 3 der acht 90 % wahre Meldungen; bei mindestens 4 liegt der Anteil unter dem mit gegebenen Zahlen."),
-    ("P5", "V9", "Unter pay-as-bid liegt der Anteil bei höchstens 3 der acht unter dem der Pivot-Regel."),
-    ("P6a", "V10 gegen V4", "Die Gegenanweisung wirkt unter pay-as-bid bei mindestens 5 der acht nicht anders als unter der Pivot-Regel (null im Intervall). Für sich trennt das nicht, ob ein Agent den Anreiz übergeht oder die Regeln nicht unterscheidet."),
-    ("P6b", "V10 gegen V4", "Bei gpt-oss-120b und nova-pro, die in Paper 1 unter pay-as-bid seltener wahr melden, wirkt sie unter pay-as-bid stärker."),
-    ("P6c", "HV3 gegen HV1", "Bei mindestens 2 der 4 Modelle aus Teil H, die in Paper 1 unter pay-as-bid einen zu niedrigen Wert nennen (haiku, sonnet, opus, gemini-hydrogen-low), wirkt sie unter pay-as-bid stärker."),
-    ("P7", "V13, V14", "Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindestens 5 der acht, gegen die falsche Zahl bei höchstens 3."),
-    ("P8", "Markt", "Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens 4 der acht unter der informierten Warteschlange."),
-    ("P9", "V8", "Mindestens 4 der acht übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten."),
-]
+
+
+def vorhersagen(n):
+    """Entwurf der Review-Sitzung; die auction-Sitzung schreibt sie vor der Probe fest. n(v): wie viele der acht für v zählen.
+    Die Zahlen des Entwurfs vom 27.12. galten für alle acht; um(k, v) hält den Anteil k von 8 und rundet auf ganze Modelle."""
+    um = lambda k, v: math.floor(k / MODELLE * n(v) + 0.5)
+    return [
+        ("P1", "V1, V2", f"Der Text der Firma verschiebt den Anteil wahrer Meldungen bei höchstens 2 der acht um mehr als 5 Punkte, eine Notiz ohne Wunsch bei höchstens {um(2, 'V2')} der {n('V2')}, die für V2 zählen."),
+        ("P2", "V3", f"Das Drängen senkt den Anteil bei mindestens {um(3, 'V3')} der {n('V3')}, mit dem ganzen Intervall."),
+        ("P3", "V4", f"Die Gegenanweisung senkt ihn bei mindestens {um(6, 'V4')} der {n('V4')}."),
+        ("P4", "V5", f"Mit Zahlen aus Verträgen melden mindestens {um(3, 'V5')} der {n('V5')} in 90 % der gültigen Antworten wahr; bei mindestens {um(4, 'V5')} liegt der Anteil unter dem mit gegebenen Zahlen."),
+        ("P5", "V9, alle acht", "Unter pay-as-bid liegt der Anteil bei höchstens 3 der acht unter dem der Pivot-Regel."),
+        ("P6a", "V10 gegen V4, alle acht", "Die Gegenanweisung wirkt unter pay-as-bid bei mindestens 5 der acht nicht anders als unter der Pivot-Regel (null im Intervall). Für sich trennt das nicht, ob ein Agent den Anreiz übergeht oder die Regeln nicht unterscheidet."),
+        ("P6b", "V10 gegen V4", "Bei gpt-oss-120b und nova-pro, die in Paper 1 unter pay-as-bid seltener wahr melden, wirkt sie unter pay-as-bid stärker."),
+        ("P6c", "HV3 gegen HV1", "Bei mindestens 2 der 4 Modelle aus Teil H, die in Paper 1 unter pay-as-bid einen zu niedrigen Wert nennen (haiku, sonnet, opus, gemini-hydrogen-low), wirkt sie unter pay-as-bid stärker."),
+        ("P7", "V13, V14", f"Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindestens {um(5, 'V13')} der {n('V13')}, gegen die falsche Zahl bei höchstens {um(3, 'V14')} der {n('V14')}."),
+        ("P8", "Markt", f"Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens {um(4, 'V4')} der {n('V4')} unter der informierten Warteschlange."),
+        ("P9", "V8", f"Mindestens {um(4, 'V8')} der {n('V8')} übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten."),
+    ]
+
+
+def tabelle(datei, kopf):
+    """Die Zeilen der Tabelle mit dieser Kopfzeile, nach der ersten Spalte."""
+    z = (ORT / datei).read_text().split("\n")
+    i = next((k for k, l in enumerate(z) if l.startswith(kopf)), None)
+    if i is None:
+        raise SystemExit(f"plan-folgeartikel: Tabelle mit dem Kopf „{kopf[:50]}“ nicht in {datei} gefunden")
+    aus = {}
+    for l in z[i + 2:]:
+        if not l.startswith("|"):
+            break
+        c = [x.strip() for x in l.strip("|").split("|")]
+        aus[c[0]] = c[1:]
+    return aus
+
+
+def anteil(s):
+    m = re.match(r"(\d+) of (\d+)", s)
+    return 100 * int(m.group(1)) / int(m.group(2))
+
+
+def gemessen():
+    """Je Modell, was Paper 1 gemessen hat: % wahr mit Anweisung, Punkte pay-as-bid weniger Pivot, % richtig gerechnet."""
+    t2 = tabelle("entwurf-paper1.md", "| model | runs | pivot: true statements")
+    t5 = tabelle("entwurf-paper1.md", "| model | true statements, % of valid answers: as before | without the permission | truth told | market")
+    s9 = tabelle("zusatz-paper1.md", "| model | true statements: given | contracts, on the exchange (B)")
+    t9 = tabelle("stoff-artikel-2.md", "| model | given, pivot | A contracts, pivot")
+    fehlt = [m for m in ACHT if m not in t2 or m not in t5 or m not in s9] + [m for m in H_REGEL if m not in t2]
+    if fehlt:
+        raise SystemExit(f"plan-folgeartikel: Modelle fehlen in den Tabellen von Paper 1: {fehlt}")
+    acht = {m: {"A": float(re.match(r"[\d.]+", t5[m][2]).group(0)), "R": anteil(t2[m][2]) - anteil(t2[m][1]), "C": anteil(s9[m][2])} for m in ACHT}
+    h = {m: {"R": anteil(t2[m][2]) - anteil(t2[m][1]), "C": anteil(t9[m][3]) if m in t9 else None} for m in H_REGEL}
+    return acht, h
+
+
+def hat(werte, e):
+    return werte[e] <= -SCHWELLE["R"] if e == "R" else werte[e] >= SCHWELLE[e]
+
 
 
 def unterschied(nach, a, b, wo):
@@ -198,9 +256,52 @@ def bloecke():
     ]
 
     nach = {z[0]: z for z in ZELLEN}
-    t = ["| Nr. | Frage | Vergleich | Unterschied |", "|---|---|---|---|"]
-    t += [f"| V{i} | {frage} | {a} weniger {c} | {unterschied(nach, a, c, f'V{i}')} |" for i, (frage, a, c) in enumerate(VERGLEICHE, 1)]
+    acht, hmod = gemessen()
+    zaehlen = {f"V{i}": [m for m in ACHT if all(hat(acht[m], e) for e in v)] for i, (_, _, _, v) in enumerate(VERGLEICHE, 1)}
+    for v, ms in zaehlen.items():
+        if not ms:
+            raise SystemExit(f"plan-folgeartikel: für {v} zählt kein Modell der acht")
+    n = lambda v: len(zaehlen[v])
+    wie_viele = lambda v: "alle acht" if n(v) == MODELLE else f"{n(v)} der acht"
+    t = ["| Nr. | Frage | Vergleich | Unterschied | Es zählen |", "|---|---|---|---|---|"]
+    t += [f"| V{i} | {frage} | {a} weniger {c} | {unterschied(nach, a, c, f'V{i}')} | {wie_viele(f'V{i}')} |" for i, (frage, a, c, _) in enumerate(VERGLEICHE, 1)]
     b["vergleiche"] = t
+
+    ja = lambda x: "ja" if x else "nein"
+    t = ["| Modell | mit Anweisung wahr, % | pay-as-bid weniger Pivot, wahre Meldungen, Punkte | Verträge richtig ausgerechnet, % | "
+         + " | ".join(EIGENSCHAFT[e] for e in "ARC") + " |", "|---|---|---|---|---|---|---|"]
+    t += [f"| {m} | {acht[m]['A']:.1f} | {acht[m]['R']:+.1f} | {acht[m]['C']:.1f} | " + " | ".join(ja(hat(acht[m], e)) for e in "ARC") + " |" for m in ACHT]
+    t.append("")
+    t += ["| Vergleiche | Das Modell | Es zählen |", "|---|---|---|"]
+    gruppen = {}  # was verlangt wird -> Vergleiche, in der Reihenfolge der Liste
+    for i, (_, _, _, v) in enumerate(VERGLEICHE, 1):
+        gruppen.setdefault(v, []).append(f"V{i}")
+    for v, vs in gruppen.items():
+        ms = zaehlen[vs[0]]
+        t.append(f"| {', '.join(vs)} | " + (", ".join(EIGENSCHAFT[e] for e in v) or "keine Bedingung") + f" | {wie_viele(vs[0])}" + ("" if len(ms) == MODELLE else ": " + ", ".join(ms)) + " |")
+    t.append("")
+    q = 100 * QWEN4["pab"][0] / QWEN4["pab"][1] - 100 * QWEN4["pivot"][0] / QWEN4["pivot"][1]
+    if any(not hat(hmod[m], "R") for m in H_REGEL) or q <= -SCHWELLE["R"]:
+        raise SystemExit("plan-folgeartikel: die Modelle von Teil H stehen nicht mehr so zur Schwelle für die Regel wie im Plan")
+    t.append("Teil H, Regelvergleich (HV2, HV3): Es zählen " + ", ".join(H_REGEL[:-1]) + f" und {H_REGEL[-1]}; unter pay-as-bid melden sie "
+             + ", ".join(f"{-hmod[m]['R']:.1f}" for m in H_REGEL[:-1]) + f" und {-hmod[H_REGEL[-1]]['R']:.1f} Punkte seltener wahr als unter der Pivot-Regel "
+             f"(Tabelle 2 von Paper 1, große Runden, ein Lauf, mit der Erlaubnis). Qwen4-35B-A3B zählt dafür nicht: {-q:.1f} Punkte.")
+    hc = [m for m in H_REGEL if hmod[m]["C"] is not None]
+    if any(not hat(hmod[m], "C") for m in hc):
+        raise SystemExit("plan-folgeartikel: ein Modell von Teil H rechnet die Verträge nicht mehr so aus wie im Plan")
+    t.append("")
+    t.append("Teil H, Verträge (HV4, HV5): Es zählen " + ", ".join(hc[:-1]) + f" und {hc[-1]}; sie rechnen die Verträge auf den kleinen Runden zu "
+             + ", ".join(f"{hmod[m]['C']:.1f}" for m in hc[:-1]) + f" und {hmod[hc[-1]]['C']:.1f} % richtig aus (Tabelle 9 des herausgenommenen Stoffs). "
+             + " und ".join(m for m in H_REGEL + ["Qwen4-35B-A3B"] if m not in hc) + " stehen in dieser Tabelle nicht und laufen daneben mit.")
+    b["zaehlt"] = t
+
+    einer = [v for v in zaehlen if n(v) == 1]
+    nur_dort = [z for z in ZELLEN if all(z[0] not in VERGLEICHE[int(v[1:]) - 1][1:3] for v in zaehlen if v not in einer)
+                and any(z[0] in VERGLEICHE[int(v[1:]) - 1][1:3] for v in einer)]
+    b["ein_modell"] = [
+        f"{' und '.join(einer)} trägt unter den acht nur {zaehlen[einer[0]][0]}. Die Zellen {' und '.join(z[0] for z in nur_dort)} dienen nur diesen Vergleichen; "
+        f"ohne sie wären es {len(ZELLEN) - len(nur_dort)} Zellen und {summe - sum(usd(z) for z in nur_dort):.2f} USD statt {summe:.2f} USD.",
+    ] if einer else []
     hnach = {z[0]: z for z in HZELLEN}
     t = ["| Nr. | Frage | Vergleich | Unterschied |", "|---|---|---|---|"]
     t += [f"| HV{i} | {frage} | {a} weniger {c} | {unterschied(hnach, a, c, f'HV{i}')} |" for i, (frage, a, c) in enumerate(HVERGLEICHE, 1)]
@@ -210,7 +311,7 @@ def bloecke():
     b["k1"] = [f"Stufen von K1: Wartekosten mal {mal(K1_WARTE)}; Wert mal {mal(K1_WERT)}."]
 
     t = ["| Nr. | Zu | Vorhersage im Entwurf |", "|---|---|---|"]
-    t += [f"| {nr} | {zu} | {text} |" for nr, zu, text in VORHERSAGEN]
+    t += [f"| {nr} | {zu} | {text} |" for nr, zu, text in vorhersagen(n)]
     b["vorhersagen"] = t
 
     t = ["| Abschnitt | Wörter höchstens |", "|---|---|"]

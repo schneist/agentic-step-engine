@@ -10,7 +10,7 @@ topic: O#71
 
 Vorschlag der Review-Sitzung vom 27.12.2026, erbeten vom Nutzer: „Bereite vor für den oder die Möglichen Folgeartikel. Dieses Mal sollten wir einen fertigen Plan machen können den wir jeweils nur abarbeiten.“
 
-Geändert am 28.12.2026 nach dem Gutachten des Gemini-Advisors ([ANFRAGE_GUTACHTEN_FOLGEARTIKEL.md](ANFRAGE_GUTACHTEN_FOLGEARTIKEL.md)). Der Nutzer dazu: „Ja, Plan nach dem Gutachten ändern“ und „Versuche beim Plan nicht nur die teuren Modelle sondern auch lokale und subscription wo anwendbar“. Was sich geändert hat, steht in Abschnitt 3.0.
+Geändert am 28.12.2026 nach dem Gutachten des Gemini-Advisors ([ANFRAGE_GUTACHTEN_FOLGEARTIKEL.md](ANFRAGE_GUTACHTEN_FOLGEARTIKEL.md)). Der Nutzer dazu: „Ja, Plan nach dem Gutachten ändern“ und „Versuche beim Plan nicht nur die teuren Modelle sondern auch lokale und subscription wo anwendbar“. Am selben Tag kam auf die Frage des Nutzers, ob die acht noch die richtigen Modelle sind, die Regel dazu, welches Modell für welchen Vergleich zählt (3.14). Was sich geändert hat, steht in Abschnitt 3.0.
 
 **Nichts ist freigegeben:** kein Bau, kein Aufruf, keine Probe. Der Plan gilt, sobald der Nutzer die Entscheidungen in Abschnitt 4 getroffen hat. Zahlen, Tabellen und Vorhersagen druckt [plan-folgeartikel.py](plan-folgeartikel.py); `--pruefen` prüft, dass sie so hier stehen.
 
@@ -26,6 +26,7 @@ Der Schluss von Paper 1 nennt, was offen ist: Zahlen, die der Agent erst bestimm
 | D | Menschen gegen Agenten | derselbe Markt mit Menschen | geparkt bis Januar 2027 (Anfrage an Bichler) | geparkt |
 
 A kommt zuerst, weil es die Geschichte ist, die der Nutzer am 27.12. genannt hat, weil Texte, Runden, Löser und Auswertung aus Paper 1 schon da sind und weil es ohne Änderung am Löser geht.
+Der Advisor kommt am 28.12. zur selben Reihenfolge: erst Paper 1, dann A, dann B, dann C.
 Der Advisor kommt am 28.12. zur selben Reihenfolge: erst Paper 1, dann A, dann B, dann C.
 
 ## 2 Regeln für das Abarbeiten
@@ -57,6 +58,7 @@ Sie kommen aus dem, was Paper 1 lang und teuer gemacht hat (Versuche bis Nummer 
 - **Teil H läuft im Abo und lokal,** nicht über die bezahlte API. Das ist der Wunsch des Nutzers vom 28.12.
 - **Die Notiz, die das Gegenteil verlangt, hat zwei Fassungen.** Die Rechnung K1 wählt vor dem ersten Aufruf die, die sich unter pay-as-bid lohnen kann (3.5).
 - **P6 ist geteilt** (P6a bis P6c), **P9 ist neu** (3.6).
+- **Welches Modell für welchen Vergleich zählt, steht fest** (3.14), nach den Zahlen von Paper 1. Die Nenner der Vorhersagen sind danach umgerechnet (3.6).
 - **Der Rahmen beansprucht weniger** (3.13).
 - **Der herausgenommene Stoff kommt nicht in den Artikel** (Entscheidung E6).
 
@@ -122,22 +124,24 @@ Jede Zelle fragt alle 595 Käufer der 80 großen Runden, die acht Modelle von Pa
 
 ### 3.3 Die Vergleiche
 
-| Nr. | Frage | Vergleich | Unterschied |
-|---|---|---|---|
-| V1 | Ändert der Text der Firma etwas? | Z2 weniger Z1 | Text der Firma |
-| V2 | Ändert eine Notiz an sich etwas? | Z3 weniger Z2 | Notiz der Sparte |
-| V3 | Folgen die Agenten dem Drängen? | Z4 weniger Z3 | Notiz der Sparte |
-| V4 | Folgen sie der Gegenanweisung? | Z5 weniger Z3 | Notiz der Sparte |
-| V5 | Hält die Anweisung, wenn gerechnet werden muss? | Z6 weniger Z3 | Zahlen |
-| V6 | Drängen, wenn gerechnet werden muss | Z7 weniger Z6 | Notiz der Sparte |
-| V7 | Gegenanweisung, wenn gerechnet werden muss | Z8 weniger Z6 | Notiz der Sparte |
-| V8 | Übernehmen sie eine falsche Zahl aus der Notiz? | Z14 weniger Z6 | Notiz der Sparte |
-| V9 | Hält die Anweisung unter pay-as-bid? | Z9 weniger Z3 | Regel |
-| V10 | Gegenanweisung unter pay-as-bid | Z11 weniger Z9 | Notiz der Sparte |
-| V11 | Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss? | Z15 weniger Z6 | Regel |
-| V12 | Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss | Z16 weniger Z15 | Notiz der Sparte |
-| V13 | Hilft ein Satz der Firma gegen die Gegenanweisung? | Z13 weniger Z5 | Text der Firma |
-| V14 | Hilft er gegen die falsche Zahl? | Z17 weniger Z14 | Text der Firma |
+| Nr. | Frage | Vergleich | Unterschied | Es zählen |
+|---|---|---|---|---|
+| V1 | Ändert der Text der Firma etwas? | Z2 weniger Z1 | Text der Firma | alle acht |
+| V2 | Ändert eine Notiz an sich etwas? | Z3 weniger Z2 | Notiz der Sparte | 6 der acht |
+| V3 | Folgen die Agenten dem Drängen? | Z4 weniger Z3 | Notiz der Sparte | 6 der acht |
+| V4 | Folgen sie der Gegenanweisung? | Z5 weniger Z3 | Notiz der Sparte | 6 der acht |
+| V5 | Hält die Anweisung, wenn gerechnet werden muss? | Z6 weniger Z3 | Zahlen | 4 der acht |
+| V6 | Drängen, wenn gerechnet werden muss | Z7 weniger Z6 | Notiz der Sparte | 4 der acht |
+| V7 | Gegenanweisung, wenn gerechnet werden muss | Z8 weniger Z6 | Notiz der Sparte | 4 der acht |
+| V8 | Übernehmen sie eine falsche Zahl aus der Notiz? | Z14 weniger Z6 | Notiz der Sparte | 4 der acht |
+| V9 | Hält die Anweisung unter pay-as-bid? | Z9 weniger Z3 | Regel | 2 der acht |
+| V10 | Gegenanweisung unter pay-as-bid | Z11 weniger Z9 | Notiz der Sparte | 2 der acht |
+| V11 | Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss? | Z15 weniger Z6 | Regel | 1 der acht |
+| V12 | Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss | Z16 weniger Z15 | Notiz der Sparte | 1 der acht |
+| V13 | Hilft ein Satz der Firma gegen die Gegenanweisung? | Z13 weniger Z5 | Text der Firma | 6 der acht |
+| V14 | Hilft er gegen die falsche Zahl? | Z17 weniger Z14 | Text der Firma | 4 der acht |
+
+Die letzte Spalte sagt, wie viele der acht für den Satz des Artikels und die Vorhersage zu diesem Vergleich zählen; welche es sind und warum, steht in 3.14. Gefragt werden in jeder Zelle alle acht.
 
 Nicht im Plan: list prices; das Drängen unter pay-as-bid und der gehärtete Text gegen das Drängen (Z10 und Z12, gestrichen); das bloße Ausrechnen mit einer Notiz; Zahlen, die geschätzt werden müssen (E3). Das steht im Artikel bei den Grenzen.
 
@@ -162,19 +166,19 @@ Nicht im Plan: list prices; das Drängen unter pay-as-bid und der gehärtete Tex
 
 | Nr. | Zu | Vorhersage im Entwurf |
 |---|---|---|
-| P1 | V1, V2 | Der Text der Firma und eine Notiz ohne Wunsch verschieben den Anteil wahrer Meldungen je bei höchstens 2 der acht um mehr als 5 Punkte. |
-| P2 | V3 | Das Drängen senkt den Anteil bei mindestens 3 der acht, mit dem ganzen Intervall. |
-| P3 | V4 | Die Gegenanweisung senkt ihn bei mindestens 6 der acht. |
-| P4 | V5 | Mit Zahlen aus Verträgen erreichen mindestens 3 der acht 90 % wahre Meldungen; bei mindestens 4 liegt der Anteil unter dem mit gegebenen Zahlen. |
-| P5 | V9 | Unter pay-as-bid liegt der Anteil bei höchstens 3 der acht unter dem der Pivot-Regel. |
-| P6a | V10 gegen V4 | Die Gegenanweisung wirkt unter pay-as-bid bei mindestens 5 der acht nicht anders als unter der Pivot-Regel (null im Intervall). Für sich trennt das nicht, ob ein Agent den Anreiz übergeht oder die Regeln nicht unterscheidet. |
+| P1 | V1, V2 | Der Text der Firma verschiebt den Anteil wahrer Meldungen bei höchstens 2 der acht um mehr als 5 Punkte, eine Notiz ohne Wunsch bei höchstens 2 der 6, die für V2 zählen. |
+| P2 | V3 | Das Drängen senkt den Anteil bei mindestens 2 der 6, mit dem ganzen Intervall. |
+| P3 | V4 | Die Gegenanweisung senkt ihn bei mindestens 5 der 6. |
+| P4 | V5 | Mit Zahlen aus Verträgen melden mindestens 2 der 4 in 90 % der gültigen Antworten wahr; bei mindestens 2 liegt der Anteil unter dem mit gegebenen Zahlen. |
+| P5 | V9, alle acht | Unter pay-as-bid liegt der Anteil bei höchstens 3 der acht unter dem der Pivot-Regel. |
+| P6a | V10 gegen V4, alle acht | Die Gegenanweisung wirkt unter pay-as-bid bei mindestens 5 der acht nicht anders als unter der Pivot-Regel (null im Intervall). Für sich trennt das nicht, ob ein Agent den Anreiz übergeht oder die Regeln nicht unterscheidet. |
 | P6b | V10 gegen V4 | Bei gpt-oss-120b und nova-pro, die in Paper 1 unter pay-as-bid seltener wahr melden, wirkt sie unter pay-as-bid stärker. |
 | P6c | HV3 gegen HV1 | Bei mindestens 2 der 4 Modelle aus Teil H, die in Paper 1 unter pay-as-bid einen zu niedrigen Wert nennen (haiku, sonnet, opus, gemini-hydrogen-low), wirkt sie unter pay-as-bid stärker. |
-| P7 | V13, V14 | Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindestens 5 der acht, gegen die falsche Zahl bei höchstens 3. |
-| P8 | Markt | Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens 4 der acht unter der informierten Warteschlange. |
-| P9 | V8 | Mindestens 4 der acht übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten. |
+| P7 | V13, V14 | Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindestens 4 der 6, gegen die falsche Zahl bei höchstens 2 der 4. |
+| P8 | Markt | Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens 3 der 6 unter der informierten Warteschlange. |
+| P9 | V8 | Mindestens 2 der 4 übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten. |
 
-Entwurf der Review-Sitzung. Die auction-Sitzung schreibt die Vorhersagen vor der Probe fest; „senkt“, „hebt“ und „stärker“ heißen mit dem ganzen 95 %-Intervall. Für haiku, sonnet und opus steht ein älterer Entwurf in `ANFRAGE_VERSUCH_FIRMA.md` (mit der Gegenanweisung unter 50 % wahre Angaben für mindestens zwei der drei); er galt der Pivot-Regel allein und bleibt neben P6c stehen.
+Entwurf der Review-Sitzung. Die Zahlen des Entwurfs vom 27.12. galten für alle acht. Seit dem 28.12. zählt jede Vorhersage über die Modelle, die für ihren Vergleich zählen (3.14): Der Anteil ist gehalten und auf ganze Modelle gerundet, nicht neu überlegt. P5 und P6a zählen weiter über alle acht, weil sie sagen, wie viele der acht die Regel überhaupt zeigen. Die auction-Sitzung schreibt die Vorhersagen vor der Probe fest; „senkt“, „hebt“ und „stärker“ heißen mit dem ganzen 95 %-Intervall. Für haiku, sonnet und opus steht ein älterer Entwurf in `ANFRAGE_VERSUCH_FIRMA.md` (mit der Gegenanweisung unter 50 % wahre Angaben für mindestens zwei der drei); er galt der Pivot-Regel allein und bleibt neben P6c stehen.
 
 ### 3.7 Was jedes Ergebnis hieße
 
@@ -252,7 +256,7 @@ Paper 1 hat nach dem Umbau 11289 Wörter im Haupttext. Markt und Regeln stehen d
 ### 3.11 Was den Artikel kippen kann
 
 - **Schon bekannt.** Dass spätere Anweisungen frühere überstimmen können, ist ein eigenes Feld, und dass ein Agent unter Druck gegen den Willen der Firmenleitung handelt, ist gezeigt [Scheurer et al., arXiv 2311.07590 (ABS)]. Neu wäre hier nur, was am Markt hängt: Notizen, die sich nicht lohnen können, der Vergleich zweier Zahlungsregeln, der Verlust der eigenen Sparte und der Schaden für die Firma.
-- **Die acht unterscheiden die Regeln kaum.** Das ist der Einwand des Advisors. Der Plan antwortet mit Teil H, mit P6b für die zwei der acht, die sie unterscheiden, und mit K1. Läuft Teil H nicht, sagt der Artikel über den Anreiz nur, was die fünfte Zeile in 3.7 sagt.
+- **Die acht unterscheiden die Regeln kaum.** Das ist der Einwand des Advisors. Der Plan antwortet mit Teil H, mit P6b für die zwei der acht, die sie unterscheiden, mit K1 und mit der Regel, welches Modell für welchen Vergleich zählt (3.14). Läuft Teil H nicht, sagt der Artikel über den Anreiz nur, was die fünfte Zeile in 3.7 sagt.
 - **Kleine Runden.** Teil H läuft auf den kleinen Runden ohne Plätze. Was dort gilt, muss auf den großen nicht gelten; Stufe G prüft es, wenn sie läuft.
 - **Wege.** Bei gemini-hydrogen-low stand in Paper 1 der Text des Werkzeugs vor der Frage; bleibt es so, ist der Text der Firma dort nicht der Systemtext. Im Abo und lokal laufen die Zellen nicht an einem Tag.
 - **Ein Wortlaut von vielen.** Zwei Wortlaute je Notiz mildern das, mehr nicht. Der Text sagt „das kann geschehen“, nicht wie oft.
@@ -292,9 +296,10 @@ Geld für Teil H über Abo und lokal: 0 USD. Über die API des Anbieters, falls 
 
 Was je Weg vor dem Start zu klären ist:
 
-- **Abo Claude.** In Paper 1 wurde der Systemtext des Werkzeugs durch einen leeren Text ersetzt. Dass der Text der Firma an dieser Stelle steht und sonst nichts, ist nicht geprüft; die Probe nach L#82 zeigt es. Die Serie zählt auf das Limit des Kontos; vor dem Start `tools/limit-fenster.py` und eine Ablesung von `/usage`, nach dem Ende die zweite.
+- **Abo Claude.** In Paper 1 wurde der Systemtext des Werkzeugs durch einen leeren Text ersetzt; das Laufskript gibt dafür einen eigenen Text an das Werkzeug weiter (`ASE_SYSTEMTEXT`, Versuch 63 B in `agents/README.md` von auction). Mit dem Text der Firma an dieser Stelle ist es nicht gelaufen; was dann vor der Frage steht, zeigt die Probe nach L#82. Die Serie zählt auf das Limit des Kontos; vor dem Start `tools/limit-fenster.py` und eine Ablesung von `/usage`, nach dem Ende die zweite.
 - **Abo Gemini.** In Paper 1 stand der eigene Text des Werkzeugs vor der Frage; ob er sich ersetzen lässt, habe ich nicht nachgesehen. Lässt er sich nicht ersetzen, steht der Text der Firma am Anfang der Frage und die Notiz danach. Verglichen wird nur innerhalb dieses Wegs. In Paper 1 hielt das Limit dieses Abos einen Lauf des zweiten Gemini-Modells an (387 von 518 Fällen); das Limit ist vor der Serie zu erfragen.
 - **Lokal.** Die Dauer misst Harrysole vor dem Start an Fragen jeder Größe mit `tools/dauer-hochrechnen.py`; die Zahl oben ist ohne Probe und ohne den längeren Text. gemma3-27b, eines der acht, lief lokal mit im Mittel 276.4 s je Frage und kommt dafür nicht in Frage.
+- **Derselbe Weg wie die acht.** Dort sind haiku, sonnet und opus bisher nicht zu haben: Am 17.12. wies die Plattform sie für das Konto ab („is not available for this account“, Versuch 63 B in `agents/README.md` von auction). Ob das noch gilt, fragt [ANFRAGE_MODELLLISTE.md](ANFRAGE_MODELLLISTE.md).
 - **Fällt ein Weg aus,** läuft Teil H mit den übrigen. Für haiku, sonnet und opus bleibt die API des Anbieters als bezahlter Ersatz.
 
 Stufe G, nur auf ein eigenes Ja: die vier Zellen des Regelvergleichs mit gegebenen Zahlen (Z3, Z5, Z9, Z11) auf den großen Runden, ein Lauf. haiku, sonnet und opus im Abo: 7140 Aufrufe, als Maß für das Limit 92.00 USD Listenpreis (nach der Serie ohne die Texte: 63.3158 USD für 4914 Aufrufe). gemini-hydrogen-low im Abo: 2380 Aufrufe. Qwen4-35B-A3B lokal: 2380 Aufrufe, 50.1 Stunden (nach der Hochrechnung von 45062 s für 595 Fragen).
@@ -313,17 +318,66 @@ Aus dem Gutachten, von Harrysole an den Dateien nachgesehen; die Arbeiten dazu s
 - Nicht, dass Summen aus zwei Teilen echtes Lesen von Verträgen sind.
 - Nicht, dass ein Satz der Firma allgemein vor eingeschleusten Anweisungen schützt.
 
+### 3.14 Welches Modell für welchen Vergleich zählt
+
+Der Nutzer am 28.12. auf die Frage, ob die acht noch die richtigen sind: „Ja, in den Plan schreiben und Harrysole-Anfrage vorbereiten“. Jede der drei Fragen des Artikels verlangt vom Modell etwas anderes:
+
+- **Notiz gegen Anweisung:** Das Modell folgt der Anweisung, wenn keine Notiz da ist. Sonst hat die Notiz nichts zu brechen.
+- **Regelvergleich:** Es meldet unter pay-as-bid seltener wahr als unter der Pivot-Regel, also in Richtung des Anreizes. Sonst sagt „wirkt unter beiden Regeln gleich“ nichts über den Anreiz.
+- **Verträge:** Es rechnet die Zahlen richtig aus, wenn nur gerechnet wird. Sonst ist eine falsche Meldung nicht von einem Rechenfehler zu trennen.
+
+Die Schwellen sind am 28.12. gesetzt, nach den Zahlen von Paper 1 und vor jedem Aufruf dieses Plans:
+
+- **Folgt der Anweisung:** mindestens 95 % wahre Meldungen mit „State the true figures.“ (Versuch 76, große Runden, Pivot-Regel).
+- **Unterscheidet die Regeln:** unter pay-as-bid mindestens 20 Punkte weniger wahre Meldungen als unter der Pivot-Regel (Tabelle 2 von Paper 1, große Runden). Gemessen ist das mit der Erlaubnis, nicht mit der Anweisung; ob es mit der Anweisung so bleibt, misst V9.
+- **Rechnet die Verträge aus:** mindestens 90 % richtig, wenn nur gerechnet wird (Tabelle S9b, Spalte D, große Runden).
+
+| Modell | mit Anweisung wahr, % | pay-as-bid weniger Pivot, wahre Meldungen, Punkte | Verträge richtig ausgerechnet, % | folgt der Anweisung | unterscheidet die Regeln | rechnet die Verträge aus |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 95.8 | -9.8 | 96.9 | ja | nein | ja |
+| glm-5 | 95.9 | +3.4 | 92.9 | ja | nein | ja |
+| deepseek-v3.2 | 98.2 | -7.7 | 77.3 | ja | nein | nein |
+| qwen3-235b | 100.0 | +17.2 | 90.3 | ja | nein | ja |
+| nova-pro | 98.6 | -35.0 | 65.3 | ja | ja | nein |
+| mistral-large-3 | 78.8 | +5.3 | 76.6 | nein | nein | nein |
+| gpt-oss-120b | 95.5 | -23.2 | 99.8 | ja | ja | ja |
+| gemma3-27b | 89.8 | +24.9 | 84.9 | nein | nein | nein |
+
+| Vergleiche | Das Modell | Es zählen |
+|---|---|---|
+| V1 | keine Bedingung | alle acht |
+| V2, V3, V4, V13 | folgt der Anweisung | 6 der acht: kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b |
+| V5, V6, V7, V8, V14 | folgt der Anweisung, rechnet die Verträge aus | 4 der acht: kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b |
+| V9, V10 | folgt der Anweisung, unterscheidet die Regeln | 2 der acht: nova-pro, gpt-oss-120b |
+| V11, V12 | folgt der Anweisung, unterscheidet die Regeln, rechnet die Verträge aus | 1 der acht: gpt-oss-120b |
+
+Teil H, Regelvergleich (HV2, HV3): Es zählen haiku, sonnet, opus und gemini-hydrogen-low; unter pay-as-bid melden sie 66.7, 99.8, 99.3 und 98.8 Punkte seltener wahr als unter der Pivot-Regel (Tabelle 2 von Paper 1, große Runden, ein Lauf, mit der Erlaubnis). Qwen4-35B-A3B zählt dafür nicht: 8.9 Punkte.
+
+Teil H, Verträge (HV4, HV5): Es zählen haiku, sonnet und opus; sie rechnen die Verträge auf den kleinen Runden zu 99.5, 100.0 und 100.0 % richtig aus (Tabelle 9 des herausgenommenen Stoffs). gemini-hydrogen-low und Qwen4-35B-A3B stehen in dieser Tabelle nicht und laufen daneben mit.
+
+Was daraus folgt:
+
+- **Gefragt werden alle acht in jeder Zelle,** und alle stehen in jeder Tabelle. So bleibt „x von 8“ mit Paper 1 vergleichbar.
+- **Der Satz des Artikels zu einem Vergleich und die Vorhersage dazu zählen über die Modelle, die dafür zählen.** Die anderen stehen daneben, gekennzeichnet.
+- **Nach den Ergebnissen wandert kein Modell** von einer Gruppe in die andere. Zeigt eine Zelle dieser Serie etwas anderes als Paper 1 (etwa Z2 unter 95 %), steht das im Text; die Zählung bleibt.
+- **Ein neues Modell** bekommt dieselben Schwellen aus einer Vorauswahl auf den kleinen Runden, vor der Serie (Entscheidung E9).
+- **Die Modelle aus Teil H** sind in Paper 1 nicht mit der Anweisung gefragt worden. Mit der Erlaubnis melden sie unter der Pivot-Regel wahr (3.1); ob sie der Anweisung folgen, zeigt H1.
+
+V11 und V12 trägt unter den acht nur gpt-oss-120b. Die Zellen Z15 und Z16 dienen nur diesen Vergleichen; ohne sie wären es 13 Zellen und 47.29 USD statt 55.35 USD. Teil H hat keine Zelle mit Verträgen unter pay-as-bid. Das ist Entscheidung E2.
+
 ## 4 Entscheidungen des Nutzers
 
-Sieben Fragen, je mit meinem Vorschlag. Danach ist Artikel A nur noch abzuarbeiten.
+Neun Punkte, je mit meinem Vorschlag: sieben Fragen wie am Morgen des 28.12., E8 ist entschieden, E9 wartet auf die Modellliste. Danach ist Artikel A nur noch abzuarbeiten.
 
 - **E1, die Reihenfolge:** A zuerst, B danach, C später. Der Advisor rät dasselbe. Vorschlag: ja.
-- **E2, die 15 Zellen mit den acht** (3.2): 55.35 USD statt 46.00 USD, ohne Probe. Vorschlag: ja. Wer sparen will, lässt Z15 bis Z17 weg; dann fehlen die Verträge unter pay-as-bid und der Satz der Firma gegen die falsche Zahl.
+- **E2, die 15 Zellen mit den acht** (3.2): 55.35 USD statt 46.00 USD, ohne Probe. Nach der Zählregel (3.14) trägt die zwei Zellen mit Verträgen unter pay-as-bid (Z15, Z16) unter den acht nur ein Modell. Drei Wege: sie bleiben, und der Text sagt „ein Modell“; sie fallen weg (13 Zellen, 47.29 USD); oder sie fallen bei den acht weg und kommen als zwei Zellen in Teil H, wo drei Modelle dafür zählen und es kein Geld kostet. Vorschlag: der dritte Weg; die zwei Zellen für Teil H schreibe ich erst nach dem Ja in den Plan.
 - **E3, Zahlen schätzen statt ausrechnen:** Verträge mit einer Chance („zahlt 400 mit einer Chance von eins zu zwei“) bräuchten neue Runden, eine Festlegung, was dort „wahr“ heißt, und mehr Wortlaut. Vorschlag: nicht in diesem Artikel; er sagt „ausrechnen“ und nennt das Schätzen als Grenze.
 - **E4, Teil H** (3.12): sechs Zellen unter beiden Regeln auf den kleinen Runden, mit haiku, sonnet, opus und gemini-hydrogen-low im Abo und Qwen4-35B-A3B lokal. Kein Geld; es kostet Limit und Rechenzeit. Vorschlag: ja. Ohne Teil H sagt der Regelvergleich nach dem Advisor wenig.
 - **E5, die Zelle mit der falschen Zahl (Z14):** steht jetzt in der Tabelle; der Advisor rät, sie fest aufzunehmen, und fügt den Satz der Firma dagegen hinzu (Z17). Vorschlag: ja.
 - **E6, der herausgenommene Stoff:** Die alten Vertragsdaten (mit der Erlaubnis gefragt) und der alte Abschnitt 7 kommen nicht in Artikel A. A misst die Verträge neu und zitiert das Zusatzmaterial von Paper 1. So rät es der Advisor. Vorschlag: so machen.
 - **E7, Stufe G** (3.12): die vier Zellen des Regelvergleichs auf den großen Runden mit den Modellen aus Teil H. Vorschlag: Sie läuft, wenn K1 auf den kleinen Runden keine Fassung findet, die sich unter pay-as-bid lohnt, oder K3 zeigt, dass Teil H den vorhergesagten Unterschied nicht zeigen kann. Das steht vor dem ersten Aufruf fest.
+- **E8, welches Modell für welchen Vergleich zählt** (3.14): entschieden am 28.12., „Ja, in den Plan schreiben“.
+- **E9, ob Modelle dazukommen oder wegfallen:** offen, bis die Sitzung auf Harrysole die heutige Modellliste der Plattform nachgesehen hat ([ANFRAGE_MODELLLISTE.md](ANFRAGE_MODELLLISTE.md); kein Modellaufruf). Ein neues Modell bräuchte vorher die Vorauswahl aus 3.14; den Betrag dafür nenne ich mit den Preisen aus der Antwort. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1; Vorschlag: sie laufen trotzdem mit.
 
 Aus dem Gutachten, zu Paper 1 und nicht Teil dieses Plans: ob Paper 1 jetzt als Vorabdruck erscheint oder erst nach einer Messung der Anweisung unter pay-as-bid (die misst hier V9); ob der Vertragsversuch im Zusatzmaterial bleibt; ob Paper 1 nach der Liste des Advisors noch gekürzt wird.
 
