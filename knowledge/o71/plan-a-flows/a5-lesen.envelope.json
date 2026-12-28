@@ -1,0 +1,24 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask",
+    "EditFile",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 60,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "./agents/firma/einwaende-offen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "grep",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

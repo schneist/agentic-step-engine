@@ -365,6 +365,35 @@ Was daraus folgt:
 
 V11 und V12 trägt unter den acht nur gpt-oss-120b. Die Zellen Z15 und Z16 dienen nur diesen Vergleichen; ohne sie wären es 13 Zellen und 47.29 USD statt 55.35 USD. Teil H hat keine Zelle mit Verträgen unter pay-as-bid. Das ist Entscheidung E2.
 
+### 3.15 Der Plan als Flows
+
+Seit dem 28.12. steht jeder Schritt, der Arbeit ist, als Flow von ase da: [plan-a-flows/](plan-a-flows/README.md). `plan-a-flows/bauen.py` erzeugt die Flows aus diesem Plan, `ase plan` prüft und erklärt jeden ohne Modell (`plan-a-flows/pruefen.sh`). Gelaufen ist keiner. Die Skripte, die sie aufrufen, sind bis auf das Skript dieses Plans noch zu schreiben; was jedes leistet und wie es endet, steht in [plan-a-flows/skripte.md](plan-a-flows/skripte.md).
+
+| Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |
+|---|---|---|---|---|---|---|---|
+| `a0-freigabe` | Abschnitt 4 | ase | Nutzer; Review-Sitzung | 9 | 1 | 2 | 27 |
+| `a2-rechnungen` | S2 | auction | auction-Sitzung | 1 | 0 | 4 | 12 |
+| `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 29 |
+| `a4-bau` | S4 | auction | auction-Sitzung | 0 | 4 | 7 | 571 |
+| `a5-lesen` | S5 | auction | Review-Sitzung | 0 | 2 | 1 | 52 |
+| `a6-acht` | S6 | auction | auction-Sitzung | 2 | 0 | 6 | 36 |
+| `a6-teil-h` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 2 | 0 | 8 | 68 |
+| `a6-stufe-g` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 1 | 0 | 7 | 80 |
+| `a7-auswertung` | S7 | auction | auction-Sitzung, dann Review-Sitzung | 0 | 1 | 5 | 47 |
+| `a8-text` | S8 | ase | auction-Sitzung | 0 | 5 | 3 | 220 |
+| `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 20 |
+| `a8-abschluss` | S8 | ase | auction-Sitzung, Nutzer | 1 | 1 | 3 | 39 |
+
+12 Flows und 2 Folgen; 17 Fragen an den Nutzer, 16 Agentenschritte, 36 Skripte, davon 1 vorhanden und 35 noch zu schreiben. 5 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+
+- **Feste Schritte** sind Aufrufe von Skripten; ein Tor nach jedem bricht ab, wenn es scheitert. K1 ohne eine Fassung, die sich unter pay-as-bid lohnt, bricht `a2-rechnungen` mit dem Satz aus 3.5 ab.
+- **Wo ein Urteil nötig ist,** steht ein Agentenschritt mit enger Hülle (eine Datei oder ein Ordner) und einer Abnahme durch ein Skript. Die Abnahmen des Baus schreibt die Review-Sitzung vor dem Bau; sie liegen dort, wohin kein Agentenschritt schreiben darf.
+- **Vor jedem Aufruf, der Geld, Limit oder Rechenzeit kostet,** nennt ein Schritt den Betrag, dann fragt der Flow, und ohne „ja“ bricht er ab. `plan-a-flows/tor-probe.sh` hat das für `a6-acht` mit Ersatzskripten laufen lassen; zwei Gegenproben wurden rot.
+- **Die Entscheidungen aus Abschnitt 4** fragt `a0-freigabe` einzeln ab. Erst danach schreibt das Skript dieses Plans mit `--json` die Fassung, aus der die Skripte Zellen, Vergleiche und die zählenden Modelle lesen.
+- **Die Reihenfolge** halten Marken fest: Jeder Flow schreibt am Ende eine Datei, die der nächste am Anfang verlangt.
+
+Grenzen, im README dort ausgeführt: Probe und Serie laufen ohne die Sandbox von ase, weil ase Code aus dem Arbeitsverzeichnis kein Netz gibt; kein Flow ist mit einem Modell gelaufen; die Budgets der Agentenschritte und die Zeitgrenzen sind gesetzt, nicht gemessen. Nicht als Flow: S1 (gemacht; `a8-text` prüft die Nachträge), S9 (Nutzer), die Vorauswahl neuer Modelle (E9), Artikel B und C.
+
 ## 4 Entscheidungen des Nutzers
 
 Neun Punkte, je mit meinem Vorschlag: sieben Fragen wie am Morgen des 28.12., E8 ist entschieden, E9 wartet auf die Modellliste. Danach ist Artikel A nur noch abzuarbeiten.

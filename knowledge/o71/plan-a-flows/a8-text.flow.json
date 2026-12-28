@@ -1,0 +1,284 @@
+{
+  "description": "Artikel A, Schritt S8, erster Teil: der Text aus den Aussagen, in den Wortgrenzen, Abschnitt für Abschnitt; Zusammenfassung und Einleitung zuletzt. Am Ende liegen die beiden allein in einem Ordner für den Leser ohne Vorwissen.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask",
+      "EditFile",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 250,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./tools/artikel-a/literatur-bereit.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./tools/artikel-a/anfang.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./tools/artikel-a/umfang.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "knowledge/o71/artikel-a-aussagen.md"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "knowledge/o71/artikel-a-aussagen.md fehlt: die Aussagen aus dem README des Versuchs, mit dem Commit von auction (nach a7-auswertung)",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "knowledge/o71/artikel-a-seite.md"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "knowledge/o71/artikel-a-seite.md fehlt: Der Flow a3-seite ist nicht gelaufen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./tools/artikel-a/literatur-bereit.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Literatur ist nicht so weit: Arbeiten, die vor dem Text ganz zu lesen sind, tragen noch keine Marke FT, oder die Suche ist nicht wiederholt (S1)",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-aussagen.md",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-seite.md",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-plan.json",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 2 Related work auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/entwurf-artikel-a.md",
+          "maxSteps": 12,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/umfang.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 3 The market, by reference to Paper 1, und 4 Design auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/entwurf-artikel-a.md",
+          "maxSteps": 12,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/umfang.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 5.1 bis 5.4 auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/entwurf-artikel-a.md",
+          "maxSteps": 12,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/umfang.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 6 Limitations und 7 Conclusion auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/entwurf-artikel-a.md",
+          "maxSteps": 12,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/umfang.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md Abstract und 1 Introduction, zuletzt, wenn der Rest steht auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/entwurf-artikel-a.md",
+          "maxSteps": 12,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/umfang.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Shell",
+        "cmd": "./tools/artikel-a/anfang.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Zusammenfassung und Einleitung ließen sich nicht herauslegen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Der Text steht in knowledge/o71/entwurf-artikel-a.md; Zusammenfassung und Einleitung liegen für den Leser ohne Vorwissen bereit",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "Artikel A im Klon von ase, Schritt S8: der Text, der Leser ohne Vorwissen in einem eigenen Lauf, dann Einarbeiten, Prüfungen und PDF.",
+  "params": {},
+  "stufen": [
+    {
+      "name": "a8-text",
+      "flow": "a8-text.flow.json",
+      "envelope": "a8-text.envelope.json",
+      "config": "config-text.json",
+      "werte": {}
+    },
+    {
+      "name": "a8-leser",
+      "flow": "a8-leser.flow.json",
+      "envelope": "a8-leser.envelope.json",
+      "config": "config-text.json",
+      "werte": {}
+    },
+    {
+      "name": "a8-abschluss",
+      "flow": "a8-abschluss.flow.json",
+      "envelope": "a8-abschluss.envelope.json",
+      "config": "config-text.json",
+      "werte": {}
+    }
+  ]
+}

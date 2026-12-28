@@ -1,0 +1,31 @@
+dryrun    ok  (worst case 29 steps, depth 1)
+explain   3a9707…a469
+hash      3a9707c4474b895e4c6db42e016363d0b48c3c4e118722e55e7efd7edb4ca469
+
+   wenn nicht knowledge/o71/artikel-a-plan.json existiert:
+1    bricht ab: knowledge/o71/artikel-a-plan.json fehlt: Der Flow a0-freigabe ist nicht bis zum Ende gelaufen
+2  liest knowledge/o71/artikel-a-plan.json
+3  Hier entscheidet der Agent:
+   Ziel (419 Zeichen):
+   │ Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: Titel; die Hauptaussage für jeden Ausgang
+   │   aus Abschnitt 3.7 von plan-folgeartikel.md; das Gerüst der Zusammenfassung. Jede Aussage ist
+   │   nummeriert, nennt die Zelle oder den Vergleich aus artikel-a-plan.json, der sie misst, und trägt den
+   │   Block [Einheit; Nenner; Art; Vergleich]. Nichts, was Abschnitt 3.13 des Plans ausschließt. Keine
+   │   Zahl, die nicht im Plan steht.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-seite.md · sieht Ergebnisse unter knowledge/o71/ · max 6 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4 sehen
+4  Abnahme: führt aus: ./tools/artikel-a/seite-pruefen.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+5  fragt:
+     Frage (154 Zeichen):
+     │ Die Seite steht in knowledge/o71/artikel-a-seite.md und hat ihre Abnahme bestanden. Hast du sie
+     │   gelesen, und trägt sie den Artikel? Antwort: ja oder nein.
+   wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+6    bricht ab: Der Nutzer hat die Seite nicht bestätigt
+7  fertig: Die Seite steht und ist vom Nutzer gelesen
+
+shell     ./tools/artikel-a/seite-pruefen.sh
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
+fingerprint a55e02a36a9b368649d26b11b6dd2e20db970e859fe627a5590de2becc1950e0

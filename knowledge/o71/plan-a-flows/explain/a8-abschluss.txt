@@ -1,0 +1,35 @@
+dryrun    ok  (worst case 39 steps, depth 1)
+explain   7e71b8…6ac7
+hash      7e71b86d86bcf084af029a5fdbcf07c64a0a1565384e439f82555998ece06ac7
+
+   wenn nicht knowledge/o71/artikel-a-leser/bericht.md existiert:
+1    bricht ab: knowledge/o71/artikel-a-leser/bericht.md fehlt: Der Flow a8-leser ist nicht gelaufen
+2  liest knowledge/o71/artikel-a-leser/bericht.md
+3  Hier entscheidet der Agent:
+   Ziel (243 Zeichen):
+   │ Arbeite den Bericht des Lesers ohne Vorwissen (knowledge/o71/artikel-a-leser/bericht.md, im Ergebnis
+   │   des Schritts davor) in Zusammenfassung und Einleitung von knowledge/o71/entwurf-artikel-a.md ein.
+   │   Keine neue Aussage; die Wortgrenzen bleiben.
+   darf ReadFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 8 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4 sehen
+4  Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+5  führt aus: ./tools/artikel-a/pruefen.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+6    bricht ab: Eine Prüfung des Entwurfs ist rot; ohne grünen Lauf für diesen Stand gibt es kein PDF
+7  fragt:
+     Frage (165 Zeichen):
+     │ Der Entwurf steht in knowledge/o71/entwurf-artikel-a.md und hat alle Prüfungen bestanden. Hast du
+     │   ihn gelesen, und soll das PDF gebaut werden? Antwort: ja oder nein.
+   wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+8    bricht ab: Der Nutzer hat den Entwurf nicht freigegeben
+9  führt aus: ./tools/artikel-a/pdf.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+10   bricht ab: Das PDF ließ sich nicht bauen
+11 fertig: Der Entwurf von Artikel A steht als PDF. Den Vorabdruck macht der Nutzer, nachdem Paper 1 erschienen ist (S9).
+
+shell     ./tools/artikel-a/pdf.sh, ./tools/artikel-a/pruefen.sh, ./tools/artikel-a/umfang.sh
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
+fingerprint 237ef533784349cbf80ff683456e7b5da89819658d1ea4bf2c5baa60e03d1d39

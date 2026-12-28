@@ -1,0 +1,159 @@
+{
+  "description": "Artikel A, Schritt S3: eine Seite mit Titel, Hauptaussage je Ausgang und Gerüst der Zusammenfassung; der Nutzer liest sie.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask",
+      "EditFile",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 30,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./tools/artikel-a/seite-pruefen.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "knowledge/o71/artikel-a-plan.json"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "knowledge/o71/artikel-a-plan.json fehlt: Der Flow a0-freigabe ist nicht bis zum Ende gelaufen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-plan.json",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: Titel; die Hauptaussage für jeden Ausgang aus Abschnitt 3.7 von plan-folgeartikel.md; das Gerüst der Zusammenfassung. Jede Aussage ist nummeriert, nennt die Zelle oder den Vergleich aus artikel-a-plan.json, der sie misst, und trägt den Block [Einheit; Nenner; Art; Vergleich]. Nichts, was Abschnitt 3.13 des Plans ausschließt. Keine Zahl, die nicht im Plan steht.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/artikel-a-seite.md",
+          "maxSteps": 6,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/seite-pruefen.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Ask",
+        "question": "Die Seite steht in knowledge/o71/artikel-a-seite.md und hat ihre Abnahme bestanden. Hast du sie gelesen, und trägt sie den Artikel? Antwort: ja oder nein.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "ja"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Ja"
+                  }
+                }
+              }
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "Not",
+                "p": {
+                  "type": "LastOutputContains",
+                  "text": "nein"
+                }
+              },
+              "q": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Nein"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "nicht"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Nutzer hat die Seite nicht bestätigt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Die Seite steht und ist vom Nutzer gelesen",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

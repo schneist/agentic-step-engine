@@ -1,0 +1,39 @@
+{
+  "sandbox": false,
+  "limits": {
+    "shellTimeoutSeconds": 3600,
+    "maxDurationSeconds": 86400
+  },
+  "scripts": [
+    "./agents/firma/bereit.sh",
+    {
+      "path": "./agents/firma/probe-pruefen.sh",
+      "positional": "Paths"
+    },
+    {
+      "path": "./agents/firma/warten.sh",
+      "positional": "Paths"
+    },
+    {
+      "path": "./agents/firma/vollstaendig.sh",
+      "positional": "Paths"
+    }
+  ],
+  "programs": [
+    {
+      "binary": "python3",
+      "args": [
+        "agents/firma/betrag.py"
+      ],
+      "positional": "Paths"
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "agents/firma/lauf.py"
+      ],
+      "positional": "Paths",
+      "effect": "costs"
+    }
+  ]
+}

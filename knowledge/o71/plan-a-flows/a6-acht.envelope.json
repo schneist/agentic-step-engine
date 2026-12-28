@@ -1,0 +1,42 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 40,
+  "maxDepth": 0,
+  "shellAllowlist": [
+    {
+      "binary": "./agents/firma/bereit.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "agents/firma/betrag.py"
+      ]
+    },
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "agents/firma/lauf.py"
+      ]
+    },
+    {
+      "binary": "./agents/firma/probe-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/warten.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/vollstaendig.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

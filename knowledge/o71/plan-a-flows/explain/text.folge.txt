@@ -1,0 +1,135 @@
+
+── Stufe a8-text: a8-text.flow.json
+dryrun    ok  (worst case 220 steps, depth 1)
+explain   02e803…9b5b
+hash      02e8036b06411e297866bbaf71ba29408a3b80434895f71b8f7789df0c169b5b
+
+   wenn nicht knowledge/o71/artikel-a-aussagen.md existiert:
+1    bricht ab: knowledge/o71/artikel-a-aussagen.md fehlt: die Aussagen aus dem README des Versuchs, mit dem Commit von auction (nach a7-auswertung)
+   wenn nicht knowledge/o71/artikel-a-seite.md existiert:
+2    bricht ab: knowledge/o71/artikel-a-seite.md fehlt: Der Flow a3-seite ist nicht gelaufen
+3  führt aus: ./tools/artikel-a/literatur-bereit.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+4    bricht ab: Die Literatur ist nicht so weit: Arbeiten, die vor dem Text ganz zu lesen sind, tragen noch keine Marke FT, oder die Suche ist nicht wiederholt (S1)
+5  liest knowledge/o71/artikel-a-aussagen.md
+6  liest knowledge/o71/artikel-a-seite.md
+7  liest knowledge/o71/artikel-a-plan.json
+8  Hier entscheidet der Agent:
+   Ziel (312 Zeichen):
+   │ Schreibe in knowledge/o71/entwurf-artikel-a.md 2 Related work auf Englisch. Jeder Satz mit einer
+   │   Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt
+   │   3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen
+   │   anderen Abschnitt.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9 sehen
+9  Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+10 Hier entscheidet der Agent:
+   Ziel (349 Zeichen):
+   │ Schreibe in knowledge/o71/entwurf-artikel-a.md 3 The market, by reference to Paper 1, und 4 Design
+   │   auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in
+   │   artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die
+   │   Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 sehen
+11 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+12 Hier entscheidet der Agent:
+   Ziel (309 Zeichen):
+   │ Schreibe in knowledge/o71/entwurf-artikel-a.md 5.1 bis 5.4 auf Englisch. Jeder Satz mit einer Zahl
+   │   oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13
+   │   von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen
+   │   Abschnitt.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 sehen
+13 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+14 Hier entscheidet der Agent:
+   Ziel (328 Zeichen):
+   │ Schreibe in knowledge/o71/entwurf-artikel-a.md 6 Limitations und 7 Conclusion auf Englisch. Jeder
+   │   Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts,
+   │   was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json.
+   │   Ändere keinen anderen Abschnitt.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 sehen
+15 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+16 Hier entscheidet der Agent:
+   Ziel (355 Zeichen):
+   │ Schreibe in knowledge/o71/entwurf-artikel-a.md Abstract und 1 Introduction, zuletzt, wenn der Rest
+   │   steht auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in
+   │   artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die
+   │   Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 sehen
+17 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+18 führt aus: ./tools/artikel-a/anfang.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+19   bricht ab: Zusammenfassung und Einleitung ließen sich nicht herauslegen
+20 fertig: Der Text steht in knowledge/o71/entwurf-artikel-a.md; Zusammenfassung und Einleitung liegen für den Leser ohne Vorwissen bereit
+
+shell     ./tools/artikel-a/anfang.sh, ./tools/artikel-a/literatur-bereit.sh, ./tools/artikel-a/umfang.sh
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+
+── Stufe a8-leser: a8-leser.flow.json
+dryrun    ok  (worst case 20 steps, depth 1)
+explain   47bae7…afce
+hash      47bae752de89ea32cbec1782d2186cf3b950d42c8f9200fb215d0b6b0b2fafce
+
+   wenn nicht knowledge/o71/artikel-a-leser/anfang.md existiert:
+1    bricht ab: knowledge/o71/artikel-a-leser/anfang.md fehlt: Der Flow a8-text ist nicht bis zum Ende gelaufen
+2  Hier entscheidet der Agent:
+   Ziel (300 Zeichen):
+   │ Du kennst nur die Datei anfang.md in diesem Ordner: Zusammenfassung und Einleitung eines Artikels.
+   │   Lies sie ohne Vorwissen. Schreibe bericht.md mit drei Teilen: was du für die Hauptaussage hältst, in
+   │   einem Satz; jeden Satz, den du nicht verstehst, mit dem Grund; jeden Begriff, der nicht erklärt ist.
+   darf ReadFile, WriteFile · unter knowledge/o71/artikel-a-leser/ · sieht Ergebnisse unter knowledge/o71/artikel-a-leser/ · max 4 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3 sehen
+3  Abnahme: führt aus: ./tools/artikel-a/bericht-pruefen.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+4  fertig: Der Bericht des Lesers ohne Vorwissen steht in knowledge/o71/artikel-a-leser/bericht.md
+
+shell     ./tools/artikel-a/bericht-pruefen.sh
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+
+── Stufe a8-abschluss: a8-abschluss.flow.json
+dryrun    ok  (worst case 39 steps, depth 1)
+explain   7e71b8…6ac7
+hash      7e71b86d86bcf084af029a5fdbcf07c64a0a1565384e439f82555998ece06ac7
+
+   wenn nicht knowledge/o71/artikel-a-leser/bericht.md existiert:
+1    bricht ab: knowledge/o71/artikel-a-leser/bericht.md fehlt: Der Flow a8-leser ist nicht gelaufen
+2  liest knowledge/o71/artikel-a-leser/bericht.md
+3  Hier entscheidet der Agent:
+   Ziel (243 Zeichen):
+   │ Arbeite den Bericht des Lesers ohne Vorwissen (knowledge/o71/artikel-a-leser/bericht.md, im Ergebnis
+   │   des Schritts davor) in Zusammenfassung und Einleitung von knowledge/o71/entwurf-artikel-a.md ein.
+   │   Keine neue Aussage; die Wortgrenzen bleiben.
+   darf ReadFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 8 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4 sehen
+4  Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+5  führt aus: ./tools/artikel-a/pruefen.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+6    bricht ab: Eine Prüfung des Entwurfs ist rot; ohne grünen Lauf für diesen Stand gibt es kein PDF
+7  fragt:
+     Frage (165 Zeichen):
+     │ Der Entwurf steht in knowledge/o71/entwurf-artikel-a.md und hat alle Prüfungen bestanden. Hast du
+     │   ihn gelesen, und soll das PDF gebaut werden? Antwort: ja oder nein.
+   wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+8    bricht ab: Der Nutzer hat den Entwurf nicht freigegeben
+9  führt aus: ./tools/artikel-a/pdf.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+10   bricht ab: Das PDF ließ sich nicht bauen
+11 fertig: Der Entwurf von Artikel A steht als PDF. Den Vorabdruck macht der Nutzer, nachdem Paper 1 erschienen ist (S9).
+
+shell     ./tools/artikel-a/pdf.sh, ./tools/artikel-a/pruefen.sh, ./tools/artikel-a/umfang.sh
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+
+folge     3 Stufen: a8-text → a8-leser → a8-abschluss; die nächste läuft nur nach done
+folge     freigegeben wird die Folge, nicht eine Stufe
+folge-hash a02e8b1d68501a52ab74d0af64cfe4d9c5907194e9f58bb6ece7c929cc8562e9

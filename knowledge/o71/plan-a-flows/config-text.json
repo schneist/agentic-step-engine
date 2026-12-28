@@ -1,0 +1,35 @@
+{
+  "model": {
+    "provider": "claudecode",
+    "endpoint": "claude"
+  },
+  "limits": {
+    "shellTimeoutSeconds": 900,
+    "maxDurationSeconds": 21600,
+    "maxModelCalls": 150,
+    "maxTotalSteps": 250
+  },
+  "scripts": [
+    "./tools/artikel-a/entscheidungen-pruefen.sh",
+    "./tools/artikel-a/seite-pruefen.sh",
+    "./tools/artikel-a/literatur-bereit.sh",
+    "./tools/artikel-a/anfang.sh",
+    "./tools/artikel-a/umfang.sh",
+    "./tools/artikel-a/bericht-pruefen.sh",
+    "./tools/artikel-a/pruefen.sh",
+    "./tools/artikel-a/pdf.sh"
+  ],
+  "programs": [
+    {
+      "binary": "python3",
+      "args": [
+        "knowledge/o71/plan-folgeartikel.py"
+      ],
+      "positional": "Paths",
+      "flags": [
+        "--json",
+        "--pruefen"
+      ]
+    }
+  ]
+}

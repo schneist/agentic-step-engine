@@ -1,0 +1,41 @@
+dryrun    ok  (worst case 47 steps, depth 1)
+explain   b99e57…b09c
+hash      b99e57f264fec724892989983b913ef6326b5fad995d22090852b815d044b09c
+
+   wenn nicht agents/firma/stand/a6-acht existiert:
+1    bricht ab: Die Serie der acht ist nicht vollständig (a6-acht)
+2  führt aus: ./agents/firma/alle-da.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+3    bricht ab: Ein freigegebener Weg oder eine Zelle ist nicht vollständig; die Ausgabe nennt, was fehlt
+4  führt aus: ./agents/firma/auswertung.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+5    bricht ab: Die Auswertung ist gescheitert
+6  führt aus: ./agents/firma/vorhersagen.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+7    bricht ab: Eine Vorhersage ließ sich nicht entscheiden
+8  Hier entscheidet der Agent:
+   Ziel (514 Zeichen):
+   │ Schreibe in agents/firma/README.md unter „What the table shows“ und „Against the predictions“
+   │   nummerierte Aussagen auf Englisch, jede mit Block [Einheit; Nenner; Art; Vergleich]. Grundlage sind
+   │   nur die Ausgaben der zwei Schritte davor. Ein Unterschied zweier Zellen heißt nach dem, worin sich
+   │   die Zellen unterscheiden. Eine Zählung über Modelle steht mit den Zählungen je Modell, und nur über
+   │   die Modelle, die für den Vergleich zählen. Eine Ursache heißt Vermutung, bis eine Probe sie trennt.
+   │   Ändere keine Tabelle.
+   darf ReadFile, EditFile · unter agents/firma/README.md · sieht Ergebnisse unter agents/firma/ · max 10 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9 sehen
+9  Abnahme: führt aus: ./agents/firma-abnahme/aussagen-pruefen.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+10 führt aus: ./agents/firma/nachzaehlen.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+11   bricht ab: Das Nachzählen auf dem zweiten Weg stimmt nicht mit den Tabellen überein
+   wenn nicht agents/firma/stand/a7-auswertung existiert:
+12   legt agents/firma/stand/a7-auswertung neu an (64 Zeichen)
+       Inhalt (1 Zeile):
+       │ Auswertung fertig: Tabellen, Vorhersagen, Aussagen, nachgezählt
+13 fertig: Ausgewertet; die Aussagen stehen im README und sind nachgezählt
+
+shell     ./agents/firma-abnahme/aussagen-pruefen.sh, ./agents/firma/alle-da.sh, ./agents/firma/auswertung.sh, ./agents/firma/nachzaehlen.sh, ./agents/firma/vorhersagen.sh
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
+fingerprint e81ef0753beadf49a5fa401bd2701c3d4df94fc98b9a55ba4eecb7d73b0e6d04

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "provider": "claudecode",
+    "endpoint": "claude"
+  },
+  "limits": {
+    "shellTimeoutSeconds": 1800,
+    "maxDurationSeconds": 21600,
+    "maxModelCalls": 150,
+    "maxTotalSteps": 600
+  },
+  "scripts": [
+    "./agents/firma/gegenproben.sh",
+    "./agents/firma/ersatzmodell.sh",
+    "./agents/firma/tests.sh",
+    "./agents/firma-abnahme/texte-pruefen.sh",
+    "./agents/firma-abnahme/vorhersagen-pruefen.sh",
+    "./agents/firma-abnahme/zellen-pruefen.sh",
+    "./agents/firma-abnahme/auswertung-pruefen.sh",
+    "./agents/firma/einwaende-offen.sh",
+    "./agents/firma/alle-da.sh",
+    "./agents/firma/auswertung.sh",
+    "./agents/firma/vorhersagen.sh",
+    "./agents/firma/nachzaehlen.sh",
+    "./agents/firma-abnahme/aussagen-pruefen.sh"
+  ]
+}

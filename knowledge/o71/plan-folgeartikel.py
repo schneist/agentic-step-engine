@@ -4,6 +4,7 @@
     python3 knowledge/o71/plan-folgeartikel.py                      druckt die Tabellen
     python3 knowledge/o71/plan-folgeartikel.py --pruefen <plan.md>  prüft, dass jede gedruckte Zeile so im Plan steht
     python3 knowledge/o71/plan-folgeartikel.py --block <name>       druckt einen Block (für das Einsetzen in den Plan)
+    python3 knowledge/o71/plan-folgeartikel.py --json <datei>       schreibt den Plan für Skripte und Flows (Zellen, Vergleiche, wer zählt, Vorhersagen)
 
 Kein Modellaufruf. Die Zellen, Vergleiche, Stufen von K1 und Wortgrenzen sind Vorgaben des Plans, keine Messungen.
 Fassung vom 28.12.2026, geändert nach dem Gutachten des Gemini-Advisors (ANFRAGE_GUTACHTEN_FOLGEARTIKEL.md) und nach
@@ -27,6 +28,7 @@ eine Fassung dort; jeder Vergleich nennt zwei Zellen des Plans, die sich in gena
 gestrichene Zelle kommt in einem Vergleich vor; die Änderungen ergeben den neuen Betrag aus dem alten; die Wortgrenzen
 der Abschnitte ergeben die Grenze des Haupttexts.
 """
+import json
 import math
 import re
 import sys
@@ -330,12 +332,40 @@ def bloecke():
         raise SystemExit("plan-folgeartikel: die Aufrufe von Teil H stimmen nicht")
     if sum(w for _, w in UMFANG) != GRENZE:
         raise SystemExit(f"plan-folgeartikel: die Abschnitte ergeben {sum(w for _, w in UMFANG)} Wörter, die Grenze ist {GRENZE}")
+    zelle = lambda z: dict(zip(["zelle", "regel", "zahlen", "text_der_firma", "notiz"], z))
+    b["_json"] = {
+        "stand": "Vorschlag; freigegeben ist, was knowledge/o71/artikel-a-entscheidungen.md nennt",
+        "runden": {"gross": {"kaeufer": KAEUFER, "laeufe": LAEUFE}, "klein": {"kaeufer": KLEIN_KAEUFER, "laeufe": KLEIN_LAEUFE}},
+        "modelle": ACHT,
+        "zellen": [zelle(z) for z in ZELLEN],
+        "eigenschaften": EIGENSCHAFT,
+        "schwellen": SCHWELLE,
+        "vergleiche": [{"nr": f"V{i}", "frage": frage, "zelle": a, "weniger": c, "verlangt": list(v), "zaehlen": zaehlen[f"V{i}"]}
+                       for i, (frage, a, c, v) in enumerate(VERGLEICHE, 1)],
+        "teil_h": {
+            "zellen": [zelle(z) for z in HZELLEN],
+            "vergleiche": [{"nr": f"HV{i}", "frage": frage, "zelle": a, "weniger": c} for i, (frage, a, c) in enumerate(HVERGLEICHE, 1)],
+            "wege": [{"modelle": m.split(", "), "weg": w} for m, w, _ in HMODELLE],
+            "regel_zaehlen": H_REGEL,
+            "vertraege_zaehlen": hc,
+        },
+        "stufe_g": GROSS_REGEL,
+        "k1": {"wartekosten_mal": K1_WARTE, "wert_mal": K1_WERT},
+        "vorhersagen": [{"nr": nr, "zu": zu, "text": text} for nr, zu, text in vorhersagen(n)],
+        "umfang": [{"abschnitt": name, "woerter": w} for name, w in UMFANG],
+        "grenze": GRENZE,
+    }
     return b
 
 
 def main(argv):
     b = bloecke()
+    plan = b.pop("_json")
     z = [l for name in b for l in b[name] + [""]]
+    if len(argv) == 2 and argv[0] == "--json":
+        Path(argv[1]).write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n")
+        print(f"plan-folgeartikel: {len(plan['zellen'])} Zellen, {len(plan['vergleiche'])} Vergleiche und {len(plan['vorhersagen'])} Vorhersagen nach {argv[1]}")
+        return 0
     if len(argv) == 2 and argv[0] == "--pruefen":
         text = Path(argv[1]).read_text()
         fehlt = [l for l in z if l.strip() and l not in text]

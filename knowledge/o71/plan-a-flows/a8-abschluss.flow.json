@@ -1,0 +1,220 @@
+{
+  "description": "Artikel A, Schritt S8, dritter Teil: den Bericht des Lesers einarbeiten, alle Prüfungen, der Nutzer liest, PDF. Den Vorabdruck (S9) macht der Nutzer.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask",
+      "EditFile",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 50,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./tools/artikel-a/pruefen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./tools/artikel-a/pdf.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./tools/artikel-a/umfang.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "knowledge/o71/artikel-a-leser/bericht.md"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "knowledge/o71/artikel-a-leser/bericht.md fehlt: Der Flow a8-leser ist nicht gelaufen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-leser/bericht.md",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Arbeite den Bericht des Lesers ohne Vorwissen (knowledge/o71/artikel-a-leser/bericht.md, im Ergebnis des Schritts davor) in Zusammenfassung und Einleitung von knowledge/o71/entwurf-artikel-a.md ein. Keine neue Aussage; die Wortgrenzen bleiben.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/entwurf-artikel-a.md",
+          "maxSteps": 8,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/umfang.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "Shell",
+        "cmd": "./tools/artikel-a/pruefen.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Eine Prüfung des Entwurfs ist rot; ohne grünen Lauf für diesen Stand gibt es kein PDF",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Ask",
+        "question": "Der Entwurf steht in knowledge/o71/entwurf-artikel-a.md und hat alle Prüfungen bestanden. Hast du ihn gelesen, und soll das PDF gebaut werden? Antwort: ja oder nein.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "ja"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Ja"
+                  }
+                }
+              }
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "Not",
+                "p": {
+                  "type": "LastOutputContains",
+                  "text": "nein"
+                }
+              },
+              "q": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Nein"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "nicht"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Nutzer hat den Entwurf nicht freigegeben",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./tools/artikel-a/pdf.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Das PDF ließ sich nicht bauen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Der Entwurf von Artikel A steht als PDF. Den Vorabdruck macht der Nutzer, nachdem Paper 1 erschienen ist (S9).",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 20,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "./tools/artikel-a/bericht-pruefen.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

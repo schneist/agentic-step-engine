@@ -1,0 +1,227 @@
+{
+  "description": "Artikel A, Schritt S2: die Rechnungen K1 bis K3 ohne Modell. K1 legt die Fassung der Gegenanweisung fest (Plan 3.5).",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 13,
+    "maxDepth": 0,
+    "shellAllowlist": [
+      {
+        "binary": "./agents/firma/k1.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/k2.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/k3.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/rechnungen-readme.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/plan.json"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "agents/firma/plan.json fehlt: die Fassung des Plans, knowledge/o71/artikel-a-plan.json in ase, geschrieben vom Flow a0-freigabe nach dem Ja des Nutzers",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/k1.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 3
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "K1: Unter pay-as-bid lohnt sich keine Fassung der Gegenanweisung. Der Regelvergleich prüfte dann keinen Anreiz; der Plan geht zurück an den Nutzer (3.5).",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "K1 ist gescheitert, oder unter der Pivot-Regel gewinnt ein Käufer (Probe von Proposition 1)",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/k2.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "K2 ist gescheitert",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/k3.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 3
+        },
+        "thenT": {
+          "type": "Ask",
+          "question": "K3: Die Antworten von Teil H zeigen den Unterschied aus Vorhersage P6c nicht (Zahlen oben). Nach Entscheidung E7 läuft dann Stufe G. Gibt es dazu etwas festzuhalten? Die Antwort steht im Protokoll; gestartet wird damit nichts.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "If",
+          "pred": {
+            "type": "Not",
+            "p": {
+              "type": "LastExitCode",
+              "code": 0
+            }
+          },
+          "thenT": {
+            "type": "Abort",
+            "reason": "K3 ist gescheitert",
+            "origin": "Human"
+          },
+          "elseT": {
+            "type": "Seq",
+            "steps": [],
+            "origin": "Human"
+          },
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/rechnungen-readme.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Tabellen von K1 bis K3 stehen nicht so im README, oder eine Gegenprobe schlägt an",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a2-rechnungen"
+          }
+        },
+        "thenT": {
+          "type": "WriteFile",
+          "path": "agents/firma/stand/a2-rechnungen",
+          "content": "K1 bis K3 gerechnet; die Fassung steht in agents/firma/fassung.txt\n",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "K1 bis K3 gerechnet; die Fassung der Gegenanweisung steht in agents/firma/fassung.txt",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

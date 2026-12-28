@@ -1,0 +1,25 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 30,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "knowledge/o71/plan-folgeartikel.py"
+      ]
+    },
+    {
+      "binary": "./tools/artikel-a/entscheidungen-pruefen.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}
