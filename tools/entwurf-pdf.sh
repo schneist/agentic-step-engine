@@ -12,8 +12,8 @@
 # Vor dem PDF (L#116): holt alle Zweige von origin und bricht ab, wenn ein anderer Zweig Commits am Ordner des Entwurfs trägt, die
 # dem eigenen fehlen (am 23.12. ging ein PDF mit einem Satz hinaus, den eine andere Sitzung 49 Minuten vorher als falsch
 # gemeldet hatte). Angesehene Commits nennt der nächste Aufruf: ASE_GESEHEN="<commit> …"; sie und alle davor gelten danach als
-# gesehen (.git/entwurf-pdf.gesehen). Ebenso (L#117), wenn ein Satz des Entwurfs mit only, never, no, none, every, all oder
-# always keine Antwort hat: tools/kuerzungsprobe.py --ganz gegen gegenpruefung*.md und allaussagen*.md im selben Ordner.
+# gesehen (.git/entwurf-pdf.gesehen). Ebenso (L#117), wenn ein Satz des Entwurfs mit only, never, no, none, every, all,
+# always, any, whatever oder cannot keine Antwort hat: tools/kuerzungsprobe.py --ganz gegen gegenpruefung*.md und allaussagen*.md im selben Ordner.
 # Ebenso, wenn eine Zahl aus Zusammenfassung oder Einleitung nicht in den Ergebnissen steht (L#139, tools/anfang-zahlen.py), und beim Artikel
 # entwurf-paper1.md, wenn tools/entwurf-pruefen.sh für genau diesen Stand nicht grün war (L#140).
 # ASE_NOTIZEN=<datei>: Lesefassung, nach jedem Absatz seine Botschaft und sein Grund (knowledge/o71/lesefassung.py); die Proben oben
