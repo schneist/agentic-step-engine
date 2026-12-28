@@ -195,6 +195,8 @@ Paper 1 hat nach dem Umbau 11289 Wörter im Haupttext. Markt und Regeln stehen d
 | S8 | Text aus den Aussagen, in den Wortgrenzen; Anhänge aus Skripten; alle Prüfungen; ein Leser ohne Vorwissen für Zusammenfassung und Einleitung; der Nutzer liest | auction-Sitzung, Nutzer | nichts | `tools/entwurf-pruefen.sh` grün, PDF |
 | S9 | Vorabdruck | Nutzer | nichts | Paper 1 ist vorher als Vorabdruck erschienen, weil dieser Artikel darauf verweist |
 
+**Stand 28.12.2026:** S1 ist gemacht, siehe [literatur-artikel-a.md](literatur-artikel-a.md). Der Befund „die Notiz setzt sich durch“ ist für sich bekannt; eine Arbeit mit Anweisung von oben, Notiz des Auftraggebers und zwei Regeln steht nicht in den Treffern. Folgen: der Rahmen (dort Abschnitt 7), Entscheidung E5 unten, und zwei Volltexte, die fehlen.
+
 ### 3.11 Was den Artikel kippen kann
 
 - **Schon bekannt.** Dass spätere Anweisungen frühere überstimmen können, ist ein eigenes Feld. Neu wäre hier nur, was am Markt hängt: Notizen, die sich nicht lohnen können, der Verlust der eigenen Sparte und der Schaden für die Firma. Schritt S1 prüft das, bevor gebaut wird.
@@ -204,12 +206,13 @@ Paper 1 hat nach dem Umbau 11289 Wörter im Haupttext. Markt und Regeln stehen d
 
 ## 4 Entscheidungen des Nutzers
 
-Vier Fragen, je mit meinem Vorschlag. Danach ist Artikel A nur noch abzuarbeiten.
+Fünf Fragen, je mit meinem Vorschlag. Danach ist Artikel A nur noch abzuarbeiten.
 
 - **E1, die Reihenfolge:** A zuerst, B danach, C später. Vorschlag: ja.
 - **E2, die 13 Zellen:** so wie oben, mit pay-as-bid und dem gehärteten Text. Vorschlag: ja. Ohne die drei Zellen zu pay-as-bid wäre es billiger, aber dann ein Artikel über Prompts und keiner über Marktregeln.
 - **E3, Zahlen schätzen statt ausrechnen:** Verträge mit einer Chance („zahlt 400 mit einer Chance von eins zu zwei“) bräuchten neue Runden, eine Festlegung, was dort „wahr“ heißt, und mehr Wortlaut. Vorschlag: nicht in diesem Artikel; er sagt „ausrechnen“ und nennt das Schätzen als Grenze.
 - **E4, haiku, sonnet und opus:** als Zusatz auf den kleinen Runden, vier Arme unter der Pivot-Regel. Vorschlag: ja, denn das sind die Modelle, die eine Firma einsetzen würde, und sie melden bisher fast immer wahr.
+- **E5, eine Zelle mehr (aus Schritt S1):** In der Literatur zur Delegation täuscht der Auftraggeber seinen Agenten über Zahlen, nicht über Anweisungen ([literatur-artikel-a.md](literatur-artikel-a.md), Abschnitt 7). Erkennen kann ein Agent das nur, wo er die Zahlen selbst aus Unterlagen liest. Vorschlag aus der Literatur, noch nicht Teil der Tabelle: eine Zelle Z14 (Pivot, Zahlen aus Verträgen, Firma, Notiz mit einer falschen Zahl), verglichen mit Z6. Dann 14 Zellen, 133280 Aufrufe, 50.03 USD. Vorschlag: ja.
 
 ## 5 Artikel B: Wiederholte Runden
 

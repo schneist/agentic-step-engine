@@ -89,6 +89,8 @@ def zeilen():
     probe = 4 * MODELLE * len(ZELLEN)
     out.append(f"Probe: 4 Käufer × {MODELLE} Modelle × {len(ZELLEN)} Zellen = {probe} Aufrufe, etwa {summe / alle * probe:.2f} USD.")
     out.append(f"Zusatz haiku, sonnet, opus auf den kleinen Runden: {H['arme']} Arme, {H['aufrufe']} Aufrufe, {H['usd']:.2f} USD Listenpreis.")
+    out.append(f"Vorschlag aus der Literatur, noch nicht Teil der Tabelle: eine Zelle Z14 (Pivot, Zahlen aus Verträgen, Firma, Notiz mit einer falschen Zahl), "
+               f"verglichen mit Z6. Dann {len(ZELLEN) + 1} Zellen, {alle + je_zelle} Aufrufe, {summe + vertraege:.2f} USD.")
     out.append("")
     out.append("| Nr. | Frage | Vergleich | Unterschied |")
     out.append("|---|---|---|---|")
