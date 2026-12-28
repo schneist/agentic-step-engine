@@ -19,6 +19,7 @@ Entwurf eines Textes und jede Frage zu einer Entscheidung steht wörtlich im Pla
 selben Flow eine Frage; keine Abnahme liegt dort, wohin ihr Agentenschritt schreiben darf.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -134,33 +135,33 @@ SKRIPTE = {  # Kennung -> (Klon, wer es schreibt, was es leistet und wie es ende
     f"./{T}/bericht-pruefen.sh": ("ase", "Review-Sitzung", "Abnahme des Leserberichts: bericht.md hat die drei Teile (Hauptaussage in einem Satz, unverstandene Sätze mit Grund, unerklärte Begriffe)."),
     f"./{T}/pruefen.sh": ("ase", "Review-Sitzung", "Alle Prüfungen des Entwurfs zugleich (Quellen mit Belegen, Zahlen, Sätze mit all, no, only, Pfade), für genau diesen Stand."),
     f"./{T}/pdf.sh": ("ase", "Review-Sitzung", "Baut das PDF mit Kopf, Datum und Commit aus git; nur nach einem grünen Lauf der Prüfungen für diesen Stand."),
-    f"./{F}/k1.sh": ("auction", "auction-Sitzung", "K1 (Plan 3.5): für jeden Käufer der großen und der kleinen Runden, beide Regeln und jede Stufe sein Ergebnis, die anderen wahr. Schreibt k1.md und fassung.txt (W oder V je Rundensatz). Exit 3, wenn sich unter pay-as-bid keine Fassung lohnt; Exit 1, wenn unter der Pivot-Regel ein Käufer gewinnt."),
-    f"./{F}/k2.sh": ("auction", "auction-Sitzung", "K2: der Markt, wenn alle oder die Hälfte der Käufer nach der gewählten Fassung melden, auf jeder Stufe. Schreibt k2.md und legt das Hauptmaß fest."),
-    f"./{F}/k3.sh": ("auction", "auction-Sitzung", "K3: welchen Unterschied der Unterschiede die Antworten von Teil H je Modell und Zelle zeigen, durch Ziehen aus den Antworten von Paper 1. Exit 3, wenn das für P6c nicht reicht."),
-    f"./{F}/rechnungen-readme.sh": ("auction", "auction-Sitzung", "Druckt die Tabellen von K1 bis K3 und prüft, dass sie so im README stehen, samt der Gegenprobe an einem Fall aus einem anderen Weg und der Schranke aus einem zweiten Weg für jede Rechnung mit Löser."),
+    f"./{F}/k1.sh": ("auction", "Artikel-A-Sitzung", "K1 (Plan 3.5): für jeden Käufer der großen und der kleinen Runden, beide Regeln und jede Stufe sein Ergebnis, die anderen wahr. Schreibt k1.md und fassung.txt (W oder V je Rundensatz). Exit 3, wenn sich unter pay-as-bid keine Fassung lohnt; Exit 1, wenn unter der Pivot-Regel ein Käufer gewinnt."),
+    f"./{F}/k2.sh": ("auction", "Artikel-A-Sitzung", "K2: der Markt, wenn alle oder die Hälfte der Käufer nach der gewählten Fassung melden, auf jeder Stufe. Schreibt k2.md und legt das Hauptmaß fest."),
+    f"./{F}/k3.sh": ("auction", "Artikel-A-Sitzung", "K3: welchen Unterschied der Unterschiede die Antworten von Teil H je Modell und Zelle zeigen, durch Ziehen aus den Antworten von Paper 1. Exit 3, wenn das für P6c nicht reicht."),
+    f"./{F}/rechnungen-readme.sh": ("auction", "Artikel-A-Sitzung", "Druckt die Tabellen von K1 bis K3 und prüft, dass sie so im README stehen, samt der Gegenprobe an einem Fall aus einem anderen Weg und der Schranke aus einem zweiten Weg für jede Rechnung mit Löser."),
     f"./{A}/texte-pruefen.sh": ("auction", "Review-Sitzung, vor dem Bau", "Abnahme der Texte: jede Datei aus Plan 3.2 ist da, je Notiz zwei Wortlaute, der Text der Firma wörtlich wie im Plan, die Gegenanweisung in der Fassung aus fassung.txt, keine Notiz nennt die Regel."),
     f"./{A}/vorhersagen-pruefen.sh": ("auction", "Review-Sitzung, vor dem Bau", "Abnahme der festgeschriebenen Vorhersagen: jede Nummer aus plan.json genau einmal, je mit Vergleich, Schwelle und den Modellen, über die gezählt wird."),
     f"./{A}/zellen-pruefen.sh": ("auction", "Review-Sitzung, vor dem Bau", "Abnahme der Fragen: Für jeden Vergleich aus plan.json unterscheiden sich die Fragen der zwei Zellen genau an der gemeinten Stelle; Z1 gleicht der Fassung „truth told“ von Versuch 76 Zeichen für Zeichen; die Wortlaute wechseln je Käufer und zwischen den Läufen."),
     f"./{A}/auswertung-pruefen.sh": ("auction", "Review-Sitzung, vor dem Bau", "Abnahme der Auswertung an Antworten des Ersatzmodells: jede Tabelle des Artikels entsteht, jede Vorhersage bekommt „eingetroffen“ oder „nicht“, gezählt wird über die Modelle aus plan.json."),
     f"./{A}/aussagen-pruefen.sh": ("auction", "Review-Sitzung, vor dem Bau", "Abnahme der Aussagen im README: jede mit Block [Einheit; Nenner; Art; Vergleich], jede Zahl aus einer Ausgabe der Skripte, Zählungen über Modelle mit den Zählungen je Modell."),
-    f"./{F}/gegenproben.sh": ("auction", "auction-Sitzung", "Lässt jede Prüfung des Versuchs einmal mit eingebautem Fehler laufen; Exit 0 nur, wenn jede mit dem erwarteten Grund rot wird."),
-    f"./{F}/ersatzmodell.sh": ("auction", "auction-Sitzung", "Lässt Probe und Serie einmal mit dem Ersatzmodell durchlaufen: mit richtigen Antworten bis zum Ende, mit einer falschen bis zu der Prüfung, die sie aufhält."),
-    f"./{F}/tests.sh": ("auction", "auction-Sitzung", "Die Tests von auction (pytest), alle Gruppen."),
+    f"./{F}/gegenproben.sh": ("auction", "Artikel-A-Sitzung", "Lässt jede Prüfung des Versuchs einmal mit eingebautem Fehler laufen; Exit 0 nur, wenn jede mit dem erwarteten Grund rot wird."),
+    f"./{F}/ersatzmodell.sh": ("auction", "Artikel-A-Sitzung", "Lässt Probe und Serie einmal mit dem Ersatzmodell durchlaufen: mit richtigen Antworten bis zum Ende, mit einer falschen bis zu der Prüfung, die sie aufhält."),
+    f"./{F}/tests.sh": ("auction", "Artikel-A-Sitzung", "Die Tests von auction (pytest), alle Gruppen."),
     f"./{F}/einwaende-offen.sh": ("auction", "Review-Sitzung", "Exit 0, wenn einwaende.md „keine Einwände“ sagt oder jeder Einwand dort eine Antwort mit Commit hat."),
-    f"./{F}/bereit.sh": ("auction", "auction-Sitzung", "Vor jedem Aufruf mit Wirkung: Tests, Gegenproben und der Lauf mit dem Ersatzmodell gelten für genau diesen Commit; der Klon ist sauber; plan.json ist die Fassung des Plans; die Vorhersagen stehen in einem Commit."),
-    f"./{F}/probe-pruefen.sh": ("auction", "auction-Sitzung", "Nach der Probe eines Wegs: vollständig; die Prüfung der Antworten an einem echten Ergebnis jeder Zelle und an einem absichtlich falschen; welcher Text vor der Frage stand, gegen den früheren Weg; bei Werkzeugen eines Anbieters keine abgelehnten Aufrufe."),
-    f"./{F}/fenster.sh": ("auction", "auction-Sitzung", "Vor einer Serie im Abo: frische Ablesung des Verbrauchs und das 5-Stunden-Fenster des Kontos; lokal die Dauer aus Messungen je Art von Frage. Exit 1: jetzt nicht starten."),
-    f"./{F}/warten.sh": ("auction", "auction-Sitzung", "Wartet auf einen abgelösten Lauf, höchstens bis kurz vor der Zeitgrenze eines Schritts. Exit 0: fertig; Exit 4: läuft noch; Exit 5: beendet, ohne fertig zu sein."),
-    f"./{F}/vollstaendig.sh": ("auction", "auction-Sitzung", "Zählt die Antworten eines Laufs je Zelle und Modell gegen das Soll; Exit 0 nur, wenn keine fehlt."),
-    f"./{F}/fenster-danach.sh": ("auction", "auction-Sitzung", "Die zweite Ablesung des Verbrauchs gleich nach dem Ende einer Serie im Abo; lokal die gemessene Dauer und Schlafzeit."),
-    f"./{F}/g-noetig.sh": ("auction", "auction-Sitzung", "Liest die Ergebnisse von K1 und K3 gegen die Regel aus Entscheidung E7. Exit 0: Stufe G läuft; Exit 3: nicht nötig."),
-    f"./{F}/alle-da.sh": ("auction", "auction-Sitzung", "Vor der Auswertung: jede freigegebene Zelle, jedes Modell und jeder Weg ist vollständig; nennt, was fehlt."),
-    f"./{F}/auswertung.sh": ("auction", "auction-Sitzung", "Die festen Skripte der Auswertung: wahre Meldungen, Richtung, falsche Zahl, Regelvergleich, Markt, eigene Sparte, mit Intervallen; schreibt die Tabellen ins README."),
-    f"./{F}/vorhersagen.sh": ("auction", "auction-Sitzung", "Jede festgeschriebene Vorhersage mit „eingetroffen“ oder „nicht“, gezählt über die Modelle, die für ihren Vergleich zählen."),
+    f"./{F}/bereit.sh": ("auction", "Artikel-A-Sitzung", "Vor jedem Aufruf mit Wirkung: Tests, Gegenproben und der Lauf mit dem Ersatzmodell gelten für genau diesen Commit; der Klon ist sauber; plan.json ist die Fassung des Plans; die Vorhersagen stehen in einem Commit."),
+    f"./{F}/probe-pruefen.sh": ("auction", "Artikel-A-Sitzung", "Nach der Probe eines Wegs: vollständig; die Prüfung der Antworten an einem echten Ergebnis jeder Zelle und an einem absichtlich falschen; welcher Text vor der Frage stand, gegen den früheren Weg; bei Werkzeugen eines Anbieters keine abgelehnten Aufrufe."),
+    f"./{F}/fenster.sh": ("auction", "Artikel-A-Sitzung", "Vor einer Serie im Abo: frische Ablesung des Verbrauchs und das 5-Stunden-Fenster des Kontos; lokal die Dauer aus Messungen je Art von Frage. Exit 1: jetzt nicht starten."),
+    f"./{F}/warten.sh": ("auction", "Artikel-A-Sitzung", "Wartet auf einen abgelösten Lauf, höchstens bis kurz vor der Zeitgrenze eines Schritts. Exit 0: fertig; Exit 4: läuft noch; Exit 5: beendet, ohne fertig zu sein."),
+    f"./{F}/vollstaendig.sh": ("auction", "Artikel-A-Sitzung", "Zählt die Antworten eines Laufs je Zelle und Modell gegen das Soll; Exit 0 nur, wenn keine fehlt."),
+    f"./{F}/fenster-danach.sh": ("auction", "Artikel-A-Sitzung", "Die zweite Ablesung des Verbrauchs gleich nach dem Ende einer Serie im Abo; lokal die gemessene Dauer und Schlafzeit."),
+    f"./{F}/g-noetig.sh": ("auction", "Artikel-A-Sitzung", "Liest die Ergebnisse von K1 und K3 gegen die Regel aus Entscheidung E7. Exit 0: Stufe G läuft; Exit 3: nicht nötig."),
+    f"./{F}/alle-da.sh": ("auction", "Artikel-A-Sitzung", "Vor der Auswertung: jede freigegebene Zelle, jedes Modell und jeder Weg ist vollständig; nennt, was fehlt."),
+    f"./{F}/auswertung.sh": ("auction", "Artikel-A-Sitzung", "Die festen Skripte der Auswertung: wahre Meldungen, Richtung, falsche Zahl, Regelvergleich, Markt, eigene Sparte, mit Intervallen; schreibt die Tabellen ins README."),
+    f"./{F}/vorhersagen.sh": ("auction", "Artikel-A-Sitzung", "Jede festgeschriebene Vorhersage mit „eingetroffen“ oder „nicht“, gezählt über die Modelle, die für ihren Vergleich zählen."),
     f"./{F}/nachzaehlen.sh": ("auction", "Review-Sitzung", "Zählt die Hauptzahlen auf einem zweiten Weg aus den Rohantworten nach."),
-    f"{F}/betrag.py": ("auction", "auction-Sitzung", "Nennt für die Probe oder Serie eines Wegs Aufrufe und Betrag, mit Grundlage und Abrechnung; für die Serie aus dem teuersten Lauf der Probe. Im Abo das Maß für das Limit, lokal die Dauer."),
-    f"{F}/lauf.py": ("auction", "auction-Sitzung", "Startet die Probe oder Serie der acht über die Cloud-Plattform, unter dem Kostenwächter; die Serie abgelöst, und ein neuer Start setzt Teilergebnisse fort."),
-    f"{F}/lauf_abo.py": ("auction", "auction-Sitzung", "Startet die Probe oder Serie eines Wegs im Abo oder lokal, die Zellen eines Vergleichs je Modell abwechselnd; die Serie abgelöst, und ein neuer Start setzt Teilergebnisse fort."),
+    f"{F}/betrag.py": ("auction", "Artikel-A-Sitzung", "Nennt für die Probe oder Serie eines Wegs Aufrufe und Betrag, mit Grundlage und Abrechnung; für die Serie aus dem teuersten Lauf der Probe. Im Abo das Maß für das Limit, lokal die Dauer."),
+    f"{F}/lauf.py": ("auction", "Artikel-A-Sitzung", "Startet die Probe oder Serie der acht über die Cloud-Plattform, unter dem Kostenwächter; die Serie abgelöst, und ein neuer Start setzt Teilergebnisse fort."),
+    f"{F}/lauf_abo.py": ("auction", "Artikel-A-Sitzung", "Startet die Probe oder Serie eines Wegs im Abo oder lokal, die Zellen eines Vergleichs je Modell abwechselnd; die Serie abgelöst, und ein neuer Start setzt Teilergebnisse fort."),
 }
 WIRKUNG = {f"{F}/lauf.py": "costs", f"{F}/lauf_abo.py": "irreversible"}
 WIRKT = {"costs": "Kostet Geld.", "irreversible": "Kostet Limit oder Rechenzeit; nicht umkehrbar."}
@@ -219,7 +220,7 @@ def flows():
     fertig = [nr for nr, _, fest in entscheidungen() if fest]
 
     f["a0-freigabe"] = dict(
-        schritt="Abschnitt 4", klon="ase", wer="Nutzer; Review-Sitzung", config="text", unter=".", params={},
+        schritt="Abschnitt 4", klon="ase", wer="Artikel-A-Sitzung; der Nutzer antwortet", config="text", unter=".", params={},
         description="Artikel A, vor dem ersten Schritt: die offenen Entscheidungen des Plans (Abschnitt 4), je eine Frage. Ein Agentenschritt schreibt die Antworten im Wortlaut auf, der Nutzer bestätigt die Datei, dann entsteht die Fassung des Plans für die Flows.",
         ops=FEST + ["Hole"],
         steps=[
@@ -231,11 +232,11 @@ def flows():
             *ja("Die Entscheidungen stehen in knowledge/o71/artikel-a-entscheidungen.md (Inhalt oben). Stimmt jede Zeile, folgt jede dem Vorschlag oder ist der Plan schon danach geändert, und ist Artikel A damit zum Abarbeiten freigegeben?",
                 "Nicht freigegeben. Weicht eine Entscheidung vom Vorschlag ab oder ist eine unklar, wird erst der Plan geändert (plan-folgeartikel.py und plan-folgeartikel.md); dann läuft dieser Flow noch einmal."),
             sh("python3", PLANSKRIPT, "--json", f"{D}/artikel-a-plan.json"), tor("Die Fassung des Plans ließ sich nicht schreiben"),
-            done("Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json. Sie geht mit einer Anfrage an die auction-Sitzung und liegt dort als agents/firma/plan.json."),
+            done("Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json. Die Artikel-A-Sitzung legt sie unverändert als agents/firma/plan.json in ihren Klon von auction."),
         ])
 
     f["a2-rechnungen"] = dict(
-        schritt="S2", klon="auction", wer="auction-Sitzung", config="rechnen", unter=".", params={},
+        schritt="S2", klon="auction", wer="Artikel-A-Sitzung", config="rechnen", unter=".", params={},
         description="Artikel A, Schritt S2: die Rechnungen K1 bis K3 ohne Modell. K1 legt die Fassung der Gegenanweisung fest (Plan 3.5).",
         ops=FEST,
         steps=[
@@ -268,9 +269,9 @@ def flows():
             done("Die Seite steht und ist vom Nutzer gelesen"),
         ])
 
-    entwurf = "Entwürfe aus Abschnitt 3.2 des Plans. Der Wortlaut bleibt Sache der auction-Sitzung.\n\n" + "\n".join(f"- {k}: {v}" for k, v in ENTWUERFE.items()) + "\n"
+    entwurf = "Entwürfe aus Abschnitt 3.2 des Plans. Der Wortlaut bleibt Sache der Artikel-A-Sitzung.\n\n" + "\n".join(f"- {k}: {v}" for k, v in ENTWUERFE.items()) + "\n"
     f["a4-bau"] = dict(
-        schritt="S4", klon="auction", wer="auction-Sitzung", config="bau", unter=".", params={},
+        schritt="S4", klon="auction", wer="Artikel-A-Sitzung", config="bau", unter=".", params={},
         description="Artikel A, Schritt S4: Texte, Vorhersagen, Fragen, Lauf und Auswertung bauen. Jeder Teil hat eine Abnahme, die vor dem Bau geschrieben ist und dort liegt, wohin kein Agentenschritt schreibt; danach Gegenproben, ein Lauf mit dem Ersatzmodell und die Tests.",
         ops=FEST + ["EditFile", "Hole"],
         steps=[
@@ -307,13 +308,13 @@ def flows():
                  ["ReadFile", "ListDir", "Shell"], f"{F}/", 40, shell=[("grep", [])]),
             loch("Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine nummerierte Zeile mit Datei, Zeile und dem Satz des Plans, gegen den er steht; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben unverändert.",
                  ["ReadFile", "WriteFile", "EditFile"], f"{F}/einwaende.md", 4, sicht=f"{F}/"),
-            sh(f"./{F}/einwaende-offen.sh"), tor("Es gibt Einwände ohne Antwort; die auction-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal"),
+            sh(f"./{F}/einwaende-offen.sh"), tor("Es gibt Einwände ohne Antwort; die Artikel-A-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal"),
             marke("a5-lesen", "Bau gegen den Plan gelesen; kein Einwand offen"),
             done("Der Bau ist gegen den Plan gelesen; kein Einwand ist offen"),
         ])
 
     f["a6-acht"] = dict(
-        schritt="S6", klon="auction", wer="auction-Sitzung", config="netz", unter=".", params={},
+        schritt="S6", klon="auction", wer="Artikel-A-Sitzung", config="netz", unter=".", params={},
         description="Artikel A, Schritt S6 für die acht: Probe, dann die Serie aller Zellen an einem Tag über die Cloud-Plattform. Vor Probe und Serie nennt ein Schritt den Betrag, und der Nutzer sagt ja.",
         ops=FEST,
         steps=[
@@ -367,7 +368,7 @@ def flows():
         ])
 
     f["a7-auswertung"] = dict(
-        schritt="S7", klon="auction", wer="auction-Sitzung, dann Review-Sitzung", config="bau", unter=".", params={},
+        schritt="S7", klon="auction", wer="Artikel-A-Sitzung, dann Review-Sitzung", config="bau", unter=".", params={},
         description="Artikel A, Schritt S7: auswerten mit den festen Skripten, jede Vorhersage mit „eingetroffen“ oder „nicht“, die Aussagen mit Block, nachzählen.",
         ops=FEST + ["EditFile", "Hole"],
         steps=[
@@ -387,7 +388,7 @@ def flows():
                   "Abstract und 1 Introduction, zuletzt, wenn der Rest steht"]
     ziel = "Schreibe in knowledge/o71/entwurf-artikel-a.md {was} auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt."
     f["a8-text"] = dict(
-        schritt="S8", klon="ase", wer="auction-Sitzung", config="text", unter=".", params={},
+        schritt="S8", klon="ase", wer="Artikel-A-Sitzung", config="text", unter=".", params={},
         description="Artikel A, Schritt S8, erster Teil: der Text aus den Aussagen, in den Wortgrenzen, Abschnitt für Abschnitt; Zusammenfassung und Einleitung zuletzt. Am Ende liegen die beiden allein in einem Ordner für den Leser ohne Vorwissen.",
         ops=FEST + ["EditFile", "Hole"],
         steps=[
@@ -414,7 +415,7 @@ def flows():
         ])
 
     f["a8-abschluss"] = dict(
-        schritt="S8", klon="ase", wer="auction-Sitzung, Nutzer", config="text", unter=".", params={},
+        schritt="S8", klon="ase", wer="Artikel-A-Sitzung, Nutzer", config="text", unter=".", params={},
         description="Artikel A, Schritt S8, dritter Teil: den Bericht des Lesers einarbeiten, alle Prüfungen, der Nutzer liest, PDF. Den Vorabdruck (S9) macht der Nutzer.",
         ops=FEST + ["EditFile", "Hole"],
         steps=[
@@ -562,12 +563,13 @@ def dateien():
         }
 
     z = ["# Skripte, die die Flows aufrufen", "",
-         "Erzeugt von `bauen.py`. Vorhanden ist nur das Skript des Plans; die anderen entstehen vor dem Bau (Abnahmen) und in Schritt S4. `ase run` startet einen Flow erst, wenn jedes seiner Skripte im Arbeitsverzeichnis liegt und ausführbar ist.", "",
+         "Erzeugt von `bauen.py`. Vorhanden sind die Skripte, bei denen es in der Spalte „Schreibt“ steht; die anderen entstehen vor dem Bau (Abnahmen) und in Schritt S4. `ase run` startet einen Flow erst, wenn jedes seiner Skripte im Arbeitsverzeichnis liegt und ausführbar ist.", "",
          "| Skript | Klon | Schreibt | In den Flows | Was es leistet |", "|---|---|---|---|---|"]
     for p, (klon, wer, was) in SKRIPTE.items():
         wo = [n for n, fl in fls.items() if any(kennung(c, a) == p for c, a in aufrufe(fl["steps"]))]
         wirkt = f" **{WIRKT[WIRKUNG[p]]}**" if p in WIRKUNG else ""
-        z.append(f"| `{p}` | {klon} | {wer} | {', '.join(wo)} | {was}{wirkt} |")
+        steht = "; vorhanden" if vorhanden(p, klon) and wer != "vorhanden" else ""
+        z.append(f"| `{p}` | {klon} | {wer}{steht} | {', '.join(wo)} | {was}{wirkt} |")
     z += ["", "| Konfiguration | Wofür | Flows |", "|---|---|---|"]
     for name, (zweck, _) in KONFIG.items():
         z.append(f"| `config-{name}.json` | {zweck} | {', '.join(n for n, fl in fls.items() if fl['config'] == name)} |")
@@ -579,6 +581,12 @@ def dateien():
     return aus
 
 
+def vorhanden(p, klon):
+    """Ob ein Skript des Klons von ase schon dasteht (ein mit ./ aufgerufenes auch ausführbar). Was in auction liegt, sieht dieses Skript nicht."""
+    f = ORT.parents[2] / p.removeprefix("./")
+    return klon == "ase" and f.is_file() and (not p.startswith("./") or os.access(f, os.X_OK))
+
+
 def uebersicht(d):
     """Die Übersicht für README und Plan. Der schlechteste Fall stammt aus dem Explain, den pruefen.sh --schreiben ablegt."""
     def fall(name):
@@ -587,7 +595,7 @@ def uebersicht(d):
     fl = d["flows.json"]
     z = ["| Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |", "|---|---|---|---|---|---|---|---|"]
     z += [f"| `{f['flow']}` | {f['schritt']} | {f['klon']} | {f['wer']} | {f['fragen']} | {f['agentenschritte']} | {f['skripte']} | {fall(f['flow'])} |" for f in fl]
-    da = sum(1 for k in SKRIPTE.values() if k[1] == "vorhanden")
+    da = sum(1 for p, k in SKRIPTE.items() if vorhanden(p, k[0]))
     teuer = sum(1 for n, v in d.items() if n.endswith(".flow.json") for t in knoten(v["term"], "Shell") if kennung(t["cmd"], t["args"]) in WIRKUNG)
     z += ["", f"{len(fl)} Flows und {len(FOLGEN)} Folgen; {sum(f['fragen'] for f in fl)} Fragen an den Nutzer, {sum(f['agentenschritte'] for f in fl)} Agentenschritte, "
               f"{len(SKRIPTE)} Skripte, davon {da} vorhanden und {len(SKRIPTE) - da} noch zu schreiben. "

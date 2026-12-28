@@ -1,6 +1,6 @@
 # Der Plan für Artikel A als Flows von ase
 
-Stand 28.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Gelaufen ist keiner, und nichts ist freigegeben.** Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; die Skripte, die sie aufrufen, sind bis auf das Skript des Plans noch zu schreiben ([skripte.md](skripte.md)).
+Stand 28.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Gelaufen ist keiner, und nichts ist freigegeben.** Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; die Skripte, die sie aufrufen, sind bis auf das Skript des Plans und die Abnahme der Entscheidungen noch zu schreiben ([skripte.md](skripte.md)).
 
 Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh` und diesem README erzeugt `bauen.py`. Wer einen Flow ändern will, ändert `bauen.py` und lässt `pruefen.sh --schreiben` laufen.
 
@@ -8,20 +8,20 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh` und diesem REA
 
 | Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |
 |---|---|---|---|---|---|---|---|
-| `a0-freigabe` | Abschnitt 4 | ase | Nutzer; Review-Sitzung | 9 | 1 | 2 | 27 |
-| `a2-rechnungen` | S2 | auction | auction-Sitzung | 1 | 0 | 4 | 12 |
+| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 9 | 1 | 2 | 27 |
+| `a2-rechnungen` | S2 | auction | Artikel-A-Sitzung | 1 | 0 | 4 | 12 |
 | `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 29 |
-| `a4-bau` | S4 | auction | auction-Sitzung | 0 | 4 | 7 | 571 |
+| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 7 | 571 |
 | `a5-lesen` | S5 | auction | Review-Sitzung | 0 | 2 | 1 | 52 |
-| `a6-acht` | S6 | auction | auction-Sitzung | 2 | 0 | 6 | 36 |
+| `a6-acht` | S6 | auction | Artikel-A-Sitzung | 2 | 0 | 6 | 36 |
 | `a6-teil-h` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 2 | 0 | 8 | 68 |
 | `a6-stufe-g` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 1 | 0 | 7 | 80 |
-| `a7-auswertung` | S7 | auction | auction-Sitzung, dann Review-Sitzung | 0 | 1 | 5 | 47 |
-| `a8-text` | S8 | ase | auction-Sitzung | 0 | 5 | 3 | 220 |
+| `a7-auswertung` | S7 | auction | Artikel-A-Sitzung, dann Review-Sitzung | 0 | 1 | 5 | 47 |
+| `a8-text` | S8 | ase | Artikel-A-Sitzung | 0 | 5 | 3 | 220 |
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 20 |
-| `a8-abschluss` | S8 | ase | auction-Sitzung, Nutzer | 1 | 1 | 3 | 39 |
+| `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 39 |
 
-12 Flows und 2 Folgen; 17 Fragen an den Nutzer, 16 Agentenschritte, 36 Skripte, davon 1 vorhanden und 35 noch zu schreiben. 5 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 17 Fragen an den Nutzer, 16 Agentenschritte, 36 Skripte, davon 2 vorhanden und 34 noch zu schreiben. 5 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 Die Spalte „Schritte im schlechtesten Fall“ rechnet `ase plan`; sie zählt jede Wiederholung und jeden Durchlauf einer Abnahme mit.
 

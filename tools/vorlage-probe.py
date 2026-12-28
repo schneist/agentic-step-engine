@@ -3,7 +3,7 @@
 
     tools/vorlage-probe.py [--von MARKE] [--bis MARKE] <datei>
 
-Eine Aussage ist eine Zeile, die mit „- A<n>.“, „- R<n>.“ (Review-Sitzung, L#144) oder „<n>.“ beginnt. Sie endet mit einem Block
+Eine Aussage ist eine Zeile, die mit „- A<n>.“, „- R<n>.“ (Review-Sitzung, L#144), „- U<n>.“ (Sitzung zu Artikel A) oder „<n>.“ beginnt. Sie endet mit einem Block
     [Einheit: …; Nenner: …; Art: …; Vergleich: …]
 - Einheit: was gezählt ist (Antworten, Käufer, Runden, Läufe, Meldungen, Aufrufe, Betrag, Anteil).
 - Nenner: die Zahl der Fälle, die das Gegenteil hätten zeigen können (mit Ziffer), oder „entfällt“.
@@ -54,7 +54,7 @@ EINHEITEN = ("Antworten", "Käufer", "Runden", "Läufe", "Meldungen", "Aufrufe",
 ARTEN = ("Befund", "Probe", "Rechnung", "Lesart", "Grenze", "Rat")
 BERICHT = re.compile(r"^## .*Bericht des (\w+ )?Lesers")
 GELESEN = ("Zweites Lesen", "Zweiter Blick", "Vom Leser nicht gelesen:")
-AUSSAGE = re.compile(r"^(- [AR]\d+\.|\d+\.) ")
+AUSSAGE = re.compile(r"^(- [ARU]\d+\.|\d+\.) ")
 DINGE = r"(?:Lauf|Laufs|Läufen?|Berichte?n?|Antwort(?:en)?|Sitzung(?:en)?|Aufrufe?n?|runs?|reports?|answers?|sessions?|calls?)"
 ALLE = re.compile(r"\b(?:kein(?:e[rnms]?)?|alle[rnms]?|jede[rnms]?|no|none|all|every|each)\b(?:\W+\w+){0,3}?\W+" + DINGE + r"\b", re.I)
 SKRIPT = re.compile(r"`[^`]*\.(?:py|sh|js|txt|tsv|jsonl?)\b[^`]*`")
@@ -126,7 +126,7 @@ def main(argv):
         text = text[:text.index(bis, 1)]
     aussagen = [z for z in text.split("\n") if AUSSAGE.match(z)]
     if not aussagen:
-        print("vorlage-probe: keine Aussage gefunden (Zeilen „- A<n>.“, „- R<n>.“ oder „<n>.“)", file=sys.stderr)
+        print("vorlage-probe: keine Aussage gefunden (Zeilen „- A<n>.“, „- R<n>.“, „- U<n>.“ oder „<n>.“)", file=sys.stderr)
         return 2
     rot = 0
     kopf = next((z for z in text.split("\n") if z.startswith("## ")), "")

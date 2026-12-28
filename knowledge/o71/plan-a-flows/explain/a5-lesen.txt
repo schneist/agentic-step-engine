@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 52 steps, depth 1)
-explain   cf1af3…2403
-hash      cf1af392be9b256c8ee1aab08b93ea7d1d0581c7fb2c21b8ec928962cf702403
+explain   6647ce…e878
+hash      6647ce048e8fdb8e988437d68e3390d277267723ed3e9c9fc878cbc4f292e878
 
    wenn nicht agents/firma/stand/a4-bau existiert:
 1    bricht ab: Der Bau (a4-bau) ist nicht fertig
@@ -25,7 +25,7 @@ hash      cf1af392be9b256c8ee1aab08b93ea7d1d0581c7fb2c21b8ec928962cf702403
    ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
 5  führt aus: ./agents/firma/einwaende-offen.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-6    bricht ab: Es gibt Einwände ohne Antwort; die auction-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal
+6    bricht ab: Es gibt Einwände ohne Antwort; die Artikel-A-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal
    wenn nicht agents/firma/stand/a5-lesen existiert:
 7    legt agents/firma/stand/a5-lesen neu an (47 Zeichen)
        Inhalt (1 Zeile):

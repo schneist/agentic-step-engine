@@ -133,7 +133,7 @@ GRENZE = 7000
 
 
 def vorhersagen(n):
-    """Entwurf der Review-Sitzung; die auction-Sitzung schreibt sie vor der Probe fest. n(v): wie viele der acht für v zählen.
+    """Entwurf der Review-Sitzung; die Artikel-A-Sitzung schreibt sie vor der Probe fest. n(v): wie viele der acht für v zählen.
     Die Zahlen des Entwurfs vom 27.12. galten für alle acht; um(k, v) hält den Anteil k von 8 und rundet auf ganze Modelle."""
     um = lambda k, v: math.floor(k / MODELLE * n(v) + 0.5)
     return [

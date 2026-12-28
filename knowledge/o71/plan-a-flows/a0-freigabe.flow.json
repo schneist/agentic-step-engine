@@ -228,7 +228,7 @@
       },
       {
         "type": "Done",
-        "summary": "Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json. Sie geht mit einer Anfrage an die auction-Sitzung und liegt dort als agents/firma/plan.json.",
+        "summary": "Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json. Die Artikel-A-Sitzung legt sie unverändert als agents/firma/plan.json in ihren Klon von auction.",
         "origin": "Human"
       }
     ],

@@ -109,7 +109,7 @@
         },
         "thenT": {
           "type": "Abort",
-          "reason": "Es gibt Einwände ohne Antwort; die auction-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal",
+          "reason": "Es gibt Einwände ohne Antwort; die Artikel-A-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal",
           "origin": "Human"
         },
         "elseT": {
