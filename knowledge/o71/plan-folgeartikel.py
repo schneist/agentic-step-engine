@@ -5,6 +5,7 @@
     python3 knowledge/o71/plan-folgeartikel.py --pruefen <plan.md>  prüft, dass jede gedruckte Zeile so im Plan steht
     python3 knowledge/o71/plan-folgeartikel.py --block <name>       druckt einen Block (für das Einsetzen in den Plan)
     python3 knowledge/o71/plan-folgeartikel.py --json <datei>       schreibt den Plan für Skripte und Flows (Zellen, Vergleiche, wer zählt, Vorhersagen)
+    python3 knowledge/o71/plan-folgeartikel.py --serie76 <datei>    prüft V76_MODELL gegen die Serie von Versuch 76 (auction, agents/round76/serie-angewiesen.json.gz)
 
 Kein Modellaufruf. Die Zellen, Vergleiche, Stufen von K1 und Wortgrenzen sind Vorgaben des Plans, keine Messungen.
 Fassung vom 28.12.2026, geändert nach dem Gutachten des Gemini-Advisors (ANFRAGE_GUTACHTEN_FOLGEARTIKEL.md) und nach
@@ -19,6 +20,11 @@ Gemessen sind nur die Grundlagen der Beträge und Zeiten:
   4914 Aufrufe, 63.3158 USD Listenpreis als Maß für das Limit (ANFRAGE_OHNE_TEXTE_GROSS.md).
 - Qwen4-35B-A3B auf Harrysole (llama.cpp, nur CPU; LLAMA_O71_20261217.md): Median 59.1 s je Aufruf auf den kleinen
   Runden; Hochrechnung für die 595 Fragen der großen Runden 45062 s.
+- Die acht und mögliche neue Modelle (Blöcke „modellliste“ und „vorauswahl“): Zustand, Ende und Preise liest das Skript
+  aus der Antwort der Sitzung auf Harrysole in ANFRAGE_MODELLLISTE.md (öffentliche AWS-Preisliste vom 23.12.2026 und
+  Modellkarten; das Konto war dort nicht zu sehen). Tokens je Aufruf stammen aus der Serie von Versuch 76, Fassung
+  „angewiesen“ (V76_MODELL): Ausgabe gezählt, Eingabe aus Betrag und Preis zurückgerechnet. Probe: Die zurückgerechnete
+  Eingabe liegt bei allen acht höchstens 10 % auseinander (dieselben Fragen); sonst passen Preise und Beträge nicht zusammen.
 Welches Modell für welchen Vergleich zählt (Block „zaehlt“), rechnet das Skript aus den Tabellen von Paper 1, die im
 Repository stehen: Tabelle 2 und die Tabelle der drei Fassungen in entwurf-paper1.md, Tabelle S9b in zusatz-paper1.md,
 Tabelle 9 in stoff-artikel-2.md. Die Schwellen (SCHWELLE) sind am 28.12.2026 gesetzt, nach diesen Zahlen und vor jedem
@@ -28,6 +34,7 @@ eine Fassung dort; jeder Vergleich nennt zwei Zellen des Plans, die sich in gena
 gestrichene Zelle kommt in einem Vergleich vor; die Änderungen ergeben den neuen Betrag aus dem alten; die Wortgrenzen
 der Abschnitte ergeben die Grenze des Haupttexts.
 """
+import gzip
 import json
 import math
 import re
@@ -105,6 +112,16 @@ ACHT = ["kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistra
 H_REGEL = ["haiku", "sonnet", "opus", "gemini-hydrogen-low"]
 EIGENSCHAFT = {"A": "folgt der Anweisung", "R": "unterscheidet die Regeln", "C": "rechnet die Verträge aus"}
 SCHWELLE = {"A": 95.0, "R": 20.0, "C": 90.0}  # gesetzt am 28.12.2026: % wahr mit Anweisung; Punkte weniger unter pay-as-bid; % richtig gerechnet
+# Versuch 76, Fassung „angewiesen“ (auction, Zweig boerse, agents/round76/serie-angewiesen.json.gz, Stand 3e887ce):
+# je Modell Aufrufe, Summe costUsd, Summe outputTokens. Die Zeile druckt --serie76 <datei> und prüft, dass sie so hier steht.
+V76_MODELL = {"kimi-k2.5": (1190, 0.519817, 185220), "glm-5": (1190, 0.558910, 106332), "deepseek-v3.2": (1190, 0.346574, 115584), "qwen3-235b": (1190, 0.136371, 106026), "nova-pro": (1190, 0.469706, 92176), "mistral-large-3": (1190, 0.278647, 101025), "gpt-oss-120b": (1190, 0.284612, 739523), "gemma3-27b": (1190, 0.122513, 115772)}
+LISTE = "ANFRAGE_MODELLLISTE.md"  # Antwort der Sitzung auf Harrysole vom 28.12.2026
+KANDIDATEN = [  # Name und Preis ein / aus, wie sie in einer Zeile der Antwort stehen; Hinweis aus derselben Zeile
+    ("GLM 5.4", "0.77 / 2.42", "denkt vor der Antwort"), ("Gemma 4 31B", "0.07 / 0.20", "nicht über Converse"), ("Qwen3 Next 80B", "0.07 / 0.60", ""),
+    ("Nova 2.0 Lite", "0.165 / 1.375", ""), ("Nova 2.0 Pro", "0.625 / 5.00", "keine Modellkarte gefunden"), ("MiniMax M2.5", "0.15 / 0.60", ""),
+    ("NVIDIA Nemotron 3 Super 120B", "0.075 / 0.325", ""), ("GPT-6 Luna", "0.10 / 0.75", "kein flex; nicht offen"), ("Grok 4.6", "1.10 / 3.00", "")]
+VORAUSWAHL = {"fragen": 4, "kaeufer": 74, "laeufe": 3}  # 3.14 und ANFRAGE_MODELLLISTE.md: beide Regeln mit der Erlaubnis, die Anweisung, nur ausrechnen
+KURZ, LANG = "kimi-k2.5", "gpt-oss-120b"  # Ausgabe je Aufruf: die längste der acht ohne gpt-oss-120b, und gpt-oss-120b
 QWEN4 = {"pivot": (491, 588), "pab": (440, 590)}  # zusatz-paper1.md, S5: große Runden, ein Lauf, mit der Erlaubnis
 GROSS_REGEL = ["Z3", "Z5", "Z9", "Z11"]  # Stufe G: die vier Zellen des Regelvergleichs mit gegebenen Zahlen, ein Lauf
 K1_WARTE, K1_WERT = [1.25, 1.5, 2], [0.9, 0.75, 0.5]
@@ -147,6 +164,39 @@ def tabelle(datei, kopf):
         c = [x.strip() for x in l.strip("|").split("|")]
         aus[c[0]] = c[1:]
     return aus
+
+
+def modellliste():
+    """Die acht in der Antwort von Harrysole, Abschnitt 1: Zustand, Ende, Preis flex ein / aus in USD je Million Tokens."""
+    text = (ORT / LISTE).read_text()
+    teil = text[text.index("### 1 Die acht"):text.index("### 2 ")]
+    aus = {}
+    for z in teil.splitlines():
+        f = [x.strip() for x in z.strip().strip("|").split("|")]
+        if len(f) >= 6 and f[0] in ACHT:
+            ende = re.search(r"Ende (\d+\.\d+\.\d{4})", f[2])
+            preis = re.match(r"([\d.]+) / ([\d.]+)", f[4])
+            if not preis or f[5] != "ja":
+                raise SystemExit(f"plan-folgeartikel: Preis oder „wie bisher“ für {f[0]} in {LISTE} nicht gelesen")
+            aus[f[0]] = {"zustand": "Legacy" if "Legacy" in f[2] else f[2], "ende": ende.group(1) if ende else "", "preis": preis.group(0), "ein": float(preis.group(1)), "aus": float(preis.group(2))}
+    if list(aus) != ACHT:
+        raise SystemExit(f"plan-folgeartikel: die acht stehen in {LISTE} nicht wie erwartet: {list(aus)}")
+    for name, preis, _ in KANDIDATEN:
+        if not any(name in z and preis in z for z in text.splitlines()):
+            raise SystemExit(f"plan-folgeartikel: {name} steht in {LISTE} nicht mit dem Preis {preis}")
+    return aus
+
+
+def serie76(datei):
+    """Die Zeile V76_MODELL aus der Serie von Versuch 76."""
+    roh = gzip.open(datei).read() if datei.endswith(".gz") else Path(datei).read_bytes()
+    by = {}
+    for x in json.loads(roh)["rows"]:
+        a = by.setdefault(x["bidder"], [0, 0.0, 0])
+        a[0] += 1
+        a[1] += x["costUsd"]
+        a[2] += x["outputTokens"]
+    return "V76_MODELL = {" + ", ".join(f'"{m}": ({by[m][0]}, {by[m][1]:.6f}, {by[m][2]})' for m in ACHT) + "}"
 
 
 def anteil(s):
@@ -316,6 +366,41 @@ def bloecke():
     t += [f"| {nr} | {zu} | {text} |" for nr, zu, text in vorhersagen(n)]
     b["vorhersagen"] = t
 
+    liste = modellliste()
+    tokens = {}
+    for m in ACHT:
+        anz, kosten, aus_tok = V76_MODELL[m]
+        tokens[m] = ((kosten - aus_tok * liste[m]["aus"] / 1e6) / (liste[m]["ein"] / 1e6) / anz, aus_tok / anz)
+    ein_min, ein_max = min(e for e, _ in tokens.values()), max(e for e, _ in tokens.values())
+    if ein_max / ein_min > 1.10:
+        raise SystemExit(f"plan-folgeartikel: die zurückgerechnete Eingabe je Aufruf liegt bei den acht {ein_min:.0f} bis {ein_max:.0f} Tokens auseinander; Preise und Beträge passen nicht zusammen")
+    legacy = [m for m in ACHT if liste[m]["zustand"] == "Legacy"]
+    tag = lambda d: tuple(int(x) for x in reversed(d.split(".")))
+    erstes = min((liste[m]["ende"] for m in legacy), key=tag)
+    t = ["| Modell | Zustand | Ende | Preis flex ein / aus, USD je Million Tokens | Eingabe je Aufruf, Tokens | Ausgabe je Aufruf, Tokens |", "|---|---|---|---|---|---|"]
+    t += [f"| {m} | {liste[m]['zustand']} | {liste[m]['ende'] or '—'} | {liste[m]['preis']} | {tokens[m][0]:.0f} | {tokens[m][1]:.0f} |" for m in ACHT]
+    t += ["", f"{len(legacy)} der acht stehen auf Legacy: {', '.join(f'{m} (Ende {liste[m]['ende']})' for m in legacy)}. Das erste Ende ist der {erstes}.",
+          f"Probe: Die zurückgerechnete Eingabe liegt bei den acht zwischen {ein_min:.0f} und {ein_max:.0f} Tokens je Aufruf, {(ein_max / ein_min - 1) * 100:.1f} % auseinander; die Preise der Liste passen also zu den Beträgen der Serie."]
+    b["modellliste"] = t
+
+    vor = VORAUSWAHL["fragen"] * VORAUSWAHL["kaeufer"] * VORAUSWAHL["laeufe"]
+    faktor = (max(V73["usd"]) / V73["aufrufe"]) / (max(V76["usd"]) / V76["aufrufe"])
+    ein = ein_max * faktor
+    kurz, lang = tokens[KURZ][1], tokens[LANG][1]
+    if kurz != max(a for m, (_, a) in tokens.items() if m != LANG):
+        raise SystemExit(f"plan-folgeartikel: {KURZ} hat nicht die längste Ausgabe der acht ohne {LANG}")
+    betrag = lambda preis, aus_tok: vor * (ein * float(preis.split(" / ")[0]) + aus_tok * float(preis.split(" / ")[1])) / 1e6
+    t = [f"Vorauswahl eines neuen Modells: {VORAUSWAHL['fragen']} Fragen × {VORAUSWAHL['kaeufer']} Käufer × {VORAUSWAHL['laeufe']} Läufe = {vor} Aufrufe.",
+         "",
+         f"Je Aufruf gerechnet: Eingabe {ein:.0f} Tokens (die größte der acht, {ein_max:.0f}, mal {faktor:.2f}, dem Verhältnis der Beträge je Aufruf von Versuch 73 zu Versuch 76, weil eine Frage Verträge enthält); "
+         f"Ausgabe {kurz:.0f} Tokens wie {KURZ} oder {lang:.0f} Tokens wie {LANG}.",
+         "",
+         "| Modell | Preis ein / aus, USD je Million Tokens | Vorauswahl mit kurzer Ausgabe, USD | mit langer Ausgabe, USD | Hinweis aus der Liste |", "|---|---|---|---|---|"]
+    t += [f"| {name} | {preis} | {betrag(preis, kurz):.2f} | {betrag(preis, lang):.2f} | {hinweis or '—'} |" for name, preis, hinweis in KANDIDATEN]
+    teuer = max(betrag(preis, lang) for _, preis, _ in KANDIDATEN)
+    t += ["", f"Der größte dieser Beträge ist {teuer:.2f} USD, alle {len(KANDIDATEN)} zusammen mit langer Ausgabe {sum(betrag(preis, lang) for _, preis, _ in KANDIDATEN):.2f} USD."]
+    b["vorauswahl"] = t
+
     t = ["| Abschnitt | Wörter höchstens |", "|---|---|"]
     t += [f"| {name} | {w} |" for name, w in UMFANG]
     t.append(f"| Haupttext | {sum(w for _, w in UMFANG)} |")
@@ -366,6 +451,12 @@ def main(argv):
         Path(argv[1]).write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n")
         print(f"plan-folgeartikel: {len(plan['zellen'])} Zellen, {len(plan['vergleiche'])} Vergleiche und {len(plan['vorhersagen'])} Vorhersagen nach {argv[1]}")
         return 0
+    if len(argv) == 2 and argv[0] == "--serie76":
+        zeile = serie76(argv[1])
+        steht = zeile in Path(__file__).read_text()
+        print(zeile)
+        print("plan-folgeartikel: V76_MODELL steht so im Skript" if steht else "plan-folgeartikel: V76_MODELL steht NICHT so im Skript", file=sys.stdout if steht else sys.stderr)
+        return 0 if steht else 1
     if len(argv) == 2 and argv[0] == "--pruefen":
         text = Path(argv[1]).read_text()
         fehlt = [l for l in z if l.strip() and l not in text]

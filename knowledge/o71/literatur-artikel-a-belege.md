@@ -8,7 +8,7 @@ topic: O#71
 
 # Belege zu `literatur-artikel-a.md`
 
-Je Angabe mit der Marke ABS der Satz der Zusammenfassung, auf den sich die Literaturliste stützt. Die Sätze sind von einem Skript wörtlich in der Zusammenfassung gefunden worden (arXiv und OpenAlex, abgerufen am 28.12.2026); das Skript und die Abzüge liegen nicht im Repository.
+Je Angabe mit der Marke ABS der Satz der Zusammenfassung, auf den sich die Literaturliste stützt. Die Sätze sind von einem Skript wörtlich in der Zusammenfassung gefunden worden (arXiv und OpenAlex, für Schwarz und Gärtner Crossref, abgerufen am 28.12.2026); das Skript und die Abzüge liegen nicht im Repository.
 
 ## arXiv 2404.13208
 
@@ -117,3 +117,51 @@ Je Angabe mit der Marke ABS der Satz der Zusammenfassung, auf den sich die Liter
 ## Stokely et al. 2009
 
 > These ideas were implemented in an experimental resource market at Google.
+
+## Schwarz and Gärtner 2026
+
+> Honesty responds to a one-sentence honesty instruction, to personas, and to the instruction hierarchy, with an operator honesty instruction overriding a user payoff instruction for every model.
+
+## arXiv 2610.33201
+
+> A policy sent first in the system (or developer) message loses most conflicts with later lines in every Qwen model but wins most on gpt-oss when it acts.
+
+## arXiv 2608.26372
+
+> separates deception emerging from incentive alone from deception produced under explicit instruction
+
+## Köbis et al. 2025
+
+> This compliance could be curbed, but usually not eliminated, with the injection of prohibitive, task-specific guardrails.
+
+## arXiv 2601.10102
+
+> assigning role-based personas suppresses payoff-aligned behavior in four-agent strategic games, shifting equilibrium attainment by up to 90 percentage points even when agents have complete payoff information
+
+## arXiv 2609.13037
+
+> interventions that alter incentives or market participation can reduce supracompetitive pricing more effectively than prompt warnings alone
+
+## arXiv 2611.36778
+
+> a founder sets competitive pressure, a manager reviews two ranked traders, and two incentive regimes give simulator ground truth for signal withholding and position misreporting
+
+## Krishna and South 2026
+
+> cooperative contexts decline by as much as 96 percentage points under competitive advice
+
+## arXiv 2607.25987
+
+> Constraint hardening provides a prompt-based defense, but its benefits depend on the model and how conflicting instructions are delivered.
+
+## arXiv 2601.23211
+
+> we argue that these characteristics, information asymmetry and misaligned goals, are best studied through the lens of principal-agent problems
+
+## Fannouch and Tounsi 2026
+
+> We deliberately leave large-scale empirical validation to future work; the contribution here is conceptual and architectural.
+
+## arXiv 2604.07821
+
+> several capable models actively withhold information despite gaining nothing from withholding

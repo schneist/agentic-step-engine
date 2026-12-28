@@ -98,5 +98,5 @@ Endet ein Lauf an einer Frage (Exit 2), setzt derselbe Aufruf mit `--envelope <h
 
 - **S1, Literatur:** gemacht. `a8-text` prüft am Anfang, ob die Arbeiten, die vor dem Text ganz zu lesen sind, gelesen sind und die Suche wiederholt ist.
 - **S9, Vorabdruck:** macht der Nutzer.
-- **Vorauswahl neuer Modelle** (Entscheidung E9): hängt an der Modellliste von Harrysole ([ANFRAGE_MODELLLISTE.md](../ANFRAGE_MODELLLISTE.md)).
+- **Vorauswahl neuer Modelle** (Entscheidung E9): Die Modellliste ist da (Plan 3.16), und der Vorschlag ist, bei den acht zu bleiben. Entscheidet der Nutzer anders, kommt dafür ein Flow dazu.
 - **Artikel B und C:** im Plan nur Skizzen.

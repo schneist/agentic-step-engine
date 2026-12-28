@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 27 steps, depth 1)
-explain   189072…60e6
-hash      1890726018e898f06dc648976a1906da336e9daea57b0d1029372c0036fe60e6
+explain   d5a405…ee73
+hash      d5a4054a6de30c20a9d0977533fefafaf3c96888be5042c33d212e6d2c18ee73
 
 1  führt aus: python3 knowledge/o71/plan-folgeartikel.py --pruefen knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
@@ -49,12 +49,15 @@ hash      1890726018e898f06dc648976a1906da336e9daea57b0d1029372c0036fe60e6
      │   kann. Das steht vor dem ersten Aufruf fest. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung
      │   in einem Satz.
 10 fragt:
-     Frage (485 Zeichen):
-     │ Entscheidung E9, ob Modelle dazukommen oder wegfallen: offen, bis die Sitzung auf Harrysole die
-     │   heutige Modellliste der Plattform nachgesehen hat (ANFRAGE_MODELLLISTE.md; kein Modellaufruf). Ein
-     │   neues Modell bräuchte vorher die Vorauswahl aus 3.14; den Betrag dafür nenne ich mit den Preisen aus
-     │   der Antwort. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1; Vorschlag: sie
-     │   laufen trotzdem mit. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
+     Frage (699 Zeichen):
+     │ Entscheidung E9, ob Modelle dazukommen oder wegfallen (3.16): Die Modellliste ist da. Alle acht
+     │   stehen noch darin, mit Preisen wie bisher; 3 stehen auf Legacy, das erste Ende ist der 30.3.2027.
+     │   Vorschlag: bei den acht bleiben, kein Modell dazu, und die Serie vor dem 30.3.2027 laufen lassen. So
+     │   bleibt „x von 8“ mit Paper 1 vergleichbar; die Nachfolger von Kimi und GLM denken vor der Antwort
+     │   und wären ein anderes Modell. Eine Vorauswahl für ein neues Modell kostet nach 3.16 je nach Modell
+     │   0.08 bis 3.22 USD, ohne Probe. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1;
+     │   Vorschlag: sie laufen trotzdem mit. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in
+     │   einem Satz.
 11 Hier entscheidet der Agent:
    Ziel (491 Zeichen):
    │ Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten

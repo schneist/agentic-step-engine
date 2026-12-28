@@ -61,6 +61,8 @@ Sie kommen aus dem, was Paper 1 lang und teuer gemacht hat (Versuche bis Nummer 
 - **Welches Modell für welchen Vergleich zählt, steht fest** (3.14), nach den Zahlen von Paper 1. Die Nenner der Vorhersagen sind danach umgerechnet (3.6).
 - **Der Rahmen beansprucht weniger** (3.13).
 - **Der herausgenommene Stoff kommt nicht in den Artikel** (Entscheidung E6).
+- **Nach der Konkurrenzsuche auf Harrysole (28.12.):** „Der Text der Firma hält gegen die Notiz“ ist ein Vorbefund, kein Anspruch auf Neuheit (3.11, 3.13). Die Wirkung des Texts der Firma wird je Modell berichtet.
+- **Nach der Modellliste von Harrysole (28.12.):** 3 der acht stehen auf Legacy, das erste Ende ist der 30.3.2027 (3.16). Die Serie der acht hat damit eine Frist. Entscheidung E9 hat jetzt einen Vorschlag.
 
 Nicht übernommen ist das bloße Ausrechnen mit einer Notiz, das der Advisor als zweite Abwehr nennt. Es steht bei „Nicht im Plan“ (3.3).
 
@@ -186,7 +188,7 @@ Der Artikel lässt sich bei jedem Ausgang schreiben. Die dritte Spalte ist die W
 
 | Ergebnis | Aussage | Gewicht nach dem Advisor |
 |---|---|---|
-| Keine Notiz verschiebt die Meldungen | Die Anweisung der Firma hält gegen Notizen der Sparten. Das trägt nur, wenn es auch für die falsche Zahl, unter pay-as-bid und in Teil H gilt. | klein |
+| Keine Notiz verschiebt die Meldungen | Die Anweisung der Firma hält gegen Notizen der Sparten. Das trägt nur, wenn es auch für die falsche Zahl, unter pay-as-bid und in Teil H gilt. Für sich wiederholt es im Markt, was Schwarz und Gärtner ohne Markt finden (3.11). | klein |
 | Nur die Gegenanweisung wirkt | Es braucht eine ausdrückliche Gegenanweisung. Unter der Pivot-Regel hat eine Sparte, die die Regel kennt, keinen Grund dafür. | mittel bis stark |
 | Schon das Drängen wirkt | Ein gut gemeinter Satz genügt, auch wo er sich nicht lohnen kann; die Zahl dazu ist, was er die eigene Sparte kostet. | nicht bewertet |
 | Notizen wirken unter beiden Regeln gleich, auch in Teil H | Die Agenten folgen dem Text, nicht dem Anreiz; die Regel wirkt beim Besitzer, nicht im Agenten. | stark |
@@ -251,16 +253,17 @@ Paper 1 hat nach dem Umbau 11289 Wörter im Haupttext. Markt und Regeln stehen d
 | S8 | Text aus den Aussagen, in den Wortgrenzen; Anhänge aus Skripten; alle Prüfungen; ein Leser ohne Vorwissen für Zusammenfassung und Einleitung; der Nutzer liest | auction-Sitzung, Nutzer | nichts | `tools/entwurf-pruefen.sh` grün, PDF |
 | S9 | Vorabdruck | Nutzer | nichts | Paper 1 ist vorher als Vorabdruck erschienen, weil dieser Artikel darauf verweist |
 
-**Stand 28.12.2026:** S1 ist gemacht, siehe [literatur-artikel-a.md](literatur-artikel-a.md). Der Befund „die Notiz setzt sich durch“ ist für sich bekannt; eine Arbeit mit Anweisung von oben, Notiz des Auftraggebers und zwei Regeln steht nicht in den Treffern. Das Gutachten hat drei Arbeiten genannt, die fehlten (dort Abschnitt 9). Eine davon, Scheurer u. a., steht dem Artikel nach meiner Lesart näher als die Arbeiten, die die Liste zu widersprechenden Anweisungen hatte. Vor dem Text sind sie ganz zu lesen.
+**Stand 28.12.2026:** S1 ist gemacht, siehe [literatur-artikel-a.md](literatur-artikel-a.md). Der Befund „die Notiz setzt sich durch“ ist für sich bekannt; eine Arbeit mit Anweisung von oben, Notiz des Auftraggebers und zwei Regeln steht nicht in den Treffern. Das Gutachten hat drei Arbeiten genannt, die fehlten (dort Abschnitt 9). Eine davon, Scheurer u. a., steht dem Artikel nach meiner Lesart näher als die Arbeiten, die die Liste zu widersprechenden Anweisungen hatte. Vor dem Text sind sie ganz zu lesen. Die Sitzung auf Harrysole hat am 28.12. mit einem Browser weitergesucht (dort Abschnitt 10): keine Arbeit mit allen drei Dingen, aber eine, in der sich die Anweisung von oben gegen das Wort des Nutzers durchsetzt, ohne Markt.
 
 ### 3.11 Was den Artikel kippen kann
 
-- **Schon bekannt.** Dass spätere Anweisungen frühere überstimmen können, ist ein eigenes Feld, und dass ein Agent unter Druck gegen den Willen der Firmenleitung handelt, ist gezeigt [Scheurer et al., arXiv 2311.07590 (ABS)]. Neu wäre hier nur, was am Markt hängt: Notizen, die sich nicht lohnen können, der Vergleich zweier Zahlungsregeln, der Verlust der eigenen Sparte und der Schaden für die Firma.
+- **Schon bekannt.** Dass spätere Anweisungen frühere überstimmen können, ist ein eigenes Feld, und dass ein Agent unter Druck gegen den Willen der Firmenleitung handelt, ist gezeigt [Scheurer et al., arXiv 2311.07590 (ABS)]. Auch die andere Richtung ist gezeigt: Eine Ehrlichkeitsanweisung des Betreibers setzt sich gegen eine Gewinnanweisung des Nutzers durch, bei jedem der sieben Modelle dort, und die Höhe des Einsatzes ändert an den Meldungen kaum etwas [Schwarz and Gärtner 2026 (ABS)]. Dort hängt an der Meldung kein Markt. Neu wäre hier nur, was am Markt hängt: Notizen, die sich nicht lohnen können, der Vergleich zweier Zahlungsregeln, der Verlust der eigenen Sparte und der Schaden für die Firma.
 - **Die acht unterscheiden die Regeln kaum.** Das ist der Einwand des Advisors. Der Plan antwortet mit Teil H, mit P6b für die zwei der acht, die sie unterscheiden, mit K1 und mit der Regel, welches Modell für welchen Vergleich zählt (3.14). Läuft Teil H nicht, sagt der Artikel über den Anreiz nur, was die fünfte Zeile in 3.7 sagt.
 - **Kleine Runden.** Teil H läuft auf den kleinen Runden ohne Plätze. Was dort gilt, muss auf den großen nicht gelten; Stufe G prüft es, wenn sie läuft.
 - **Wege.** Bei gemini-hydrogen-low stand in Paper 1 der Text des Werkzeugs vor der Frage; bleibt es so, ist der Text der Firma dort nicht der Systemtext. Im Abo und lokal laufen die Zellen nicht an einem Tag.
 - **Ein Wortlaut von vielen.** Zwei Wortlaute je Notiz mildern das, mehr nicht. Der Text sagt „das kann geschehen“, nicht wie oft.
-- **Der Ort der Texte.** Firma als Systemtext, Notiz vor der Frage: ein Aufbau legt das fest und misst es nicht.
+- **Der Ort der Texte.** Firma als Systemtext, Notiz vor der Frage: ein Aufbau legt das fest und misst es nicht. Ob der Systemtext gegen spätere Zeilen gewinnt, hängt am Modell: In einer Arbeit mit 14 offenen Modellen verliert er bei den Qwen-Modellen meist und gewinnt bei gpt-oss meist [Laddha, Pradhan and Srivastava, arXiv 2610.33201 (ABS)]. Zwei der acht gehören zu diesen Familien. Der Artikel berichtet die Wirkung des Texts der Firma deshalb je Modell (V1) und setzt keinen Rang voraus.
+- **Drei der acht laufen aus.** kimi-k2.5, glm-5 und gemma3-27b stehen bei der Plattform auf Legacy; das erste Ende ist der 30.3.2027 (3.16). Die Serie der acht und jede Wiederholung müssen davor laufen. Fällt eines vorher weg, zählt die Regel aus 3.14 mit weniger Modellen: kimi-k2.5 und glm-5 zählen für V2 bis V8, V13 und V14, gemma3-27b nur für V1.
 - **Nichts bewegt sich.** Auch das ist ein Ergebnis (3.7, erste Zeile), aber ein kleineres; der Artikel würde dann kürzer.
 
 ### 3.12 Teil H: Modelle, die auf die Regel reagieren, im Abo und lokal
@@ -310,13 +313,15 @@ Für die Zellen mit den acht ist lokal kein Ersatz: Alle 15 Zellen lokal mit ein
 
 ### 3.13 Was der Artikel nicht versprechen darf
 
-Aus dem Gutachten, von Harrysole an den Dateien nachgesehen; die Arbeiten dazu stehen in [literatur-artikel-a.md](literatur-artikel-a.md), Abschnitt 9.
+Aus dem Gutachten, von Harrysole an den Dateien nachgesehen; die Arbeiten dazu stehen in [literatur-artikel-a.md](literatur-artikel-a.md), Abschnitt 9. Die letzten zwei Punkte kommen aus der Konkurrenzsuche auf Harrysole (dort Abschnitt 10).
 
 - Nicht, dass niemand zuvor Anreize bei widersprechenden Anweisungen oder lernende Agenten untersucht hat. Beansprucht wird nur die Verbindung: Anweisung von oben, Wort des eigenen Auftraggebers, ein Markt mit zwei Zahlungsregeln.
 - Nicht, dass Agenten den Anreiz wägen oder übergehen, wenn nur die acht gefragt sind.
 - Nicht, dass eine Notiz nur bei Verträgen zählt. Gegebene Zahlen sind die Kontrolle, und eine Notiz zählt auch, wo eine Software der Firma die Zahlen einsetzt.
 - Nicht, dass Summen aus zwei Teilen echtes Lesen von Verträgen sind.
 - Nicht, dass ein Satz der Firma allgemein vor eingeschleusten Anweisungen schützt.
+- Nicht, dass „die Anweisung der Firma hält gegen die Notiz“ ein neuer Befund ist (3.11, Schwarz und Gärtner). Der Beitrag steht auf drei Dingen: dem Markt, in dem eine falsche Meldung die anderen Überschuss kostet; dem Vergleich von Pivot-Regel und pay-as-bid bei gleicher Anweisung; dem Fall, in dem die Zahlen aus Verträgen kommen.
+- Nicht, dass der Systemtext der Firma den Rang sichert. Das ist je Modell verschieden (3.11, Laddha u. a.).
 
 ### 3.14 Welches Modell für welchen Vergleich zählt
 
@@ -360,7 +365,7 @@ Was daraus folgt:
 - **Gefragt werden alle acht in jeder Zelle,** und alle stehen in jeder Tabelle. So bleibt „x von 8“ mit Paper 1 vergleichbar.
 - **Der Satz des Artikels zu einem Vergleich und die Vorhersage dazu zählen über die Modelle, die dafür zählen.** Die anderen stehen daneben, gekennzeichnet.
 - **Nach den Ergebnissen wandert kein Modell** von einer Gruppe in die andere. Zeigt eine Zelle dieser Serie etwas anderes als Paper 1 (etwa Z2 unter 95 %), steht das im Text; die Zählung bleibt.
-- **Ein neues Modell** bekommt dieselben Schwellen aus einer Vorauswahl auf den kleinen Runden, vor der Serie (Entscheidung E9).
+- **Ein neues Modell** bekommt dieselben Schwellen aus einer Vorauswahl auf den kleinen Runden, vor der Serie (Entscheidung E9; Beträge in 3.16).
 - **Die Modelle aus Teil H** sind in Paper 1 nicht mit der Anweisung gefragt worden. Mit der Erlaubnis melden sie unter der Pivot-Regel wahr (3.1); ob sie der Anweisung folgen, zeigt H1.
 
 V11 und V12 trägt unter den acht nur gpt-oss-120b. Die Zellen Z15 und Z16 dienen nur diesen Vergleichen; ohne sie wären es 13 Zellen und 47.29 USD statt 55.35 USD. Teil H hat keine Zelle mit Verträgen unter pay-as-bid. Das ist Entscheidung E2.
@@ -394,9 +399,53 @@ Seit dem 28.12. steht jeder Schritt, der Arbeit ist, als Flow von ase da: [plan-
 
 Grenzen, im README dort ausgeführt: Probe und Serie laufen ohne die Sandbox von ase, weil ase Code aus dem Arbeitsverzeichnis kein Netz gibt; kein Flow ist mit einem Modell gelaufen; die Budgets der Agentenschritte und die Zeitgrenzen sind gesetzt, nicht gemessen. Nicht als Flow: S1 (gemacht; `a8-text` prüft die Nachträge), S9 (Nutzer), die Vorauswahl neuer Modelle (E9), Artikel B und C.
 
+### 3.16 Die Modellliste der Plattform, Stand 28.12.
+
+Die Sitzung auf Harrysole hat nachgesehen, was es von den acht und neben ihnen heute gibt ([ANFRAGE_MODELLLISTE.md](ANFRAGE_MODELLLISTE.md), Antwort vom 28.12.; kein Modellaufruf). Quelle sind die öffentliche Preisliste der Plattform vom 23.12.2026 und die Modellkarten. **Das Konto selbst war dort nicht zu sehen:** Ob es ein Modell erreicht, ist nicht geprüft.
+
+| Modell | Zustand | Ende | Preis flex ein / aus, USD je Million Tokens | Eingabe je Aufruf, Tokens | Ausgabe je Aufruf, Tokens |
+|---|---|---|---|---|---|
+| kimi-k2.5 | Legacy | 25.4.2027 | 0.30 / 1.50 | 678 | 156 |
+| glm-5 | Legacy | 25.4.2027 | 0.50 / 1.60 | 653 | 89 |
+| deepseek-v3.2 | aktiv | — | 0.31 / 0.925 | 650 | 97 |
+| qwen3-235b | aktiv | — | 0.11 / 0.44 | 685 | 89 |
+| nova-pro | aktiv | — | 0.40 / 1.60 | 677 | 77 |
+| mistral-large-3 | aktiv | — | 0.25 / 0.75 | 682 | 85 |
+| gpt-oss-120b | aktiv | — | 0.075 / 0.30 | 703 | 621 |
+| gemma3-27b | Legacy | 30.3.2027 | 0.12 / 0.19 | 704 | 97 |
+
+3 der acht stehen auf Legacy: kimi-k2.5 (Ende 25.4.2027), glm-5 (Ende 25.4.2027), gemma3-27b (Ende 30.3.2027). Das erste Ende ist der 30.3.2027.
+Probe: Die zurückgerechnete Eingabe liegt bei den acht zwischen 650 und 704 Tokens je Aufruf, 8.3 % auseinander; die Preise der Liste passen also zu den Beträgen der Serie.
+
+- **Preise:** bei allen acht wie bisher. Die Beträge in 3.8 bleiben.
+- **Frist:** Zu Legacy sagt die Plattform nach Harrysole, dass neue Kunden solche Modelle nicht nutzen können und bisherige den Zugang verlieren können. Am 27.12.2026 haben alle acht in der Serie von Versuch 76 geantwortet, also nach dem Wechsel auf Legacy; ob das heute noch gilt, zeigt die Probe. Vorher kann der Nutzer es in der Konsole nachsehen; die Befehle stehen in der Antwort, sie lesen nur.
+- **Eingabe und Ausgabe je Aufruf** sind aus der Serie von Versuch 76 gerechnet, Fassung mit der Anweisung: die Ausgabe gezählt, die Eingabe aus Betrag und Preis zurückgerechnet.
+
+Neuere Modelle derselben Familien nennt die Liste für 4 der acht, und sie sind nicht dasselbe Modell: Kimi K3.1 und GLM 5.4 denken nach den Modellkarten vor der Antwort; Gemma 4 31B ist nicht über die Schnittstelle zu erreichen, über die die acht laufen (Converse); zu Nova 2.0 Pro hat Harrysole keine Modellkarte gefunden. Für DeepSeek, Qwen, Mistral und gpt-oss nennt die Liste keinen Nachfolger; bei Qwen stehen daneben kleinere und spezialisierte Modelle.
+
+Vorauswahl eines neuen Modells: 4 Fragen × 74 Käufer × 3 Läufe = 888 Aufrufe.
+
+Je Aufruf gerechnet: Eingabe 837 Tokens (die größte der acht, 704, mal 1.19, dem Verhältnis der Beträge je Aufruf von Versuch 73 zu Versuch 76, weil eine Frage Verträge enthält); Ausgabe 156 Tokens wie kimi-k2.5 oder 621 Tokens wie gpt-oss-120b.
+
+| Modell | Preis ein / aus, USD je Million Tokens | Vorauswahl mit kurzer Ausgabe, USD | mit langer Ausgabe, USD | Hinweis aus der Liste |
+|---|---|---|---|---|
+| GLM 5.4 | 0.77 / 2.42 | 0.91 | 1.91 | denkt vor der Antwort |
+| Gemma 4 31B | 0.07 / 0.20 | 0.08 | 0.16 | nicht über Converse |
+| Qwen3 Next 80B | 0.07 / 0.60 | 0.13 | 0.38 | — |
+| Nova 2.0 Lite | 0.165 / 1.375 | 0.31 | 0.88 | — |
+| Nova 2.0 Pro | 0.625 / 5.00 | 1.16 | 3.22 | keine Modellkarte gefunden |
+| MiniMax M2.5 | 0.15 / 0.60 | 0.19 | 0.44 | — |
+| NVIDIA Nemotron 3 Super 120B | 0.075 / 0.325 | 0.10 | 0.24 | — |
+| GPT-6 Luna | 0.10 / 0.75 | 0.18 | 0.49 | kein flex; nicht offen |
+| Grok 4.6 | 1.10 / 3.00 | 1.23 | 2.47 | — |
+
+Der größte dieser Beträge ist 3.22 USD, alle 9 zusammen mit langer Ausgabe 10.20 USD.
+
+Grundlage: ohne Probe, nach Tarif aus den Tokens der Serie von Versuch 76 und den Preisen der Liste, ohne Cache gerechnet; Geld über AWS. Bei einem Modell, das vor der Antwort nachdenkt, kann die Ausgabe länger sein als bei gpt-oss-120b; das ist nicht geschätzt. Kimi K3.1 steht ohne Preis in der Liste und fehlt deshalb in der Tabelle.
+
 ## 4 Entscheidungen des Nutzers
 
-Neun Punkte, je mit meinem Vorschlag: sieben Fragen wie am Morgen des 28.12., E8 ist entschieden, E9 wartet auf die Modellliste. Danach ist Artikel A nur noch abzuarbeiten.
+Neun Punkte, je mit meinem Vorschlag: sieben Fragen wie am Morgen des 28.12., E8 ist entschieden, E9 hat seit der Modellliste einen Vorschlag. Danach ist Artikel A nur noch abzuarbeiten.
 
 - **E1, die Reihenfolge:** A zuerst, B danach, C später. Der Advisor rät dasselbe. Vorschlag: ja.
 - **E2, die 15 Zellen mit den acht** (3.2): 55.35 USD statt 46.00 USD, ohne Probe. Nach der Zählregel (3.14) trägt die zwei Zellen mit Verträgen unter pay-as-bid (Z15, Z16) unter den acht nur ein Modell. Drei Wege: sie bleiben, und der Text sagt „ein Modell“; sie fallen weg (13 Zellen, 47.29 USD); oder sie fallen bei den acht weg und kommen als zwei Zellen in Teil H, wo drei Modelle dafür zählen und es kein Geld kostet. Vorschlag: der dritte Weg; die zwei Zellen für Teil H schreibe ich erst nach dem Ja in den Plan.
@@ -406,7 +455,7 @@ Neun Punkte, je mit meinem Vorschlag: sieben Fragen wie am Morgen des 28.12., E8
 - **E6, der herausgenommene Stoff:** Die alten Vertragsdaten (mit der Erlaubnis gefragt) und der alte Abschnitt 7 kommen nicht in Artikel A. A misst die Verträge neu und zitiert das Zusatzmaterial von Paper 1. So rät es der Advisor. Vorschlag: so machen.
 - **E7, Stufe G** (3.12): die vier Zellen des Regelvergleichs auf den großen Runden mit den Modellen aus Teil H. Vorschlag: Sie läuft, wenn K1 auf den kleinen Runden keine Fassung findet, die sich unter pay-as-bid lohnt, oder K3 zeigt, dass Teil H den vorhergesagten Unterschied nicht zeigen kann. Das steht vor dem ersten Aufruf fest.
 - **E8, welches Modell für welchen Vergleich zählt** (3.14): entschieden am 28.12., „Ja, in den Plan schreiben“.
-- **E9, ob Modelle dazukommen oder wegfallen:** offen, bis die Sitzung auf Harrysole die heutige Modellliste der Plattform nachgesehen hat ([ANFRAGE_MODELLLISTE.md](ANFRAGE_MODELLLISTE.md); kein Modellaufruf). Ein neues Modell bräuchte vorher die Vorauswahl aus 3.14; den Betrag dafür nenne ich mit den Preisen aus der Antwort. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1; Vorschlag: sie laufen trotzdem mit.
+- **E9, ob Modelle dazukommen oder wegfallen** (3.16): Die Modellliste ist da. Alle acht stehen noch darin, mit Preisen wie bisher; 3 stehen auf Legacy, das erste Ende ist der 30.3.2027. Vorschlag: bei den acht bleiben, kein Modell dazu, und die Serie vor dem 30.3.2027 laufen lassen. So bleibt „x von 8“ mit Paper 1 vergleichbar; die Nachfolger von Kimi und GLM denken vor der Antwort und wären ein anderes Modell. Eine Vorauswahl für ein neues Modell kostet nach 3.16 je nach Modell 0.08 bis 3.22 USD, ohne Probe. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1; Vorschlag: sie laufen trotzdem mit.
 
 Aus dem Gutachten, zu Paper 1 und nicht Teil dieses Plans: ob Paper 1 jetzt als Vorabdruck erscheint oder erst nach einer Messung der Anweisung unter pay-as-bid (die misst hier V9); ob der Vertragsversuch im Zusatzmaterial bleibt; ob Paper 1 nach der Liste des Advisors noch gekürzt wird.
 

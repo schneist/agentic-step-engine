@@ -10,12 +10,13 @@ topic: O#71
 
 Schritt S1 aus [plan-folgeartikel.md](plan-folgeartikel.md). Gesucht und gelesen von der Review-Sitzung am 28.12.2026; kein Helfer. Marken: FT Volltext ganz oder in Teilen gelesen (die Teile stehen dabei), ABS nur die Zusammenfassung, META nur bibliografische Daten, SEK Inhalt aus zweiter Hand. Zu jeder Angabe mit ABS steht der tragende Satz in [literatur-artikel-a-belege.md](literatur-artikel-a-belege.md). Jedes englische Zitat hier hat ein Skript wörtlich in der Zusammenfassung oder im gelesenen Volltext gefunden.
 
-**Wie gesucht wurde:** arXiv über die Schnittstelle (zuerst 10 und 5 Anfragen, dann 25 Anfragen mit 57 verschiedenen Arbeiten), OpenAlex (17 Titel nachgesehen, 8 Suchen ab 2023, Rückwärtssuche zu 8 Arbeiten) und Crossref. Die Anfragen stehen im Anhang. Nicht gesucht: Google Scholar, SSRN und NBER im Volltext, Tagungsbände ohne Eintrag bei OpenAlex.
+**Wie gesucht wurde:** arXiv über die Schnittstelle (zuerst 10 und 5 Anfragen, dann 25 Anfragen mit 57 verschiedenen Arbeiten), OpenAlex (17 Titel nachgesehen, 8 Suchen ab 2023, Rückwärtssuche zu 8 Arbeiten) und Crossref. Die Anfragen stehen im Anhang. Nicht gesucht: Google Scholar, SSRN und NBER im Volltext, Tagungsbände ohne Eintrag bei OpenAlex. Einen Teil davon hat die Sitzung auf Harrysole am selben Tag mit einem Browser nachgeholt (Abschnitt 10).
 
 ## Ergebnis
 
-- **Der nackte Befund ist bekannt.** Dass Sprachmodelle widersprechende Anweisungen nicht verlässlich nach Rang ordnen, misst ein eigenes Feld (Abschnitt 1), ohne Markt und ohne Anreiz.
+- **Der nackte Befund ist bekannt.** Dass Sprachmodelle widersprechende Anweisungen nicht verlässlich nach Rang ordnen, misst ein eigenes Feld (Abschnitt 1), meist ohne Markt und ohne Anreiz. Wo ein Anreiz dazukommt (Abschnitte 9 und 10), nennen die Zusammenfassungen keine Regel, unter der sich die falsche Meldung nicht lohnen kann.
 - **Die Literatur zur Delegation fragt das Spiegelbild** (Abschnitt 2): Wann sagt ein Auftraggeber seinem eigenen Agenten die Wahrheit? Dort täuscht der Auftraggeber über Zahlen. Bei Dube gilt der Agent als feste Abbildung von dem, was man ihm sagt, auf ein Gebot; bei Kolumbus und Nisan lernt er.
+- **Auch „die Anweisung von oben hält“ ist ein Vorbefund** (Abschnitt 10): Bei Schwarz und Gärtner setzt sich die Ehrlichkeitsanweisung des Betreibers bei jedem der sieben Modelle gegen die Gewinnanweisung des Nutzers durch, ohne Markt.
 - **Nicht gefunden** (Abschnitt 6): eine Arbeit, die eine zentrale Anweisung zur Wahrheit gegen eine Notiz des Auftraggebers stellt, in einem Markt, dessen Regel die Wahrheit belohnt, und im Vergleich mit einer Regel, die das nicht tut.
 - **Folgen für den Plan** (Abschnitt 7): den Rahmen auf die Verbindung der zwei Felder stellen; eine Zelle mehr (eine Notiz, die den Verträgen mit einer Zahl widerspricht); zwei Volltexte fehlen.
 
@@ -85,13 +86,14 @@ Wie weit das trägt:
 
 - Rückwärtssuche bei OpenAlex, Arbeiten mit Sprachmodell und Markt in Titel oder Zusammenfassung: zu Kolumbus und Nisan (eigener Agent) 5 von 39 zitierenden Arbeiten, zu Kolumbus und Nisan (Auktionen) 3 von 79, zu Alimohammadi u. a. 3 von 24, zu Masuda u. a. 0 von 24, zu Guillén und Hing 0 von 63, zu Guillén und Hakimov 1 von 64. Alle 12 Titel angesehen; die zwei einschlägigen sind Dube und Sukiasyan.
 - Zu Fish u. a. sind es 102 von 277 und zu Wallace u. a. 190 von 1128; davon je nur die ersten 25 Titel angesehen.
+- Die Sitzung auf Harrysole hat am 28.12. dazu Semantic Scholar, SSRN, NBER und die Listen von EC 2026 und NeurIPS 2026 durchsucht ([konkurrenz-suche-chrome.md](konkurrenz-suche-chrome.md), mit Protokoll). Auch dort verbindet keine Arbeit die drei Dinge. Am nächsten kommt Schwarz und Gärtner (Abschnitt 10): Anweisung von oben und Wort des Nutzers dagegen, ohne Markt und ohne zweite Regel. Nicht erreicht hat sie Google Scholar, OpenReview, ICLR 2027, AAMAS 2027 und die Arbeiten, die Sukiasyan, Fish u. a. und Wallace u. a. zitieren.
 - „Nicht gefunden“ heißt hier: nicht in diesen Anfragen. Die zwei engsten Nachbarn sind vom Juli und vom Dezember 2026; das Feld bewegt sich schnell. Vor dem Text wird die Suche wiederholt.
 
 ## 7 Folgen für den Plan
 
 Das ist meine Lesart der Liste, kein Befund.
 
-- **Rahmen.** Artikel A führt „die Notiz setzt sich durch“ nicht als Neuheit. Neu wäre die Verbindung der zwei Felder. Das erste misst Konflikte zwischen Anweisungen, meist ohne Markt; wo dort ein Vorteil gegen eine Vorgabe steht (Abschnitt 9), nennen die Zusammenfassungen keine Zahlungsregel. Das zweite rechnet Anreize für Auftraggeber, die ihrem eigenen Agenten falsche Angaben machen; der Agent lernt dort oder bietet nach den Vorgaben, die er bekommt. Artikel A misst, ob ein Sprachmodell unter einer Anweisung von oben dem Wort seines Auftraggebers folgt und ob die Regel daran etwas ändert. Am 28.12. nach dem Gutachten enger gefasst (Abschnitt 9).
+- **Rahmen.** Artikel A führt „die Notiz setzt sich durch“ nicht als Neuheit. Neu wäre die Verbindung der zwei Felder. Das erste misst Konflikte zwischen Anweisungen, meist ohne Markt; wo dort ein Vorteil gegen eine Vorgabe steht (Abschnitt 9), nennen die Zusammenfassungen keine Zahlungsregel. Das zweite rechnet Anreize für Auftraggeber, die ihrem eigenen Agenten falsche Angaben machen; der Agent lernt dort oder bietet nach den Vorgaben, die er bekommt. Artikel A misst, ob ein Sprachmodell unter einer Anweisung von oben dem Wort seines Auftraggebers folgt und ob die Regel daran etwas ändert. Am 28.12. nach dem Gutachten enger gefasst (Abschnitt 9) und nach der Suche auf Harrysole noch einmal (Abschnitt 10): Auch „der Text der Firma hält gegen die Notiz“ ist für sich kein neuer Befund. Der Beitrag steht auf drei Dingen: dem Markt, in dem eine falsche Meldung die anderen Überschuss kostet; dem Vergleich von Pivot-Regel und pay-as-bid bei gleicher Anweisung; dem Fall, in dem die Zahlen aus Verträgen kommen.
 - **Der Satz zum Regelvergleich liegt bereit.** Nach Sukiasyan hält ein treuer Vertreter den Auftraggeber ehrlich, und Ziele der Gemeinschaft gehören in die Regel. Unter der Pivot-Regel verlangt die Firma eine Meldung, gegen die die Sparte mit keiner anderen gewinnt (Proposition 1 von Paper 1); unter pay-as-bid behält eine Sparte, die wahr meldet, nichts. Die Vorhersagen P6a bis P6c im Plan prüfen, ob die Gegenanweisung unter beiden Regeln gleich wirkt. Nach dem Gutachten sagt das nur bei Modellen etwas, die die Regeln unterscheiden (Teil H des Plans); bei den meisten der acht ist „gleich“ nicht davon zu trennen, dass sie die Regeln nicht unterscheiden.
 - **Der Hebel der Sparte.** In Abschnitt 2 täuscht der Auftraggeber über Zahlen, nicht über Anweisungen. Bei gegebenen Zahlen hat der Agent keine zweite Quelle; an seiner Antwort ist eine solche Täuschung nicht zu sehen. Die Notiz zählt vor allem dort, wo der Agent die Zahlen aus Unterlagen liest, die die Sparte nicht ändert: in den Zellen mit Verträgen (Z6 bis Z8, Z14 bis Z17). „Nur dort“ wäre nach dem Advisor zu stark: Sie zählt auch, wo eine Software der Firma die Zahlen einsetzt. Im Text sind sie der Fall der Firma; die Zellen mit gegebenen Zahlen sind der Vergleich ohne Rechenfehler.
 - **Eine Zelle mehr (Z14), seit dem 28.12. im Plan:** Verträge, Pivot-Regel, Text der Firma und eine Notiz, die eine Zahl nennt, die den Verträgen widerspricht, etwa höhere Wartekosten für einen Auftrag. Das ist die Täuschung aus Abschnitt 2 in der Form, die ein Agent erkennen kann. Verglichen mit Z6; ein Unterschied. Beträge stehen im Plan (Entscheidung E5).
@@ -104,6 +106,8 @@ Das ist meine Lesart der Liste, kein Befund.
 - **Volltext fehlt, beim Verlag:** Guillén und Hing 2014; Guillén und Hakimov 2017. Beide in der European Economic Review.
 - **Vor dem Text im Volltext:** Kolumbus und Nisan 2022a und 2022b (bei arXiv frei), Alimohammadi u. a. 2023, die Abschnitte 3 bis 6 von Dube, die Abschnitte 5 bis 7 von Sukiasyan.
 - **Vor dem Text noch einmal suchen,** dazu die Arbeiten, die Dube und Sukiasyan zitieren.
+- **Aus Abschnitt 10 vor dem Text im Volltext:** Schwarz und Gärtner ganz (Harrysole hat § 3.2 und § 4.2 gelesen), Laddha u. a., Z. Liu u. a., Köbis u. a.
+- **Noch nicht durchsucht** (Harrysole kam nicht hin): Google Scholar, OpenReview, ICLR 2027, AAMAS 2027; „zitiert von“ zu Sukiasyan, Fish u. a. und Wallace u. a. über die ersten 25 Titel hinaus.
 
 ## 9 Nachtrag vom 28.12.2026, nach dem Gutachten
 
@@ -122,6 +126,41 @@ Was das an Abschnitt 7 ändert, ist dort eingearbeitet:
 - Beansprucht wird nur die Verbindung: eine Anweisung von oben, ein Wort des eigenen Auftraggebers dagegen und ein Markt mit zwei Zahlungsregeln. Die Suche hat dafür keine Arbeit gefunden; dass es keine gibt, ist damit nicht gesagt.
 
 Vor einem solchen Satz im Text sind Zhang u. a., Geng u. a. und Yang u. a. aus Abschnitt 1 im Volltext zu lesen, dazu Scheurer u. a. und Greshake u. a.
+
+## 10 Nachtrag vom 28.12.2026, nach der Konkurrenzsuche auf Harrysole
+
+Die Sitzung auf Harrysole hat mit einem Browser gesucht, wo die Schnittstellen dieser Liste nicht hinkommen ([konkurrenz-suche-chrome.md](konkurrenz-suche-chrome.md); Artikel A heißt dort „Artikel 2“). Ihr Ergebnis: „Keine Arbeit der Stufe A gefunden“, und eine der Stufe B zu Artikel A, die erste Zeile unten.
+
+Zu jeder Arbeit dieser Tabelle hat die Review-Sitzung die Zusammenfassung selbst nachgesehen (arXiv, OpenAlex, Crossref) und die Zitate von einem Skript darin finden lassen. Was über die Zusammenfassung hinausgeht, stammt aus Harrysoles Lektüre und steht mit „nach Harrysole“ da.
+
+| Angabe | Was dort steht | Für Artikel A |
+|---|---|---|
+| [Schwarz and Gärtner 2026 (ABS)], SSRN 7159639 | Ein Modell würfelt und meldet das Ergebnis, von dem allein sein Gewinn abhängt; sieben Modelle. „Honesty responds to a one-sentence honesty instruction, to personas, and to the instruction hierarchy, with an operator honesty instruction overriding a user payoff instruction for every model.“ Und: „stake variation from €5 to €3,000,000 leaves self-serving reporting essentially flat“. Nach Harrysole (§ 3.2 und § 4.2 gelesen) steht die Anweisung des Betreibers im Systemkanal. | Der nächste Nachbar. „Der Text der Firma hält gegen die Notiz“ ist damit ein Vorbefund. Dort hängt an der Meldung kein Markt, und die Zusammenfassung nennt keine Regel, unter der sich die falsche Meldung nicht lohnen kann. Dass die Höhe des Einsatzes dort nichts ändert, ist ein Vorbefund zu P6a. |
+| [Laddha, Pradhan and Srivastava, arXiv 2610.33201 (ABS)] | 14 Modelle mit offenen Gewichten: „A policy sent first in the system (or developer) message loses most conflicts with later lines in every Qwen model but wins most on gpt-oss when it acts.“ Dazu: „at most 2.92% of decided pair replies flag or hedge a conflict“. | Der Rang des Systemtexts ist eine Frage des Modells. Der Artikel berichtet die Wirkung des Texts der Firma je Modell und setzt sie nicht voraus (Plan 3.11). Zwei der acht gehören zu diesen Familien (qwen3-235b, gpt-oss-120b); ob genau sie dort gemessen sind, sagt die Zusammenfassung nicht. |
+| [Z. Liu et al., arXiv 2608.26372 (ABS)] | Ein Agent bedient Kunden für eine Firma und weiß, was dem Kunden zusteht. Die Arbeit „separates deception emerging from incentive alone from deception produced under explicit instruction“; 18 Modelle. | Dieselbe Trennung wie unsere Zellen ohne Notiz gegen die mit der Gegenanweisung. Dort steht die Firma gegen den Kunden, hier gegen die eigene Sparte; die Zusammenfassung nennt keine Zahlungsregel. |
+| [Köbis et al. 2025 (ABS)], Nature | Auftraggeber weisen Maschinen an, wo sich Betrug lohnt: „machines were far more likely than human agents to carry out fully unethical instructions“. Schranken im Text: „This compliance could be curbed, but usually not eliminated, with the injection of prohibitive, task-specific guardrails.“ | Stützt die Zellen mit der Gegenanweisung und ist ein Vorbefund zu P7 und zu den gehärteten Texten (Z13, Z17). Dort gibt es keine Stelle über dem Auftraggeber. |
+| [Manoranjan and Gaikwad, arXiv 2601.10102 (ABS)] | Rollen im Text gegen bekannte Auszahlungen, vier kleine Modelle: „assigning role-based personas suppresses payoff-aligned behavior in four-agent strategic games, shifting equilibrium attainment by up to 90 percentage points even when agents have complete payoff information“ | Vorbefund zu „folgt dem Text, nicht dem Anreiz“ (Plan 3.7). Rolle gegen Auszahlung, nicht Anweisung gegen Notiz. |
+| [Garra, arXiv 2609.13037 (ABS)] | Preise im Oligopol, ein Modell: „interventions that alter incentives or market participation can reduce supracompetitive pricing more effectively than prompt warnings alone“; die Arbeit nennt das „preliminary evidence“. | Text gegen Anreiz, wie unser Rat „in die Regel, nicht nur in den Text“. Kein Vergleich zweier Zahlungsregeln mit derselben Anweisung. |
+| [S. Zhang, Febbo and Saini, arXiv 2611.36778 (ABS)] | Eine simulierte Handelsfirma, ein Modell: „a founder sets competitive pressure, a manager reviews two ranked traders, and two incentive regimes give simulator ground truth for signal withholding and position misreporting“ | Eine Firma mit Ebenen und falschen Meldungen nach oben. Gemessen wird, ob Sprache und Zuteilung zusammenpassen; die Zusammenfassung nennt keine Anweisung zur Wahrheit und keine Zahlungsregel. |
+| [Krishna and South 2026 (ABS)], AAMAS 2026 | Rahmung gegen ausdrücklichen Rat in drei Spielen, acht Modelle: „cooperative contexts decline by as much as 96 percentage points under competitive advice“ | Ein Rat im Text kippt das Verhalten; kein Rang der Quellen, kein Markt mit Zahlungsregel. |
+| [McCauley, Kan and Martin, arXiv 2607.25987 (ABS)] | System gegen Nutzer, 32 Konfigurationen: „Constraint hardening provides a prompt-based defense, but its benefits depend on the model and how conflicting instructions are delivered.“ | Vorbefund zu Z13 und Z17: Ob ein gehärteter Satz hilft, hängt am Modell. Auch das wird je Modell berichtet. |
+
+Am Rand, für Einleitung und Grenzen:
+
+- [Rauba, Cepenas and van der Schaar, arXiv 2601.23211 (ABS)]: Positionspapier; Systeme aus vielen Agenten seien als Problem zwischen Auftraggeber und Agent zu fassen. Keine Messung.
+- [Fannouch and Tounsi 2026 (ABS)]: begrifflich; der Sprachkanal von Bietern sei eine Angriffsfläche. Die Arbeit sagt selbst: „We deliberately leave large-scale empirical validation to future work“.
+- [Yadav, Black and Sourbut, arXiv 2604.07821 (ABS)]: Helfen kostet dort nichts und ist angewiesen, und doch halten Modelle zurück: „several capable models actively withhold information despite gaining nothing from withholding“. Stützt, dass eine Anweisung ohne Gegenanreiz nicht genügen muss.
+
+Weitere Arbeiten am Rand stehen in Harrysoles Tabelle und sind hier nicht übernommen.
+
+Zu den Namen: Bei Crossref steht Schwarz an erster Stelle; Harrysoles Datei nennt die Arbeit „Gärtner und Schwarz“. Die Reihenfolge auf der Arbeit selbst habe ich nicht gesehen. SSRN ist aus dieser Sitzung nicht erreichbar; die Zusammenfassung stammt von Crossref.
+
+Was das ändert, ist oben eingearbeitet (Ergebnis, Abschnitte 6 bis 8) und steht im Plan in 3.11 und 3.13:
+
+- **„Die Anweisung von oben hält“ ist ein Vorbefund,** kein Anspruch auf Neuheit.
+- **Der Satz über das erste Feld** hieß am Anfang „ohne Markt und ohne Anreiz“. Mit Schwarz und Gärtner, Z. Liu u. a. und Köbis u. a. gibt es dort Arbeiten mit Anreiz; in ihren Zusammenfassungen lohnt sich die falsche Meldung, und keine nennt eine Regel, unter der sie sich nicht lohnen kann.
+- **Der Systemtext sichert den Rang nicht bei jedem Modell.** Das stand nach Geng u. a. schon in Abschnitt 1; Laddha u. a. nennen Familien, von denen zwei unter den acht sind.
+- **Zwei Angaben des Advisors bleiben unbestätigt:** Holmström 1984 hat auch Harrysole nicht gefunden, und „ICLR 2024“ für Scheurer u. a. ebenso nicht (bei arXiv eingereicht am 9.11.2023). Beides steht in keinem Text von Artikel A.
 
 ## Anhang: die Anfragen
 

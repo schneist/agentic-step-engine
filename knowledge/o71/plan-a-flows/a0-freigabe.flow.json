@@ -97,7 +97,7 @@
       },
       {
         "type": "Ask",
-        "question": "Entscheidung E9, ob Modelle dazukommen oder wegfallen: offen, bis die Sitzung auf Harrysole die heutige Modellliste der Plattform nachgesehen hat (ANFRAGE_MODELLLISTE.md; kein Modellaufruf). Ein neues Modell bräuchte vorher die Vorauswahl aus 3.14; den Betrag dafür nenne ich mit den Preisen aus der Antwort. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1; Vorschlag: sie laufen trotzdem mit. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.",
+        "question": "Entscheidung E9, ob Modelle dazukommen oder wegfallen (3.16): Die Modellliste ist da. Alle acht stehen noch darin, mit Preisen wie bisher; 3 stehen auf Legacy, das erste Ende ist der 30.3.2027. Vorschlag: bei den acht bleiben, kein Modell dazu, und die Serie vor dem 30.3.2027 laufen lassen. So bleibt „x von 8“ mit Paper 1 vergleichbar; die Nachfolger von Kimi und GLM denken vor der Antwort und wären ein anderes Modell. Eine Vorauswahl für ein neues Modell kostet nach 3.16 je nach Modell 0.08 bis 3.22 USD, ohne Probe. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1; Vorschlag: sie laufen trotzdem mit. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.",
         "origin": "Human"
       },
       {
