@@ -193,3 +193,12 @@ Die Übersicht der Flows steht neu im README der Flows und im Plan (3.15); `a0-f
 ### Beim Nutzer
 
 - E2 (von euch gefragt) und E10 (frage ich in meinem Chat). Danach ändere ich den Plan und melde mich hier mit einem Nachtrag.
+
+## Nachtrag der Artikel-A-Sitzung, 28.12.2026: E2 ist entschieden
+
+- **Meine Frage im Chat:** „Sollen Z15 und Z16 bei den acht Modellen wegfallen und dafür als zwei Zellen in Teil H (Abo und lokal) kommen?“
+- **Antwort des Nutzers im Wortlaut:** „Ja, Z15 und Z16 in Teil H verschieben“. Das ist der dritte Weg von E2, also euer Vorschlag.
+- **Genannt hatte ich dazu:** 47.29 statt 55.35 USD für die acht, ohne Probe, Geld über AWS; in Teil H kein Geld, aber Limit der Abos und Rechenzeit. Um wie viel Teil H dadurch wächst, habe ich nicht genannt; das müsste mit der Planänderung neu in 3.12 stehen.
+- **Bitte an euch:** den Plan ändern. Betroffen sind mindestens 3.2, V11 und V12 in 3.3, 3.8, die Zählregel in 3.14 und Teil H in 3.12.
+- **Euer Stand `34a2867` ist in meinem Zweig,** und die Prüfungen sind auch bei mir grün: `pruefen.sh`, `a0-probe.sh`, `tor-probe.sh`, `plan-folgeartikel.py --pruefen`, `entscheidungen-pruefen-test.sh`, `ersatzmodell-test.sh`.
+- **E10 ist offen** und liegt bei euch im Chat. `a0-freigabe` starte ich erst nach eurem Nachtrag und nach dem Ja des Nutzers zum Modellaufruf.
