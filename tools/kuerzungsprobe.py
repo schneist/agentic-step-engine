@@ -12,8 +12,8 @@ however …), dessen Inhaltswörter in keinem Satz der neuen Fassung (und keinem
 Sätze, denn „A erreicht 64.91, B 67.78“ schränkt auch ohne ein solches Wort ein). Zahlen zählen als Inhaltswörter.
 Weitere Dateien (Zusatzmaterial) machen einen Treffer nicht ungültig, sie werden nur genannt („steht in …“): Wer nur
 den Artikel liest, sieht die Einschränkung dort nicht.
-Zweite Form: jeder Satz der neuen Dateien, der so nicht in der alten steht und only, never, no, none, every, all oder
-always enthält. Er braucht eine Zählung aus einem Skript, bei „only“ auch die des Falls, den er ausschließt.
+Zweite Form: jeder Satz der neuen Dateien, der so nicht in der alten steht und only, never, no, none, every, all, always, any,
+whatever oder cannot enthält (die letzten drei seit L#142: „gains by any statement that gets it served“ war falsch und stand elf Tage). Er braucht eine Zählung aus einem Skript, bei „only“ auch die des Falls, den er ausschließt.
 Dritte Form (L#117): wie die zweite, aber jeder solche Satz des Texts, auch ein alter. „The five never ran without reasoning“
 stand vier Tage im Entwurf, weil er älter war als die zweite Form. tools/entwurf-pdf.sh ruft sie vor jedem PDF.
 --bericht darf mehrmals stehen. --abschnitt nimmt aus der alten Fassung (Form 1) oder der ersten neuen Datei (Form 2) nur den Abschnitt mit dieser
@@ -41,6 +41,11 @@ höchstens 5 Kennungen. Was in der Zeile stehen muss, hängt vom Satz ab:
       Nennt der Umfang eine Zahl von Modellen („fünf Modelle“) und spricht der Satz von Modellen oder „others“, ohne eine
       Zahl zu nennen, wird die Antwort abgelehnt (L#131: „Other models state the truth in almost every answer“ galt für
       fünf von dreizehn). Ist die Zahl im Satz nicht nötig: „Zahl im Satz entbehrlich: <Grund>“.
+      Sagt ein solcher Satz, welche Meldung die beste ist oder gewinnt (best answer, better off, gains by …), braucht er dazu
+      „Gegenbeispiel gesucht: <Skript und Zahl der Fälle, die das Gegenteil hätten zeigen können>“ (in auction
+      agents/gegenbeispiele.py) oder „keine Regel: <Grund>“, wenn er von etwas anderem spricht (L#142).
+  Form 2 und 3, Satz mit zwei gleichen Zahlen von Modellen („six of the eight …, but with six“)   „dieselben: <Skript>“, „nicht
+      dieselben: <Skript>“ oder „keine Modelle: <Grund>“; sind es nicht dieselben, muss der Satz „not the“ enthalten (L#147).
   Form 2 und 3, Satz mit „<Zahl> of the eight“   „Zählweise: …“, also Skript und ob nach Punkten, Intervallen oder anders
       (L#124). Ein Satz mit beidem braucht beides.
   Form 2, Satz mit Größenwort ohne Ziffer   „Maß: <Zahl und woher>“ oder „kein Maß nötig: <Grund>“ (L#137). Ist die Größe nicht
@@ -56,7 +61,8 @@ import sys
 from pathlib import Path
 
 EINSCHRAENKUNG = r"\b(not|no|nor|neither|none|never|only|but|except|unless|although|though|however|without|cannot|whether|less|fewer|merely|alone)\b|n't\b"
-ALLAUSSAGE = r"\b(only|never|no|none|every|all|always)\b"
+ALLAUSSAGE = r"\b(only|never|no|none|every|all|always|any|whatever|cannot)\b"
+REGELSATZ = r"\b(best (?:answers?|statements?|choice)|better off|dominant|gains? (?:by|against)|never gains?|leaves? (?:it|a buyer|the buyer) with more)\b"
 MODELLZAHL = r"\b(\d+|one|two|three|four|five|six|seven|half|most|some|both) of (the|those|these) (other )?(three|four|five|six|seven|eight|\d+)\b"
 GROESSE = r"\b(little|small|cheap(?:ly)?|costly|expensive|far|much|slightly|strongly|hardly|barely|roughly|once|negligible|substantial(?:ly)?|considerabl[ey]|less than|more than|similar|close to|about as)\b"
 KEINE_GROESSE = r"\b(?:small|large)(?:er)? (?:rounds?|cases?|ones|models?)\b|\b(?:Sections?|Tables?|Figures?|Box|Appendix) [\w.]+|\b(?:so|as) far as\b|\bat once\b"
@@ -64,6 +70,8 @@ ZAHLWORT = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twel
 VON_MODELLEN = r"\b(models?|others?|agents)\b"
 ZAHL_DE = r"(?:\d+|einem?|eines|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn)"
 UMFANG_ZAHL = rf"\b{ZAHL_DE}\b(?: (?:von|der) \w+)?(?: \w+)? Modelle?[ns]?\b|\bdie {ZAHL_DE}\b"
+WORTZAHL = r"(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen)"
+ANDERES = r"(?:other )?(?:runs?|rounds?|questions?|answers?|points?|days?|times|rules?|arms?|suppliers?|orders?|buyers?|figures?|sentences?|stages?|sections?|parts?|wordings?|configurations?|cases?)"
 JE_ZEILE = 5
 SCHWELLE = 0.7
 FUELL = set("""a an the and or of in on at to for from by with as is are was were be been it its this that these those they
@@ -128,6 +136,18 @@ def groesse(satz):
             for x in re.findall(GROESSE, teil, re.I)]
 
 
+def doppelt(satz):
+    """Zahlwörter, die zweimal für Modelle stehen könnten (L#147): ohne die Gesamtheit („of the eight“) und ohne Zahlen vor runs, rules …"""
+    rest = re.sub(rf"\b{WORTZAHL}(?= {ANDERES}\b)", " ", satz, flags=re.I)
+    rest, gesamt = re.subn(rf"\bof (?:(?:the|our|these|those) )?(?:other )?{WORTZAHL}\b", " ", rest, flags=re.I)
+    zahlen = [z.lower() for z in re.findall(rf"\b{WORTZAHL}\b", rest, re.I)]
+    return sorted({z for z in zahlen if zahlen.count(z) > 1}) if gesamt or re.search(r"\bmodels?\b", satz, re.I) else []
+
+
+def regelsatz(satz):
+    return bool(re.search(ALLAUSSAGE, satz, re.I) and re.search(REGELSATZ, satz, re.I))
+
+
 def rumpf(zeile):
     """Eine Antwort ohne Kennungen und Zitate des Satzes, zum Vergleich zweier Berichte (L#136)."""
     return re.sub(r"\s+", " ", re.sub(r"\(„[^“]*“\)", "", re.sub(r"K-[0-9a-f]{6}", "", zeile))).lstrip(" -,;:").strip()
@@ -137,8 +157,9 @@ def allaussagen(alt, neu, mass=False):
     bekannt = set(alt)
     return [(s, ", ".join(sorted({x.lower() for x in re.findall(ALLAUSSAGE, s, re.I)}
                                  | {m.group(0).lower() for m in re.finditer(MODELLZAHL, s, re.I)}
+                                 | {f"zweimal {z}" for z in doppelt(s)}
                                  | (set(groesse(s)) if mass else set())))) for s in neu
-            if s not in bekannt and (re.search(ALLAUSSAGE + "|" + MODELLZAHL, s, re.I) or mass and groesse(s))]
+            if s not in bekannt and (re.search(ALLAUSSAGE + "|" + MODELLZAHL, s, re.I) or doppelt(s) or mass and groesse(s))]
 
 
 def verlangt(satz, form2, mass=False):
@@ -146,6 +167,8 @@ def verlangt(satz, form2, mass=False):
     if not form2:
         return [("trägt:", "entbehrlich:")] if re.search(EINSCHRAENKUNG, satz, re.I) else []
     return [(w,) for w, muster in (("Umfang:", ALLAUSSAGE), ("Zählweise:", MODELLZAHL)) if re.search(muster, satz, re.I)] \
+        + ([("Gegenbeispiel gesucht:", "keine Regel:")] if regelsatz(satz) else []) \
+        + ([("dieselben:", "keine Modelle:")] if doppelt(satz) else []) \
         + ([("Maß:", "kein Maß nötig:")] if mass and groesse(satz) else [])
 
 
@@ -167,6 +190,8 @@ def fehlt(satz, zeilen, form2, mass=False, alte=frozenset()):
     if form2 and umfang and re.search(VON_MODELLEN, satz, re.I) and not re.search(rf"\b{ZAHLWORT}\b", satz, re.I) \
             and all(re.search(UMFANG_ZAHL, u, re.I) for u in umfang) and not any("Zahl im Satz entbehrlich: " in z for z in kurz):
         return "der Umfang nennt eine Zahl von Modellen, der Satz nicht"
+    if form2 and doppelt(satz) and any("nicht dieselben:" in z for z in kurz) and not re.search(r"\bnot the\b", satz, re.I):
+        return "nicht dieselben Modelle, und der Satz sagt es nicht („not the same …“)"
     if mass and groesse(satz) and (m := [z for z in kurz if "Maß:" in z]) and not any(re.search(r"(?<!kein )Maß:[^„]*\d", z) for z in m):
         return "„Maß:“ ohne Zahl"
     offen = [" oder ".join(w) for w in soll if not any(x in z for z in kurz for x in w)]
@@ -209,7 +234,7 @@ def main(argv):
     zeilen = [z for b in berichte for z in Path(b).read_text().splitlines()]
     alte = {rumpf(z) for b in frueher for z in Path(b).read_text().splitlines() if re.search(r"K-[0-9a-f]{6}", z)}
     offen = [(s, g, f) for s, g in treffer if (f := fehlt(s, zeilen, form2, form2 and not ganz, alte))]
-    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all oder always oder einer Zahl von Modellen" + ("" if ganz else " oder einem Größenwort ohne Zahl") if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
+    was = ("" if ganz else "neue ") + "Sätze mit only, never, no, none, every, all, always, any, whatever oder cannot oder einer Zahl von Modellen" + ("" if ganz else " oder einem Größenwort ohne Zahl") if form2 else ("Sätze" if alle else "Einschränkungen") + " der alten Fassung ohne ähnlichen Satz in der neuen"
     print(f"kuerzungsprobe: {len(treffer)} {was}, {len(offen)} ohne Antwort im Bericht")
     for s, g, f in offen:
         print(f"  {kennung(s)} ({g}{'; ' + f if f != 'keine Antwort' else ''}): {s}")

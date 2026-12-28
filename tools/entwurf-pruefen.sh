@@ -36,6 +36,7 @@ start() { local n=$1; shift; namen+=("$n"); "$@" > "$d/$n.aus" 2>&1 & pids+=($!)
 start gekuerzt     python3 "$t/kuerzungsprobe.py" "$d/entwurf.md" "$e" "$z" --alle "${berichte[@]}"
 start neue-saetze  python3 "$t/kuerzungsprobe.py" --neu "$d/entwurf.md" "$e" --bericht "$k/allaussagen-paper1.md" --bericht-alt "$d/allaussagen.md"
 start alle-saetze  python3 "$t/kuerzungsprobe.py" --ganz "$e" --bericht "$k/allaussagen-paper1.md"
+start aufbau       python3 "$t/aufbau-saetze.py" "$d/zusatz.md" "$z" "$d/entwurf.md" "$e" --bericht "$k/allaussagen-paper1.md"
 start anfang       python3 "$t/anfang-zahlen.py" "$e"
 start quellen      python3 "$t/quellen-probe.py" "$e" --belege "$k/quellen-belege.md"
 start namen        python3 "$k/begriffe-paper1.py" --verboten "readable,without zero,separated from zero,exclude zero,follow the rule,twenty answers,fourteen" "$e"
