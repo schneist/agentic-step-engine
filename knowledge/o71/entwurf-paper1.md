@@ -91,13 +91,14 @@ A true statement can come from working the payment out or from returning the fig
 
 ## 2 Related work
 
-Has anyone tested whether a language model states given figures truly when the payment makes that its best answer? We look at language models as bidders, at people in the
-same kind of auction, at language models in other economic roles, and at markets for computing capacity. What this literature calls a *bid* is
+Has anyone tested whether a language model states given figures truly when the payment makes that its best answer? What the auction literature calls a *bid* is
 in our market the *statement* of an agent: the amounts it gives for worth and cost of time.
 
 **Language models as bidders.** In single-item auctions with the rule stated in words, models that deviate in sealed
 second-price auctions mostly underbid, where "humans overbid", while a reasoning model bids close to equilibrium in
-first- and second-price auctions [Shah et al., arXiv 2507.09083 (FT)]; frontier models are close to truthful in
+first- and second-price auctions [Shah et al., arXiv 2507.09083 (FT)]. An earlier version [Shah et al., arXiv 2507.09083v1 (FT)] told
+GPT-4 bidders in a second-price auction that bidding the value is the dominant strategy, much as one of our wordings does, and the bids moved close to the value;
+when it said that bidding half the value is, they fell further below it. Frontier models are close to truthful in
 second-price auctions, GPT-4o, and in a smaller grid two other models, bid below the value under first-, second- and third-price rules alike, and simpler interfaces reduce the error
 [Zhu, Shah, Parkes, arXiv 2609.36365 (FT)]. Mehta [arXiv 2612.04366 (FT)] finds near-perfect truthfulness in a
 Vickrey auction under standard wording, less under strong rewording, and uses a trap to separate models that derive
@@ -121,9 +122,9 @@ with a Clarke pivot charge and one without; the rule without the charge is follo
 alone, without a score, they test only with a program that searches for the best report, not with a model. Our agents state worth and cost of time and are told the payment
 rule in words, without such a table.
 
-**People in auctions.** People do not always give the best answer either. In laboratory second-price auctions, prices
-persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. Nor is it new that people depart from the
-truth under the pivot rule itself. In two experiments that put the rule itself to the subjects, as Cason, Saijo, Sjöström
+**People in auctions.** In laboratory second-price auctions, prices
+persistently exceeded the predicted ones [Kagel, Harstad and Levin 1987 (ABS)]. People also depart from the
+truth under the pivot rule itself. In two experiments that put it to the subjects, as Cason, Saijo, Sjöström
 and Yamato [2006 (FT)] report, fewer than 10 % and fewer than 20 % of the bids stated the true value [Attiyeh, Franciosi and Isaac
 2000 (SEK); Kawagoe and Mori 2001 (SEK)]; with payoff tables in place of the rule, nearly half of the subjects in the second played
 the dominant strategy. In their own experiment, where the subjects saw only payoff tables made
@@ -135,8 +136,7 @@ market differs from these, so we compare no figures with theirs.
 **Language models in other economic roles.** Chen et al. [2023 (FT)] find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
 differently. In repeated price competition, agents that post one price every period from the raw history can keep prices above the competitive
 level when they play against copies of themselves, while agents that from time to time give probability distributions, from summaries of their own profits, move towards that level
-[Bichler et al., arXiv 2610.21711 (FT)]. In both, how the task is put to the model matters. We ask whether a model states given figures
-truly when the payment makes that a best answer.
+[Bichler et al., arXiv 2610.21711 (FT)]. In both, how the task is put to the model matters.
 
 **Markets for compute and agent work.** Market-oriented programming [Wellman 1993 (FT)] and the contract net [Smith
 1980 (ABS); Sandholm 1993 (ABS)] are the classical forms. Themis [Mahajan et al., arXiv 1907.01484 (FT)]
@@ -153,8 +153,8 @@ With strategic agents on both sides no mechanism is efficient,
 incentive-compatible, individually rational and free of subsidies [Myerson and Satterthwaite 1983 (FT)]; we keep the
 suppliers non-strategic.
 
-To our knowledge, from a search of arXiv, AAMAS 2023 to 2026, IJCAI 2023 to 2025 and the titles and abstracts of EC 2023
-to 2025 (not EC 2026), no published work puts language-model agents under list prices, pay-as-bid and a pivot rule for a statement of
+To our knowledge, from a search by keyword of arXiv, Semantic Scholar, SSRN, NBER, AAMAS 2023 to 2026, IJCAI 2023 to 2025, EC 2023
+to 2025 and the titles of EC 2026 and NeurIPS 2026, no published work puts language-model agents under list prices, pay-as-bid and a pivot rule for a statement of
 worth and cost of time, with controls that make other statements best, and measures the efficiency lost.
 
 ---
@@ -669,7 +669,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 - Saijo, T., Sjöström, T., Yamato, T. (2003). Secure Implementation: Strategy-Proof Mechanisms Reconsidered. Working paper, California Institute of Technology. doi 10.7907/2zwtm-v1486.
 - Sandholm, T. (1993). An implementation of the contract net protocol based on marginal cost calculations. *Proc. AAAI-93*, 256–262.
 - Schneider, S. (2011). *Compact Bidding Languages and Supplier Selection for Markets with Economies of Scale and Scope*. Doctoral thesis, Technische Universität München. mediatum.ub.tum.de/1070477 (Section 3.1.2).
-- Shah, A., Zhu, K., Jiang, Y., Wang, J. G., Dayi, A. K., Horton, J. J., Parkes, D. C. (2025). LLM Bidders Preserve the Mechanism-Level Orderings of Human Bidders. arXiv 2507.09083.
+- Shah, A., Zhu, K., Jiang, Y., Wang, J. G., Dayi, A. K., Horton, J. J., Parkes, D. C. (2025; version 2, 2026). LLM Bidders Preserve the Mechanism-Level Orderings of Human Bidders. arXiv 2507.09083. Version 1 (12 July 2025), cited as 2507.09083v1: Learning from Synthetic Labs: Language Models as Auction Participants.
 - Smith, R. G. (1980). The contract net protocol: high-level communication and control in a distributed problem solver. *IEEE Transactions on Computers* C-29(12), 1104–1113. doi 10.1109/tc.1980.1675516.
 - Stokely, M., Winget, J., Keyes, E., Grimes, C., Yolken, B. (2009). Using a market economy to provision compute resources across planet-wide clusters. *IEEE International Symposium on Parallel & Distributed Processing (IPDPS)*, 1–8. doi 10.1109/ipdps.2009.5160966; arXiv 2503.17691.
 - Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. *Journal of Finance* 16(1), 8–37. doi 10.1111/j.1540-6261.1961.tb02789.x.
