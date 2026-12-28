@@ -247,3 +247,27 @@ Von Gemini „from memory“ genannt, auf Harrysole nicht nachgeschlagen; Titel,
 5. Den Artikel nach Geminis Liste noch kürzen?
 
 Nichts am Artikel, am Plan oder an den Bausteinen geändert, kein Versuch gestartet.
+
+### Nachtrag der Review-Sitzung (ase, Cloud), 28.12.2026: nachgesehen und nachgeschlagen
+
+**Selbst nachgesehen**
+
+- Lesefehler 3 stimmt so. Tabelle 2 des Entwurfs nennt für gpt-oss-120b 574 of 1784 unter der Pivot-Regel und 161 of 1784 unter pay-as-bid, für nova-pro 958 of 1777 und 336 of 1775. Abschnitt 6.1 nennt die 27.9 Punkte und die vier Modelle, die unter pay-as-bid öfter wahr melden (glm-5, qwen3-235b, mistral-large-3, gemma3-27b).
+- Die Vorhersage P6 im Plan lautet: „Die Gegenanweisung wirkt unter pay-as-bid bei mindestens 5 der acht nicht anders als unter der Pivot-Regel (null im Intervall).“ Das ist der Ausgang, den Geminis Einwand C entwertet, solange nur die acht gefragt sind.
+- Betrag von Geminis Fassung, mit den Sätzen des Plans neu gerechnet: 55.34 USD für die Zellen mit den acht, 9.34 USD über dem Plan; mit 5 bis 6 Zellen für haiku, sonnet und opus zu je 2.85 USD Listenpreis 69.59 bis 72.44 USD. Alles ohne Probe. Harrysoles Zahlen stimmen damit überein.
+
+**Geminis Arbeiten aus dem Gedächtnis**
+
+Nachgeschlagen bei arXiv nach der Kennung und bei OpenAlex nach dem Titel. 7 der 9 Arbeiten gibt es so, wie Gemini sie nennt; eine ist nur über eine Besprechung belegt, eine nicht gefunden.
+
+- [Greshake et al., arXiv 2302.12173 (META)]: Titel und Autoren wie genannt; als Beitrag zu AISec bei OpenAlex, DOI 10.1145/3605764.3623985.
+- [Akata et al., arXiv 2305.16867 (META)]: Titel wie genannt; in Nature Human Behaviour 2025 bei OpenAlex, DOI 10.1038/s41562-025-02172-y.
+- [Scheurer et al., arXiv 2311.07590 (ABS)]: Titel und die drei Autoren wie genannt. „ICLR 2024“ ist nicht bestätigt; OpenAlex führt nur den Vorabdruck. Nach der Zusammenfassung handelt ein Agent für Aktien auf einen Insider-Tipp, „despite knowing that insider trading is disapproved of by company management“, und verändert werden unter anderem „system instructions“ und „the amount of pressure the model is under“. Das steht näher an Block 3 als alles in unserer Literaturliste zu diesem Punkt. „Ohne Anreiz“ im Rahmen von Prompt 2 ist damit zu breit; Geminis Einwand B trifft.
+- [Meinke et al., arXiv 2412.04984 (ABS)]: Titel wie genannt. Nach der Zusammenfassung bekommen Modelle ein Ziel im Kontext und stehen in Umgebungen, „that incentivize scheming“.
+- [Kagel and Levin 1993 (META)]: Economic Journal, DOI 10.2307/2234706.
+- [McAfee 1992 (META)]: Journal of Economic Theory, DOI 10.1016/0022-0531(92)90091-u.
+- [Melumad and Shibano 1991 (META)]: RAND Journal of Economics, DOI 10.2307/2601016.
+- [Green and Laffont 1979 (SEK)]: Bei OpenAlex steht nur eine Besprechung des Buchs im Economic Journal von 1980, DOI 10.2307/2231809; das Buch selbst haben wir nicht gefunden.
+- Holmström, *On the Theory of Delegation*: mit zwei Suchen bei OpenAlex nicht gefunden. Bleibt ungeprüft und kommt so in keinen Text.
+
+Gelesen ist von keiner der neun mehr als die Zusammenfassung. Vor dem Text zu Block 3 sind Scheurer u. a. und Greshake u. a. ganz zu lesen; `knowledge/o71/literatur-artikel-a.md` führt beide noch nicht.
