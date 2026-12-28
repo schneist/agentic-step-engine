@@ -500,3 +500,7 @@ Seit L#142 zählen auch any, whatever und cannot. Alle neu gefundenen Sätze sin
 - K-5164f7 („When the same answers are put together …“): gemischte_maerkte.py tabelle, Tabelle S16: 1.26 (-4.29 bis 7.35), -0.53 (-5.77 bis 4.96), -2.66 (-11.09 bis 3.78). Umfang: alle drei Regeln, die acht Modelle, 80, 79 und 69 Runden.
 - K-1b09ae („pay-as-bid is not shown to reach less …“): intervalle.py, Tabelle 4: Bei keinem der acht liegt das ganze Intervall unter null; am nächsten gpt-oss-120b, -2.43 (-13.20 bis +5.35). Umfang: 8 Modelle, große Runden.
 - K-84a426 („The time for asking and for clearing …“): Bau der Rechnung: Der Überschuss zählt Wert, Zeit bis zum Ergebnis im Plan und Zahlung an die Lieferanten (exchange.py). Umfang: jeder Überschuss des Artikels.
+
+## Neue Sätze in Abschnitt 2 nach der Konkurrenzsuche (28. Dezember)
+
+- K-b33883 („To our knowledge, from a search by keyword …“): konkurrenz-suche-chrome.md, Anhang mit den Anfragen; literatur-jaamas-2.md, Abschnitt 2 (AAMAS, IJCAI); abschnitt2-paper1.md mit ec-suche.py (EC 2023 bis 2025). Umfang: die im Satz genannte Suche, überall mit Stichworten; bei großen Trefferlisten nur die ersten Treffer (NBER 50 je Anfrage); EC 2026 und NeurIPS 2026 nur Titel. Nicht dabei und nicht behauptet: Google Scholar, OpenReview, ICLR 2027, AAMAS 2027. Offen: Huang u. a. (NeurIPS 2026) ist nur als Zusammenfassung gelesen; nach ihr kein Vergleich von Zahlungsregeln.
