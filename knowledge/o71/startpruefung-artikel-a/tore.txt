@@ -1,0 +1,17 @@
+a0-freigabe | Schreibe knowledge/o71/artikel-a-entscheidung | WriteFile | knowledge/o71/artikel-a-entscheidungen.md | Sicht None | Abnahme True | danach Tor False
+a3-seite | Schreibe knowledge/o71/artikel-a-seite.md auf | ReadFile,WriteFile,EditFile | knowledge/o71/artikel-a-seite.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+a4-bau | Lege unter agents/firma/texte/ die Texte des  | ReadFile,WriteFile,EditFile | agents/firma/texte/ | Sicht agents/firma/ | Abnahme True | danach Tor False
+a4-bau | Schreibe agents/firma/vorhersagen.md: jede Vo | ReadFile,WriteFile | agents/firma/vorhersagen.md | Sicht agents/firma/ | Abnahme True | danach Tor False
+a4-bau | Baue unter agents/firma/ die Fragen und den L | ReadFile,ListDir,WriteFile,EditFile,Shell | agents/firma/ | Sicht agents/ | Abnahme True | danach Tor False
+a4-bau | Baue unter agents/firma/ die Auswertung nach  | ReadFile,ListDir,WriteFile,EditFile,Shell | agents/firma/ | Sicht agents/ | Abnahme True | danach Tor False
+a5-lesen | Lies den Bau unter agents/firma/ gegen plan.j | ReadFile,ListDir,Shell | agents/firma/ | Sicht None | Abnahme False | danach Tor False
+a5-lesen | Schreibe oder ergänze agents/firma/einwaende. | ReadFile,WriteFile,EditFile | agents/firma/einwaende.md | Sicht agents/firma/ | Abnahme False | danach Tor False
+a7-auswertung | Schreibe in agents/firma/README.md unter „Wha | ReadFile,EditFile | agents/firma/README.md | Sicht agents/firma/ | Abnahme True | danach Tor False
+a8-abschluss | Arbeite den Bericht des Lesers ohne Vorwissen | ReadFile,EditFile | knowledge/o71/entwurf-artikel-a.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+a8-leser | Du kennst nur die Datei anfang.md in diesem O | ReadFile,WriteFile | knowledge/o71/artikel-a-leser/ | Sicht knowledge/o71/artikel-a-leser/ | Abnahme True | danach Tor False
+a8-text | Schreibe in knowledge/o71/entwurf-artikel-a.m | ReadFile,WriteFile,EditFile | knowledge/o71/entwurf-artikel-a.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+a8-text | Schreibe in knowledge/o71/entwurf-artikel-a.m | ReadFile,WriteFile,EditFile | knowledge/o71/entwurf-artikel-a.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+a8-text | Schreibe in knowledge/o71/entwurf-artikel-a.m | ReadFile,WriteFile,EditFile | knowledge/o71/entwurf-artikel-a.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+a8-text | Schreibe in knowledge/o71/entwurf-artikel-a.m | ReadFile,WriteFile,EditFile | knowledge/o71/entwurf-artikel-a.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+a8-text | Schreibe in knowledge/o71/entwurf-artikel-a.m | ReadFile,WriteFile,EditFile | knowledge/o71/entwurf-artikel-a.md | Sicht knowledge/o71/ | Abnahme True | danach Tor False
+Agentenschritte mit Abnahme: 14 davon ohne Tor danach: 14
