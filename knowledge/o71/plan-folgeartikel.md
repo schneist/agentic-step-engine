@@ -40,7 +40,7 @@ Sie kommen aus dem, was Paper 1 lang und teuer gemacht hat (Versuche bis Nummer 
 - **Der billigste Weg, der die Frage trägt.** Erst lokal und im Abo, wo ein Modell so erreichbar ist und der Aufbau es zulässt; bezahlte Aufrufe nur, wo es nicht anders geht. Jeder Weg bekommt vor seiner ersten Serie die Probe, welcher Text vor der Frage steht (L#82).
 - **Der Text entsteht aus Aussagen,** die `tools/vorlage-probe.py` bestanden haben, und hält die Wortgrenzen unten ein. Kein neuer Abschnitt.
 - **Geld nur nach einem Ja des Nutzers** im Chat der auction-Sitzung: erst die Probe, dann die Serie mit dem Betrag aus der Probe. Für Serien im Abo gilt dasselbe mit dem Maß für das Limit.
-- **Nummern für Aussagen vergibt eine Sitzung** (die auction-Sitzung); wir fragen dort nach einem Block.
+- **Nummern für Aussagen:** Die auction-Sitzung vergibt A, die Review-Sitzung R, ab R32 (L#144). Vor jeder neuen Aussage läuft `tools/freie-nummern.sh . <auction-klon>`, das alle Zweige beider Repositorys liest.
 
 ## 3 Artikel A: Firma und Sparten
 
