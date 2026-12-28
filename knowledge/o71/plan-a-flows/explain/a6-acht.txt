@@ -1,7 +1,7 @@
 sandbox   AUS (Konfiguration sandbox: false): Programme sehen alles, was der Nutzer sieht, auch Netz und Zugangsdaten
 dryrun    ok  (worst case 36 steps, depth 0)
-explain   bf5ddf…acde
-hash      bf5ddfcad339459ece27058b8189bcf1d3a3a48428bae981ed302cf736c0acde
+explain   285764…8fd9
+hash      285764541c7268bcb4ab88d4350723dac9ab411cf68fb7ac236e7d6eaff88fd9
 
    wenn nicht agents/firma/stand/a5-lesen existiert:
 1    bricht ab: Der Bau ist nicht gegen den Plan gelesen (a5-lesen)
@@ -9,7 +9,7 @@ hash      bf5ddfcad339459ece27058b8189bcf1d3a3a48428bae981ed302cf736c0acde
 2    fertig: Die Serie der acht ist schon vollständig
 3  führt aus: ./agents/firma/bereit.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-4    bricht ab: Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Commit, oder der Klon ist nicht sauber
+4    bricht ab: Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber
    wenn nicht agents/firma/stand/probe-acht existiert:
 5    führt aus: python3 agents/firma/betrag.py agents/firma/wege/acht/probe (führt Workspace-Code aus)
      wenn nicht Exit-Code 0:
@@ -23,12 +23,12 @@ hash      bf5ddfcad339459ece27058b8189bcf1d3a3a48428bae981ed302cf736c0acde
 9    führt aus: python3 agents/firma/lauf.py agents/firma/wege/acht/probe (führt Workspace-Code aus) (kostet Geld)
      wenn nicht Exit-Code 0:
 10     bricht ab: probe ließ sich nicht starten oder scheiterte
-11   führt aus: ./agents/firma/probe-pruefen.sh agents/firma/wege/acht (führt Workspace-Code aus)
+11   führt aus: ./agents/firma/probe-pruefen.sh agents/firma/wege/acht/probe (führt Workspace-Code aus)
      wenn nicht Exit-Code 0:
 12     bricht ab: Die Probe ist unvollständig, eine Prüfung der Antworten schlägt an, oder vor der Frage stand ein anderer Text als erwartet
-13   legt agents/firma/stand/probe-acht neu an (23 Zeichen)
+13   legt agents/firma/stand/probe-acht neu an (31 Zeichen)
        Inhalt (1 Zeile):
-       │ Probe für acht geprüft
+       │ Probe für acht geprüft (probe)
 14 führt aus: python3 agents/firma/betrag.py agents/firma/wege/acht/serie (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
 15   bricht ab: Der Betrag für serie ließ sich nicht nennen
@@ -59,4 +59,4 @@ nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 wirkung   python3 agents/firma/lauf.py (kostet Geld)
 --no-ask   möglich: vor jeder Wirkung steht auf jedem Weg ein Ask, oder sie ist ohne Frage erlaubt
 skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
-fingerprint 3bfe1b266f30e6e1399250e293b41c367e1889fcfbbe3ce4137b532e4c2ec68e
+fingerprint 26f089426b9528e8f972721fe55b47cb9d1413ad75964b340b061d4b867e6863

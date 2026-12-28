@@ -9,7 +9,7 @@
     "Hole"
   ],
   "pathPrefix": ".",
-  "maxSteps": 30,
+  "maxSteps": 40,
   "maxDepth": 1,
   "shellAllowlist": [
     {

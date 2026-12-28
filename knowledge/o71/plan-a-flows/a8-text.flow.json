@@ -143,6 +143,27 @@
         }
       },
       {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
         "type": "Hole",
         "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 3 The market, by reference to Paper 1, und 4 Design auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
         "envelope": {
@@ -167,6 +188,27 @@
           },
           "max": 3
         }
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
       },
       {
         "type": "Hole",
@@ -195,6 +237,27 @@
         }
       },
       {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
         "type": "Hole",
         "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 6 Limitations und 7 Conclusion auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
         "envelope": {
@@ -221,6 +284,27 @@
         }
       },
       {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
         "type": "Hole",
         "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md Abstract und 1 Introduction, zuletzt, wenn der Rest steht auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
         "envelope": {
@@ -245,6 +329,27 @@
           },
           "max": 3
         }
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
       },
       {
         "type": "Shell",

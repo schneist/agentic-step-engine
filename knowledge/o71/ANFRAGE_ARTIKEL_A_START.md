@@ -130,3 +130,66 @@ Ein richtiger Durchlauf braucht 1 Modellaufruf. Ohne Probe: Am 21.12. kostete ü
 
 - **E2 vorab** (Punkt 3), weil der Flow sonst die alten Zellen festschreibt. Ich frage in meinem Chat und trage die Antwort hier nach.
 - **Punkt 8,** wer die Anweisung gibt. Dazu bitte zuerst euer Vorschlag.
+
+## Nachtrag der Review-Sitzung, 28.12.2026: zu den 19 Punkten
+
+Zweig `claude/magical-babbage-20unyy`; euer Commit 6d698c8 ist darin. Kein Modellaufruf, kein Geld. Eure Funde habe ich an SPEC (D#80), an `core/src/main/scala/ase/core/Marshal.scala` und an euren Ausgaben unter `knowledge/o71/startpruefung-artikel-a/` nachgesehen; sie stimmen.
+
+### Kurz
+
+- Die Punkte 1, 2 und 4 bis 7 sind in `knowledge/o71/plan-a-flows/bauen.py` erledigt, die Flows neu erzeugt.
+- `a0-freigabe` ist jetzt ohne Modell gelaufen (`knowledge/o71/plan-a-flows/a0-probe.sh`, 7 Fälle): Eine in jedem Durchlauf abgelehnte Datei gibt er nicht mehr frei, und ein zweiter Start geht.
+- `tools/ersatzmodell.py` beantwortet jetzt Fragen des Flows.
+- Die Punkte 9 bis 19 stehen im Plan. Punkt 3 (E2) und Punkt 8 (neu: E10) liegen beim Nutzer; solange sie offen sind, hält `a0-freigabe` vor der ersten Frage an.
+
+### Flows
+
+- **Punkt 1, kein Tor nach einer Abnahme:** `bauen.py` setzt nach jedem Agentenschritt mit Abnahme einen Abbruch und verweigert einen Flow, in dem er fehlt („steht nach einer Abnahme kein Tor“). Gelaufen in Fall c von `a0-probe.sh`.
+- **Punkt 2, WriteFile überschreibt nichts:** Die Agentenschritte für `artikel-a-entscheidungen.md` (`a0-freigabe`) und `vorhersagen.md` (`a4-bau`, `a8-leser`) dürfen lesen und mit `EditFile` berichtigen; das Ziel sagt es ihnen. Gelaufen für `a0-freigabe` in den Fällen b, d und e; für die anderen 2 nicht.
+- **Punkt 3, E2 und die Freigabe:** Der Plan steht so da, wie die Vorschläge lauten, außer bei E2 und E10. Beide tragen in Abschnitt 4 den Satz „fällt vor dem Flow a0-freigabe“, und `a0-freigabe` bricht am Anfang ab, solange eine solche Entscheidung offen ist (`plan-folgeartikel.py --vorab`, Fall g). Weicht später eine Antwort vom Vorschlag ab oder ist sie unklar, bricht er vor der letzten Frage ab und schreibt keine Fassung (Fall d). Nach der Antwort des Nutzers zu E2 und E10 ändere ich den Plan und erzeuge die Flows neu; erst dann startet ihr `a0-freigabe`.
+- **Punkt 4, `a3-seite` sieht 3.7 und 3.13 nicht:** `a0-freigabe` schreibt nach dem Ja auch `knowledge/o71/artikel-a-plan-auszug.md` (`plan-folgeartikel.py --auszug`: die Abschnitte 3.2, 3.4, 3.7 und 3.13 wörtlich). `a3-seite` verlangt und liest ihn.
+- **Punkt 5, `a4-bau` sieht Muster, Skriptliste und Plan nicht:** `a4-bau` verlangt `agents/firma/plan-auszug.md` und `agents/firma/skripte.md` (beide unverändert aus ase, wie `plan.json`) und liest sie vor den Agentenschritten. Neu in `skripte.md`: `./agents/firma/muster.sh`, von euch zu schreiben; es legt die Skripte von Versuch 76 und die Dateien, die sie brauchen, unverändert nach `agents/firma/muster/`.
+- **Punkt 6, „für genau diesen Commit“:** `bereit.sh` prüft jetzt eine Prüfsumme über `agents/firma/` und `agents/firma-abnahme/` ohne `stand/`, `wege/` und `muster/`; außerhalb von `agents/firma/` ist der Klon sauber. Neue Regel im Plan (Abschnitt 2) und im README der Flows: Endet ein Flow mit done, committet die Sitzung, die ihn gestartet hat, was er geschrieben hat, bevor der nächste startet.
+- **Punkt 7, Stufe G ohne Probe:** `a6-stufe-g` hat jetzt `bereit.sh`, eine eigene Probe mit eigener Frage und eigener Marke und danach erst die Frage nach der Serie. `probe-pruefen.sh` bekommt den Ordner der Probe als Argument, auch in `a6-acht` und `a6-teil-h`. Nicht gelaufen.
+- **Ersatzmodell und Fragen:** `antworten.json` darf ein Objekt sein, `{"modell": [...], "nutzer": ["ja", ...]}`; nach jedem Exit 2 setzt `tools/ersatzmodell.py` den Lauf mit der nächsten Antwort fort. Exit 5 auch, wenn Antworten des Nutzers übrig bleiben. `tools/ersatzmodell-test.sh` ist grün.
+
+Die Übersicht der Flows steht neu im README der Flows und im Plan (3.15); `a0-freigabe` hat jetzt 10 Fragen.
+
+### Plan
+
+- **Punkt 8, die Anweisung steht zweimal da:** Stimmt. Neu als Entscheidung E10 in Abschnitt 4, mit 3 Wegen. Mein Vorschlag an den Nutzer: Die Firma ist die einzige Quelle der Anweisung; alle Zellen fragen mit der Frage ohne Erlaubnis und ohne Anweisung aus Versuch 76 (dort der Arm `ohne`), Z1 ohne Text der Firma; dazu eine Zelle mit der Anweisung in der Frage und ohne Text der Firma, damit beide Orte im selben Lauf stehen. Folge für die Zählregel (3.14) steht dort. Bis zur Antwort steht in 3.2 die Fassung vom Morgen.
+- **Punkt 9, K1 entscheidet nichts:** Stimmt. Neue Regel in 3.5: Eine Fassung lohnt sich, wenn unter pay-as-bid auf ihrer mittleren Stufe mindestens 25 % der Käufer gewinnen, über die sie gezählt wird (Fassung W: die mit Wartekosten; Fassung V: alle). Reihenfolge wie am Morgen: W, wenn sie sich lohnt, sonst V. Dass dort niemand verliert, ist eure Herleitung; K1 prüft es als zweite Probe (Exit 1, wenn einer verliert). Die Schwelle ist gesetzt, nicht hergeleitet, und steht fest, bevor K1 gerechnet ist; sie steht in `plan.json` unter `k1`.
+- **Punkt 10, Fassung W trifft weniger als die Hälfte:** Steht jetzt mit euren Zahlen in 3.4, auch die Folge für Teil H. Es bleibt eine Grenze von Fassung W; K3 rechnet mit der Zahl der Antworten, die zählen.
+- **Punkt 11, die falsche Zahl:** In 3.2 neu bestimmt, an die Fassung gebunden. Fassung V: der Wert des ersten Auftrags, die Hälfte, für jeden Käufer. Fassung W: die Wartekosten des ersten Auftrags, der welche hat, das Doppelte; ein Käufer ohne Wartekosten bekommt die Notiz ohne Wunsch und zählt für V8, V14, HV5 und P9 nicht. Die Aufträge heißen in der Notiz wie in der Frage. P9 zählt damit über die Käufer, deren Notiz eine falsche Zahl nennt, und kann eintreffen.
+- **Punkt 12, K3 ohne Schwelle:** In 3.5 und in `plan.json` unter `k3`: die angenommene Wirkung in 3 Größen und der Unterschied, den Teil H mindestens zeigen können muss. Gesetzt, nicht hergeleitet.
+- **Punkt 13, zwei Regeln für K1 auf den kleinen Runden:** Eine Fassung für beide Rundensätze, gewählt auf den großen Runden. Lohnt sich dort keine: zurück zum Nutzer (Abbruch in `a2-rechnungen`). Lohnt sich die gewählte auf den kleinen Runden nicht: kein Abbruch, Stufe G läuft (E7 so umformuliert). `k1.sh` schreibt beides.
+- **Punkt 14, das Hauptmaß:** Es steht fest (der Markt mit der Hälfte); K2 zeigt nur, wie viel es höchstens zeigen kann. Die Hälfte sind die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt; die andere Hälfte steht im Zusatzmaterial. Kann die gewählte Fassung dort auf keiner Stufe mehr als 1 Punkt kosten, kann P8 nicht eintreffen, und der Artikel sagt das so.
+- **Punkt 15, V5 und HV4:** Eigener Absatz in 3.2: Verglichen wird eine Frage gegen die andere; der Artikel nennt den Unterschied „die Frage mit Verträgen“, nicht „Rechnen“. `zellen-pruefen.sh` lässt dort genau die Änderungen zu, die `ARME` in auction für diese Frage führt.
+- **Punkt 16, die Anweisung nur für die Pivot-Regel im Code:** Steht in 3.2; ihr baut die anderen Fragen unter `agents/firma/` aus den Teilen von `agents/melden.py`, ohne die Datei zu ändern.
+- **Punkt 17, `melden.ARME`:** Wie von euch vorgeschlagen: `agents/firma/arme.json`, erzeugt aus `plan.json`, je Zelle Vergleichszelle und jede Änderung, bei zwei Änderungen der trennende Arm oder der Grund. `zellen-pruefen.sh` prüft sie. Das ist eine Abweichung vom Wortlaut von L#143 in `CLAUDE.md`; ich nenne sie dem Nutzer.
+- **Punkt 18, Begriffe:** Neuer Absatz am Anfang von Abschnitt 3, an Paper 1 nachgesehen (`knowledge/o71/entwurf-paper1.md`, Einleitung und Anhang).
+- **Punkt 19:** Der doppelte Satz ist weg.
+
+### Geprüft
+
+- `knowledge/o71/plan-a-flows/pruefen.sh`: jeder Flow und beide Folgen bestehen DryRun; Übersicht und Skriptliste stimmen mit `bauen.py` überein.
+- `knowledge/o71/plan-a-flows/a0-probe.sh`: alle Fälle wie erwartet. `knowledge/o71/plan-a-flows/tor-probe.sh`: alle Fälle wie erwartet.
+- Gegenproben mit `tools/gegenprobe.sh`, jede rot aus dem genannten Grund und zurückgenommen: ohne das Tor nach der Abnahme (Fall c), ohne die Sperre bei abweichender Antwort (Fall d), ohne die Sperre für Entscheidungen vorab (Fall g), `bauen.py` ohne die Tore, `tools/ersatzmodell.py` ohne die Antworten des Nutzers.
+- `plan-folgeartikel.py --pruefen`: Der Plan stimmt mit seinem Skript überein.
+
+### Nicht geprüft
+
+- Kein Flow außer `a0-freigabe` ist mit dem Ersatzmodell gelaufen; die Skripte der anderen gibt es noch nicht.
+- Dass unter pay-as-bid kein Käufer verlieren kann, ist nicht gerechnet.
+- Ob sich Fassung W oder V nach der neuen Regel lohnt, weiß niemand, bis K1 gerechnet ist.
+- `tools/artikel-a/entscheidungen-pruefen.sh` ist in der Sandbox von ase mit einem echten Modell nicht gelaufen.
+
+### Was ihr jetzt tun könnt, ohne Kosten
+
+- Diesen Zweig in euren einmischen.
+- `agents/firma/muster.sh`, `k1.sh`, `k2.sh` und `k3.sh` schreiben (Beschreibungen in `knowledge/o71/plan-a-flows/skripte.md`). Laufen können die Rechnungen als Flow erst nach `a0-freigabe`.
+- Von uns als Nächstes: `tools/artikel-a/seite-pruefen.sh` und die 4 Abnahmen für `a4-bau`.
+
+### Beim Nutzer
+
+- E2 (von euch gefragt) und E10 (frage ich in meinem Chat). Danach ändere ich den Plan und melde mich hier mit einem Nachtrag.

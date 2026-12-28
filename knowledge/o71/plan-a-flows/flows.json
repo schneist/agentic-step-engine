@@ -6,7 +6,7 @@
     "wer": "Artikel-A-Sitzung; der Nutzer antwortet",
     "config": "text",
     "params": {},
-    "fragen": 9,
+    "fragen": 10,
     "agentenschritte": 1,
     "skripte": 2
   },
@@ -41,7 +41,7 @@
     "params": {},
     "fragen": 0,
     "agentenschritte": 4,
-    "skripte": 7
+    "skripte": 8
   },
   {
     "flow": "a5-lesen",
@@ -87,9 +87,9 @@
     "params": {
       "weg": "^(claude|gemini|lokal)$"
     },
-    "fragen": 1,
+    "fragen": 2,
     "agentenschritte": 0,
-    "skripte": 7
+    "skripte": 9
   },
   {
     "flow": "a7-auswertung",

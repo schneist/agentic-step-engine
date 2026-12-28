@@ -10,6 +10,7 @@
     "maxTotalSteps": 600
   },
   "scripts": [
+    "./agents/firma/muster.sh",
     "./agents/firma/gegenproben.sh",
     "./agents/firma/ersatzmodell.sh",
     "./agents/firma/tests.sh",

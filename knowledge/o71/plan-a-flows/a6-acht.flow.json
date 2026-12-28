@@ -102,7 +102,7 @@
         },
         "thenT": {
           "type": "Abort",
-          "reason": "Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Commit, oder der Klon ist nicht sauber",
+          "reason": "Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber",
           "origin": "Human"
         },
         "elseT": {
@@ -260,7 +260,7 @@
               "type": "Shell",
               "cmd": "./agents/firma/probe-pruefen.sh",
               "args": [
-                "agents/firma/wege/acht"
+                "agents/firma/wege/acht/probe"
               ],
               "origin": "Human"
             },
@@ -288,7 +288,7 @@
             {
               "type": "WriteFile",
               "path": "agents/firma/stand/probe-acht",
-              "content": "Probe für acht geprüft\n",
+              "content": "Probe für acht geprüft (probe)\n",
               "origin": "Human"
             }
           ],

@@ -7,12 +7,15 @@ Kopiert den Workspace in ein Verzeichnis für diesen Lauf (ohne .git), startet a
 Ollama antwortet, und lässt den Flow in der Kopie laufen: `ase plan`, dann `ase run` mit dem Hash dieses Plans und
 `--no-ask`. Die Konfiguration ist die genannte, nur ihr `model` zeigt auf den Dienst. Der Workspace selbst bleibt, wie er ist.
 antworten.json ist eine Liste, je Modellaufruf ein Eintrag: ein Objekt ist ein Term, ein Text geht wörtlich als Antwort
-hinaus (für Fließtext statt eines Terms).
+hinaus (für Fließtext statt eines Terms). Fragt der Flow den Nutzer (Ask), ist antworten.json ein Objekt
+{"modell": [wie oben], "nutzer": ["ja", …]}: Der Lauf endet an jeder Frage und wird mit der nächsten Antwort des Nutzers
+fortgesetzt (`--answer`), bis er anders endet oder keine Antwort mehr da ist.
 
 Es prüft den Flow, nicht das Modell: ob eine richtige Antwort bis zum Ende durchgeht (Verzeichnisse, Programme, Abnahme)
 und eine falsche nicht. Beides gehört vor die Frage nach dem Betrag einer Probe. ase: Umgebung ASE, sonst bin/ase hier.
-Exit wie `ase run`; 5, wenn der Lauf mit 0 endet, aber mehr oder weniger Aufrufe brauchte als Antworten da sind; 6, wenn es
-keinen Plan gibt; 2 bei falschem Aufruf.
+Exit wie `ase run` (2 auch: der Lauf steht an einer Frage, und keine Antwort des Nutzers ist mehr da); 5, wenn der Lauf mit 0
+endet, aber mehr oder weniger Modellaufrufe oder Fragen brauchte als Antworten da sind; 6, wenn es keinen Plan gibt; 2 bei
+falschem Aufruf.
 """
 import http.server
 import json
@@ -35,8 +38,12 @@ def main(argv):
     except (OSError, ValueError) as e:
         print(f"ersatzmodell: {e}", file=sys.stderr)
         return 2
-    if not isinstance(antworten, list) or not all(isinstance(a, (dict, str)) for a in antworten) or not isinstance(konfig, dict):
-        print("ersatzmodell: antworten.json ist eine Liste von Termen und Texten", file=sys.stderr)
+    nutzer = []
+    if isinstance(antworten, dict) and set(antworten) == {"modell", "nutzer"}:
+        antworten, nutzer = antworten["modell"], antworten["nutzer"]
+    if (not isinstance(antworten, list) or not all(isinstance(a, (dict, str)) for a in antworten) or not isinstance(konfig, dict)
+            or not isinstance(nutzer, list) or not all(isinstance(a, str) and a for a in nutzer)):
+        print("ersatzmodell: antworten.json ist eine Liste von Termen und Texten, oder ein Objekt mit „modell“ (so eine Liste) und „nutzer“ (eine Liste von Texten)", file=sys.stderr)
         return 2
     aufrufe = []
 
@@ -72,13 +79,20 @@ def main(argv):
         if plan.returncode or not gefunden:
             print(plan.stdout + plan.stderr + f"ersatzmodell: kein Plan (Exit {plan.returncode})")
             return 6
-        lauf = subprocess.run([ase, "run", "--plan", str(t / "plan.json"), *gleich, "--approve", gefunden[1], "--no-ask", "--record", str(t / "record.log")],
-                              env=umgebung, cwd=t / "ws", capture_output=True, text=True)
-        print(lauf.stdout + lauf.stderr, end="")
-        rc = lauf.returncode
+        def lauf(*mehr):
+            r = subprocess.run([ase, "run", "--plan", str(t / "plan.json"), *gleich, "--approve", gefunden[1], "--no-ask", "--record", str(t / "record.log"), *mehr],
+                               env=umgebung, cwd=t / "ws", capture_output=True, text=True)
+            print(r.stdout + r.stderr, end="")
+            return r.returncode
+
+        rc, gefragt = lauf(), 0
+        while rc == 2 and gefragt < len(nutzer):  # der Lauf steht an einer Frage: mit der nächsten Antwort des Nutzers fortsetzen
+            print(f"ersatzmodell: Antwort des Nutzers {gefragt + 1} von {len(nutzer)}: {nutzer[gefragt]}")
+            rc, gefragt = lauf("--answer", nutzer[gefragt]), gefragt + 1
     dienst.shutdown()
-    print(f"ersatzmodell: {len(aufrufe)} Aufrufe, {len(antworten)} Antworten vorgegeben, ase run Exit {rc}")
-    return 5 if rc == 0 and len(aufrufe) != len(antworten) else rc
+    fragen = f", {gefragt} von {len(nutzer)} Antworten des Nutzers gegeben" if nutzer else ""
+    print(f"ersatzmodell: {len(aufrufe)} Aufrufe, {len(antworten)} Antworten vorgegeben{fragen}, ase run Exit {rc}")
+    return 5 if rc == 0 and (len(aufrufe) != len(antworten) or gefragt != len(nutzer)) else rc
 
 
 if __name__ == "__main__":

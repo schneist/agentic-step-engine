@@ -1,7 +1,7 @@
 sandbox   AUS (Konfiguration sandbox: false): Programme sehen alles, was der Nutzer sieht, auch Netz und Zugangsdaten
-dryrun    ok  (worst case 80 steps, depth 0)
-explain   d6c18a…4607
-hash      d6c18a70f6236193211f875c1f873ab5c491aaaa634b9ce0c528f61cc2144607
+dryrun    ok  (worst case 91 steps, depth 0)
+explain   eb520d…c5c8
+hash      eb520da9dc31b37aa476476df0ce00ccb81fe479915a3d7acd0f05608e7ac5c8
 params    weg=lokal
 
    wenn nicht agents/firma/stand/a6-teil-h-lokal existiert:
@@ -13,40 +13,64 @@ params    weg=lokal
 4    fertig: Stufe G ist nach der Regel aus Entscheidung E7 nicht nötig
    wenn nicht Exit-Code 0:
 5    bricht ab: Ob Stufe G nötig ist, ließ sich aus K1 und K3 nicht lesen
-6  führt aus: ./agents/firma/fenster.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
+6  führt aus: ./agents/firma/bereit.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-7    bricht ab: Jetzt nicht starten: Das Fenster des Kontos reicht nicht, oder die Dauer ist nicht gemessen
-8  führt aus: python3 agents/firma/betrag.py agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
+7    bricht ab: Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber
+   wenn nicht agents/firma/stand/probe-g-lokal existiert:
+8    führt aus: python3 agents/firma/betrag.py agents/firma/wege/lokal/probe-g (führt Workspace-Code aus)
+     wenn nicht Exit-Code 0:
+9      bricht ab: Der Betrag für probe-g ließ sich nicht nennen
+10   fragt:
+       Frage (250 Zeichen):
+       │ Probe für Stufe G auf dem Weg lokal starten: wenige Käufer der großen Runden, jede Zelle des
+       │   Regelvergleichs einmal je Modell; Limit oder Dauer oben? Die Probe von Teil H lief auf den kleinen
+       │   Runden und trägt diese Serie nicht. Antwort: ja oder nein.
+     wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+11     bricht ab: Kein Ja des Nutzers für probe-g
+12   führt aus: python3 agents/firma/lauf_abo.py agents/firma/wege/lokal/probe-g (führt Workspace-Code aus) (nicht umkehrbar)
+     wenn nicht Exit-Code 0:
+13     bricht ab: probe-g ließ sich nicht starten oder scheiterte
+14   führt aus: ./agents/firma/probe-pruefen.sh agents/firma/wege/lokal/probe-g (führt Workspace-Code aus)
+     wenn nicht Exit-Code 0:
+15     bricht ab: Die Probe für Stufe G ist unvollständig, das Werkzeug hat Aufrufe abgelehnt, oder vor der Frage steht nicht der Text der Firma wie geplant
+16   legt agents/firma/stand/probe-g-lokal neu an (34 Zeichen)
+       Inhalt (1 Zeile):
+       │ Probe für lokal geprüft (probe-g)
+17 führt aus: ./agents/firma/fenster.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-9    bricht ab: Der Betrag für stufe-g ließ sich nicht nennen
-10 fragt:
-     Frage (189 Zeichen):
+18   bricht ab: Jetzt nicht starten: Das Fenster des Kontos reicht nicht, oder die Dauer ist nicht gemessen
+19 führt aus: python3 agents/firma/betrag.py agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+20   bricht ab: Der Betrag für stufe-g ließ sich nicht nennen
+21 fragt:
+     Frage (215 Zeichen):
      │ Stufe G für den Weg lokal starten: die Zellen des Regelvergleichs auf den großen Runden, ein Lauf,
-     │   Limit oder Dauer oben? Das ist ein eigenes Ja, getrennt von Teil H. Antwort: ja oder nein.
+     │   Limit oder Dauer aus der Probe für Stufe G oben? Das ist ein eigenes Ja, getrennt von Teil H.
+     │   Antwort: ja oder nein.
    wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
-11   bricht ab: Kein Ja des Nutzers für stufe-g
-12 führt aus: python3 agents/firma/lauf_abo.py agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus) (nicht umkehrbar)
+22   bricht ab: Kein Ja des Nutzers für stufe-g
+23 führt aus: python3 agents/firma/lauf_abo.py agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus) (nicht umkehrbar)
    wenn nicht Exit-Code 0:
-13   bricht ab: stufe-g ließ sich nicht starten oder scheiterte
+24   bricht ab: stufe-g ließ sich nicht starten oder scheiterte
    wiederhole höchstens 60-mal, bis Exit-Code 0:
-14   führt aus: ./agents/firma/warten.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
+25   führt aus: ./agents/firma/warten.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-15   bricht ab: stufe-g ist nicht fertig oder wurde beendet; vor einem neuen Start den Stand ansehen
-16 führt aus: ./agents/firma/vollstaendig.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
+26   bricht ab: stufe-g ist nicht fertig oder wurde beendet; vor einem neuen Start den Stand ansehen
+27 führt aus: ./agents/firma/vollstaendig.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-17   bricht ab: In Stufe G fehlen Antworten
-18 führt aus: ./agents/firma/fenster-danach.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
+28   bricht ab: In Stufe G fehlen Antworten
+29 führt aus: ./agents/firma/fenster-danach.sh agents/firma/wege/lokal/stufe-g (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-19   bricht ab: Die zweite Ablesung nach dem Ende fehlt
+30   bricht ab: Die zweite Ablesung nach dem Ende fehlt
    wenn nicht agents/firma/stand/a6-stufe-g-lokal existiert:
-20   legt agents/firma/stand/a6-stufe-g-lokal neu an (38 Zeichen)
+31   legt agents/firma/stand/a6-stufe-g-lokal neu an (38 Zeichen)
        Inhalt (1 Zeile):
        │ Stufe G vollständig für den Weg lokal
-21 fertig: Stufe G ist für den Weg lokal vollständig
+32 fertig: Stufe G ist für den Weg lokal vollständig
 
-shell     ./agents/firma/fenster-danach.sh, ./agents/firma/fenster.sh, ./agents/firma/g-noetig.sh, ./agents/firma/vollstaendig.sh, ./agents/firma/warten.sh, python3 agents/firma/betrag.py, python3 agents/firma/lauf_abo.py
+shell     ./agents/firma/bereit.sh, ./agents/firma/fenster-danach.sh, ./agents/firma/fenster.sh, ./agents/firma/g-noetig.sh, ./agents/firma/probe-pruefen.sh, ./agents/firma/vollstaendig.sh, ./agents/firma/warten.sh, python3 agents/firma/betrag.py, python3 agents/firma/lauf_abo.py
 nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 wirkung   python3 agents/firma/lauf_abo.py (nicht umkehrbar)
 --no-ask   möglich: vor jeder Wirkung steht auf jedem Weg ein Ask, oder sie ist ohne Frage erlaubt
 skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
-fingerprint 6a45f11b3ea26e2a28fe0d0c546d6db7c4831871b75c1857d76e5569fd424041
+fingerprint bce3a5fac72b202997c904ab07f6e2214de34d776cd97b27287bbe568088ac3c

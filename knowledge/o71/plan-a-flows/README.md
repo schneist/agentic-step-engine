@@ -1,34 +1,34 @@
 # Der Plan für Artikel A als Flows von ase
 
-Stand 28.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Gelaufen ist keiner, und nichts ist freigegeben.** Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; die Skripte, die sie aufrufen, sind bis auf das Skript des Plans und die Abnahme der Entscheidungen noch zu schreiben ([skripte.md](skripte.md)).
+Stand 28.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Mit einem Modell ist keiner gelaufen, und nichts ist freigegeben.** Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; die Skripte, die sie aufrufen, sind bis auf das Skript des Plans und die Abnahme der Entscheidungen noch zu schreiben ([skripte.md](skripte.md)).
 
-Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh` und diesem README erzeugt `bauen.py`. Wer einen Flow ändern will, ändert `bauen.py` und lässt `pruefen.sh --schreiben` laufen.
+Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh` und diesem README erzeugt `bauen.py`. Wer einen Flow ändern will, ändert `bauen.py` und lässt `pruefen.sh --schreiben` laufen.
 
 ## Übersicht
 
 | Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |
 |---|---|---|---|---|---|---|---|
-| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 9 | 1 | 2 | 27 |
+| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 10 | 1 | 2 | 65 |
 | `a2-rechnungen` | S2 | auction | Artikel-A-Sitzung | 1 | 0 | 4 | 12 |
-| `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 29 |
-| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 7 | 571 |
-| `a5-lesen` | S5 | auction | Review-Sitzung | 0 | 2 | 1 | 52 |
+| `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 32 |
+| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 595 |
+| `a5-lesen` | S5 | auction | Review-Sitzung | 0 | 2 | 1 | 53 |
 | `a6-acht` | S6 | auction | Artikel-A-Sitzung | 2 | 0 | 6 | 36 |
 | `a6-teil-h` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 2 | 0 | 8 | 68 |
-| `a6-stufe-g` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 1 | 0 | 7 | 80 |
-| `a7-auswertung` | S7 | auction | Artikel-A-Sitzung, dann Review-Sitzung | 0 | 1 | 5 | 47 |
-| `a8-text` | S8 | ase | Artikel-A-Sitzung | 0 | 5 | 3 | 220 |
-| `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 20 |
-| `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 39 |
+| `a6-stufe-g` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 2 | 0 | 9 | 91 |
+| `a7-auswertung` | S7 | auction | Artikel-A-Sitzung, dann Review-Sitzung | 0 | 1 | 5 | 48 |
+| `a8-text` | S8 | ase | Artikel-A-Sitzung | 0 | 5 | 3 | 225 |
+| `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
+| `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 17 Fragen an den Nutzer, 16 Agentenschritte, 36 Skripte, davon 2 vorhanden und 34 noch zu schreiben. 5 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 19 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 2 vorhanden und 35 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 Die Spalte „Schritte im schlechtesten Fall“ rechnet `ase plan`; sie zählt jede Wiederholung und jeden Durchlauf einer Abnahme mit.
 
 ## Reihenfolge
 
 ```
-a0-freigabe (ase)            die offenen Entscheidungen, dann artikel-a-plan.json
+a0-freigabe (ase)            die offenen Entscheidungen, dann artikel-a-plan.json und artikel-a-plan-auszug.md
   ├─ a3-seite (ase)          die Seite; der Nutzer liest sie
   └─ a2-rechnungen (auction) K1 bis K3, ohne Modell
        a4-bau                Texte, Vorhersagen, Fragen, Lauf, Auswertung; Abnahmen, Gegenproben, Ersatzmodell, Tests
@@ -45,8 +45,11 @@ Die Reihenfolge halten Marken fest. Im Klon von auction schreibt jeder Flow am E
 ## Wie die Regeln des Plans in den Flows stehen
 
 - **Geld nur nach einem Ja.** Vor jedem Aufruf, der Geld, Limit oder Rechenzeit kostet, nennt ein Schritt den Betrag (`betrag.py`), dann fragt der Flow. Weiter geht es nur bei einer Antwort mit „ja“ ohne „nein“ oder „nicht“. Die Aufrufe sind in der Konfiguration als `costs` oder `irreversible` markiert; `ase plan` prüft selbst, dass auf jedem Weg eine Frage davor steht (Zeile `--no-ask` im Explain). Erst die Probe, dann die Serie, je mit eigener Frage.
-- **Alles vor dem ersten Aufruf.** `a6-*` verlangt die Marke von `a5-lesen`, und `bereit.sh` prüft, dass Tests, Gegenproben und der Lauf mit dem Ersatzmodell für genau diesen Commit gelten und die Vorhersagen in einem Commit stehen.
+- **Alles vor dem ersten Aufruf.** `a6-*` verlangt die Marke von `a5-lesen`, und `bereit.sh` prüft, dass Tests, Gegenproben und der Lauf mit dem Ersatzmodell für genau diesen Stand gelten und die Vorhersagen in einem Commit stehen. Der Stand ist die Prüfsumme über `agents/firma/` und `agents/firma-abnahme/` ohne `stand/`, `wege/` und `muster/`: Marken, Ergebnisse und Kopien ändern ihn nicht. Endet ein Flow mit done, committet die Sitzung, die ihn gestartet hat, was er geschrieben hat, bevor der nächste startet.
 - **Ein Unterschied je Vergleich.** Die Abnahme des Baus (`zellen-pruefen.sh`) prüft es für jeden Vergleich aus `plan.json`. Abnahmen liegen unter `agents/firma-abnahme/`, wohin kein Agentenschritt schreiben darf; `ase plan` lehnt einen Agentenschritt ab, der seine eigene Abnahme ändern könnte.
+- **Nach jeder Abnahme ein Tor.** Eine Abnahme, die in jedem Durchlauf scheitert, bricht den Lauf nicht selbst ab (SPEC, D#80). `bauen.py` setzt deshalb nach jedem Agentenschritt mit Abnahme einen Abbruch und verweigert einen Flow, in dem er fehlt. Ein Agentenschritt, dessen Datei schon daliegen kann, darf sie lesen und mit `EditFile` berichtigen; `WriteFile` überschreibt nichts.
+- **Was ein Agentenschritt vom Plan sieht.** Er liest nur unter seinem Verzeichnis und sieht die Ergebnisse der Schritte davor, jedes bis 16 KiB ganz. `a0-freigabe` schreibt deshalb neben `artikel-a-plan.json` den Auszug `artikel-a-plan-auszug.md` (Abschnitte 3.2, 3.4, 3.7 und 3.13 des Plans, wörtlich). Im Klon von auction liegen Fassung, Auszug und `skripte.md` unter `agents/firma/`, und `muster.sh` legt die Skripte von Versuch 76 unverändert nach `agents/firma/muster/`.
+- **Entscheidungen, deren Vorschlag den Plan ändert, fallen vor `a0-freigabe`.** Der Plan steht so da, wie die Vorschläge lauten; der Flow bricht am Anfang ab, solange eine solche Entscheidung offen ist (`plan-folgeartikel.py --vorab`), und vor der letzten Frage, wenn eine Antwort vom Vorschlag abweicht oder unklar ist.
 - **Kein Arm nach den Ergebnissen.** Zellen, Vergleiche und wer zählt kommen nur aus `plan.json`, der Fassung des Plans, die `a0-freigabe` nach dem Ja des Nutzers schreibt.
 - **Der Text entsteht aus Aussagen.** `a7-auswertung` schreibt Aussagen mit Block und lässt sie abnehmen; `a8-text` schreibt Abschnitt für Abschnitt, jeder mit der Abnahme `umfang.sh`.
 - **Der Leser ohne Vorwissen** ist ein eigener Flow (`a8-leser`). In einem Flow mit dem Schreiben sähe der Agentenschritt die Ergebnisse der Schritte davor; im Explain von `a8-leser` liegt vor ihm kein Schritt mit einem Ergebnis.
@@ -56,6 +59,7 @@ Die Reihenfolge halten Marken fest. Im Klon von auction schreibt jeder Flow am E
 ```
 knowledge/o71/plan-a-flows/pruefen.sh        # bauen.py --pruefen, dann ase plan für jeden Flow und jede Folge
 knowledge/o71/plan-a-flows/tor-probe.sh      # die Tore von a6-acht mit Ersatzskripten: kein Modell, kein Netz, kein Geld
+knowledge/o71/plan-a-flows/a0-probe.sh       # a0-freigabe mit tools/ersatzmodell.py: der Agentenschritt, die Abnahme, die Fragen
 ```
 
 `pruefen.sh` vergleicht den Explain jedes Flows mit `explain/<flow>.txt`. Dort steht in Klartext, was ein Flow tut; das ist die Fassung zum Lesen.
@@ -65,12 +69,15 @@ Geprüft am 28.12.2026:
 - Jeder Flow und beide Folgen bestehen DryRun (`pruefen.sh`).
 - `tor-probe.sh` lässt `a6-acht` mit Ersatzskripten wirklich laufen (`ase run`): ohne die Marke von `a5-lesen` läuft nichts; bei „nein“ startet die Probe nicht; bei „ja, aber nicht heute“ startet die Serie nicht; ein zweiter Start fragt nicht noch einmal nach der Probe; ein dritter endet sofort.
 - Gegenproben mit `tools/gegenprobe.sh`: Gilt im Flow ein „nein“ als Ja, wird `tor-probe.sh` rot mit „tor-probe: Fall b“; wird die Marke von `a5-lesen` nicht verlangt, mit „tor-probe: Fall a“. Beide zurückgenommen.
+- `a0-probe.sh` lässt `a0-freigabe` mit dem Ersatzmodell laufen, die Antworten des Nutzers aus einer Liste: mit richtiger Datei bis zum Ende (a); nach einer Datei ohne E3 berichtigt der Agentenschritt sie mit `EditFile`, und der Lauf geht bis zum Ende (b); fehlt E3 in jedem Durchlauf, bricht das Tor nach der Abnahme ab, und die Fassung des Plans entsteht nicht (c); ein zweiter Start mit der Datei von vorher geht (e), und weicht eine Antwort vom Vorschlag ab, bricht er vor der letzten Frage ab (d); „nein“ am Ende gibt nicht frei (f); eine offene Entscheidung, die vorab fallen muss, hält den Flow vor der ersten Frage an (g). Anlass: Am Morgen des 28.12. gab der Flow eine dreimal abgelehnte Datei frei und überstand keinen zweiten Start (Probe der Artikel-A-Sitzung, `../startpruefung-artikel-a/a0_probe.txt`).
+- Gegenproben dazu, jede rot aus dem genannten Grund und zurückgenommen: ohne das Tor nach der Abnahme „Fall c … Exit 0 statt 3“; ohne die Sperre bei abweichender Antwort „Fall d … Exit 0 statt 3“; ohne die Sperre für Entscheidungen vorab „Fall g … Exit 2 statt 3“; setzt `bauen.py` die Tore nicht, verweigert es den Flow mit „steht nach einer Abnahme kein Tor“.
 
 Nicht geprüft:
 
-- Kein Flow ist mit einem Modell gelaufen. Vor der ersten Probe läuft jeder Flow mit Agentenschritt einmal mit `tools/ersatzmodell.py` durch, mit einer richtigen Antwort bis zum Ende und mit einer falschen, die er aufhält (L#105).
+- Kein Flow ist mit einem Modell gelaufen. Mit dem Ersatzmodell ist nur `a0-freigabe` gelaufen; jeder andere Flow mit Agentenschritt läuft vor seiner ersten Probe einmal mit `tools/ersatzmodell.py` durch, mit einer richtigen Antwort bis zum Ende und mit einer falschen, die er aufhält (L#105). Seine Skripte gibt es dafür noch nicht.
 - Die Budgets der Agentenschritte (höchstens 60 Schritte für den Bau der Fragen und für den Bau der Auswertung) und die Zeitgrenzen in den Konfigurationen sind gesetzt, nicht gemessen.
-- Die Tore der anderen Flows sind aus denselben Bausteinen gebaut wie die von `a6-acht`, aber nur dort gelaufen.
+- Die Tore der anderen Flows sind aus denselben Bausteinen gebaut wie die von `a6-acht` und `a0-freigabe`, aber nur dort gelaufen.
+- Die Probe für Stufe G (`a6-stufe-g`, seit dem 28.12. mit eigener Marke) ist nicht gelaufen.
 
 ## Einen Flow starten
 
@@ -92,7 +99,7 @@ Endet ein Lauf an einer Frage (Exit 2), setzt derselbe Aufruf mit `--envelope <h
 - **Ohne die Sandbox von ase bei Probe und Serie.** `ase` gibt Code aus dem Arbeitsverzeichnis kein Netz (`runner/src/main/scala/ase/runner/RunnerConfig.scala`, Prüfung „führt Workspace-Code aus und bekommt darum kein Netz“), und Hintergrundprozesse enden mit dem Schritt. Die Skripte von `a6-*` rufen Modelle auf und starten abgelöste Läufe. `config-netz.json` und `config-abo.json` schalten die Sandbox deshalb ab; der Explain sagt es in der ersten Zeile. Die anderen Flows laufen in der Sandbox. Netz für ein einzelnes benanntes Skript wäre eine Änderung an der Engine mit neuem `D#` und Messung; Aufwand nicht geprüft.
 - **Der Lauf von ase wartet mit.** `a6-*` wartet in einer Schleife auf die abgelöste Serie (`warten.sh`). Stirbt der Prozess oder der Container, setzt ein neuer Start des Flows auf: Die Probe wird nicht wiederholt (Marke), nach der Serie fragt er noch einmal, und `lauf.py` setzt Teilergebnisse fort.
 - **Die Hülle jedes Flows ist das ganze Arbeitsverzeichnis.** `ase` verlangt das, sobald ein Flow ein Skript ohne Pfadargument aufruft. Eng sind die Hüllen der Agentenschritte: je eine Datei oder ein Ordner.
-- **Die Antwort auf eine Entscheidung schreibt ein Agentenschritt auf** (`a0-freigabe`), weil ein Flow keine Variablen hat. Er darf nur die eine Datei anlegen, ein Skript nimmt sie ab, und der Nutzer bestätigt sie danach mit einer eigenen Frage.
+- **Die Antwort auf eine Entscheidung schreibt ein Agentenschritt auf** (`a0-freigabe`), weil ein Flow keine Variablen hat. Er darf nur die eine Datei anlegen und berichtigen, ein Skript nimmt sie ab, und der Nutzer bestätigt sie danach mit einer eigenen Frage.
 
 ## Nicht als Flow
 

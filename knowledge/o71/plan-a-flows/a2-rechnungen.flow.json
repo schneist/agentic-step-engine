@@ -1,5 +1,5 @@
 {
-  "description": "Artikel A, Schritt S2: die Rechnungen K1 bis K3 ohne Modell. K1 legt die Fassung der Gegenanweisung fest (Plan 3.5).",
+  "description": "Artikel A, Schritt S2: die Rechnungen K1 bis K3 ohne Modell. K1 legt die Fassung der Gegenanweisung fest (Plan 3.5), eine für beide Rundensätze.",
   "params": {},
   "envelope": {
     "allowedOps": [
@@ -69,7 +69,7 @@
         },
         "thenT": {
           "type": "Abort",
-          "reason": "K1: Unter pay-as-bid lohnt sich keine Fassung der Gegenanweisung. Der Regelvergleich prüfte dann keinen Anreiz; der Plan geht zurück an den Nutzer (3.5).",
+          "reason": "K1: Auf den großen Runden lohnt sich unter pay-as-bid keine Fassung der Gegenanweisung. Der Regelvergleich prüfte dann keinen Anreiz; der Plan geht zurück an den Nutzer (3.5).",
           "origin": "Human"
         },
         "elseT": {
@@ -90,7 +90,7 @@
         },
         "thenT": {
           "type": "Abort",
-          "reason": "K1 ist gescheitert, oder unter der Pivot-Regel gewinnt ein Käufer (Probe von Proposition 1)",
+          "reason": "K1 ist gescheitert, unter der Pivot-Regel gewinnt ein Käufer (Probe von Proposition 1), oder unter pay-as-bid verliert einer",
           "origin": "Human"
         },
         "elseT": {
@@ -141,7 +141,7 @@
         },
         "thenT": {
           "type": "Ask",
-          "question": "K3: Die Antworten von Teil H zeigen den Unterschied aus Vorhersage P6c nicht (Zahlen oben). Nach Entscheidung E7 läuft dann Stufe G. Gibt es dazu etwas festzuhalten? Die Antwort steht im Protokoll; gestartet wird damit nichts.",
+          "question": "K3: Die Antworten von Teil H reichen für Vorhersage P6c nicht: Der kleinste Unterschied, den sie zeigen, liegt über der Schwelle des Plans (Zahlen oben). Nach Entscheidung E7 läuft dann Stufe G. Gibt es dazu etwas festzuhalten? Die Antwort steht im Protokoll; gestartet wird damit nichts.",
           "origin": "Human"
         },
         "elseT": {

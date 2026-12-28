@@ -1,7 +1,7 @@
 sandbox   AUS (Konfiguration sandbox: false): Programme sehen alles, was der Nutzer sieht, auch Netz und Zugangsdaten
 dryrun    ok  (worst case 68 steps, depth 0)
-explain   7d3795…abad
-hash      7d37951e3cebfd81f1daca0a3eee32509bbc7fe879987c3c74eda8db4dbcabad
+explain   11f645…773b
+hash      11f645d37fbb7342e48d0b4d1a281f30e646f650c3e3f6b2dfc2c74f4810773b
 params    weg=lokal
 
    wenn nicht agents/firma/stand/a5-lesen existiert:
@@ -10,7 +10,7 @@ params    weg=lokal
 2    fertig: Teil H ist für den Weg lokal schon vollständig
 3  führt aus: ./agents/firma/bereit.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-4    bricht ab: Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Commit, oder der Klon ist nicht sauber
+4    bricht ab: Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber
    wenn nicht agents/firma/stand/probe-lokal existiert:
 5    führt aus: python3 agents/firma/betrag.py agents/firma/wege/lokal/probe (führt Workspace-Code aus)
      wenn nicht Exit-Code 0:
@@ -24,12 +24,12 @@ params    weg=lokal
 9    führt aus: python3 agents/firma/lauf_abo.py agents/firma/wege/lokal/probe (führt Workspace-Code aus) (nicht umkehrbar)
      wenn nicht Exit-Code 0:
 10     bricht ab: probe ließ sich nicht starten oder scheiterte
-11   führt aus: ./agents/firma/probe-pruefen.sh agents/firma/wege/lokal (führt Workspace-Code aus)
+11   führt aus: ./agents/firma/probe-pruefen.sh agents/firma/wege/lokal/probe (führt Workspace-Code aus)
      wenn nicht Exit-Code 0:
 12     bricht ab: Die Probe ist unvollständig, das Werkzeug hat Aufrufe abgelehnt, oder vor der Frage steht nicht der Text der Firma wie geplant
-13   legt agents/firma/stand/probe-lokal neu an (24 Zeichen)
+13   legt agents/firma/stand/probe-lokal neu an (32 Zeichen)
        Inhalt (1 Zeile):
-       │ Probe für lokal geprüft
+       │ Probe für lokal geprüft (probe)
 14 führt aus: ./agents/firma/fenster.sh agents/firma/wege/lokal/serie (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
 15   bricht ab: Jetzt nicht starten: Das Fenster des Kontos reicht nicht, oder die Dauer ist nicht gemessen; mit den Zahlen oben zum Nutzer
@@ -66,4 +66,4 @@ nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 wirkung   python3 agents/firma/lauf_abo.py (nicht umkehrbar)
 --no-ask   möglich: vor jeder Wirkung steht auf jedem Weg ein Ask, oder sie ist ohne Frage erlaubt
 skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
-fingerprint eb386dc1de4386b9d5be5d6bc0148decb151a852b07b95fa4dbdd00962dc9862
+fingerprint b9c23cf5b99ce66015ff6e63789a97338a2a7885e39f520cf4210a81cde42091

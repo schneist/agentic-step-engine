@@ -5,6 +5,8 @@
     python3 knowledge/o71/plan-folgeartikel.py --pruefen <plan.md>  prüft, dass jede gedruckte Zeile so im Plan steht
     python3 knowledge/o71/plan-folgeartikel.py --block <name>       druckt einen Block (für das Einsetzen in den Plan)
     python3 knowledge/o71/plan-folgeartikel.py --json <datei>       schreibt den Plan für Skripte und Flows (Zellen, Vergleiche, wer zählt, Vorhersagen)
+    python3 knowledge/o71/plan-folgeartikel.py --auszug <datei>     schreibt die Abschnitte 3.2, 3.4, 3.7 und 3.13 des Plans wörtlich, für die Agentenschritte der Flows
+    python3 knowledge/o71/plan-folgeartikel.py --vorab <plan.md>    Exit 1, wenn in Abschnitt 4 eine Entscheidung offen ist, die vor dem Flow a0-freigabe fallen muss
     python3 knowledge/o71/plan-folgeartikel.py --serie76 <datei>    prüft V76_MODELL gegen die Serie von Versuch 76 (auction, agents/round76/serie-angewiesen.json.gz)
 
 Kein Modellaufruf. Die Zellen, Vergleiche, Stufen von K1 und Wortgrenzen sind Vorgaben des Plans, keine Messungen.
@@ -125,6 +127,12 @@ KURZ, LANG = "kimi-k2.5", "gpt-oss-120b"  # Ausgabe je Aufruf: die längste der 
 QWEN4 = {"pivot": (491, 588), "pab": (440, 590)}  # zusatz-paper1.md, S5: große Runden, ein Lauf, mit der Erlaubnis
 GROSS_REGEL = ["Z3", "Z5", "Z9", "Z11"]  # Stufe G: die vier Zellen des Regelvergleichs mit gegebenen Zahlen, ein Lauf
 K1_WARTE, K1_WERT = [1.25, 1.5, 2], [0.9, 0.75, 0.5]
+K1_MITTE = {"wartekosten_mal": 1.5, "wert_mal": 0.75}  # die Stufe, auf der K1 entscheidet, ob sich eine Fassung lohnt
+K1_ANTEIL = 25  # so viele % der Käufer, über die eine Fassung gezählt wird, müssen dort unter pay-as-bid mindestens gewinnen
+K1_FOLGE = [("W", "die Käufer mit Wartekosten"), ("V", "alle Käufer")]  # in dieser Reihenfolge gewählt; je Fassung, über wen sie gezählt wird
+K3 = {"senkung_punkte": [10, 30, 50], "von_zehn_ziehungen": 8, "hoechstens_punkte": 20}  # angenommene Wirkung unter der Pivot-Regel; was Teil H zeigen können muss
+WARTEKOSTEN = {"gross": 282, "klein": 34}  # Käufer mit Wartekosten: startpruefung-artikel-a/kaeufer.txt (Artikel-A-Sitzung, 28.12.2026)
+VORAB = "fällt vor dem Flow a0-freigabe"  # so ist in Abschnitt 4 eine Entscheidung gekennzeichnet, deren Vorschlag den Plan ändert
 UMFANG = [("Abstract", 200), ("1 Introduction", 900), ("2 Related work", 700), ("3 The market, by reference to Paper 1", 600),
           ("4 Design", 1200), ("5.1 The company's text and the divisions' notes", 700), ("5.2 Figures that must be worked out", 600),
           ("5.3 The same notes under two payment rules", 800), ("5.4 A sentence against the notes", 300),
@@ -361,6 +369,17 @@ def bloecke():
 
     mal = lambda l: ", ".join(f"{x:g}" for x in l[:-1]) + f" und {l[-1]:g}"
     b["k1"] = [f"Stufen von K1: Wartekosten mal {mal(K1_WARTE)}; Wert mal {mal(K1_WERT)}."]
+    if K1_MITTE["wartekosten_mal"] not in K1_WARTE or K1_MITTE["wert_mal"] not in K1_WERT:
+        raise SystemExit("plan-folgeartikel: die mittlere Stufe von K1 ist keine seiner Stufen")
+    b["k1_regel"] = [f"Eine Fassung lohnt sich in einem Rundensatz, wenn unter pay-as-bid auf ihrer mittleren Stufe (Wartekosten mal {K1_MITTE['wartekosten_mal']:g}, "
+                     f"Wert mal {K1_MITTE['wert_mal']:g}) mindestens {K1_ANTEIL} % der Käufer gewinnen, über die sie gezählt wird ("
+                     + "; ".join(f"Fassung {f}: {wer}" for f, wer in K1_FOLGE) + f"). Die {K1_ANTEIL} % sind gesetzt, nicht hergeleitet, und stehen fest, bevor K1 gerechnet ist."]
+    wg, wk = WARTEKOSTEN["gross"], WARTEKOSTEN["klein"]
+    b["wartekosten"] = [f"Wartekosten haben {wg} von {KAEUFER} Käufern der großen Runden ({wg / KAEUFER * 100:.1f} %) und {wk} von {KLEIN_KAEUFER} der kleinen ({wk / KLEIN_KAEUFER * 100:.1f} %); "
+                        f"in Fassung W zählt die Gegenanweisung nur über sie, in Teil H also über {wk * KLEIN_LAEUFE} statt {KLEIN_KAEUFER * KLEIN_LAEUFE} Antworten je Modell und Zelle."]
+    b["k3_regel"] = [f"K3 nimmt die Wirkung der Gegenanweisung an, in {len(K3['senkung_punkte'])} Größen: Sie senkt den Anteil wahrer Meldungen unter der Pivot-Regel um {mal(K3["senkung_punkte"]).replace(" und ", " oder ")} Punkte. "
+                     f"Teil H reicht, wenn der kleinste Unterschied der Unterschiede, den er in {K3['von_zehn_ziehungen']} von 10 Ziehungen mit dem ganzen 95 %-Intervall zeigt, "
+                     f"bei jeder dieser Größen höchstens {K3['hoechstens_punkte']} Punkte beträgt."]
 
     t = ["| Nr. | Zu | Vorhersage im Entwurf |", "|---|---|---|"]
     t += [f"| {nr} | {zu} | {text} |" for nr, zu, text in vorhersagen(n)]
@@ -435,12 +454,35 @@ def bloecke():
             "vertraege_zaehlen": hc,
         },
         "stufe_g": GROSS_REGEL,
-        "k1": {"wartekosten_mal": K1_WARTE, "wert_mal": K1_WERT},
+        "k1": {"wartekosten_mal": K1_WARTE, "wert_mal": K1_WERT, "mittlere_stufe": K1_MITTE, "anteil_gewinner_mindestens_prozent": K1_ANTEIL,
+               "reihenfolge": [f for f, _ in K1_FOLGE], "gezaehlt_ueber": dict(K1_FOLGE),
+               "kaeufer_mit_wartekosten": WARTEKOSTEN},
+        "k3": K3,
+        "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
         "vorhersagen": [{"nr": nr, "zu": zu, "text": text} for nr, zu, text in vorhersagen(n)],
         "umfang": [{"abschnitt": name, "woerter": w} for name, w in UMFANG],
         "grenze": GRENZE,
     }
     return b
+
+
+AUSZUG = ("3.2", "3.4", "3.7", "3.13")  # was ein Agentenschritt der Flows vom Plan lesen muss
+GANZ = 16 * 1024  # so viel zeigt ase von einem Ergebnis ganz (maxBytesPerStep); darüber nur Anfang und Ende
+
+
+def auszug(plan):
+    """Die Abschnitte aus AUSZUG, wörtlich und in dieser Reihenfolge; jeder reicht von seiner Überschrift bis zur nächsten."""
+    zeilen, aus = plan.splitlines(), []
+    for nr in AUSZUG:
+        an = [i for i, l in enumerate(zeilen) if l.startswith(f"### {nr} ")]
+        if len(an) != 1:
+            raise SystemExit(f"plan-folgeartikel: Abschnitt {nr} steht {len(an)}-mal im Plan")
+        ende = next(i for i in range(an[0] + 1, len(zeilen) + 1) if i == len(zeilen) or zeilen[i].startswith(("## ", "### ")))
+        aus += zeilen[an[0]:ende]
+    text = "# Auszug aus plan-folgeartikel.md\n\nErzeugt von plan-folgeartikel.py --auszug; wörtlich die Abschnitte " + ", ".join(AUSZUG) + ".\n\n" + "\n".join(aus).rstrip() + "\n"
+    if len(text.encode()) > GANZ:
+        raise SystemExit(f"plan-folgeartikel: der Auszug hat {len(text.encode())} Bytes; ase zeigt einem Agentenschritt höchstens {GANZ} ganz")
+    return text
 
 
 def main(argv):
@@ -450,6 +492,19 @@ def main(argv):
     if len(argv) == 2 and argv[0] == "--json":
         Path(argv[1]).write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n")
         print(f"plan-folgeartikel: {len(plan['zellen'])} Zellen, {len(plan['vergleiche'])} Vergleiche und {len(plan['vorhersagen'])} Vorhersagen nach {argv[1]}")
+        return 0
+    if len(argv) == 2 and argv[0] == "--vorab":
+        teil = Path(argv[1]).read_text().split("## 4 Entscheidungen des Nutzers")[1].split("\n## ")[0]
+        offen = [z[4:].split(",")[0].split(":")[0] for z in teil.splitlines() if z.startswith("- **E") and VORAB in z and "entschieden am" not in z]
+        if offen:
+            print(f"plan-folgeartikel: noch offen und vor dem Flow a0-freigabe zu entscheiden: {', '.join(offen)} (der Vorschlag ändert den Plan, Abschnitt 4)", file=sys.stderr)
+            return 1
+        print("plan-folgeartikel: keine offene Entscheidung, die vor dem Flow fallen muss")
+        return 0
+    if len(argv) == 2 and argv[0] == "--auszug":
+        text = auszug(Path(__file__).with_name("plan-folgeartikel.md").read_text())
+        Path(argv[1]).write_text(text)
+        print(f"plan-folgeartikel: {len(AUSZUG)} Abschnitte, {len(text.encode())} Bytes nach {argv[1]}")
         return 0
     if len(argv) == 2 and argv[0] == "--serie76":
         zeile = serie76(argv[1])

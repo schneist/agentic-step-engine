@@ -1,24 +1,24 @@
 dryrun    ok  (worst case 12 steps, depth 0)
-explain   4234e6…6651
-hash      4234e6ed248593b677a282bb92d42178edf2dafa00037ef9e110acf825146651
+explain   eb485d…ed47
+hash      eb485df073abbed2f5312d645f114d3909b947780b625c191d44ef3737f6ed47
 
    wenn nicht agents/firma/plan.json existiert:
 1    bricht ab: agents/firma/plan.json fehlt: die Fassung des Plans, knowledge/o71/artikel-a-plan.json in ase, geschrieben vom Flow a0-freigabe nach dem Ja des Nutzers
 2  führt aus: ./agents/firma/k1.sh (führt Workspace-Code aus)
    wenn Exit-Code 3:
-3    bricht ab: K1: Unter pay-as-bid lohnt sich keine Fassung der Gegenanweisung. Der Regelvergleich prüfte dann keinen Anreiz; der Plan geht zurück an den Nutzer (3.5).
+3    bricht ab: K1: Auf den großen Runden lohnt sich unter pay-as-bid keine Fassung der Gegenanweisung. Der Regelvergleich prüfte dann keinen Anreiz; der Plan geht zurück an den Nutzer (3.5).
    wenn nicht Exit-Code 0:
-4    bricht ab: K1 ist gescheitert, oder unter der Pivot-Regel gewinnt ein Käufer (Probe von Proposition 1)
+4    bricht ab: K1 ist gescheitert, unter der Pivot-Regel gewinnt ein Käufer (Probe von Proposition 1), oder unter pay-as-bid verliert einer
 5  führt aus: ./agents/firma/k2.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
 6    bricht ab: K2 ist gescheitert
 7  führt aus: ./agents/firma/k3.sh (führt Workspace-Code aus)
    wenn Exit-Code 3:
 8    fragt:
-       Frage (226 Zeichen):
-       │ K3: Die Antworten von Teil H zeigen den Unterschied aus Vorhersage P6c nicht (Zahlen oben). Nach
-       │   Entscheidung E7 läuft dann Stufe G. Gibt es dazu etwas festzuhalten? Die Antwort steht im Protokoll;
-       │   gestartet wird damit nichts.
+       Frage (288 Zeichen):
+       │ K3: Die Antworten von Teil H reichen für Vorhersage P6c nicht: Der kleinste Unterschied, den sie
+       │   zeigen, liegt über der Schwelle des Plans (Zahlen oben). Nach Entscheidung E7 läuft dann Stufe G.
+       │   Gibt es dazu etwas festzuhalten? Die Antwort steht im Protokoll; gestartet wird damit nichts.
    sonst:
      wenn nicht Exit-Code 0:
 9      bricht ab: K3 ist gescheitert

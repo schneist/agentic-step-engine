@@ -5,10 +5,11 @@
     "WriteFile",
     "Shell",
     "Ask",
+    "EditFile",
     "Hole"
   ],
   "pathPrefix": ".",
-  "maxSteps": 20,
+  "maxSteps": 40,
   "maxDepth": 1,
   "shellAllowlist": [
     {

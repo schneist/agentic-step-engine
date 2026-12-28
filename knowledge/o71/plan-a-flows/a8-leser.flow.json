@@ -8,10 +8,11 @@
       "WriteFile",
       "Shell",
       "Ask",
+      "EditFile",
       "Hole"
     ],
     "pathPrefix": ".",
-    "maxSteps": 20,
+    "maxSteps": 40,
     "maxDepth": 1,
     "shellAllowlist": [
       {
@@ -46,14 +47,15 @@
       },
       {
         "type": "Hole",
-        "goal": "Du kennst nur die Datei anfang.md in diesem Ordner: Zusammenfassung und Einleitung eines Artikels. Lies sie ohne Vorwissen. Schreibe bericht.md mit drei Teilen: was du für die Hauptaussage hältst, in einem Satz; jeden Satz, den du nicht verstehst, mit dem Grund; jeden Begriff, der nicht erklärt ist.",
+        "goal": "Du kennst nur die Datei anfang.md in diesem Ordner: Zusammenfassung und Einleitung eines Artikels. Lies sie ohne Vorwissen. Schreibe bericht.md mit drei Teilen: was du für die Hauptaussage hältst, in einem Satz; jeden Satz, den du nicht verstehst, mit dem Grund; jeden Begriff, der nicht erklärt ist. Liegt bericht.md schon da, berichtige es mit EditFile; WriteFile überschreibt nichts.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
-            "WriteFile"
+            "WriteFile",
+            "EditFile"
           ],
           "pathPrefix": "knowledge/o71/artikel-a-leser/",
-          "maxSteps": 4,
+          "maxSteps": 8,
           "maxDepth": 0,
           "shellAllowlist": [],
           "scopePrefix": "knowledge/o71/artikel-a-leser/"
@@ -68,6 +70,27 @@
           },
           "max": 3
         }
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/bericht-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
       },
       {
         "type": "Done",

@@ -7,7 +7,7 @@
     "Ask"
   ],
   "pathPrefix": ".",
-  "maxSteps": 85,
+  "maxSteps": 100,
   "maxDepth": 0,
   "shellAllowlist": [
     {
@@ -15,7 +15,7 @@
       "requiredPrefixArgs": []
     },
     {
-      "binary": "./agents/firma/fenster.sh",
+      "binary": "./agents/firma/bereit.sh",
       "requiredPrefixArgs": []
     },
     {
@@ -29,6 +29,14 @@
       "requiredPrefixArgs": [
         "agents/firma/lauf_abo.py"
       ]
+    },
+    {
+      "binary": "./agents/firma/probe-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/fenster.sh",
+      "requiredPrefixArgs": []
     },
     {
       "binary": "./agents/firma/warten.sh",

@@ -55,8 +55,13 @@
         "origin": "Human"
       },
       {
+        "type": "ReadFile",
+        "path": "agents/firma/plan-auszug.md",
+        "origin": "Human"
+      },
+      {
         "type": "Hole",
-        "goal": "Lies den Bau unter agents/firma/ gegen plan.json: Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Ändere nichts; beende mit Done und nenne jeden Einwand mit Datei und Zeile, oder „keine Einwände“.",
+        "goal": "Lies den Bau unter agents/firma/ gegen plan.json und die Abschnitte 3.2 und 3.4 des Plans (plan-auszug.md): Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Ändere nichts; beende mit Done und nenne jeden Einwand mit Datei und Zeile, oder „keine Einwände“.",
         "envelope": {
           "allowedOps": [
             "ReadFile",

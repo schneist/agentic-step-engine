@@ -1,22 +1,25 @@
-dryrun    ok  (worst case 20 steps, depth 1)
-explain   47bae7…afce
-hash      47bae752de89ea32cbec1782d2186cf3b950d42c8f9200fb215d0b6b0b2fafce
+dryrun    ok  (worst case 33 steps, depth 1)
+explain   4f3eb0…b69e
+hash      4f3eb0245f94c7a44623cb26868e5f553167dc5993c344351ebb7557d7e3b69e
 
    wenn nicht knowledge/o71/artikel-a-leser/anfang.md existiert:
 1    bricht ab: knowledge/o71/artikel-a-leser/anfang.md fehlt: Der Flow a8-text ist nicht bis zum Ende gelaufen
 2  Hier entscheidet der Agent:
-   Ziel (300 Zeichen):
+   Ziel (386 Zeichen):
    │ Du kennst nur die Datei anfang.md in diesem Ordner: Zusammenfassung und Einleitung eines Artikels.
    │   Lies sie ohne Vorwissen. Schreibe bericht.md mit drei Teilen: was du für die Hauptaussage hältst, in
    │   einem Satz; jeden Satz, den du nicht verstehst, mit dem Grund; jeden Begriff, der nicht erklärt ist.
-   darf ReadFile, WriteFile · unter knowledge/o71/artikel-a-leser/ · sieht Ergebnisse unter knowledge/o71/artikel-a-leser/ · max 4 Schritte · Tiefe 0
+   │   Liegt bericht.md schon da, berichtige es mit EditFile; WriteFile überschreibt nichts.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-leser/ · sieht Ergebnisse unter knowledge/o71/artikel-a-leser/ · max 8 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3 sehen
 3  Abnahme: führt aus: ./tools/artikel-a/bericht-pruefen.sh (führt Workspace-Code aus)
    bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
-4  fertig: Der Bericht des Lesers ohne Vorwissen steht in knowledge/o71/artikel-a-leser/bericht.md
+   wenn nicht Exit-Code 0:
+4    bricht ab: Die Abnahme ./tools/artikel-a/bericht-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
+5  fertig: Der Bericht des Lesers ohne Vorwissen steht in knowledge/o71/artikel-a-leser/bericht.md
 
 shell     ./tools/artikel-a/bericht-pruefen.sh
 nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
 skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
-fingerprint 77e3d58c851c81d82afd06da72f927d9108cfcd0d21d8b95cef8b93c09e175d7
+fingerprint 19e6a1440f89539afb451e413165ff3b15606c5216997638093c4db42ba8c28e

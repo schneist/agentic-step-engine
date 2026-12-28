@@ -13,6 +13,10 @@
   "maxDepth": 1,
   "shellAllowlist": [
     {
+      "binary": "./agents/firma/muster.sh",
+      "requiredPrefixArgs": []
+    },
+    {
       "binary": "./agents/firma/gegenproben.sh",
       "requiredPrefixArgs": []
     },
