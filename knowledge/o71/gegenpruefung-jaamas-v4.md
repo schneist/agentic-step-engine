@@ -1355,3 +1355,13 @@ Der ständige Leser hat gelesen: Zusammenfassung, Einleitung ab „Five models�
 - Zweites Lesen: die Sätze, die daraus und aus dem Bericht des neuen Lesers entstanden (Zusammenfassung, Einleitung ab „Five models“, 4 zur Leseweise, 6.3, „Runs and coverage“, 8, S1, S10, die Beschriftung von C.16). Kein falscher Satz im Haupttext; zwei Änderungen übernommen (mistral-large-3 in der Beschriftung von C.16, „the 6 that state the truth more often“). Danach geändert und nicht gelesen: der Zusatz „asked with the permission“ in 6.1 und in 7 bei der Knappheit.
 
 Ohne Vorwissen gelesen: Titel, Zusammenfassung und Einleitung mit Versuch 76 von einem neuen Leser (Sprachmodell), einmal, vor den letzten Änderungen. Frage, Befund und Rat kamen an. Unklar und geändert: die Einheit der Zeit auf den großen Runden (jetzt ein eigener Satz), doppelte und halbe Zahlung (jetzt mit Zuordnung), die zwei Zählungen beim Regelvergleich (jetzt „3 of these 4“, „2 of these 3“), die Warteschlange in der Zusammenfassung, „the sentence“ (jetzt „one sentence“), „helped all of them“ (jetzt der Überschuss, der bei allen acht stieg), „open“ gegen „in part“. Nicht geändert, weil es weiter hinten steht: Namen der acht, warum zwei Wege des Aufrufs, gemischte Runden, andere Regeln unter der Anweisung.
+
+### Abschnitt 2 nach der Konkurrenzsuche (28. Dezember)
+
+Anlass: [ANFRAGE_KONKURRENZSUCHE_PAPER1.md](ANFRAGE_KONKURRENZSUCHE_PAPER1.md); der Nutzer hat die Vorschläge 1 und 2 am 28.12. angenommen. Neu sind der Satz zu Fassung 1 von Shah u. a. und der Umfang der Suche. Abschnitt 2 hat wie vorher 1140 Wörter.
+
+- K-cdc2e8 („We look at language models as bidders, …“): gestrichen, die Überschriften der Absätze sagen dasselbe.
+- K-850ead („People do not always give the best …“): gestrichen; trägt: „People also depart from the truth under the pivot rule itself.“ und der Satz zu Kagel, Harstad und Levin davor (Abschnitt 2).
+- Gestrichen auch „We ask whether a model states given figures truly …“ am Ende des Absatzes zu anderen wirtschaftlichen Rollen: Es ist die erste Frage des Abschnitts.
+
+Der ständige Leser hat die vier neuen Stellen und die Streichungen gelesen, mit Fassung 1 von Shah u. a. (Tabelle 7, Wortlaut der Zusätze) und dem Protokoll der Suche. Kein Satz falsch. Übernommen, nach eigenem Nachsehen: „by keyword“ gilt für die ganze Suche; mit dem falschen Rat fielen die Gebote weiter unter den Wert (Quadratsumme darunter 78,652 ohne, 141,137 mit); „What the auction literature calls“; das Jahr von Fassung 2 in der Literaturliste; der Halbsatz zur Regel ohne Pivot-Zahlung bei J. Zhou u. a. bleibt stehen. Danach geändert und nicht gelesen: „An earlier version“ ohne „of that study“, „put it to the subjects“, „when it said that“.

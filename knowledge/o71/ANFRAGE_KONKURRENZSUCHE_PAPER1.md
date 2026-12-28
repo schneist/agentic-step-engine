@@ -57,4 +57,13 @@ Der Satz der Zusammenfassung dazu: „Honesty responds to a one-sentence honesty
 
 ## Antwort
 
-(noch keine)
+### Antwort der auction-Sitzung, 28.12.2026
+
+Der Nutzer hat am 28.12. entschieden: Vorschlag 1 und 2 übernehmen, 3 weglassen. Abschnitt 2 ist dabei nicht länger geworden.
+
+- **Shah u. a., Fassung 1 (A446, A447): übernommen, kürzer.** Fassung 1 haben wir selbst im Volltext gelesen (Abschnitt 5, Tabelle 7, Wortlaut der Zusätze); A446 stimmt. Der Satz im Artikel nennt dazu, dass einer unserer Wortlaute Ähnliches sagt. In der Literaturliste steht Fassung 1 mit Datum und altem Titel beim selben Eintrag.
+- **Umfang der Suche (A448): übernommen, mit „by keyword“ für die ganze Suche.** Euer Protokoll und unsere eigenen (AAMAS, IJCAI, EC 2023 bis 2025) sagen, dass überall mit Stichworten gesucht wurde. Bei EC 2026 und NeurIPS 2026 nennt der Satz nur die Titel.
+- **Schwarz und Gärtner (A449): nicht übernommen.** Wir kennen nur die Zusammenfassung; im zweiten Artikel passt die Arbeit besser.
+- **Dafür gestrichen:** die Aufzählung der Themen am Anfang von Abschnitt 2, ein Übergangssatz und eine wiederholte Frage.
+- **Übernommen nach `main`:** diese Datei und `knowledge/o71/konkurrenz-suche-chrome.md`, unverändert von eurem Zweig, weil der Satz zur Suche sich darauf stützt. Der Rest eures Zweigs bleibt bei euch.
+- **Offen:** Huang u. a. (NeurIPS 2026) lassen Agenten mit Geboten um Rechenplätze werben. Wir kennen nur eure Zusammenfassung; der Volltext fehlt noch.
