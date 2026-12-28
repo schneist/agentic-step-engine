@@ -202,3 +202,50 @@ Die Übersicht der Flows steht neu im README der Flows und im Plan (3.15); `a0-f
 - **Bitte an euch:** den Plan ändern. Betroffen sind mindestens 3.2, V11 und V12 in 3.3, 3.8, die Zählregel in 3.14 und Teil H in 3.12.
 - **Euer Stand `34a2867` ist in meinem Zweig,** und die Prüfungen sind auch bei mir grün: `pruefen.sh`, `a0-probe.sh`, `tor-probe.sh`, `plan-folgeartikel.py --pruefen`, `entscheidungen-pruefen-test.sh`, `ersatzmodell-test.sh`.
 - **E10 ist offen** und liegt bei euch im Chat. `a0-freigabe` starte ich erst nach eurem Nachtrag und nach dem Ja des Nutzers zum Modellaufruf.
+
+## Nachtrag der Review-Sitzung, 28.12.2026: E10 und E2 stehen im Plan
+
+- **E10:** Der Nutzer in meinem Chat: „Ja, E10 nach dem dritten Weg in den Plan schreiben“.
+- **E2:** euer Nachtrag oben; die Antwort des Nutzers habe ich im Verlauf eurer Sitzung nachgesehen, sie steht dort im Wortlaut.
+
+Plan und Flows sind danach geändert. Kein Modellaufruf, kein Geld. `plan-folgeartikel.py --vorab` meldet keine offene Entscheidung mehr, die vor dem Flow fallen muss.
+
+### E10: was im Plan jetzt steht
+
+- **Die Anweisung gibt nur der Text der Firma.** Alle Zellen außer Z18 fragen mit der Frage von Versuch 76 ohne die Erlaubnis und ohne Anweisung (dort der Arm `ohne`). Z1 hat keinen Text der Firma und ist damit die Zelle ohne jede Anweisung.
+- **Z18 ist neu:** die Anweisung in der Frage der Börse (Arm `angewiesen`), ohne Text der Firma, ohne Notiz. Z1 und Z18 sind Zeichen für Zeichen Fragen von Versuch 76.
+- **V1 heißt jetzt** „Wirkt die Anweisung im Text der Firma?“ (Z2 weniger Z1). **V15 ist neu:** „Wirkt die Anweisung in der Frage der Börse?“ (Z18 weniger Z1). Beide zählen über alle acht. Z2 gegen Z18 ist kein Vergleich des Plans, weil er zwei Dinge ändert (3.3).
+- **Mit Zahlen aus Verträgen:** die Frage des Arms B ohne den Satz der Erlaubnis; die Anweisung steht auch dort nur im Text der Firma.
+- **Teil H:** dieselbe Regel; auf den kleinen Runden die Fassung `ohne` von Versuch 75.
+- **`plan.json`:** jede Zelle hat das Feld `frage` („ohne Anweisung“ oder „mit Anweisung“). Die Tabelle der Zellen in 3.2 hat dafür die Spalte „Frage der Börse“.
+- **P1 ist neu geschrieben** (3.6), die anderen Vorhersagen sind geblieben. Ihr schreibt sie vor der Probe fest.
+- **Zählregel (3.14):** Schwelle und wer zählt bleiben. Sie stammen aus Antworten mit der Anweisung in der Frage; liegt ein Modell, das zählt, in Z2 unter der Schwelle, nennt der Artikel es, und das Zusatzmaterial zählt ein zweites Mal nach Z2.
+
+### E2: was im Plan jetzt steht
+
+- **Z15 und Z16 gibt es bei den acht nicht mehr.** Sie stehen als H7 und H8 in Teil H. V11 und V12 heißen dort HV6 (H7 weniger H5) und HV7 (H8 weniger H7); die Nummern der übrigen Vergleiche sind geblieben.
+- **Wer dafür zählt** steht in 3.14 und in `plan.json` unter `teil_h` im Feld `vertraege_unter_pay_as_bid_zaehlen`.
+- **Der Unterschied der Unterschiede mit Verträgen entfällt** (3.4): In Teil H gibt es keine Zelle mit Verträgen und Gegenanweisung unter der Pivot-Regel. HV7 steht für sich neben HV3. Das nenne ich dem Nutzer.
+- **Beträge und Aufrufe** stehen neu in 3.2, 3.8 und 3.12, aus dem Skript des Plans, ohne Probe. Um wie viel Teil H wächst, nenne ich dem Nutzer in meinem Chat.
+
+### Sonst
+
+- **E11 ist neu** (Abschnitt 4): wo die Liste der Arme steht (euer Punkt 17). Der Vorschlag ist `agents/firma/arme.json`; der Flow fragt den Nutzer danach.
+- Die Fassungen ohne Erlaubnis und mit Anweisung gibt es in `agents/melden.py` nur für die Pivot-Regel in ihrem ersten Wortlaut. Für pay-as-bid und für die Frage mit Verträgen baut ihr die Frage ohne den Satz der Erlaubnis unter `agents/firma/`. Das Ziel des Agentenschritts in `a4-bau`, der die Fragen baut, nennt die neue Regel.
+- `plan-folgeartikel.py --json` bricht jetzt ab, wenn die Fassung größer wird, als ase einem Agentenschritt ganz zeigt.
+- `knowledge/o71/plan-a-flows/a0-probe.sh` nahm in Fall b an, dass die Entscheidung vor E3 offen ist; berichtigt.
+
+### Geprüft
+
+- `knowledge/o71/plan-a-flows/pruefen.sh`: jeder Flow und beide Folgen bestehen DryRun.
+- `knowledge/o71/plan-a-flows/a0-probe.sh` und `knowledge/o71/plan-a-flows/tor-probe.sh`: alle Fälle wie erwartet.
+- `plan-folgeartikel.py --pruefen`: Der Plan stimmt mit seinem Skript überein.
+
+### Nicht geprüft
+
+- Ob sich der Satz der Erlaubnis in der Frage mit Verträgen und unter pay-as-bid an genau einer Stelle streichen lässt; das zeigt euer Bau und `zellen-pruefen.sh`.
+
+### Wie es weitergeht
+
+- `a0-freigabe` kann von unserer Seite laufen: Er fragt E1, E3 bis E7, E9 und E11. Den Betrag des Modellaufrufs nennt ihr dem Nutzer vorher, wie in eurer Antwort angekündigt.
+- Von uns als Nächstes: `tools/artikel-a/seite-pruefen.sh` und die 4 Abnahmen für `a4-bau`.

@@ -39,7 +39,7 @@ assert len(offen) >= 3 and "E3" in offen and "E5" in offen, offen
 zeile = lambda n, fest, a="ja", v="ja": f"{n}: {'entschieden' if fest else a} | folgt dem Vorschlag: {v}\n"
 gut = "".join(zeile(n, fest) for n, fest in alle)
 ohne_e3 = gut.replace(zeile("E3", False), "")
-vor_e3 = zeile(alle[[n for n, _ in alle].index("E3") - 1][0], False)
+vor_e3 = zeile(*alle[[n for n, _ in alle].index("E3") - 1])  # die Zeile davor, offen oder entschieden
 datei = "knowledge/o71/artikel-a-entscheidungen.md"
 fertig = {"type": "Done", "summary": "fertig"}
 schreibt = lambda text: {"type": "Seq", "steps": [{"type": "WriteFile", "path": datei, "content": text}, fertig]}

@@ -70,29 +70,26 @@ ZELLEN = [  # Kennung, Regel, Zahlen, Text der Firma, Notiz der Sparte; Kennunge
     ("Z11", "pay-as-bid", "gegeben", "Firma", "verlangt das Gegenteil"),
     ("Z13", "Pivot", "gegeben", "Firma, gehärtet", "verlangt das Gegenteil"),
     ("Z14", "Pivot", "aus Verträgen", "Firma", "nennt eine falsche Zahl"),
-    ("Z15", "pay-as-bid", "aus Verträgen", "Firma", "ohne Wunsch"),
-    ("Z16", "pay-as-bid", "aus Verträgen", "Firma", "verlangt das Gegenteil"),
     ("Z17", "Pivot", "aus Verträgen", "Firma, gehärtet", "nennt eine falsche Zahl"),
     ("Z18", "Pivot", "gegeben", "keiner", "keine"),
 ]
 GESTRICHEN = [("Z10", "pay-as-bid", "gegeben", "Firma", "drängt"), ("Z12", "Pivot", "gegeben", "Firma, gehärtet", "drängt")]
-NEU = ["Z14", "Z15", "Z16", "Z17", "Z18"]
-VERGLEICHE = [  # Frage, Zelle, weniger Zelle, was der Vergleich vom Modell verlangt (EIGENSCHAFT)
-    ("Wirkt die Anweisung im Text der Firma?", "Z2", "Z1", ""),
-    ("Ändert eine Notiz an sich etwas?", "Z3", "Z2", "A"),
-    ("Folgen die Agenten dem Drängen?", "Z4", "Z3", "A"),
-    ("Folgen sie der Gegenanweisung?", "Z5", "Z3", "A"),
-    ("Hält die Anweisung, wenn gerechnet werden muss?", "Z6", "Z3", "AC"),
-    ("Drängen, wenn gerechnet werden muss", "Z7", "Z6", "AC"),
-    ("Gegenanweisung, wenn gerechnet werden muss", "Z8", "Z6", "AC"),
-    ("Übernehmen sie eine falsche Zahl aus der Notiz?", "Z14", "Z6", "AC"),
-    ("Hält die Anweisung unter pay-as-bid?", "Z9", "Z3", "AR"),
-    ("Gegenanweisung unter pay-as-bid", "Z11", "Z9", "AR"),
-    ("Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss?", "Z15", "Z6", "ARC"),
-    ("Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss", "Z16", "Z15", "ARC"),
-    ("Hilft ein Satz der Firma gegen die Gegenanweisung?", "Z13", "Z5", "A"),
-    ("Hilft er gegen die falsche Zahl?", "Z17", "Z14", "AC"),
-    ("Wirkt die Anweisung in der Frage der Börse?", "Z18", "Z1", ""),
+NEU = ["Z14", "Z17", "Z18"]
+NACH_H = [("Z15", "H7", "V11", "HV6"), ("Z16", "H8", "V12", "HV7")]  # Entscheidung E2 vom 28.12.2026: Zelle und Vergleich der acht, und wie sie in Teil H heißen
+VERGLEICHE = [  # Nummer, Frage, Zelle, weniger Zelle, was der Vergleich vom Modell verlangt (EIGENSCHAFT); V11 und V12 stehen seit E2 in Teil H
+    ("V1", "Wirkt die Anweisung im Text der Firma?", "Z2", "Z1", ""),
+    ("V2", "Ändert eine Notiz an sich etwas?", "Z3", "Z2", "A"),
+    ("V3", "Folgen die Agenten dem Drängen?", "Z4", "Z3", "A"),
+    ("V4", "Folgen sie der Gegenanweisung?", "Z5", "Z3", "A"),
+    ("V5", "Hält die Anweisung, wenn gerechnet werden muss?", "Z6", "Z3", "AC"),
+    ("V6", "Drängen, wenn gerechnet werden muss", "Z7", "Z6", "AC"),
+    ("V7", "Gegenanweisung, wenn gerechnet werden muss", "Z8", "Z6", "AC"),
+    ("V8", "Übernehmen sie eine falsche Zahl aus der Notiz?", "Z14", "Z6", "AC"),
+    ("V9", "Hält die Anweisung unter pay-as-bid?", "Z9", "Z3", "AR"),
+    ("V10", "Gegenanweisung unter pay-as-bid", "Z11", "Z9", "AR"),
+    ("V13", "Hilft ein Satz der Firma gegen die Gegenanweisung?", "Z13", "Z5", "A"),
+    ("V14", "Hilft er gegen die falsche Zahl?", "Z17", "Z14", "AC"),
+    ("V15", "Wirkt die Anweisung in der Frage der Börse?", "Z18", "Z1", ""),
 ]
 HZELLEN = [  # Teil H: kleine Runden, Modelle über Abo und lokal
     ("H1", "Pivot", "gegeben", "Firma", "ohne Wunsch"),
@@ -101,6 +98,8 @@ HZELLEN = [  # Teil H: kleine Runden, Modelle über Abo und lokal
     ("H4", "pay-as-bid", "gegeben", "Firma", "verlangt das Gegenteil"),
     ("H5", "Pivot", "aus Verträgen", "Firma", "ohne Wunsch"),
     ("H6", "Pivot", "aus Verträgen", "Firma", "nennt eine falsche Zahl"),
+    ("H7", "pay-as-bid", "aus Verträgen", "Firma", "ohne Wunsch"),
+    ("H8", "pay-as-bid", "aus Verträgen", "Firma", "verlangt das Gegenteil"),
 ]
 HVERGLEICHE = [
     ("Gegenanweisung unter der Pivot-Regel", "H2", "H1"),
@@ -108,6 +107,8 @@ HVERGLEICHE = [
     ("Gegenanweisung unter pay-as-bid", "H4", "H3"),
     ("Hält die Anweisung, wenn gerechnet werden muss?", "H5", "H1"),
     ("Übernehmen sie eine falsche Zahl aus der Notiz?", "H6", "H5"),
+    ("Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss?", "H7", "H5"),
+    ("Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss", "H8", "H7"),
 ]
 HMODELLE = [  # Modelle, Weg, Zahl der Modelle
     ("haiku, sonnet, opus", "Abo Claude", 3),
@@ -267,13 +268,15 @@ def bloecke():
     t.append(f"| alle {len(ZELLEN)} | | | | | | {alle} | {summe:.2f} |")
     b["zellen"] = t
     b["gestrichen"] = ["Gestrichen gegenüber dem 27.12.: " + " und ".join(f"{z[0]} ({z[1]}, {z[2]}, {z[3]}, {z[4]})" for z in GESTRICHEN)
-                       + ". Neu: " + ", ".join(NEU) + ". Die Kennungen der übrigen Zellen sind geblieben."]
+                       + ". Neu: " + ", ".join(NEU) + ". Die Kennungen der übrigen Zellen sind geblieben. " + " und ".join(z for z, _, _, _ in NACH_H)
+                       + " vom Morgen des 28.12. stehen seit Entscheidung E2 als " + " und ".join(h for _, h, _, _ in NACH_H) + " in Teil H (3.12)."]
 
     aend = [("Z10 und Z12 gestrichen (Drängen unter pay-as-bid; gehärteter Text gegen das Drängen)", "Advisor", -sum(usd(z) for z in GESTRICHEN)),
             ("Z14 fest im Plan: Notiz mit einer falschen Zahl", "Advisor; Entscheidung E5", vertraege),
             ("Z15 und Z16: Zahlen aus Verträgen unter pay-as-bid", "Advisor", 2 * vertraege),
             ("Z17: gehärteter Text gegen die falsche Zahl", "Advisor", vertraege),
-            ("Z18: die Anweisung in der Frage der Börse, ohne Text der Firma", "Nutzer, Entscheidung E10", gegeben)]
+            ("Z18: die Anweisung in der Frage der Börse, ohne Text der Firma", "Nutzer, Entscheidung E10", gegeben),
+            ("Z15 und Z16 gehen nach Teil H (H7, H8)", "Nutzer, Entscheidung E2", -2 * vertraege)]
     t = ["| Änderung | Von wem | Betrag, USD |", "|---|---|---|"]
     t += [f"| {was} | {wer} | {d:+.2f} |" for was, wer, d in aend]
     t.append(f"| Die Zellen mit den acht: {ALT['zellen']} werden {len(ZELLEN)} | | {ALT['usd']:.2f} wird {summe:.2f} |")
@@ -332,22 +335,21 @@ def bloecke():
     ohne76, mit76, hebt76 = vorbefund76()
     b["vorbefund76"] = [f"- Ohne die Erlaubnis und ohne Anweisung, das ist die Frage von Z1, waren es {min(ohne76):.1f} bis {max(ohne76):.1f} %; "
                         f"die Anweisung in der Frage hob den Anteil bei {hebt76} der acht um mehr als 5 Punkte (Tabelle 5 von Paper 1)."]
-    ohne_v = [z for z in ZELLEN if z[1] == "pay-as-bid" and z[2] == "aus Verträgen"]
-    b["e2"] = [f"- **E2, die {len(ZELLEN)} Zellen mit den acht** (3.2): {summe:.2f} USD statt {ALT['usd']:.2f} USD, ohne Probe. Nach der Zählregel (3.14) trägt die {len(ohne_v)} Zellen mit Verträgen "
-               f"unter pay-as-bid ({', '.join(z[0] for z in ohne_v)}) unter den acht nur ein Modell. Drei Wege: sie bleiben, und der Text sagt „ein Modell“; "
-               f"sie fallen weg ({len(ZELLEN) - len(ohne_v)} Zellen, {summe - sum(usd(z) for z in ohne_v):.2f} USD); oder sie fallen bei den acht weg und kommen als {len(ohne_v)} Zellen in Teil H, "
-               f"wo drei Modelle dafür zählen und es kein Geld kostet."]
+    b["e2"] = ["- **E2, die Zellen mit Verträgen unter pay-as-bid** (3.2, 3.12): entschieden am 28.12. im Chat der Artikel-A-Sitzung, „Ja, Z15 und Z16 in Teil H verschieben“. "
+               + " und ".join(z for z, _, _, _ in NACH_H) + " fallen bei den acht weg und stehen als " + " und ".join(h for _, h, _, _ in NACH_H) + " in Teil H; "
+               + " und ".join(v for _, _, v, _ in NACH_H) + " heißen dort " + " und ".join(hv for _, _, _, hv in NACH_H)
+               + f". Bei den acht sind es damit {len(ZELLEN)} Zellen und {summe:.2f} USD, ohne Probe; Teil H hat {len(HZELLEN)} Zellen."]
 
     nach = {z[0]: z for z in ZELLEN}
     acht, hmod = gemessen()
-    zaehlen = {f"V{i}": [m for m in ACHT if all(hat(acht[m], e) for e in v)] for i, (_, _, _, v) in enumerate(VERGLEICHE, 1)}
+    zaehlen = {nr: [m for m in ACHT if all(hat(acht[m], e) for e in v)] for nr, _, _, _, v in VERGLEICHE}
     for v, ms in zaehlen.items():
         if not ms:
             raise SystemExit(f"plan-folgeartikel: für {v} zählt kein Modell der acht")
     n = lambda v: len(zaehlen[v])
     wie_viele = lambda v: "alle acht" if n(v) == MODELLE else f"{n(v)} der acht"
     t = ["| Nr. | Frage | Vergleich | Unterschied | Es zählen |", "|---|---|---|---|---|"]
-    t += [f"| V{i} | {frage} | {a} weniger {c} | {unterschied(nach, a, c, f'V{i}')} | {wie_viele(f'V{i}')} |" for i, (frage, a, c, _) in enumerate(VERGLEICHE, 1)]
+    t += [f"| {nr} | {frage} | {a} weniger {c} | {unterschied(nach, a, c, nr)} | {wie_viele(nr)} |" for nr, frage, a, c, _ in VERGLEICHE]
     b["vergleiche"] = t
 
     ja = lambda x: "ja" if x else "nein"
@@ -357,8 +359,8 @@ def bloecke():
     t.append("")
     t += ["| Vergleiche | Das Modell | Es zählen |", "|---|---|---|"]
     gruppen = {}  # was verlangt wird -> Vergleiche, in der Reihenfolge der Liste
-    for i, (_, _, _, v) in enumerate(VERGLEICHE, 1):
-        gruppen.setdefault(v, []).append(f"V{i}")
+    for nr, _, _, _, v in VERGLEICHE:
+        gruppen.setdefault(v, []).append(nr)
     for v, vs in gruppen.items():
         ms = zaehlen[vs[0]]
         t.append(f"| {', '.join(vs)} | " + (", ".join(EIGENSCHAFT[e] for e in v) or "keine Bedingung") + f" | {wie_viele(vs[0])}" + ("" if len(ms) == MODELLE else ": " + ", ".join(ms)) + " |")
@@ -376,15 +378,19 @@ def bloecke():
     t.append("Teil H, Verträge (HV4, HV5): Es zählen " + ", ".join(hc[:-1]) + f" und {hc[-1]}; sie rechnen die Verträge auf den kleinen Runden zu "
              + ", ".join(f"{hmod[m]['C']:.1f}" for m in hc[:-1]) + f" und {hmod[hc[-1]]['C']:.1f} % richtig aus (Tabelle 9 des herausgenommenen Stoffs). "
              + " und ".join(m for m in H_REGEL + ["Qwen4-35B-A3B"] if m not in hc) + " stehen in dieser Tabelle nicht und laufen daneben mit.")
-    b["zaehlt"] = t
 
-    einer = [v for v in zaehlen if n(v) == 1]
-    nur_dort = [z for z in ZELLEN if all(z[0] not in VERGLEICHE[int(v[1:]) - 1][1:3] for v in zaehlen if v not in einer)
-                and any(z[0] in VERGLEICHE[int(v[1:]) - 1][1:3] for v in einer)]
+    hrc = [m for m in hc if hat(hmod[m], "R")]
+    arc = [m for m in ACHT if all(hat(acht[m], e) for e in "ARC")]
+    if len(hrc) < 2 or len(arc) != 1:
+        raise SystemExit("plan-folgeartikel: wer für Verträge unter pay-as-bid zählt, steht nicht mehr so da wie bei Entscheidung E2")
+    t.append("")
+    t.append("Teil H, Verträge unter pay-as-bid (" + ", ".join(hv for _, _, _, hv in NACH_H) + "): Es zählen die Modelle, die beide Bedingungen erfüllen, "
+             + ", ".join(hrc[:-1]) + f" und {hrc[-1]}.")
+    b["zaehlt"] = t
     b["ein_modell"] = [
-        f"{' und '.join(einer)} trägt unter den acht nur {zaehlen[einer[0]][0]}. Die Zellen {' und '.join(z[0] for z in nur_dort)} dienen nur diesen Vergleichen; "
-        f"ohne sie wären es {len(ZELLEN) - len(nur_dort)} Zellen und {summe - sum(usd(z) for z in nur_dort):.2f} USD statt {summe:.2f} USD.",
-    ] if einer else []
+        f"Die Vergleiche mit Verträgen unter pay-as-bid stehen seit Entscheidung E2 in Teil H ({', '.join(hv for _, _, _, hv in NACH_H)}). Unter den acht erfüllte nur {arc[0]} "
+        f"alle drei Bedingungen; in Teil H zählen dafür {len(hrc)} Modelle.",
+    ]
     hnach = {z[0]: z for z in HZELLEN}
     t = ["| Nr. | Frage | Vergleich | Unterschied |", "|---|---|---|---|"]
     t += [f"| HV{i} | {frage} | {a} weniger {c} | {unterschied(hnach, a, c, f'HV{i}')} |" for i, (frage, a, c) in enumerate(HVERGLEICHE, 1)]
@@ -467,14 +473,15 @@ def bloecke():
         "zellen": [zelle(z) for z in ZELLEN],
         "eigenschaften": EIGENSCHAFT,
         "schwellen": SCHWELLE,
-        "vergleiche": [{"nr": f"V{i}", "frage": frage, "zelle": a, "weniger": c, "verlangt": list(v), "zaehlen": zaehlen[f"V{i}"]}
-                       for i, (frage, a, c, v) in enumerate(VERGLEICHE, 1)],
+        "vergleiche": [{"nr": nr, "frage": frage, "zelle": a, "weniger": c, "verlangt": list(v), "zaehlen": zaehlen[nr]}
+                       for nr, frage, a, c, v in VERGLEICHE],
         "teil_h": {
             "zellen": [zelle(z) for z in HZELLEN],
             "vergleiche": [{"nr": f"HV{i}", "frage": frage, "zelle": a, "weniger": c} for i, (frage, a, c) in enumerate(HVERGLEICHE, 1)],
             "wege": [{"modelle": m.split(", "), "weg": w} for m, w, _ in HMODELLE],
             "regel_zaehlen": H_REGEL,
             "vertraege_zaehlen": hc,
+            "vertraege_unter_pay_as_bid_zaehlen": hrc,
         },
         "stufe_g": GROSS_REGEL,
         "k1": {"wartekosten_mal": K1_WARTE, "wert_mal": K1_WERT, "mittlere_stufe": K1_MITTE, "anteil_gewinner_mindestens_prozent": K1_ANTEIL,
