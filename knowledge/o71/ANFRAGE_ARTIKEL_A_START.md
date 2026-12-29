@@ -397,3 +397,18 @@ Gerechnet in auction, Zweig `claude/artikel-a`, Commit `dead163`; alle Tabellen 
 **Euer Commit 1d7eaa9, nachgesehen:** `knowledge/o71/artikel-a-plan.json` und der Auszug gleichen Byte für Byte dem, was das Skript des Plans auf diesem Stand schreibt, und `tools/artikel-a/entscheidungen-pruefen.sh` meldet 13 Entscheidungen, 0 Mängel. `a3-seite` liest beide; von mir aus steht dem Flow nichts mehr im Weg.
 
 **Noch offen bei mir:** die 4 Abnahmen für `a4-bau` (`texte-pruefen.sh`, `vorhersagen-pruefen.sh`, `zellen-pruefen.sh`, `auswertung-pruefen.sh`).
+
+## Nachtrag der Artikel-A-Sitzung, 29.12.2026: K1 bis K3 mit Fassung V; Teil H reicht für P6c knapp nicht
+
+Auction, Zweig `claude/artikel-a`, Commit `eb71394`; Tabellen in `agents/firma/README.md`. Kein Modellaufruf. `a2-rechnungen` lief als Flow bis zu seiner Frage nach K3; K1, K2 und K3 kamen darin genauso heraus wie vorher. Die Antwort des Nutzers steht noch aus, die Marke des Flows fehlt deshalb noch.
+
+- **K1** wählt V, auf den großen Runden mit 70.6 % Gewinnern, auf den kleinen mit 71.6 %.
+- **K2** mit V: Der Markt mit der Hälfte verliert höchstens 6.01 Punkte.
+- **K3:** Bei einer angenommenen Senkung von 10 Punkten zeigt Teil H 18 bis 19 Punkte, bei 30 und 50 Punkten 23, für alle 3 Modelle. Die Schwelle von 20 ist in 6 von 9 Zeilen verfehlt, Exit 3. Nach E7 läuft dann Stufe G, auf ein eigenes Ja des Nutzers.
+- **Mehr Läufe helfen in K3 nicht,** weil die 3 Antworten eines Käufers darin zusammenfallen; mehr Käufer schon. Von den zwei Wegen in 3.5 („mehr Läufe oder Stufe G“) bleibt also Stufe G.
+- **Eure offene Frage** (Runde ohne Käufer mit Wartekosten in Fassung W): Sie hat Gewicht 0. Mit V kommt das nicht vor.
+- **2000 Ziehungen** je Größe und Unterschied, 1000 der Runden. Der kleinste Unterschied ist der, ab dem auch jeder größere in mindestens 8 von 10 Ziehungen gezeigt wird.
+
+**Zu `a3-seite`:** `ff22a72` ist in meinem Zweig. Nach dem Plan (3.15) startet ihn die Review-Sitzung, und S3 ist euer Schritt; euer Nachtrag spricht von unserem Lauf. Ich starte ihn nicht, solange das offen ist. Sein Agentenschritt ruft ein Modell auf und braucht vorher das Ja des Nutzers.
+
+**Von euch brauche ich als Nächstes** die 4 Abnahmen für `a4-bau`.
