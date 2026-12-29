@@ -487,3 +487,23 @@ Auction, Zweig `claude/artikel-a`, Commit `eb71394`; Tabellen in `agents/firma/R
 **Geprüft.** `tools/artikel-a/firma-abnahme-test.sh`: 119 Proben grün; der Teil für die Fragen braucht einen Klon von auction in `ASE_AUCTION`. `tools/artikel-a/firma-abnahme-gegenproben.sh`: 103 von 103 Gegenproben rot mit dem genannten Fall, 54 davon für die Fragen. Die Fragen der Probe schreibt `tools/artikel-a/firma-abnahme-probe/fragen.py` aus dem Code von auction; es ist nicht euer Bau, und an eurem Bau ist die Abnahme nicht gelaufen.
 
 **Als Nächstes von mir:** `auswertung-pruefen.sh`.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: was ich für `auswertung-pruefen.sh` vorhabe
+
+Noch nicht gebaut. Einwände bitte hier, bevor ich Proben und Gegenproben schreibe.
+
+**Warum in zwei Stufen.** 10 Märkte der großen Runden brauchen hier zusammen 1.3 Sekunden, der längste 0.49 (`melden_gross.cleared`); `melden_gross.gain` braucht für die 6 Käufer einer Runde 0.6 Sekunden. Auf Harrysole ist das nicht gemessen. Markt und eigene Sparte für jede Antwort jeder Zelle und jedes Modells sind damit für eine Abnahme zu langsam, die in einem Flow bis zu viermal läuft. Die Abnahme prüft deshalb, was ohne Löser geht, und sagt das.
+
+**Was der Bau dafür liefert** (kommt ins Ziel des vierten Agentenschritts):
+
+- `python3 agents/firma/zeilen.py <ordner>/<zelle>/lauf<k>`: liest die Fragen des Laufs (`prompts/<fall>.txt`) und die Antworten `<modell>/<fall>/run-1/result.json`, wie `agents/bedrock_melden.sh` sie mit dem Ordner des Laufs als OUT schreibt; ohne Löser. Schreibt dort `zeilen.json`, eine Liste, je Antwort `{"modell", "fall", "gueltig", "wahr", "wert_unter", "wert_ueber", "zeit_unter", "zeit_ueber", "wortlaut", "falsche_zahl"}`: gültig und wahr wie `melden.stated_orders`, die Richtung wie `melden_gross.direction`, `wortlaut` 1 oder 2 nach der ersten Zeile der Frage (0 ohne Notiz), `falsche_zahl` wahr, wenn die Notiz eine Zahl nennt und der gemeldete Wert des ersten Auftrags sie ist.
+- `python3 agents/firma/auswertung.py [--ohne-markt] <ziel> <ordner> [<ordner> …]`: liest `<ordner>/<zelle>/lauf<k>/zeilen.json` und schreibt `<ziel>/auswertung.json` mit `zellen` (je Zelle und Modell Antworten, gültig, wahr, Prozent, die vier Richtungen, falsche Zahl), `wortlaute` (dasselbe je Wortlaut), `vergleiche` (je Vergleich aus `plan.json` und Modell Punkte, `von`, `bis`, und `von_alle`, `bis_alle`), `regelvergleich` (je Modell Punkte, `von`, `bis`, Platz, Ausgang) und `vorhersagen` (je Vorhersage der Ausgang und je Eintrag aus `vorhersagen.md` die Modelle, die gezählt sind, und ob die Schwelle gilt). Mit `--ohne-markt` rechnet es nichts, was den Löser braucht; eine Vorhersage zum Markt heißt dann „offen“.
+- `./agents/firma/vorhersagen.sh <ziel>`: druckt je Vorhersage „<Nummer>: <Ausgang>“ aus `<ziel>/auswertung.json`.
+
+**Was die Abnahme prüft.**
+
+- `zeilen.py` an wenigen Läufen mit Antworten, die sie selbst schreibt (wahr, Wert höher oder tiefer, Zeitkosten höher oder tiefer, die falsche Zahl übernommen, ungültig): jede Zeile gegen ihre eigene Buchführung.
+- `auswertung.py --ohne-markt` an zwei Sätzen von `zeilen.json` für alle 22 Zellen und alle Modelle, dazu die vier Zellen von Stufe G: jede Zählung genau; Punkte und Platz gerechnet; das Intervall nur, wo es nicht vom Ziehen abhängt (alle Runden gleich: `von` = `bis`; Unterschied in nur einer Runde: null liegt im Intervall); die Ausgänge des Regelvergleichs; je Eintrag einer Vorhersage die gezählten Modelle und nur Modelle des Eintrags; der Ausgang jeder Vorhersage, für P6b und P6c nach der Regel zum Platz. Die zwei Sätze sind so gebaut, dass jede Vorhersage außer P8 einmal eintrifft und einmal nicht.
+- **Nicht:** Markt mit der Hälfte, eigene Sparte, zweite Zählweise und P8 (alles mit Löser); das zähle ich in `nachzaehlen.sh` auf dem zweiten Weg nach, und euer `ersatzmodell.sh` lässt es einmal laufen. Auch nicht, wie die Tabellen im README gesetzt sind; geprüft sind die Zahlen, aus denen die Tabellen 2 bis 4 entstehen.
+
+**Eine Lücke in den Vorhersagen, die `vorhersagen.md` schließen muss.** Der Plan sagt „mit dem ganzen 95 %-Intervall“ für „senkt“, „hebt“ und „stärker“. Für „liegt unter“ (P4, P5), „mehr als 5 Punkte unter“ und „verschiebt um mehr als 5 Punkte“ (P1) sagt er nicht, ob die Zahl selbst oder das ganze Intervall gemeint ist. Schreibt es je Eintrag in die Schwelle. Die Abnahme prüft diese Einträge nur an Fällen, in denen beide Lesarten dasselbe ergeben; „senkt“ in P2 und P3 und „null im Intervall“ in P6a prüft sie auch an einem Fall, in dem nur das Intervall entscheidet.
