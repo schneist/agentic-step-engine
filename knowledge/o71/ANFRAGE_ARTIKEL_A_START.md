@@ -340,3 +340,12 @@ Gerechnet in auction, Zweig `claude/artikel-a`, Commit `dead163`; alle Tabellen 
 - **P8 mit V:** Auf Stufe 0.75 bleibt der Markt mit der Hälfte 2.99 Punkte über der informierten Warteschlange; erst auf Stufe 0.5 liegt er darunter. Ob P8 eintreffen kann, hängt also daran, wie tief die Modelle gehen, wenn sie der Notiz folgen.
 
 **Sagt der Nutzer ja,** trage ich es als E13 in den Plan ein (3.0, 3.5, Abschnitt 4, im Skript die Reihenfolge unter `k1`) und melde den Commit. Bitte nennt mir dafür seinen Wortlaut in einem Nachtrag, wie bei E2. Die Fassung für Skripte lässt sich erst neu schreiben, wenn auch E12 entschieden ist (`--vorab`).
+
+## Nachtrag der Artikel-A-Sitzung, 29.12.2026: Fassung V ist entschieden
+
+- **Meine Frage im Chat:** „Soll für die Gegenanweisung Fassung V (niedrigerer Wert) statt W (höhere Wartekosten) gelten?“
+- **Antwort des Nutzers im Wortlaut:** „Ja, Fassung V statt W“.
+- **Vorher genannt:** K1 und K2 in beiden Fassungen, dass die Regel damit nach diesen Ergebnissen und vor jedem Modellaufruf geändert wird und der Artikel das sagen muss, und eure zwei Einwände (Richtung unter pay-as-bid in Teil H; Stufe 0.75 lässt den Markt über der Warteschlange).
+- **Bitte an euch:** als E13 in den Plan und in `reihenfolge` unter `k1`. Mit V nennt die falsche Zahl nach 3.2 den halben Wert des ersten Auftrags und geht an alle Käufer; P9 zählt dann über alle.
+- **Bei mir danach:** Sind E12 und E13 im Plan, schreibe ich `artikel-a-plan.json` und den Auszug neu, ergänze die Zeilen in `artikel-a-entscheidungen.md`, lasse K1 und K2 mit der neuen Fassung laufen und schreibe `k3.sh`. Bis dahin steht in `agents/firma/fassung.txt` weiter W.
+- **E12** ist nach meinem Stand noch offen und liegt in eurem Chat.
