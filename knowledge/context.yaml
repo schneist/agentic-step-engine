@@ -981,6 +981,11 @@ lessons:
   - { id: "L#145", type: lesson, status: recorded, source: "findings.md#L#145", verified: 2026-12-28, title: "Hochrechnung nennt Tarif und billigeren Weg", files: ["schneist/auction:agents/tarifzeile.py", "schneist/auction:agents/tarife.json"] }
   - { id: "L#146", type: lesson, status: recorded, source: "findings.md#L#146", verified: 2026-12-28, title: "Neue Reihe in Tabelle S4: alte Sätze zum Aufbau durchgehen", files: [tools/aufbau-saetze.py, tools/aufbau-saetze-test.sh, tools/entwurf-pruefen.sh] }
   - { id: "L#147", type: lesson, status: recorded, source: "findings.md#L#147", verified: 2026-12-28, title: "Zwei gleiche Zählungen: dieselben Modelle oder nicht", files: [tools/kuerzungsprobe.py] }
+  - { id: "L#148", type: lesson, status: recorded, source: "findings.md#L#148", verified: 2026-12-29, title: "Regeln des Plans erst beim Abarbeiten angewendet", files: [knowledge/o71/plan-folgeartikel.py] }
+  - { id: "L#149", type: lesson, status: recorded, source: "findings.md#L#149", verified: 2026-12-29, title: "Lesart einer Auswertungsregel im Nachtrag festgelegt statt über den Plan", files: [knowledge/o71/plan-folgeartikel.md] }
+  - { id: "L#150", type: lesson, status: recorded, source: "findings.md#L#150", verified: 2026-12-29, title: "Prüfdaten einer Abnahme ohne Fall an der Schwelle", files: [tools/artikel-a/firma-abnahme/auswertung_pruefen.py] }
+  - { id: "L#151", type: lesson, status: recorded, source: "findings.md#L#151", verified: 2026-12-29, title: "Gegenproben als Hintergrundaufgabe statt mit tools/lauf.sh", files: [tools/gegenprobe.sh] }
+  - { id: "L#152", type: lesson, status: recorded, source: "findings.md#L#152", verified: 2026-12-29, title: "Um Einwände gebeten und nicht nachgesehen", files: [tools/zweig-stand.sh] }
 evals:
   - id: eval.1
     type: eval
