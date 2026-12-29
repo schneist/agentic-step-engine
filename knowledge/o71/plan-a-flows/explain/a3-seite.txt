@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 32 steps, depth 1)
-explain   f47e18…8019
-hash      f47e18ced6b7f5237562962733af42d82670fddbad0f0de1415dcb28ab618019
+explain   f86ff1…8dcb
+hash      f86ff14ff8918777d0a6b2ba8908219da20589fae8105b82d3151c1c6a228dcb
 
    wenn nicht knowledge/o71/artikel-a-plan.json existiert:
 1    bricht ab: knowledge/o71/artikel-a-plan.json fehlt: Der Flow a0-freigabe ist nicht bis zum Ende gelaufen
@@ -9,12 +9,18 @@ hash      f47e18ced6b7f5237562962733af42d82670fddbad0f0de1415dcb28ab618019
 3  liest knowledge/o71/artikel-a-plan.json
 4  liest knowledge/o71/artikel-a-plan-auszug.md
 5  Hier entscheidet der Agent:
-   Ziel (482 Zeichen):
-   │ Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: Titel; die Hauptaussage für jeden Ausgang
-   │   aus Abschnitt 3.7 des Plans (in artikel-a-plan-auszug.md, Ergebnis des Schritts davor); das Gerüst
-   │   der Zusammenfassung. Jede Aussage ist nummeriert, nennt die Zelle oder den Vergleich aus
-   │   artikel-a-plan.json, der sie misst, und trägt den Block [Einheit; Nenner; Art; Vergleich]. Nichts,
-   │   was Abschnitt 3.13 des Plans ausschließt (im selben Auszug). Keine Zahl, die nicht im Plan steht.
+   Ziel (1043 Zeichen):
+   │ Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: eine Zeile „# <Titel>“; die Hauptaussage für
+   │   jeden Ausgang aus Abschnitt 3.7 des Plans (in artikel-a-plan-auszug.md, Ergebnis des Schritts
+   │   davor), mindestens eine Aussage je Zeile der Tabelle dort; das Gerüst der Zusammenfassung. Jede
+   │   Aussage steht in einer Zeile, beginnt mit „<n>. “, nennt die Zelle oder den Vergleich aus
+   │   artikel-a-plan.json, der sie misst (Z…, V…, H…, HV…), und endet mit dem Block [Einheit: …; Nenner:
+   │   …; Art: …; Vergleich: …]. Einheit ist eine von Antworten, Käufer, Runden, Läufe, Meldungen, Aufrufe,
+   │   Betrag, Anteil; Nenner nennt mit Ziffer die Fälle, die das Gegenteil zeigen können; Art ist eine von
+   │   Befund, Probe, Rechnung, Lesart, Grenze, Rat; Vergleich ist „keiner“ oder „gleich (…)“ oder
+   │   „ungleich (…)“ mit beiden Seiten in der Klammer. Vergleicht ein Befund Anteile, steht vor dem Block
+   │   „Kann den Fall haben: <in der einen Zelle>; <in der anderen>.“. Nichts, was Abschnitt 3.13 des Plans
+   │   ausschließt (im selben Auszug). Keine Zahl, die nicht im Plan steht.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-seite.md · sieht Ergebnisse unter knowledge/o71/ · max 6 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6 sehen
 6  Abnahme: führt aus: ./tools/artikel-a/seite-pruefen.sh (führt Workspace-Code aus)

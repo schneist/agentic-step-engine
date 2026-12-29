@@ -2,7 +2,7 @@
 
 Stand 28.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Mit einem Modell ist keiner gelaufen, und nichts ist freigegeben.** Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; die Skripte, die sie aufrufen, sind bis auf das Skript des Plans und die Abnahme der Entscheidungen noch zu schreiben ([skripte.md](skripte.md)).
 
-Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh` und diesem README erzeugt `bauen.py`. Wer einen Flow ändern will, ändert `bauen.py` und lässt `pruefen.sh --schreiben` laufen.
+Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`, `a3-probe.sh` und diesem README erzeugt `bauen.py`. Wer einen Flow ändern will, ändert `bauen.py` und lässt `pruefen.sh --schreiben` laufen.
 
 ## Übersicht
 
@@ -21,7 +21,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
 | `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 2 vorhanden und 35 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 3 vorhanden und 34 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 Die Spalte „Schritte im schlechtesten Fall“ rechnet `ase plan`; sie zählt jede Wiederholung und jeden Durchlauf einer Abnahme mit.
 
@@ -60,6 +60,7 @@ Die Reihenfolge halten Marken fest. Im Klon von auction schreibt jeder Flow am E
 knowledge/o71/plan-a-flows/pruefen.sh        # bauen.py --pruefen, dann ase plan für jeden Flow und jede Folge
 knowledge/o71/plan-a-flows/tor-probe.sh      # die Tore von a6-acht mit Ersatzskripten: kein Modell, kein Netz, kein Geld
 knowledge/o71/plan-a-flows/a0-probe.sh       # a0-freigabe mit tools/ersatzmodell.py: der Agentenschritt, die Abnahme, die Fragen
+knowledge/o71/plan-a-flows/a3-probe.sh       # a3-seite mit tools/ersatzmodell.py: die Seite, ihre Abnahme, die Frage danach
 ```
 
 `pruefen.sh` vergleicht den Explain jedes Flows mit `explain/<flow>.txt`. Dort steht in Klartext, was ein Flow tut; das ist die Fassung zum Lesen.
@@ -71,6 +72,8 @@ Geprüft am 28.12.2026:
 - Gegenproben mit `tools/gegenprobe.sh`: Gilt im Flow ein „nein“ als Ja, wird `tor-probe.sh` rot mit „tor-probe: Fall b“; wird die Marke von `a5-lesen` nicht verlangt, mit „tor-probe: Fall a“. Beide zurückgenommen.
 - `a0-probe.sh` lässt `a0-freigabe` mit dem Ersatzmodell laufen, die Antworten des Nutzers aus einer Liste: mit richtiger Datei bis zum Ende (a); nach einer Datei ohne E3 berichtigt der Agentenschritt sie mit `EditFile`, und der Lauf geht bis zum Ende (b); fehlt E3 in jedem Durchlauf, bricht das Tor nach der Abnahme ab, und die Fassung des Plans entsteht nicht (c); ein zweiter Start mit der Datei von vorher geht (e), und weicht eine Antwort vom Vorschlag ab, bricht er vor der letzten Frage ab (d); „nein“ am Ende gibt nicht frei (f); eine offene Entscheidung, die vorab fallen muss, hält den Flow vor der ersten Frage an (g). Anlass: Am Morgen des 28.12. gab der Flow eine dreimal abgelehnte Datei frei und überstand keinen zweiten Start (Probe der Artikel-A-Sitzung, `../startpruefung-artikel-a/a0_probe.txt`).
 - Gegenproben dazu, jede rot aus dem genannten Grund und zurückgenommen: ohne das Tor nach der Abnahme „Fall c … Exit 0 statt 3“; ohne die Sperre bei abweichender Antwort „Fall d … Exit 0 statt 3“; ohne die Sperre für Entscheidungen vorab „Fall g … Exit 2 statt 3“; setzt `bauen.py` die Tore nicht, verweigert es den Flow mit „steht nach einer Abnahme kein Tor“.
+- `a3-probe.sh` lässt `a3-seite` mit dem Ersatzmodell laufen: mit richtiger Seite bis zum Ende (a); fehlt einer Aussage der Block, berichtigt der Agentenschritt sie mit `EditFile`, und der Lauf geht bis zum Ende (b); steht in jedem Durchlauf eine Zahl, die nicht im Plan steht, bricht das Tor nach der Abnahme ab, und die Frage kommt nicht (c); sagt der Nutzer nein, ist die Seite nicht bestätigt (d); fehlt die Fassung des Plans, bricht der Flow vor dem Agentenschritt ab (e). Der Lauf nennt von der Abnahme nur Exit und Zeilenzahl; ihre Ausgabe sieht der Agentenschritt.
+- Die Abnahme der Seite, `tools/artikel-a/seite-pruefen.sh`, hat ihre Probe in `tools/artikel-a/seite-pruefen-test.sh` (16 Proben). `tools/artikel-a/seite-pruefen-gegenproben.sh` baut je Prüfung einen Fehler ein: 12 von 12 Gegenproben wurden rot mit dem genannten Fall und sind zurückgenommen; besteht die Abnahme immer, wird `a3-probe.sh` rot mit „a3-probe: Fall c“.
 
 Nicht geprüft:
 

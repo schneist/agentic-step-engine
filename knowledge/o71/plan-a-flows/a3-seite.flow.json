@@ -78,7 +78,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: Titel; die Hauptaussage für jeden Ausgang aus Abschnitt 3.7 des Plans (in artikel-a-plan-auszug.md, Ergebnis des Schritts davor); das Gerüst der Zusammenfassung. Jede Aussage ist nummeriert, nennt die Zelle oder den Vergleich aus artikel-a-plan.json, der sie misst, und trägt den Block [Einheit; Nenner; Art; Vergleich]. Nichts, was Abschnitt 3.13 des Plans ausschließt (im selben Auszug). Keine Zahl, die nicht im Plan steht.",
+        "goal": "Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: eine Zeile „# <Titel>“; die Hauptaussage für jeden Ausgang aus Abschnitt 3.7 des Plans (in artikel-a-plan-auszug.md, Ergebnis des Schritts davor), mindestens eine Aussage je Zeile der Tabelle dort; das Gerüst der Zusammenfassung. Jede Aussage steht in einer Zeile, beginnt mit „<n>. “, nennt die Zelle oder den Vergleich aus artikel-a-plan.json, der sie misst (Z…, V…, H…, HV…), und endet mit dem Block [Einheit: …; Nenner: …; Art: …; Vergleich: …]. Einheit ist eine von Antworten, Käufer, Runden, Läufe, Meldungen, Aufrufe, Betrag, Anteil; Nenner nennt mit Ziffer die Fälle, die das Gegenteil zeigen können; Art ist eine von Befund, Probe, Rechnung, Lesart, Grenze, Rat; Vergleich ist „keiner“ oder „gleich (…)“ oder „ungleich (…)“ mit beiden Seiten in der Klammer. Vergleicht ein Befund Anteile, steht vor dem Block „Kann den Fall haben: <in der einen Zelle>; <in der anderen>.“. Nichts, was Abschnitt 3.13 des Plans ausschließt (im selben Auszug). Keine Zahl, die nicht im Plan steht.",
         "envelope": {
           "allowedOps": [
             "ReadFile",

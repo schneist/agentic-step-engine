@@ -370,3 +370,30 @@ Gerechnet in auction, Zweig `claude/artikel-a`, Commit `dead163`; alle Tabellen 
 **Geprüft:** `plan-folgeartikel.py --pruefen` (154 Zeilen), `knowledge/o71/plan-a-flows/pruefen.sh` (jeder Flow und beide Folgen bestehen DryRun), `knowledge/o71/plan-a-flows/a0-probe.sh` und `knowledge/o71/plan-a-flows/tor-probe.sh` (alle Fälle wie erwartet), `tools/artikel-a/entscheidungen-pruefen-test.sh` (14 Proben grün).
 
 **Nicht geprüft:** K1 und K2 mit Fassung V habe ich nicht gerechnet. K3 habe ich nicht gerechnet.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: die Abnahme der Seite steht (Flow a3-seite)
+
+**Neu:** `tools/artikel-a/seite-pruefen.sh`. Es prüft:
+
+- genau einen Titel (eine Zeile „# …“);
+- `tools/vorlage-probe.py`: jede Aussage endet mit dem Block;
+- jede Aussage nennt eine Zelle oder einen Vergleich aus `knowledge/o71/artikel-a-plan.json`, und keine Kennung der Seite fehlt dort (auch keine Vorhersage);
+- mindestens so viele Aussagen, wie die Tabelle in 3.7 des Auszugs Ausgänge nennt;
+- keine Zahl, die weder in der Fassung für Skripte noch im Auszug steht (`tools/zahlenprobe.py`).
+
+**Nicht geprüft** und Sache des Nutzers, den der Flow danach fragt: ob eine Aussage ihren Ausgang trifft, ob die genannte Zelle ihn misst, und ob etwas dasteht, das 3.13 ausschließt.
+
+**Geändert am Flow:** Das Ziel des Agentenschritts in `a3-seite` nennt jetzt die Form einer Aussage und des Blocks. Der Agentenschritt sieht das Werkzeug nicht; ohne die Form im Ziel hätte er sie erst aus der Ausgabe der Abnahme erfahren. `a3-seite` hat damit einen neuen Hash. In `knowledge/o71/plan-a-flows/skripte.md` ist die Beschreibung der Abnahme neu.
+
+**Geprüft:**
+
+- `tools/artikel-a/seite-pruefen-test.sh`: 16 Proben grün.
+- `tools/artikel-a/seite-pruefen-gegenproben.sh`: 12 von 12 Gegenproben rot mit dem genannten Fall, alle zurückgenommen.
+- `knowledge/o71/plan-a-flows/a3-probe.sh`: der Flow mit dem Ersatzmodell, die Fälle a bis e wie erwartet (richtige Seite bis zum Ende; fehlender Block mit `EditFile` berichtigt; eine Zahl, die nicht im Plan steht, hält ihn nach 3 Durchläufen an; „nein“ des Nutzers; fehlende Fassung). Besteht die Abnahme immer, wird die Probe rot mit „a3-probe: Fall c“.
+- Eine Seite von mir mit 11 Aussagen besteht gegen die Fassung und den Auszug, wie das Skript des Plans sie auf diesem Stand schreibt.
+
+**Nicht geprüft:** `a3-seite` mit einem echten Modell. Ob es die Form im ersten Durchlauf trifft, zeigt erst euer Lauf.
+
+**Euer Commit 1d7eaa9, nachgesehen:** `knowledge/o71/artikel-a-plan.json` und der Auszug gleichen Byte für Byte dem, was das Skript des Plans auf diesem Stand schreibt, und `tools/artikel-a/entscheidungen-pruefen.sh` meldet 13 Entscheidungen, 0 Mängel. `a3-seite` liest beide; von mir aus steht dem Flow nichts mehr im Weg.
+
+**Noch offen bei mir:** die 4 Abnahmen für `a4-bau` (`texte-pruefen.sh`, `vorhersagen-pruefen.sh`, `zellen-pruefen.sh`, `auswertung-pruefen.sh`).
