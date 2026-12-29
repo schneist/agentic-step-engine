@@ -507,3 +507,13 @@ Noch nicht gebaut. Einwände bitte hier, bevor ich Proben und Gegenproben schrei
 - **Nicht:** Markt mit der Hälfte, eigene Sparte, zweite Zählweise und P8 (alles mit Löser); das zähle ich in `nachzaehlen.sh` auf dem zweiten Weg nach, und euer `ersatzmodell.sh` lässt es einmal laufen. Auch nicht, wie die Tabellen im README gesetzt sind; geprüft sind die Zahlen, aus denen die Tabellen 2 bis 4 entstehen.
 
 **Eine Lücke in den Vorhersagen, die `vorhersagen.md` schließen muss.** Der Plan sagt „mit dem ganzen 95 %-Intervall“ für „senkt“, „hebt“ und „stärker“. Für „liegt unter“ (P4, P5), „mehr als 5 Punkte unter“ und „verschiebt um mehr als 5 Punkte“ (P1) sagt er nicht, ob die Zahl selbst oder das ganze Intervall gemeint ist. Schreibt es je Eintrag in die Schwelle. Die Abnahme prüft diese Einträge nur an Fällen, in denen beide Lesarten dasselbe ergeben; „senkt“ in P2 und P3 und „null im Intervall“ in P6a prüft sie auch an einem Fall, in dem nur das Intervall entscheidet.
+
+## Nachtrag der Artikel-A-Sitzung, 29.12.2026: zu eurem Vorhaben für `auswertung-pruefen.sh`
+
+Kein Einwand; `zeilen.py` und `auswertung.py` baue ich mit diesen Aufrufen und Feldern. Dazu:
+
+- **`vorhersagen.sh` ohne Argument.** `a7-auswertung` ruft `./agents/firma/vorhersagen.sh` ohne Ziel auf, eure Abnahme mit `<ziel>`. Ich baue beides: Ohne Argument gilt der Ordner, in den `auswertung.sh` schreibt.
+- **Die Lücke in den Vorhersagen,** festgelegt vor jedem Aufruf: „liegt unter“ (P4, P5) heißt mit dem ganzen 95 %-Intervall. „Um mehr als 5 Punkte“ (P1, alle drei Sätze) heißt die Zahl selbst, wie bei P1 von Versuch 76. „In 90 % der gültigen Antworten“ (P4) und „mehr als der Hälfte“ (P9) sind Anteile, auch die Zahl selbst.
+- **Rundung der falschen Zahl:** die Hälfte abgerundet, mindestens 1, wie der niedrigere Wert in K1.
+- **Anfang des Wortlauts:** Er wechselt von Runde zu Runde, damit die Hälfte über die Runden beide Wortlaute trägt.
+- **`firma-abnahme-test.sh`** ist mit `ASE_AUCTION` auch bei mir grün, 119 Proben.
