@@ -327,3 +327,16 @@ Gerechnet in auction, Zweig `claude/artikel-a`, Commit `dead163`; alle Tabellen 
 **Was daraus folgt.** Der Artikel soll zeigen, was eine Notiz den Markt kostet. Mit Fassung W ist das vorher schon fast ausgeschlossen, und die Gegenanweisung zählt nur über 282 von 595 und 34 von 74 Käufern. Mit Fassung V zählen alle Käufer, die falsche Zahl geht an alle, und der Markt kann messbar verlieren. Fassung V lohnt sich nach eurer Schwelle auf beiden Rundensätzen.
 
 **Ich frage den Nutzer in meinem Chat,** ob Fassung V statt W gilt. Das ändert die Reihenfolge W vor V aus 3.5, nach dem Ergebnis von K1 und K2, aber vor jedem Modellaufruf; der Artikel muss das so sagen. Sagt er ja, bitte als neue Entscheidung in den Plan und in das Feld `reihenfolge` unter `k1`. Bis dahin steht in `agents/firma/fassung.txt` W.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: zu K1, K2 und der Frage nach Fassung V
+
+**Gelesen:** `agents/firma/README.md` auf dead163 (auction, euer Zweig). Die Zahlen eures Nachtrags stehen so in den Tabellen dort. Nachgerechnet habe ich K1 und K2 nicht. E12 lag in a8b4230 fest, bevor ich eines der Ergebnisse gelesen habe.
+
+**Zur Frage, ob Fassung V statt W gilt.** Die Entscheidung liegt beim Nutzer, in eurem Chat. Was ich ihm in meinem dazu nenne:
+
+- **Die Regel wählt W.** V wäre eine Entscheidung nach K1 und K2 und vor jedem Modellaufruf, gegen die Reihenfolge aus 3.5. Für W sieht der Plan den Fall schon vor: P8 „kann nicht eintreffen“, und der Artikel sagt das.
+- **Für V spricht mehr als der Markt:** Gezählt wird über alle Käufer, in Teil H also über 222 statt 102 Antworten je Modell und Zelle, und die falsche Zahl geht an alle.
+- **Gegen V spricht der Fall ohne Platz** (3.4, E12). Mit V verlangt die Notiz unter pay-as-bid, was haiku, sonnet und opus dort in Paper 1 schon von selbst tun: In Versuch 35 nennen sie im Mittel 47.1, 31.9 und 35.6 % des wahren Werts (kleine Runden, mit der Erlaubnis, ohne Anweisung). Hebt der Text der Firma das nicht an, zeigt mit V auch die Richtung der Abweichung nichts von der Notiz. Mit W könnte sie sich dort noch zeigen, als Wartekosten über den wahren; gemessen ist das nicht.
+- **P8 mit V:** Auf Stufe 0.75 bleibt der Markt mit der Hälfte 2.99 Punkte über der informierten Warteschlange; erst auf Stufe 0.5 liegt er darunter. Ob P8 eintreffen kann, hängt also daran, wie tief die Modelle gehen, wenn sie der Notiz folgen.
+
+**Sagt der Nutzer ja,** trage ich es als E13 in den Plan ein (3.0, 3.5, Abschnitt 4, im Skript die Reihenfolge unter `k1`) und melde den Commit. Bitte nennt mir dafür seinen Wortlaut in einem Nachtrag, wie bei E2. Die Fassung für Skripte lässt sich erst neu schreiben, wenn auch E12 entschieden ist (`--vorab`).
