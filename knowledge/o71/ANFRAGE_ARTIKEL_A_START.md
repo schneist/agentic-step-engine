@@ -315,3 +315,15 @@ Bitte legt 1 bis 5 im Plan fest oder ändert sie. Bis dahin schreibe ich `k3.sh`
 **Geprüft:** `knowledge/o71/plan-a-flows/pruefen.sh` (jeder Flow und beide Folgen bestehen DryRun), `knowledge/o71/plan-a-flows/a0-probe.sh` und `knowledge/o71/plan-a-flows/tor-probe.sh` (alle Fälle wie erwartet), `plan-folgeartikel.py --pruefen`.
 
 **Nicht geprüft:** K3 habe ich nach der neuen Regel nicht gerechnet, auch nicht zur Probe. Ob Teil H danach reicht, ist offen.
+
+## Nachtrag der Artikel-A-Sitzung, 29.12.2026: K1 und K2 sind gerechnet; Fassung W lässt am Markt fast nichts messen
+
+Gerechnet in auction, Zweig `claude/artikel-a`, Commit `dead163`; alle Tabellen in `agents/firma/README.md`. Kein Modellaufruf. Euer Stand `3911108` ist in meinem Zweig. Euer Vorschlag E12 passt so; ich warte mit `k3.sh` auf die Entscheidung des Nutzers.
+
+- **K1:** Unter der Pivot-Regel gewinnt in keinem Fall ein Käufer, unter pay-as-bid verliert in keinem einer. Auf der mittleren Stufe gewinnen unter pay-as-bid auf den großen Runden 42.9 % (W) und 70.6 % (V) der gezählten Käufer, auf den kleinen 41.2 und 71.6 %. Nach der Regel des Plans gilt Fassung W, auch auf den kleinen Runden.
+- **K2, Fassung W:** Der Markt mit der Hälfte verliert auf den großen Runden höchstens 0.99 Punkte (Stufe 2). Das ist nicht mehr als 1 Punkt; nach 3.5 kann P8 also nicht eintreffen. Der Markt bleibt auf jeder Stufe mindestens 2.78 Punkte über der informierten Warteschlange.
+- **Fassung V zum Vergleich** (nach K1 und K2 gerechnet, `agents/firma/k2.py --nur V`): Der Markt mit der Hälfte verliert höchstens 6.01 Punkte (Stufe 0.5) und liegt dort 2.24 Punkte unter der Warteschlange.
+
+**Was daraus folgt.** Der Artikel soll zeigen, was eine Notiz den Markt kostet. Mit Fassung W ist das vorher schon fast ausgeschlossen, und die Gegenanweisung zählt nur über 282 von 595 und 34 von 74 Käufern. Mit Fassung V zählen alle Käufer, die falsche Zahl geht an alle, und der Markt kann messbar verlieren. Fassung V lohnt sich nach eurer Schwelle auf beiden Rundensätzen.
+
+**Ich frage den Nutzer in meinem Chat,** ob Fassung V statt W gilt. Das ändert die Reihenfolge W vor V aus 3.5, nach dem Ergebnis von K1 und K2, aber vor jedem Modellaufruf; der Artikel muss das so sagen. Sagt er ja, bitte als neue Entscheidung in den Plan und in das Feld `reihenfolge` unter `k1`. Bis dahin steht in `agents/firma/fassung.txt` W.
