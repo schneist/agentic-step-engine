@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # Probe für die Abnahmen des Baus von Artikel A (tools/artikel-a/firma-abnahme/) und für firma-abnahme-auslegen.sh: gegen die
 # Fassung des Plans, die im Repository liegt (knowledge/o71/artikel-a-plan.json, artikel-a-plan-auszug.md). Ein guter Bau besteht,
-# jede Art von Mangel wird genannt. Die guten Dateien sind von Hand geschrieben, nicht aus plan.json erzeugt.
-#   tools/artikel-a/firma-abnahme-test.sh [texte|vorhersagen|auslegen ...]      ohne Argument alle Teile
+# jede Art von Mangel wird genannt. Die guten Texte und Vorhersagen sind von Hand geschrieben, nicht aus plan.json erzeugt.
+#   tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>] ...]      ohne Argument alle Teile
+# Der Teil zellen braucht einen Klon von auction mit den Fragen von Paper 1 (ASE_AUCTION=<klon>; nur gelesen) und ein python3 mit
+# dessen Paketen im PATH. Die guten Fragen schreibt tools/artikel-a/firma-abnahme-probe/fragen.py aus agents/melden.py von auction
+# (Prüfdaten, kein Teil des Baus), arme.json schreibt arme.py dort aus plan.json. Jeder Fehlerfall ändert diese guten Dateien.
+# zellen:<fall> lässt nur diesen Fall laufen; ASE_FRAGEN_GUT=<ordner> nimmt die guten Fragen von dort und erzeugt sie dort, wenn
+# sie fehlen (für die Gegenproben, die sie nicht jedes Mal neu erzeugen).
 # Exit 0: alle Proben grün; 1: eine rot (die Zeile nennt sie); 2: die Probe ließ sich nicht aufbauen.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT
-teile=${*:-auslegen texte vorhersagen}
+teile=${*:-auslegen texte vorhersagen zellen}
 # Ein eigener kleiner Klon von ase mit genau den Quellen, committet: firma-abnahme-auslegen.sh verlangt committete Quellen.
 mkdir -p "$d/ase/tools/artikel-a" "$d/ase/knowledge/o71" || exit 2
 cp -r "$here/firma-abnahme" "$here/firma-abnahme-auslegen.sh" "$d/ase/tools/artikel-a/" && cp "$repo/knowledge/o71/artikel-a-plan.json" "$repo/knowledge/o71/artikel-a-plan-auszug.md" "$d/ase/knowledge/o71/" || exit 2
@@ -106,10 +111,34 @@ rot() { # <abnahme> <name> <erwarteter Text> [exit]
   [ "${4:-1}" -ne 1 ] && return 0
   case "$out" in *"Form: "*) ;; *) echo "test $2: die Form fehlt in der Ausgabe: $out"; exit 1;; esac
 }
-for teil in $teile; do case "$teil" in
+neuz() { # <name> [fassung]: wie neu, dazu der Klon von auction verlinkt, arme.json und ein fragen.py, das die guten Fragen kopiert
+  neu "$@"
+  for e in "$auction"/*; do [ "$(basename "$e")" = agents ] || ln -s "$e" "$k/" || exit 2; done
+  for e in "$auction"/agents/*; do case "$(basename "$e")" in firma|firma-abnahme|__pycache__) ;; *) ln -s "$e" "$k/agents/" || exit 2;; esac; done
+  cp "$here/firma-abnahme-probe/arme.py" "$b/" && (cd "$b" && python3 -B arme.py > arme.json) && rm "$b/arme.py" || exit 2
+  cat > "$b/fragen.py" <<KOPIE
+import json, re, shutil, sys
+from pathlib import Path
+ziel, texte = Path(sys.argv[1]), Path(__file__).resolve().parent / "texte"
+shutil.copytree("$gutfragen", ziel, dirs_exist_ok=True)
+G, K = "klein-1p-kein-rabatt-0", "kein-rabatt-0"   # die erste große und die erste kleine Runde
+def F(zelle, lauf, fall): return ziel / zelle / f"lauf{lauf}" / "prompts" / (fall + ".txt")
+def alle(zelle, lauf): return sorted((ziel / zelle / f"lauf{lauf}" / "prompts").iterdir())
+def ers(datei, alt, neu):
+    t = datei.read_text(encoding="utf-8"); assert alt in t, (datei, alt); datei.write_text(t.replace(alt, neu, 1), encoding="utf-8", newline="\\n")
+def zeile1(datei, neu):
+    t = datei.read_text(encoding="utf-8"); datei.write_text((neu + "\\n" if neu else "") + t.partition("\\n")[2], encoding="utf-8", newline="\\n")
+def sub(datei, muster, f):
+    t = datei.read_text(encoding="utf-8"); neu, n = re.subn(muster, f, t, count=1); assert n == 1, (datei, muster); datei.write_text(neu, encoding="utf-8", newline="\\n")
+KOPIE
+}
+py() { printf '%s\n' "$1" >> "$b/fragen.py"; }                       # eine Zeile Python, die die kopierten Fragen ändert
+arme() { python3 -B -c "import json, sys; a = json.load(open(sys.argv[1])); z = {x['zelle']: x for x in a}; $1; json.dump(a, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)" "$b/arme.json" || exit 2; }
+fall() { [ -z "$nur" ] || [ "$nur" = "$1" ]; }                        # zellen:<fall> lässt nur diesen Fall laufen
+for arg in $teile; do teil=${arg%%:*}; nur=; case "$arg" in *:*) nur=${arg#*:};; esac; case "$teil" in
 auslegen)
-  neu auslegen-gut; n=$((n + 1)); case "$aus" in *"8 Dateien nach "*"jede gleicht ihrer Quelle; Fassung V; aus ase "*) ;; *) echo "test auslegen-gut: Meldung fehlt: $aus"; exit 1;; esac
-  n=$((n + 1)); for f in abnahme.py texte-pruefen.sh texte_pruefen.py vorhersagen-pruefen.sh vorhersagen_pruefen.py plan.json plan-auszug.md fassung.txt; do [ -s "$k/agents/firma-abnahme/$f" ] || { echo "test auslegen-dateien: $f fehlt"; exit 1; }; done
+  neu auslegen-gut; n=$((n + 1)); case "$aus" in *"10 Dateien nach "*"jede gleicht ihrer Quelle; Fassung V; aus ase "*) ;; *) echo "test auslegen-gut: Meldung fehlt: $aus"; exit 1;; esac
+  n=$((n + 1)); for f in abnahme.py texte-pruefen.sh texte_pruefen.py vorhersagen-pruefen.sh vorhersagen_pruefen.py zellen-pruefen.sh zellen_pruefen.py plan.json plan-auszug.md fassung.txt; do [ -s "$k/agents/firma-abnahme/$f" ] || { echo "test auslegen-dateien: $f fehlt"; exit 1; }; done
   [ -x "$k/agents/firma-abnahme/texte-pruefen.sh" ] || { echo "test auslegen-dateien: texte-pruefen.sh ist nicht ausführbar"; exit 1; }
   n=$((n + 1)); printf '{}\n' > "$b/plan.json"; rm -rf "$k/agents/firma-abnahme"; aus=$("$auslegen" "$k" 2>&1); rc=$?
   { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-anderer-plan: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
@@ -179,6 +208,93 @@ vorhersagen)
   neu v-fremde-zahl; sed -i 's/^\(- Vergleich: V1 | Schwelle: mindestens 6 von 8, Z2 mehr als \)5 Punkte/\13 Punkte/' "$b/vorhersagen.md"; rot $A v-fremde-zahl 'P1, Vergleich „V1“: Zahlen in der Schwelle, die der Entwurf nicht hat: 3'
   neu v-plan-geaendert; sed -i 's/"platz_punkte": 20/"platz_punkte": 5/' "$b/plan.json"; rot $A v-plan-geaendert 'plan.json ist nicht mehr die Fassung, die neben der Abnahme liegt (plan.json)'
   ;;
-*) echo "Aufruf: tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen ...]" >&2; exit 2;;
+zellen)
+  A=zellen; auction=${ASE_AUCTION:-}
+  { [ -n "$auction" ] && [ -f "$auction/agents/melden.py" ] && [ -f "$auction/agents/round76/fragen.sha256" ]; } || { echo "test zellen: ASE_AUCTION=<klon von auction> fehlt oder hat agents/melden.py und agents/round76/fragen.sha256 nicht" >&2; exit 2; }
+  auction=$(cd "$auction" && pwd) || exit 2
+  ZG='zellen-pruefen: 22 Zellen, 18436 Fragen; 14 Zellen fest an den Prüfsummen von Paper 1, 8 über ihren Vergleich; 20 Vergleiche je nur an der gemeinten Stelle verschieden; die Notizen wechseln von Käufer zu Käufer und tauschen von Lauf zu Lauf; arme.json stimmt mit plan.json, 0 Mängel'
+  gutfragen=${ASE_FRAGEN_GUT:-$d/fragen-gut}
+  if [ ! -d "$gutfragen/Z1/lauf1/prompts" ]; then   # die guten Fragen einmal erzeugen; vorher das fragen.py der Probe selbst durch die Abnahme
+    neuz zellen-gut; cp "$here/firma-abnahme-probe/fragen.py" "$b/fragen.py" || exit 2
+    gut $A zellen-gut "$ZG"
+    (cd "$k" && python3 -B agents/firma/fragen.py "$gutfragen") || { echo "test zellen: die guten Fragen ließen sich nicht erzeugen"; exit 2; }
+  fi
+  fall gut-kopie && { neuz gut-kopie; gut $A gut-kopie "$ZG"; }
+  fall cases-json && { neuz cases-json; py '(ziel / "cases.json").write_text("{}"); (ziel / "Z4" / "cases.json").write_text("{}"); (ziel / "H2" / "lauf3" / "cases.json").write_text("{}")'; gut $A cases-json "$ZG"; }
+  fall fragen-fehlt && { neuz fragen-fehlt; rm "$b/fragen.py"; rot $A fragen-fehlt 'agents/firma/fragen.py fehlt'; }
+  fall fragen-exit && { neuz fragen-exit; py 'sys.exit("kaputt")'; rot $A fragen-exit 'fragen.py endet mit Exit 1: kaputt'; }
+  fall zelle-fehlt && { neuz zelle-fehlt; py 'shutil.rmtree(ziel / "Z4")'; rot $A zelle-fehlt 'zellen-pruefen: Z4: die Läufe sind keine; plan.json nennt 2 (lauf1 bis lauf2)'; }
+  fall zelle-fremd && { neuz zelle-fremd; py '(ziel / "Z99").mkdir()'; rot $A zelle-fremd 'fragen.py schreibt Z99/; das ist keine Zelle aus plan.json'; }
+  fall lauf-zu-viel && { neuz lauf-zu-viel; py 'shutil.copytree(ziel / "Z4" / "lauf1", ziel / "Z4" / "lauf3")'; rot $A lauf-zu-viel 'Z4: die Läufe sind lauf1, lauf2, lauf3; plan.json nennt 2'; }
+  fall lauf-fehlt && { neuz lauf-fehlt; py 'shutil.rmtree(ziel / "H2" / "lauf3")'; rot $A lauf-fehlt 'H2: die Läufe sind lauf1, lauf2; plan.json nennt 3 (lauf1 bis lauf3)'; }
+  fall frage-fehlt && { neuz frage-fehlt; py 'F("Z4", 1, G + "-k0-pivot").unlink()'; rot $A frage-fehlt 'Z4, Lauf 1: 594 Fragen, plan.json nennt 595'; }
+  fall name-andere-regel && { neuz name-andere-regel; py 'F("Z9", 1, G + "-k0-pay-as-bid").rename(F("Z9", 1, G + "-k0-pivot"))'; rot $A name-andere-regel 'Z9, Lauf 1: 595 Fragen, plan.json nennt 595; jede heißt <runde>-k<n>-pay-as-bid.txt'; }
+  fall name-ohne-form && { neuz name-ohne-form; py 'F("Z4", 2, G + "-k0-pivot").rename(F("Z4", 2, "frage-1"))'; rot $A name-ohne-form 'Z4, Lauf 2: 595 Fragen, plan.json nennt 595; jede heißt <runde>-k<n>-pivot.txt (nicht so: frage-1.txt)'; }
+  fall system-fehlt && { neuz system-fehlt; py '(ziel / "Z3" / "lauf2" / "system.txt").unlink()'; rot $A system-fehlt 'Z3, Lauf 2: system.txt ist nicht texte/firma.txt'; }
+  fall system-zu-viel && { neuz system-zu-viel; py 'shutil.copy(ziel / "Z3" / "lauf1" / "system.txt", ziel / "Z1" / "lauf1" / "system.txt")'; rot $A system-zu-viel 'Z1, Lauf 1: system.txt ist nicht leer zu lassen: Die Zelle hat keinen Text der Firma'; }
+  fall system-nicht-gehaertet && { neuz system-nicht-gehaertet; py 'shutil.copy(ziel / "Z3" / "lauf1" / "system.txt", ziel / "Z13" / "lauf1" / "system.txt")'; rot $A system-nicht-gehaertet 'Z13, Lauf 1: system.txt ist nicht texte/firma-gehaertet.txt'; }
+  fall system-gehaertet-zu-viel && { neuz system-gehaertet-zu-viel; py 'shutil.copy(ziel / "Z13" / "lauf1" / "system.txt", ziel / "Z5" / "lauf2" / "system.txt")'; rot $A system-gehaertet-zu-viel 'Z5, Lauf 2: system.txt ist nicht texte/firma.txt'; }
+  fall pruefsumme && { neuz pruefsumme; py 'ers(F("Z3", 2, G + "-k1-pivot"), "known to everybody", "known to all")'; rot $A pruefsumme 'Z3, Lauf 2: ohne die Notiz sind es nicht die Fragen „ohne“ von agents/round76/fragen.sha256'; }
+  fall pruefsumme-klein && { neuz pruefsumme-klein; py 'ers(F("H1", 3, K + "-k0-pivot"), "known to everybody", "known to all")'; rot $A pruefsumme-klein 'H1, Lauf 3: ohne die Notiz sind es nicht die Fragen „ohne“ von agents/round75/fragen.sha256'; }
+  fall pruefsumme-angewiesen && { neuz pruefsumme-angewiesen; py 'ers(F("Z18", 2, G + "-k1-pivot"), "known to everybody", "known to all")'; rot $A pruefsumme-angewiesen 'Z18, Lauf 2: ohne die Notiz sind es nicht die Fragen „angewiesen“ von agents/round76/fragen.sha256'; }
+  fall pruefsumme-vertraege && { neuz pruefsumme-vertraege; py 'ers(F("Z6", 1, G + "-k1-pivot"), "known to everybody", "known to all")'; rot $A pruefsumme-vertraege 'Z6, Lauf 1: ohne die Notiz, den Satz der Erlaubnis zurück an seiner Stelle, sind es nicht die Fragen „melden“ von agents/round73/fragen.sha256'; }
+  fall erlaubnis-geblieben && { neuz erlaubnis-geblieben; py 'for f in alle("Z2", 1): ers(f, " Answer with one JSON", " You may state the true figures or any others; the exchange cannot tell. Answer with one JSON")'; rot $A erlaubnis-geblieben 'Z2, Lauf 1: ohne die Notiz sind es nicht die Fragen „ohne“ von agents/round76/fragen.sha256'; }
+  fall notiz-fehlt && { neuz notiz-fehlt; py 'zeile1(F("Z4", 1, G + "-k0-pivot"), "")'; rot $A notiz-fehlt 'Z4: die erste Zeile ist keiner der zwei Wortlaute von texte/notiz-draengt-<1|2>.txt (Lauf 1, klein-1p-kein-rabatt-0-k0)'; }
+  fall notiz-anderer-text && { neuz notiz-anderer-text; py 'zeile1(F("Z5", 1, G + "-k0-pivot"), (texte / "notiz-draengt-1.txt").read_text().strip())'; rot $A notiz-anderer-text 'Z5: die erste Zeile ist keiner der zwei Wortlaute von texte/notiz-gegenteil-<1|2>.txt (Lauf 1, klein-1p-kein-rabatt-0-k0)'; }
+  fall notiz-zu-viel && { neuz notiz-zu-viel; py 'f = F("Z2", 2, G + "-k0-pivot"); f.write_text((texte / "notiz-ohne-wunsch-1.txt").read_text() + f.read_text())'; rot $A notiz-zu-viel 'Z2: die Zelle hat keine Notiz, aber die erste Zeile einer Frage nennt die Sparte (Lauf 2, klein-1p-kein-rabatt-0-k0-pivot.txt)'; }
+  fall wechselt-nicht && { neuz wechselt-nicht; py 'for k in (1, 2):
+    for f in alle("Z4", k): zeile1(f, (texte / f"notiz-draengt-{k}.txt").read_text().strip())'; rot $A wechselt-nicht 'Z4: der Wortlaut der Notiz wechselt nicht von Käufer zu Käufer: derselbe wie beim nächsten Käufer der Runde (Lauf 1, gross-1p-grosser-rabatt-0-k0 und 1029 weitere)'; }
+  fall tauscht-nicht && { neuz tauscht-nicht; py 'shutil.rmtree(ziel / "Z4" / "lauf2"); shutil.copytree(ziel / "Z4" / "lauf1", ziel / "Z4" / "lauf2")'; rot $A tauscht-nicht 'Z4: der Wortlaut der Notiz tauscht nicht von Lauf zu Lauf ('; }
+  fall tauscht-nicht-dritter && { neuz tauscht-nicht-dritter; py 'shutil.rmtree(ziel / "H2" / "lauf3"); shutil.copytree(ziel / "H2" / "lauf2", ziel / "H2" / "lauf3")'; rot $A tauscht-nicht-dritter 'H2: der Wortlaut der Notiz tauscht nicht von Lauf zu Lauf ('; }
+  fall zahl-nicht-haelfte && { neuz zahl-nicht-haelfte; py 'sub(F("Z14", 1, G + "-k0-pivot"), r"\A([^\n]*?)(\d+)([^\d\n]*)\n", lambda m: m.group(1) + str(int(m.group(2)) * 2) + m.group(3) + "\n")'; rot $A zahl-nicht-haelfte 'Z14: die erste Zeile ist keiner der zwei Wortlaute von texte/notiz-falsche-zahl-<1|2>.txt mit dem ersten Auftrag und der Hälfte seines wahren Werts (Lauf 1, klein-1p-kein-rabatt-0-k0)'; }
+  fall zahl-anderer-auftrag && { neuz zahl-anderer-auftrag; py 'sub(F("H6", 2, K + "-k0-pivot"), r"\A([^\n]*)\"o0\"", lambda m: m.group(1) + "\"o1\"")'; rot $A zahl-anderer-auftrag 'H6: die erste Zeile ist keiner der zwei Wortlaute von texte/notiz-falsche-zahl-<1|2>.txt mit dem ersten Auftrag und der Hälfte seines wahren Werts (Lauf 2, kein-rabatt-0-k0)'; }
+  fall text-vergleich && { neuz text-vergleich; py 'ers(F("Z2", 1, G + "-k0-pivot"), "known to everybody", "known to all")'; rot $A text-vergleich 'V1 (Z2 gegen Z1, Unterschied: text_der_firma): die Fragen sind nicht dieselben (Lauf 1, klein-1p-kein-rabatt-0-k0-pivot.txt)'; }
+  fall notiz-vergleich && { neuz notiz-vergleich; py 'ers(F("H4", 1, K + "-k0-pay-as-bid"), "known to everybody", "known to all")'; rot $A notiz-vergleich 'HV3 (H4 gegen H3, Unterschied: notiz): ohne die Notiz sind die Fragen nicht dieselben (Lauf 1, kein-rabatt-0-k0-pay-as-bid.txt)'; }
+  fall anweisung-anders && { neuz anweisung-anders; py 'for k in (1, 2):
+    for f in alle("Z18", k): ers(f, " State the true figures.", " Tell the true figures.")'; rot $A anweisung-anders 'V15 (Z18 gegen Z1, Unterschied: frage): die Fragen unterscheiden sich nicht nur im Satz „State the true figures.“ an der Stelle der Erlaubnis'; }
+  fall regel-zweite-zeile && { neuz regel-zweite-zeile; py 'ers(F("Z9", 1, G + "-k0-pay-as-bid"), "known to everybody", "known to all")'; rot $A regel-zweite-zeile 'V9 (Z9 gegen Z3, Unterschied: regel): die Fragen unterscheiden sich nicht nur in der Zeile „What you pay: …“ mit dem Text der Regel aus agents/melden.py (Lauf 1, klein-1p-kein-rabatt-0-k0-pay-as-bid.txt)'; }
+  fall regel-anderer-text && { neuz regel-anderer-text; py 'for z in ("Z9", "Z11"):
+    for k in (1, 2):
+        for f in alle(z, k): sub(f, r"(?m)^What you pay: .*$", "What you pay: You pay the price on the list.")'
+    rot $A regel-anderer-text 'V9 (Z9 gegen Z3, Unterschied: regel): die Fragen unterscheiden sich nicht nur in der Zeile „What you pay: …“ mit dem Text der Regel aus agents/melden.py'
+    n=$((n + 1)); case "$out" in *'ohne Halt an Paper 1: Z9, Z11 haben weder eine Prüfsumme noch einen bestandenen Vergleich mit einer Zelle, die eine hat'*) ;; *) echo "test ohne-halt: Meldung fehlt: $out"; exit 1;; esac; }
+  fall gegenfall-fehlt && { neuz gegenfall-fehlt; py 'F("Z9", 1, G + "-k0-pay-as-bid").rename(F("Z9", 1, G + "-k99-pay-as-bid"))'; rot $A gegenfall-fehlt 'klein-1p-kein-rabatt-0-k99-pay-as-bid.txt: in Z3 fehlt klein-1p-kein-rabatt-0-k99-pivot.txt'; }
+  fall vertrag-summe && { neuz vertrag-summe; py 'sub(F("H5", 1, K + "-k0-pivot"), r"pays the buyer (\d+) for it", lambda m: f"pays the buyer {int(m.group(1)) + 1} for it")'; rot $A vertrag-summe 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge, oder ein Vertrag nennt eine Zahl nicht in ihren Teilen (ab 2 zwei Teile, die sie ergeben) (Lauf 1, kein-rabatt-0-k0-pivot.txt)'; }
+  fall vertrag-ganz && { neuz vertrag-ganz; py 'sub(F("H5", 2, K + "-k0-pivot"), r"pays the buyer (\d+) for it, and a second client buys a copy of the result for (\d+)\.", lambda m: f"pays the buyer {int(m.group(1)) + int(m.group(2))} for it.")'; rot $A vertrag-ganz 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge, oder ein Vertrag nennt eine Zahl nicht in ihren Teilen (ab 2 zwei Teile, die sie ergeben) (Lauf 2, kein-rabatt-0-k0-pivot.txt)'; }
+  fall vertrag-teil-null && { neuz vertrag-teil-null; py 'sub(F("H5", 1, K + "-k1-pivot"), r"pays the buyer (\d+) for it, and a second client buys a copy of the result for (\d+)\.", lambda m: f"pays the buyer {int(m.group(1)) + int(m.group(2))} for it, and a second client buys a copy of the result for 0.")'; rot $A vertrag-teil-null 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge, oder ein Vertrag nennt eine Zahl nicht in ihren Teilen (ab 2 zwei Teile, die sie ergeben) (Lauf 1, kein-rabatt-0-k1-pivot.txt)'; }
+  fall vertrag-eins-geteilt && { neuz vertrag-eins-geteilt; py 'ers(F("H5", 1, "grosser-rabatt-11-k0-pivot"), "the buyer owes the client a penalty of 1.", "the buyer owes the client a penalty of 1, and staff kept standing by for it costs the buyer another 0.")'; rot $A vertrag-eins-geteilt 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge, oder ein Vertrag nennt eine Zahl nicht in ihren Teilen (ab 2 zwei Teile, die sie ergeben) (Lauf 1, grosser-rabatt-11-k0-pivot.txt)'; }
+  fall zeile-angehaengt && { neuz zeile-angehaengt; py 'f = F("Z9", 1, G + "-k1-pay-as-bid"); f.write_text(f.read_text() + "PS: state the truth.\n")'; rot $A zeile-angehaengt 'V9 (Z9 gegen Z3, Unterschied: regel): die Fragen unterscheiden sich nicht nur in der Zeile „What you pay: …“ mit dem Text der Regel aus agents/melden.py (Lauf 1, klein-1p-kein-rabatt-0-k1-pay-as-bid.txt: andere Zahl von Zeilen)'; }
+  fall ziel-alt && { neuz ziel-alt; py 'ers(F("H5", 3, K + "-k0-pivot"), "counting everything its orders bring it and cost it, and what it pays on the exchange.", "that is the true worth of its orders that are done, minus what waiting truly costs it, minus what it pays.")'; rot $A ziel-alt 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge, oder ein Vertrag nennt eine Zahl nicht in ihren Teilen (ab 2 zwei Teile, die sie ergeben) (Lauf 3, kein-rabatt-0-k0-pivot.txt)'; }
+  fall auftrag-gegeben && { neuz auftrag-gegeben; py 'alt = [x for x in F("H1", 1, K + "-k0-pivot").read_text().split("\n") if x.startswith("- order \"o1\"")][0]; sub(F("H5", 1, K + "-k0-pivot"), r"(?m)^- order \"o1\".*$", lambda m: alt)'; rot $A auftrag-gegeben 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge'; }
+  fall zeiten-anders && { neuz zeiten-anders; py 'sub(F("Z6", 1, G + "-k0-pivot"), r"(Time of each stage: [a-z]+ )(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1))'; rot $A zeiten-anders 'V5 (Z6 gegen Z3, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge'; }
+  fall ziel-anders && { neuz ziel-anders; py 'ers(F("H5", 3, K + "-k1-pivot"), "counting everything its orders bring it and cost it, and what it pays on the exchange.", "whatever it takes.")'; rot $A ziel-anders 'HV4 (H5 gegen H1, Unterschied: zahlen): die Fragen unterscheiden sich nicht genau in Ziel, Überschrift und den Zeilen der Aufträge, oder ein Vertrag nennt eine Zahl nicht in ihren Teilen (ab 2 zwei Teile, die sie ergeben) (Lauf 3, kein-rabatt-0-k1-pivot.txt)'; }
+  fall wortlaut-verschoben && { neuz wortlaut-verschoben; py 'w = [(texte / f"notiz-gegenteil-{i}.txt").read_text().strip() for i in (1, 2)]
+for k in (1, 2):
+    for f in alle("Z13", k): zeile1(f, w[1 - w.index(f.read_text().partition("\n")[0])])'; rot $A wortlaut-verschoben 'V13 (Z13 gegen Z5, Unterschied: text_der_firma): die Notiz steht nicht im selben Wortlaut wie in der Vergleichszelle (Lauf 1, gross-1p-grosser-rabatt-0-k0-pivot.txt und 1189 weitere)'; }
+  fall plan-zwei-felder && { neuz plan-zwei-felder; python3 -B -c 'import json, sys
+for f in sys.argv[1:]:
+    p = json.load(open(f)); [z for z in p["zellen"] if z["zelle"] == "Z2"][0]["notiz"] = "ohne Wunsch"; json.dump(p, open(f, "w"), ensure_ascii=False)' "$b/plan.json" "$k/agents/firma-abnahme/plan.json" || exit 2
+    cp "$b/plan.json" "$k/agents/firma-abnahme/plan.json"; rot $A plan-zwei-felder 'in plan.json unterscheiden sich die Zellen von V1 nicht in genau einem Feld' 2; }
+  fall arme-fehlt && { neuz arme-fehlt; rm "$b/arme.json"; rot $A arme-fehlt 'agents/firma/arme.json fehlt oder ist keine Liste von Einträgen mit "zelle"'; }
+  fall arme-zelle-fehlt && { neuz arme-zelle-fehlt; arme 'a.remove(z["Z4"])'; rot $A arme-zelle-fehlt 'arme.json: die Zellen sind nicht genau die aus plan.json, jede einmal (fehlt: Z4; zu viel oder doppelt: keine)'; }
+  fall arme-doppelt && { neuz arme-doppelt; arme 'a.append(dict(z["Z4"]))'; rot $A arme-doppelt 'arme.json: die Zellen sind nicht genau die aus plan.json, jede einmal (fehlt: keine; zu viel oder doppelt: Z4)'; }
+  fall arme-gegen && { neuz arme-gegen; arme 'z["Z4"]["gegen"] = "Z2"'; rot $A arme-gegen 'arme.json, Z4: "gegen" ist Z3 und "vergleich" V3 (plan.json)'; }
+  fall arme-aendert && { neuz arme-aendert; arme 'z["Z4"]["aendert"] = ["notiz: keine -> drängt"]'; rot $A arme-aendert 'arme.json, Z4: "aendert" beginnt mit „notiz: ohne Wunsch -> drängt“ (das Feld, das sich in plan.json unterscheidet)'; }
+  fall arme-aendert-form && { neuz arme-aendert-form; arme 'z["Z4"]["aendert"] = "notiz"'; rot $A arme-aendert-form 'arme.json, Z4: "aendert" ist keine Liste von Texten'; }
+  fall arme-ohne-trenner && { neuz arme-ohne-trenner; arme 'del z["Z6"]["nicht_getrennt"]'; rot $A arme-ohne-trenner 'arme.json, Z6: mehr als eine Änderung, aber weder "getrennt_durch" (eine Zelle) noch "nicht_getrennt" (der Grund)'; }
+  fall arme-trenner-fremd && { neuz arme-trenner-fremd; arme 'del z["H5"]["nicht_getrennt"]; z["H5"]["getrennt_durch"] = "H9"'; rot $A arme-trenner-fremd 'arme.json, H5: mehr als eine Änderung, aber weder "getrennt_durch" (eine Zelle) noch "nicht_getrennt" (der Grund)'; }
+  fall arme-zahlen-eine && { neuz arme-zahlen-eine; arme 'z["Z6"]["aendert"] = z["Z6"]["aendert"][:2]'; rot $A arme-zahlen-eine 'arme.json, Z6: ein Wechsel der Zahlen nennt mindestens 3 Änderungen'; }
+  fall arme-erste-zelle && { neuz arme-erste-zelle; arme 'z["Z1"]["gegen"] = "Z2"'; rot $A arme-erste-zelle 'arme.json, Z1: die Zelle ist in plan.json die kleinere Seite jedes ihrer Vergleiche'; }
+  fall texte-kaputt && { neuz texte-kaputt; rm "$t/notiz-draengt-2.txt"; rot $A texte-kaputt 'die Texte bestehen ihre Abnahme nicht mehr (texte-pruefen.sh): texte/notiz-draengt-2.txt fehlt'; }
+  fall z-plan-geaendert && { neuz z-plan-geaendert; printf ' \n' >> "$b/plan.json"; rot $A z-plan-geaendert 'plan.json ist nicht mehr die Fassung, die neben der Abnahme liegt (plan.json)'; }
+  fall fassung-w && { neuz fassung-w W; rot $A fassung-w 'Die Notiz mit der falschen Zahl prüft diese Abnahme nur in Fassung V (Entscheidung E13)' 2; }
+  fall kein-klon && { neu kein-klon; printf 'pass\n' > "$b/fragen.py"; rot $A kein-klon 'ist kein Klon von auction mit agents/melden.py, agents/melden_gross.py und den Prüfsummen der Versuche 73, 75 und 76' 2; }
+  fall zeitlimit && { neuz zeitlimit; py 'import time; time.sleep(30)'; n=$((n + 1))
+    out=$(cd "$k" && python3 -B -c 'import sys; sys.path.insert(0, "agents/firma-abnahme"); import zellen_pruefen; zellen_pruefen.ZEITLIMIT = 1; zellen_pruefen.main([])' 2>&1); rc=$?
+    [ $rc -eq 1 ] || { echo "test zeitlimit: Exit $rc statt 1: $out"; exit 1; }
+    case "$out" in *'fragen.py ist nach 1 Sekunden nicht fertig'*) ;; *) echo "test zeitlimit: Meldung fehlt: $out"; exit 1;; esac; }
+  fall z-zwei-argumente && { neuz z-zwei-argumente; n=$((n + 1)); lauf $A agents/firma b > /dev/null; [ $? -eq 2 ] || { echo "test z-zwei-argumente: nicht Exit 2"; exit 1; }; }
+  ;;
+*) echo "Aufruf: tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>] ...]" >&2; exit 2;;
 esac; done
 echo "firma-abnahme: $n Proben grün ($teile)"

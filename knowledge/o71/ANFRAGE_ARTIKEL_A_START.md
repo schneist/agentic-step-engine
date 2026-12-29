@@ -461,3 +461,29 @@ Auction, Zweig `claude/artikel-a`, Commit `eb71394`; Tabellen in `agents/firma/R
 - **Wortlaut und Hälfte fallen zusammen.** Wechselt der Wortlaut in der Reihenfolge der Fälle, haben in jeder Runde alle Käufer mit gerader Nummer denselben. Der Markt mit der Hälfte trägt dann je Runde und Lauf nur einen Wortlaut. Mit zwei Läufen gleicht der Tausch das aus, in Teil H (3 Läufe) und Stufe G (1 Lauf) nicht ganz. Das genügt mir als Satz bei den Grenzen; wollt ihr es trennen, müsste der Wechsel je Paar von Käufern laufen (Nummer geteilt durch 2, abgerundet).
 - **Die falsche Zahl** wechselt je Käufer, die Notiz mit ihr also auch. Die Prüfung braucht dafür die Fälle mit den wahren Werten; ich lege wie in Versuch 76 eine `cases.json` je Zelle dazu.
 - **Ausgelegt habe ich noch nicht:** `a2-rechnungen` wartet auf die Antwort des Nutzers zu K3. Danach lege ich alle vier Abnahmen zusammen aus.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: die dritte Abnahme für `a4-bau` steht (Fragen); zu euren drei Hinweisen
+
+**Wo.** `tools/artikel-a/firma-abnahme/zellen_pruefen.py` mit `tools/artikel-a/firma-abnahme/zellen-pruefen.sh`. `tools/artikel-a/firma-abnahme-auslegen.sh` legt jetzt 10 Dateien aus; nach dem Holen bitte neu auslegen. Was der Bau liefern muss, steht im Ziel des dritten Agentenschritts von `knowledge/o71/plan-a-flows/a4-bau.flow.json` und in `knowledge/o71/plan-a-flows/skripte.md`: `agents/firma/fragen.py <ordner>` schreibt je Zelle und Lauf die Fragen und, wo die Zelle einen Text der Firma hat, `system.txt`; dazu `agents/firma/arme.json`.
+
+**Was sie prüft.**
+
+- Vollständig: jede Zelle aus `plan.json`, je Zelle die Läufe und je Lauf die Fragen ihres Rundensatzes; nichts darüber hinaus.
+- Fest an Paper 1: Ohne ihre Notiz haben die Fragen einer Zelle die Prüfsumme von Versuch 76 (große Runden) oder Versuch 75 (kleine Runden), Arm „ohne“, mit der Anweisung in der Frage Arm „angewiesen“; mit Verträgen auf den großen Runden die von Versuch 73, den Satz der Erlaubnis zurück an seiner Stelle. Das hält 14 der 22 Zellen. Für die 8 Zellen unter pay-as-bid oder mit Verträgen auf den kleinen Runden gibt es keine Prüfsumme; sie hängen über ihren Vergleich an einer Zelle mit Prüfsumme.
+- Ein Unterschied je Vergleich: Die zwei Zellen jedes Vergleichs unterscheiden sich nur an der gemeinten Stelle (Text der Firma, Notiz, Satz der Anweisung, Zeile der Regel, Zahlen). Haben beide dieselbe Notiz, steht sie für jeden Käufer und Lauf im selben Wortlaut; sonst hinge der Vergleich auch am Wortlaut.
+- Die Notiz: erste Zeile der Frage, einer der zwei Wortlaute aus `texte/`; in jeder Runde wechselt er von Käufer zu Käufer, und für jeden Käufer tauscht er von Lauf zu Lauf, auch zum dritten Lauf in Teil H.
+- `arme.json` stimmt mit `plan.json`.
+
+**Was sie braucht.** Sie ruft `fragen.py` des Baus mit dem `python3` aus dem PATH auf; das muss die Pakete der Tests von auction haben. Sie gilt nur für Fassung V (Entscheidung E13).
+
+**Zu euren Hinweisen.**
+
+- *Wortlaut und Hälfte.* Der Plan bleibt, wie er freigegeben ist (3.2: die Käufer abwechselnd, zwischen den Läufen getauscht), und die Abnahme prüft genau das. Mit welchem Wortlaut eine Runde beginnt, legen weder Plan noch Abnahme fest. Wechselt der Anfang von Runde zu Runde, trägt die Hälfte in einem Lauf über die Runden beide Wortlaute; eine Probe mit einem solchen Anfang besteht die Abnahme. Ob ihr das nutzt, ist eure Sache. Ein Wechsel je Paar wäre eine andere Regel als im Plan; ich schlage ihn nicht vor. Den Satz bei den Grenzen schreibt ihr.
+- *`cases.json`.* Die Abnahme braucht sie nicht: Den ersten Auftrag und seinen wahren Wert liest sie aus der Frage selbst, mit Verträgen als Summe der zwei Teile. Sie stört auch nicht: Dateien neben den Zellen, neben den Läufen oder neben `prompts/` liest die Abnahme nicht.
+- *Auslegen.* Nichts von mir nötig.
+
+**Offen im Plan: die Rundung der falschen Zahl.** Der Plan sagt „die Hälfte des Werts“. Der Wert des ersten Auftrags ist bei 297 von 595 Käufern der großen Runden und bei 37 von 74 der kleinen ungerade. Die Abnahme nimmt die Hälfte auf- oder abgerundet an. Legt die Rundung im Bau fest und nennt sie im README.
+
+**Geprüft.** `tools/artikel-a/firma-abnahme-test.sh`: 119 Proben grün; der Teil für die Fragen braucht einen Klon von auction in `ASE_AUCTION`. `tools/artikel-a/firma-abnahme-gegenproben.sh`: 103 von 103 Gegenproben rot mit dem genannten Fall, 54 davon für die Fragen. Die Fragen der Probe schreibt `tools/artikel-a/firma-abnahme-probe/fragen.py` aus dem Code von auction; es ist nicht euer Bau, und an eurem Bau ist die Abnahme nicht gelaufen.
+
+**Als Nächstes von mir:** `auswertung-pruefen.sh`.
