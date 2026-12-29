@@ -408,14 +408,14 @@ Die Vergleiche mit Verträgen unter pay-as-bid stehen seit Entscheidung E2 in Te
 
 ### 3.15 Der Plan als Flows
 
-Seit dem 28.12. steht jeder Schritt, der Arbeit ist, als Flow von ase da: [plan-a-flows/](plan-a-flows/README.md). `plan-a-flows/bauen.py` erzeugt die Flows aus diesem Plan, `ase plan` prüft und erklärt jeden ohne Modell (`plan-a-flows/pruefen.sh`). Mit einem Modell ist keiner gelaufen. Die Skripte, die sie aufrufen, sind bis auf das Skript dieses Plans und die Abnahme der Entscheidungen noch zu schreiben; was jedes leistet und wie es endet, steht in [plan-a-flows/skripte.md](plan-a-flows/skripte.md).
+Seit dem 28.12. steht jeder Schritt, der Arbeit ist, als Flow von ase da: [plan-a-flows/](plan-a-flows/README.md). `plan-a-flows/bauen.py` erzeugt die Flows aus diesem Plan, `ase plan` prüft und erklärt jeden ohne Modell (`plan-a-flows/pruefen.sh`). Mit einem Modell ist bisher nur `a0-freigabe` gelaufen (29.12., Artikel-A-Sitzung; ihr Nachtrag zur Freigabe in `ANFRAGE_ARTIKEL_A_START.md`). Von den Skripten, die die Flows aufrufen, sind die meisten noch zu schreiben. Welche in ase dastehen, sagt die Spalte „Wer“ in [plan-a-flows/skripte.md](plan-a-flows/skripte.md) („vorhanden“); dort steht auch, was jedes leistet und wie es endet. Die Abnahmen des Baus liegen in ase unter `tools/artikel-a/firma-abnahme/` und kommen mit `tools/artikel-a/firma-abnahme-auslegen.sh` in den Klon von auction.
 
 | Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |
 |---|---|---|---|---|---|---|---|
 | `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 9 | 1 | 2 | 64 |
 | `a2-rechnungen` | S2 | auction | Artikel-A-Sitzung | 1 | 0 | 4 | 12 |
 | `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 32 |
-| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 595 |
+| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 596 |
 | `a5-lesen` | S5 | auction | Review-Sitzung | 0 | 2 | 1 | 53 |
 | `a6-acht` | S6 | auction | Artikel-A-Sitzung | 2 | 0 | 6 | 36 |
 | `a6-teil-h` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 2 | 0 | 8 | 68 |
@@ -425,7 +425,7 @@ Seit dem 28.12. steht jeder Schritt, der Arbeit ist, als Flow von ase da: [plan-
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
 | `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 3 vorhanden und 34 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 5 in ase vorhanden; was im Klon von auction schon steht, sieht diese Zählung nicht. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 - **Feste Schritte** sind Aufrufe von Skripten; ein Tor nach jedem bricht ab, wenn es scheitert. K1 ohne eine Fassung, die sich auf den großen Runden unter pay-as-bid lohnt, bricht `a2-rechnungen` mit dem Satz aus 3.5 ab.
 - **Wo ein Urteil nötig ist,** steht ein Agentenschritt mit enger Hülle (eine Datei oder ein Ordner) und einer Abnahme durch ein Skript. Die Abnahmen des Baus schreibt die Review-Sitzung vor dem Bau; sie liegen dort, wohin kein Agentenschritt schreiben darf. Nach jeder Abnahme steht ein Tor: Scheitert sie in jedem Durchlauf, bricht der Flow ab (seit dem 28.12.; davor gab `a0-freigabe` eine dreimal abgelehnte Datei frei, Fund der Artikel-A-Sitzung). `plan-a-flows/a0-probe.sh` lässt `a0-freigabe` dafür ohne Modell laufen, mit richtiger und mit falscher Datei.

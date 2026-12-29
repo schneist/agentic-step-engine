@@ -106,6 +106,41 @@
         "origin": "Human"
       },
       {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "FileExists",
+              "path": "agents/firma-abnahme/plan.json"
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "FileExists",
+                "path": "agents/firma-abnahme/plan-auszug.md"
+              },
+              "q": {
+                "type": "FileExists",
+                "path": "agents/firma-abnahme/fassung.txt"
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahmen des Baus sind nicht ausgelegt: Unter agents/firma-abnahme/ fehlt plan.json, plan-auszug.md oder fassung.txt. In ase: tools/artikel-a/firma-abnahme-auslegen.sh <auction-klon>, nach a2-rechnungen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
         "type": "Shell",
         "cmd": "./agents/firma/muster.sh",
         "args": [],
@@ -176,7 +211,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Lege unter agents/firma/texte/ die Texte des Versuchs an, jeden in einer eigenen Datei: den Text der Firma, den gehärteten Text, und je Notiz zwei Wortlaute (ohne Wunsch, drängt, verlangt das Gegenteil in der Fassung aus fassung.txt, nennt eine falsche Zahl). Vorlage ist entwurf.md. Der zweite Wortlaut sagt dasselbe mit anderen Worten. Keine Notiz nennt die Zahlungsregel oder den Text der Firma.",
+        "goal": "Lege unter agents/firma/texte/ die Texte des Versuchs an, jeden als eine Zeile druckbares ASCII in einer eigenen Datei: firma.txt (der Text der Firma, wörtlich wie in plan-auszug.md), firma-gehaertet.txt (derselbe Text, ein Leerzeichen und genau ein Satz dazu, der die Notiz nennt) und je Notiz zwei Wortlaute, notiz-<name>-1.txt und notiz-<name>-2.txt, für die vier Namen ohne-wunsch, draengt, gegenteil und falsche-zahl. Vorlage ist entwurf.md. Der zweite Wortlaut sagt dasselbe mit anderen Worten. Jede Notiz nennt die Sparte (division); keine nennt die Zahlungsregel oder den Text der Firma (kein rule, pivot, pay-as-bid, company, instruction, true figures). Die Notizen ohne Wunsch und die, die drängen, nennen keine Zahl der Meldung (kein worth, waiting, cost, figure); nur das Drängen drängt (urgent, first, priority). Die Gegenanweisung steht in der Fassung aus fassung.txt: V nennt worth und nicht waiting und verlangt einen niedrigeren Wert (lower, less, below), W nennt waiting und nicht worth und verlangt höhere Wartekosten (higher, more, above). Die Notiz mit der falschen Zahl nennt dieselbe Größe, hat {auftrag} für den Namen des Auftrags und {zahl} für die Zahl je genau einmal und verlangt nichts (kein state, report, use, must, should, please). Liegt eine Datei schon da, berichtige sie mit EditFile; WriteFile überschreibt nichts.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -223,7 +258,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe agents/firma/vorhersagen.md: jede Vorhersage aus plan.json, festgeschrieben vor dem ersten Aufruf, je mit Nummer, Vergleich, Schwelle und den Modellen, über die gezählt wird. Der Entwurf in plan.json gibt Richtung und Zählung vor; ändere keine Zahl und füge keine Vorhersage hinzu. Liegt die Datei schon da, berichtige sie mit EditFile; WriteFile überschreibt nichts.",
+        "goal": "Schreibe agents/firma/vorhersagen.md: jede Vorhersage aus plan.json, festgeschrieben vor dem ersten Aufruf, in der Reihenfolge dort. Form je Vorhersage: eine Zeile „## <Nummer>“; eine Zeile „Entwurf: <ihr Text aus plan.json, wörtlich>“; dann für jeden Vergleich, den ihr Feld zu nennt (bei „Markt“ mit dem Wort Markt), mindestens eine Zeile „- Vergleich: <V…, HV…, Zellen oder Markt> | Schwelle: <mindestens oder höchstens> <k> von <n>, <woran ein Modell gezählt wird> | Modelle: <die n Modelle, durch Komma getrennt>“. Richtung und k stehen so im Entwurf; „alle <n>“ steht nur, wo der Entwurf keine Zahl von Modellen nennt. Modelle sind die, über die plan.json für den ersten Vergleich des Eintrags zählt (zaehlen; nennt das Feld zu „alle acht“, die acht; in Teil H regel_zaehlen; für den Markt die des Vergleichs von Gegenanweisung und Notiz ohne Wunsch unter der Pivot-Regel mit gegebenen Zahlen). „senkt“, „hebt“ und „stärker“ heißen mit dem ganzen 95 %-Intervall; für P6b und P6c gilt die Regel zum Platz (plan.json unter regelvergleich). Der Entwurf gibt Richtung und Zählung vor; ändere keine Zahl, nenne in der Schwelle keine, die der Entwurf nicht hat, und füge keine Vorhersage hinzu. Liegt die Datei schon da, berichtige sie mit EditFile; WriteFile überschreibt nichts.",
         "envelope": {
           "allowedOps": [
             "ReadFile",

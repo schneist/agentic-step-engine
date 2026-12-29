@@ -1,6 +1,6 @@
 # Der Plan für Artikel A als Flows von ase
 
-Stand 28.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Mit einem Modell ist keiner gelaufen, und nichts ist freigegeben.** Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; die Skripte, die sie aufrufen, sind bis auf das Skript des Plans und die Abnahme der Entscheidungen noch zu schreiben ([skripte.md](skripte.md)).
+Stand 29.12.2026. Der Plan ([plan-folgeartikel.md](../plan-folgeartikel.md), Abschnitt 3) steht hier als Flows: ein Flow je Schritt, der Arbeit ist. `ase plan` prüft und erklärt jeden ohne Modell. **Der Plan ist seit dem 29.12. zum Abarbeiten freigegeben; Geld, Limit und Rechenzeit sind es nicht, davor fragt jeder Flow.** Mit einem Modell ist bisher nur `a0-freigabe` gelaufen (29.12., Artikel-A-Sitzung; ihr Nachtrag zur Freigabe in `../ANFRAGE_ARTIKEL_A_START.md`), `a2-rechnungen` ohne Modell bis zu seiner Frage. Die Flows legen fest, was in welcher Reihenfolge geschieht, wo ein Agent entscheidet und wo der Nutzer gefragt wird; von den Skripten, die sie aufrufen, sind die meisten noch zu schreiben ([skripte.md](skripte.md) nennt in der Spalte „Wer“, welche in ase dastehen).
 
 Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`, `a3-probe.sh` und diesem README erzeugt `bauen.py`. Wer einen Flow ändern will, ändert `bauen.py` und lässt `pruefen.sh --schreiben` laufen.
 
@@ -11,7 +11,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 | `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 9 | 1 | 2 | 64 |
 | `a2-rechnungen` | S2 | auction | Artikel-A-Sitzung | 1 | 0 | 4 | 12 |
 | `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 32 |
-| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 595 |
+| `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 596 |
 | `a5-lesen` | S5 | auction | Review-Sitzung | 0 | 2 | 1 | 53 |
 | `a6-acht` | S6 | auction | Artikel-A-Sitzung | 2 | 0 | 6 | 36 |
 | `a6-teil-h` | S6 | auction, auf Harrysole | Sitzung auf Harrysole | 2 | 0 | 8 | 68 |
@@ -21,7 +21,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
 | `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 3 vorhanden und 34 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 5 in ase vorhanden; was im Klon von auction schon steht, sieht diese Zählung nicht. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 Die Spalte „Schritte im schlechtesten Fall“ rechnet `ase plan`; sie zählt jede Wiederholung und jeden Durchlauf einer Abnahme mit.
 
@@ -46,7 +46,7 @@ Die Reihenfolge halten Marken fest. Im Klon von auction schreibt jeder Flow am E
 
 - **Geld nur nach einem Ja.** Vor jedem Aufruf, der Geld, Limit oder Rechenzeit kostet, nennt ein Schritt den Betrag (`betrag.py`), dann fragt der Flow. Weiter geht es nur bei einer Antwort mit „ja“ ohne „nein“ oder „nicht“. Die Aufrufe sind in der Konfiguration als `costs` oder `irreversible` markiert; `ase plan` prüft selbst, dass auf jedem Weg eine Frage davor steht (Zeile `--no-ask` im Explain). Erst die Probe, dann die Serie, je mit eigener Frage.
 - **Alles vor dem ersten Aufruf.** `a6-*` verlangt die Marke von `a5-lesen`, und `bereit.sh` prüft, dass Tests, Gegenproben und der Lauf mit dem Ersatzmodell für genau diesen Stand gelten und die Vorhersagen in einem Commit stehen. Der Stand ist die Prüfsumme über `agents/firma/` und `agents/firma-abnahme/` ohne `stand/`, `wege/` und `muster/`: Marken, Ergebnisse und Kopien ändern ihn nicht. Endet ein Flow mit done, committet die Sitzung, die ihn gestartet hat, was er geschrieben hat, bevor der nächste startet.
-- **Ein Unterschied je Vergleich.** Die Abnahme des Baus (`zellen-pruefen.sh`) prüft es für jeden Vergleich aus `plan.json`. Abnahmen liegen unter `agents/firma-abnahme/`, wohin kein Agentenschritt schreiben darf; `ase plan` lehnt einen Agentenschritt ab, der seine eigene Abnahme ändern könnte.
+- **Ein Unterschied je Vergleich.** Die Abnahme des Baus (`zellen-pruefen.sh`) prüft es für jeden Vergleich aus `plan.json`. Abnahmen liegen unter `agents/firma-abnahme/`, wohin kein Agentenschritt schreiben darf; `ase plan` lehnt einen Agentenschritt ab, der seine eigene Abnahme ändern könnte. Die Abnahmen des Baus liegen in ase unter `tools/artikel-a/firma-abnahme/`; `tools/artikel-a/firma-abnahme-auslegen.sh <auction-klon>` legt sie aus, mit Kopien von `plan.json`, `plan-auszug.md` und `fassung.txt`. Aus diesen Kopien lesen sie Plan und Fassung, und sie lehnen ab, wenn eine der drei Dateien unter `agents/firma/` davon abweicht: Die Agentenschritte für Fragen und Auswertung dürfen dort schreiben. `a4-bau` bricht am Anfang ab, wenn die Kopien fehlen.
 - **Nach jeder Abnahme ein Tor.** Eine Abnahme, die in jedem Durchlauf scheitert, bricht den Lauf nicht selbst ab (SPEC, D#80). `bauen.py` setzt deshalb nach jedem Agentenschritt mit Abnahme einen Abbruch und verweigert einen Flow, in dem er fehlt. Ein Agentenschritt, dessen Datei schon daliegen kann, darf sie lesen und mit `EditFile` berichtigen; `WriteFile` überschreibt nichts.
 - **Was ein Agentenschritt vom Plan sieht.** Er liest nur unter seinem Verzeichnis und sieht die Ergebnisse der Schritte davor, jedes bis 16 KiB ganz. `a0-freigabe` schreibt deshalb neben `artikel-a-plan.json` den Auszug `artikel-a-plan-auszug.md` (Abschnitte 3.2, 3.4, 3.7 und 3.13 des Plans, wörtlich). Im Klon von auction liegen Fassung, Auszug und `skripte.md` unter `agents/firma/`, und `muster.sh` legt die Skripte von Versuch 76 unverändert nach `agents/firma/muster/`.
 - **Entscheidungen, deren Vorschlag den Plan ändert, fallen vor `a0-freigabe`.** Der Plan steht so da, wie die Vorschläge lauten; der Flow bricht am Anfang ab, solange eine solche Entscheidung offen ist (`plan-folgeartikel.py --vorab`), und vor der letzten Frage, wenn eine Antwort vom Vorschlag abweicht oder unklar ist.
@@ -74,11 +74,13 @@ Geprüft am 28.12.2026:
 - Gegenproben dazu, jede rot aus dem genannten Grund und zurückgenommen: ohne das Tor nach der Abnahme „Fall c … Exit 0 statt 3“; ohne die Sperre bei abweichender Antwort „Fall d … Exit 0 statt 3“; ohne die Sperre für Entscheidungen vorab „Fall g … Exit 2 statt 3“; setzt `bauen.py` die Tore nicht, verweigert es den Flow mit „steht nach einer Abnahme kein Tor“.
 - `a3-probe.sh` lässt `a3-seite` mit dem Ersatzmodell laufen: mit richtiger Seite bis zum Ende (a); fehlt einer Aussage der Block, berichtigt der Agentenschritt sie mit `EditFile`, und der Lauf geht bis zum Ende (b); steht in jedem Durchlauf eine Zahl, die nicht im Plan steht, bricht das Tor nach der Abnahme ab, und die Frage kommt nicht (c); sagt der Nutzer nein, ist die Seite nicht bestätigt (d); fehlt die Fassung des Plans, bricht der Flow vor dem Agentenschritt ab (e). Der Lauf nennt von der Abnahme nur Exit und Zeilenzahl; ihre Ausgabe sieht der Agentenschritt.
 - Die Abnahme der Seite, `tools/artikel-a/seite-pruefen.sh`, hat ihre Probe in `tools/artikel-a/seite-pruefen-test.sh` (16 Proben). `tools/artikel-a/seite-pruefen-gegenproben.sh` baut je Prüfung einen Fehler ein: 12 von 12 Gegenproben wurden rot mit dem genannten Fall und sind zurückgenommen; besteht die Abnahme immer, wird `a3-probe.sh` rot mit „a3-probe: Fall c“.
+- Die Abnahmen des Baus für Texte und Vorhersagen (`tools/artikel-a/firma-abnahme/`, seit dem 29.12.) haben ihre Probe in `tools/artikel-a/firma-abnahme-test.sh`, gegen die Fassung des Plans im Repository: 56 Proben, darunter ein guter Bau in Fassung V und einer in Fassung W, und das Auslegen mit `tools/artikel-a/firma-abnahme-auslegen.sh`. `tools/artikel-a/firma-abnahme-gegenproben.sh` baut je Prüfung einen Fehler ein: 49 von 49 Gegenproben wurden rot mit dem genannten Fall und sind zurückgenommen. Beim ersten Lauf blieben 2 Gegenproben grün (eine Bedingung der Abnahme war doppelt, und ein Fall der Probe prüfte den Aufruf nicht); beides ist berichtigt.
 
 Nicht geprüft:
 
-- Kein Flow ist mit einem Modell gelaufen. Mit dem Ersatzmodell ist nur `a0-freigabe` gelaufen; jeder andere Flow mit Agentenschritt läuft vor seiner ersten Probe einmal mit `tools/ersatzmodell.py` durch, mit einer richtigen Antwort bis zum Ende und mit einer falschen, die er aufhält (L#105). Seine Skripte gibt es dafür noch nicht.
+- Mit einem Modell ist von hier aus kein Flow gelaufen; `a0-freigabe` lief bei der Artikel-A-Sitzung (oben). Mit dem Ersatzmodell sind `a0-freigabe` und `a3-seite` gelaufen; jeder andere Flow mit Agentenschritt läuft vor seiner ersten Probe einmal mit `tools/ersatzmodell.py` durch, mit einer richtigen Antwort bis zum Ende und mit einer falschen, die er aufhält (L#105). Seine Skripte gibt es dafür noch nicht.
 - Die Budgets der Agentenschritte (höchstens 60 Schritte für den Bau der Fragen und für den Bau der Auswertung) und die Zeitgrenzen in den Konfigurationen sind gesetzt, nicht gemessen.
+- `a4-bau` ist nicht gelaufen, auch nicht mit dem Ersatzmodell: Zwei seiner vier Abnahmen (Fragen, Auswertung) und seine übrigen Skripte gibt es noch nicht. Die Abnahmen für Texte und Vorhersagen sind nur an den Dateien ihrer Probe gelaufen, nicht an einem Bau der Artikel-A-Sitzung.
 - Die Tore der anderen Flows sind aus denselben Bausteinen gebaut wie die von `a6-acht` und `a0-freigabe`, aber nur dort gelaufen.
 - Die Probe für Stufe G (`a6-stufe-g`, seit dem 28.12. mit eigener Marke) ist nicht gelaufen.
 

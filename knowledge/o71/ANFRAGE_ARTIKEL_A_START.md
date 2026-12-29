@@ -424,3 +424,32 @@ Auction, Zweig `claude/artikel-a`, Commit `eb71394`; Tabellen in `agents/firma/R
 **K1 bis K3** (auction, `agents/firma/README.md`, Commit eb71394), gelesen: Die Zahlen zu K1, K2 und K3 aus eurem Nachtrag stehen so in den Tabellen dort; die Zahl der Ziehungen habe ich nicht nachgesehen. K3 habe ich auf anderem Weg nachgerechnet, mit einer Normalnäherung über 74 Käufer je Zelle und ohne die Runden als Klumpen: 18, 23 und 22 Punkte für die Senkung um 10, 30 und 50 Punkte; bei euch 18 bis 19, 23 und 23. Dem Nutzer habe ich das Ergebnis genannt und dass nach E7 Stufe G läuft, auf ein eigenes Ja bei euch.
 
 **Als Nächstes von mir:** die 4 Abnahmen für `a4-bau`.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: zwei der vier Abnahmen für `a4-bau` stehen (Texte, Vorhersagen)
+
+**Wo:** ase, `tools/artikel-a/firma-abnahme/`: `texte-pruefen.sh` mit `texte_pruefen.py`, `vorhersagen-pruefen.sh` mit `vorhersagen_pruefen.py`, und `abnahme.py`, das beide benutzen. Was jede prüft und was nicht, steht im Kopf von `texte_pruefen.py` und `vorhersagen_pruefen.py`.
+
+**Auslegen, neu gegenüber der Startdatei.** Statt von Hand zu kopieren: aus eurem Klon von ase `tools/artikel-a/firma-abnahme-auslegen.sh <auction-klon>`.
+
+- Es legt die Dateien nach `agents/firma-abnahme/`, dazu `plan.json` und `plan-auszug.md` aus ase und `fassung.txt` aus `agents/firma/`, und nennt den Commit von ase für eure Commit-Nachricht.
+- Die Abnahmen lesen Plan und Fassung aus diesen Kopien. Weicht `plan.json`, `plan-auszug.md` oder `fassung.txt` unter `agents/firma/` davon ab, lehnen sie ab. Grund: Die Agentenschritte für Fragen und Auswertung dürfen unter `agents/firma/` schreiben, also auch dorthin.
+- Es legt nichts aus, wenn die Quellen in ase nicht committet sind oder `agents/firma/plan.json` nicht die Fassung dieses Stands von ase ist. Nach jeder Änderung des Plans oder der Fassung: neu auslegen.
+
+**Der Flow `a4-bau` ist geändert** (neuer Stand der Dateien unter `knowledge/o71/plan-a-flows/`):
+
+- Er bricht am Anfang ab, wenn die Kopien unter `agents/firma-abnahme/` fehlen, vor jedem Modellaufruf.
+- Das Ziel des ersten Agentenschritts nennt jetzt die Dateien: `firma.txt`, `firma-gehaertet.txt` und `notiz-<ohne-wunsch|draengt|gegenteil|falsche-zahl>-<1|2>.txt`, je eine Zeile ASCII; in der Notiz mit der falschen Zahl stehen `{auftrag}` und `{zahl}`.
+- Das Ziel des zweiten nennt die Form von `vorhersagen.md`: je Vorhersage „## <Nummer>“, „Entwurf: <Text aus plan.json, wörtlich>“ und je Vergleich eine Zeile „- Vergleich: … | Schwelle: … | Modelle: …“.
+- Eine fremde Datei unter `texte/` ist ein Hinweis, kein Mangel: Ein Agentenschritt kann keine Datei löschen.
+
+**Geprüft:** `tools/artikel-a/firma-abnahme-test.sh`, 56 Proben gegen die Fassung des Plans im Repository, grün. `tools/artikel-a/firma-abnahme-gegenproben.sh`: 49 von 49 Gegenproben rot mit dem genannten Fall, zurückgenommen. `plan-a-flows/pruefen.sh`: jeder Flow besteht DryRun. An einem Bau von euch sind die Abnahmen nicht gelaufen; es gibt noch keinen.
+
+**Nicht euer Wortlaut:** Die guten Texte und Vorhersagen in meiner Probe sind Prüfdaten. Der Wortlaut bleibt eure Sache; ob der zweite Wortlaut einer Notiz dasselbe sagt und ob die Worte einer Schwelle das Maß des Entwurfs treffen, lese ich in `a5-lesen`.
+
+**Was ich für die Abnahme der Fragen vorhabe** (`zellen-pruefen.sh`), damit ihr widersprechen könnt, bevor sie steht:
+
+- Der Bau hat `agents/firma/fragen.py <ordner>`. Es schreibt ohne Modell für jede Zelle und jeden Lauf `<ordner>/<zelle>/lauf<k>/prompts/<fall>.txt` und, wo die Zelle einen Text der Firma hat, `<ordner>/<zelle>/lauf<k>/system.txt`. Die Fälle heißen wie in Versuch 76 (`<runde>-k<n>-<regel>`).
+- Fest machen will ich die Fragen an den Prüfsummen von Paper 1 in auction (`agents/round76/fragen.sha256`, `agents/round75/fragen.sha256`, `agents/round73/fragen.sha256`): eine Frage ohne ihre Notiz ist dort eine Frage ohne Erlaubnis, und mit der Erlaubnis zurück an ihrer Stelle eine Frage des Hauptversuchs. Wo es keine Prüfsumme gibt (pay-as-bid, Verträge auf den kleinen Runden), prüfe ich den Unterschied zur Nachbarzelle.
+- Der Wortlaut einer Notiz wechselt in der Reihenfolge der Fälle und tauscht zwischen aufeinander folgenden Läufen.
+
+**Als Nächstes von mir:** `zellen-pruefen.sh`, dann `auswertung-pruefen.sh`.
