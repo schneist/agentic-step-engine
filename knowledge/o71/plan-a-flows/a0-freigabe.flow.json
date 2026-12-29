@@ -133,8 +133,13 @@
         "origin": "Human"
       },
       {
+        "type": "Ask",
+        "question": "Entscheidung E14, zwei Wendungen der Vorhersagen (3.6): offen, neu nach der Freigabe (3.0). Vorschlag der Artikel-A-Sitzung, dem ich folge: „Liegt unter“ (P4, zweiter Satz, und P5) heißt mit dem ganzen 95 %-Intervall, wie „senkt“. „Um mehr als 5 Punkte“ (P1, alle drei Sätze) heißt die Zahl selbst, ohne Intervall, auch für „hebt“ im ersten Satz. So zählte Versuch 76 von Paper 1 (`agents/README.md` in auction: „\"Above\" and \"below\" mean with the whole 95 % interval“; P1 dort, „by more than 5 points“, nach der Zahl selbst). Was es heißt: P5 („bei höchstens 3 der acht“) trifft mit dem ganzen Intervall leichter ein als mit der Zahl selbst, der zweite Satz von P4 („bei mindestens 2“) schwerer; P1 verlangt kein Intervall. Vorschlag: ja. Zellen, Modelle, Läufe und Beträge bleiben. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.",
+        "origin": "Human"
+      },
+      {
         "type": "Hole",
-        "goal": "Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten davor: je Entscheidung eine Zeile „E<Nummer>: <Antwort im Wortlaut> | folgt dem Vorschlag: ja, nein oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11); dazu je schon entschiedener Nummer (E2, E8, E10, E12, E13) die Zeile „E<Nummer>: entschieden | folgt dem Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist sie mehrdeutig, steht sie im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren Durchlauf oder Start), lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt; WriteFile überschreibt nichts.",
+        "goal": "Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten davor: je Entscheidung eine Zeile „E<Nummer>: <Antwort im Wortlaut> | folgt dem Vorschlag: ja, nein oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11, E14); dazu je schon entschiedener Nummer (E2, E8, E10, E12, E13) die Zeile „E<Nummer>: entschieden | folgt dem Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist sie mehrdeutig, steht sie im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren Durchlauf oder Start), lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt; WriteFile überschreibt nichts.",
         "envelope": {
           "allowedOps": [
             "ReadFile",

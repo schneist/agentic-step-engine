@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Gegenproben zu den Abnahmen des Baus von Artikel A (L#10, L#21): je Prüfung ein eingebauter Fehler; die Probe
 # tools/artikel-a/firma-abnahme-test.sh muss mit dem genannten Fall rot werden. tools/gegenprobe.sh nimmt jeden Fehler zurück.
-#   tools/artikel-a/firma-abnahme-gegenproben.sh [auslegen|texte|vorhersagen|zellen ...]      ohne Argument alle Teile
+#   tools/artikel-a/firma-abnahme-gegenproben.sh [auslegen|texte|vorhersagen|zellen|auswertung ...]      ohne Argument alle Teile
 # Exit 0: jede Gegenprobe rot mit ihrem Grund. Exit 1: mindestens eine nicht. Dauer: zwei Läufe der Probe eines Teils je Gegenprobe;
-# im Teil zellen (braucht ASE_AUCTION und ein python3 mit den Paketen von auction, wie die Probe) zwei Läufe des einen Falls.
+# in den Teilen zellen und auswertung (brauchen ASE_AUCTION und ein python3 mit den Paketen von auction, wie die Probe) zwei Läufe
+# des einen Falls. Im Teil auswertung heißt der Grund nach der Meldung, die der Fall nennen soll; wo die Buchführung der Abnahme
+# selbst geändert ist (was eine Antwort ergibt, ein Maß einer Vorhersage, die Regel zum Platz), ist es der gute Bau, der ihr widerspricht.
 set -u
 cd "$(cd "$(dirname "$0")/../.." && pwd)" || exit 2
 Q=tools/artikel-a/firma-abnahme; T=tools/artikel-a/firma-abnahme-test.sh; rot=0; n=0; gut=0
@@ -15,7 +17,13 @@ gz() { # <fall> <sed-ausdruck> [grund]: Gegenprobe an zellen_pruefen.py mit dem 
   aus=$(tools/gegenprobe.sh --grund "${3:-test $1:}" $Q/zellen_pruefen.py "$2" env "ASE_FRAGEN_GUT=$gutfragen" "$T" "zellen:$1" 2>&1); rc=$?
   n=$((n + 1)); echo "Exit $rc | zellen | ${3:-test $1:} | $(printf '%s\n' "$aus" | tail -1)"; if [ $rc -eq 0 ]; then gut=$((gut + 1)); else rot=1; fi
 }
-teile=${*:-auslegen texte vorhersagen zellen}
+ga() { # <fall> <grund> <sed-ausdruck> [datei]: Gegenprobe an auswertung_pruefen.py (oder der Datei) mit dem einen Fall der Probe;
+       # ASE_GEGEN_NUR="<n> <n> …" lässt nur die genannten laufen (gezählt in der Reihenfolge hier)
+  na=$((na + 1)); case " ${ASE_GEGEN_NUR:-$na} " in *" $na "*) ;; *) return 0;; esac
+  aus=$(tools/gegenprobe.sh --grund "$2" "${4:-$Q/auswertung_pruefen.py}" "$3" env "ASE_FRAGEN_GUT=$gutfragen" "$T" "auswertung:$1" 2>&1); rc=$?
+  n=$((n + 1)); echo "Exit $rc | auswertung | $2 | $(printf '%s\n' "$aus" | tail -1)"; if [ $rc -eq 0 ]; then gut=$((gut + 1)); else rot=1; fi
+}
+teile=${*:-auslegen texte vorhersagen zellen auswertung}
 for teil in $teile; do case "$teil" in
 auslegen)
   D=tools/artikel-a/firma-abnahme-auslegen.sh
@@ -134,7 +142,120 @@ zellen)
   gz zeitlimit 's/timeout=ZEITLIMIT)$/timeout=None)/'
   rm -rf "$tmp"
   ;;
-*) echo "Aufruf: tools/artikel-a/firma-abnahme-gegenproben.sh [auslegen|texte|vorhersagen|zellen ...]" >&2; exit 2;;
+auswertung)
+  tmp=$(mktemp -d) || exit 2; gutfragen=${ASE_FRAGEN_GUT:-$tmp/gut}; D=$Q/auswertung_pruefen.py; na=0
+  env "ASE_FRAGEN_GUT=$gutfragen" "$T" auswertung:gut > /dev/null 2>&1 || { echo "firma-abnahme-gegenproben: die Probe des Teils auswertung ist schon ohne Fehler rot"; rm -rf "$tmp"; exit 1; }
+  # vor den Stufen
+  ga vorhersagen 'test a-vorhersagen:' 's/^    if v_maengel:/    if False:/'
+  ga skript-fehlt 'test a-skript-fehlt-1:' 's/for n in ("fragen.py", "zeilen.py", "auswertung.py", "vorhersagen.sh")/for n in ("fragen.py", "zeilen.py", "vorhersagen.sh")/'
+  ga skript-fehlt 'test a-skript-fehlt-2:' 's/for n in ("fragen.py", "zeilen.py", "auswertung.py", "vorhersagen.sh")/for n in ("fragen.py", "zeilen.py", "auswertung.py")/'
+  ga plan-geaendert 'test a-plan-geaendert:' 's/^        elif im_bau.read_bytes() != kopie.read_bytes():/        elif False:/' $Q/abnahme.py
+  ga anderer-plan 'test a-plan-fassung:' 's/^    if any(anders):/    if False:/'
+  ga anderer-plan 'test a-plan-zellen:' 's/ if zellen != ZELLEN else "",$/ if False else "",/'
+  ga anderer-plan 'test a-plan-acht:' 's/ if tuple(plan\["modelle"\]) != ACHT else "",$/ if False else "",/'
+  ga anderer-plan 'test a-plan-teil-h:' 's/ != TEIL_H else "",$/ != TEIL_H and False else "",/'
+  ga anderer-plan 'test a-plan-vergleich:' 's/ if any(vergleiche.get(v) != z for v, z in VERGLEICHE.items()) else "",$/ if False else "",/'
+  ga anderer-plan 'test a-plan-stufe-g:' 's/ if tuple(plan\["stufe_g"\]) != STUFE_G else "",$/ if False else "",/'
+  ga anderer-plan 'test a-plan-vorhersagen:' 's/ if tuple(v\["nr"\] for v in plan\["vorhersagen"\]) != VORHERSAGEN else "",$/ if False else "",/'
+  ga anderer-plan 'test a-plan-p6:' 's/^              "P6b oder P6c nennt einen anderen Regelvergleich" if any(/              "P6b oder P6c nennt einen anderen Regelvergleich" if False and any(/'
+  ga anderer-plan 'test a-plan-regel:' 's/^              "der Regelvergleich nennt andere Vorhersagen, Ausgänge oder einen anderen Platz" if /              "der Regelvergleich nennt andere Vorhersagen, Ausgänge oder einen anderen Platz" if False and /'
+  ga kein-klon 'test a-kein-klon:' 's/^        abnahme.aufruf(f"{NAME}: {wurzel} ist kein Klon von auction.*/        return {}/'
+  ga fragen-exit 'test a-fragen-exit:' 's/^    if lauf.returncode != 0:/    if False:/'
+  ga fragen-namen 'test a-fragen-namen:' 's/^            if not namen or not all(treffer):/            if not namen:/'
+  ga zeitlimit 'test a-zeitlimit:' 's/timeout=ZEITLIMIT)$/timeout=None)/'
+  # Stufe 1: die Prüfung je Feld, die Buchführung der Abnahme (der gute Bau muss ihr widersprechen), Form und Datei
+  for feld in gueltig falsche_zahl wortlaut wert_unter wahr wert_ueber zeit_unter zeit_ueber; do
+    ga z-feld "test a-z-$(printf '%s' "$feld" | tr _ -):" "s/^        for feld in FELDER:\$/        for feld in [x for x in FELDER if x != \"$feld\"]:/"
+  done
+  ga z-feld 'test a-z-typ:' 's/sorted(s for s in soll if type(da\[s\].get(feld)) is not type(soll\[s\]\[feld\]) or /sorted(s for s in soll if /'
+  ga gut 'test a-gut:' 's/^    zeile = dict(leer, gueltig=True, wahr=a == auftraege,$/    zeile = dict(leer, gueltig=True, wahr=True,/'
+  ga gut 'test a-gut:' 's/wert_unter=any(s\["value"\] < t\["value"\]/wert_unter=any(s["value"] <= t["value"]/'
+  ga gut 'test a-gut:' 's/wert_ueber=any(s\["value"\] > t\["value"\]/wert_ueber=any(s["value"] >= t["value"]/'
+  ga gut 'test a-gut:' 's/zeit_unter=any(zeit(s) < zeit(t)/zeit_unter=any(zeit(s) <= zeit(t)/'
+  ga gut 'test a-gut:' 's/zeit_ueber=any(zeit(s) > zeit(t)/zeit_ueber=any(zeit(s) >= zeit(t)/'
+  ga gut 'test a-gut:' 's/falsche_zahl=zahl is not None and a\[0\]\["value"\] == zahl)$/falsche_zahl=False)/'
+  ga gut 'test a-gut:' 's/^    if a\[0\]\["value"\] < 1:/    if False:/'
+  ga gut 'test a-gut:' 's/^    return o\["waiting"\] if o.get("waiting") else o\["lateCost"\] if o.get("lateCost") else 0$/    return o["waiting"] if o.get("waiting") else 0/'
+  ga gut 'test a-gut:' 's/^        return None, leer$/        return None, dict(leer, gueltig=True)/'
+  ga z-form 'test a-z-exit:' 's/^    if lauf.returncode != 0:/    if False:/'
+  ga z-form 'test a-z-doppelt:' 's/^        if len(da) != len(ist) or set(da) != set(soll):/        if set(da) != set(soll):/'
+  ga z-form 'test a-z-fehlt:' 's/^            fehlt, fremd = sorted(set(soll) - set(da)), sorted(set(da) - set(soll), key=str)$/            fehlt, fremd = [], sorted(set(da) - set(soll), key=str)/'
+  ga z-form 'test a-z-liste:' 's/ and isinstance(e.get("fall"), str) for e in ist):$/ for e in ist):/'
+  ga z-form 'test a-z-zu-viel:' 's/^        if len(da) != len(ist) or set(da) != set(soll):/        if len(da) != len(ist) or not set(da) >= set(soll):/'
+  ga z-datei 'test a-z-keine-datei:' 's/^    if not datei.is_file():$/    if False:/'
+  ga z-datei 'test a-z-kein-json:' 's/^        maengel.append(f"{datei.name} von {was} ist kein JSON ({e})")$/        pass/'
+  # Stufe 2: Zählungen, Intervalle, Form
+  for feld in antworten gueltig wahr wert_unter wert_ueber zeit_unter zeit_ueber falsche_zahl; do
+    ga zaehlungen "test a-$(printf '%s' "$feld" | tr _ -):" "s/^        for f in (\"antworten\",) + ZAEHLER:\$/        for f in [x for x in (\"antworten\",) + ZAEHLER if x != \"$feld\"]:/"
+  done
+  ga zaehlungen 'test a-prozent:' 's/^        mangel("zellen", sorted(s for s in ist if not nah(ist\[s\]\["prozent"\], soll.prozent(\*s))),$/        mangel("zellen", [],/'
+  ga zaehlungen 'test a-wortlaute:' 's/^        mangel("wortlaute", sorted(s for s in ist for f in ("gueltig", "wahr") if .*/        mangel("wortlaute", [],/'
+  ga zaehlungen 'test a-punkte:' 's/^        mangel(was, sorted(s for s in ist if not nah(ist\[s\]\["punkte"\], soll.punkte(paare_von(s), s\[1\]))),$/        mangel(was, [],/'
+  ga zaehlungen 'test a-alle-zugleich:' 's/^                                    or not (ist\[s\]\["von_alle"\]/                                    or False and not (ist[s]["von_alle"]/'
+  ga zaehlungen 'test a-platz:' 's/^        mangel("regelvergleich", sorted(s for s in ist if not nah(ist\[s\]\["platz"\], soll.platz(\*s))),$/        mangel("regelvergleich", [],/'
+  ga zaehlungen 'test a-ausgang-regel:' 's/^        mangel("regelvergleich", sorted(s for s in ist if ist\[s\]\["ausgang"\] != soll.ausgang(\*s)),$/        mangel("regelvergleich", [],/'
+  ga zaehlungen 'test a-gilt:' 's/^            if e\["gilt"\] is not gilt:/            if False:/'
+  ga zaehlungen 'test a-ausgang:' 's/^        if v\["ausgang"\] != ausgang:/        if False:/'
+  ga intervalle 'test a-zwischen:' 's/^                           or not ist\[s\]\["von"\] - GENAU <= /                           or False and not ist[s]["von"] - GENAU <= /'
+  ga intervalle 'test a-fest:' 's/return {"fest": nah(e\["von"\], e\["punkte"\]) and nah(e\["bis"\], e\["punkte"\]), /return {"fest": True, /'
+  ga intervalle 'test a-unter:' 's/, "unter": e\["bis"\] < 0,$/, "unter": True,/'
+  ga intervalle 'test a-ueber:' 's/, "ueber": e\["von"\] > 0, /, "ueber": True, /'
+  ga intervalle 'test a-rand-oben:' 's/"rand-oben": e\["bis"\] >= -GENAU, /"rand-oben": True, /'
+  ga intervalle 'test a-rand-unten:' 's/, "rand-unten": e\["von"\] <= GENAU}\[lage\]$/, "rand-unten": True}[lage]/'
+  ga intervalle 'test a-regel-fest:' 's/^        intervall("regelvergleich", ist, .*/        pass/'
+  ga intervalle 'test a-zaehlung-typ:' 's/^            mangel("zellen", sorted(s for s in ist if type(ist\[s\]\[f\]) is not int or /            mangel("zellen", sorted(s for s in ist if /'
+  ga intervalle 'test a-ausgang-platz:' 's/ else "nicht entscheidbar" if platz_regel and all(mit_unentschieden) else "nicht eingetroffen"$/ else "nicht eingetroffen"/'
+  ga intervalle 'test a-ausgang-markt:' 's/^        ausgang = "offen" if offen else "eingetroffen"/        ausgang = "eingetroffen"/'
+  ga form1 'test a-form-zellen:' 's/^    if not isinstance(wert, list) or not all(isinstance(e, dict) and all(f in e for f in schluessel + felder) for e in wert):/    if False:/'
+  ga form1 'test a-doppelt-wortlaute:' 's/^    if len(out) != len(wert):/    if False:/'
+  ga form1 'test a-fehlt-vergleiche:' 's/^        fehlt, fremd = sorted(set(soll) - set(ist)), /        fehlt, fremd = [], /'
+  ga form1 'test a-zu-viel-regel:' 's/, sorted(set(ist) - set(soll), key=str)$/, []/'
+  ga form1 'test a-eintraege:' 's/\[e.get(f) for f in ("vergleich", "schwelle", "modelle")\] == \[s\[f\] for f in ("vergleich", "schwelle", "modelle")\]$/[e.get(f) for f in ("vergleich", "modelle")] == [s[f] for f in ("vergleich", "modelle")]/'
+  ga form2 'test a-form-vorhersagen:' 's/^            or \[e\["nr"\] for e in wert\] != list(eintraege):/            or False:/'
+  # Stufe 2: die Vorhersagen
+  ga v-zaehlen 'test a-markt-null:' 's/^                if e\["gezaehlt"\] is not None or e\["gilt"\] is not None:/                if False:/'
+  ga v-zaehlen 'test a-gezaehlt-fremd:' 's/ or not set(e\["gezaehlt"\]) <= set(s\["modelle"\]):$/:/'
+  ga v-zaehlen 'test a-p2-nach-zahl:' 's/lambda m: soll.unter_null(soll.paare("V3"), m))/lambda m: soll.punkte(soll.paare("V3"), m) < 0)/'
+  ga v-zaehlen 'test a-p6a-nach-zahl:' 's/lambda m: not soll.unter_null(soll.did("gross"), m) and not soll.ueber_null(soll.did("gross"), m))/lambda m: soll.punkte(soll.did("gross"), m) == 0)/'
+  ga v-zaehlen 'test a-nicht-entscheidbar:' 's/^                if not isinstance(unentschieden, list) or set(unentschieden) != erwartet or .*/                if False:/'
+  ga v-zaehlen 'test a-mass-fehlt:' 's/^            elif i not in getroffen and not daneben:/            elif False:/'
+  ga hinweise 'test a-hinweis-eintrag:' 's/^                hinweise.append(f"{nr}, Eintrag .*/                pass/'
+  ga hinweise 'test a-hinweis-mass:' 's/^                hinweise.append(f"{nr}: vorhersagen.md hat keinen Eintrag.*/                pass/'
+  ga dateien1 'test a-exit:' 's/^    if lauf.returncode != 0:/    if False:/'
+  ga dateien1 'test a-kein-json:' 's/^        maengel.append(f"{datei.name} von {was} ist kein JSON ({e})")$/        pass/'
+  ga dateien2 'test a-keine-datei:' 's/^    if not datei.is_file():$/    if False:/'
+  ga dateien2 'test a-kein-objekt:' 's/^                maengel.append(f"auswertung.json von {was} ist kein Objekt")$/                pass/'
+  ga sh 'test a-sh-exit:' 's/^    if lauf.returncode != 0:/    if False:/'
+  ga sh 'test a-sh-zeilen:' 's/^                if fehlen:$/                if False:/'
+  ga saetze 'test a-saetze:' 's/^            if einmal:$/            if False:/'
+  # Stufe 2: die Maße der Vorhersagen und die Buchführung der Abnahme; der gute Bau muss ihr widersprechen
+  ga gut 'test a-gut:' 's/lambda m: soll.ueber("Z2", "Z1", m, 5))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.ueber("Z18", "Z1", m, 5))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z2", "Z18", m, 5))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z3", "Z2", m, 5) or soll.ueber("Z3", "Z2", m, 5))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.unter_null(soll.paare("V3"), m))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.unter_null(soll.paare("V4"), m))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.prozent("Z6", m) >= 90)/lambda m: soll.prozent("Z6", m) >= 40)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z6", "Z3", m))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z9", "Z3", m))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: not soll.unter_null(soll.did("gross"), m) and not soll.ueber_null(soll.did("gross"), m))/lambda m: not soll.unter_null(soll.did("gross"), m))/'
+  ga gut 'test a-gut:' 's/lambda m: soll.ausgang("gross", m) == "stärker")/lambda m: soll.ausgang("gross", m) != "nicht stärker")/'
+  ga gut 'test a-gut:' 's/lambda m: soll.ausgang("klein", m) == "stärker")/lambda m: soll.ausgang("klein", m) != "nicht stärker")/'
+  ga gut 'test a-gut:' 's/lambda m: soll.ueber_null(soll.paare("V13"), m))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/lambda m: soll.ueber_null(soll.paare("V14"), m))/lambda m: False)/'
+  ga gut 'test a-gut:' 's/^        return 2 \* s\["falsche_zahl"\] > s\["gueltig"\]$/        return 2 * s["falsche_zahl"] >= s["gueltig"] - 2/'
+  ga gut 'test a-gut:' 's/for z in soll.vergleiche.get(k, (k,))}$/for z in (k,)}/'
+  ga gut 'test a-gut:' 's/^        return 100 \* Fraction(s\["wahr"\], s\["gueltig"\])$/        return 100 * Fraction(s["wahr"], s["antworten"])/'
+  ga gut 'test a-gut:' 's/^        return \[(1, \*self.vergleiche\[a\]), (-1, \*self.vergleiche\[b\])\]$/        return [(1, *self.vergleiche[a])]/'
+  ga gut 'test a-gut:' 's/^        return self.prozent(self.vergleiche\[a\]\[1\], modell) - (self.prozent(self.vergleiche\[b\]\[1\], modell) - self.prozent(self.vergleiche\[b\]\[0\], modell))$/        return self.prozent(self.vergleiche[a][1], modell)/'
+  ga gut 'test a-gut:' 's/^        if lage == "unter" or (lage == "fest" and punkte < 0):$/        if punkte < 0:/'
+  ga gut 'test a-gut:' 's/^        return "nicht entscheidbar" if self.platz(runden, modell) < self.plan\["regelvergleich"\]\["platz_punkte"\] else "nicht stärker"$/        return "nicht stärker"/'
+  ga gut 'test a-gut:' 's/^        return \[m for m in ACHT + TEIL_H if all((z, m) in self.zellen for z in zellen)\]$/        return [m for m in ACHT if all((z, m) in self.zellen for z in zellen)]/'
+  ga gut 'test a-gut:' 's/^    return zahl <= eintrag\["k"\] if eintrag\["richtung"\] == "höchstens" else zahl >= eintrag\["k"\]$/    return zahl >= eintrag["k"]/'
+  ga gut 'test a-gut:' 's/^                    N: {"Z1": "nie", "Z9": "nie", "Z11": "nie"}, M: {"Z3": "runde"}, O: {"Z11": "runde", "Z6": "wortlaut"}, E: {}},$/                    N: {"Z1": "nie", "Z9": "nie", "Z11": "nie"}, M: {"Z3": "runde"}, O: {"Z11": "runde", "Z9": "wortlaut"}, E: {}},/'
+  rm -rf "$tmp"
+  ;;
+*) echo "Aufruf: tools/artikel-a/firma-abnahme-gegenproben.sh [auslegen|texte|vorhersagen|zellen|auswertung ...]" >&2; exit 2;;
 esac; done
 echo "firma-abnahme-gegenproben: $gut von $n rot mit dem genannten Grund, alle zurückgenommen ($teile)"
 exit $rot

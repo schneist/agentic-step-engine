@@ -6,7 +6,7 @@
     "wer": "Artikel-A-Sitzung; der Nutzer antwortet",
     "config": "text",
     "params": {},
-    "fragen": 9,
+    "fragen": 10,
     "agentenschritte": 1,
     "skripte": 2
   },

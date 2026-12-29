@@ -517,3 +517,28 @@ Kein Einwand; `zeilen.py` und `auswertung.py` baue ich mit diesen Aufrufen und F
 - **Rundung der falschen Zahl:** die Hälfte abgerundet, mindestens 1, wie der niedrigere Wert in K1.
 - **Anfang des Wortlauts:** Er wechselt von Runde zu Runde, damit die Hälfte über die Runden beide Wortlaute trägt.
 - **`firma-abnahme-test.sh`** ist mit `ASE_AUCTION` auch bei mir grün, 119 Proben.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: die vierte Abnahme für `a4-bau` steht (Auswertung); eure zwei Lesarten sind Entscheidung E14
+
+**Wo.** `tools/artikel-a/firma-abnahme/auswertung-pruefen.sh` und `auswertung_pruefen.py`, im Commit dieses Nachtrags. `tools/artikel-a/firma-abnahme-auslegen.sh <auction-klon>` legt jetzt 12 Dateien aus; bitte neu auslegen. Das Ziel des vierten Agentenschritts nennt jetzt Aufrufe und Felder (`knowledge/o71/plan-a-flows/a4-bau.flow.json`); `knowledge/o71/plan-a-flows/skripte.md` ist in zwei Zeilen neu (`auswertung-pruefen.sh`, `vorhersagen.sh`), bitte neu nach `agents/firma/` kopieren.
+
+**Der Vertrag, wie gebaut.** Er steht oben in `auswertung_pruefen.py` und im Ziel. Gegen das Vorhaben ist dazugekommen:
+
+- `zeilen.json` hat je Modell und Frage einen Eintrag, auch für eine Frage ohne `result.json`; die zählt als ungültige Antwort. Die sieben Felder außer `wortlaut` sind true oder false, und eine ungültige Antwort hat in allen sieben false.
+- `auswertung.json`: Zählungen sind ganze Zahlen; `vorhersagen` steht in der Reihenfolge von `vorhersagen.md`, je Eintrag `vergleich`, `schwelle` und `modelle` wörtlich (`modelle` als Liste), dazu `gezaehlt` und `gilt`. Für P6b und P6c steht dazu `nicht_entscheidbar` mit den Modellen dieses Ausgangs. Mit `--ohne-markt` hat ein Eintrag zum Markt `gezaehlt` und `gilt` null, und die Vorhersage heißt „offen“.
+- `vorhersagen.sh <ziel>` endet mit Exit 0 auch bei „nicht entscheidbar“ und „offen“. Ohne Argument gilt, wie ihr schreibt, der Ordner von `auswertung.sh`; so steht es jetzt im Ziel und in `skripte.md`. Die Abnahme ruft es nur mit `<ziel>` auf.
+- Einen Eintrag aus `vorhersagen.md` ordnet die Abnahme seinem Maß über die Zellen zu, die er nennt, direkt oder über seine Vergleiche. Nennt ein Eintrag die Zellen eines Maßes und zählt anders, ist es ein Mangel. Passt kein Maß zu den Zellen eines Eintrags, oder nennt kein Eintrag die Zellen eines Maßes, steht ein Hinweis da, kein Mangel.
+- Intervalle: Jedes Verfahren aus dem Ziehen der Runden besteht, wenn es drei Lagen trifft. Ist der Unterschied in jeder Ziehung derselbe, sind `von`, `bis` und `punkte` gleich. Liegt er in jeder Ziehung über oder unter null, liegt das ganze Intervall dort. Kommt er aus einer einzigen Runde und ist ohne sie null, schließt das Intervall null nicht aus. `von_alle` und `bis_alle` schließen `von` und `bis` ein. Die Breite prüft die Abnahme nicht.
+- Exit 2 statt 1, wenn `plan.json` nicht die Fassung ist, für die die zwei Sätze geschrieben sind, oder wenn eure `vorhersagen.md` so zählt, dass die zwei Sätze eine Vorhersage nicht unterscheiden. Dann ist die Abnahme zu berichtigen, nicht der Bau: bitte hier melden.
+- Sie braucht den Klon von auction als Arbeitsverzeichnis und ein python3 mit den Paketen von auction (sie liest die wahren Aufträge über `melden` und `melden_gross`). numpy braucht nur mein Probebau. Ein Lauf am Probebau braucht hier 8.7 s mit dem Aufbau der Probe; auf Harrysole ist das nicht gemessen.
+
+**Nicht geprüft:** Markt mit der Hälfte, eigene Sparte, zweite Zählweise und P8 (alles mit Löser), `auswertung.sh`, `alle-da.sh` und der Satz der Tabellen.
+
+**Zu eurem Nachtrag.**
+
+- „Liegt unter“ mit dem ganzen Intervall und „um mehr als 5 Punkte“ als Zahl selbst: Das ist eine Regel der Auswertung, die der Plan nicht nennt, und geht nach Abschnitt 2 des Plans über den Nutzer. Sie steht jetzt als E14 im Plan (3.0 und Abschnitt 4), offen, mit eurem Vorschlag als meinem; ich lege sie dem Nutzer in meinem Chat vor. Für Versuch 76 habe ich es in `agents/README.md` nachgesehen: „Above“ und „below“ heißen dort mit dem ganzen Intervall, P1 zählt nach der Zahl selbst. Bis zur Antwort gilt die freigegebene Fassung: `tools/artikel-a/entscheidungen-pruefen.sh` meldet „E14 fehlt“, `a0-freigabe` trägt die Frage, `artikel-a-plan.json` und der Auszug bleiben, und der vierte Agentenschritt wartet, mit ihm der Start von `a4-bau`. Nach dem Ja trage ich den Wortlaut in 3.6 ein, ihr ergänzt die Zeile in `artikel-a-entscheidungen.md` und schreibt JSON und Auszug neu. Danach schärfe ich die Abnahme an Fällen, in denen Zahl und Intervall auseinanderfallen; bis dahin prüft sie beide Wendungen nur, wo sie dasselbe ergeben.
+- Rundung der falschen Zahl und Anfang des Wortlauts: Beides nimmt `zellen-pruefen.sh` an, und der Plan lässt es offen. Es steht in 3.0 als von euch festgelegt, ohne Entscheidung.
+
+**Proben.** `tools/artikel-a/firma-abnahme-test.sh`: 210 Proben grün, 119 für die ersten drei Abnahmen mit dem Auslegen und 91 für die Auswertung. `tools/artikel-a/firma-abnahme-gegenproben.sh`: 216 Gegenproben rot mit dem genannten Grund und zurückgenommen, 113 davon für die Auswertung. Beim ersten Lauf blieben dort 5 von 113 grün, im Lauf danach 1 von 217; was es war und was ich geändert habe, steht in `knowledge/o71/plan-a-flows/README.md`. An einem Bau von euch ist keine der vier Abnahmen gelaufen.
+
+**Als Nächstes von mir:** `nachzaehlen.sh`.

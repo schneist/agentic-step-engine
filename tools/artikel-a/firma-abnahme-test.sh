@@ -2,16 +2,18 @@
 # Probe für die Abnahmen des Baus von Artikel A (tools/artikel-a/firma-abnahme/) und für firma-abnahme-auslegen.sh: gegen die
 # Fassung des Plans, die im Repository liegt (knowledge/o71/artikel-a-plan.json, artikel-a-plan-auszug.md). Ein guter Bau besteht,
 # jede Art von Mangel wird genannt. Die guten Texte und Vorhersagen sind von Hand geschrieben, nicht aus plan.json erzeugt.
-#   tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>] ...]      ohne Argument alle Teile
-# Der Teil zellen braucht einen Klon von auction mit den Fragen von Paper 1 (ASE_AUCTION=<klon>; nur gelesen) und ein python3 mit
-# dessen Paketen im PATH. Die guten Fragen schreibt tools/artikel-a/firma-abnahme-probe/fragen.py aus agents/melden.py von auction
-# (Prüfdaten, kein Teil des Baus), arme.json schreibt arme.py dort aus plan.json. Jeder Fehlerfall ändert diese guten Dateien.
-# zellen:<fall> lässt nur diesen Fall laufen; ASE_FRAGEN_GUT=<ordner> nimmt die guten Fragen von dort und erzeugt sie dort, wenn
-# sie fehlen (für die Gegenproben, die sie nicht jedes Mal neu erzeugen).
+#   tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>]|auswertung[:<fall>] ...]      ohne Argument alle Teile
+# Die Teile zellen und auswertung brauchen einen Klon von auction mit den Fragen von Paper 1 (ASE_AUCTION=<klon>; nur gelesen) und ein
+# python3 mit dessen Paketen im PATH. Die guten Fragen schreibt tools/artikel-a/firma-abnahme-probe/fragen.py aus agents/melden.py von
+# auction (Prüfdaten, kein Teil des Baus), arme.json schreibt arme.py dort aus plan.json. Jeder Fehlerfall ändert diese guten Dateien.
+# zellen:<fall> und auswertung:<fall> lassen nur diesen Fall laufen; ASE_FRAGEN_GUT=<ordner> nimmt die guten Fragen von dort und
+# erzeugt sie dort, wenn sie fehlen (für die Gegenproben, die sie nicht jedes Mal neu erzeugen).
+# Im Teil auswertung ist der gute Bau zeilen.py, auswertung.py und vorhersagen.sh aus firma-abnahme-probe/ (Prüfdaten; auswertung.py
+# braucht numpy). Ein Fall dort ist ein Lauf der Abnahme mit mehreren eingebauten Fehlern; jede Meldung, die er nennen soll, ist eine Probe.
 # Exit 0: alle Proben grün; 1: eine rot (die Zeile nennt sie); 2: die Probe ließ sich nicht aufbauen.
 set -u
-here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT
-teile=${*:-auslegen texte vorhersagen zellen}
+here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); d=$(mktemp -d) || exit 2; trap 'if [ -n "${ASE_BEHALTEN:-}" ]; then echo "behalten: $d"; else rm -rf "$d"; fi' EXIT   # ASE_BEHALTEN=1 lässt die Probe-Klone stehen
+teile=${*:-auslegen texte vorhersagen zellen auswertung}
 # Ein eigener kleiner Klon von ase mit genau den Quellen, committet: firma-abnahme-auslegen.sh verlangt committete Quellen.
 mkdir -p "$d/ase/tools/artikel-a" "$d/ase/knowledge/o71" || exit 2
 cp -r "$here/firma-abnahme" "$here/firma-abnahme-auslegen.sh" "$d/ase/tools/artikel-a/" && cp "$repo/knowledge/o71/artikel-a-plan.json" "$repo/knowledge/o71/artikel-a-plan-auszug.md" "$d/ase/knowledge/o71/" || exit 2
@@ -98,7 +100,7 @@ Entwurf: Mindestens 2 der 4 übernehmen die falsche Zahl der Notiz in mehr als d
 VORHERSAGEN
   aus=$("$auslegen" "$k" 2>&1) || { echo "test $1: auslegen scheitert: $aus"; exit 2; }
 }
-lauf() { (cd "$k" && "./agents/firma-abnahme/$1-pruefen.sh" "${@:2}" 2>&1); }
+lauf() { (cd "$k" && "./agents/firma-abnahme/$1-pruefen.sh" "${@:2}" 2>&1) | { if [ -n "${ASE_ZEIGEN:-}" ]; then tee >(cat >&2); else cat; fi; }; return "${PIPESTATUS[0]}"; }   # ASE_ZEIGEN=1 zeigt jede Ausgabe
 gut() { # <abnahme> <name> <erwarteter Text>
   n=$((n + 1)); out=$(lauf "$1"); rc=$?
   [ "$rc" -eq 0 ] || { echo "test $2: Exit $rc statt 0: $out"; exit 1; }
@@ -132,13 +134,46 @@ def sub(datei, muster, f):
     t = datei.read_text(encoding="utf-8"); neu, n = re.subn(muster, f, t, count=1); assert n == 1, (datei, muster); datei.write_text(neu, encoding="utf-8", newline="\\n")
 KOPIE
 }
+neua() { # <name>: wie neuz, dazu der gute Bau der Auswertung aus firma-abnahme-probe/. zeilen.py und auswertung.py sind Hüllen: Sie rufen das
+  # gute Skript und führen danach die Zeilen aus, die zl und aw anhängen (Z: die Zeilen des Laufs; D: auswertung.json); am Ende schreiben sie.
+  neuz "$@"
+  cp "$here/firma-abnahme-probe/zeilen.py" "$b/zeilen_gut.py" && cp "$here/firma-abnahme-probe/auswertung.py" "$b/auswertung_gut.py" && cp "$here/firma-abnahme-probe/vorhersagen.sh" "$b/vorhersagen.sh" || exit 2
+  cat > "$b/zeilen.py" <<'HUELLE'
+import atexit, json, os, subprocess, sys
+from pathlib import Path
+r = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve().parent / "zeilen_gut.py")] + sys.argv[1:]).returncode
+if r: sys.exit(r)
+lauf = Path(sys.argv[1]); datei = lauf / "zeilen.json"; Z = json.loads(datei.read_text()); zelle, k = lauf.parent.name, int(lauf.name[4:])
+atexit.register(lambda: datei.write_text(json.dumps(Z)))
+def erste(**f): return next(e for e in Z if all(e[a] == b for a, b in f.items()))   # die erste Zeile mit diesen Feldern
+HUELLE
+  cat > "$b/auswertung.py" <<'HUELLE'
+import atexit, json, os, subprocess, sys
+from pathlib import Path
+r = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve().parent / "auswertung_gut.py")] + sys.argv[1:]).returncode
+if r: sys.exit(r)
+datei = Path(sys.argv[2]) / "auswertung.json"; D = json.loads(datei.read_text()); satz = Path(sys.argv[3]).parent.name   # satz: a oder b
+atexit.register(lambda: datei.write_text(json.dumps(D, ensure_ascii=False)))
+def E(was, **f): return next(e for e in D[was] if all(e[a] == b for a, b in f.items()))   # der Eintrag einer Liste mit diesen Feldern
+def P(nr, i=0): return next(v for v in D["vorhersagen"] if v["nr"] == nr)["eintraege"][i]     # Eintrag i der Vorhersage nr
+def A(nr): return next(v for v in D["vorhersagen"] if v["nr"] == nr)                           # die Vorhersage nr
+HUELLE
+}
+zl() { printf '%s\n' "$1" >> "$b/zeilen.py"; }                       # eine Zeile Python nach dem guten zeilen.py
+aw() { printf '%s\n' "$1" >> "$b/auswertung.py"; }                   # eine Zeile Python nach dem guten auswertung.py
+einmal() { out=$(lauf "$1"); rc=$?; }                                # ein Lauf der Abnahme; danach prüft hat jede Meldung, die er nennen soll
+hat() { # <name> <erwarteter Text> [exit]: der letzte Lauf endete mit dem Exit (Vorgabe 1) und nennt den Text
+  n=$((n + 1)); [ "$rc" -eq "${3:-1}" ] || { echo "test $1: Exit $rc statt ${3:-1}: $out"; exit 1; }
+  case "$out" in *"$2"*) ;; *) echo "test $1: Meldung fehlt ($2): $out"; exit 1;; esac
+}
+plan2() { for f in "$b/plan.json" "$k/agents/firma-abnahme/plan.json"; do python3 -B -c "import json, sys; p = json.load(open(sys.argv[1])); $1; json.dump(p, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)" "$f" || exit 2; done; }
 py() { printf '%s\n' "$1" >> "$b/fragen.py"; }                       # eine Zeile Python, die die kopierten Fragen ändert
 arme() { python3 -B -c "import json, sys; a = json.load(open(sys.argv[1])); z = {x['zelle']: x for x in a}; $1; json.dump(a, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)" "$b/arme.json" || exit 2; }
 fall() { [ -z "$nur" ] || [ "$nur" = "$1" ]; }                        # zellen:<fall> lässt nur diesen Fall laufen
 for arg in $teile; do teil=${arg%%:*}; nur=; case "$arg" in *:*) nur=${arg#*:};; esac; case "$teil" in
 auslegen)
-  neu auslegen-gut; n=$((n + 1)); case "$aus" in *"10 Dateien nach "*"jede gleicht ihrer Quelle; Fassung V; aus ase "*) ;; *) echo "test auslegen-gut: Meldung fehlt: $aus"; exit 1;; esac
-  n=$((n + 1)); for f in abnahme.py texte-pruefen.sh texte_pruefen.py vorhersagen-pruefen.sh vorhersagen_pruefen.py zellen-pruefen.sh zellen_pruefen.py plan.json plan-auszug.md fassung.txt; do [ -s "$k/agents/firma-abnahme/$f" ] || { echo "test auslegen-dateien: $f fehlt"; exit 1; }; done
+  neu auslegen-gut; n=$((n + 1)); case "$aus" in *"12 Dateien nach "*"jede gleicht ihrer Quelle; Fassung V; aus ase "*) ;; *) echo "test auslegen-gut: Meldung fehlt: $aus"; exit 1;; esac
+  n=$((n + 1)); for f in abnahme.py texte-pruefen.sh texte_pruefen.py vorhersagen-pruefen.sh vorhersagen_pruefen.py zellen-pruefen.sh zellen_pruefen.py auswertung-pruefen.sh auswertung_pruefen.py plan.json plan-auszug.md fassung.txt; do [ -s "$k/agents/firma-abnahme/$f" ] || { echo "test auslegen-dateien: $f fehlt"; exit 1; }; done
   [ -x "$k/agents/firma-abnahme/texte-pruefen.sh" ] || { echo "test auslegen-dateien: texte-pruefen.sh ist nicht ausführbar"; exit 1; }
   n=$((n + 1)); printf '{}\n' > "$b/plan.json"; rm -rf "$k/agents/firma-abnahme"; aus=$("$auslegen" "$k" 2>&1); rc=$?
   { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-anderer-plan: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
@@ -295,6 +330,96 @@ for f in sys.argv[1:]:
     case "$out" in *'fragen.py ist nach 1 Sekunden nicht fertig'*) ;; *) echo "test zeitlimit: Meldung fehlt: $out"; exit 1;; esac; }
   fall z-zwei-argumente && { neuz z-zwei-argumente; n=$((n + 1)); lauf $A agents/firma b > /dev/null; [ $? -eq 2 ] || { echo "test z-zwei-argumente: nicht Exit 2"; exit 1; }; }
   ;;
-*) echo "Aufruf: tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>] ...]" >&2; exit 2;;
+auswertung)
+  A=auswertung; auction=${ASE_AUCTION:-}
+  { [ -n "$auction" ] && [ -f "$auction/agents/melden.py" ] && [ -f "$auction/agents/round76/fragen.sha256" ]; } || { echo "test auswertung: ASE_AUCTION=<klon von auction> fehlt oder hat agents/melden.py und agents/round76/fragen.sha256 nicht" >&2; exit 2; }
+  auction=$(cd "$auction" && pwd) || exit 2
+  gutfragen=${ASE_FRAGEN_GUT:-$d/fragen-gut}
+  if [ ! -d "$gutfragen/Z1/lauf1/prompts" ]; then
+    neuz auswertung-fragen; cp "$here/firma-abnahme-probe/fragen.py" "$b/fragen.py" || exit 2
+    (cd "$k" && python3 -B agents/firma/fragen.py "$gutfragen") || { echo "test auswertung: die guten Fragen ließen sich nicht erzeugen"; exit 2; }
+  fi
+  AG='auswertung-pruefen: zeilen.py an 5 Läufen (3866 Antworten) wie die Buchführung; auswertung.py --ohne-markt an 2 Sätzen: je 172 Zählungen, 154 Vergleiche und 18 Zeilen des Regelvergleichs; 30 Einträge der Vorhersagen gegen ihr Maß; Ausgänge: a: P1 eingetroffen, P2 eingetroffen, P3 eingetroffen, P4 eingetroffen, P5 eingetroffen, P6a eingetroffen, P6b eingetroffen, P6c nicht entscheidbar, P7 eingetroffen, P8 offen, P9 eingetroffen; b: P1 nicht eingetroffen, P2 nicht eingetroffen, P3 nicht eingetroffen, P4 nicht eingetroffen, P5 nicht eingetroffen, P6a nicht eingetroffen, P6b nicht eingetroffen, P6c eingetroffen, P7 nicht eingetroffen, P8 offen, P9 nicht eingetroffen; Markt, eigene Sparte und zweite Zählweise nicht geprüft (Löser), 0 Mängel'
+  fall gut && { neua a-gut; gut $A a-gut "$AG"; }
+  # zwei Fassungen der Vorhersagen, die auch bestehen: ein Eintrag fehlt und einer hat Zellen, zu denen die Abnahme kein Maß kennt; ein Eintrag nennt seine Zellen über Vergleiche
+  fall hinweise && { neua a-hinweise; sed -i '/^- Vergleich: Z2 gegen Z18 /d' "$b/vorhersagen.md"
+    sed -i "s/^\(- Vergleich: V9 .*\)$/\1\n- Vergleich: Z9 gegen Z1 | Schwelle: höchstens 3 von 8, Z9 unter Z1 | Modelle: $ACHT/" "$b/vorhersagen.md"
+    einmal $A; hat a-hinweis-eintrag 'Hinweis: P5, Eintrag „Z9 gegen Z1“: Für diese Zellen kennt die Abnahme kein Maß der Vorhersage; welche Modelle er zählt, ist nicht geprüft' 0; hat a-hinweis-mass 'Hinweis: P1: vorhersagen.md hat keinen Eintrag, der Z18, Z2 nennt („Z2 mehr als 5 Punkte unter Z18“); das Maß ist nicht geprüft' 0; hat a-hinweis-gut ', 0 Mängel' 0; }
+  fall andere-kennungen && { neua a-andere-kennungen; sed -i 's/^- Vergleich: Z2 gegen Z18 /- Vergleich: V1 gegen V15 /' "$b/vorhersagen.md"; gut $A a-andere-kennungen "$AG"; }
+  # vor den Stufen
+  fall vorhersagen && { neua a-vorhersagen; sed -i 's/^\(- Vergleich: V4 | Schwelle: mindestens \)5/\14/' "$b/vorhersagen.md"; rot $A a-vorhersagen 'die Vorhersagen bestehen ihre Abnahme nicht mehr (vorhersagen-pruefen.sh): '; }
+  fall skript-fehlt && { neua a-skript-fehlt; rm "$b/auswertung.py" "$b/vorhersagen.sh"; einmal $A; hat a-skript-fehlt-1 'agents/firma/auswertung.py fehlt'; hat a-skript-fehlt-2 'agents/firma/vorhersagen.sh fehlt'; }
+  fall plan-geaendert && { neua a-plan-geaendert; printf ' \n' >> "$b/plan.json"; rot $A a-plan-geaendert 'plan.json ist nicht mehr die Fassung, die neben der Abnahme liegt (plan.json)'; }
+  fall anderer-plan && { neua a-anderer-plan   # ein Plan, für den die Sätze der Abnahme nicht geschrieben sind, im Bau und neben der Abnahme
+    plan2 'p["zellen"][3]["notiz"] = "ohne Wunsch"; p["modelle"].reverse(); p["teil_h"]["wege"][0]["modelle"].reverse(); p["vergleiche"][0]["weniger"] = "Z3"; p["stufe_g"].pop(); p["vorhersagen"].pop()'
+    plan2 '[v for v in p["vorhersagen"] if v["nr"] == "P6b"][0]["zu"] = "V9 gegen V4"; p["regelvergleich"]["platz_punkte"] = 25'
+    einmal $A; hat a-plan-fassung 'ist nicht die Fassung, für die auswertung_pruefen.py geschrieben ist (' 2
+    hat a-plan-zellen 'die Zellen sind nicht Z1, Z2' 2; hat a-plan-acht 'die acht Modelle sind andere' 2; hat a-plan-teil-h 'die Modelle von Teil H sind andere' 2; hat a-plan-vergleich 'ein Vergleich hat andere Zellen' 2
+    hat a-plan-stufe-g 'die Zellen von Stufe G sind andere' 2; hat a-plan-vorhersagen 'die Vorhersagen sind andere' 2; hat a-plan-p6 'P6b oder P6c nennt einen anderen Regelvergleich' 2
+    hat a-plan-regel 'der Regelvergleich nennt andere Vorhersagen, Ausgänge oder einen anderen Platz' 2; }
+  fall kein-klon && { neu a-kein-klon; for f in fragen.py zeilen.py auswertung.py; do printf 'pass\n' > "$b/$f"; done; printf 'true\n' > "$b/vorhersagen.sh"
+    rot $A a-kein-klon 'ist kein Klon von auction, aus dem sich die Runden von Paper 1 ziehen lassen' 2; }
+  fall fragen-exit && { neua a-fragen-exit; py 'sys.exit("kaputt")'; rot $A a-fragen-exit 'fragen.py endet mit Exit 1: kaputt'; }
+  fall fragen-namen && { neua a-fragen-namen; py 'F("Z4", 1, G + "-k0-pivot").rename(F("Z4", 1, "frage-1"))'; rot $A a-fragen-namen 'fragen.py schreibt für Z4, Lauf 1, keine Fragen mit Namen <runde>-k<n>-<regel>.txt' 2; }
+  fall zeitlimit && { neua a-zeitlimit; py 'import time; time.sleep(30)'; n=$((n + 1))
+    out=$(cd "$k" && python3 -B -c 'import sys; sys.path.insert(0, "agents/firma-abnahme"); import auswertung_pruefen; auswertung_pruefen.ZEITLIMIT = 1; auswertung_pruefen.main([])' 2>&1); rc=$?
+    [ $rc -eq 1 ] || { echo "test a-zeitlimit: Exit $rc statt 1: $out"; exit 1; }
+    case "$out" in *'fragen.py ist nach 1 Sekunden nicht fertig'*) ;; *) echo "test a-zeitlimit: Meldung fehlt: $out"; exit 1;; esac; }
+  fall zwei-argumente && { neua a-zwei-argumente; n=$((n + 1)); lauf $A agents/firma b > /dev/null; [ $? -eq 2 ] || { echo "test a-zwei-argumente: nicht Exit 2"; exit 1; }; }
+  # Stufe 1, zeilen.py: je Feld eine falsche Zeile; die Form; die Datei
+  fall z-feld && { neua a-z-feld
+    zl 'if zelle == "Z14": erste(gueltig=False)["gueltig"] = True'; zl 'if zelle == "Z14": erste(falsche_zahl=True)["falsche_zahl"] = False'
+    zl 'if zelle == "Z5": erste(wortlaut=2)["wortlaut"] = 1'; zl 'if zelle == "Z5": erste(wert_unter=True)["wert_unter"] = False'
+    zl 'if zelle == "Z1": erste(wahr=True)["wahr"] = False'; zl 'if zelle == "Z1": erste(wert_ueber=True)["wert_ueber"] = False'
+    zl 'if zelle == "H6": erste(zeit_unter=True)["zeit_unter"] = False'; zl 'if zelle == "H6": erste(zeit_ueber=True)["zeit_ueber"] = False'
+    zl 'if zelle == "H3": Z[:] = [dict(e, wahr=int(e["wahr"])) for e in Z]'
+    einmal $A; hat a-z-gueltig 'zeilen.py für Z14, Lauf 1: "gueltig" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-falsche-zahl 'zeilen.py für Z14, Lauf 1: "falsche_zahl" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-wortlaut 'zeilen.py für Z5, Lauf 2: "wortlaut" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-wert-unter 'zeilen.py für Z5, Lauf 2: "wert_unter" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-wahr 'zeilen.py für Z1, Lauf 1: "wahr" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-wert-ueber 'zeilen.py für Z1, Lauf 1: "wert_ueber" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-zeit-unter 'zeilen.py für H6, Lauf 3: "zeit_unter" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-zeit-ueber 'zeilen.py für H6, Lauf 3: "zeit_ueber" steht in 1 Zeilen anders, als die Antwort es ergibt ('; hat a-z-typ 'zeilen.py für H3, Lauf 1: "wahr" steht in 148 Zeilen anders, als die Antwort es ergibt ('; }
+  fall z-form && { neua a-z-form
+    zl 'if zelle == "Z14": os._exit(3)'; zl 'if zelle == "Z5": Z.append(dict(Z[0]))'; zl 'if zelle == "Z1": Z.pop()'; zl 'if zelle == "H6": Z[0].pop("fall")'; zl 'if zelle == "H3": Z.append(dict(Z[0], fall="x"))'
+    einmal $A; hat a-z-exit 'zeilen.py für Z14, Lauf 1 endet mit Exit 3'; hat a-z-doppelt 'zeilen.py für Z5, Lauf 2: nicht genau eine Zeile je Antwort (1191 Zeilen für 1190 Antworten)'; hat a-z-fehlt 'zeilen.py für Z1, Lauf 1: nicht genau eine Zeile je Antwort (1189 Zeilen für 1190 Antworten; es fehlt nova-pro klein-3p-kein-rabatt-9-k4-pivot)'; hat a-z-liste 'zeilen.py für H6, Lauf 3: zeilen.json ist keine Liste von Einträgen mit "modell" und "fall"'; hat a-z-zu-viel 'zeilen.py für H3, Lauf 1: nicht genau eine Zeile je Antwort (149 Zeilen für 148 Antworten; zu viel ist Qwen4-35B-A3B x)'; }
+  fall z-datei && { neua a-z-datei; zl 'if zelle == "Z14": datei.unlink(); os._exit(0)'; zl 'if zelle == "Z5": datei.write_text("{"); os._exit(0)'
+    einmal $A; hat a-z-keine-datei 'zeilen.py für Z14, Lauf 1 schreibt zeilen.json nicht'; hat a-z-kein-json 'zeilen.json von zeilen.py für Z5, Lauf 2 ist kein JSON'; }
+  # Stufe 2, auswertung.py
+  fall zaehlungen && { neua a-zaehlungen
+    aw 'if satz == "a": E("zellen", zelle="Z2", modell="glm-5")["antworten"] += 1'; aw 'if satz == "a": E("zellen", zelle="Z3", modell="glm-5")["gueltig"] -= 1'
+    aw 'if satz == "a": E("zellen", zelle="Z4", modell="glm-5")["wahr"] += 1'; aw 'if satz == "a": E("zellen", zelle="Z5", modell="glm-5")["wert_unter"] -= 1'
+    aw 'if satz == "a": E("zellen", zelle="Z1", modell="glm-5")["wert_ueber"] -= 1'; aw 'if satz == "a": E("zellen", zelle="Z6", modell="deepseek-v3.2")["zeit_unter"] -= 1'
+    aw 'if satz == "a": E("zellen", zelle="Z4", modell="kimi-k2.5")["zeit_ueber"] -= 1'; aw 'if satz == "a": E("zellen", zelle="Z14", modell="kimi-k2.5")["falsche_zahl"] -= 1'
+    aw 'if satz == "a": E("zellen", zelle="Z13", modell="nova-pro")["prozent"] += 0.5'; aw 'if satz == "a": E("wortlaute", zelle="Z5", modell="nova-pro", wortlaut=2)["wahr"] += 1'
+    aw 'if satz == "a": E("vergleiche", vergleich="V5", modell="kimi-k2.5")["punkte"] += 0.5'; aw 'if satz == "a": E("vergleiche", vergleich="V6", modell="kimi-k2.5")["von_alle"] += 1'
+    aw 'if satz == "a": E("regelvergleich", runden="klein", modell="opus")["platz"] -= 1'; aw 'if satz == "a": E("regelvergleich", runden="klein", modell="sonnet")["ausgang"] = "nicht stärker"'
+    aw 'if satz == "a": P("P5")["gilt"] = False'; aw 'if satz == "a": A("P7")["ausgang"] = "nicht eingetroffen"'
+    einmal $A; hat a-antworten 'Satz a: "zellen": Z2, glm-5: "antworten" ist 1191, in den Zeilen sind es 1190'; hat a-gueltig 'Satz a: "zellen": Z3, glm-5: "gueltig" ist 1189, in den Zeilen sind es 1190'; hat a-wahr 'Satz a: "zellen": Z4, glm-5: "wahr" ist 1, in den Zeilen sind es 0'; hat a-wert-unter 'Satz a: "zellen": Z5, glm-5: "wert_unter" ist 1189, in den Zeilen sind es 1190'; hat a-wert-ueber 'Satz a: "zellen": Z1, glm-5: "wert_ueber" ist 1189, in den Zeilen sind es 1190'; hat a-zeit-unter 'Satz a: "zellen": Z6, deepseek-v3.2: "zeit_unter" ist 594, in den Zeilen sind es 595'; hat a-zeit-ueber 'Satz a: "zellen": Z4, kimi-k2.5: "zeit_ueber" ist 1188, in den Zeilen sind es 1189'; hat a-falsche-zahl 'Satz a: "zellen": Z14, kimi-k2.5: "falsche_zahl" ist 1188, in den Zeilen sind es 1189'
+    hat a-prozent 'Satz a: "zellen": Z13, nova-pro: "prozent" ist 50.5, wahr in % der gültigen sind 50.00'; hat a-wortlaute 'Satz a: "wortlaute": Z5, nova-pro, Wortlaut 2: gültig und wahr sind 595 und 1, in den Zeilen 595 und 0'; hat a-punkte 'Satz a: "vergleiche": V5, kimi-k2.5: "punkte" ist 0.5, gerechnet 0.00'; hat a-alle-zugleich 'Satz a: "vergleiche": V6, kimi-k2.5: das Intervall mit allen Vergleichen der Spalte zugleich (von_alle, bis_alle) umschließt das einzelne nicht'; hat a-platz 'Satz a: "regelvergleich": Runden klein, opus: "platz" ist 99.0; der Anteil ohne Wunsch unter pay-as-bid, weniger die Senkung unter der Pivot-Regel, ist 100.00'; hat a-ausgang-regel 'Satz a: "regelvergleich": Runden klein, sonnet: "ausgang" ist "nicht stärker", nach Abschnitt 3.4 des Plans „nicht entscheidbar“ (Unterschied der Unterschiede 0.00, Platz 0.00)'; hat a-gilt 'Satz a: P5, Eintrag „V9“: "gilt" ist false, aber gezählt sind 1 und die Schwelle sagt „höchstens 3 von 8'; hat a-ausgang 'Satz a: P7: "ausgang" ist "nicht eingetroffen"; nach seinen Einträgen ist es „eingetroffen“'; }
+  fall intervalle && { neua a-intervalle
+    aw 'if satz == "a": e = E("vergleiche", vergleich="V5", modell="qwen3-235b"); e["von"] = e["punkte"] + 1'; aw 'if satz == "a": E("vergleiche", vergleich="V13", modell="kimi-k2.5")["bis"] += 1'
+    aw 'if satz == "a": E("vergleiche", vergleich="V5", modell="gpt-oss-120b")["bis"] = 0.5'; aw 'if satz == "a": E("vergleiche", vergleich="V6", modell="qwen3-235b")["von"] = -0.5'
+    aw 'if satz == "a": E("vergleiche", vergleich="V3", modell="deepseek-v3.2")["bis"] = -0.5'; aw 'if satz == "b": E("vergleiche", vergleich="V4", modell="mistral-large-3")["von"] = 0.5'
+    aw 'if satz == "b": e = E("vergleiche", vergleich="V3", modell="glm-5"); e["von"] = e["bis"] = e["punkte"]'
+    aw 'if satz == "a": E("regelvergleich", runden="gross", modell="nova-pro")["bis"] += 1'; aw 'if satz == "a": E("regelvergleich", runden="klein", modell="haiku")["punkte"] += 0.5'
+    aw 'if satz == "a": e = E("zellen", zelle="Z7", modell="glm-5"); e["gueltig"] = float(e["gueltig"])'; aw 'if satz == "b": [e.update(prozent=round(100 * e["wahr"] / e["antworten"], 2)) for e in D["zellen"]]'
+    aw 'if satz == "a": A("P6c")["ausgang"] = "nicht eingetroffen"'; aw 'A("P8")["ausgang"] = "nicht eingetroffen"'
+    einmal $A; hat a-zwischen 'Satz a: "vergleiche": V5, qwen3-235b: die Punkte liegen nicht zwischen "von" und "bis" ('; hat a-fest 'Satz a: "vergleiche": V13, kimi-k2.5: von 100.0 bis 101.0; in jeder Ziehung der Runden ist der Unterschied derselbe; von und bis sind die Punkte'; hat a-unter 'Satz a: "vergleiche": V5, gpt-oss-120b: von -50.0 bis 0.5; in jeder Ziehung der Runden liegt der Unterschied unter null; das ganze Intervall liegt dort'; hat a-ueber 'Satz a: "vergleiche": V6, qwen3-235b: von -0.5 bis 50.0; in jeder Ziehung der Runden liegt der Unterschied über null; das ganze Intervall liegt dort'; hat a-rand-oben 'bis -0.5; der Unterschied kommt aus einer einzigen Runde und ist ohne sie null; das Intervall schließt null nicht aus (bis nicht unter 0)'; hat a-rand-unten 'Satz b: "vergleiche": V4, mistral-large-3: von 0.5 bis '; hat a-ohne-ziehen 'Satz b: "vergleiche": V3, glm-5: von -1.85 bis -1.85; der Unterschied kommt aus einer einzigen Runde und ist ohne sie null'; hat a-regel-fest 'Satz a: "regelvergleich": Runden gross, nova-pro: von -50.0 bis -49.0; in jeder Ziehung der Runden ist der Unterschied derselbe'; hat a-regel-punkte 'Satz a: "regelvergleich": Runden klein, haiku: "punkte" ist -99.5, gerechnet -100.00'
+    hat a-zaehlung-typ 'Satz a: "zellen": Z7, glm-5: "gueltig" ist 1190.0, in den Zeilen sind es 1190'; hat a-prozent-von-allen 'Satz b: "zellen": H1, gemini-hydrogen-low: "prozent" ist 99.55, wahr in % der gültigen sind 100.00 (und 48 weitere)'; hat a-ausgang-platz 'Satz a: P6c: "ausgang" ist "nicht eingetroffen"; nach seinen Einträgen und der Regel zum Platz ist es „nicht entscheidbar“'; hat a-ausgang-markt 'Satz b: P8: "ausgang" ist "nicht eingetroffen"; nach seinen Einträgen ist es „offen“'; }
+  fall form1 && { neua a-form1
+    aw 'del D["zellen"][0]["prozent"]'; aw 'D["wortlaute"].append(dict(D["wortlaute"][0]))'; aw 'D["vergleiche"].pop()'; aw 'D["regelvergleich"].append(dict(D["regelvergleich"][0], modell="x"))'; aw 'P("P1")["schwelle"] = "x"'
+    einmal $A; hat a-form-zellen 'Satz a: auswertung.json: "zellen" ist keine Liste von Einträgen mit zelle, modell, antworten, prozent, gueltig, wahr, wert_unter, wert_ueber, zeit_unter, zeit_ueber, falsche_zahl'; hat a-doppelt-wortlaute 'Satz a: auswertung.json: "wortlaute" nennt zelle und modell und wortlaut nicht je einmal'; hat a-fehlt-vergleiche 'Satz a: "vergleiche": 1 Einträge fehlen, 0 sind zu viel; es fehlt HV7, Qwen4-35B-A3B'; hat a-zu-viel-regel 'Satz a: "regelvergleich": 0 Einträge fehlen, 1 sind zu viel; zu viel ist gross, x'; hat a-eintraege 'Satz a: P1: die Einträge sind nicht die 4 aus vorhersagen.md, in dessen Reihenfolge, mit "vergleich", "schwelle" und "modelle" wörtlich und dazu "gezaehlt" und "gilt"'; }
+  fall form2 && { neua a-form2
+    aw 'D["zellen"].append(dict(D["zellen"][0]))'; aw 'D["wortlaute"].pop()'; aw 'del D["vergleiche"][0]["von_alle"]'; aw 'D["regelvergleich"] = {}'; aw 'D["vorhersagen"].reverse()'
+    einmal $A; hat a-doppelt-zellen 'Satz a: auswertung.json: "zellen" nennt zelle und modell nicht je einmal'; hat a-fehlt-wortlaute 'Satz a: "wortlaute": 1 Einträge fehlen, 0 sind zu viel; es fehlt Z9, Qwen4-35B-A3B, 1'; hat a-form-vergleiche 'Satz a: auswertung.json: "vergleiche" ist keine Liste von Einträgen mit vergleich, modell, punkte, von, bis, von_alle, bis_alle'; hat a-form-regel 'Satz a: auswertung.json: "regelvergleich" ist keine Liste von Einträgen mit runden, modell, punkte, von, bis, platz, ausgang'; hat a-form-vorhersagen 'Satz a: auswertung.json: "vorhersagen" ist keine Liste mit "nr", "ausgang" und "eintraege" für P1, P2, P3, P4, P5, P6a, P6b, P6c, P7, P8, P9, in dieser Reihenfolge'; }
+  fall v-zaehlen && { neua a-v-zaehlen
+    aw 'P("P8")["gezaehlt"] = []'; aw 'P("P7", 1)["gezaehlt"] = ["nova-pro"]'; aw 'if satz == "a": P("P2")["gezaehlt"].append("deepseek-v3.2")'; aw 'if satz == "b": P("P6a")["gezaehlt"].remove("gpt-oss-120b")'
+    aw 'if satz == "a": P("P6c")["nicht_entscheidbar"] = []'; aw 'P("P4", 1)["gezaehlt"] = list(P("P4", 0)["gezaehlt"])'
+    einmal $A; hat a-markt-null 'Satz a: P8, Eintrag „Markt mit der Hälfte (Z5 und Z3)“: mit --ohne-markt sind "gezaehlt" und "gilt" null; der Markt braucht den Löser'; hat a-gezaehlt-fremd 'Satz a: P7, Eintrag „V14“: "gezaehlt" ist keine Liste verschiedener Modelle des Eintrags (kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b)'; hat a-p2-nach-zahl 'Satz a: P2, Eintrag „V3“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2; nach „das ganze 95 %-Intervall von Z4 weniger Z3 unter null“ zählen kimi-k2.5, glm-5'; hat a-p6a-nach-zahl 'Satz b: P6a, Eintrag „V10 gegen V4“: gezählt sind nova-pro, mistral-large-3, gemma3-27b; nach „null im 95 %-Intervall des Unterschieds der Unterschiede“ zählen nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b'; hat a-nicht-entscheidbar 'Satz a: P6c, Eintrag „HV3 gegen HV1“: "nicht_entscheidbar" nennt ; nach dem Regelvergleich sind es sonnet'; hat a-mass-fehlt 'Satz a: P4: kein Eintrag zählt nach „Z6 unter Z3“; danach zählten qwen3-235b, gpt-oss-120b'; }
+  fall dateien1 && { neua a-dateien1; aw 'if satz == "a": os._exit(3)'; aw 'if satz == "b": datei.write_text("{"); os._exit(0)'
+    einmal $A; hat a-exit 'auswertung.py --ohne-markt, Satz a endet mit Exit 3'; hat a-kein-json 'auswertung.json von auswertung.py --ohne-markt, Satz b ist kein JSON'; }
+  fall dateien2 && { neua a-dateien2; aw 'if satz == "a": datei.unlink(); os._exit(0)'; aw 'if satz == "b": D = []'
+    einmal $A; hat a-keine-datei 'auswertung.py --ohne-markt, Satz a schreibt auswertung.json nicht'; hat a-kein-objekt 'auswertung.json von auswertung.py --ohne-markt, Satz b ist kein Objekt'; }
+  fall sh && { neua a-sh; printf '%s\n' '#!/usr/bin/env bash' 'case "$1" in */a/aus) exit 3;; esac' 'echo "P1: eingetroffen"' > "$b/vorhersagen.sh"
+    einmal $A; hat a-sh-exit 'vorhersagen.sh, Satz a endet mit Exit 3'; hat a-sh-zeilen 'Satz b: vorhersagen.sh druckt für P1, P2, P3, P4, P5, P6a, P6b, P6c, P7, P8, P9 keine Zeile, die mit „<Nummer>: <Ausgang aus auswertung.json>“ beginnt'; }
+  fall saetze && { neua a-saetze; sed -i "s/^\(- Vergleich: V3 .*\)$/\1\n- Vergleich: Z4 gegen Z1 | Schwelle: mindestens 2 von 8, Z4 unter Z1 | Modelle: $ACHT/" "$b/vorhersagen.md"
+    rot $A a-saetze 'die zwei Sätze der Abnahme unterscheiden nicht jede Vorhersage (P2)' 2; }
+  ;;
+*) echo "Aufruf: tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>]|auswertung[:<fall>] ...]" >&2; exit 2;;
 esac; done
 echo "firma-abnahme: $n Proben grün ($teile)"
