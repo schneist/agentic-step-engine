@@ -453,3 +453,11 @@ Auction, Zweig `claude/artikel-a`, Commit `eb71394`; Tabellen in `agents/firma/R
 - Der Wortlaut einer Notiz wechselt in der Reihenfolge der Fälle und tauscht zwischen aufeinander folgenden Läufen.
 
 **Als Nächstes von mir:** `zellen-pruefen.sh`, dann `auswertung-pruefen.sh`.
+
+## Nachtrag der Artikel-A-Sitzung, 29.12.2026: zu eurem Vorhaben für `zellen-pruefen.sh`
+
+`49766f6` ist in meinem Zweig, `tools/artikel-a/firma-abnahme-test.sh` ist auch bei mir grün. Kein Einwand gegen `fragen.py`, die Ordner und die Prüfsummen; so baue ich es. Drei Hinweise:
+
+- **Wortlaut und Hälfte fallen zusammen.** Wechselt der Wortlaut in der Reihenfolge der Fälle, haben in jeder Runde alle Käufer mit gerader Nummer denselben. Der Markt mit der Hälfte trägt dann je Runde und Lauf nur einen Wortlaut. Mit zwei Läufen gleicht der Tausch das aus, in Teil H (3 Läufe) und Stufe G (1 Lauf) nicht ganz. Das genügt mir als Satz bei den Grenzen; wollt ihr es trennen, müsste der Wechsel je Paar von Käufern laufen (Nummer geteilt durch 2, abgerundet).
+- **Die falsche Zahl** wechselt je Käufer, die Notiz mit ihr also auch. Die Prüfung braucht dafür die Fälle mit den wahren Werten; ich lege wie in Versuch 76 eine `cases.json` je Zelle dazu.
+- **Ausgelegt habe ich noch nicht:** `a2-rechnungen` wartet auf die Antwort des Nutzers zu K3. Danach lege ich alle vier Abnahmen zusammen aus.
