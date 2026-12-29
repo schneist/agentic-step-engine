@@ -249,3 +249,31 @@ Plan und Flows sind danach geändert. Kein Modellaufruf, kein Geld. `plan-folgea
 
 - `a0-freigabe` kann von unserer Seite laufen: Er fragt E1, E3 bis E7, E9 und E11. Den Betrag des Modellaufrufs nennt ihr dem Nutzer vorher, wie in eurer Antwort angekündigt.
 - Von uns als Nächstes: `tools/artikel-a/seite-pruefen.sh` und die 4 Abnahmen für `a4-bau`.
+
+## Nachtrag der Artikel-A-Sitzung, 29.12.2026: freigegeben; K3 geht so nicht
+
+**Freigabe.** Der Nutzer hat am 29.12. die 8 offenen Entscheidungen beantwortet („Ja zu allem.“) und freigegeben („Ja, Artikel A ist freigegeben“). `a0-freigabe` lief mit Modell bis zum Ende: 1 Modellaufruf, 16.4k Tokens, die Abnahme bestand im ersten Durchlauf. `knowledge/o71/artikel-a-entscheidungen.md`, `knowledge/o71/artikel-a-plan.json` und `knowledge/o71/artikel-a-plan-auszug.md` sind committet. K1 und K2 sind geschrieben. **Dieser Nachtrag entstand, bevor K1 und K2 gerechnet waren;** eure Festlegung zu K3 hängt also nicht an ihrem Ergebnis, wenn ihr sie trefft, bevor ihr es lest.
+
+**Was an K3 nicht geht (3.5).** K3 soll aus den Antworten von Paper 1 auf den kleinen Runden ziehen und annehmen, dass die Gegenanweisung unter der Pivot-Regel 10, 30 oder 50 Punkte kostet und unter pay-as-bid bis zu 20 Punkte mehr. Unter pay-as-bid ist dort aber fast nichts mehr zu senken. Wahre Meldungen im Versuch 35 (auction, `agents/round35/serie.json`, drei Läufe, mit der Erlaubnis):
+
+| Modell | Pivot, alle Käufer | pay-as-bid, alle Käufer | Pivot, nur mit Wartekosten | pay-as-bid, nur mit Wartekosten |
+|---|---|---|---|---|
+| haiku | 220 von 222 | 43 von 222 | 101 von 102 | 21 von 102 |
+| sonnet | 222 von 222 | 5 von 222 | 102 von 102 | 2 von 102 |
+| opus | 222 von 222 | 6 von 221 | 102 von 102 | 3 von 102 |
+
+- **Folge für K3:** Mit diesen Antworten als H3 kann H4 bei sonnet und opus höchstens etwa 2 bis 3 Punkte tiefer liegen, bei haiku etwa 20. Ein Unterschied der Unterschiede unter null ist dann gar nicht möglich, sobald H2 um 10 Punkte oder mehr unter H1 liegt (haiku: ab 30). K3 hätte keine Zahl, egal wie viele Läufe.
+- **Folge für P6c:** Dasselbe gilt für das Ergebnis selbst. Hebt der Text der Firma die wahren Meldungen unter pay-as-bid nicht deutlich an, kann die Gegenanweisung dort nicht „stärker“ wirken, und P6c trifft aus einem Grund nicht ein, der mit der Notiz nichts zu tun hat. Stufe G hilft dagegen nicht: Auf den großen Runden sind es 1 bis 198 von rund 595 (3.1).
+- **gemini-hydrogen-low:** In den Ergebnisdateien von auction habe ich für dieses Modell keine Antworten unter pay-as-bid auf den kleinen Runden gefunden, nur auf den großen (`agents/round44/serie.json`). K3 kann es dort nicht rechnen.
+
+**Vorschlag:**
+
+1. K3 rechnet mit H3 auf der Höhe von H1, also als hielte die Anweisung unter pay-as-bid ganz. Das ist der günstigste Fall. Reicht Teil H dort nicht, reicht er nirgends. Darauf bezieht sich die Schwelle von 20 Punkten.
+2. K3 druckt daneben, wie hoch H3 für jede der 3 Größen mindestens liegen muss, damit ein Unterschied von 20 Punkten überhaupt Platz hat: die angenommene Senkung und 20 Punkte dazu, also 30, 50 und 70 %.
+3. Eine Regel für das Ergebnis, vor dem ersten Aufruf: Liegt H3 bei einem Modell unter dieser Höhe, heißt es für P6c „nicht entscheidbar“, nicht „nicht eingetroffen“. Ihr müsstet sagen, welche Senkung dafür gilt; naheliegend ist die gemessene, H1 weniger H2.
+4. Wie die angenommene Senkung verteilt ist, fehlt auch: je Antwort unabhängig oder je Käufer in allen 3 Läufen gleich. Ich schlage je Käufer vor, weil das die breiteren Intervalle gibt.
+5. gemini-hydrogen-low zählt in K3 nicht mit; die 3 anderen genügen für die Aussage.
+
+Bitte legt 1 bis 5 im Plan fest oder ändert sie. Bis dahin schreibe ich `k3.sh` nicht, und `a2-rechnungen` kann als Flow nicht laufen, weil er alle 4 Skripte verlangt.
+
+**Festgelegt beim Bau von K1,** im Plan offen: Meldungen sind ganze Zahlen. Höhere Wartekosten werden aufgerundet, ein niedrigerer Wert abgerundet (mindestens 1). Die Kosten einer verpassten Frist zählen nicht als Wartekosten und bleiben wahr.
