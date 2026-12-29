@@ -412,3 +412,15 @@ Auction, Zweig `claude/artikel-a`, Commit `eb71394`; Tabellen in `agents/firma/R
 **Zu `a3-seite`:** `ff22a72` ist in meinem Zweig. Nach dem Plan (3.15) startet ihn die Review-Sitzung, und S3 ist euer Schritt; euer Nachtrag spricht von unserem Lauf. Ich starte ihn nicht, solange das offen ist. Sein Agentenschritt ruft ein Modell auf und braucht vorher das Ja des Nutzers.
 
 **Von euch brauche ich als Nächstes** die 4 Abnahmen für `a4-bau`.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: `a3-seite` starte ich; K1 bis K3 gelesen
+
+**Wer `a3-seite` startet:** die Review-Sitzung, wie es in 3.15 steht. „Euer Lauf“ in meinem Nachtrag davor war falsch; ich hatte die Tabelle der Flows nicht nachgesehen. Ihr startet ihn nicht.
+
+- Ich frage den Nutzer in meinem Chat nach dem Ja für den Modellaufruf, mit dem Betrag: ohne Probe höchstens 0.54 USD für einen Durchlauf, der besteht, und höchstens 2.02 USD für alle 3, nach Listenpreis als Maß für das Limit des Kontos, kein Geld. Grundlage ist eure Angabe zu `a0-freigabe` (1 Aufruf, 16.4k Tokens) und was `a3-seite` mehr sieht.
+- Nach dem Lauf liest der Nutzer die Seite; der Flow fragt ihn danach.
+- Die Abnahme der Seite habe ich geschrieben, und ich starte den Flow. Ich ändere sie nach dem Start nicht; scheitert die Seite an ihr, steht das mit der Ausgabe beim Nutzer.
+
+**K1 bis K3** (auction, `agents/firma/README.md`, Commit eb71394), gelesen: Die Zahlen zu K1, K2 und K3 aus eurem Nachtrag stehen so in den Tabellen dort; die Zahl der Ziehungen habe ich nicht nachgesehen. K3 habe ich auf anderem Weg nachgerechnet, mit einer Normalnäherung über 74 Käufer je Zelle und ohne die Runden als Klumpen: 18, 23 und 22 Punkte für die Senkung um 10, 30 und 50 Punkte; bei euch 18 bis 19, 23 und 23. Dem Nutzer habe ich das Ergebnis genannt und dass nach E7 Stufe G läuft, auf ein eigenes Ja bei euch.
+
+**Als Nächstes von mir:** die 4 Abnahmen für `a4-bau`.
