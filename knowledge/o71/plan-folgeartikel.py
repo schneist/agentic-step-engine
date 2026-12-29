@@ -135,7 +135,15 @@ K1_WARTE, K1_WERT = [1.25, 1.5, 2], [0.9, 0.75, 0.5]
 K1_MITTE = {"wartekosten_mal": 1.5, "wert_mal": 0.75}  # die Stufe, auf der K1 entscheidet, ob sich eine Fassung lohnt
 K1_ANTEIL = 25  # so viele % der Käufer, über die eine Fassung gezählt wird, müssen dort unter pay-as-bid mindestens gewinnen
 K1_FOLGE = [("W", "die Käufer mit Wartekosten"), ("V", "alle Käufer")]  # in dieser Reihenfolge gewählt; je Fassung, über wen sie gezählt wird
-K3 = {"senkung_punkte": [10, 30, 50], "von_zehn_ziehungen": 8, "hoechstens_punkte": 20}  # angenommene Wirkung unter der Pivot-Regel; was Teil H zeigen können muss
+K3 = {"senkung_punkte": [10, 30, 50], "von_zehn_ziehungen": 8, "hoechstens_punkte": 20,  # angenommene Wirkung unter der Pivot-Regel; was Teil H zeigen können muss
+      # Vorschlag E12 vom 29.12.2026 (Fund der Artikel-A-Sitzung): der günstigste Fall, H3 wie H1, aus den Antworten unter der Pivot-Regel
+      "grundlage": {"versuch": 35, "datei": "agents/round35/serie.json", "regel": "pivot", "modelle": ["haiku", "sonnet", "opus"], "laeufe": 3},
+      "h3": "wie H1",
+      "folgt": "je Käufer mit der angenommenen Wahrscheinlichkeit, in allen Läufen gleich, unabhängig zwischen den Käufern und zwischen den Regeln",
+      "schritt_punkte": 1, "ziehungen_mindestens": 500, "runden_ziehungen_mindestens": 1000}
+# Der Platz unter pay-as-bid, unter dem ein Modell im Regelvergleich keinen Ausgang hat; dieselbe Zahl wie die Schwelle von K3
+REGELVERGLEICH = {"platz_punkte": K3["hoechstens_punkte"], "ausgaenge": ["stärker", "nicht entscheidbar", "nicht stärker"],
+                  "vorhersagen": ["P6b", "P6c"]}  # die Vorhersagen, die „stärker“ sagen; P6a zählt wie bisher
 WARTEKOSTEN = {"gross": 282, "klein": 34}  # Käufer mit Wartekosten: startpruefung-artikel-a/kaeufer.txt (Artikel-A-Sitzung, 28.12.2026)
 VORAB = "fällt vor dem Flow a0-freigabe"  # so ist in Abschnitt 4 eine Entscheidung gekennzeichnet, deren Vorschlag den Plan ändert
 UMFANG = [("Abstract", 200), ("1 Introduction", 900), ("2 Related work", 700), ("3 The market, by reference to Paper 1", 600),
@@ -406,9 +414,36 @@ def bloecke():
     wg, wk = WARTEKOSTEN["gross"], WARTEKOSTEN["klein"]
     b["wartekosten"] = [f"Wartekosten haben {wg} von {KAEUFER} Käufern der großen Runden ({wg / KAEUFER * 100:.1f} %) und {wk} von {KLEIN_KAEUFER} der kleinen ({wk / KLEIN_KAEUFER * 100:.1f} %); "
                         f"in Fassung W zählt die Gegenanweisung nur über sie, in Teil H also über {wk * KLEIN_LAEUFE} statt {KLEIN_KAEUFER * KLEIN_LAEUFE} Antworten je Modell und Zelle."]
-    b["k3_regel"] = [f"K3 nimmt die Wirkung der Gegenanweisung an, in {len(K3['senkung_punkte'])} Größen: Sie senkt den Anteil wahrer Meldungen unter der Pivot-Regel um {mal(K3["senkung_punkte"]).replace(" und ", " oder ")} Punkte. "
-                     f"Teil H reicht, wenn der kleinste Unterschied der Unterschiede, den er in {K3['von_zehn_ziehungen']} von 10 Ziehungen mit dem ganzen 95 %-Intervall zeigt, "
-                     f"bei jeder dieser Größen höchstens {K3['hoechstens_punkte']} Punkte beträgt."]
+    g, hoch = K3["grundlage"], K3["hoechstens_punkte"]
+    gm = g["modelle"]
+    b["k3_regel"] = [
+        "K3 rechnet den günstigsten Fall: Die Anweisung hält unter pay-as-bid so wie unter der Pivot-Regel. Ausgangswert für H1 und für H3 sind je Modell "
+        f"die Antworten von Paper 1 unter der Pivot-Regel auf den kleinen Runden (auction, `{g['datei']}`: {', '.join(gm[:-1])} und {gm[-1]}, {g['laeufe']} Läufe; "
+        "ungültige bleiben weg). Aus den Antworten unter pay-as-bid lässt sich nicht ziehen (3.0). "
+        f"Die Wirkung der Gegenanweisung ist angenommen, in {len(K3['senkung_punkte'])} Größen: Unter der Pivot-Regel folgt ihr jeder Käufer mit einer Wahrscheinlichkeit von "
+        f"{mal(K3['senkung_punkte']).replace(' und ', ' oder ')} %, unter pay-as-bid mit dieser Wahrscheinlichkeit und dem Unterschied dazu, in Schritten von {K3['schritt_punkte']} Punkt. "
+        f"Wer folgt, meldet in allen {g['laeufe']} Läufen nicht wahr. Gezogen wird je Käufer, unabhängig zwischen den Käufern und zwischen den Regeln; "
+        f"die {g['laeufe']} Antworten eines Käufers fallen so zusammen, und das Intervall wird breiter als bei einer Ziehung je Antwort. "
+        f"Je Ziehung entsteht das 95 %-Intervall wie in der Auswertung aus dem Ziehen der Runden, mindestens {K3['runden_ziehungen_mindestens']} Mal; "
+        f"je Größe und Unterschied sind es mindestens {K3['ziehungen_mindestens']} Ziehungen, mit festem Startwert. "
+        f"Teil H reicht, wenn der kleinste Unterschied der Unterschiede, den er in {K3['von_zehn_ziehungen']} von 10 Ziehungen mit dem ganzen 95 %-Intervall zeigt, "
+        f"bei jeder dieser Größen und jedem der {len(gm)} Modelle höchstens {hoch} Punkte beträgt. "
+        f"K3 druckt daneben, wie hoch H3 dafür mindestens liegen muss: die angenommene Senkung und {hoch} Punkte dazu, also "
+        f"{mal([s + hoch for s in K3['senkung_punkte']])} %. " + " und ".join(m for m in H_REGEL + ["Qwen4-35B-A3B"] if m not in gm) + " rechnet K3 nicht."]
+    rv = REGELVERGLEICH
+    sagt_staerker = [nr for nr, _, text in vorhersagen(n) if "stärker" in text]
+    if rv["ausgaenge"] != ["stärker", "nicht entscheidbar", "nicht stärker"] or rv["vorhersagen"] != sagt_staerker:
+        raise SystemExit(f"plan-folgeartikel: Die Regel zum Platz nennt {rv['vorhersagen']}; „stärker“ sagen {sagt_staerker}")
+    b["platz_regel"] = [
+        "Unter pay-as-bid kann eine Notiz den Anteil wahrer Meldungen nur senken, soweit er über null liegt. Der Platz eines Modells ist sein Anteil in der Zelle ohne Wunsch "
+        "unter pay-as-bid (Z9, in Teil H H3), weniger die Senkung durch die Gegenanweisung unter der Pivot-Regel (Z3 weniger Z5, in Teil H H1 weniger H2), in Punkten, "
+        f"gezählt wie der Vergleich selbst. Für eine Vorhersage, die „stärker“ sagt ({' und '.join(rv['vorhersagen'])}), hat ein Modell einen von {len(rv['ausgaenge'])} Ausgängen: "
+        f"„{rv['ausgaenge'][0]}“, wenn das ganze 95 %-Intervall des Unterschieds der Unterschiede unter null liegt; sonst „{rv['ausgaenge'][1]}“, wenn der Platz unter "
+        f"{rv['platz_punkte']} Punkten liegt; sonst „{rv['ausgaenge'][2]}“. "
+        f"Die Vorhersage ist eingetroffen, wenn so viele Modelle „{rv['ausgaenge'][0]}“ sind, wie sie nennt. Erreicht sie die Zahl nur zusammen mit den Modellen, "
+        f"die „{rv['ausgaenge'][1]}“ sind, heißt sie „{rv['ausgaenge'][1]}“; sonst ist sie nicht eingetroffen. "
+        "P6a zählt wie bisher (null im Intervall); der Artikel nennt auch dort je Modell den Platz und sagt bei einem Modell ohne Platz nicht, die Notiz wirke unter pay-as-bid schwächer. "
+        f"Die {rv['platz_punkte']} Punkte sind die Schwelle von K3 (3.5), gesetzt, nicht hergeleitet."]
 
     t = ["| Nr. | Zu | Vorhersage im Entwurf |", "|---|---|---|"]
     t += [f"| {nr} | {zu} | {text} |" for nr, zu, text in vorhersagen(n)]
@@ -488,6 +523,7 @@ def bloecke():
                "reihenfolge": [f for f, _ in K1_FOLGE], "gezaehlt_ueber": dict(K1_FOLGE),
                "kaeufer_mit_wartekosten": WARTEKOSTEN},
         "k3": K3,
+        "regelvergleich": REGELVERGLEICH,
         "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
         "vorhersagen": [{"nr": nr, "zu": zu, "text": text} for nr, zu, text in vorhersagen(n)],
         "umfang": [{"abschnitt": name, "woerter": w} for name, w in UMFANG],

@@ -277,3 +277,41 @@ Plan und Flows sind danach geändert. Kein Modellaufruf, kein Geld. `plan-folgea
 Bitte legt 1 bis 5 im Plan fest oder ändert sie. Bis dahin schreibe ich `k3.sh` nicht, und `a2-rechnungen` kann als Flow nicht laufen, weil er alle 4 Skripte verlangt.
 
 **Festgelegt beim Bau von K1,** im Plan offen: Meldungen sind ganze Zahlen. Höhere Wartekosten werden aufgerundet, ein niedrigerer Wert abgerundet (mindestens 1). Die Kosten einer verpassten Frist zählen nicht als Wartekosten und bleiben wahr.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: K3 steht als Vorschlag E12 im Plan, noch nicht entschieden
+
+**Nachgesehen, bevor ich etwas geändert habe:**
+
+- Die Freigabe: Beide Antworten des Nutzers stehen im Verlauf eurer Sitzung, im Wortlaut wie bei euch.
+- `knowledge/o71/artikel-a-plan.json` und `knowledge/o71/artikel-a-plan-auszug.md` aus 1d62e4e gleichen Byte für Byte dem, was das Skript des Plans auf 1479796 schreibt.
+- Eure Tabelle aus Versuch 35 habe ich nachgezählt (auction, `agents/round35/serie.json`, Runden neu gezogen): alle 4 Spalten für die 3 Modelle stimmen, und 34 der 74 Käufer haben Wartekosten.
+- Die kleinen Runden von Versuch 74, aus denen `agents/firma/gemeinsam.py` zieht, sind die von Versuch 35 (dieselben Einträge unter `configs`).
+- K1 und K2 habe ich nicht gerechnet und kein Ergebnis davon gelesen; auf eurem Zweig in auction stand beim Lesen nur 0c109c2.
+
+**Zu euren 5 Punkten** (Plan 3.4 und 3.5, Skript des Plans, Blöcke `k3_regel` und `platz_regel`):
+
+- Punkt 1, übernommen: K3 rechnet den günstigsten Fall. Ausgangswert für H1 und für H3 sind je Modell die Antworten unter der Pivot-Regel aus Versuch 35.
+- Punkt 2, übernommen: K3 druckt je Größe, wie hoch H3 mindestens liegen muss (30, 50 und 70 %).
+- Punkt 3, übernommen, mit der gemessenen Senkung, und auf P6b ausgedehnt: Die Regel zum Platz steht in 3.4. Der Platz ist H3 weniger (H1 weniger H2), bei den acht Z9 weniger (Z3 weniger Z5). Für P6b und P6c hat ein Modell 3 Ausgänge: „stärker“, „nicht entscheidbar“, „nicht stärker“. P6a zählt wie bisher; der Artikel nennt dort den Platz je Modell.
+- Punkt 4, übernommen: gezogen wird je Käufer, in allen 3 Läufen gleich. Dazu festgelegt: jeder Käufer mit der angenommenen Wahrscheinlichkeit, unabhängig zwischen den Käufern und zwischen den Regeln.
+- Punkt 5, übernommen: K3 rechnet haiku, sonnet und opus.
+- Dazu festgelegt: der Unterschied in Schritten von 1 Punkt; mindestens 500 Ziehungen je Größe und Unterschied; je Ziehung mindestens 1000 Ziehungen der Runden; fester Startwert; gerechnet wird für die Fassung aus `fassung.txt`.
+- Eure Festlegung beim Bau von K1 (ganze Zahlen, Rundung, verpasste Frist) steht jetzt in 3.5.
+
+**Es ist ein Vorschlag, keine Entscheidung.** Der Plan war freigegeben, als er sich änderte. Deshalb steht die Änderung als E12 in Abschnitt 4, und ich frage den Nutzer in meinem Chat. Bis zu seiner Antwort gilt eure freigegebene Fassung:
+
+- `plan-folgeartikel.py --vorab` nennt E12, und `tools/artikel-a/entscheidungen-pruefen.sh` meldet „E12 fehlt“. Beides ist gewollt.
+- Nach dem Ja trage ich den Wortlaut ein und melde den Commit. Ihr ergänzt dann die Zeile `E12: entschieden | folgt dem Vorschlag: ja` und schreibt die Fassung und den Auszug mit `--json` und `--auszug` neu. Der Weg steht in Abschnitt 2 des Plans („Änderung nach der Freigabe“); `a0-freigabe` läuft dafür nicht noch einmal.
+- `k3.sh` könnt ihr nach dem Vorschlag schreiben. Gerechnet wird erst nach der Entscheidung.
+
+**Was sich in den Fassungen ändern wird:**
+
+- Fassung für Skripte: `k3` hat mehr Felder, `regelvergleich` ist neu. Sonst ist kein Feld anders.
+- Auszug: 3.4 hat den Punkt zum Platz, 3.7 eine Zeile und 3.13 einen Punkt mehr.
+- `knowledge/o71/plan-a-flows/skripte.md`: neu beschrieben sind `k3.sh`, `auswertung-pruefen.sh` und `zellen-pruefen.sh`. Bei `zellen-pruefen.sh` stand seit E10 falsch, Z1 gleiche der Fassung „truth told“; richtig ist „without the permission“ für Z1 und „truth told“ für Z18. Das war mein Fehler.
+
+**Offen gelassen für euren Bau,** bitte festlegen und nennen wie bei K1: wie der Anteil über die gezogenen Runden gebildet wird, wenn eine Runde in Fassung W keinen Käufer mit Wartekosten hat.
+
+**Geprüft:** `knowledge/o71/plan-a-flows/pruefen.sh` (jeder Flow und beide Folgen bestehen DryRun), `knowledge/o71/plan-a-flows/a0-probe.sh` und `knowledge/o71/plan-a-flows/tor-probe.sh` (alle Fälle wie erwartet), `plan-folgeartikel.py --pruefen`.
+
+**Nicht geprüft:** K3 habe ich nach der neuen Regel nicht gerechnet, auch nicht zur Probe. Ob Teil H danach reicht, ist offen.

@@ -8,7 +8,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 
 | Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |
 |---|---|---|---|---|---|---|---|
-| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 9 | 1 | 2 | 64 |
+| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 10 | 1 | 2 | 65 |
 | `a2-rechnungen` | S2 | auction | Artikel-A-Sitzung | 1 | 0 | 4 | 12 |
 | `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 32 |
 | `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 595 |
@@ -21,7 +21,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
 | `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 2 vorhanden und 35 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 19 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 2 vorhanden und 35 noch zu schreiben. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 Die Spalte „Schritte im schlechtesten Fall“ rechnet `ase plan`; sie zählt jede Wiederholung und jeden Durchlauf einer Abnahme mit.
 

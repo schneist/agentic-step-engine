@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 595 steps, depth 1)
-explain   40fe2f…10e6
-hash      40fe2f2de106bacceae35e84d1630f6bec4110ee1978452833178827e78710e6
+explain   174279…10a3
+hash      174279ec9c73214b6b70a040cceb770e4bb677494d29e4a6dd95773aeb2810a3
 
    wenn nicht agents/firma/stand/a2-rechnungen existiert:
 1    bricht ab: Die Rechnungen (a2-rechnungen) sind nicht gelaufen: Ohne K1 steht die Fassung der Gegenanweisung nicht fest
@@ -71,14 +71,15 @@ hash      40fe2f2de106bacceae35e84d1630f6bec4110ee1978452833178827e78710e6
    wenn nicht Exit-Code 0:
 18   bricht ab: Die Abnahme ./agents/firma-abnahme/zellen-pruefen.sh ist auch im letzten von 4 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 19 Hier entscheidet der Agent:
-   Ziel (587 Zeichen):
+   Ziel (740 Zeichen):
    │ Baue unter agents/firma/ die Auswertung nach Abschnitt 3.4 des Plans (plan-auszug.md): wahre
    │   Meldungen je Modell und Zelle, Richtung der Abweichung, Anteil der falschen Zahl, Regelvergleich als
    │   Unterschied der Unterschiede, Markt gegen die informierte Warteschlange für den Markt mit der
    │   Hälfte, eigene Sparte; Intervalle aus dem Ziehen der Runden; die zweite Zählweise fürs
    │   Zusatzmaterial. Dazu vorhersagen.sh: jede Vorhersage aus vorhersagen.md mit „eingetroffen“ oder
-   │   „nicht“, gezählt über die Modelle, die plan.json für den Vergleich nennt. Ändere nichts außerhalb
-   │   von agents/firma/.
+   │   „nicht“, gezählt über die Modelle, die plan.json für den Vergleich nennt; P6b und P6c nach der Regel
+   │   zum Platz (Abschnitt 3.4, plan.json unter regelvergleich) auch mit „nicht entscheidbar“, und je
+   │   Modell steht der Platz dabei. Ändere nichts außerhalb von agents/firma/.
    darf ReadFile, ListDir, WriteFile, EditFile, Shell · unter agents/firma/ · sieht Ergebnisse unter agents/ · max 60 Schritte · Tiefe 0 · shell: grep
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 sehen
    Hinweis: darf Code ändern, der im Lauf ausgeführt wird (agents/firma/ersatzmodell.sh, agents/firma/gegenproben.sh, agents/firma/muster.sh, agents/firma/tests.sh)
