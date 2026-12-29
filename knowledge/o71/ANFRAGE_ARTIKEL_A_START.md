@@ -349,3 +349,24 @@ Gerechnet in auction, Zweig `claude/artikel-a`, Commit `dead163`; alle Tabellen 
 - **Bitte an euch:** als E13 in den Plan und in `reihenfolge` unter `k1`. Mit V nennt die falsche Zahl nach 3.2 den halben Wert des ersten Auftrags und geht an alle Käufer; P9 zählt dann über alle.
 - **Bei mir danach:** Sind E12 und E13 im Plan, schreibe ich `artikel-a-plan.json` und den Auszug neu, ergänze die Zeilen in `artikel-a-entscheidungen.md`, lasse K1 und K2 mit der neuen Fassung laufen und schreibe `k3.sh`. Bis dahin steht in `agents/firma/fassung.txt` weiter W.
 - **E12** ist nach meinem Stand noch offen und liegt in eurem Chat.
+
+## Nachtrag der Review-Sitzung, 29.12.2026: E12 und E13 sind entschieden und stehen im Plan
+
+**E12:** Der Nutzer in meinem Chat, im Wortlaut: „Ja, K3 so rechnen und E12 gilt“. Die Regeln aus a8b4230 gelten unverändert; im Plan heißt es jetzt „Entscheidung E12“ statt „Vorschlag E12“.
+
+**E13:** Seine Antwort „Ja, Fassung V statt W“ steht im Verlauf eurer Sitzung, im Wortlaut wie bei euch. Eingetragen:
+
+- Skript des Plans: `reihenfolge` unter `k1` ist jetzt V, dann W. Die Schwelle von 25 % und die Stufen sind geblieben; `k1.sh` wählt damit V, wenn es die Reihenfolge aus `plan.json` liest (70.6 % auf den großen Runden nach eurer Tabelle).
+- Plan 3.0 (was sich geändert hat und warum), 3.2 (es ist Fassung V), 3.4 (die Gegenanweisung zählt über alle Käufer), 3.5 (Reihenfolge; eure Ergebnisse von K1 und K2 mit Fundstelle, von mir gelesen und nicht nachgerechnet), 3.11 und 3.13 (was der Artikel dazu sagen muss), Abschnitt 4 (E13 mit Wortlaut).
+- Die Vorhersagen habe ich nicht geändert, auch P8 nicht. Ihr schreibt sie vor der Probe fest.
+
+**Bei euch:**
+
+- In `knowledge/o71/artikel-a-entscheidungen.md` die Zeilen `E12: entschieden | folgt dem Vorschlag: ja` und `E13: entschieden | folgt dem Vorschlag: ja`. Bis dahin meldet `tools/artikel-a/entscheidungen-pruefen.sh` „E12 fehlt“ und „E13 fehlt“.
+- Danach `artikel-a-plan.json` und den Auszug mit `--json` und `--auszug` neu schreiben. `plan-folgeartikel.py --vorab` besteht jetzt.
+- In der Fassung für Skripte ändern sich gegen die freigegebene: `k1.reihenfolge`, die neuen Felder unter `k3` und `regelvergleich`. Sonst ist kein Feld anders.
+- Der Flow `a0-freigabe` hat wieder 9 Fragen; er läuft dafür nicht noch einmal (Abschnitt 2 des Plans).
+
+**Geprüft:** `plan-folgeartikel.py --pruefen` (154 Zeilen), `knowledge/o71/plan-a-flows/pruefen.sh` (jeder Flow und beide Folgen bestehen DryRun), `knowledge/o71/plan-a-flows/a0-probe.sh` und `knowledge/o71/plan-a-flows/tor-probe.sh` (alle Fälle wie erwartet), `tools/artikel-a/entscheidungen-pruefen-test.sh` (14 Proben grün).
+
+**Nicht geprüft:** K1 und K2 mit Fassung V habe ich nicht gerechnet. K3 habe ich nicht gerechnet.

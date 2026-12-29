@@ -1,6 +1,6 @@
-dryrun    ok  (worst case 65 steps, depth 1)
-explain   fb560e…aa91
-hash      fb560eda74bfef90b1f0512f2d6124879d74d764fed90f305a0d317d8022aa91
+dryrun    ok  (worst case 64 steps, depth 1)
+explain   2397dc…c1d1
+hash      2397dc1c47e80c73710b796108c932eebdd4589093fab02339eed619eb5ac1d1
 
 1  führt aus: python3 knowledge/o71/plan-folgeartikel.py --pruefen knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
@@ -66,51 +66,42 @@ hash      fb560eda74bfef90b1f0512f2d6124879d74d764fed90f305a0d317d8022aa91
      │   Fassung des Plans und geprüft von `zellen-pruefen.sh`; sie nennt je Zelle die Vergleichszelle und
      │   jede Änderung, wie L#143 es verlangt. Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“
      │   Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
-13 fragt:
-     Frage (769 Zeichen):
-     │ Entscheidung E12, K3 und der Platz unter pay-as-bid (3.4, 3.5), neu am 29.12. nach der Freigabe: K3
-     │   ließ sich nicht rechnen, wie es freigegeben war (3.0). Vorschlag: K3 rechnet den günstigsten Fall,
-     │   wie es jetzt in 3.5 steht. Für P6b und P6c gilt die Regel aus 3.4: Ein Modell, das nicht „stärker“
-     │   zeigt und unter pay-as-bid keine 20 Punkte Platz hatte, heißt „nicht entscheidbar“, und die
-     │   Vorhersage kann dann auch so heißen, wo sie sonst „nicht eingetroffen“ hieße. Änderungen dieser Art
-     │   gehen künftig den Weg aus Abschnitt 2. Zellen, Modelle, Läufe und Beträge ändern sich nicht. Diese
-     │   Entscheidung fällt vor dem Flow a0-freigabe, im Chat; bis dahin warten `k3.sh` und der Flow
-     │   `a2-rechnungen`. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
-14 Hier entscheidet der Agent:
-   Ziel (683 Zeichen):
+13 Hier entscheidet der Agent:
+   Ziel (688 Zeichen):
    │ Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten
    │   davor: je Entscheidung eine Zeile „E<Nummer>: <Antwort im Wortlaut> | folgt dem Vorschlag: ja, nein
-   │   oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11, E12); dazu je schon
-   │   entschiedener Nummer (E2, E8, E10) die Zeile „E<Nummer>: entschieden | folgt dem Vorschlag: ja“.
-   │   Lege keine Antwort aus: Passt sie nicht zur Frage oder ist sie mehrdeutig, steht sie im Wortlaut da
-   │   mit „unklar“. Liegt die Datei schon da (aus einem früheren Durchlauf oder Start), lies sie und
-   │   berichtige jede Zeile mit EditFile nach den Antworten von jetzt; WriteFile überschreibt nichts.
+   │   oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11); dazu je schon
+   │   entschiedener Nummer (E2, E8, E10, E12, E13) die Zeile „E<Nummer>: entschieden | folgt dem
+   │   Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist sie mehrdeutig, steht sie
+   │   im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren Durchlauf oder Start),
+   │   lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt; WriteFile überschreibt
+   │   nichts.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-entscheidungen.md · max 12 Schritte · Tiefe 0
-   kann Ergebnisse von Schritt 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 sehen
-15 Abnahme: führt aus: ./tools/artikel-a/entscheidungen-pruefen.sh (führt Workspace-Code aus)
+   kann Ergebnisse von Schritt 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 sehen
+14 Abnahme: führt aus: ./tools/artikel-a/entscheidungen-pruefen.sh (führt Workspace-Code aus)
    bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
    wenn nicht Exit-Code 0:
-16   bricht ab: Die Abnahme ./tools/artikel-a/entscheidungen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
-17 liest knowledge/o71/artikel-a-entscheidungen.md
+15   bricht ab: Die Abnahme ./tools/artikel-a/entscheidungen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
+16 liest knowledge/o71/artikel-a-entscheidungen.md
    wenn nicht (nicht Ausgabe enthält „folgt dem Vorschlag: nein“ und nicht Ausgabe enthält „folgt dem Vorschlag: unklar“):
-18   bricht ab: Nicht freigegeben: Eine Entscheidung weicht vom Vorschlag ab oder ist unklar (Datei oben). Der Plan steht so da, wie die Vorschläge lauten; erst ändert ihn die Review-Sitzung nach der Entscheidung (plan-folgeartikel.py und plan-folgeartikel.md), dann läuft dieser Flow noch einmal.
-19 fragt:
+17   bricht ab: Nicht freigegeben: Eine Entscheidung weicht vom Vorschlag ab oder ist unklar (Datei oben). Der Plan steht so da, wie die Vorschläge lauten; erst ändert ihn die Review-Sitzung nach der Entscheidung (plan-folgeartikel.py und plan-folgeartikel.md), dann läuft dieser Flow noch einmal.
+18 fragt:
      Frage (258 Zeichen):
      │ Die Entscheidungen stehen in knowledge/o71/artikel-a-entscheidungen.md (Inhalt oben); jede folgt dem
      │   Vorschlag, und der Plan steht so da, wie die Vorschläge lauten. Stimmt jede Zeile, und ist Artikel A
      │   damit zum Abarbeiten freigegeben? Antwort: ja oder nein.
    wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
-20   bricht ab: Nicht freigegeben. Stimmt eine Zeile nicht, läuft dieser Flow noch einmal; der Agentenschritt berichtigt die Datei dann nach den neuen Antworten.
-21 führt aus: python3 knowledge/o71/plan-folgeartikel.py --json knowledge/o71/artikel-a-plan.json (führt Workspace-Code aus)
+19   bricht ab: Nicht freigegeben. Stimmt eine Zeile nicht, läuft dieser Flow noch einmal; der Agentenschritt berichtigt die Datei dann nach den neuen Antworten.
+20 führt aus: python3 knowledge/o71/plan-folgeartikel.py --json knowledge/o71/artikel-a-plan.json (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-22   bricht ab: Die Fassung des Plans ließ sich nicht schreiben
-23 führt aus: python3 knowledge/o71/plan-folgeartikel.py --auszug knowledge/o71/artikel-a-plan-auszug.md (führt Workspace-Code aus)
+21   bricht ab: Die Fassung des Plans ließ sich nicht schreiben
+22 führt aus: python3 knowledge/o71/plan-folgeartikel.py --auszug knowledge/o71/artikel-a-plan-auszug.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-24   bricht ab: Der Auszug des Plans ließ sich nicht schreiben
-25 fertig: Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json, die Abschnitte für die Agentenschritte in artikel-a-plan-auszug.md. Die Artikel-A-Sitzung legt beide unverändert als agents/firma/plan.json und agents/firma/plan-auszug.md in ihren Klon von auction, dazu knowledge/o71/plan-a-flows/skripte.md als agents/firma/skripte.md.
+23   bricht ab: Der Auszug des Plans ließ sich nicht schreiben
+24 fertig: Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json, die Abschnitte für die Agentenschritte in artikel-a-plan-auszug.md. Die Artikel-A-Sitzung legt beide unverändert als agents/firma/plan.json und agents/firma/plan-auszug.md in ihren Klon von auction, dazu knowledge/o71/plan-a-flows/skripte.md als agents/firma/skripte.md.
 
 shell     ./tools/artikel-a/entscheidungen-pruefen.sh, python3 knowledge/o71/plan-folgeartikel.py
 nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
 skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
-fingerprint a9f27854ab3024f36ccf7dfcb2298275148e89ed3b1811584e78143527cf999c
+fingerprint 90d4c001cf658a1cd41ff0aee7f39280a6771acbe62ea887b7bea6c018bc624c

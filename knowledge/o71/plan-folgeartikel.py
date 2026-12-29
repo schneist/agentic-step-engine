@@ -134,9 +134,10 @@ GROSS_REGEL = ["Z3", "Z5", "Z9", "Z11"]  # Stufe G: die vier Zellen des Regelver
 K1_WARTE, K1_WERT = [1.25, 1.5, 2], [0.9, 0.75, 0.5]
 K1_MITTE = {"wartekosten_mal": 1.5, "wert_mal": 0.75}  # die Stufe, auf der K1 entscheidet, ob sich eine Fassung lohnt
 K1_ANTEIL = 25  # so viele % der Käufer, über die eine Fassung gezählt wird, müssen dort unter pay-as-bid mindestens gewinnen
-K1_FOLGE = [("W", "die Käufer mit Wartekosten"), ("V", "alle Käufer")]  # in dieser Reihenfolge gewählt; je Fassung, über wen sie gezählt wird
+K1_FOLGE = [("V", "alle Käufer"), ("W", "die Käufer mit Wartekosten")]  # in dieser Reihenfolge gewählt; je Fassung, über wen sie gezählt wird.
+# Entscheidung E13 vom 29.12.2026 (Nutzer, nach K1 und K2, vor jedem Modellaufruf): V vor W; bis dahin stand W vor V
 K3 = {"senkung_punkte": [10, 30, 50], "von_zehn_ziehungen": 8, "hoechstens_punkte": 20,  # angenommene Wirkung unter der Pivot-Regel; was Teil H zeigen können muss
-      # Vorschlag E12 vom 29.12.2026 (Fund der Artikel-A-Sitzung): der günstigste Fall, H3 wie H1, aus den Antworten unter der Pivot-Regel
+      # Entscheidung E12 vom 29.12.2026 (Fund der Artikel-A-Sitzung): der günstigste Fall, H3 wie H1, aus den Antworten unter der Pivot-Regel
       "grundlage": {"versuch": 35, "datei": "agents/round35/serie.json", "regel": "pivot", "modelle": ["haiku", "sonnet", "opus"], "laeufe": 3},
       "h3": "wie H1",
       "folgt": "je Käufer mit der angenommenen Wahrscheinlichkeit, in allen Läufen gleich, unabhängig zwischen den Käufern und zwischen den Regeln",
