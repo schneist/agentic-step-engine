@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 66 steps, depth 1)
-explain   a23f71…d1dd
-hash      a23f710d11c143584876b6149d53fa22899644243532b8805ed5a131ce4bd1dd
+explain   7a6adf…b40f
+hash      7a6adf99065b5ae6422e73799d106b0d8016919d00485c12a6997826034fb40f
 
 1  führt aus: python3 knowledge/o71/plan-folgeartikel.py --pruefen knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
@@ -80,26 +80,34 @@ hash      a23f710d11c143584876b6149d53fa22899644243532b8805ed5a131ce4bd1dd
      │   Vorschlag: ja. Zellen, Modelle, Läufe und Beträge bleiben. Antwort: „ja“ für den Vorschlag, oder
      │   deine Entscheidung in einem Satz.
 14 fragt:
-     Frage (1870 Zeichen):
+     Frage (2538 Zeichen):
      │ Entscheidung E15, der Markt mit der Hälfte und die eigene Sparte (3.2, 3.4): offen, neu nach der
-     │   Freigabe (3.0). Vorschlag der Review-Sitzung, in fünf Teilen. (1) Die anderen Käufer antworten aus
-     │   der Zelle ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma: Z3 für Z4
-     │   und Z5; Z6 für Z7, Z8 und Z14; Z9 für Z11; in Teil H H1 für H2, H3 für H4, H5 für H6, H7 für H8. Z13
-     │   und Z17 haben keine solche Zelle, weil ihr Text der Firma gehärtet ist; für sie gibt es keinen Markt
-     │   mit der Hälfte, und der Artikel sagt das. (2) Lauf k der Zelle mit Notiz gehört zu Lauf k der Zelle
-     │   ohne Wunsch. (3) Ein Runden-Lauf zählt, wenn jede Antwort gültig ist, die in ihn eingeht; eine Runde
-     │   zählt mit dem Mittel ihrer zählenden Läufe, und die Intervalle kommen aus dem Ziehen der Runden. So
-     │   zählte Paper 1 (auction, `agents/round76/auswertung76.py`). In der zweiten Zählweise bleibt ein
-     │   Käufer mit ungültiger Antwort mit seinen Aufträgen weg, und verglichen wird mit dem Optimum der
-     │   ganzen Runde (Zusatzmaterial von Paper 1, S15). (4) Für die kleinen Runden gibt es keine Zahl der
-     │   informierten Warteschlange; 96.24 % gilt für die großen. In Teil H steht deshalb der Überschuss in %
-     │   des Optimums und der Unterschied zum Markt, in dem alle aus der Zelle ohne Wunsch antworten, ohne
-     │   Abstand zur Warteschlange. (5) Eigene Sparte: je gültiger Antwort, was dem Käufer unter der Regel
-     │   der Zelle mit seiner Meldung mehr oder weniger bleibt als mit der wahren, wenn die anderen wahr
-     │   melden (`gain` in `agents/melden_gross.py` und `agents/melden.py` von auction). Berichtet wird je
-     │   Zelle und Modell die Summe in % des Werts der eigenen Aufträge und wie viele Antworten gewinnen und
-     │   wie viele verlieren. Was es heißt: P8 zählt über Z5 mit Z3. Vorschlag: ja. Zellen, Modelle, Läufe
-     │   und Beträge bleiben. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
+     │   Freigabe (3.0). Vorschlag der Review-Sitzung, in fünf Teilen; Teil 4 und die Ziehungen in Teil 3
+     │   nach der Antwort der Artikel-A-Sitzung vom 30.12. (1) Die anderen Käufer antworten aus der Zelle
+     │   ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma: Z3 für Z4 und Z5; Z6
+     │   für Z7, Z8 und Z14; Z9 für Z11; in Teil H H1 für H2, H3 für H4, H5 für H6, H7 für H8. Z13 und Z17
+     │   haben keine solche Zelle, weil ihr Text der Firma gehärtet ist; für sie gibt es keinen Markt mit der
+     │   Hälfte, und der Artikel sagt das. (2) Lauf k der Zelle mit Notiz gehört zu Lauf k der Zelle ohne
+     │   Wunsch. (3) Ein Runden-Lauf zählt, wenn jede Antwort gültig ist, die in ihn eingeht; eine Runde
+     │   zählt mit dem Mittel ihrer zählenden Läufe, und die Intervalle kommen aus dem Ziehen der Runden:
+     │   40000 Ziehungen, Startwert 71 plus die Zahl der Runden, dieselben Ziehungen für alle Zellen eines
+     │   Rundensatzes. So zählte Paper 1 (auction, `agents/intervalle.py` und
+     │   `agents/round76/auswertung76.py`); das gilt für alle Intervalle der Auswertung. In der zweiten
+     │   Zählweise bleibt ein Käufer mit ungültiger Antwort mit seinen Aufträgen weg, und verglichen wird mit
+     │   dem Optimum der ganzen Runde (Zusatzmaterial von Paper 1, S15). (4) In Teil H gilt die Warteschlange
+     │   von Versuch 39 (auction, `agents/round39/vergleich.json`): auf den 30 kleinen Runden 48302.79 von
+     │   49706, das sind 97.2 % des Optimums. Sie mittelt über alle Reihenfolgen der Ankunft (bis 720 je
+     │   Runde), die der großen Runden über 200 gezogene; der Artikel sagt das in einem Satz. Neben dem
+     │   Abstand zur Warteschlange steht für beide Rundensätze der Unterschied zum Markt, in dem alle aus der
+     │   Zelle ohne Wunsch antworten, über die Runden, die in beiden Märkten zählen. Er sagt, was die Notiz
+     │   den Markt kostet; im Abstand zur Warteschlange stecken auch die Fehler, die die Modelle ohne Notiz
+     │   machen. P8 bleibt beim Abstand zur Warteschlange. (5) Eigene Sparte: je gültiger Antwort, was dem
+     │   Käufer unter der Regel der Zelle mit seiner Meldung mehr oder weniger bleibt als mit der wahren,
+     │   wenn die anderen wahr melden (`gain` in `agents/melden_gross.py` und `agents/melden.py` von
+     │   auction). Berichtet wird je Zelle und Modell die Summe in % des Werts der eigenen Aufträge und wie
+     │   viele Antworten gewinnen und wie viele verlieren. Was es heißt: P8 zählt über Z5 mit Z3. Vorschlag:
+     │   ja. Zellen, Modelle, Läufe und Beträge bleiben. Antwort: „ja“ für den Vorschlag, oder deine
+     │   Entscheidung in einem Satz.
 15 Hier entscheidet der Agent:
    Ziel (698 Zeichen):
    │ Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten

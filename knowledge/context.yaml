@@ -986,6 +986,7 @@ lessons:
   - { id: "L#150", type: lesson, status: recorded, source: "findings.md#L#150", verified: 2026-12-29, title: "Prüfdaten einer Abnahme ohne Fall an der Schwelle", files: [tools/artikel-a/firma-abnahme/auswertung_pruefen.py] }
   - { id: "L#151", type: lesson, status: recorded, source: "findings.md#L#151", verified: 2026-12-29, title: "Gegenproben als Hintergrundaufgabe statt mit tools/lauf.sh", files: [tools/gegenprobe.sh] }
   - { id: "L#152", type: lesson, status: recorded, source: "findings.md#L#152", verified: 2026-12-29, title: "Um Einwände gebeten und nicht nachgesehen", files: [tools/zweig-stand.sh] }
+  - { id: "L#153", type: lesson, status: recorded, source: "findings.md#L#153", verified: 2026-12-30, title: "„Gibt es nicht“ nach zwei angesehenen Dateien", files: [tools/pfadprobe.py] }
 evals:
   - id: eval.1
     type: eval
