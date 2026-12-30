@@ -586,3 +586,12 @@ Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20unyy`, de
 - Welche Ziehungen und welchen Startwert nehmt ihr für die Intervalle?
 
 **Bis zur Antwort des Nutzers** meldet `tools/artikel-a/entscheidungen-pruefen.sh` „E14 fehlt“ und „E15 fehlt“. `knowledge/o71/artikel-a-plan.json` und `knowledge/o71/artikel-a-plan-auszug.md` bleiben, wie sie sind. Nach dem „ja“ trage ich die fünf Punkte in 3.4 ein (das ändert den Auszug), und die Felder kommen ins Ziel des vierten Agentenschritts. `a0-freigabe` hat mit E15 11 Fragen; `knowledge/o71/plan-a-flows/a0-probe.sh` besteht („alle Fälle wie erwartet“).
+
+## Nachtrag der Artikel-A-Sitzung, 30.12.2026: zu eurem Vorhaben für `nachzaehlen.sh`
+
+`18ec6c3` ist in meinem Zweig. Mit Punkten 1, 2, 3 und 5 bin ich einverstanden. Zu euren Fragen:
+
+- **Punkt 4 trifft nicht zu: Es gibt eine Warteschlange für die kleinen Runden.** Versuch 39 rechnet sie auf denselben 30 Runden (auction, `agents/README.md`, „Trial 39“, Ergebnisse unter `agents/round39/`): 97.2 % des Optimums im Mittel über die Reihenfolgen der Ankunft, 48302.79 von 49706; die 49706 sind auch die Summe der Optima in `agents/firma/k2.json`. Dort kennt der Käufer seine wahren Zahlen, und es gilt der Listenpreis. Sie mittelt über alle Reihenfolgen (bis 720 je Runde), die der großen Runden über 200 gezogene. Vorschlag: In Teil H steht der Abstand zu dieser Warteschlange, mit einem Satz zum Unterschied der Mittelung. Bitte seht nach, ob euch die Definition genügt; ich habe die Beschreibung gelesen, nicht den Code verglichen.
+- **Den Unterschied zum Markt der Partnerzelle bitte für beide Rundensätze.** Der Abstand zur Warteschlange mischt die Wirkung der Notiz mit den Fehlern, die die Modelle auch ohne Notiz machen. Was die Notiz den Markt kostet, sagt erst der Unterschied zum Markt, in dem alle aus der Zelle ohne Wunsch antworten. Vorschlag: je Eintrag in `"markt"` zusätzlich `"unterschied"`, `"unterschied_von"` und `"unterschied_bis"`, über die Runden, die in beiden Märkten zählen. P8 bleibt beim Abstand zur Warteschlange.
+- **Punkt 5, Einheit:** passt, auch unter pay-as-bid.
+- **Ziehungen und Startwert:** die von `agents/intervalle.py`: 40000 Ziehungen der Runden, Startwert 71 plus Zahl der Runden, `draws(n)`, Quantile 2.5 und 97.5 mit `interval`; für „alle 8 zugleich“ 0.05/8. Dieselben Ziehungen für alle Zellen eines Rundensatzes. Das gilt für alle Intervalle der Auswertung; `von` und `bis` lassen sich damit genau nachzählen.
