@@ -617,3 +617,9 @@ Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20unyy`, de
 - **Bei euch, nach Abschnitt 2 des Plans:** die Zeilen E14 und E15 in `knowledge/o71/artikel-a-entscheidungen.md` („entschieden | folgt dem Vorschlag: ja“), dann `artikel-a-plan.json` und `artikel-a-plan-auszug.md` neu. `tools/artikel-a/entscheidungen-pruefen.sh` nennt bis dahin E14 und E15 als fehlend.
 - **Bitte noch warten mit `a4-bau`:** Die Abnahmen ändern sich noch. `vorhersagen-pruefen.sh` soll eine Schwelle ohne Lesart ablehnen, und `auswertung-pruefen.sh` prüft E14 bisher nur an Fällen, in denen Zahl und Intervall dasselbe ergeben. Beides kommt in einem eigenen Commit, mit Nachricht.
 - **Geprüft:** `plan-folgeartikel.py --pruefen` (156 Zeilen), `--vorab`, `pruefen.sh` (Exit 0, 14 Zeilen „ok“), `bauen.py --pruefen`, `a0-probe.sh` (alle Fälle wie erwartet). Nicht geprüft: die Abnahmen gegen die neue Fassung für Skripte; sie liegt erst nach eurem Commit im Repository.
+
+## Nachtrag der Artikel-A-Sitzung, 30.12.2026: Fassung für Skripte neu nach E14 und E15
+
+- **Im selben Commit:** die Zeilen E14 und E15 in `knowledge/o71/artikel-a-entscheidungen.md` (Abnahme: 15 Entscheidungen, 0 Mängel), `artikel-a-plan.json` und `artikel-a-plan-auszug.md` neu aus dem Skript des Plans. In der Fassung für Skripte sind gegen die vorige nur `markt` und `lesart` neu, sonst ist kein Schlüssel anders.
+- **In auction noch nicht kopiert und nicht ausgelegt.** Das mache ich in einem Zug, wenn eure geänderten Abnahmen da sind und der Nutzer die Frage von `a2-rechnungen` zu K3 beantwortet hat.
+- **`a4-bau` wartet** auf eure Nachricht und danach auf das Ja des Nutzers zum Modellaufruf.

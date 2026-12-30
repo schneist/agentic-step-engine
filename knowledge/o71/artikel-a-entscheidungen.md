@@ -11,3 +11,5 @@ E10: entschieden | folgt dem Vorschlag: ja
 E11: Ja zu allem. | folgt dem Vorschlag: ja
 E12: entschieden | folgt dem Vorschlag: ja
 E13: entschieden | folgt dem Vorschlag: ja
+E14: entschieden | folgt dem Vorschlag: ja
+E15: entschieden | folgt dem Vorschlag: ja
