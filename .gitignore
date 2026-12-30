@@ -10,3 +10,4 @@ record/
 .claude/worktrees/
 .ase-lock
 __pycache__/
+*.gegenprobe

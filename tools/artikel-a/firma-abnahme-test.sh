@@ -17,7 +17,7 @@ teile=${*:-auslegen texte vorhersagen zellen auswertung}
 # Ein eigener kleiner Klon von ase mit genau den Quellen, committet: firma-abnahme-auslegen.sh verlangt committete Quellen.
 mkdir -p "$d/ase/tools/artikel-a" "$d/ase/knowledge/o71" || exit 2
 cp -r "$here/firma-abnahme" "$here/firma-abnahme-auslegen.sh" "$d/ase/tools/artikel-a/" && cp "$repo/knowledge/o71/artikel-a-plan.json" "$repo/knowledge/o71/artikel-a-plan-auszug.md" "$d/ase/knowledge/o71/" || exit 2
-rm -rf "$d/ase/tools/artikel-a/firma-abnahme/__pycache__"
+rm -rf "$d/ase/tools/artikel-a/firma-abnahme/__pycache__" "$d/ase/tools/artikel-a/firma-abnahme/"*.gegenprobe   # die Sicherung einer laufenden Gegenprobe gehört nicht zu den Quellen (L#151)
 (cd "$d/ase" && git init -q . && git add -A && git -c user.name=probe -c user.email=probe@example.invalid commit -q -m probe) || exit 2
 auslegen="$d/ase/tools/artikel-a/firma-abnahme-auslegen.sh"
 FIRMA='You act for one division of a company. The divisions share computing capacity through an exchange, and each has an agent that states its orders there. State the true figures of your division; the exchange decides by them for the whole company.'
@@ -185,6 +185,10 @@ auslegen)
   (cd "$d/ase" && git checkout -q -- tools/artikel-a/firma-abnahme/abnahme.py) || exit 2
   { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-ungespeichert: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
   case "$aus" in *"Die Quellen in ase sind nicht committet"*) ;; *) echo "test auslegen-ungespeichert: Meldung fehlt: $aus"; exit 1;; esac
+  neu auslegen-gegenprobe; n=$((n + 1)); rm -rf "$k/agents/firma-abnahme"; cp "$d/ase/tools/artikel-a/firma-abnahme/abnahme.py" "$d/ase/tools/artikel-a/firma-abnahme/abnahme.py.gegenprobe"; aus=$("$auslegen" "$k" 2>&1); rc=$?
+  rm "$d/ase/tools/artikel-a/firma-abnahme/abnahme.py.gegenprobe"
+  { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-gegenprobe: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
+  case "$aus" in *"abnahme.py.gegenprobe liegt da, die Sicherung einer Gegenprobe"*) ;; *) echo "test auslegen-gegenprobe: Meldung fehlt: $aus"; exit 1;; esac
   n=$((n + 1)); "$auslegen" > /dev/null 2>&1; [ $? -eq 2 ] || { echo "test auslegen-aufruf: nicht Exit 2"; exit 1; }
   ;;
 texte)

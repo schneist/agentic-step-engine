@@ -6,12 +6,16 @@
 #   tools/artikel-a/firma-abnahme-auslegen.sh <auction-klon>
 # Exit 0: ausgelegt, jede Kopie gleicht ihrer Quelle; die letzte Zeile nennt den Commit von ase für die Commit-Nachricht in auction.
 # Exit 1: nichts ausgelegt (Quellen in ase nicht committet; plan.json, plan-auszug.md oder fassung.txt des Baus fehlt oder ist nicht
-# die Fassung dieses Stands von ase), oder eine Kopie weicht ab. Exit 2: Aufruf.
+# die Fassung dieses Stands von ase; die Sicherung einer Gegenprobe liegt neben einer Abnahme), oder eine Kopie weicht ab. Exit 2: Aufruf.
 set -u
 [ $# -eq 1 ] && [ -d "$1/agents" ] || { echo "Aufruf: tools/artikel-a/firma-abnahme-auslegen.sh <auction-klon>" >&2; exit 2; }
 ase=$(cd "$(dirname "$0")/../.." && pwd) || exit 2; klon=$(cd "$1" && pwd) || exit 2
 q="$ase/tools/artikel-a/firma-abnahme"; z="$klon/agents/firma-abnahme"; b="$klon/agents/firma"; me=firma-abnahme-auslegen
 quellen=(tools/artikel-a/firma-abnahme knowledge/o71/artikel-a-plan.json knowledge/o71/artikel-a-plan-auszug.md)
+# L#151: Liegt die Sicherung einer Gegenprobe neben einer Abnahme, läuft die Gegenprobe noch oder ihr Fehler steht noch in der Datei.
+for f in "$q"/*.gegenprobe; do
+  [ -e "$f" ] && { echo "$me: nichts ausgelegt: $f liegt da, die Sicherung einer Gegenprobe (tools/gegenprobe.sh); erst zurücknehmen"; exit 1; }
+done
 if [ -n "$(git -C "$ase" status --porcelain -- "${quellen[@]}" 2>&1)" ]; then
   echo "$me: nichts ausgelegt: Die Quellen in ase sind nicht committet (${quellen[*]}); der Commit ließe sich nicht nennen"; exit 1
 fi

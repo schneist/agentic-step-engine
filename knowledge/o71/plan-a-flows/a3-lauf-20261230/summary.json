@@ -1,0 +1,43 @@
+{
+  "promptSha" : "4263a9a5ec3de3f723b05c53fda56e562472cd456c50cf2b830ce93794fcd3ad",
+  "aseCommit" : "f620964f42d1ed5206a7fcd7a4aabe57d985c592",
+  "approval" : "--approve",
+  "outcome" : "aborted",
+  "source" : "knowledge/o71/plan-a-flows/a3-seite.flow.json",
+  "sourceSha" : "c66ee9507797869184b6642a139156172f4f848364ecf8e375dff9b6ff4a9949",
+  "workspaceSha" : "90a3a0a06e28d3d35891fa7c80035694e17c0ecb463d234e13f56876e9bce7f5",
+  "seconds" : 311.428,
+  "record" : "/tmp/claude-0/s/656752988802/scratchpad/a3-lauf/record.jsonl",
+  "termHash" : "f86ff14ff8918777d0a6b2ba8908219da20589fae8105b82d3151c1c6a228dcb",
+  "planFingerprint" : "43a64caca7b81a951003007bf912092f6b1587647712d58b3f670f1802ea94e6",
+  "steps" : 22,
+  "planCalls" : 0,
+  "planCandidates" : 1,
+  "planAgreeing" : 1,
+  "fillCalls" : 6,
+  "gate1Rejections" : 0,
+  "gate2Rejections" : 0,
+  "unusableAnswers" : 0,
+  "runtimeFailures" : 0,
+  "holeRounds" : 3,
+  "verifyFailures" : 3,
+  "asked" : false,
+  "tokens" : 230303,
+  "fillTokens" : {
+    "input" : 12,
+    "output" : 36549,
+    "cacheWrite" : 134947,
+    "cacheRead" : 58795
+  },
+  "changedFiles" : [
+    "knowledge/o71/artikel-a-seite.md"
+  ],
+  "fillFingerprints" : [
+    "4535e35b61dadfe332b98fd138fc8a13a7f63c2415caa74e2237b059cd608ef0",
+    "3076b846099dca7ca8023d3d403fb2b80fedb5a87679a8d78082748bd211ee98",
+    "590cd54b8d3fba279e6ba0fa5bee913375bb623e8dc9b51c8c5a007aecdea67d",
+    "3076b846099dca7ca8023d3d403fb2b80fedb5a87679a8d78082748bd211ee98",
+    "2c5624465e4e287ab8d246225ebbba8fc2073a10f165b25636684fc2d914e4b1",
+    "25441f6774a52c7379ca8fe5845061427c761f561126c13c76d2f282cf3496ea"
+  ]
+}

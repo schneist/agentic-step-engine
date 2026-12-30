@@ -31,6 +31,7 @@ auslegen)
   g auslegen 'test auslegen-ohne-fassung:' $D 's/^\[ -s "$b\/fassung.txt" \] || {/true || {/'
   g auslegen 'test auslegen-ungespeichert:' $D 's/^if \[ -n "$(git -C "$ase" status --porcelain -- "${quellen\[@\]}" 2>&1)" \]; then/if false; then/'
   g auslegen 'test auslegen-dateien:' $D 's/^lege "$ase\/knowledge\/o71\/artikel-a-plan.json" "$z\/plan.json"; /n=$((n + 1)); /'
+  g auslegen 'test auslegen-gegenprobe:' $D 's/^  \[ -e "$f" \] && { echo "$me: nichts ausgelegt: $f liegt da/  false \&\& { echo "$me: nichts ausgelegt: $f liegt da/'
   g auslegen 'test auslegen-aufruf:' $D 's/^\[ $# -eq 1 \] && \[ -d "$1\/agents" \] || { echo \(.*\) >&2; exit 2; }$/[ $# -eq 1 ] \&\& [ -d "$1\/agents" ] || { echo \1 >\&2; exit 1; }/'
   ;;
 texte)

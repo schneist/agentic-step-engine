@@ -76,7 +76,7 @@ fall() {  # Name, Beschreibung, erwarteter Exit, liegt die Fassung des Plans da 
 namen=()
 start() { namen+=("$1"); ( fall "$@" ) > "$tmp/$1.erg" 2>&1 & }
 # Was die Abnahme ausgibt, sieht der Agentenschritt, der Lauf nennt davon nur Exit und Zeilenzahl: 1 Zeile, wenn sie besteht; 2, wenn ein Mangel und die Form dastehen
-steht="done   Die Seite steht und ist vom Nutzer gelesen"; besteht="seite-pruefen.sh exit 0  (1 Zeile)"; mangel="seite-pruefen.sh exit 1  (2 Zeilen)"
+steht="done   Die Seite steht und ist vom Nutzer gelesen"; besteht="seite-pruefen.sh exit 0  (1 Zeile)"; mangel="seite-pruefen.sh exit 1  (3 Zeilen)"
 ab="Lauf abgebrochen: Schritt [0-9]+ bricht ab:"
 start a "richtige Seite, der Nutzer sagt ja" 0 ja "+1 Aufrufe, 1 Antworten vorgegeben, 1 von 1 Antworten des Nutzers gegeben" "+verify bestanden (Durchlauf 1)" "+$besteht" "-$mangel" "+$steht"
 start b "erst fehlt ein Block, dann mit EditFile berichtigt" 0 ja "+2 Aufrufe, 2 Antworten vorgegeben, 1 von 1 Antworten des Nutzers gegeben" "+verify nicht bestanden (Durchlauf 1)" "+$mangel" "+CAS ok" "+$besteht" "+verify bestanden (Durchlauf 2)" "+$steht"

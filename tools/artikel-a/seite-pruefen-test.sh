@@ -35,6 +35,11 @@ printf '%s\n' "$gut" > "$d/gut.md"
 out=$(lauf "$d/gut.md") || { echo "test gut: abgelehnt: $out"; exit 1; }
 case "$out" in *"1 Titel, 2 Aussagen für 2 Ausgänge, jede mit Block und Kennung, 0 Mängel"*) ;; *) echo "test gut: Meldung fehlt: $out"; exit 1;; esac
 n=1
+# Die Nummer einer Aussage ist keine Zahl der Seite: Die Fassung hier nennt keine 3 und keine 4 (Lauf von a3-seite am 30.12.: „19“ abgelehnt).
+a3="3. With the note the share stays where it is (V2, Z5 less Z2). $block1"; a4="4. Part H repeats it (HV1, H2 less H1). $block2"
+printf '%s\n%s\n%s\n' "$gut" "$a3" "$a4" > "$d/vier.md"; n=$((n + 1))
+out=$(lauf "$d/vier.md") || { echo "test nummer-keine-zahl: abgelehnt: $out"; exit 1; }
+case "$out" in *"1 Titel, 4 Aussagen für 2 Ausgänge, jede mit Block und Kennung, 0 Mängel"*) ;; *) echo "test nummer-keine-zahl: Meldung fehlt: $out"; exit 1;; esac
 pruefe() { # <name> <inhalt> <erwarteter Text>
   n=$((n + 1)); printf '%s\n' "$2" > "$d/$1.md"; out=$(lauf "$d/$1.md"); rc=$?
   [ "$rc" -eq 1 ] || { echo "test $1: Exit $rc statt 1: $out"; exit 1; }
@@ -52,6 +57,14 @@ pruefe fremde-vorhersage "$(printf '%s\n' "$gut" | sed 's/(P6)/(P12)/')" 'Kennun
 pruefe fremd-im-text "$(printf '%s\nThe cell H9 is not asked.\n' "$gut")" 'Kennungen, die die Fassung des Plans nicht hat: H9'
 pruefe zu-wenig "$(printf '%s\n' "$gut" | grep -v '^2\. ')" '1 Aussagen für 2 Ausgänge in Abschnitt 3.7'
 pruefe fremde-zahl "$(printf '%s\n' "$gut" | sed 's/it matters who instructs\./it matters who instructs: the share falls to 61 %./')" 'Zahlen, die weder in der Fassung noch im Auszug des Plans stehen: 61'
+# eine Zahl gleich hinter der Nummer zählt weiter
+pruefe zahl-nach-nummer "$(printf '%s\n3. 61 buyers answer in Z5 (V2). %s\n' "$gut" "$block2")" 'Zahlen, die weder in der Fassung noch im Auszug des Plans stehen: 61'
+# ein Rat ohne Zahl: Die Ausgabe sagt, was vor dem Block verlangt ist (am 30.12. stand nur „Rat ohne …“ da, und das Modell fand es nicht)
+rat="3. The reports must be checked (V2). Bringt: a check finds false reports. Kostet: a step for each report. Nicht gemessen: how many it finds. [Einheit: Meldungen; Nenner: 2 Modelle; Art: Rat; Vergleich: keiner]"
+pruefe rat-ohne-zahl "$(printf '%s\n%s\n' "$gut" "$rat")" 'vorlage-probe: 3. Rat ohne'
+case "$out" in *"Rat „Bringt: <mit Zahl>. Kostet: <mit Zahl, oder nicht gemessen>. Nicht gemessen: <was>.“"*) ;; *) echo "test rat-form: was ein Rat vor dem Block verlangt, fehlt in der Ausgabe: $out"; exit 1;; esac; n=$((n + 1))
+ratgut=$(printf '%s\n' "$rat" | sed 's/a check finds false reports/a check of the 595 buyers finds false reports/; s/a step for each report/nicht gemessen/')
+printf '%s\n%s\n' "$gut" "$ratgut" > "$d/rat-gut.md"; n=$((n + 1)); out=$(lauf "$d/rat-gut.md") || { echo "test rat-mit-zahl: abgelehnt: $out"; exit 1; }
 pruefe keine-aussage "$(printf '# A title\n\nProse without a numbered statement.\n')" 'keine Aussage gefunden'
 n=$((n + 1)); lauf "$d/gibt-es-nicht.md" > /dev/null; [ $? -eq 2 ] || { echo "test ohne-seite: nicht Exit 2"; exit 1; }
 n=$((n + 1)); printf '### 3.4 Auswertung\n\nText.\n' > "$d/leer.md"; lauf "$d/gut.md" "$d/plan.json" "$d/leer.md" > /dev/null; [ $? -eq 2 ] || { echo "test ohne-abschnitt: nicht Exit 2"; exit 1; }

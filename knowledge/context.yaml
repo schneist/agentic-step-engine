@@ -987,6 +987,7 @@ lessons:
   - { id: "L#151", type: lesson, status: recorded, source: "findings.md#L#151", verified: 2026-12-29, title: "Gegenproben als Hintergrundaufgabe statt mit tools/lauf.sh", files: [tools/gegenprobe.sh] }
   - { id: "L#152", type: lesson, status: recorded, source: "findings.md#L#152", verified: 2026-12-29, title: "Um Einwände gebeten und nicht nachgesehen", files: [tools/zweig-stand.sh] }
   - { id: "L#153", type: lesson, status: recorded, source: "findings.md#L#153", verified: 2026-12-30, title: "„Gibt es nicht“ nach zwei angesehenen Dateien", files: [tools/pfadprobe.py] }
+  - { id: "L#154", type: lesson, status: recorded, source: "findings.md#L#154", verified: 2026-12-30, title: "Abnahme eines Agentenschritts nur an Ergebnissen aus eigener Hand geprüft", files: [tools/artikel-a/seite-pruefen.sh, knowledge/o71/plan-a-flows/a3-lauf-20261230/kosten.py] }
 evals:
   - id: eval.1
     type: eval
