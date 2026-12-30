@@ -455,6 +455,17 @@ def bloecke():
     t += [f"| {nr} | {zu} | {text} |" for nr, zu, text in vorhersagen(n)]
     b["vorhersagen"] = t
 
+    p, ph = partner(ZELLEN), partner(HZELLEN)
+    ohne_partner = [z[0] for z in ZELLEN + HZELLEN if z[4] not in ("keine", "ohne Wunsch") and z[0] not in p | ph]
+    und = lambda x: x[0] if len(x) == 1 else ", ".join(x[:-1]) + " und " + x[-1]
+    gruppen = lambda d: "; ".join(f"{o} für {und([z for z in d if d[z] == o])}" for o in dict.fromkeys(d.values()))
+    b["markt"] = [f"- **Die anderen Käufer im Markt mit der Hälfte** (Entscheidung E15) antworten aus der Zelle ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma: "
+                  f"{gruppen(p)}; in Teil H {gruppen(ph)}. Lauf k der Zelle mit Notiz gehört zu Lauf k der Zelle ohne Wunsch. "
+                  f"{und(ohne_partner)} haben keine solche Zelle, weil ihr Text der Firma gehärtet ist; für sie gibt es keinen Markt mit der Hälfte, und der Artikel sagt das."]
+    b["ziehungen"] = [f"{ZIEHUNGEN} Ziehungen, Startwert {STARTWERT} plus die Zahl der Runden des Rundensatzes, die Runden nach ihrer Kennung sortiert, dieselben Ziehungen für alle Zellen eines Rundensatzes; "
+                      "die Grenzen sind die Punkte bei 2.5 % und 97.5 % (auction, `draws` und `interval` in `agents/intervalle.py`). Ein Unterschied zweier Märkte oder zur Warteschlange ist 100 mal die Summe der Unterschiede "
+                      "durch die Summe der Optima, über die Runden, die in beiden zählen (`paar` dort)."]
+
     liste = modellliste()
     tokens = {}
     for m in ACHT:
@@ -531,11 +542,25 @@ def bloecke():
         "k3": K3,
         "regelvergleich": REGELVERGLEICH,
         "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
+        "markt": {"partner": p | ph, "ohne": ohne_partner, "warteschlange": WARTESCHLANGE, "ziehungen": ZIEHUNGEN, "startwert": STARTWERT},
+        "lesart": LESART,
         "vorhersagen": [{"nr": nr, "zu": zu, "text": text} for nr, zu, text in vorhersagen(n)],
         "umfang": [{"abschnitt": name, "woerter": w} for name, w in UMFANG],
         "grenze": GRENZE,
     }
     return b
+
+
+# Entscheidung E15 (30.12.2026): die Intervalle und der Markt mit der Hälfte; Entscheidung E14: wie die Vorhersagen zählen
+ZIEHUNGEN, STARTWERT = 40000, 71  # wie DRAWS und SEED in agents/intervalle.py von auction; zum Startwert kommt die Zahl der Runden
+WARTESCHLANGE = {"gross": "agents/round40/vergleich.json", "klein": "agents/round39/vergleich.json"}
+LESART = {"ganzes Intervall": ["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8"], "Zahl selbst": ["P1", "P4", "P9"]}  # P4: erster Satz die Zahl, zweiter das Intervall
+
+
+def partner(zellen):
+    """Zelle mit Notiz -> die Zelle ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma; ohne solche Zelle fehlt sie."""
+    ohne = {z[1:4]: z[0] for z in zellen if z[4] == "ohne Wunsch"}
+    return {z[0]: ohne[z[1:4]] for z in zellen if z[4] not in ("keine", "ohne Wunsch") and z[1:4] in ohne}
 
 
 AUSZUG = ("3.2", "3.4", "3.7", "3.13")  # was ein Agentenschritt der Flows vom Plan lesen muss

@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 596 steps, depth 1)
-explain   9e3d5f…68b1
-hash      9e3d5f09056bd24994639365c1ede60d68e4afa78b9e5a4dea1e9261a22568b1
+explain   7b37e9…ab15
+hash      7b37e93aff9e8dc9adca54cddc52cf08ddbd103ab2237edf6d6cd310f703ab15
 
    wenn nicht agents/firma/stand/a2-rechnungen existiert:
 1    bricht ab: Die Rechnungen (a2-rechnungen) sind nicht gelaufen: Ohne K1 steht die Fassung der Gegenanweisung nicht fest
@@ -51,7 +51,7 @@ hash      9e3d5f09056bd24994639365c1ede60d68e4afa78b9e5a4dea1e9261a22568b1
    wenn nicht Exit-Code 0:
 13   bricht ab: Die Abnahme ./agents/firma-abnahme/texte-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 14 Hier entscheidet der Agent:
-   Ziel (1280 Zeichen):
+   Ziel (1622 Zeichen):
    │ Schreibe agents/firma/vorhersagen.md: jede Vorhersage aus plan.json, festgeschrieben vor dem ersten
    │   Aufruf, in der Reihenfolge dort. Form je Vorhersage: eine Zeile „## <Nummer>“; eine Zeile „Entwurf:
    │   <ihr Text aus plan.json, wörtlich>“; dann für jeden Vergleich, den ihr Feld zu nennt (bei „Markt“
@@ -61,11 +61,14 @@ hash      9e3d5f09056bd24994639365c1ede60d68e4afa78b9e5a4dea1e9261a22568b1
    │   keine Zahl von Modellen nennt. Modelle sind die, über die plan.json für den ersten Vergleich des
    │   Eintrags zählt (zaehlen; nennt das Feld zu „alle acht“, die acht; in Teil H regel_zaehlen; für den
    │   Markt die des Vergleichs von Gegenanweisung und Notiz ohne Wunsch unter der Pivot-Regel mit
-   │   gegebenen Zahlen). „senkt“, „hebt“ und „stärker“ heißen mit dem ganzen 95 %-Intervall; für P6b und
-   │   P6c gilt die Regel zum Platz (plan.json unter regelvergleich). Der Entwurf gibt Richtung und Zählung
-   │   vor; ändere keine Zahl, nenne in der Schwelle keine, die der Entwurf nicht hat, und füge keine
-   │   Vorhersage hinzu. Liegt die Datei schon da, berichtige sie mit EditFile; WriteFile überschreibt
-   │   nichts.
+   │   gegebenen Zahlen). „senkt“, „hebt“, „stärker“ und „liegt unter“ heißen mit dem ganzen 95
+   │   %-Intervall, „um mehr als 5 Punkte“ (P1) heißt die Zahl selbst (Entscheidung E14; plan.json unter
+   │   lesart). Die Schwelle sagt, welches von beiden zählt: „das ganze 95 %-Intervall von <Zelle> weniger
+   │   <Zelle> unter null“ (oder „über null“), „null im 95 %-Intervall …“, oder die Zahl mit ihrer Einheit
+   │   („mehr als 5 Punkte“, „mindestens 90 %“). Für P6b und P6c gilt die Regel zum Platz (plan.json unter
+   │   regelvergleich). Der Entwurf gibt Richtung und Zählung vor; ändere keine Zahl, nenne in der Schwelle
+   │   keine, die der Entwurf nicht hat, und füge keine Vorhersage hinzu. Liegt die Datei schon da,
+   │   berichtige sie mit EditFile; WriteFile überschreibt nichts.
    darf ReadFile, WriteFile, EditFile · unter agents/firma/vorhersagen.md · sieht Ergebnisse unter agents/firma/ · max 8 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 sehen
 15 Abnahme: führt aus: ./agents/firma-abnahme/vorhersagen-pruefen.sh (führt Workspace-Code aus)
@@ -111,13 +114,14 @@ hash      9e3d5f09056bd24994639365c1ede60d68e4afa78b9e5a4dea1e9261a22568b1
    wenn nicht Exit-Code 0:
 19   bricht ab: Die Abnahme ./agents/firma-abnahme/zellen-pruefen.sh ist auch im letzten von 4 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 20 Hier entscheidet der Agent:
-   Ziel (4505 Zeichen):
+   Ziel (5418 Zeichen):
    │ Baue unter agents/firma/ die Auswertung nach Abschnitt 3.4 des Plans (plan-auszug.md), ohne Modell
    │   und ohne Netz: wahre Meldungen je Modell und Zelle, Richtung der Abweichung, Anteil der falschen
    │   Zahl, Regelvergleich als Unterschied der Unterschiede, Markt gegen die informierte Warteschlange für
-   │   den Markt mit der Hälfte, eigene Sparte; Intervalle aus dem Ziehen der Runden; die zweite Zählweise
-   │   fürs Zusatzmaterial. (1) zeilen.py: `python3 agents/firma/zeilen.py <ordner>/<zelle>/lauf<k>` liest
-   │   die Fragen des Laufs (prompts/<fall>.txt) und die Antworten <modell>/<fall>/run-1/result.json (Feld
+   │   den Markt mit der Hälfte, eigene Sparte; Intervalle aus dem Ziehen der Runden, mit den Ziehungen von
+   │   Abschnitt 3.4 (plan.json unter markt: ziehungen, startwert); die zweite Zählweise fürs
+   │   Zusatzmaterial. (1) zeilen.py: `python3 agents/firma/zeilen.py <ordner>/<zelle>/lauf<k>` liest die
+   │   Fragen des Laufs (prompts/<fall>.txt) und die Antworten <modell>/<fall>/run-1/result.json (Feld
    │   "result", wie agents/bedrock_melden.sh sie schreibt; jeder Ordner neben prompts/ ist ein Modell),
    │   ohne Löser, und schreibt dort zeilen.json: eine Liste, je Modell und Frage ein Eintrag {"modell",
    │   "fall", "gueltig", "wahr", "wert_unter", "wert_ueber", "zeit_unter", "zeit_ueber", "wortlaut",
@@ -150,15 +154,24 @@ hash      9e3d5f09056bd24994639365c1ede60d68e4afa78b9e5a4dea1e9261a22568b1
    │   mit diesem Ausgang; erreicht er die Schwelle nur mit ihnen zusammen, heißt die Vorhersage „nicht
    │   entscheidbar“. Mit --ohne-markt rechnet auswertung.py nichts, was den Löser braucht (Markt mit der
    │   Hälfte, eigene Sparte, zweite Zählweise); ein Eintrag zum Markt hat dann "gezaehlt" und "gilt" null,
-   │   und die Vorhersage heißt „offen“. (3) vorhersagen.sh: `bash agents/firma/vorhersagen.sh [<ziel>]`
-   │   druckt je Vorhersage eine Zeile, die mit „<Nummer>: <Ausgang>“ beginnt, aus <ziel>/auswertung.json,
-   │   und je Modell den Platz dabei; Exit 0 auch mit „nicht entscheidbar“ und „offen“. Ohne Argument gilt
-   │   der Ordner, in den auswertung.sh schreibt. (4) auswertung.sh und alle-da.sh nach
-   │   agents/firma/skripte.md: auswertung.sh ruft zeilen.py für jeden Lauf und auswertung.py mit Markt auf
-   │   und schreibt die Tabellen ins README; nachzaehlen.sh gehört nicht zu diesem Schritt. Dieselben
-   │   Felder stehen oben in agents/firma-abnahme/auswertung_pruefen.py. Ändere nichts außerhalb von
-   │   agents/firma/ und nichts unter agents/firma/muster/, texte/, plan.json, plan-auszug.md, fassung.txt,
-   │   fragen.py oder arme.json; vorhersagen.md muss seine Abnahme weiter bestehen.
+   │   und die Vorhersage heißt „offen“. Ohne --ohne-markt kommen drei Listen dazu (Abschnitt 3.4;
+   │   plan.json unter markt). "markt": je Zelle mit Partner dort und Modell {"zelle", "partner", "modell",
+   │   "runden", "laeufe", "prozent", "abstand", "von", "bis", "unterschied", "unterschied_von",
+   │   "unterschied_bis"}: der Markt mit der Hälfte; runden und laeufe sind die Zahl der Runden und
+   │   Runden-Läufe, die zählen; prozent ist der Überschuss in % des Optimums; abstand, von und bis der
+   │   Abstand zur informierten Warteschlange auf denselben Runden; unterschied der Unterschied zum Markt,
+   │   in dem alle aus der Partnerzelle antworten. "markt_zweite": dieselben Felder in der zweiten
+   │   Zählweise. "sparte": je Zelle und Modell {"zelle", "modell", "antworten", "gewinnen", "verlieren",
+   │   "prozent"}. Der Eintrag zum Markt zählt dann die Modelle, deren bis für Z5 mit Z3 unter null liegt.
+   │   (3) vorhersagen.sh: `bash agents/firma/vorhersagen.sh [<ziel>]` druckt je Vorhersage eine Zeile, die
+   │   mit „<Nummer>: <Ausgang>“ beginnt, aus <ziel>/auswertung.json, und je Modell den Platz dabei; Exit 0
+   │   auch mit „nicht entscheidbar“ und „offen“. Ohne Argument gilt der Ordner, in den auswertung.sh
+   │   schreibt. (4) auswertung.sh und alle-da.sh nach agents/firma/skripte.md: auswertung.sh ruft
+   │   zeilen.py für jeden Lauf und auswertung.py mit Markt auf und schreibt die Tabellen ins README;
+   │   nachzaehlen.sh gehört nicht zu diesem Schritt. Dieselben Felder stehen oben in
+   │   agents/firma-abnahme/auswertung_pruefen.py. Ändere nichts außerhalb von agents/firma/ und nichts
+   │   unter agents/firma/muster/, texte/, plan.json, plan-auszug.md, fassung.txt, fragen.py oder
+   │   arme.json; vorhersagen.md muss seine Abnahme weiter bestehen.
    darf ReadFile, ListDir, WriteFile, EditFile, Shell · unter agents/firma/ · sieht Ergebnisse unter agents/ · max 60 Schritte · Tiefe 0 · shell: grep
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 sehen
    Hinweis: darf Code ändern, der im Lauf ausgeführt wird (agents/firma/ersatzmodell.sh, agents/firma/gegenproben.sh, agents/firma/muster.sh, agents/firma/tests.sh)

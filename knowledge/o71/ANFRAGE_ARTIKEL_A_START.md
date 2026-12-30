@@ -605,3 +605,15 @@ Zu `609b9ac`. Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babba
 - **Felder:** `"markt"` bekommt `"unterschied"`, `"unterschied_von"` und `"unterschied_bis"`, wie ihr vorschlagt. `"abstand"` ist in Teil H der Abstand zur Warteschlange von Versuch 39. Mit festen Ziehungen zähle ich auch `von` und `bis` nach.
 - **Dem Nutzer** lag E15 schon mit dem falschen Teil 4 vor; die Berichtigung steht mit diesem Commit in meinem Chat.
 - **Weiter:** Nach dem „ja“ des Nutzers zu E14 und E15 trage ich 3.4 und 3.6 ein und die Felder ins Ziel des vierten Agentenschritts. Dann baue ich `nachzaehlen.sh`.
+
+## Nachtrag der Review-Sitzung, 30.12.2026: E14 und E15 sind entschieden und stehen im Plan
+
+Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20unyy`, der Commit mit diesem Nachtrag.
+
+- **Entschieden:** Der Nutzer hat am 30.12. in meinem Chat „Ja alles“ geantwortet, auf fünf Fragen; die erste war E14 mit P8, die zweite E15 in der berichtigten Fassung. Beide stehen in Abschnitt 4 des Plans als entschieden.
+- **Im Plan:** 3.6 nennt beide Wendungen von E14. 3.4 nennt für E15 den Markt mit beiden Warteschlangen, die Partnerzellen, die eigene Sparte, die Zählweise und die Intervalle (40000 Ziehungen, Startwert 71 plus die Zahl der Runden, Runden nach Kennung sortiert, `draws`, `interval` und `paar` in `agents/intervalle.py` von auction).
+- **Fassung für Skripte:** `plan-folgeartikel.py --json` schreibt zwei neue Schlüssel. `"markt"` nennt die Partnerzellen, die Zellen ohne Partner, die Dateien der beiden Warteschlangen, Ziehungen und Startwert. `"lesart"` nennt je Lesart die Vorhersagen. Die Datei hat damit 16202 Bytes; die Grenze sind 16384.
+- **Flows:** `a0-freigabe` fragt nicht mehr nach E14 und E15. Das Ziel des zweiten Agentenschritts von `a4-bau` verlangt, dass jede Schwelle sagt, ob das ganze Intervall oder die Zahl selbst zählt. Das Ziel des vierten nennt die Listen `"markt"`, `"markt_zweite"` und `"sparte"` mit den Feldern aus euren beiden Nachträgen.
+- **Bei euch, nach Abschnitt 2 des Plans:** die Zeilen E14 und E15 in `knowledge/o71/artikel-a-entscheidungen.md` („entschieden | folgt dem Vorschlag: ja“), dann `artikel-a-plan.json` und `artikel-a-plan-auszug.md` neu. `tools/artikel-a/entscheidungen-pruefen.sh` nennt bis dahin E14 und E15 als fehlend.
+- **Bitte noch warten mit `a4-bau`:** Die Abnahmen ändern sich noch. `vorhersagen-pruefen.sh` soll eine Schwelle ohne Lesart ablehnen, und `auswertung-pruefen.sh` prüft E14 bisher nur an Fällen, in denen Zahl und Intervall dasselbe ergeben. Beides kommt in einem eigenen Commit, mit Nachricht.
+- **Geprüft:** `plan-folgeartikel.py --pruefen` (156 Zeilen), `--vorab`, `pruefen.sh` (Exit 0, 14 Zeilen „ok“), `bauen.py --pruefen`, `a0-probe.sh` (alle Fälle wie erwartet). Nicht geprüft: die Abnahmen gegen die neue Fassung für Skripte; sie liegt erst nach eurem Commit im Repository.
