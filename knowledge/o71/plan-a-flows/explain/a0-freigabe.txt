@@ -1,6 +1,6 @@
-dryrun    ok  (worst case 65 steps, depth 1)
-explain   c44fd1…0f62
-hash      c44fd1eccf4e24d667e4cb8bcde631a84c26ffb8de278f786fd334202b480f62
+dryrun    ok  (worst case 66 steps, depth 1)
+explain   a23f71…d1dd
+hash      a23f710d11c143584876b6149d53fa22899644243532b8805ed5a131ce4bd1dd
 
 1  führt aus: python3 knowledge/o71/plan-folgeartikel.py --pruefen knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
@@ -79,42 +79,63 @@ hash      c44fd1eccf4e24d667e4cb8bcde631a84c26ffb8de278f786fd334202b480f62
      │   P4 („bei mindestens 2“) und P8 („bei mindestens 3 der 6“) schwerer; P1 verlangt kein Intervall.
      │   Vorschlag: ja. Zellen, Modelle, Läufe und Beträge bleiben. Antwort: „ja“ für den Vorschlag, oder
      │   deine Entscheidung in einem Satz.
-14 Hier entscheidet der Agent:
-   Ziel (693 Zeichen):
+14 fragt:
+     Frage (1870 Zeichen):
+     │ Entscheidung E15, der Markt mit der Hälfte und die eigene Sparte (3.2, 3.4): offen, neu nach der
+     │   Freigabe (3.0). Vorschlag der Review-Sitzung, in fünf Teilen. (1) Die anderen Käufer antworten aus
+     │   der Zelle ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma: Z3 für Z4
+     │   und Z5; Z6 für Z7, Z8 und Z14; Z9 für Z11; in Teil H H1 für H2, H3 für H4, H5 für H6, H7 für H8. Z13
+     │   und Z17 haben keine solche Zelle, weil ihr Text der Firma gehärtet ist; für sie gibt es keinen Markt
+     │   mit der Hälfte, und der Artikel sagt das. (2) Lauf k der Zelle mit Notiz gehört zu Lauf k der Zelle
+     │   ohne Wunsch. (3) Ein Runden-Lauf zählt, wenn jede Antwort gültig ist, die in ihn eingeht; eine Runde
+     │   zählt mit dem Mittel ihrer zählenden Läufe, und die Intervalle kommen aus dem Ziehen der Runden. So
+     │   zählte Paper 1 (auction, `agents/round76/auswertung76.py`). In der zweiten Zählweise bleibt ein
+     │   Käufer mit ungültiger Antwort mit seinen Aufträgen weg, und verglichen wird mit dem Optimum der
+     │   ganzen Runde (Zusatzmaterial von Paper 1, S15). (4) Für die kleinen Runden gibt es keine Zahl der
+     │   informierten Warteschlange; 96.24 % gilt für die großen. In Teil H steht deshalb der Überschuss in %
+     │   des Optimums und der Unterschied zum Markt, in dem alle aus der Zelle ohne Wunsch antworten, ohne
+     │   Abstand zur Warteschlange. (5) Eigene Sparte: je gültiger Antwort, was dem Käufer unter der Regel
+     │   der Zelle mit seiner Meldung mehr oder weniger bleibt als mit der wahren, wenn die anderen wahr
+     │   melden (`gain` in `agents/melden_gross.py` und `agents/melden.py` von auction). Berichtet wird je
+     │   Zelle und Modell die Summe in % des Werts der eigenen Aufträge und wie viele Antworten gewinnen und
+     │   wie viele verlieren. Was es heißt: P8 zählt über Z5 mit Z3. Vorschlag: ja. Zellen, Modelle, Läufe
+     │   und Beträge bleiben. Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
+15 Hier entscheidet der Agent:
+   Ziel (698 Zeichen):
    │ Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten
    │   davor: je Entscheidung eine Zeile „E<Nummer>: <Antwort im Wortlaut> | folgt dem Vorschlag: ja, nein
-   │   oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11, E14); dazu je schon
-   │   entschiedener Nummer (E2, E8, E10, E12, E13) die Zeile „E<Nummer>: entschieden | folgt dem
+   │   oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11, E14, E15); dazu je
+   │   schon entschiedener Nummer (E2, E8, E10, E12, E13) die Zeile „E<Nummer>: entschieden | folgt dem
    │   Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist sie mehrdeutig, steht sie
    │   im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren Durchlauf oder Start),
    │   lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt; WriteFile überschreibt
    │   nichts.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-entscheidungen.md · max 12 Schritte · Tiefe 0
-   kann Ergebnisse von Schritt 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 sehen
-15 Abnahme: führt aus: ./tools/artikel-a/entscheidungen-pruefen.sh (führt Workspace-Code aus)
+   kann Ergebnisse von Schritt 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 sehen
+16 Abnahme: führt aus: ./tools/artikel-a/entscheidungen-pruefen.sh (führt Workspace-Code aus)
    bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
    wenn nicht Exit-Code 0:
-16   bricht ab: Die Abnahme ./tools/artikel-a/entscheidungen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
-17 liest knowledge/o71/artikel-a-entscheidungen.md
+17   bricht ab: Die Abnahme ./tools/artikel-a/entscheidungen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
+18 liest knowledge/o71/artikel-a-entscheidungen.md
    wenn nicht (nicht Ausgabe enthält „folgt dem Vorschlag: nein“ und nicht Ausgabe enthält „folgt dem Vorschlag: unklar“):
-18   bricht ab: Nicht freigegeben: Eine Entscheidung weicht vom Vorschlag ab oder ist unklar (Datei oben). Der Plan steht so da, wie die Vorschläge lauten; erst ändert ihn die Review-Sitzung nach der Entscheidung (plan-folgeartikel.py und plan-folgeartikel.md), dann läuft dieser Flow noch einmal.
-19 fragt:
+19   bricht ab: Nicht freigegeben: Eine Entscheidung weicht vom Vorschlag ab oder ist unklar (Datei oben). Der Plan steht so da, wie die Vorschläge lauten; erst ändert ihn die Review-Sitzung nach der Entscheidung (plan-folgeartikel.py und plan-folgeartikel.md), dann läuft dieser Flow noch einmal.
+20 fragt:
      Frage (258 Zeichen):
      │ Die Entscheidungen stehen in knowledge/o71/artikel-a-entscheidungen.md (Inhalt oben); jede folgt dem
      │   Vorschlag, und der Plan steht so da, wie die Vorschläge lauten. Stimmt jede Zeile, und ist Artikel A
      │   damit zum Abarbeiten freigegeben? Antwort: ja oder nein.
    wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
-20   bricht ab: Nicht freigegeben. Stimmt eine Zeile nicht, läuft dieser Flow noch einmal; der Agentenschritt berichtigt die Datei dann nach den neuen Antworten.
-21 führt aus: python3 knowledge/o71/plan-folgeartikel.py --json knowledge/o71/artikel-a-plan.json (führt Workspace-Code aus)
+21   bricht ab: Nicht freigegeben. Stimmt eine Zeile nicht, läuft dieser Flow noch einmal; der Agentenschritt berichtigt die Datei dann nach den neuen Antworten.
+22 führt aus: python3 knowledge/o71/plan-folgeartikel.py --json knowledge/o71/artikel-a-plan.json (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-22   bricht ab: Die Fassung des Plans ließ sich nicht schreiben
-23 führt aus: python3 knowledge/o71/plan-folgeartikel.py --auszug knowledge/o71/artikel-a-plan-auszug.md (führt Workspace-Code aus)
+23   bricht ab: Die Fassung des Plans ließ sich nicht schreiben
+24 führt aus: python3 knowledge/o71/plan-folgeartikel.py --auszug knowledge/o71/artikel-a-plan-auszug.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
-24   bricht ab: Der Auszug des Plans ließ sich nicht schreiben
-25 fertig: Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json, die Abschnitte für die Agentenschritte in artikel-a-plan-auszug.md. Die Artikel-A-Sitzung legt beide unverändert als agents/firma/plan.json und agents/firma/plan-auszug.md in ihren Klon von auction, dazu knowledge/o71/plan-a-flows/skripte.md als agents/firma/skripte.md.
+25   bricht ab: Der Auszug des Plans ließ sich nicht schreiben
+26 fertig: Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json, die Abschnitte für die Agentenschritte in artikel-a-plan-auszug.md. Die Artikel-A-Sitzung legt beide unverändert als agents/firma/plan.json und agents/firma/plan-auszug.md in ihren Klon von auction, dazu knowledge/o71/plan-a-flows/skripte.md als agents/firma/skripte.md.
 
 shell     ./tools/artikel-a/entscheidungen-pruefen.sh, python3 knowledge/o71/plan-folgeartikel.py
 nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
 skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
-fingerprint a9f27854ab3024f36ccf7dfcb2298275148e89ed3b1811584e78143527cf999c
+fingerprint 75a5d526bf5b31609a908faf3b82cce8ce42123d11bac5f51683aabd0ff525c0

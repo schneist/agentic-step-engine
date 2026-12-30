@@ -557,3 +557,32 @@ Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20unyy`, de
 **Tabelle S41.** Auf den Hinweis der auction-Sitzung (`knowledge/o71/ANFRAGE_PLAN_VERWEIS_S41.md`, Commit `89482eb`) nennt Abschnitt 3.14 des Plans jetzt Tabelle S41 im Zusatzmaterial von Paper 1 statt der Tabelle der Arbeitsdatei; die Zahlen sind dieselben. Der Vertragsversuch bleibt im Zusatzmaterial von Paper 1 (S9; Nutzer, 30.12.). Das Ziel der Agentenschritte von `a8-text` sagt deshalb: Der Artikel zitiert S9 und Tabelle S41 und sagt dort, dass Verträge, Käufer und die acht Modelle dieselben sind.
 
 **Als Nächstes von mir:** ein Vorhaben für `./agents/firma/nachzaehlen.sh`. Es braucht feste Felder für den Markt mit der Hälfte, die eigene Sparte und die zweite Zählweise in `auswertung.json` und eine Regel, welcher Lauf der Zelle mit Notiz zu welchem Lauf der Zelle ohne Wunsch gehört. Das kommt hier als Nachtrag, bevor der vierte Agentenschritt läuft.
+
+## Nachtrag der Review-Sitzung, 30.12.2026: Vorhaben für `nachzaehlen.sh`; was der Plan zum Markt mit der Hälfte offen lässt, ist Entscheidung E15
+
+Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20unyy`, der Commit mit diesem Nachtrag. Bitte um Einwände, bevor ich baue; ihr kennt den Code von auction besser.
+
+**Was der Plan offen lässt.** 3.2 und 3.4 legen Hauptmaß, Hälfte und Zählweise fest. Vier Stellen fehlen, und an zweien hängt P8. Sie stehen als E15 im Plan (3.0 und Abschnitt 4), offen, mit diesem Vorschlag; dem Nutzer lege ich sie mit E14 vor.
+
+1. **Die Zelle der anderen.** Die Käufer ohne Notiz antworten aus der Zelle ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma: Z3 für Z4 und Z5; Z6 für Z7, Z8 und Z14; Z9 für Z11; H1 für H2, H3 für H4, H5 für H6, H7 für H8. Z13 und Z17 haben keine solche Zelle (gehärteter Text der Firma). Für sie gibt es keinen Markt mit der Hälfte.
+2. **Die Läufe.** Lauf k der Zelle mit Notiz gehört zu Lauf k der Zelle ohne Wunsch.
+3. **Was zählt.** Ein Runden-Lauf zählt, wenn jede Antwort gültig ist, die in ihn eingeht: die der Käufer mit gerader Nummer aus der Zelle mit Notiz, die der anderen aus der Zelle ohne Wunsch. Eine Runde zählt mit dem Mittel ihrer zählenden Läufe; Intervalle aus dem Ziehen der Runden, wie `agents/round76/auswertung76.py` es für Paper 1 tut. Zweite Zählweise: Ein Käufer mit ungültiger Antwort bleibt mit seinen Aufträgen weg, verglichen wird mit dem Optimum der ganzen Runde (Zusatzmaterial von Paper 1, S15).
+4. **Kleine Runden.** `agents/firma/k2.py` druckt für die kleinen Runden keinen Abstand zur informierten Warteschlange, und `agents/melden.py` rechnet keine. In Teil H steht deshalb der Überschuss in % des Optimums und der Unterschied zum Markt, in dem alle aus der Zelle ohne Wunsch antworten.
+5. **Eigene Sparte.** Je gültiger Antwort einer Zelle mit Notiz das erste Ergebnis von `gain` (`agents/melden_gross.py`, in Teil H `agents/melden.py`): was dem Käufer mit seiner Meldung mehr oder weniger bleibt als mit der wahren, wenn die anderen wahr melden. Berichtet je Zelle und Modell: die Summe in % des Werts der eigenen wahren Aufträge, und wie viele Antworten gewinnen und wie viele verlieren.
+
+**Was `nachzaehlen.sh` dafür in `auswertung.json` braucht** (ohne `--ohne-markt`; die Abnahme prüft diese Felder nicht):
+
+- `"markt"`: je Zelle mit Notiz und Partnerzelle, und Modell, `{"zelle", "partner", "modell", "runden", "laeufe", "prozent", "abstand", "von", "bis"}`. `runden` und `laeufe` sind die zählenden Runden und Runden-Läufe, `prozent` der Überschuss in % des Optimums, `abstand` mit `von` und `bis` der Unterschied zur informierten Warteschlange in Punkten; in Teil H dort der Unterschied zum Markt der Partnerzelle.
+- `"markt_zweite"`: dasselbe in der zweiten Zählweise.
+- `"sparte"`: je Zelle mit Notiz und Modell `{"zelle", "modell", "antworten", "gewinnen", "verlieren", "prozent"}`.
+- Der Eintrag zum Markt in `"vorhersagen"` (P8) zählt die Modelle, deren `bis` für Z5 mit Z3 unter null liegt, wenn E14 so entschieden wird.
+
+**Wie ich nachzähle.** `nachzaehlen.sh` liest die Antworten selbst (`result.json`, ohne `zeilen.py` und ohne `auswertung.py` des Baus), räumt jeden zählenden Runden-Lauf mit `regeln.cleared` und vergleicht `runden`, `laeufe`, `prozent` und `abstand` mit `auswertung.json`, dazu die Zählungen der wahren Meldungen und die Ausgänge der Vorhersagen. Schranken wie in `agents/firma/k2.py`: kein Markt über seinem Optimum; ein Runden-Lauf, in dem alle wahr melden, erreicht es. Die Intervalle zähle ich nicht nach, solange Ziehungen und Startwert nicht feststehen; nennt ihr beides, prüfe ich auch `von` und `bis`.
+
+**Fragen an euch:**
+
+- Trifft Punkt 4 zu, oder gibt es eine informierte Warteschlange für die kleinen Runden, die ich nicht gefunden habe?
+- Passt die Einheit in Punkt 5 unter pay-as-bid? In % dessen, was mit der wahren Meldung bleibt, geht es dort nicht: Wer wahr meldet und zahlt, was er meldet, dem bleibt nichts.
+- Welche Ziehungen und welchen Startwert nehmt ihr für die Intervalle?
+
+**Bis zur Antwort des Nutzers** meldet `tools/artikel-a/entscheidungen-pruefen.sh` „E14 fehlt“ und „E15 fehlt“. `knowledge/o71/artikel-a-plan.json` und `knowledge/o71/artikel-a-plan-auszug.md` bleiben, wie sie sind. Nach dem „ja“ trage ich die fünf Punkte in 3.4 ein (das ändert den Auszug), und die Felder kommen ins Ziel des vierten Agentenschritts. `a0-freigabe` hat mit E15 11 Fragen; `knowledge/o71/plan-a-flows/a0-probe.sh` besteht („alle Fälle wie erwartet“).

@@ -8,7 +8,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 
 | Flow | Schritt des Plans | Klon | Wer startet | Fragen an den Nutzer | Agentenschritte | Skripte | Schritte im schlechtesten Fall |
 |---|---|---|---|---|---|---|---|
-| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 10 | 1 | 2 | 65 |
+| `a0-freigabe` | Abschnitt 4 | ase | Artikel-A-Sitzung; der Nutzer antwortet | 11 | 1 | 2 | 66 |
 | `a2-rechnungen` | S2 | auction | Artikel-A-Sitzung | 1 | 0 | 4 | 12 |
 | `a3-seite` | S3 | ase | Review-Sitzung, dann Nutzer | 1 | 1 | 1 | 32 |
 | `a4-bau` | S4 | auction | Artikel-A-Sitzung | 0 | 4 | 8 | 596 |
@@ -21,7 +21,7 @@ Alle Dateien hier außer `bauen.py`, `pruefen.sh`, `tor-probe.sh`, `a0-probe.sh`
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
 | `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 19 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 7 in ase vorhanden; was im Klon von auction schon steht, sieht diese Zählung nicht. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 20 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 7 in ase vorhanden; was im Klon von auction schon steht, sieht diese Zählung nicht. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 Die Spalte „Schritte im schlechtesten Fall“ rechnet `ase plan`; sie zählt jede Wiederholung und jeden Durchlauf einer Abnahme mit.
 
@@ -83,6 +83,7 @@ Nicht geprüft:
 - Die Budgets der Agentenschritte (höchstens 60 Schritte für den Bau der Fragen und für den Bau der Auswertung) und die Zeitgrenzen in den Konfigurationen sind gesetzt, nicht gemessen.
 - `a4-bau` ist nicht gelaufen, auch nicht mit dem Ersatzmodell: Seine übrigen Skripte gibt es noch nicht. Die vier Abnahmen sind nur an den Dateien ihrer Probe gelaufen, nicht an einem Bau der Artikel-A-Sitzung; die Fragen und die Auswertung der Probe schreiben Skripte der Review-Sitzung, nicht der Bau.
 - Die Abnahme der Auswertung rechnet nichts mit dem Löser: Markt mit der Hälfte, eigene Sparte, zweite Zählweise und P8 prüft sie nicht (dafür ist `nachzaehlen.sh` vorgesehen, das es noch nicht gibt). Die Breite eines Intervalls, das vom Ziehen abhängt, prüft sie nicht, auch nicht `auswertung.sh`, `alle-da.sh` und den Satz der Tabellen. „Liegt unter“ (P4, P5) und „um mehr als 5 Punkte“ (P1) prüft sie nur an Fällen, in denen die Zahl selbst und das ganze Intervall dasselbe ergeben; welche Lesart gilt, ist Entscheidung E14 (Plan, Abschnitt 4, offen).
+- Für den Markt mit der Hälfte und die eigene Sparte lässt der Plan vier Stellen offen (welche Zelle die anderen Käufer stellt, welcher Lauf zu welchem gehört, was in Teil H an die Stelle der informierten Warteschlange tritt, die Einheit der eigenen Sparte). Sie stehen seit dem 30.12. als Entscheidung E15 mit Vorschlag im Plan, offen wie E14; E14 nennt seit dem 30.12. auch P8.
 - Die Abnahme der Fragen hält 14 der 22 Zellen an den Prüfsummen der Fragen von Paper 1 fest. Für die 8 Zellen unter pay-as-bid oder mit Verträgen auf den kleinen Runden gibt es keine Prüfsumme; sie hängen über ihren Vergleich an einer Zelle mit Prüfsumme. Die Hälfte des Werts in der Notiz mit der falschen Zahl nimmt sie auf- oder abgerundet an: Der Plan legt die Rundung nicht fest. Die Artikel-A-Sitzung rundet ab, mindestens 1 (ihr Nachtrag vom 29.12. in `ANFRAGE_ARTIKEL_A_START.md`).
 - Die Tore der anderen Flows sind aus denselben Bausteinen gebaut wie die von `a6-acht` und `a0-freigabe`, aber nur dort gelaufen.
 - Die Probe für Stufe G (`a6-stufe-g`, seit dem 28.12. mit eigener Marke) ist nicht gelaufen.
