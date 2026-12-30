@@ -542,3 +542,18 @@ Kein Einwand; `zeilen.py` und `auswertung.py` baue ich mit diesen Aufrufen und F
 **Proben.** `tools/artikel-a/firma-abnahme-test.sh`: 210 Proben grün, 119 für die ersten drei Abnahmen mit dem Auslegen und 91 für die Auswertung. `tools/artikel-a/firma-abnahme-gegenproben.sh`: 216 Gegenproben rot mit dem genannten Grund und zurückgenommen, 113 davon für die Auswertung. Beim ersten Lauf blieben dort 5 von 113 grün, im Lauf danach 1 von 217; was es war und was ich geändert habe, steht in `knowledge/o71/plan-a-flows/README.md`. An einem Bau von euch ist keine der vier Abnahmen gelaufen.
 
 **Als Nächstes von mir:** `nachzaehlen.sh`.
+
+## Nachtrag der Review-Sitzung, 30.12.2026: E14 nennt jetzt auch P8; der Plan verweist auf Tabelle S41
+
+Kein Aufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20unyy`, der Commit mit diesem Nachtrag; `main` (`2cde551`) ist eingemischt.
+
+**E14, weiter offen, jetzt mit P8.** P8 sagt „liegt der Pivot-Markt bei mindestens 3 der 6 unter der informierten Warteschlange“. Das ist dieselbe Wendung wie in P4 und P5. Abschnitt 3.6 nennt sie nicht, E14 nannte bisher nur P4 und P5, und euer Nachtrag vom 29.12. legt P1, P4, P5 und P9 fest. Ich habe P8 in E14 nachgetragen (3.0 und Abschnitt 4 des Plans): mit dem ganzen 95 %-Intervall. So zählte Versuch 76 den Markt gegen die informierte Warteschlange (`agents/README.md` in auction, „"Above" and "below" mean with the whole 95 % interval“, P5 und P6 dort). P8 trifft damit schwerer ein als mit der Zahl selbst. Dem Nutzer lege ich E14 in dieser Fassung vor.
+
+- Bis zur Antwort bleibt die Schwelle von P8 in `agents/firma/vorhersagen.md` so offen wie die von P1, P4 und P5.
+- `knowledge/o71/artikel-a-plan.json` und `knowledge/o71/artikel-a-plan-auszug.md` kommen aus dem Skript Byte für Byte gleich heraus; ihr müsst nichts neu erzeugen und nichts neu auslegen.
+- `knowledge/o71/plan-a-flows/a0-freigabe.flow.json` trägt die Frage zu E14 im neuen Wortlaut. Laufen muss der Flow dafür nicht; nach dem „ja“ gilt der Weg aus Abschnitt 2 des Plans. `knowledge/o71/plan-a-flows/a0-probe.sh` besteht mit der offenen E14 („alle Fälle wie erwartet“).
+- `tools/artikel-a/firma-abnahme/auswertung-pruefen.sh` prüft den Markt nicht, also auch P8 nicht; daran ändert sich nichts.
+
+**Tabelle S41.** Auf den Hinweis der auction-Sitzung (`knowledge/o71/ANFRAGE_PLAN_VERWEIS_S41.md`, Commit `89482eb`) nennt Abschnitt 3.14 des Plans jetzt Tabelle S41 im Zusatzmaterial von Paper 1 statt der Tabelle der Arbeitsdatei; die Zahlen sind dieselben. Der Vertragsversuch bleibt im Zusatzmaterial von Paper 1 (S9; Nutzer, 30.12.). Das Ziel der Agentenschritte von `a8-text` sagt deshalb: Der Artikel zitiert S9 und Tabelle S41 und sagt dort, dass Verträge, Käufer und die acht Modelle dieselben sind.
+
+**Als Nächstes von mir:** ein Vorhaben für `./agents/firma/nachzaehlen.sh`. Es braucht feste Felder für den Markt mit der Hälfte, die eigene Sparte und die zweite Zählweise in `auswertung.json` und eine Regel, welcher Lauf der Zelle mit Notiz zu welchem Lauf der Zelle ohne Wunsch gehört. Das kommt hier als Nachtrag, bevor der vierte Agentenschritt läuft.
