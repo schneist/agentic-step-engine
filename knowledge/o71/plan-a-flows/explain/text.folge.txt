@@ -1,8 +1,8 @@
 
 ── Stufe a8-text: a8-text.flow.json
 dryrun    ok  (worst case 225 steps, depth 1)
-explain   03e407…46c0
-hash      03e4078d4bd18a974429fc1e3165aa34eb1d39db02ee7a4049946806627d46c0
+explain   a452d7…9b2f
+hash      a452d7b908f1f0bb283f4f08744cb9cab3b908144551490f0182820b0cef9b2f
 
    wenn nicht knowledge/o71/artikel-a-aussagen.md existiert:
 1    bricht ab: knowledge/o71/artikel-a-aussagen.md fehlt: die Aussagen aus dem README des Versuchs, mit dem Commit von auction (nach a7-auswertung)
@@ -15,11 +15,13 @@ hash      03e4078d4bd18a974429fc1e3165aa34eb1d39db02ee7a4049946806627d46c0
 6  liest knowledge/o71/artikel-a-seite.md
 7  liest knowledge/o71/artikel-a-plan.json
 8  Hier entscheidet der Agent:
-   Ziel (312 Zeichen):
+   Ziel (558 Zeichen):
    │ Schreibe in knowledge/o71/entwurf-artikel-a.md 2 Related work auf Englisch. Jeder Satz mit einer
    │   Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt
-   │   3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen
-   │   anderen Abschnitt.
+   │   3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den
+   │   Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen
+   │   Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass
+   │   Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9 sehen
 9  Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
@@ -27,11 +29,14 @@ hash      03e4078d4bd18a974429fc1e3165aa34eb1d39db02ee7a4049946806627d46c0
    wenn nicht Exit-Code 0:
 10   bricht ab: Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 11 Hier entscheidet der Agent:
-   Ziel (349 Zeichen):
+   Ziel (595 Zeichen):
    │ Schreibe in knowledge/o71/entwurf-artikel-a.md 3 The market, by reference to Paper 1, und 4 Design
    │   auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in
    │   artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die
-   │   Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.
+   │   Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als
+   │   Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als
+   │   stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben
+   │   sind. Ändere keinen anderen Abschnitt.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 sehen
 12 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
@@ -39,11 +44,13 @@ hash      03e4078d4bd18a974429fc1e3165aa34eb1d39db02ee7a4049946806627d46c0
    wenn nicht Exit-Code 0:
 13   bricht ab: Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 14 Hier entscheidet der Agent:
-   Ziel (309 Zeichen):
+   Ziel (555 Zeichen):
    │ Schreibe in knowledge/o71/entwurf-artikel-a.md 5.1 bis 5.4 auf Englisch. Jeder Satz mit einer Zahl
    │   oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13
-   │   von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen
-   │   Abschnitt.
+   │   von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch
+   │   von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial
+   │   (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer
+   │   und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 sehen
 15 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
@@ -51,11 +58,13 @@ hash      03e4078d4bd18a974429fc1e3165aa34eb1d39db02ee7a4049946806627d46c0
    wenn nicht Exit-Code 0:
 16   bricht ab: Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 17 Hier entscheidet der Agent:
-   Ziel (328 Zeichen):
+   Ziel (574 Zeichen):
    │ Schreibe in knowledge/o71/entwurf-artikel-a.md 6 Limitations und 7 Conclusion auf Englisch. Jeder
    │   Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts,
    │   was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json.
-   │   Ändere keinen anderen Abschnitt.
+   │   Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen
+   │   Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass
+   │   Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 sehen
 18 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
@@ -63,11 +72,14 @@ hash      03e4078d4bd18a974429fc1e3165aa34eb1d39db02ee7a4049946806627d46c0
    wenn nicht Exit-Code 0:
 19   bricht ab: Die Abnahme ./tools/artikel-a/umfang.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 20 Hier entscheidet der Agent:
-   Ziel (355 Zeichen):
+   Ziel (601 Zeichen):
    │ Schreibe in knowledge/o71/entwurf-artikel-a.md Abstract und 1 Introduction, zuletzt, wenn der Rest
    │   steht auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in
    │   artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die
-   │   Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.
+   │   Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als
+   │   Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als
+   │   stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben
+   │   sind. Ändere keinen anderen Abschnitt.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/entwurf-artikel-a.md · sieht Ergebnisse unter knowledge/o71/ · max 12 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 sehen
 21 Abnahme: führt aus: ./tools/artikel-a/umfang.sh (führt Workspace-Code aus)
@@ -147,4 +159,4 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 folge     3 Stufen: a8-text → a8-leser → a8-abschluss; die nächste läuft nur nach done
 folge     freigegeben wird die Folge, nicht eine Stufe
-folge-hash 8e0ce67336e028d177b83dfb772c4140c3a942c3660fc15121b202db0e99a9c2
+folge-hash 0e174b13785bd3ac994b40d3132d50675efc532480aadf7da120cd2cd249f06b

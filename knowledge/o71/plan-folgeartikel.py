@@ -28,8 +28,9 @@ Gemessen sind nur die Grundlagen der Beträge und Zeiten:
   „angewiesen“ (V76_MODELL): Ausgabe gezählt, Eingabe aus Betrag und Preis zurückgerechnet. Probe: Die zurückgerechnete
   Eingabe liegt bei allen acht höchstens 10 % auseinander (dieselben Fragen); sonst passen Preise und Beträge nicht zusammen.
 Welches Modell für welchen Vergleich zählt (Block „zaehlt“), rechnet das Skript aus den Tabellen von Paper 1, die im
-Repository stehen: Tabelle 2 und die Tabelle der drei Fassungen in entwurf-paper1.md, Tabelle S9b in zusatz-paper1.md,
-Tabelle 9 in stoff-artikel-2.md. Die Schwellen (SCHWELLE) sind am 28.12.2026 gesetzt, nach diesen Zahlen und vor jedem
+Repository stehen: Tabelle 2 und die Tabelle der drei Fassungen in entwurf-paper1.md, die Tabellen S9b und S41 in
+zusatz-paper1.md (S41 ist veröffentlicht; dieselbe Tabelle steht als Tabelle 9 in der Arbeitsdatei stoff-artikel-2.md).
+Die Schwellen (SCHWELLE) sind am 28.12.2026 gesetzt, nach diesen Zahlen und vor jedem
 Aufruf dieses Plans. Ändert sich eine der Tabellen, schlägt --pruefen an.
 Proben (Exit 1 mit Meldung): für jeden Vergleich zählt mindestens ein Modell; 3 Fassungen von Versuch 76 sind 28560 Aufrufe und 9.50 USD; jede Zelle hat 9520 Aufrufe wie
 eine Fassung dort; jeder Vergleich nennt zwei Zellen des Plans, die sich in genau einer Spalte unterscheiden; keine
@@ -174,12 +175,16 @@ def vorhersagen(n):
     ]
 
 
-def tabelle(datei, kopf):
-    """Die Zeilen der Tabelle mit dieser Kopfzeile, nach der ersten Spalte."""
+def tabelle(datei, kopf, nummer=None):
+    """Die Zeilen der Tabelle mit dieser Kopfzeile, nach der ersten Spalte. Mit nummer: Die Beschriftung davor muss so heißen."""
     z = (ORT / datei).read_text().split("\n")
     i = next((k for k, l in enumerate(z) if l.startswith(kopf)), None)
     if i is None:
         raise SystemExit(f"plan-folgeartikel: Tabelle mit dem Kopf „{kopf[:50]}“ nicht in {datei} gefunden")
+    if nummer is not None:
+        davor = next((l for l in reversed(z[:i]) if l.startswith("**Table ")), "")
+        if not davor.startswith(f"**Table {nummer}.**"):
+            raise SystemExit(f"plan-folgeartikel: die Tabelle mit dem Kopf „{kopf[:50]}“ heißt in {datei} nicht mehr Table {nummer}: {davor[:40]}")
     aus = {}
     for l in z[i + 2:]:
         if not l.startswith("|"):
@@ -232,12 +237,12 @@ def gemessen():
     t2 = tabelle("entwurf-paper1.md", "| model | runs | pivot: true statements")
     t5 = tabelle("entwurf-paper1.md", "| model | true statements, % of valid answers: as before | without the permission | truth told | market")
     s9 = tabelle("zusatz-paper1.md", "| model | true statements: given | contracts, on the exchange (B)")
-    t9 = tabelle("stoff-artikel-2.md", "| model | given, pivot | A contracts, pivot")
+    s41 = tabelle("zusatz-paper1.md", "| model | given, pivot | A contracts, pivot", "S41")
     fehlt = [m for m in ACHT if m not in t2 or m not in t5 or m not in s9] + [m for m in H_REGEL if m not in t2]
     if fehlt:
         raise SystemExit(f"plan-folgeartikel: Modelle fehlen in den Tabellen von Paper 1: {fehlt}")
     acht = {m: {"A": float(re.match(r"[\d.]+", t5[m][2]).group(0)), "R": anteil(t2[m][2]) - anteil(t2[m][1]), "C": anteil(s9[m][2])} for m in ACHT}
-    h = {m: {"R": anteil(t2[m][2]) - anteil(t2[m][1]), "C": anteil(t9[m][3]) if m in t9 else None} for m in H_REGEL}
+    h = {m: {"R": anteil(t2[m][2]) - anteil(t2[m][1]), "C": anteil(s41[m][3]) if m in s41 else None} for m in H_REGEL}
     return acht, h
 
 
@@ -385,7 +390,7 @@ def bloecke():
         raise SystemExit("plan-folgeartikel: ein Modell von Teil H rechnet die Verträge nicht mehr so aus wie im Plan")
     t.append("")
     t.append("Teil H, Verträge (HV4, HV5): Es zählen " + ", ".join(hc[:-1]) + f" und {hc[-1]}; sie rechnen die Verträge auf den kleinen Runden zu "
-             + ", ".join(f"{hmod[m]['C']:.1f}" for m in hc[:-1]) + f" und {hmod[hc[-1]]['C']:.1f} % richtig aus (Tabelle 9 des herausgenommenen Stoffs). "
+             + ", ".join(f"{hmod[m]['C']:.1f}" for m in hc[:-1]) + f" und {hmod[hc[-1]]['C']:.1f} % richtig aus (Tabelle S41 im Zusatzmaterial von Paper 1, Spalte D). "
              + " und ".join(m for m in H_REGEL + ["Qwen4-35B-A3B"] if m not in hc) + " stehen in dieser Tabelle nicht und laufen daneben mit.")
 
     hrc = [m for m in hc if hat(hmod[m], "R")]

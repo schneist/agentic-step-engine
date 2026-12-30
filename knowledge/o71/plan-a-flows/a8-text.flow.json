@@ -118,7 +118,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 2 Related work auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 2 Related work auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -165,7 +165,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 3 The market, by reference to Paper 1, und 4 Design auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 3 The market, by reference to Paper 1, und 4 Design auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -212,7 +212,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 5.1 bis 5.4 auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 5.1 bis 5.4 auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -259,7 +259,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 6 Limitations und 7 Conclusion auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md 6 Limitations und 7 Conclusion auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -306,7 +306,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md Abstract und 1 Introduction, zuletzt, wenn der Rest steht auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt.",
+        "goal": "Schreibe in knowledge/o71/entwurf-artikel-a.md Abstract und 1 Introduction, zuletzt, wenn der Rest steht auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt.",
         "envelope": {
           "allowedOps": [
             "ReadFile",

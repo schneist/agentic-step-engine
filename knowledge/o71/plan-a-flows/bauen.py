@@ -444,7 +444,7 @@ def flows():
 
     abschnitte = ["2 Related work", "3 The market, by reference to Paper 1, und 4 Design", "5.1 bis 5.4", "6 Limitations und 7 Conclusion",
                   "Abstract und 1 Introduction, zuletzt, wenn der Rest steht"]
-    ziel = "Schreibe in knowledge/o71/entwurf-artikel-a.md {was} auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Ändere keinen anderen Abschnitt."
+    ziel = "Schreibe in knowledge/o71/entwurf-artikel-a.md {was} auf Englisch. Jeder Satz mit einer Zahl oder einem Vergleich stammt aus einer Aussage in artikel-a-aussagen.md; nichts, was Abschnitt 3.13 von plan-folgeartikel.md ausschließt; die Wortgrenzen aus artikel-a-plan.json. Den Vertragsversuch von Paper 1 zitiert der Artikel als Abschnitt S9 und Tabelle S41 von dessen Zusatzmaterial (zusatz-paper1.md), nie als stoff-artikel-2.md; wo er ihn zitiert, sagt er, dass Verträge, Käufer und die acht Modelle dieselben sind. Ändere keinen anderen Abschnitt."
     f["a8-text"] = dict(
         schritt="S8", klon="ase", wer="Artikel-A-Sitzung", config="text", unter=".", params={},
         description="Artikel A, Schritt S8, erster Teil: der Text aus den Aussagen, in den Wortgrenzen, Abschnitt für Abschnitt; Zusammenfassung und Einleitung zuletzt. Am Ende liegen die beiden allein in einem Ordner für den Leser ohne Vorwissen.",
