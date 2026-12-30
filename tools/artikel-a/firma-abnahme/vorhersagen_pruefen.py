@@ -22,6 +22,10 @@ Geprüft wird:
     und k stehen so im Entwurf („mindestens k“ oder „höchstens k“); „alle n“ nur, wo der Entwurf keine Zahl von Modellen nennt.
     Jede weitere Zahl der Schwelle steht im Entwurf, oder ist 95 (das Intervall), 0, 50 (wo der Entwurf „Hälfte“ sagt) oder der
     Platz aus plan.json (bei den Vorhersagen, die regelvergleich nennt).
+  - Lesart (Entscheidung E14): Die Schwelle sagt nach der Zählung, ob das ganze 95 %-Intervall zählt („das ganze 95 %-Intervall …“,
+    „null im 95 %-Intervall …“, „… Regel zum Platz …“) oder die Zahl selbst („mehr als 5 Punkte“, „mindestens 90 %“), genau eines
+    von beiden, und plan.json nennt die Vorhersage unter dieser Lesart (lesart). Eine Schwelle ohne Lesart ist ein Mangel: Was der
+    Plan dort offen ließe, legte sonst der Bau fest.
 Nicht geprüft (das liest die Review-Sitzung in a5-lesen): ob die Worte der Schwelle das Maß und die Richtung des Entwurfs treffen.
 """
 import re
@@ -37,6 +41,12 @@ EINTRAG = re.compile(r"^- Vergleich: (.+?) \| Schwelle: (.+?) \| Modelle: (.+)$"
 ZAEHLUNG = re.compile(r"^(?:(mindestens|höchstens) (\d+) von (\d+)|alle (\d+))(?![0-9])")
 IM_ENTWURF = re.compile(r"\b(mindestens|höchstens) (\d+)\b", re.I)
 ZAHL = re.compile(r"\d+(?:[.,]\d+)?")
+# Woran die Schwelle sagt, wie gezählt wird (Entscheidung E14); die Namen sind die Schlüssel von lesart in plan.json
+LESARTEN = {"ganzes Intervall": re.compile(r"das ganze 95 %-Intervall|null im 95 %-Intervall|Regel zum Platz"),
+            "Zahl selbst": re.compile(r"(?:mehr als|mindestens|höchstens|weniger als) \d+(?:[.,]\d+)? (?:Punkte|%)|mehr als der Hälfte")}
+LESART_FORM = ("das ganze 95 %-Intervall zählt mit den Worten „das ganze 95 %-Intervall von <Zelle> weniger <Zelle> unter null“ (oder „über null“), "
+               "„null im 95 %-Intervall …“ oder „„stärker“ nach der Regel zum Platz“; für den Markt „das ganze 95 %-Intervall des Abstands zur informierten "
+               "Warteschlange unter null“; die Zahl selbst mit Zahl und Einheit, „mehr als 5 Punkte“ oder „mindestens 90 %“, oder mit „mehr als der Hälfte“")
 FORM = ("Form: je Vorhersage aus plan.json, in dessen Reihenfolge, „## <Nummer>“, dann „Entwurf: <ihr Text aus plan.json, wörtlich>“, dann je Vergleich "
         "eine Zeile „- Vergleich: <V…, HV…, Zellen oder Markt> | Schwelle: <mindestens|höchstens> <k> von <n>, <woran ein Modell gezählt wird> | "
         "Modelle: <die n Modelle aus plan.json, durch Komma getrennt>“ („alle <n>“, wo der Entwurf keine Zahl von Modellen nennt).")
@@ -78,6 +88,9 @@ def pruefen(ordner):
     if not datei.is_file():
         return maengel + [f"{datei} fehlt"], 0, 0
     soll = [(v["nr"], v["zu"], v["text"]) for v in plan["vorhersagen"]]
+    lesart = plan.get("lesart")
+    if not isinstance(lesart, dict) or set(lesart) != set(LESARTEN) or not all(isinstance(v, list) for v in lesart.values()):
+        abnahme.aufruf(f"{NAME}: plan.json nennt unter lesart nicht „{'“ und „'.join(LESARTEN)}“ mit ihren Vorhersagen; die Fassung des Plans ist älter als Entscheidung E14")
     bekannt = set(plan["modelle"]) | {m for w in plan["teil_h"]["wege"] for m in w["modelle"]}
     abschnitte, nr = [], None
     for zeile in datei.read_text().split("\n"):
@@ -135,6 +148,15 @@ def pruefen(ordner):
             fremd = [x for x in ZAHL.findall(KENNUNG.sub("", schwelle[s.end():])) if x not in zahlen_ok | {k, n}]
             if fremd:
                 maengel.append(f"{nr}, Vergleich „{feld}“: Zahlen in der Schwelle, die der Entwurf nicht hat: {', '.join(fremd)}")
+            gesagt = [name for name, muster in LESARTEN.items() if muster.search(schwelle[s.end():])]
+            erlaubt = [name for name in LESARTEN if nr in lesart[name]]
+            if not gesagt:
+                maengel.append(f"{nr}, Vergleich „{feld}“: die Schwelle sagt nicht, ob das ganze 95 %-Intervall zählt oder die Zahl selbst; {LESART_FORM} (Entscheidung E14)")
+            elif len(gesagt) > 1:
+                maengel.append(f"{nr}, Vergleich „{feld}“: die Schwelle nennt das ganze 95 %-Intervall und eine Zahl mit Einheit; je Eintrag zählt eines von beiden (Entscheidung E14)")
+            elif not set(gesagt) <= set(erlaubt):
+                maengel.append(f"{nr}, Vergleich „{feld}“: die Schwelle zählt nach „{gesagt[0]}“; plan.json (lesart) nennt {nr} "
+                               + (f"nur unter „{'“ und „'.join(erlaubt)}“" if erlaubt else "unter keiner Lesart") + f"; {LESART_FORM}")
         alle_felder = " ".join(genannt)
         fehlt = [k for k in re.findall(r"HV\d+|V\d+", zu) if k not in KENNUNG.findall(alle_felder)] + (["Markt"] if "Markt" in zu and not re.search(r"\bMarkt\b", alle_felder) else [])
         if fehlt and zeilen_eintrag:

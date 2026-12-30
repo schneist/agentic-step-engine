@@ -82,6 +82,14 @@ vorhersagen)
   g vorhersagen 'test v-schwelle-richtung:' $D 's/and (richtung, k) not in im_entwurf:/and k not in {x[1] for x in im_entwurf}:/'
   g vorhersagen 'test v-alle-statt-zahl:' $D 's/^            if richtung == "alle" and im_entwurf:/            if False:/'
   g vorhersagen 'test v-fremde-zahl:' $D 's/^            if fremd:$/            if False:/'
+  # die Lesart der Schwelle (Entscheidung E14, L#149)
+  g vorhersagen 'test v-ohne-lesart:' $D 's/^            if not gesagt:$/            if False:/'
+  g vorhersagen 'test v-markt-ohne-lesart:' $D 's/"ganzes Intervall": re.compile(r"das ganze 95 %-Intervall|/"ganzes Intervall": re.compile(r"Warteschlange|das ganze 95 %-Intervall|/'
+  g vorhersagen 'test v-beide-lesarten:' $D 's/^            elif len(gesagt) > 1:$/            elif False:/'
+  g vorhersagen 'test v-p5-zahl:' $D 's/^            elif not set(gesagt) <= set(erlaubt):$/            elif False:/'
+  g vorhersagen 'test v-p1-intervall:' $D 's/^            erlaubt = \[name for name in LESARTEN if nr in lesart\[name\]\]$/            erlaubt = [name for name in LESARTEN if nr in lesart[name] or name == "ganzes Intervall"]/'
+  g vorhersagen 'test v-p9-haelfte:' $D 's/(?:Punkte|%)|mehr als der Hälfte")}$/(?:Punkte|%)")}/'
+  g vorhersagen 'test v-plan-ohne-lesart:' $D 's/^    if not isinstance(lesart, dict) or set(lesart) != set(LESARTEN) or .*/    if False:/'
   g vorhersagen 'test v-plan-geaendert:' $Q/abnahme.py 's/^        elif im_bau.read_bytes() != kopie.read_bytes():/        elif False:/'
   ;;
 zellen)
@@ -216,8 +224,8 @@ auswertung)
   # Stufe 2: die Vorhersagen
   ga v-zaehlen 'test a-markt-null:' 's/^                if e\["gezaehlt"\] is not None or e\["gilt"\] is not None:/                if False:/'
   ga v-zaehlen 'test a-gezaehlt-fremd:' 's/ or not set(e\["gezaehlt"\]) <= set(s\["modelle"\]):$/:/'
-  ga v-zaehlen 'test a-p2-nach-zahl:' 's/lambda m: soll.unter_null(soll.paare("V3"), m))/lambda m: soll.punkte(soll.paare("V3"), m) < 0)/'
-  ga v-zaehlen 'test a-p6a-nach-zahl:' 's/lambda m: not soll.unter_null(soll.did("gross"), m) and not soll.ueber_null(soll.did("gross"), m))/lambda m: soll.punkte(soll.did("gross"), m) == 0)/'
+  ga v-zaehlen 'test a-p2-nach-zahl:' 's/"P2": \[unter_null("V3", "Z4", "Z3")\],/"P2": [({"Z4", "Z3"}, "das ganze 95 %-Intervall von Z4 weniger Z3 unter null", lambda m: soll.punkte(soll.paare("V3"), m) < 0, {})],/'
+  ga v-zaehlen 'test a-p6a-nach-zahl:' 's/"null im 95 %-Intervall des Unterschieds der Unterschiede", null_im_intervall,$/"null im 95 %-Intervall des Unterschieds der Unterschiede", lambda m: soll.punkte(soll.did("gross"), m) == 0,/'
   ga v-zaehlen 'test a-nicht-entscheidbar:' 's/^                if not isinstance(unentschieden, list) or set(unentschieden) != erwartet or .*/                if False:/'
   ga v-zaehlen 'test a-mass-fehlt:' 's/^            elif i not in getroffen and not daneben:/            elif False:/'
   ga hinweise 'test a-hinweis-eintrag:' 's/^                hinweise.append(f"{nr}, Eintrag .*/                pass/'
@@ -229,22 +237,41 @@ auswertung)
   ga sh 'test a-sh-exit:' 's/^    if lauf.returncode != 0:/    if False:/'
   ga sh 'test a-sh-zeilen:' 's/^                if fehlen:$/                if False:/'
   ga saetze 'test a-saetze:' 's/^            if einmal:$/            if False:/'
+  # Entscheidung E14: eine Abnahme, die selbst nach der anderen Lesart zählte, nähme den Bau mit der anderen Lesart an
+  ga lesart 'test a-p1-nach-intervall:' 's/"P1": \[punkte5("Z2", "Z1", "Z2 mehr als 5 Punkte über Z1"), /"P1": [({"Z2", "Z1"}, "Z2 mehr als 5 Punkte über Z1", lambda m: soll.mehr("Z2", "Z1", m) > 5 and ("Z1", m) not in soll.knapp, {}), /'
+  ga lesart 'test a-p1-unter-nach-intervall:' 's/^               punkte5("Z18", "Z2", "Z2 mehr als 5 Punkte unter Z18"),$/               ({"Z18", "Z2"}, "Z2 mehr als 5 Punkte unter Z18", lambda m: soll.mehr("Z18", "Z2", m) > 5 and ("Z2", m) not in soll.knapp, {}),/'
+  ga lesart 'test a-p4-nach-zahl:' 's/^               unter_null("V5", "Z6", "Z3")\],$/               ({"Z6", "Z3"}, "das ganze 95 %-Intervall von Z6 weniger Z3 unter null", lambda m: soll.punkte(soll.paare("V5"), m) < 0, {})],/'
+  ga lesart 'test a-p5-nach-zahl:' 's/"P5": \[unter_null("V9", "Z9", "Z3")\],/"P5": [({"Z9", "Z3"}, "das ganze 95 %-Intervall von Z9 weniger Z3 unter null", lambda m: soll.punkte(soll.paare("V9"), m) < 0, {})],/'
+  ga lesart 'test a-p1-ueber-null:' 's/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,$/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 0,/'
+  # die Sätze der Abnahme (L#150): die Prüfung der Fälle abgeschaltet, und je ein Fall aus den Sätzen genommen
+  ga saetze-fall 'test a-saetze-fall:' 's/^        if ohne:$/        if False:/'
+  ga gut 'mit der Zahl über null und höchstens 5 Punkte' 's/^                    M: {"Z1": "runde", "Z4": "nie", /                    M: {"Z4": "nie", /'
+  ga gut 'P4, „in Z6 mindestens 90 % der gültigen Antworten wahr“: mindestens 90 % und nicht jede Antwort' 's/G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z6": "runde", /G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", /'
+  ga gut 'P5, „das ganze 95 %-Intervall von Z9 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/M: {"Z1": "runde", "Z4": "nie", "Z5": "nie", "Z9": "runde", /M: {"Z1": "runde", "Z4": "nie", "Z5": "nie", /'
+  ga gut 'P7, „das ganze 95 %-Intervall von Z17 weniger Z14 über null“: mit der Zahl über null, mit dem ganzen Intervall nicht' 's/, "Z6": "wortlaut", "Z14": "runde"}, E: {}},$/, "Z6": "wortlaut"}, E: {}},/'
+  # Entscheidung E14 am guten Bau: Zählt er nach der anderen Lesart oder mit einer anderen Schwelle, widerspricht ihm die Abnahme
+  PB=tools/artikel-a/firma-abnahme-probe/auswertung.py
+  ga gut 'Satz a: P1, Eintrag „V1“: gezählt sind' 's/^        unterschied = self.prozent(x, modell) - self.prozent(y, modell)$/        _, von, bis = self.intervall([(1, x, y)], modell); unterschied = bis if "unter" in schwelle else von/' $PB
+  ga gut 'Satz a: P1, Eintrag „V1“: gezählt sind' 's/^        return unterschied < -5 if "unter" in schwelle else unterschied > 5$/        return unterschied < 0 if "unter" in schwelle else unterschied > 0/' $PB
+  ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind glm-5, qwen3-235b, gpt-oss-120b; nach' 's/^            return bis < 0 if "unter null" in schwelle else von > 0$/            return punkte < 0 if "unter null" in schwelle else punkte > 0/' $PB
+  ga gut 'Satz a: P5, Eintrag „V9“: gezählt sind' 's/^            return bis < 0 if "unter null" in schwelle else von > 0$/            return punkte < 0 if "unter null" in schwelle else punkte > 0/' $PB
+  ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind kimi-k2.5; nach' 's/^            return self.prozent(self.vergleiche\[v\[0\]\]\[0\], modell) >= 90$/            return self.prozent(self.vergleiche[v[0]][0], modell) == 100/' $PB
+  ga gut 'P9, Eintrag „V8“: gezählt sind' 's/^            return 2 \* s\["falsche_zahl"\] > s\["gueltig"\]$/            return s["falsche_zahl"] > 0/' $PB
+  ga gut 'P6a, Eintrag „V10 gegen V4“: gezählt sind' 's/^            return von <= 0 <= bis$/            return _ == 0/' $PB
   # Stufe 2: die Maße der Vorhersagen und die Buchführung der Abnahme; der gute Bau muss ihr widersprechen
-  ga gut 'test a-gut:' 's/lambda m: soll.ueber("Z2", "Z1", m, 5))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.ueber("Z18", "Z1", m, 5))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z2", "Z18", m, 5))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z3", "Z2", m, 5) or soll.ueber("Z3", "Z2", m, 5))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.unter_null(soll.paare("V3"), m))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.unter_null(soll.paare("V4"), m))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.prozent("Z6", m) >= 90)/lambda m: soll.prozent("Z6", m) >= 40)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z6", "Z3", m))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.unter("Z9", "Z3", m))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: not soll.unter_null(soll.did("gross"), m) and not soll.ueber_null(soll.did("gross"), m))/lambda m: not soll.unter_null(soll.did("gross"), m))/'
-  ga gut 'test a-gut:' 's/lambda m: soll.ausgang("gross", m) == "stärker")/lambda m: soll.ausgang("gross", m) != "nicht stärker")/'
-  ga gut 'test a-gut:' 's/lambda m: soll.ausgang("klein", m) == "stärker")/lambda m: soll.ausgang("klein", m) != "nicht stärker")/'
-  ga gut 'test a-gut:' 's/lambda m: soll.ueber_null(soll.paare("V13"), m))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/lambda m: soll.ueber_null(soll.paare("V14"), m))/lambda m: False)/'
-  ga gut 'test a-gut:' 's/^        return 2 \* s\["falsche_zahl"\] > s\["gueltig"\]$/        return 2 * s["falsche_zahl"] >= s["gueltig"] - 2/'
+  ga gut 'Satz a: P1, Eintrag „V1“: gezählt sind' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 1,/'
+  ga gut 'Satz a: P1, Eintrag „V2“: gezählt sind' 's/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,$/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 1,/'
+  ga gut 'Satz a: P2, Eintrag „V3“: gezählt sind' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
+  ga gut 'Satz b: P3, Eintrag „V4“: gezählt sind' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
+  ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5; nach' 's/lambda m: soll.prozent("Z6", m) >= 90,$/lambda m: soll.prozent("Z6", m) >= 99,/'
+  ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind qwen3-235b, gpt-oss-120b; nach' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
+  ga gut 'Satz a: P5, Eintrag „V9“: gezählt sind' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
+  ga gut 'P6a, Eintrag „V10 gegen V4“: gezählt sind' 's/^        return not soll.unter_null(soll.did("gross"), m) and not soll.ueber_null(soll.did("gross"), m)$/        return not soll.unter_null(soll.did("gross"), m)/'
+  ga gut 'P6b, Eintrag „V10 gegen V4“: gezählt sind' 's/lambda m: soll.ausgang(runden, m) == "stärker",$/lambda m: soll.ausgang(runden, m) != "nicht stärker",/'
+  ga gut 'P6c, Eintrag „HV3 gegen HV1“: gezählt sind' 's/lambda m: soll.ausgang(runden, m) == "stärker",$/lambda m: soll.ausgang(runden, m) != "nicht stärker",/'
+  ga gut 'P7, Eintrag „V13“: gezählt sind' 's/lambda m: soll.ueber_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) > 0,/'
+  ga gut 'P7, Eintrag „V14“: gezählt sind' 's/lambda m: soll.ueber_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) > 0,/'
+  ga gut 'P9, Eintrag „V8“: gezählt sind' 's/lambda m: falsche_zahl("Z14", m) > Fraction(1, 2),$/lambda m: falsche_zahl("Z14", m) > Fraction(1, 3),/'
   ga gut 'test a-gut:' 's/for z in soll.vergleiche.get(k, (k,))}$/for z in (k,)}/'
   ga gut 'test a-gut:' 's/^        return 100 \* Fraction(s\["wahr"\], s\["gueltig"\])$/        return 100 * Fraction(s["wahr"], s["antworten"])/'
   ga gut 'test a-gut:' 's/^        return \[(1, \*self.vergleiche\[a\]), (-1, \*self.vergleiche\[b\])\]$/        return [(1, *self.vergleiche[a])]/'
@@ -253,7 +280,7 @@ auswertung)
   ga gut 'test a-gut:' 's/^        return "nicht entscheidbar" if self.platz(runden, modell) < self.plan\["regelvergleich"\]\["platz_punkte"\] else "nicht stärker"$/        return "nicht stärker"/'
   ga gut 'test a-gut:' 's/^        return \[m for m in ACHT + TEIL_H if all((z, m) in self.zellen for z in zellen)\]$/        return [m for m in ACHT if all((z, m) in self.zellen for z in zellen)]/'
   ga gut 'test a-gut:' 's/^    return zahl <= eintrag\["k"\] if eintrag\["richtung"\] == "höchstens" else zahl >= eintrag\["k"\]$/    return zahl >= eintrag["k"]/'
-  ga gut 'test a-gut:' 's/^                    N: {"Z1": "nie", "Z9": "nie", "Z11": "nie"}, M: {"Z3": "runde"}, O: {"Z11": "runde", "Z6": "wortlaut"}, E: {}},$/                    N: {"Z1": "nie", "Z9": "nie", "Z11": "nie"}, M: {"Z3": "runde"}, O: {"Z11": "runde", "Z9": "wortlaut"}, E: {}},/'
+  ga gut 'test a-gut:' 's/^                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {}},$/                    O: {"Z2": "knapp", "Z11": "runde", "Z9": "wortlaut", "Z14": "runde"}, E: {}},/'
   rm -rf "$tmp"
   ;;
 *) echo "Aufruf: tools/artikel-a/firma-abnahme-gegenproben.sh [auslegen|texte|vorhersagen|zellen|auswertung ...]" >&2; exit 2;;

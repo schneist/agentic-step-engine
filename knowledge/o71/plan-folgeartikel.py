@@ -6,7 +6,9 @@
     python3 knowledge/o71/plan-folgeartikel.py --block <name>       druckt einen Block (für das Einsetzen in den Plan)
     python3 knowledge/o71/plan-folgeartikel.py --json <datei>       schreibt den Plan für Skripte und Flows (Zellen, Vergleiche, wer zählt, Vorhersagen)
     python3 knowledge/o71/plan-folgeartikel.py --auszug <datei>     schreibt die Abschnitte 3.2, 3.4, 3.7 und 3.13 des Plans wörtlich, für die Agentenschritte der Flows
-    python3 knowledge/o71/plan-folgeartikel.py --vorab <plan.md>    Exit 1, wenn in Abschnitt 4 eine Entscheidung offen ist, die vor dem Flow a0-freigabe fallen muss
+    python3 knowledge/o71/plan-folgeartikel.py --vorab <plan.md>    Exit 1, wenn in Abschnitt 4 eine Entscheidung offen ist, die vor dem Flow a0-freigabe fallen muss,
+                                                                    wenn eine Vorhersage an einem Wort zählt, dessen Lesart das Skript nicht nennt, oder wenn eine
+                                                                    Rechnung ohne Modell aus 3.5 im Plan kein Ergebnis mit Datei und Commit hat (L#148)
     python3 knowledge/o71/plan-folgeartikel.py --serie76 <datei>    prüft V76_MODELL gegen die Serie von Versuch 76 (auction, agents/round76/serie-angewiesen.json.gz)
 
 Kein Modellaufruf. Die Zellen, Vergleiche, Stufen von K1 und Wortgrenzen sind Vorgaben des Plans, keine Messungen.
@@ -555,6 +557,40 @@ def bloecke():
 ZIEHUNGEN, STARTWERT = 40000, 71  # wie DRAWS und SEED in agents/intervalle.py von auction; zum Startwert kommt die Zahl der Runden
 WARTESCHLANGE = {"gross": "agents/round40/vergleich.json", "klein": "agents/round39/vergleich.json"}
 LESART = {"ganzes Intervall": ["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8"], "Zahl selbst": ["P1", "P4", "P9"]}  # P4: erster Satz die Zahl, zweiter das Intervall
+# Die Worte, an denen eine Vorhersage zählt (L#148). Ein Satzteil (bis zum Punkt oder Strichpunkt) mit einer Zahl und ihrer Einheit zählt mit der
+# Zahl selbst; sonst zählt ein vergleichendes Wort mit dem ganzen 95 %-Intervall. Ein neues Wort kommt erst hierher und unter LESART, dann in den Text.
+WORTE = {"Zahl selbst": [r"mehr als \d+ Punkte", r"\bin \d+ %", r"mehr als der Hälfte"],
+         "ganzes Intervall": [r"\bsenkt\b", r"\bhebt\b", r"\bstärker\b", r"\bliegt\b[^.;]*\bunter\b", r"\bnicht anders\b", r"\bverschiebt\b"]}
+ZAEHLT_MODELLE = re.compile(r"\b(?:mindestens|höchstens) \d+ der\b", re.I)
+RECHNUNG = re.compile(r"^- \*\*(K\d+), ", re.M)  # so beginnt in 3.5 eine Rechnung ohne Modell
+
+
+def lesarten_pruefen(vorhersagen):
+    """Mängel: Vorhersagen, deren Text an einem Wort zählt, das LESART nicht deckt, oder an keinem aus WORTE. vorhersagen: [(Nummer, Text)]."""
+    maengel = []
+    for nr, text in vorhersagen:
+        gefunden = set()
+        for teil in re.split(r"[.;]", text):
+            art = next((name for name in WORTE if any(re.search(w, teil) for w in WORTE[name])), None)
+            if art:
+                gefunden.add(art)
+            elif ZAEHLT_MODELLE.search(teil):
+                maengel.append(f"{nr}: „{teil.strip()}“ zählt Modelle, ohne ein Wort aus der Liste der Lesarten (WORTE im Skript)")
+        soll = {name for name in LESART if nr in LESART[name]}
+        if not gefunden:
+            maengel.append(f"{nr}: kein Wort der Vorhersage steht in der Liste der Lesarten (WORTE im Skript)")
+        elif gefunden != soll:
+            maengel.append(f"{nr}: der Text zählt nach {' und '.join(f'„{g}“' for g in WORTE if g in gefunden)}; LESART nennt {nr} unter "
+                           + (" und ".join(f"„{g}“" for g in LESART if g in soll) or "keiner Lesart"))
+    return maengel
+
+
+def rechnungen_pruefen(plan_text):
+    """Mängel: Rechnungen ohne Modell aus 3.5, zu denen der Plan dort kein Ergebnis mit Datei und Commit nennt."""
+    teil = plan_text.split("\n### 3.5 ")[1].split("\n### ")[0] if "\n### 3.5 " in plan_text else ""
+    ergebnisse = [z for z in teil.splitlines() if re.match(r"- \*\*[^*]*\bgerechnet,?\*\*", z) and re.search(r"`[^`]+`", z) and re.search(r"\bCommit [0-9a-f]{7,40}\b", z)]
+    return [f"{k}: Abschnitt 3.5 nennt kein Ergebnis aus ihrem Skript (ein Punkt „**{k} ist am … gerechnet,** … `<Datei>`, Commit <Hash>“)"
+            for k in dict.fromkeys(RECHNUNG.findall(teil)) if not any(re.search(rf"\b{k}\b", z.split("**")[1]) for z in ergebnisse)]
 
 
 def partner(zellen):
@@ -598,8 +634,13 @@ def main(argv):
         offen = [z[4:].split(",")[0].split(":")[0] for z in teil.splitlines() if z.startswith("- **E") and VORAB in z and "entschieden am" not in z]
         if offen:
             print(f"plan-folgeartikel: noch offen und vor dem Flow a0-freigabe zu entscheiden: {', '.join(offen)} (der Vorschlag ändert den Plan, Abschnitt 4)", file=sys.stderr)
+        maengel = lesarten_pruefen([(v["nr"], v["text"]) for v in plan["vorhersagen"]]) + rechnungen_pruefen(Path(argv[1]).read_text())
+        for m in maengel:
+            print(f"plan-folgeartikel: {m}", file=sys.stderr)
+        if offen or maengel:
             return 1
-        print("plan-folgeartikel: keine offene Entscheidung, die vor dem Flow fallen muss")
+        print(f"plan-folgeartikel: keine offene Entscheidung, die vor dem Flow fallen muss; {len(plan['vorhersagen'])} Vorhersagen zählen an Worten mit Lesart; "
+              f"{len(dict.fromkeys(RECHNUNG.findall(Path(argv[1]).read_text().split(chr(10) + '### 3.5 ')[1].split(chr(10) + '### ')[0])))} Rechnungen ohne Modell haben ein Ergebnis")
         return 0
     if len(argv) == 2 and argv[0] == "--auszug":
         text = auszug(Path(__file__).with_name("plan-folgeartikel.md").read_text())

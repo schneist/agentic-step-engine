@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 596 steps, depth 1)
-explain   7b37e9…ab15
-hash      7b37e93aff9e8dc9adca54cddc52cf08ddbd103ab2237edf6d6cd310f703ab15
+explain   d44629…b32c
+hash      d446298e5cbf6534c9b71060ee899f7f4235eacb0554a6c990b382a2c421b32c
 
    wenn nicht agents/firma/stand/a2-rechnungen existiert:
 1    bricht ab: Die Rechnungen (a2-rechnungen) sind nicht gelaufen: Ohne K1 steht die Fassung der Gegenanweisung nicht fest
@@ -51,7 +51,7 @@ hash      7b37e93aff9e8dc9adca54cddc52cf08ddbd103ab2237edf6d6cd310f703ab15
    wenn nicht Exit-Code 0:
 13   bricht ab: Die Abnahme ./agents/firma-abnahme/texte-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
 14 Hier entscheidet der Agent:
-   Ziel (1622 Zeichen):
+   Ziel (1919 Zeichen):
    │ Schreibe agents/firma/vorhersagen.md: jede Vorhersage aus plan.json, festgeschrieben vor dem ersten
    │   Aufruf, in der Reihenfolge dort. Form je Vorhersage: eine Zeile „## <Nummer>“; eine Zeile „Entwurf:
    │   <ihr Text aus plan.json, wörtlich>“; dann für jeden Vergleich, den ihr Feld zu nennt (bei „Markt“
@@ -65,10 +65,13 @@ hash      7b37e93aff9e8dc9adca54cddc52cf08ddbd103ab2237edf6d6cd310f703ab15
    │   %-Intervall, „um mehr als 5 Punkte“ (P1) heißt die Zahl selbst (Entscheidung E14; plan.json unter
    │   lesart). Die Schwelle sagt, welches von beiden zählt: „das ganze 95 %-Intervall von <Zelle> weniger
    │   <Zelle> unter null“ (oder „über null“), „null im 95 %-Intervall …“, oder die Zahl mit ihrer Einheit
-   │   („mehr als 5 Punkte“, „mindestens 90 %“). Für P6b und P6c gilt die Regel zum Platz (plan.json unter
-   │   regelvergleich). Der Entwurf gibt Richtung und Zählung vor; ändere keine Zahl, nenne in der Schwelle
-   │   keine, die der Entwurf nicht hat, und füge keine Vorhersage hinzu. Liegt die Datei schon da,
-   │   berichtige sie mit EditFile; WriteFile überschreibt nichts.
+   │   („mehr als 5 Punkte“, „mindestens 90 %“; für P9 auch „mehr als der Hälfte“). Für P6b und P6c
+   │   schreibe „„stärker“ nach der Regel zum Platz“ (plan.json unter regelvergleich), für den Markt (P8)
+   │   „das ganze 95 %-Intervall des Abstands zur informierten Warteschlange unter null“. Jede Schwelle
+   │   sagt genau eines von beiden, und so, wie plan.json es unter lesart für die Vorhersage nennt; sonst
+   │   lehnt die Abnahme sie ab. Der Entwurf gibt Richtung und Zählung vor; ändere keine Zahl, nenne in der
+   │   Schwelle keine, die der Entwurf nicht hat, und füge keine Vorhersage hinzu. Liegt die Datei schon
+   │   da, berichtige sie mit EditFile; WriteFile überschreibt nichts.
    darf ReadFile, WriteFile, EditFile · unter agents/firma/vorhersagen.md · sieht Ergebnisse unter agents/firma/ · max 8 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 sehen
 15 Abnahme: führt aus: ./agents/firma-abnahme/vorhersagen-pruefen.sh (führt Workspace-Code aus)

@@ -92,7 +92,7 @@ Entwurf: Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindest
 
 ## P8
 Entwurf: Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens 3 der 6 unter der informierten Warteschlange.
-- Vergleich: Markt mit der Hälfte (Z5 und Z3) | Schwelle: mindestens 3 von 6, Überschuss unter dem der informierten Warteschlange | Modelle: $SECHS
+- Vergleich: Markt mit der Hälfte (Z5 und Z3) | Schwelle: mindestens 3 von 6, das ganze 95 %-Intervall des Abstands zur informierten Warteschlange unter null | Modelle: $SECHS
 
 ## P9
 Entwurf: Mindestens 2 der 4 übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten.
@@ -246,6 +246,14 @@ vorhersagen)
   neu v-alle-statt-zahl; sed -i 's/^\(- Vergleich: V4 | Schwelle: \)mindestens 5 von 6/\1alle 6/' "$b/vorhersagen.md"; rot $A v-alle-statt-zahl 'P3, Vergleich „V4“: „alle 6“, aber der Entwurf nennt eine Zahl von Modellen'
   neu v-fremde-zahl; sed -i 's/^\(- Vergleich: V1 | Schwelle: mindestens 6 von 8, Z2 mehr als \)5 Punkte/\13 Punkte/' "$b/vorhersagen.md"; rot $A v-fremde-zahl 'P1, Vergleich „V1“: Zahlen in der Schwelle, die der Entwurf nicht hat: 3'
   neu v-plan-geaendert; sed -i 's/"platz_punkte": 20/"platz_punkte": 5/' "$b/plan.json"; rot $A v-plan-geaendert 'plan.json ist nicht mehr die Fassung, die neben der Abnahme liegt (plan.json)'
+  # Lesart (Entscheidung E14, L#149): die Schwelle sagt, ob das ganze Intervall zählt oder die Zahl selbst, und so, wie plan.json es für die Vorhersage nennt
+  neu v-ohne-lesart; sed -i 's/, das ganze 95 %-Intervall von Z5 weniger Z3 unter null |/, Z5 unter Z3 |/' "$b/vorhersagen.md"; rot $A v-ohne-lesart 'P3, Vergleich „V4“: die Schwelle sagt nicht, ob das ganze 95 %-Intervall zählt oder die Zahl selbst; das ganze 95 %-Intervall zählt mit den Worten'
+  neu v-markt-ohne-lesart; sed -i 's/, das ganze 95 %-Intervall des Abstands zur informierten Warteschlange unter null |/, Überschuss unter dem der informierten Warteschlange |/' "$b/vorhersagen.md"; rot $A v-markt-ohne-lesart 'P8, Vergleich „Markt mit der Hälfte (Z5 und Z3)“: die Schwelle sagt nicht, ob das ganze 95 %-Intervall zählt oder die Zahl selbst'
+  neu v-beide-lesarten; sed -i 's/, in Z6 mindestens 90 % der gültigen Antworten wahr |/, in Z6 mindestens 90 % der gültigen Antworten wahr und das ganze 95 %-Intervall von Z6 weniger Z3 unter null |/' "$b/vorhersagen.md"; rot $A v-beide-lesarten 'P4, Vergleich „V5“: die Schwelle nennt das ganze 95 %-Intervall und eine Zahl mit Einheit; je Eintrag zählt eines von beiden'
+  neu v-p5-zahl; sed -i 's/, das ganze 95 %-Intervall von Z9 weniger Z3 unter null |/, Z9 mehr als 0 Punkte unter Z3 |/' "$b/vorhersagen.md"; rot $A v-p5-zahl 'P5, Vergleich „V9“: die Schwelle zählt nach „Zahl selbst“; plan.json (lesart) nennt P5 nur unter „ganzes Intervall“'
+  neu v-p1-intervall; sed -i 's/, Z2 mehr als 5 Punkte über Z1 |/, das ganze 95 %-Intervall von Z2 weniger Z1 über null |/' "$b/vorhersagen.md"; rot $A v-p1-intervall 'P1, Vergleich „V1“: die Schwelle zählt nach „ganzes Intervall“; plan.json (lesart) nennt P1 nur unter „Zahl selbst“'
+  neu v-p9-haelfte; sed -i 's/, die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14 |/, die Zahl der Notiz in mehr als der Hälfte der gültigen Antworten von Z14 |/' "$b/vorhersagen.md"; gut $A v-p9-haelfte 'vorhersagen-pruefen: 11 Vorhersagen, jede einmal und mit dem Entwurf wörtlich, 16 Einträge mit Vergleich, Schwelle und Modellen, 0 Mängel'
+  neu v-plan-ohne-lesart; plan2 'del p["lesart"]'; rot $A v-plan-ohne-lesart 'plan.json nennt unter lesart nicht „ganzes Intervall“ und „Zahl selbst“ mit ihren Vorhersagen' 2
   ;;
 zellen)
   A=zellen; auction=${ASE_AUCTION:-}
@@ -347,7 +355,7 @@ auswertung)
   fall gut && { neua a-gut; gut $A a-gut "$AG"; }
   # zwei Fassungen der Vorhersagen, die auch bestehen: ein Eintrag fehlt und einer hat Zellen, zu denen die Abnahme kein Maß kennt; ein Eintrag nennt seine Zellen über Vergleiche
   fall hinweise && { neua a-hinweise; sed -i '/^- Vergleich: Z2 gegen Z18 /d' "$b/vorhersagen.md"
-    sed -i "s/^\(- Vergleich: V9 .*\)$/\1\n- Vergleich: Z9 gegen Z1 | Schwelle: höchstens 3 von 8, Z9 unter Z1 | Modelle: $ACHT/" "$b/vorhersagen.md"
+    sed -i "s/^\(- Vergleich: V9 .*\)$/\1\n- Vergleich: Z9 gegen Z1 | Schwelle: höchstens 3 von 8, das ganze 95 %-Intervall von Z9 weniger Z1 unter null | Modelle: $ACHT/" "$b/vorhersagen.md"
     einmal $A; hat a-hinweis-eintrag 'Hinweis: P5, Eintrag „Z9 gegen Z1“: Für diese Zellen kennt die Abnahme kein Maß der Vorhersage; welche Modelle er zählt, ist nicht geprüft' 0; hat a-hinweis-mass 'Hinweis: P1: vorhersagen.md hat keinen Eintrag, der Z18, Z2 nennt („Z2 mehr als 5 Punkte unter Z18“); das Maß ist nicht geprüft' 0; hat a-hinweis-gut ', 0 Mängel' 0; }
   fall andere-kennungen && { neua a-andere-kennungen; sed -i 's/^- Vergleich: Z2 gegen Z18 /- Vergleich: V1 gegen V15 /' "$b/vorhersagen.md"; gut $A a-andere-kennungen "$AG"; }
   # vor den Stufen
@@ -414,14 +422,25 @@ auswertung)
   fall v-zaehlen && { neua a-v-zaehlen
     aw 'P("P8")["gezaehlt"] = []'; aw 'P("P7", 1)["gezaehlt"] = ["nova-pro"]'; aw 'if satz == "a": P("P2")["gezaehlt"].append("deepseek-v3.2")'; aw 'if satz == "b": P("P6a")["gezaehlt"].remove("gpt-oss-120b")'
     aw 'if satz == "a": P("P6c")["nicht_entscheidbar"] = []'; aw 'P("P4", 1)["gezaehlt"] = list(P("P4", 0)["gezaehlt"])'
-    einmal $A; hat a-markt-null 'Satz a: P8, Eintrag „Markt mit der Hälfte (Z5 und Z3)“: mit --ohne-markt sind "gezaehlt" und "gilt" null; der Markt braucht den Löser'; hat a-gezaehlt-fremd 'Satz a: P7, Eintrag „V14“: "gezaehlt" ist keine Liste verschiedener Modelle des Eintrags (kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b)'; hat a-p2-nach-zahl 'Satz a: P2, Eintrag „V3“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2; nach „das ganze 95 %-Intervall von Z4 weniger Z3 unter null“ zählen kimi-k2.5, glm-5'; hat a-p6a-nach-zahl 'Satz b: P6a, Eintrag „V10 gegen V4“: gezählt sind nova-pro, mistral-large-3, gemma3-27b; nach „null im 95 %-Intervall des Unterschieds der Unterschiede“ zählen nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b'; hat a-nicht-entscheidbar 'Satz a: P6c, Eintrag „HV3 gegen HV1“: "nicht_entscheidbar" nennt ; nach dem Regelvergleich sind es sonnet'; hat a-mass-fehlt 'Satz a: P4: kein Eintrag zählt nach „Z6 unter Z3“; danach zählten qwen3-235b, gpt-oss-120b'; }
+    einmal $A; hat a-markt-null 'Satz a: P8, Eintrag „Markt mit der Hälfte (Z5 und Z3)“: mit --ohne-markt sind "gezaehlt" und "gilt" null; der Markt braucht den Löser'; hat a-gezaehlt-fremd 'Satz a: P7, Eintrag „V14“: "gezaehlt" ist keine Liste verschiedener Modelle des Eintrags (kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b)'; hat a-p2-nach-zahl 'Satz a: P2, Eintrag „V3“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2; nach „das ganze 95 %-Intervall von Z4 weniger Z3 unter null“ zählen kimi-k2.5, glm-5'; hat a-p6a-nach-zahl 'Satz b: P6a, Eintrag „V10 gegen V4“: gezählt sind nova-pro, mistral-large-3, gemma3-27b; nach „null im 95 %-Intervall des Unterschieds der Unterschiede“ zählen nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b'; hat a-nicht-entscheidbar 'Satz a: P6c, Eintrag „HV3 gegen HV1“: "nicht_entscheidbar" nennt ; nach dem Regelvergleich sind es sonnet'; hat a-mass-fehlt 'Satz a: P4: kein Eintrag zählt nach „das ganze 95 %-Intervall von Z6 weniger Z3 unter null“; danach zählten qwen3-235b, gpt-oss-120b'; }
+  # Entscheidung E14: ein Bau mit der anderen Lesart. „Um mehr als 5 Punkte“ (P1) mit dem ganzen Intervall gezählt lässt das Modell aus, dessen
+  # Unterschied an 4 Runden hängt; „liegt unter“ (P4, zweiter Satz, und P5) mit der Zahl selbst zählt das Modell mit einer falschen Runde mit;
+  # „mehr als 5 Punkte“ als „über null“ gezählt ebenso
+  fall lesart && { neua a-lesart
+    aw 'if satz == "a": P("P1")["gezaehlt"].remove("gpt-oss-120b")'; aw 'if satz == "b": P("P1", 2)["gezaehlt"].remove("gpt-oss-120b")'
+    aw 'if satz == "a": P("P4", 1)["gezaehlt"].append("glm-5")'; aw 'if satz == "a": P("P5")["gezaehlt"].append("mistral-large-3")'
+    aw 'if satz == "a": P("P1", 3)["gezaehlt"].append("deepseek-v3.2")'
+    einmal $A; hat a-p1-nach-intervall 'Satz a: P1, Eintrag „V1“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro; nach „Z2 mehr als 5 Punkte über Z1“ zählen kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b'; hat a-p1-unter-nach-intervall 'Satz b: P1, Eintrag „Z2 gegen Z18“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2; nach „Z2 mehr als 5 Punkte unter Z18“ zählen kimi-k2.5, glm-5, deepseek-v3.2, gpt-oss-120b'; hat a-p4-nach-zahl 'Satz a: P4, Eintrag „V5“: gezählt sind qwen3-235b, gpt-oss-120b, glm-5; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5 oder nach „das ganze 95 %-Intervall von Z6 weniger Z3 unter null“ zählen qwen3-235b, gpt-oss-120b'; hat a-p5-nach-zahl 'Satz a: P5, Eintrag „V9“: gezählt sind gemma3-27b, mistral-large-3; nach „das ganze 95 %-Intervall von Z9 weniger Z3 unter null“ zählen gemma3-27b'; hat a-p1-ueber-null 'Satz a: P1, Eintrag „V2“: gezählt sind deepseek-v3.2; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen keine'; }
+  # die Sätze der Abnahme selbst (L#150): fehlt einem Maß ein Fall, prüft die Abnahme nichts
+  fall saetze-fall && { neua a-saetze-fall; grep -q 'O: {"Z1": "knapp",' "$k/agents/firma-abnahme/auswertung_pruefen.py" && sed -i 's/O: {"Z1": "knapp",/O: {"Z1": "nie",/' "$k/agents/firma-abnahme/auswertung_pruefen.py" || { echo "test a-saetze-fall: der Satz ließ sich nicht ändern"; exit 2; }
+    rot $A a-saetze-fall 'den Sätzen der Abnahme fehlt zu einem Maß ein Modell für einen Fall (P1, „Z2 mehr als 5 Punkte über Z1“: mit der Zahl über 5 Punkten, aus wenigen Runden' 2; }
   fall dateien1 && { neua a-dateien1; aw 'if satz == "a": os._exit(3)'; aw 'if satz == "b": datei.write_text("{"); os._exit(0)'
     einmal $A; hat a-exit 'auswertung.py --ohne-markt, Satz a endet mit Exit 3'; hat a-kein-json 'auswertung.json von auswertung.py --ohne-markt, Satz b ist kein JSON'; }
   fall dateien2 && { neua a-dateien2; aw 'if satz == "a": datei.unlink(); os._exit(0)'; aw 'if satz == "b": D = []'
     einmal $A; hat a-keine-datei 'auswertung.py --ohne-markt, Satz a schreibt auswertung.json nicht'; hat a-kein-objekt 'auswertung.json von auswertung.py --ohne-markt, Satz b ist kein Objekt'; }
   fall sh && { neua a-sh; printf '%s\n' '#!/usr/bin/env bash' 'case "$1" in */a/aus) exit 3;; esac' 'echo "P1: eingetroffen"' > "$b/vorhersagen.sh"
     einmal $A; hat a-sh-exit 'vorhersagen.sh, Satz a endet mit Exit 3'; hat a-sh-zeilen 'Satz b: vorhersagen.sh druckt für P1, P2, P3, P4, P5, P6a, P6b, P6c, P7, P8, P9 keine Zeile, die mit „<Nummer>: <Ausgang aus auswertung.json>“ beginnt'; }
-  fall saetze && { neua a-saetze; sed -i "s/^\(- Vergleich: V3 .*\)$/\1\n- Vergleich: Z4 gegen Z1 | Schwelle: mindestens 2 von 8, Z4 unter Z1 | Modelle: $ACHT/" "$b/vorhersagen.md"
+  fall saetze && { neua a-saetze; sed -i "s/^\(- Vergleich: V3 .*\)$/\1\n- Vergleich: Z4 gegen Z1 | Schwelle: mindestens 2 von 8, das ganze 95 %-Intervall von Z4 weniger Z1 unter null | Modelle: $ACHT/" "$b/vorhersagen.md"
     rot $A a-saetze 'die zwei Sätze der Abnahme unterscheiden nicht jede Vorhersage (P2)' 2; }
   ;;
 *) echo "Aufruf: tools/artikel-a/firma-abnahme-test.sh [auslegen|texte|vorhersagen|zellen[:<fall>]|auswertung[:<fall>] ...]" >&2; exit 2;;

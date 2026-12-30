@@ -98,10 +98,9 @@ class Rechnung:
         if "null im" in schwelle:
             _, von, bis = self.intervall(self.did("gross"), modell)
             return von <= 0 <= bis
-        if "unter null" in schwelle:
-            return self.intervall([(1, *self.vergleiche[v[0]])], modell)[2] < 0
-        if "über null" in schwelle:
-            return self.intervall([(1, *self.vergleiche[v[0]])], modell)[1] > 0
+        if "unter null" in schwelle or "über null" in schwelle:   # das ganze Intervall (E14): der Vergleich des Eintrags, sonst die zwei Zellen der Schwelle
+            punkte, von, bis = self.intervall([(1, *(self.vergleiche[v[0]] if v else re.findall(r"Z\d+", schwelle)[:2]))], modell)
+            return bis < 0 if "unter null" in schwelle else von > 0
         if "mindestens 90 %" in schwelle:
             return self.prozent(self.vergleiche[v[0]][0], modell) >= 90
         if "Zahl der Notiz" in schwelle:
@@ -110,10 +109,11 @@ class Rechnung:
         if "auseinander" in schwelle:
             x, y = self.vergleiche[v[0]]
             return abs(self.prozent(x, modell) - self.prozent(y, modell)) > 5
-        genannt = re.findall(r"Z\d+", schwelle)   # „Z2 mehr als 5 Punkte unter Z18“, „Z6 unter Z3“
-        x, y = genannt[:2] if len(genannt) >= 2 else self.vergleiche[v[0]] if v else re.findall(r"Z\d+", vergleich)
-        unterschied, punkte = self.prozent(x, modell) - self.prozent(y, modell), 5 if "5 Punkte" in schwelle else 0
-        return unterschied < -punkte if "unter" in schwelle else unterschied > punkte
+        if "5 Punkte" not in schwelle:
+            raise SystemExit(f"auswertung: die Schwelle von {nr}, „{vergleich}“, nennt keine Lesart, die dieses Skript kennt: {schwelle}")
+        x, y = re.findall(r"Z\d+", schwelle)[:2]   # die Zahl selbst (E14): „Z2 mehr als 5 Punkte unter Z18“
+        unterschied = self.prozent(x, modell) - self.prozent(y, modell)
+        return unterschied < -5 if "unter" in schwelle else unterschied > 5
 
 
 def vorhersagen(r):
