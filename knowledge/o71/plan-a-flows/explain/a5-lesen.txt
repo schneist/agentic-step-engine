@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 53 steps, depth 1)
-explain   95182f…ff16
-hash      95182faedfcff325e7498dc9b6d0978a5817fb6c5a1d140f651aa2aba7d7ff16
+explain   8912b8…eb14
+hash      8912b8290bcca0d953e459a24aae7e249fba1df697449c07f395ad911cd0eb14
 
    wenn nicht agents/firma/stand/a4-bau existiert:
 1    bricht ab: Der Bau (a4-bau) ist nicht fertig

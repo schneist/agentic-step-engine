@@ -25,7 +25,7 @@
       "requiredPrefixArgs": []
     },
     {
-      "binary": "./agents/firma/nachzaehlen.sh",
+      "binary": "./agents/firma-abnahme/nachzaehlen.sh",
       "requiredPrefixArgs": []
     },
     {

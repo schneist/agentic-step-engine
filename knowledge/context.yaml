@@ -988,6 +988,7 @@ lessons:
   - { id: "L#152", type: lesson, status: recorded, source: "findings.md#L#152", verified: 2026-12-30, title: "Um Einwände gebeten und nicht nachgesehen; Schreib-Hook erinnert ans Holen", files: [tools/zweig-stand.sh, tools/holen-erinnern.sh, tools/holen-erinnern-test.sh, tools/sitzung-hooks.sh, .claude/settings.json, CLAUDE.md] }
   - { id: "L#153", type: lesson, status: recorded, source: "findings.md#L#153", verified: 2026-12-30, title: "„Gibt es nicht“ nach zwei angesehenen Dateien; pfadprobe verlangt „gesucht in“", files: [tools/pfadprobe.py, tools/pfadprobe-test.sh, CLAUDE.md] }
   - { id: "L#154", type: lesson, status: recorded, source: "findings.md#L#154", verified: 2026-12-30, title: "Abnahme eines Agentenschritts nur an Ergebnissen aus eigener Hand geprüft", files: [tools/artikel-a/seite-pruefen.sh, knowledge/o71/plan-a-flows/a3-lauf-20261230/kosten.py] }
+  - { id: "L#155", type: lesson, status: recorded, source: "findings.md#L#155", verified: 2026-12-31, title: "Prüfdaten einer Abnahme weit von der Schwelle weg; die Abnahme der Auswertung verlangt je Schwelle ein Modell dicht darunter und dicht darüber", files: [tools/artikel-a/firma-abnahme/auswertung_pruefen.py, knowledge/o71/plan-a-flows/schwellen-20261231/schwellen.py] }
 evals:
   - id: eval.1
     type: eval

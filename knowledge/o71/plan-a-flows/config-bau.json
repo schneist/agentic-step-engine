@@ -22,7 +22,7 @@
     "./agents/firma/alle-da.sh",
     "./agents/firma/auswertung.sh",
     "./agents/firma/vorhersagen.sh",
-    "./agents/firma/nachzaehlen.sh",
+    "./agents/firma-abnahme/nachzaehlen.sh",
     "./agents/firma-abnahme/aussagen-pruefen.sh"
   ]
 }

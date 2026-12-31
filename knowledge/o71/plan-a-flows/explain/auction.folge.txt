@@ -39,8 +39,8 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 ── Stufe a4-bau: a4-bau.flow.json
 dryrun    ok  (worst case 596 steps, depth 1)
-explain   d44629…b32c
-hash      d446298e5cbf6534c9b71060ee899f7f4235eacb0554a6c990b382a2c421b32c
+explain   1a8981…178a
+hash      1a89814974c8683214c0039e0e0c8f7b3af857b09732fe0fb7b204765ecc178a
 
    wenn nicht agents/firma/stand/a2-rechnungen existiert:
 1    bricht ab: Die Rechnungen (a2-rechnungen) sind nicht gelaufen: Ohne K1 steht die Fassung der Gegenanweisung nicht fest
@@ -243,8 +243,8 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 ── Stufe a5-lesen: a5-lesen.flow.json
 dryrun    ok  (worst case 53 steps, depth 1)
-explain   95182f…ff16
-hash      95182faedfcff325e7498dc9b6d0978a5817fb6c5a1d140f651aa2aba7d7ff16
+explain   8912b8…eb14
+hash      8912b8290bcca0d953e459a24aae7e249fba1df697449c07f395ad911cd0eb14
 
    wenn nicht agents/firma/stand/a4-bau existiert:
 1    bricht ab: Der Bau (a4-bau) ist nicht fertig
@@ -346,8 +346,8 @@ wirkung   python3 agents/firma/lauf.py (kostet Geld)
 
 ── Stufe a7-auswertung: a7-auswertung.flow.json
 dryrun    ok  (worst case 48 steps, depth 1)
-explain   483450…be7e
-hash      48345000266e5b79322b3a9e17113bb5da77771ee5e7bfbb83ad95f268a5be7e
+explain   fdd713…1c5b
+hash      fdd713c379ff1df3e02b71d30312973c746c5c20e6f67d4180f5b4f0acf41c5b
 
    wenn nicht agents/firma/stand/a6-acht existiert:
 1    bricht ab: Die Serie der acht ist nicht vollständig (a6-acht)
@@ -374,7 +374,7 @@ hash      48345000266e5b79322b3a9e17113bb5da77771ee5e7bfbb83ad95f268a5be7e
    bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
    wenn nicht Exit-Code 0:
 10   bricht ab: Die Abnahme ./agents/firma-abnahme/aussagen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
-11 führt aus: ./agents/firma/nachzaehlen.sh (führt Workspace-Code aus)
+11 führt aus: ./agents/firma-abnahme/nachzaehlen.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
 12   bricht ab: Das Nachzählen auf dem zweiten Weg stimmt nicht mit den Tabellen überein
    wenn nicht agents/firma/stand/a7-auswertung existiert:
@@ -383,10 +383,10 @@ hash      48345000266e5b79322b3a9e17113bb5da77771ee5e7bfbb83ad95f268a5be7e
        │ Auswertung fertig: Tabellen, Vorhersagen, Aussagen, nachgezählt
 14 fertig: Ausgewertet; die Aussagen stehen im README und sind nachgezählt
 
-shell     ./agents/firma-abnahme/aussagen-pruefen.sh, ./agents/firma/alle-da.sh, ./agents/firma/auswertung.sh, ./agents/firma/nachzaehlen.sh, ./agents/firma/vorhersagen.sh
+shell     ./agents/firma-abnahme/aussagen-pruefen.sh, ./agents/firma-abnahme/nachzaehlen.sh, ./agents/firma/alle-da.sh, ./agents/firma/auswertung.sh, ./agents/firma/vorhersagen.sh
 nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
 
 folge     5 Stufen: a2-rechnungen → a4-bau → a5-lesen → a6-acht → a7-auswertung; die nächste läuft nur nach done
 folge     freigegeben wird die Folge, nicht eine Stufe
-folge-hash b798dc3d9d1a35a3ada18c8345ff3d0c48a214920972790cbc4c8838dd531955
+folge-hash 8665692085e0ff4c0dee7d1cc58e4b4efb49fdab9ecf5b2ab95d50931fa49cad

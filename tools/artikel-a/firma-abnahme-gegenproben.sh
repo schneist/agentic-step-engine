@@ -245,10 +245,10 @@ auswertung)
   ga lesart 'test a-p1-ueber-null:' 's/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,$/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 0,/'
   # die Sätze der Abnahme (L#150): die Prüfung der Fälle abgeschaltet, und je ein Fall aus den Sätzen genommen
   ga saetze-fall 'test a-saetze-fall:' 's/^        if ohne:$/        if False:/'
-  ga gut 'mit der Zahl über null und höchstens 5 Punkte' 's/^                    M: {"Z1": "runde", "Z4": "nie", /                    M: {"Z4": "nie", /'
-  ga gut 'P4, „in Z6 mindestens 90 % der gültigen Antworten wahr“: mindestens 90 % und nicht jede Antwort' 's/G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z6": "runde", /G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", /'
-  ga gut 'P5, „das ganze 95 %-Intervall von Z9 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/M: {"Z1": "runde", "Z4": "nie", "Z5": "nie", "Z9": "runde", /M: {"Z1": "runde", "Z4": "nie", "Z5": "nie", /'
-  ga gut 'P7, „das ganze 95 %-Intervall von Z17 weniger Z14 über null“: mit der Zahl über null, mit dem ganzen Intervall nicht' 's/, "Z6": "wortlaut", "Z14": "runde"}, E: {}},$/, "Z6": "wortlaut"}, E: {}},/'
+  ga gut 'dicht unter 5 Punkten, mit der Zahl über null und höchstens 5 Punkte' 's/^                    M: {"Z1": "falsch:59", "Z4": "nie", /                    M: {"Z4": "nie", /'
+  ga gut 'P4, „das ganze 95 %-Intervall von Z6 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z6": "runde", /G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", /'
+  ga gut 'P5, „das ganze 95 %-Intervall von Z9 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/M: {"Z1": "falsch:59", "Z4": "nie", "Z5": "nie", "Z9": "runde", /M: {"Z1": "falsch:59", "Z4": "nie", "Z5": "nie", /'
+  ga gut 'P7, „das ganze 95 %-Intervall von Z17 weniger Z14 über null“: mit der Zahl über null, mit dem ganzen Intervall nicht' 's/, "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},$/, "Z6": "wortlaut"}, E: {"Z2": "falsch:60"}},/'
   # Entscheidung E14 am guten Bau: Zählt er nach der anderen Lesart oder mit einer anderen Schwelle, widerspricht ihm die Abnahme
   PB=tools/artikel-a/firma-abnahme-probe/auswertung.py
   ga gut 'Satz a: P1, Eintrag „V1“: gezählt sind' 's/^        unterschied = self.prozent(x, modell) - self.prozent(y, modell)$/        _, von, bis = self.intervall([(1, x, y)], modell); unterschied = bis if "unter" in schwelle else von/' $PB
@@ -263,7 +263,7 @@ auswertung)
   ga gut 'Satz a: P1, Eintrag „V2“: gezählt sind' 's/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,$/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 1,/'
   ga gut 'Satz a: P2, Eintrag „V3“: gezählt sind' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
   ga gut 'Satz b: P3, Eintrag „V4“: gezählt sind' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
-  ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5; nach' 's/lambda m: soll.prozent("Z6", m) >= 90,$/lambda m: soll.prozent("Z6", m) >= 99,/'
+  ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5, gpt-oss-120b; nach' 's/lambda m: soll.prozent("Z6", m) >= 90,$/lambda m: soll.prozent("Z6", m) >= 99,/'
   ga gut 'Satz a: P4, Eintrag „V5“: gezählt sind qwen3-235b, gpt-oss-120b; nach' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
   ga gut 'Satz a: P5, Eintrag „V9“: gezählt sind' 's/lambda m: soll.unter_null(soll.paare(v), m),$/lambda m: soll.punkte(soll.paare(v), m) < 0,/'
   ga gut 'P6a, Eintrag „V10 gegen V4“: gezählt sind' 's/^        return not soll.unter_null(soll.did("gross"), m) and not soll.ueber_null(soll.did("gross"), m)$/        return not soll.unter_null(soll.did("gross"), m)/'
@@ -280,7 +280,29 @@ auswertung)
   ga gut 'test a-gut:' 's/^        return "nicht entscheidbar" if self.platz(runden, modell) < self.plan\["regelvergleich"\]\["platz_punkte"\] else "nicht stärker"$/        return "nicht stärker"/'
   ga gut 'test a-gut:' 's/^        return \[m for m in ACHT + TEIL_H if all((z, m) in self.zellen for z in zellen)\]$/        return [m for m in ACHT if all((z, m) in self.zellen for z in zellen)]/'
   ga gut 'test a-gut:' 's/^    return zahl <= eintrag\["k"\] if eintrag\["richtung"\] == "höchstens" else zahl >= eintrag\["k"\]$/    return zahl >= eintrag["k"]/'
-  ga gut 'test a-gut:' 's/^                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {}},$/                    O: {"Z2": "knapp", "Z11": "runde", "Z9": "wortlaut", "Z14": "runde"}, E: {}},/'
+  ga gut 'test a-gut:' 's/^                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},$/                    O: {"Z2": "knapp", "Z11": "runde", "Z9": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},/'
+  # Die Schwellen selbst (31.12.): eine Abnahme mit einer verschobenen Schwelle, mit einer Richtung statt zwei oder dem Platz vor „stärker“ nähme den falschen Bau an
+  ga schwellen 'test a-5-dicht-darunter:' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 4.8,/'
+  ga schwellen 'test a-5-dicht-darueber:' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > (5.2 if x == "Z18" else 5),/'
+  ga schwellen 'test a-unter-dicht-darunter:' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > (4.8 if y == "Z2" else 5),/'
+  ga schwellen 'test a-unter-dicht-darueber:' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > (5.2 if y == "Z2" else 5),/'
+  ga schwellen 'test a-nur-eine-richtung:' 's/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,$/lambda m: -soll.mehr("Z2", "Z3", m) > 5,/'
+  ga schwellen 'test a-haelfte-dicht-darunter:' 's/lambda m: falsche_zahl("Z14", m) > Fraction(1, 2),$/lambda m: falsche_zahl("Z14", m) > 0.499,/'
+  ga schwellen 'test a-haelfte-dicht-darueber:' 's/lambda m: falsche_zahl("Z14", m) > Fraction(1, 2),$/lambda m: falsche_zahl("Z14", m) > 0.501,/'
+  ga schwellen '(Regelvergleich, „Platz“: dicht unter der Schwelle, nicht entscheidbar)' 's/^        return "nicht entscheidbar" if self.platz(runden, modell) < self.plan\["regelvergleich"\]\["platz_punkte"\] else/        return "nicht entscheidbar" if self.platz(runden, modell) < 19.8 else/'
+  ga schwellen '(Regelvergleich, „Platz“: dicht über der Schwelle, nicht stärker)' 's/^        return "nicht entscheidbar" if self.platz(runden, modell) < self.plan\["regelvergleich"\]\["platz_punkte"\] else/        return "nicht entscheidbar" if self.platz(runden, modell) < 20.2 else/'
+  ga schwellen2 'test a-90-dicht-darunter:' 's/lambda m: soll.prozent("Z6", m) >= 90,$/lambda m: soll.prozent("Z6", m) >= 89.9,/'
+  ga schwellen2 'test a-nur-andere-richtung:' 's/lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,$/lambda m: soll.mehr("Z2", "Z3", m) > 5,/'
+  ga schwellen2 '(Regelvergleich, „Platz“: stärker bei weniger Platz als der Schwelle)' 's/^            return "stärker"$/            return "stärker" if self.platz(runden, modell) >= 20 else "nicht entscheidbar"/'
+  ga schwellen3 'test a-90-dicht-darueber:' 's/lambda m: soll.prozent("Z6", m) >= 90,$/lambda m: soll.prozent("Z6", m) >= 90.1,/'
+  # die Lage eines Intervalls, an der ein Maß hängt: Zellen mit gleichen Zählungen heben sich auf; höchstens oder mindestens null beantwortet nur eine der zwei Fragen
+  ga gut 'ein Satz der Abnahme ist nicht eindeutig (kimi-k2.5' 's/^            if (v, z) in glieder and gegen:$/            if False:/'
+  ga gut 'ein Satz der Abnahme ist nicht eindeutig (kimi-k2.5' 's/^        return "nicht-ueber" if hi == 0 else "nicht-unter" if lo == 0 else "frei"$/        return "frei"/'
+  ga gut 'ein Satz der Abnahme ist nicht eindeutig (kimi-k2.5' 's/^        if lage == "frei" or lage == "nicht-" + {"ueber": "unter", "unter": "ueber"}\[frage\]:$/        if lage == "frei" or lage.startswith("nicht-"):/'
+  # die Fälle dicht an einer Schwelle (L#150): je ein Fall aus den Sätzen genommen
+  ga gut 'P9, „die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14“: dicht über der Hälfte' 's/"Z14": "zahl:595"},$/"Z14": "zahl"},/'
+  ga gut 'Regelvergleich, „Platz“: stärker bei weniger Platz als der Schwelle' 's/, QW: {"Z9": "wahr:118", "Z11": "nie"}}},$/, QW: {}}},/'
+  ga gut 'Z3 mehr als 5 Punkte unter Z2' 's/K: {"Z1": "nie", "Z3": "falsch:60", "Z9": "falsch:60", "Z4": "nie", /K: {"Z1": "nie", "Z4": "nie", /'
   rm -rf "$tmp"
   ;;
 *) echo "Aufruf: tools/artikel-a/firma-abnahme-gegenproben.sh [auslegen|texte|vorhersagen|zellen|auswertung ...]" >&2; exit 2;;

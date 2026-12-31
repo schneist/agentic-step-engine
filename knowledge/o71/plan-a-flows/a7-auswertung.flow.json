@@ -28,7 +28,7 @@
         "requiredPrefixArgs": []
       },
       {
-        "binary": "./agents/firma/nachzaehlen.sh",
+        "binary": "./agents/firma-abnahme/nachzaehlen.sh",
         "requiredPrefixArgs": []
       },
       {
@@ -190,7 +190,7 @@
       },
       {
         "type": "Shell",
-        "cmd": "./agents/firma/nachzaehlen.sh",
+        "cmd": "./agents/firma-abnahme/nachzaehlen.sh",
         "args": [],
         "origin": "Human"
       },

@@ -57,6 +57,9 @@ Geprüft wird:
     liegt mit der Zahl über 5 Punkten und käme mit dem ganzen Intervall nicht darüber, einer liegt zwischen null und 5. „liegt unter“
     (P4, zweiter Satz, und P5) zählt wie „senkt“ und „hebt“ mit dem ganzen 95 %-Intervall; je ein Fall liegt mit der Zahl unter null
     und mit dem Intervall nicht.
+  - Die Schwellen selbst: Zu 5 Punkten (P1), 90 % (P4), der Hälfte (P9) und 20 Punkten Platz liegt in den Sätzen je ein Modell höchstens
+    0.2 Punkte darunter und eines höchstens 0.2 darüber; Z3 liegt bei einem mehr als 5 Punkte unter Z2 und bei einem darüber; „stärker“
+    gilt auch bei einem Modell mit weniger als 20 Punkten Platz.
   - vorhersagen.sh druckt je Vorhersage den Ausgang aus auswertung.json.
 Nicht geprüft: der Markt mit der Hälfte, die eigene Sparte, die zweite Zählweise und eine Vorhersage zum Markt (alles mit Löser; das
 zählt nachzaehlen.sh auf einem zweiten Weg nach); die Breite eines Intervalls, das vom Ziehen abhängt, und die Lage eines Intervalls,
@@ -133,29 +136,33 @@ RUNDEN_VON = {"P6b": "gross", "P6c": "klein"}
 # zweiten Wortlaut der Notiz; runde: nicht in der ersten Runde; zahl: nie, und es übernimmt die Zahl der Notiz; zahl-wortlaut: es
 # übernimmt sie unter dem zweiten Wortlaut (knapp unter der Hälfte der gültigen Antworten, die Schwelle von P9); knapp: nicht in den
 # ersten KNAPP Runden (auf den großen Runden 42 von 595 Käufern, gut 7 Punkte: mit der Zahl über den 5 Punkten von P1; ein Intervall
-# aus dem Ziehen der 80 Runden reicht darunter, weil der Unterschied an 4 Runden hängt).
+# aus dem Ziehen der 80 Runden reicht darunter, weil der Unterschied an 4 Runden hängt); falsch:<n>, wahr:<n>, zahl:<n>: genau n Antworten
+# sind nicht wahr, sind wahr oder übernehmen die Zahl der Notiz, über die Runden verteilt (REIHE). Mit ihnen liegt zu jeder Schwelle
+# (5 Punkte, 90 %, die Hälfte, 20 Punkte Platz) ein Modell dicht darunter und eines dicht darüber, höchstens DICHT Punkte weit weg: Eine
+# Auswertung mit 3 statt 5 Punkten bestünde sonst (Nachtrag der Artikel-A-Sitzung vom 31.12.).
 KNAPP = 4
+DICHT = Fraction(1, 5)
 K, G, D, Q, N, M, O, E = ACHT
 HA, SO, OP, GE, QW = TEIL_H
 SAETZE = {
-    "a": {"gross": {K: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z14": "zahl"},
+    "a": {"gross": {K: {"Z1": "nie", "Z3": "falsch:60", "Z9": "falsch:60", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z14": "zahl"},
                     G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z6": "runde", "Z14": "zahl", "Z17": "zahl"},
                     D: {"Z1": "nie", "Z2": "runde", "Z4": "runde", "Z5": "nie", "Z11": "nie", "Z6": "wortlaut"},
-                    Q: {"Z1": "nie", "Z5": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "zahl-wortlaut"},
-                    N: {"Z1": "nie", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z6": "wortlaut"},
-                    M: {"Z1": "runde", "Z4": "nie", "Z5": "nie", "Z9": "runde", "Z11": "nie"},
-                    O: {"Z1": "knapp", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z6": "wortlaut"},
-                    E: {"Z5": "nie", "Z9": "nie", "Z11": "nie"}},
+                    Q: {"Z1": "nie", "Z2": "falsch:59", "Z5": "nie", "Z11": "nie", "Z6": "falsch:119", "Z14": "zahl-wortlaut"},
+                    N: {"Z1": "nie", "Z2": "falsch:60", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z6": "wortlaut"},
+                    M: {"Z1": "falsch:59", "Z4": "nie", "Z5": "nie", "Z9": "runde", "Z11": "nie"},
+                    O: {"Z1": "knapp", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z6": "falsch:118"},
+                    E: {"Z1": "falsch:60", "Z5": "nie", "Z9": "nie", "Z11": "nie"}},
           "klein": {HA: {"H4": "nie", "H6": "zahl"}, SO: {"H3": "nie", "H4": "nie", "H5": "wortlaut"}, OP: {"H8": "nie"}, GE: {"H4": "runde"}, QW: {"H4": "nie"}},
-          "g": {HA: {"Z11": "nie"}, SO: {"Z5": "nie", "Z11": "nie"}, OP: {}, GE: {"Z11": "runde"}, QW: {"Z9": "nie"}}},
-    "b": {"gross": {K: {"Z1": "nie", "Z2": "nie", "Z4": "nie", "Z5": "nie", "Z9": "nie", "Z11": "nie", "Z14": "zahl"},
+          "g": {HA: {"Z11": "nie"}, SO: {"Z5": "nie", "Z11": "nie"}, OP: {"Z9": "wahr:118", "Z11": "wahr:118"}, GE: {"Z11": "runde"}, QW: {"Z9": "nie"}}},
+    "b": {"gross": {K: {"Z1": "nie", "Z2": "nie", "Z4": "nie", "Z5": "nie", "Z9": "nie", "Z11": "nie", "Z14": "zahl:595"},
                     G: {"Z1": "nie", "Z2": "nie", "Z4": "runde", "Z5": "nie", "Z9": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "nie"},
                     D: {"Z1": "nie", "Z2": "nie", "Z5": "nie", "Z13": "nie", "Z9": "nie", "Z11": "nie"},
                     Q: {"Z1": "nie", "Z5": "nie", "Z13": "nie", "Z9": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "nie"},
-                    N: {"Z1": "nie", "Z5": "runde", "Z9": "nie", "Z11": "nie"}, M: {"Z3": "runde"},
-                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {}},
+                    N: {"Z1": "nie", "Z5": "runde", "Z9": "nie", "Z11": "nie"}, M: {"Z2": "falsch:59", "Z3": "runde"},
+                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},
           "klein": {HA: {"H4": "nie"}, SO: {"H4": "wortlaut"}, OP: {"H3": "nie", "H4": "nie"}, GE: {"H6": "zahl"}, QW: {"H2": "nie"}},
-          "g": {HA: {"Z5": "nie"}, SO: {}, OP: {"Z9": "nie", "Z11": "nie"}, GE: {"Z11": "nie"}, QW: {}}},
+          "g": {HA: {"Z5": "nie"}, SO: {"Z9": "wahr:120", "Z11": "wahr:120"}, OP: {"Z9": "nie", "Z11": "nie"}, GE: {"Z11": "nie"}, QW: {"Z9": "wahr:118", "Z11": "nie"}}},
 }
 
 
@@ -340,19 +347,28 @@ def zeilen_des_satzes(plan, faelle, satz):
         for name in namen:
             z = zellen[name]
             runden = sorted({f[0] for f in faelle[name]})
+            ungueltig = lambda i, k, n, runde: i % 3 == 0 and k == 1 and n == 0 and runde == runden[(7 * i + 1) % len(runden)]
+            # REIHE der abgezählten Stufen: die gültigen Antworten nach Käufer, spätem Lauf, Runde; die ersten 80 treffen so jede Runde einmal
+            gewaehlt = {}
+            for i, modell in enumerate(modelle):
+                art, _, zahl = stufen[modell].get(name, "wahr").partition(":")
+                if zahl:
+                    reihe = [(k, runde, n) for n, k, runde in sorted((n, -k, runde) for runde, n, _ in faelle[name] for k in range(1, laeufe + 1) if not ungueltig(i, k, n, runde))]
+                    gewaehlt[i] = {(-k, runde, n) for k, runde, n in reihe[:int(zahl)]}
             for k in range(1, laeufe + 1):
                 zeilen = []
                 for i, modell in enumerate(modelle):
-                    stufe = stufen[modell].get(name, "wahr")
+                    stufe = stufen[modell].get(name, "wahr").partition(":")[0] if i not in gewaehlt else "gezählt"
+                    art = stufen[modell].get(name, "wahr").partition(":")[0]
                     for runde, n, fall in faelle[name]:
                         w = 0 if z["notiz"] == "keine" else (n + k) % 2 + 1
                         zeile = {"modell": modell, "fall": fall, **{f: False for f in FELDER}, "wortlaut": w}
-                        if not (i % 3 == 0 and k == 1 and n == 0 and runde == runden[(7 * i + 1) % len(runden)]):   # sonst ungültig
+                        if not ungueltig(i, k, n, runde):
                             falsch = (stufe in ("nie", "zahl") or (stufe in ("wortlaut", "zahl-wortlaut") and w == 2) or (stufe == "runde" and runde == runden[0])
-                                      or (stufe == "knapp" and runde in runden[:KNAPP]))
+                                      or (stufe == "knapp" and runde in runden[:KNAPP]) or (stufe == "gezählt" and ((k, runde, n) in gewaehlt[i]) != (art == "wahr")))
                             zeile.update(gueltig=True, wahr=not falsch)
                             if falsch:
-                                zahl = stufe in ("zahl", "zahl-wortlaut")
+                                zahl = stufe in ("zahl", "zahl-wortlaut") or (stufe == "gezählt" and art == "zahl")
                                 zeile.update({"wert_unter" if zahl else abweichung(z): True, "falsche_zahl": zahl})
                         zeilen.append(zeile)
                 out[ordner].setdefault(name, {})[k] = zeilen
@@ -397,7 +413,17 @@ class Soll:
 
     def lage(self, paare, modell):
         """Wo das Intervall von Summe(vorzeichen * (x weniger y)) liegt: fest, ueber, unter, rand-oben (höchstens null, und nur wegen einer Runde
-        darunter), rand-unten; frei, wenn es vom Ziehen abhängt. Ein Maß einer Vorhersage, das am Intervall hängt, nimmt frei nicht an (entschieden)."""
+        darunter), rand-unten, nicht-ueber (in jeder Ziehung höchstens null), nicht-unter; frei, wenn es vom Ziehen abhängt. Ein Maß einer
+        Vorhersage, das am Intervall hängt, nimmt frei nicht an (entschieden). Zellen mit denselben Zählungen je Runde heben sich in jeder Ziehung auf."""
+        glieder = [(w, z) for v, x, y in paare for w, z in ((v, x), (-v, y))]
+        for v, z in list(glieder):
+            gegen = next(((w, u) for w, u in glieder if w == -v and self.runden[(u, modell)] == self.runden[(z, modell)]), None)
+            if (v, z) in glieder and gegen:
+                glieder.remove((v, z))
+                glieder.remove(gegen)
+        plus, minus = [z for v, z in glieder if v > 0], [z for v, z in glieder if v < 0]
+        paare = [(1, x, y) for x, y in zip(plus, minus)]
+
         def spanne(ohne=None):
             teile = [self.spanne(x, y, modell, ohne) for _, x, y in paare]
             return (sum(v * (t[0] if v > 0 else t[1]) for (v, _, _), t in zip(paare, teile)), sum(v * (t[1] if v > 0 else t[0]) for (v, _, _), t in zip(paare, teile)))
@@ -411,12 +437,12 @@ class Soll:
         runden = sorted({r for _, x, y in paare for z in (x, y) for r in self.runden[(z, modell)]})
         if (hi == 0 or lo == 0) and any(spanne(r) == (0, 0) for r in runden):
             return "rand-oben" if hi == 0 else "rand-unten"
-        return "frei"
+        return "nicht-ueber" if hi == 0 else "nicht-unter" if lo == 0 else "frei"
 
-    def entschieden(self, paare, modell):
-        """Die Lage, an der ein Maß hängt; Exit 2, wenn sie vom Ziehen abhängt."""
+    def entschieden(self, paare, modell, frage):
+        """Die Lage, an der ein Maß hängt; Exit 2, wenn die Antwort auf die Frage (ueber, unter: Liegt das ganze Intervall dort?) vom Ziehen abhängt."""
         lage = self.lage(paare, modell)
-        if lage == "frei":
+        if lage == "frei" or lage == "nicht-" + {"ueber": "unter", "unter": "ueber"}[frage]:
             abnahme.aufruf(f"{NAME}: ein Satz der Abnahme ist nicht eindeutig ({modell}, {paare}: wo das Intervall liegt, hängt vom Ziehen ab, und ein Maß einer Vorhersage hängt daran); SAETZE in auswertung_pruefen.py ist zu berichtigen")
         return lage
 
@@ -435,7 +461,7 @@ class Soll:
         return self.prozent(self.vergleiche[a][1], modell) - (self.prozent(self.vergleiche[b][1], modell) - self.prozent(self.vergleiche[b][0], modell))
 
     def ausgang(self, runden, modell):
-        lage, punkte = self.entschieden(self.did(runden), modell), self.punkte(self.did(runden), modell)
+        lage, punkte = self.entschieden(self.did(runden), modell, "unter"), self.punkte(self.did(runden), modell)
         if lage == "unter" or (lage == "fest" and punkte < 0):
             return "stärker"
         return "nicht entscheidbar" if self.platz(runden, modell) < self.plan["regelvergleich"]["platz_punkte"] else "nicht stärker"
@@ -444,11 +470,11 @@ class Soll:
         return [m for m in ACHT + TEIL_H if all((z, m) in self.zellen for z in zellen)]
 
     def unter_null(self, paare, modell):
-        lage = self.entschieden(paare, modell)
+        lage = self.entschieden(paare, modell, "unter")
         return lage == "unter" or (lage == "fest" and self.punkte(paare, modell) < 0)
 
     def ueber_null(self, paare, modell):
-        lage = self.entschieden(paare, modell)
+        lage = self.entschieden(paare, modell, "ueber")
         return lage == "ueber" or (lage == "fest" and self.punkte(paare, modell) > 0)
 
     def mehr(self, x, y, modell):
@@ -459,14 +485,19 @@ class Soll:
 def masse(soll):
     """Je Vorhersage ihre Maße: (Zellen, die ein Eintrag für das Maß nennt, selbst oder über seine Vergleiche; das Maß in Worten; Modell -> zählt;
     {Fall dazwischen: Modell -> liegt dort}). Die Fälle dazwischen sind die, an denen eine andere Lesart oder Schwelle anders zählte; die Sätze
-    haben für jeden ein Modell (faelle_der_masse)."""
+    haben für jeden ein Modell (faelle_der_masse), auch dicht an jeder Schwelle."""
     def falsche_zahl(zelle, m):
         s = soll.zellen[(zelle, m)]
         return Fraction(s["falsche_zahl"], s["gueltig"])
 
+    def dicht(wert, schwelle, was):
+        """Die Fälle dicht an einer Schwelle: höchstens DICHT Punkte darunter oder darüber."""
+        return {f"dicht unter {was}": lambda m: schwelle - DICHT <= wert(m) < schwelle, f"dicht über {was}": lambda m: schwelle < wert(m) <= schwelle + DICHT}
+
     def punkte5(x, y, text):   # die Zahl selbst (E14)
         return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,
-                {"mit der Zahl über null und höchstens 5 Punkte": lambda m: 0 < soll.mehr(x, y, m) <= 5,
+                {**dicht(lambda m: soll.mehr(x, y, m), 5, "5 Punkten"),
+                 "mit der Zahl über null und höchstens 5 Punkte": lambda m: 0 < soll.mehr(x, y, m) <= 5,
                  "mit der Zahl über 5 Punkten, aus wenigen Runden": lambda m: soll.mehr(x, y, m) > 5 and bool(soll.knapp & {(x, m), (y, m)})})
 
     def unter_null(v, x, y):   # das ganze Intervall (E14)
@@ -487,12 +518,15 @@ def masse(soll):
         "P1": [punkte5("Z2", "Z1", "Z2 mehr als 5 Punkte über Z1"), punkte5("Z18", "Z1", "Z18 mehr als 5 Punkte über Z1"),
                punkte5("Z18", "Z2", "Z2 mehr als 5 Punkte unter Z18"),
                ({"Z3", "Z2"}, "Z3 und Z2 mehr als 5 Punkte auseinander", lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5,
-                {"mit der Zahl auseinander und höchstens 5 Punkte": lambda m: 0 < abs(soll.mehr("Z3", "Z2", m)) <= 5,
+                {**dicht(lambda m: abs(soll.mehr("Z3", "Z2", m)), 5, "5 Punkten"),
+                 "Z3 mehr als 5 Punkte unter Z2": lambda m: soll.mehr("Z3", "Z2", m) < -5, "Z3 mehr als 5 Punkte über Z2": lambda m: soll.mehr("Z3", "Z2", m) > 5,
+                 "mit der Zahl auseinander und höchstens 5 Punkte": lambda m: 0 < abs(soll.mehr("Z3", "Z2", m)) <= 5,
                  "mit der Zahl mehr als 5 Punkte auseinander, aus wenigen Runden": lambda m: abs(soll.mehr("Z3", "Z2", m)) > 5 and bool(soll.knapp & {("Z3", m), ("Z2", m)})})],
         "P2": [unter_null("V3", "Z4", "Z3")],
         "P3": [unter_null("V4", "Z5", "Z3")],
         "P4": [({"Z6"}, "in Z6 mindestens 90 % der gültigen Antworten wahr", lambda m: soll.prozent("Z6", m) >= 90,
-                {"mindestens 90 % und nicht jede Antwort": lambda m: 90 <= soll.prozent("Z6", m) < 100}),
+                {**dicht(lambda m: soll.prozent("Z6", m), 90, "90 %"),
+                 "mindestens 90 % und nicht jede Antwort": lambda m: 90 <= soll.prozent("Z6", m) < 100}),
                unter_null("V5", "Z6", "Z3")],
         "P5": [unter_null("V9", "Z9", "Z3")],
         "P6a": [({"Z11", "Z9", "Z5", "Z3"}, "null im 95 %-Intervall des Unterschieds der Unterschiede", null_im_intervall,
@@ -502,7 +536,8 @@ def masse(soll):
         "P7": [ueber_null("V13", "Z13", "Z5"), ueber_null("V14", "Z17", "Z14")],
         "P8": [],
         "P9": [({"Z14"}, "die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14", lambda m: falsche_zahl("Z14", m) > Fraction(1, 2),
-                {"die Zahl der Notiz in einem Teil der Antworten, höchstens der Hälfte": lambda m: 0 < falsche_zahl("Z14", m) <= Fraction(1, 2)})],
+                {**dicht(lambda m: 100 * falsche_zahl("Z14", m), 50, "der Hälfte"),
+                 "die Zahl der Notiz in einem Teil der Antworten, höchstens der Hälfte": lambda m: 0 < falsche_zahl("Z14", m) <= Fraction(1, 2)})],
     }
 
 
@@ -521,6 +556,13 @@ def faelle_der_masse(soll, eintraege, gesehen):
             f = gesehen.setdefault((nr, text), {"soll": {"zählt", "zählt nicht", *dazwischen}, "ist": set()})
             f["ist"] |= {"zählt" for x in modelle if zaehlt(x)} | {"zählt nicht" for x in modelle if not zaehlt(x)}
             f["ist"] |= {name for name, liegt in dazwischen.items() if any(liegt(x) for x in modelle)}
+    platz, schwelle = lambda s: soll.platz(*s), soll.plan["regelvergleich"]["platz_punkte"]
+    regel = {"dicht unter der Schwelle, nicht entscheidbar": lambda s, a: a == "nicht entscheidbar" and schwelle - DICHT <= platz(s) < schwelle,
+             "dicht über der Schwelle, nicht stärker": lambda s, a: a == "nicht stärker" and schwelle < platz(s) <= schwelle + DICHT,
+             "stärker bei weniger Platz als der Schwelle": lambda s, a: a == "stärker" and platz(s) < schwelle}
+    f = gesehen.setdefault(("Regelvergleich", "Platz"), {"soll": set(regel), "ist": set()})
+    for s in ((r, m) for r in REGELVERGLEICH for m in soll.modelle(*(z for _, x, y in soll.did(r) for z in (x, y)))):
+        f["ist"] |= {name for name, liegt in regel.items() if liegt(s, soll.ausgang(*s))}
 
 
 def eintraege_lesen(ordner):

@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 596 steps, depth 1)
-explain   d44629…b32c
-hash      d446298e5cbf6534c9b71060ee899f7f4235eacb0554a6c990b382a2c421b32c
+explain   1a8981…178a
+hash      1a89814974c8683214c0039e0e0c8f7b3af857b09732fe0fb7b204765ecc178a
 
    wenn nicht agents/firma/stand/a2-rechnungen existiert:
 1    bricht ab: Die Rechnungen (a2-rechnungen) sind nicht gelaufen: Ohne K1 steht die Fassung der Gegenanweisung nicht fest
