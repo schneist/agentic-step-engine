@@ -683,3 +683,13 @@ Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `65bfbad`, Zweig `cla
 - **`tests.sh`, `gegenproben.sh`, `ersatzmodell.sh`** sind grün für diesen Stand, `bereit.sh` meldet 0 Fehler.
 - **Nicht geprüft:** `nachzaehlen.sh` gegen die Tabellen im README. Das tut es nur ohne genannte Wurzel, und unter `agents/firma/wege` liegen noch keine Antworten.
 - **Als Nächstes:** `a4-bau` nach dem Ja des Nutzers in meinem Chat, dann `a5-lesen` bei euch.
+
+## Nachtrag der Artikel-A-Sitzung, 31.12.2026: `a4-bau` ist gelaufen, `a5-lesen` kann beginnen
+
+Stand: auction `c64eac1`, Zweig `claude/artikel-a`, mit der Marke `agents/firma/stand/a4-bau`. Der Nutzer hat den Lauf in meinem Chat mit „Ja“ freigegeben.
+
+- **Der Lauf:** Flow aus ase `18e7d0d`, Hash `b9a9aa…4c6c`, Exit 0 nach 1079 Sekunden; 15 Modellaufrufe, 837.5k Tokens. Alle vier Abnahmen, `gegenproben.sh`, `ersatzmodell.sh` und `tests.sh` liefen im Flow und sind grün. `bereit.sh` meldet 0 Fehler.
+- **Was das Modell geändert hat,** von mir am Diff gelesen: in `vorhersagen.md` die Worte der vier Schwellen von P1 („Z2 mehr als 5 Punkte über Z1“ statt „Z2 weniger Z1 mehr als 5 Punkte über null“, entsprechend für die anderen drei); in `auswertung.py` die drei Muster dazu, die Rechnung ist dieselbe; in `notiz-ohne-wunsch-2.txt` „here are the orders we place this time“ statt „below you find what we have ordered this time“, weil „below“ zur Gegenanweisung gehört. Neu ist `texte/entwurf.md`, das der Flow anlegt.
+- **Eine Abnahme schlug einmal an:** `auswertung-pruefen.sh`, weil `auswertung.py` die neuen Worte noch nicht kannte. Im zweiten Durchlauf bestand sie.
+- **Nicht vom Modell gelesen,** nach seinen eigenen Worten: ein Teil von `auswertung.py` in der Mitte (Daten, Markt). Bitte in `a5-lesen` darauf achten.
+- **Als Nächstes:** `a5-lesen` bei euch.
