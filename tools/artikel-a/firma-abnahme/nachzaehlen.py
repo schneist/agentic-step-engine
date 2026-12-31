@@ -24,10 +24,11 @@ Schranken (L#33): kein Markt und keine Räumung über dem Optimum der Runde; wo 
 Warteschlange. Die eigenen Räumungen stehen in <wurzel>/auswertung/nachzaehlen/raeumungen.jsonl; ein Lauf, der abbrach, setzt dort fort.
 
 Ein Modell, das für eine Vorhersage zählt und keine Antworten hat (sein Weg ist nicht freigegeben), zählt nicht als „gilt“ und nicht als „gilt
-nicht“: Der Ausgang steht nur fest, wenn er derselbe ist, wie immer dieses Modell geantwortet hätte, sonst heißt die Vorhersage „offen“ (Vorschlag E16 des Plans).
+nicht“: Der Ausgang steht nur fest, wenn er derselbe ist, wie immer dieses Modell geantwortet hätte, sonst heißt die Vorhersage „offen“ (Entscheidung E16 des Plans).
 Nicht geprüft: ob regeln.cleared selbst das Optimum findet (beide Wege benutzen den Löser; Versuche 71 und 39 prüften ihn), und die Texte des README.
 """
 import copy
+import itertools
 import json
 import os
 import re
@@ -425,19 +426,16 @@ def vorhersagen(r):
     """{Nummer: (Ausgang, [Modelle, die zählen, je Eintrag])}"""
     out = {}
     for nr, eintraege in VORHERSAGEN.items():
-        gezaehlt, lagen, mit_platz, gleich = [], [], [], True
+        gezaehlt, je_eintrag = [], []
         for richtung, k, modelle, mass in eintraege:
             da = [m for m in modelle if r.hat(m, *ZELLEN_VON[nr])]
             ja, offen = [m for m in da if mass(r, m) in (True, "stärker")], [m for m in da if mass(r, m) == "nicht entscheidbar"]
             gezaehlt.append(ja)
             gut = (lambda x: x <= k) if richtung == "höchstens" else (lambda x: x >= k)
-            fehlen, platz_zaehlt = len(modelle) - len(da), nr in ("P6b", "P6c") and not gut(len(ja))
-            gleich &= gut(len(ja)) == gut(len(ja) + fehlen)
-            gleich &= not platz_zaehlt or gut(len(ja) + len(offen)) == gut(len(ja) + len(offen) + fehlen)
-            lagen.append(gut(len(ja)))
-            mit_platz.append(gut(len(ja) + len(offen)))
-        ausgang = "offen" if not gleich else "eingetroffen" if all(lagen) else "nicht entscheidbar" if nr in ("P6b", "P6c") and all(mit_platz) else "nicht eingetroffen"
-        out[nr] = (ausgang, gezaehlt)
+            # (gilt, gilt mit denen ohne Platz), wenn von den fehlenden Modellen keines, eines, … gezählt hätte (E16)
+            je_eintrag.append({(gut(len(ja) + f), nr in ("P6b", "P6c") and gut(len(ja) + len(offen) + f)) for f in range(len(modelle) - len(da) + 1)})
+        moeglich = {"eingetroffen" if all(g for g, _ in fall) else "nicht entscheidbar" if all(p for _, p in fall) else "nicht eingetroffen" for fall in itertools.product(*je_eintrag)}
+        out[nr] = (moeglich.pop() if len(moeglich) == 1 else "offen", gezaehlt)
     return out
 
 

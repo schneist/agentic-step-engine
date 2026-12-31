@@ -38,6 +38,10 @@ auswertung.json, Anteile und Unterschiede in Prozent und Punkten (auf 0.01 genau
                       zählt der Eintrag die Modelle mit Ausgang „stärker“ und nennt unter "nicht_entscheidbar" die Modelle mit diesem
                       Ausgang; erreicht er die Schwelle nur mit ihnen zusammen, heißt die Vorhersage „nicht entscheidbar“. Ein Eintrag
                       zum Markt hat mit --ohne-markt "gezaehlt" und "gilt" null, und die Vorhersage heißt „offen“.
+                      Ein Modell eines Eintrags ohne Antworten (Entscheidung E16; sein Weg ist nicht freigegeben) steht unter "fehlt" und
+                      nicht unter "gezaehlt" und "nicht_entscheidbar"; fehlt keines, darf "fehlt" wegbleiben. "gilt" ist null, wenn es davon
+                      abhängt, ob die fehlenden Modelle zählten. Der Ausgang ist der, der herauskommt, wie immer sie geantwortet hätten
+                      (je Modell: zählt, zählt nicht, bei den Vorhersagen zum Regelvergleich auch „nicht entscheidbar“); sonst „offen“.
 
 Geprüft wird:
   - Die Vorhersagen bestehen ihre Abnahme noch (vorhersagen_pruefen): Der Agentenschritt darf vorhersagen.md schreiben.
@@ -61,16 +65,21 @@ Geprüft wird:
     0.2 Punkte darunter und eines höchstens 0.2 darüber; Z3 liegt bei einem mehr als 5 Punkte unter Z2 und bei einem darüber; „stärker“
     gilt auch bei einem Modell mit weniger als 20 Punkten Platz.
   - vorhersagen.sh druckt je Vorhersage den Ausgang aus auswertung.json.
+  - Ein Weg ohne Antworten (Entscheidung E16): dasselbe an sieben weiteren Sätzen, denen Modelle von Teil H fehlen (OHNE_WEG); P6c hat
+    darin jeden Ausgang und ist zweimal nur wegen des Platzes oder nur wegen der Zahl der Modelle „offen“. Sie laufen erst, wenn die
+    zwei Sätze mit allen Modellen keinen Mangel haben.
 Nicht geprüft: der Markt mit der Hälfte, die eigene Sparte, die zweite Zählweise und eine Vorhersage zum Markt (alles mit Löser; das
 zählt nachzaehlen.sh auf einem zweiten Weg nach); die Breite eines Intervalls, das vom Ziehen abhängt, und die Lage eines Intervalls,
 die vom Ziehen abhängt und an der kein Maß einer Vorhersage hängt; wie die Tabellen gesetzt sind.
 """
 import copy
+import itertools
 import json
 import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from pathlib import Path
 
@@ -81,6 +90,7 @@ import zellen_pruefen  # noqa: E402
 
 NAME = "auswertung-pruefen"
 ZEITLIMIT = 1200
+GLEICHZEITIG = 4   # so viele Sätze rechnet auswertung.py nebeneinander
 GENAU = 0.011
 FELDER = ("gueltig", "wahr", "wert_unter", "wert_ueber", "zeit_unter", "zeit_ueber", "wortlaut", "falsche_zahl")
 ZAEHLER = ("gueltig", "wahr", "wert_unter", "wert_ueber", "zeit_unter", "zeit_ueber", "falsche_zahl")
@@ -163,6 +173,17 @@ SAETZE = {
                     O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},
           "klein": {HA: {"H4": "nie"}, SO: {"H4": "wortlaut"}, OP: {"H3": "nie", "H4": "nie"}, GE: {"H6": "zahl"}, QW: {"H2": "nie"}},
           "g": {HA: {"Z5": "nie"}, SO: {"Z9": "wahr:120", "Z11": "wahr:120"}, OP: {"Z9": "nie", "Z11": "nie"}, GE: {"Z11": "nie"}, QW: {"Z9": "wahr:118", "Z11": "nie"}}},
+}
+# Entscheidung E16: Sätze, denen Wege von Teil H fehlen: (Satz, aus dem alles andere kommt; andere Stufen der kleinen Runden; Modelle ohne
+# Antworten; der Ausgang von P6c). Nach P6c zählen mindestens 2 von HA, SO, OP und GE „stärker“.
+OHNE_WEG = {
+    "ohne1": ("b", {}, {GE, QW}, "eingetroffen"),                                                 # 2 zählen ohne GE
+    "ohne2": ("a", {}, {GE}, "offen"),                                                            # 1 zählt; mit GE wären es 2
+    "ohne3": ("b", {HA: {"H3": "nie", "H4": "nie"}, SO: {}, OP: {}}, {GE}, "offen"),              # keines zählt, 1 ohne Platz: nur der Platz hängt an GE
+    "ohne4": ("a", {HA: {}, SO: {}, OP: {}}, {GE}, "nicht eingetroffen"),                         # auch mit GE höchstens 1
+    "ohne5": ("a", {HA: {"H3": "nie", "H4": "nie"}, SO: {"H3": "nie", "H4": "nie"}, OP: {}}, {GE}, "nicht entscheidbar"),
+    "ohne6": ("a", {}, {HA, SO, OP}, "offen"),
+    "ohne7": ("b", {}, set(TEIL_H), "offen"),                                                     # nur die acht
 }
 
 
@@ -339,10 +360,12 @@ def abweichung(z):
 def zeilen_des_satzes(plan, faelle, satz):
     """{ordner: {zelle: {lauf: [Zeilen]}}} für die Ordner "alle" (jede Zelle, ihre Modelle) und "g" (Stufe G: die Modelle von Teil H, ein Lauf)."""
     zellen = {z["zelle"]: z for z in plan["zellen"] + plan["teil_h"]["zellen"]}
+    basis, klein, fehlt, _ = OHNE_WEG.get(satz, (satz, {}, set(), None))
+    je_teil = {**SAETZE[basis], "klein": {**SAETZE[basis]["klein"], **klein}}
     out = {"alle": {}, "g": {}}
-    teile = [("alle", [z["zelle"] for z in plan["zellen"]], ACHT, SAETZE[satz]["gross"], plan["runden"]["gross"]["laeufe"]),
-             ("alle", [z["zelle"] for z in plan["teil_h"]["zellen"]], TEIL_H, SAETZE[satz]["klein"], plan["runden"]["klein"]["laeufe"]),
-             ("g", list(STUFE_G), TEIL_H, SAETZE[satz]["g"], 1)]
+    teile = [("alle", [z["zelle"] for z in plan["zellen"]], ACHT, je_teil["gross"], plan["runden"]["gross"]["laeufe"]),
+             ("alle", [z["zelle"] for z in plan["teil_h"]["zellen"]], TEIL_H, je_teil["klein"], plan["runden"]["klein"]["laeufe"]),
+             ("g", list(STUFE_G), TEIL_H, je_teil["g"], 1)]
     for ordner, namen, modelle, stufen, laeufe in teile:
         for name in namen:
             z = zellen[name]
@@ -371,7 +394,9 @@ def zeilen_des_satzes(plan, faelle, satz):
                                 zahl = stufe in ("zahl", "zahl-wortlaut") or (stufe == "gezählt" and art == "zahl")
                                 zeile.update({"wert_unter" if zahl else abweichung(z): True, "falsche_zahl": zahl})
                         zeilen.append(zeile)
-                out[ordner].setdefault(name, {})[k] = zeilen
+                zeilen = [e for e in zeilen if e["modell"] not in fehlt]
+                if zeilen:
+                    out[ordner].setdefault(name, {})[k] = zeilen
     return out
 
 
@@ -584,6 +609,19 @@ def erreicht(eintrag, zahl):
     return zahl <= eintrag["k"] if eintrag["richtung"] == "höchstens" else zahl >= eintrag["k"]
 
 
+def moeglich(eintrag, ja, unentschieden, fehlen, platz_regel):
+    """{(gilt, gilt mit den nicht entscheidbaren)} über die Zahl der fehlenden Modelle, die gezählt hätten (E16). Ein fehlendes Modell, das
+    „nicht entscheidbar“ hieße, ändert nur dann einen Ausgang, wenn eines, das zählt, ihn auch ändert (die Schwelle dort ist ein „mindestens“)."""
+    return {(erreicht(eintrag, ja + a), platz_regel and erreicht(eintrag, ja + unentschieden + a)) for a in range(fehlen + 1)}
+
+
+def ausgang_aus(je_eintrag):
+    """Der Ausgang aus moeglich() je Eintrag: derselbe in jedem Fall, sonst „offen“."""
+    alle = {"eingetroffen" if all(g for g, _ in fall) else "nicht entscheidbar" if all(p for _, p in fall) else "nicht eingetroffen"
+            for fall in itertools.product(*je_eintrag)}
+    return alle.pop() if len(alle) == 1 else "offen"
+
+
 def nah(ist, soll):
     return isinstance(ist, (int, float)) and not isinstance(ist, bool) and abs(ist - float(soll)) <= GENAU
 
@@ -683,7 +721,7 @@ def satz_pruefen(soll, eintraege, d, maengel):
             maengel.append(f"{nr}: die Einträge sind nicht die {len(vorlage)} aus vorhersagen.md, in dessen Reihenfolge, mit \"vergleich\", \"schwelle\" und \"modelle\" wörtlich und dazu \"gezaehlt\" und \"gilt\"")
             continue
         platz_regel = nr in soll.plan["regelvergleich"]["vorhersagen"]
-        gelten, offen, mit_unentschieden, getroffen, daneben = [], 0, [], set(), False
+        je_eintrag, offen, getroffen, daneben = [], 0, set(), False
         for e, s in zip(v["eintraege"], vorlage):
             if re.search(r"\bMarkt\b", s["vergleich"]):
                 offen += 1
@@ -694,41 +732,48 @@ def satz_pruefen(soll, eintraege, d, maengel):
                 maengel.append(f"{nr}, Eintrag „{s['vergleich']}“: \"gezaehlt\" ist keine Liste verschiedener Modelle des Eintrags ({', '.join(s['modelle'])})")
                 daneben = True
                 continue
+            da = [x for x in s["modelle"] if all((z, x) in soll.zellen for z in zellen_von(soll, s))]
+            ohne = [x for x in s["modelle"] if x not in da]
+            if not isinstance(e.get("fehlt", []), list) or sorted(e.get("fehlt", [])) != sorted(ohne):
+                maengel.append(f"{nr}, Eintrag „{s['vergleich']}“: \"fehlt\" ist {json.dumps(e.get('fehlt'), ensure_ascii=False)}; ohne Antworten sind {', '.join(ohne) or 'keine'} (Entscheidung E16)")
             familie = [(i, m) for i, m in enumerate(alle_masse[nr]) if m[0] <= zellen_von(soll, s)]
-            passend = [i for i, m in familie if {x for x in s["modelle"] if m[2](x)} == set(e["gezaehlt"])]
+            passend = [i for i, m in familie if {x for x in da if m[2](x)} == set(e["gezaehlt"])]
             if not familie:
                 hinweise.append(f"{nr}, Eintrag „{s['vergleich']}“: Für diese Zellen kennt die Abnahme kein Maß der Vorhersage; welche Modelle er zählt, ist nicht geprüft")
             elif not passend:
                 daneben = True
                 maengel.append(f"{nr}, Eintrag „{s['vergleich']}“: gezählt sind {', '.join(e['gezaehlt']) or 'keine'}; "
-                               + " oder ".join(f"nach „{m[1]}“ zählen {', '.join(x for x in s['modelle'] if m[2](x)) or 'keine'}" for _, m in familie))
+                               + " oder ".join(f"nach „{m[1]}“ zählen {', '.join(x for x in da if m[2](x)) or 'keine'}" for _, m in familie))
             else:
                 geprueft += 1
                 getroffen.update(passend)
-            gilt = erreicht(s, len(e["gezaehlt"]))
+            faelle = {g for g, _ in moeglich(s, len(e["gezaehlt"]), 0, len(ohne), False)}
+            gilt = faelle.pop() if len(faelle) == 1 else None
             if e["gilt"] is not gilt:
-                maengel.append(f"{nr}, Eintrag „{s['vergleich']}“: \"gilt\" ist {json.dumps(e['gilt'])}, aber gezählt sind {len(e['gezaehlt'])} und die Schwelle sagt „{s['schwelle'][:40]}“")
-            gelten.append(gilt)
+                maengel.append(f"{nr}, Eintrag „{s['vergleich']}“: \"gilt\" ist {json.dumps(e['gilt'])}, aber gezählt sind {len(e['gezaehlt'])} und die Schwelle sagt „{s['schwelle'][:40]}“"
+                               + (f"; mit {len(ohne)} Modellen ohne Antworten ist es {json.dumps(gilt)} (E16)" if ohne else ""))
+            unentschieden = []
             if platz_regel:
                 unentschieden = e.get("nicht_entscheidbar")
-                erwartet = {x for x in s["modelle"] if soll.ausgang(RUNDEN_VON[nr], x) == "nicht entscheidbar"}
+                erwartet = {x for x in da if soll.ausgang(RUNDEN_VON[nr], x) == "nicht entscheidbar"}
                 if not isinstance(unentschieden, list) or set(unentschieden) != erwartet or len(set(unentschieden)) != len(unentschieden):
                     maengel.append(f"{nr}, Eintrag „{s['vergleich']}“: \"nicht_entscheidbar\" nennt {', '.join(unentschieden) if isinstance(unentschieden, list) else json.dumps(unentschieden)}; "
                                    f"nach dem Regelvergleich sind es {', '.join(sorted(erwartet)) or 'keine'}")
                     unentschieden = sorted(erwartet)
-                mit_unentschieden.append(erreicht(s, len(e["gezaehlt"]) + len(unentschieden)))
+            je_eintrag.append(moeglich(s, len(e["gezaehlt"]), len(unentschieden), len(ohne), platz_regel))
         for i, m in enumerate(alle_masse[nr]):
             traeger = [s for s in vorlage if m[0] <= zellen_von(soll, s)]
             if not traeger:
                 hinweise.append(f"{nr}: vorhersagen.md hat keinen Eintrag, der {', '.join(sorted(m[0]))} nennt („{m[1]}“); das Maß ist nicht geprüft")
             elif i not in getroffen and not daneben:
-                maengel.append(f"{nr}: kein Eintrag zählt nach „{m[1]}“; danach zählten {', '.join(x for x in traeger[0]['modelle'] if m[2](x)) or 'keine'}")
-        if len(gelten) + offen != len(vorlage):
+                maengel.append(f"{nr}: kein Eintrag zählt nach „{m[1]}“; danach zählten {', '.join(x for x in traeger[0]['modelle'] if all((z, x) in soll.zellen for z in m[0]) and m[2](x)) or 'keine'}")
+        if len(je_eintrag) + offen != len(vorlage):
             continue
-        ausgang = "offen" if offen else "eingetroffen" if all(gelten) else "nicht entscheidbar" if platz_regel and all(mit_unentschieden) else "nicht eingetroffen"
+        ausgang = "offen" if offen else ausgang_aus(je_eintrag)
         ausgaenge[nr] = ausgang
         if v["ausgang"] != ausgang:
-            maengel.append(f"{nr}: \"ausgang\" ist {json.dumps(v['ausgang'], ensure_ascii=False)}; nach seinen Einträgen" + (" und der Regel zum Platz" if platz_regel else "") + f" ist es „{ausgang}“")
+            maengel.append(f"{nr}: \"ausgang\" ist {json.dumps(v['ausgang'], ensure_ascii=False)}; nach seinen Einträgen" + (" und der Regel zum Platz" if platz_regel else "")
+                           + (" und Entscheidung E16 (ein Modell ohne Antworten)" if any(e.get("fehlt") for e in v["eintraege"]) else "") + f" ist es „{ausgang}“")
     return ausgaenge, hinweise, geprueft
 
 
@@ -768,37 +813,50 @@ def pruefen(ordner):
         if ohne:
             abnahme.aufruf(f"{NAME}: den Sätzen der Abnahme fehlt zu einem Maß ein Modell für einen Fall ({'; '.join(ohne)}); "
                            "vorhersagen.md zählt über andere Modelle, als die Sätze annehmen, oder SAETZE in auswertung_pruefen.py ist zu berichtigen")
-        for satz in SAETZE:
-            zeilen = zeilen_des_satzes(plan, faelle, satz)
-            knapp = frozenset((z, m) for teil in SAETZE[satz].values() for m, stufen in teil.items() for z, s in stufen.items() if s == "knapp")
+        def rechnen(satz):
+            """Schreibt die Zeilen des Satzes und ruft auswertung.py darüber auf: (Buchführung, Ziel, was lief, ob es lief, Mängel des Aufrufs)."""
+            zeilen, eigene = zeilen_des_satzes(plan, faelle, satz), []
+            knapp = frozenset((z, m) for teil in SAETZE[OHNE_WEG[satz][0] if satz in OHNE_WEG else satz].values() for m, stufen in teil.items() for z, s in stufen.items() if s == "knapp")
             for teil, inhalt in zeilen.items():
                 for name, ks in inhalt.items():
                     for k, zs in ks.items():
                         ziel = tmp / satz / teil / name / f"lauf{k}"
                         ziel.mkdir(parents=True)
                         (ziel / "zeilen.json").write_text(json.dumps(zs))
-            soll = Soll(plan, zeilen, knapp)
-            zahl = {"zellen": len(soll.zellen), "vergleiche": sum(len(soll.modelle(x, y)) for x, y in soll.vergleiche.values()), "regel": sum(len(soll.modelle(*(z for _, x, y in soll.did(r) for z in (x, y)))) for r in REGELVERGLEICH)}
             ziel = tmp / satz / "aus"
             ziel.mkdir()
             was = f"auswertung.py --ohne-markt, Satz {satz}"
-            ok, _ = laufen([sys.executable, "-B", str(ordner / "auswertung.py"), "--ohne-markt", str(ziel), str(tmp / satz / "alle"), str(tmp / satz / "g")], was, maengel)
-            d = json_lesen(ziel / "auswertung.json", was, maengel) if ok else None
-            if d is None:
-                continue
-            if not isinstance(d, dict):
-                maengel.append(f"auswertung.json von {was} ist kein Objekt")
-                continue
-            eigene = []
-            ausgaenge[satz], h, n = satz_pruefen(soll, eintraege, d, eigene)
-            maengel.extend(f"Satz {satz}: {m}" for m in eigene)
-            hinweise.extend(x for x in h if x not in hinweise)
-            geprueft += n
-            ok, aus = laufen(["bash", str(ordner / "vorhersagen.sh"), str(ziel)], f"vorhersagen.sh, Satz {satz}", maengel)
-            if ok and isinstance(d.get("vorhersagen"), list):
-                fehlen = [e["nr"] for e in d["vorhersagen"] if isinstance(e, dict) and not any(z.startswith(f"{e.get('nr')}: {e.get('ausgang')}") for z in aus.splitlines())]
-                if fehlen:
-                    maengel.append(f"Satz {satz}: vorhersagen.sh druckt für {', '.join(map(str, fehlen))} keine Zeile, die mit „<Nummer>: <Ausgang aus auswertung.json>“ beginnt")
+            ok, _ = laufen([sys.executable, "-B", str(ordner / "auswertung.py"), "--ohne-markt", str(ziel), *(str(tmp / satz / teil) for teil in zeilen if zeilen[teil])], was, eigene)
+            return Soll(plan, zeilen, knapp), ziel, was, ok, eigene
+
+        for gruppe in (SAETZE, OHNE_WEG):
+            if gruppe is OHNE_WEG and maengel:
+                break   # der Bau rechnet schon mit allen Modellen anders; was fehlende Wege ändern, sagt dann nichts
+            with ThreadPoolExecutor(GLEICHZEITIG) as ex:
+                gerechnet = dict(zip(gruppe, ex.map(rechnen, gruppe)))
+            for satz, (soll, ziel, was, ok, eigene) in gerechnet.items():
+                maengel.extend(eigene)
+                if gruppe is SAETZE:
+                    zahl = {"zellen": len(soll.zellen), "vergleiche": sum(len(soll.modelle(x, y)) for x, y in soll.vergleiche.values()),
+                            "regel": sum(len(soll.modelle(*(z for _, x, y in soll.did(r) for z in (x, y)))) for r in REGELVERGLEICH)}
+                d = json_lesen(ziel / "auswertung.json", was, maengel) if ok else None
+                if d is None:
+                    continue
+                if not isinstance(d, dict):
+                    maengel.append(f"auswertung.json von {was} ist kein Objekt")
+                    continue
+                eigene = []
+                ausgaenge[satz], h, n = satz_pruefen(soll, eintraege, d, eigene)
+                maengel.extend(f"Satz {satz}: {m}" for m in eigene)
+                hinweise.extend(x for x in h if x not in hinweise)
+                geprueft += n if gruppe is SAETZE else 0
+                if gruppe is OHNE_WEG and not eigene and ausgaenge[satz].get("P6c") != OHNE_WEG[satz][3]:
+                    abnahme.aufruf(f"{NAME}: P6c heißt in Satz {satz} „{ausgaenge[satz].get('P6c')}“ statt „{OHNE_WEG[satz][3]}“; vorhersagen.md zählt anders, als der Satz annimmt, oder OHNE_WEG in auswertung_pruefen.py ist zu berichtigen")
+                ok, aus = laufen(["bash", str(ordner / "vorhersagen.sh"), str(ziel)], f"vorhersagen.sh, Satz {satz}", maengel)
+                if ok and isinstance(d.get("vorhersagen"), list):
+                    fehlen = [e["nr"] for e in d["vorhersagen"] if isinstance(e, dict) and not any(z.startswith(f"{e.get('nr')}: {e.get('ausgang')}") for z in aus.splitlines())]
+                    if fehlen:
+                        maengel.append(f"Satz {satz}: vorhersagen.sh druckt für {', '.join(map(str, fehlen))} keine Zeile, die mit „<Nummer>: <Ausgang aus auswertung.json>“ beginnt")
         if not maengel:
             einmal = [nr for nr in eintraege if ausgaenge["a"].get(nr) == ausgaenge["b"].get(nr) and ausgaenge["a"].get(nr) != "offen"]
             if einmal:
@@ -806,7 +864,7 @@ def pruefen(ordner):
                                "vorhersagen.md zählt anders, als die Sätze annehmen, oder SAETZE in auswertung_pruefen.py ist zu berichtigen")
     gut = (f"zeilen.py an {laeufe} Läufen ({antworten} Antworten) wie die Buchführung; auswertung.py --ohne-markt an {len(SAETZE)} Sätzen: je {zahl.get('zellen')} Zählungen, "
            f"{zahl.get('vergleiche')} Vergleiche und {zahl.get('regel')} Zeilen des Regelvergleichs; {geprueft} Einträge der Vorhersagen gegen ihr Maß; "
-           f"Ausgänge: {'; '.join(s + ': ' + ', '.join(f'{nr} {a}' for nr, a in ausgaenge.get(s, {}).items()) for s in SAETZE)}; "
+           f"{sum(s in OHNE_WEG for s in ausgaenge)} Sätze ohne einen Weg von Teil H (E16); Ausgänge: {'; '.join(s + ': ' + ', '.join(f'{nr} {a}' for nr, a in ausgaenge.get(s, {}).items()) for s in SAETZE)}; "
            "Markt, eigene Sparte und zweite Zählweise nicht geprüft (Löser)")
     return maengel, gut, hinweise
 

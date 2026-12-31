@@ -351,7 +351,7 @@ auswertung)
     neuz auswertung-fragen; cp "$here/firma-abnahme-probe/fragen.py" "$b/fragen.py" || exit 2
     (cd "$k" && python3 -B agents/firma/fragen.py "$gutfragen") || { echo "test auswertung: die guten Fragen ließen sich nicht erzeugen"; exit 2; }
   fi
-  AG='auswertung-pruefen: zeilen.py an 5 Läufen (3866 Antworten) wie die Buchführung; auswertung.py --ohne-markt an 2 Sätzen: je 172 Zählungen, 154 Vergleiche und 18 Zeilen des Regelvergleichs; 30 Einträge der Vorhersagen gegen ihr Maß; Ausgänge: a: P1 eingetroffen, P2 eingetroffen, P3 eingetroffen, P4 eingetroffen, P5 eingetroffen, P6a eingetroffen, P6b eingetroffen, P6c nicht entscheidbar, P7 eingetroffen, P8 offen, P9 eingetroffen; b: P1 nicht eingetroffen, P2 nicht eingetroffen, P3 nicht eingetroffen, P4 nicht eingetroffen, P5 nicht eingetroffen, P6a nicht eingetroffen, P6b nicht eingetroffen, P6c eingetroffen, P7 nicht eingetroffen, P8 offen, P9 nicht eingetroffen; Markt, eigene Sparte und zweite Zählweise nicht geprüft (Löser), 0 Mängel'
+  AG='auswertung-pruefen: zeilen.py an 5 Läufen (3866 Antworten) wie die Buchführung; auswertung.py --ohne-markt an 2 Sätzen: je 172 Zählungen, 154 Vergleiche und 18 Zeilen des Regelvergleichs; 30 Einträge der Vorhersagen gegen ihr Maß; 7 Sätze ohne einen Weg von Teil H (E16); Ausgänge: a: P1 eingetroffen, P2 eingetroffen, P3 eingetroffen, P4 eingetroffen, P5 eingetroffen, P6a eingetroffen, P6b eingetroffen, P6c nicht entscheidbar, P7 eingetroffen, P8 offen, P9 eingetroffen; b: P1 nicht eingetroffen, P2 nicht eingetroffen, P3 nicht eingetroffen, P4 nicht eingetroffen, P5 nicht eingetroffen, P6a nicht eingetroffen, P6b nicht eingetroffen, P6c eingetroffen, P7 nicht eingetroffen, P8 offen, P9 nicht eingetroffen; Markt, eigene Sparte und zweite Zählweise nicht geprüft (Löser), 0 Mängel'
   fall gut && { neua a-gut; gut $A a-gut "$AG"; }
   # zwei Fassungen der Vorhersagen, die auch bestehen: ein Eintrag fehlt und einer hat Zellen, zu denen die Abnahme kein Maß kennt; ein Eintrag nennt seine Zellen über Vergleiche
   fall hinweise && { neua a-hinweise; sed -i '/^- Vergleich: Z2 gegen Z18 /d' "$b/vorhersagen.md"
@@ -452,6 +452,24 @@ auswertung)
     hat a-platz-vor-staerker 'Satz b: "regelvergleich": Runden gross, Qwen4-35B-A3B: "ausgang" ist "nicht entscheidbar", nach Abschnitt 3.4 des Plans „stärker“ (Unterschied der Unterschiede -19.83, Platz 19.83)'; }
   fall schwellen3 && { neua a-schwellen3; aw 'if satz == "a": P("P4")["gezaehlt"].remove("gpt-oss-120b")'
     einmal $A; hat a-90-dicht-darueber 'Satz a: P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5; nach'; }
+  # Entscheidung E16, ein Weg ohne Antworten: ein Bau, der abbricht, das fehlende Modell als „zählt nicht“ nimmt, immer „offen“ sagt, den
+  # Platz vergisst oder das fehlende Modell nicht nennt; und einer, der schon mit allen Modellen anders rechnet (dann laufen diese Sätze nicht)
+  fall ohne-weg && { neua a-ohne-weg
+    aw 'if satz == "ohne7": os._exit(3)'; aw 'if satz == "ohne1": A("P6c")["ausgang"] = "offen"'; aw 'if satz == "ohne2": A("P6c")["ausgang"] = "nicht entscheidbar"; P("P6c")["gilt"] = False'
+    aw 'if satz == "ohne3": A("P6c")["ausgang"] = "nicht eingetroffen"'; aw 'if satz == "ohne4": del P("P6c")["fehlt"]'; aw 'if satz == "ohne5": P("P6c")["nicht_entscheidbar"].append("gemini-hydrogen-low")'
+    aw 'if satz == "ohne6": P("P6c")["gezaehlt"].append("haiku")'
+    einmal $A; hat a-ohne-abbruch 'auswertung.py --ohne-markt, Satz ohne7 endet mit Exit 3'
+    hat a-ohne-immer-offen 'Satz ohne1: P6c: "ausgang" ist "offen"; nach seinen Einträgen und der Regel zum Platz und Entscheidung E16 (ein Modell ohne Antworten) ist es „eingetroffen“'
+    hat a-ohne-zaehlt-nicht 'Satz ohne2: P6c: "ausgang" ist "nicht entscheidbar"; nach seinen Einträgen und der Regel zum Platz und Entscheidung E16 (ein Modell ohne Antworten) ist es „offen“'
+    hat a-ohne-gilt '"gilt" ist false, aber gezählt sind 1 und die Schwelle sagt „mindestens 2 von 4, „stärker“ nach der R“; mit 1 Modellen ohne Antworten ist es null (E16)'
+    hat a-ohne-platz 'Satz ohne3: P6c: "ausgang" ist "nicht eingetroffen"; nach seinen Einträgen und der Regel zum Platz und Entscheidung E16 (ein Modell ohne Antworten) ist es „offen“'
+    hat a-ohne-fehlt 'Satz ohne4: P6c, Eintrag „HV3 gegen HV1“: "fehlt" ist null; ohne Antworten sind gemini-hydrogen-low (Entscheidung E16)'
+    hat a-ohne-unentschieden 'Satz ohne5: P6c, Eintrag „HV3 gegen HV1“: "nicht_entscheidbar" nennt haiku, sonnet, gemini-hydrogen-low; nach dem Regelvergleich sind es haiku, sonnet'
+    hat a-ohne-gezaehlt 'Satz ohne6: P6c, Eintrag „HV3 gegen HV1“: gezählt sind haiku; nach „„stärker“ nach der Regel zum Platz“ zählen keine'; }
+  fall ohne-erst-danach && { neua a-ohne-erst-danach; aw 'if satz == "a": P("P9")["gezaehlt"].append("qwen3-235b")'; aw 'if satz.startswith("ohne"): os._exit(3)'
+    einmal $A; hat a-ohne-erst-danach 'Satz a: P9, Eintrag „V8“: gezählt sind kimi-k2.5, glm-5, qwen3-235b'; n=$((n + 1)); case "$out" in *"Satz ohne"*) echo "test a-ohne-nicht-gelaufen: die Sätze ohne einen Weg liefen trotz der Mängel davor: $out"; exit 1;; esac; }
+  fall ohne-satz && { neua a-ohne-satz; grep -q '"ohne2": ("a", {}, {GE}, "offen")' "$k/agents/firma-abnahme/auswertung_pruefen.py" && sed -i 's/"ohne2": ("a", {}, {GE}, "offen")/"ohne2": ("b", {}, {GE}, "offen")/' "$k/agents/firma-abnahme/auswertung_pruefen.py" || { echo "test a-ohne-satz: der Satz ließ sich nicht ändern"; exit 2; }
+    rot $A a-ohne-satz 'P6c heißt in Satz ohne2 „eingetroffen“ statt „offen“' 2; }
   # die Sätze der Abnahme selbst (L#150): fehlt einem Maß ein Fall, prüft die Abnahme nichts
   fall saetze-fall && { neua a-saetze-fall; grep -q 'O: {"Z1": "knapp",' "$k/agents/firma-abnahme/auswertung_pruefen.py" && sed -i 's/O: {"Z1": "knapp",/O: {"Z1": "nie",/' "$k/agents/firma-abnahme/auswertung_pruefen.py" || { echo "test a-saetze-fall: der Satz ließ sich nicht ändern"; exit 2; }
     rot $A a-saetze-fall 'den Sätzen der Abnahme fehlt zu einem Maß ein Modell für einen Fall (P1, „Z2 mehr als 5 Punkte über Z1“: mit der Zahl über 5 Punkten, aus wenigen Runden' 2; }

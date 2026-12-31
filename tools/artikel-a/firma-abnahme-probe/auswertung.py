@@ -9,6 +9,7 @@ Ohne --ohne-markt endet es mit Exit 2: Den Markt mit der Hälfte und die eigene 
 Intervalle: 2000 Ziehungen der Runden mit festem Anfang, die Zellen eines Vergleichs auf denselben Ziehungen; „alle zugleich“ bei 0.05
 geteilt durch die Zahl der Modelle des Vergleichs.
 """
+import itertools
 import json
 import re
 import sys
@@ -117,7 +118,7 @@ class Rechnung:
 
 
 def vorhersagen(r):
-    out, nr = [], None
+    out, nr, da = [], None, {m for _, m in r.zellen}
     for zeile in (HIER / "vorhersagen.md").read_text().split("\n"):
         if zeile.startswith("## "):
             nr = zeile[3:].strip()
@@ -129,23 +130,31 @@ def vorhersagen(r):
         richtung, k = s.group(1) or "alle", int(s.group(2) or s.group(4))
         modelle = [x.strip() for x in m.group(3).split(",")]
         e = {"vergleich": m.group(1), "schwelle": m.group(2), "modelle": modelle, "gezaehlt": None, "gilt": None}
-        urteile = {x: r.zaehlt(nr, m.group(1), m.group(2), x) for x in modelle}
+        platz_regel = nr in r.plan["regelvergleich"]["vorhersagen"]
+        fehlt = [x for x in modelle if x not in da]   # ohne Antworten, weil der Weg nicht freigegeben ist (Entscheidung E16)
+        urteile = {x: r.zaehlt(nr, m.group(1), m.group(2), x) for x in modelle if x not in fehlt}
+        if fehlt:
+            e["fehlt"] = fehlt
         if None not in urteile.values():
             def erreicht(zahl):
                 return zahl <= k if richtung == "höchstens" else zahl >= k
-            e["gezaehlt"] = [x for x in modelle if urteile[x]]
-            e["gilt"] = erreicht(len(e["gezaehlt"]))
-            if nr in r.plan["regelvergleich"]["vorhersagen"]:
+            e["gezaehlt"], unentschieden = [x for x in modelle if urteile.get(x)], 0
+            je = {erreicht(len(e["gezaehlt"]) + a) for a in range(len(fehlt) + 1)}
+            e["gilt"] = je.pop() if len(je) == 1 else None
+            if platz_regel:
                 v = re.findall(r"HV\d+|V\d+", m.group(1))
-                e["nicht_entscheidbar"] = [x for x in modelle if r.regel("gross" if "V10" in v else "klein", x)["ausgang"] == "nicht entscheidbar"]
-                e["mit"] = erreicht(len(e["gezaehlt"]) + len(e["nicht_entscheidbar"]))
+                e["nicht_entscheidbar"] = [x for x in modelle if x not in fehlt and r.regel("gross" if "V10" in v else "klein", x)["ausgang"] == "nicht entscheidbar"]
+                unentschieden = len(e["nicht_entscheidbar"])
+            # was herauskäme, wenn von den fehlenden a zählten und b nicht entscheidbar wären: (gilt, gilt mit den nicht entscheidbaren)
+            e["faelle"] = {(erreicht(len(e["gezaehlt"]) + a), platz_regel and erreicht(len(e["gezaehlt"]) + unentschieden + a + b))
+                           for a in range(len(fehlt) + 1) for b in range(len(fehlt) - a + 1)}
         out[-1]["eintraege"].append(e)
     for v in out:
         es = v["eintraege"]
-        v["ausgang"] = ("offen" if any(e["gilt"] is None for e in es) else "eingetroffen" if all(e["gilt"] for e in es)
-                        else "nicht entscheidbar" if all(e.get("mit") for e in es) else "nicht eingetroffen")
-        for e in es:
-            e.pop("mit", None)
+        faelle = [e.pop("faelle", None) for e in es]
+        moeglich = {"offen"} if None in faelle else {
+            "eingetroffen" if all(g for g, _ in f) else "nicht entscheidbar" if all(p for _, p in f) else "nicht eingetroffen" for f in itertools.product(*faelle)}
+        v["ausgang"] = moeglich.pop() if len(moeglich) == 1 else "offen"
     return out
 
 

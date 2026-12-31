@@ -546,6 +546,7 @@ def bloecke():
         "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
         "markt": {"partner": p | ph, "ohne": ohne_partner, "warteschlange": WARTESCHLANGE, "ziehungen": ZIEHUNGEN, "startwert": STARTWERT},
         "lesart": LESART,
+        "ohne_antworten": OHNE_ANTWORTEN,
         "vorhersagen": [{"nr": nr, "zu": zu, "text": text} for nr, zu, text in vorhersagen(n)],
         "umfang": [{"abschnitt": name, "woerter": w} for name, w in UMFANG],
         "grenze": GRENZE,
@@ -557,6 +558,8 @@ def bloecke():
 ZIEHUNGEN, STARTWERT = 40000, 71  # wie DRAWS und SEED in agents/intervalle.py von auction; zum Startwert kommt die Zahl der Runden
 WARTESCHLANGE = {"gross": "agents/round40/vergleich.json", "klein": "agents/round39/vergleich.json"}
 LESART = {"ganzes Intervall": ["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8"], "Zahl selbst": ["P1", "P4", "P9"]}  # P4: erster Satz die Zahl, zweiter das Intervall
+# Entscheidung E16 (31.12.2026): ein Modell, über das eine Vorhersage zählt, ohne Antworten, weil sein Weg nicht freigegeben ist
+OHNE_ANTWORTEN = "Schwelle und Modelle bleiben; „offen“, wenn der Ausgang vom fehlenden Modell abhängt"
 # Die Worte, an denen eine Vorhersage zählt (L#148). Ein Satzteil (bis zum Punkt oder Strichpunkt) mit einer Zahl und ihrer Einheit zählt mit der
 # Zahl selbst; sonst zählt ein vergleichendes Wort mit dem ganzen 95 %-Intervall. Ein neues Wort kommt erst hierher und unter LESART, dann in den Text.
 WORTE = {"Zahl selbst": [r"mehr als \d+ Punkte", r"\bin \d+ %", r"mehr als der Hälfte"],

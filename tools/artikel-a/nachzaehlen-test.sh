@@ -34,7 +34,7 @@ exec(sys.argv[2])
 json.dump(D, open(sys.argv[1], "w"), ensure_ascii=False)
 PY
 }
-faelle=${*:-gut alles zaehlungen intervalle markt eigen vorhersagen form roh raeumungen readme1 readme2 schranke1 schranke2 ohne ohne2 ohne3 grenze doppelt aufruf}
+faelle=${*:-gut alles zaehlungen intervalle markt eigen vorhersagen form roh raeumungen readme1 readme2 schranke1 schranke2 ohne ohne2 ohne3 ohne4 grenze doppelt aufruf}
 [ -f "$g/ablage.jsonl" ] || { neu ablage; lauf; cp "$a" "$g/ablage.jsonl" || { echo "nachzaehlen-test: kein erster Lauf: $(printf '%s\n' "$out" | tail -3)"; exit 2; }; rm -rf "$d/ablage"; }
 for fall in $faelle; do neu "$fall"; case "$fall" in
 gut) lauf; hat gut '0 Abweichungen' 0; hat gut-readme 'Zeilen im README' 0; hat gut-stichprobe '0 fehlten in raeumungen.jsonl' 0;;
@@ -119,13 +119,16 @@ z[2] += 100000 if sys.argv[2] == "schranke1" else -1
 open(sys.argv[1], "w").write("".join(json.dumps(z) + "\n" for z in zz))
 PY
   lauf; [ "$fall" = schranke1 ] && hat schranke-optimum 'liegt über dem Optimum' 2 || hat schranke-wahr 'melden alle wahr, ist der Überschuss ' 2;;
-ohne|ohne2|ohne3) # ein Weg nicht freigegeben: P6c zählt über ein Modell weniger; ohne, ohne3: Der Ausgang hängt an ihm („stärker“; Platz), ohne2: nicht
+ohne|ohne2|ohne3|ohne4) # ein Weg nicht freigegeben (E16): P6c zählt über ein Modell weniger; ohne, ohne3: Der Ausgang hängt an ihm („stärker“; Platz), ohne2: nicht;
+  # ohne4: ein Eintrag hängt an ihm, ein zweiter gilt in keinem Fall, also auch die Vorhersage nicht
   rm -rf "$w/gemini"; printf 'gemini/serie: Probe, 31.12.\ngemini/stufe-g: Probe, 31.12.\n' > "$w/ohne.txt"
   aendern 'for was in ("zellen", "wortlaute", "vergleiche", "regelvergleich", "markt", "markt_zweite", "sparte"): D[was] = [e for e in D[was] if e["modell"] != "gemini-hydrogen-low"]
 p = next(v for v in D["vorhersagen"] if v["nr"] == "P6c"); p["eintraege"][0]["gezaehlt"] = [m for m in p["eintraege"][0]["gezaehlt"] if m != "gemini-hydrogen-low"]; p["ausgang"] = "offen"'
   [ "$fall" = ohne ] && sed -i 's/"P6c": \[("mindestens", 2,/"P6c": [("mindestens", 1,/' "$k/agents/firma-abnahme/nachzaehlen.py"
-  [ "$fall" = ohne2 ] || sed -i 's/self.platz(satz, modell) < 20 /self.platz(satz, modell) < 50 /' "$k/agents/firma-abnahme/nachzaehlen.py"
+  [ "$fall" = ohne4 ] && sed -i 's/"P6c": \[("mindestens", 2,/"P6c": [("mindestens", 5, ("haiku", "sonnet", "opus"), lambda r, m: r.ausgang("klein", m)), ("mindestens", 1,/' "$k/agents/firma-abnahme/nachzaehlen.py"
+  case "$fall" in ohne2|ohne4) ;; *) false;; esac || sed -i 's/self.platz(satz, modell) < 20 /self.platz(satz, modell) < 50 /' "$k/agents/firma-abnahme/nachzaehlen.py"
   lauf agents/firma/wege; if [ "$fall" = ohne3 ]; then hat ohne-platz-offen 'P6c offen' ; elif [ "$fall" = ohne ]; then hat ohne-offen 'P6c offen'
+  elif [ "$fall" = ohne4 ]; then grep -q '"mindestens", 5, ("haiku"' "$k/agents/firma-abnahme/nachzaehlen.py" || exit 2; hat ohne-mehrere 'P6c: „offen“, nachgezählt „nicht eingetroffen“'
   else hat ohne-entschieden 'P6c: „offen“, nachgezählt „nicht eingetroffen“'; aendern 'next(v for v in D["vorhersagen"] if v["nr"] == "P6c")["ausgang"] = "nicht eingetroffen"'
     lauf agents/firma/wege; hat ohne-gut '0 Abweichungen' 0; hat ohne-genannt '(nicht freigegeben: gemini/serie, gemini/stufe-g)' 0; fi;;
 grenze) # Zahl der Modelle genau an der Schwelle einer Vorhersage: „höchstens k“ und „mindestens k“ schließen k ein
