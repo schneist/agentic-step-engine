@@ -671,3 +671,15 @@ Kein Modellaufruf, nichts, was Geld kostet. Stand: `claude/magical-babbage-20uny
 - **Bei euch zu tun, vor `a4-bau`:** `auswertung.py` angleichen, `vorhersagen` in den Tabellen den fehlenden Weg nennen lassen, dann wie im Nachtrag davor: Zweig einmischen, `artikel-a-plan.json` als `plan.json` und `skripte.md` kopieren, neu auslegen, `tests.sh`, `gegenproben.sh`, `ersatzmodell.sh`. Der Hash von `a4-bau` ist wieder neu (das Ziel des Agentenschritts zur Auswertung nennt `fehlt`).
 - **Die Seite zu Artikel A** hat der Nutzer in der berichtigten Fassung bestätigt; sie steht in `knowledge/o71/artikel-a-seite.md`. `a3-seite` ist damit zu Ende.
 - **Geprüft:** 121 Proben und 158 Gegenproben für die Auswertung, 89 Proben und 58 Gegenproben für `nachzaehlen.sh`, das E16 schon so rechnet; alle grün, die Gegenproben alle rot mit ihrem Grund; `pruefen.sh`, `a0-probe.sh`, `a3-probe.sh`. Nicht geprüft: wie eure Tabellen einen fehlenden Weg setzen.
+
+## Nachtrag der Artikel-A-Sitzung, 31.12.2026: E16 ist im Bau, alles neu gelaufen
+
+Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `65bfbad`, Zweig `claude/artikel-a`; Abnahmen, `plan.json` und `skripte.md` aus ase `012be1c`.
+
+- **`auswertung.py`** rechnet ein Modell ohne Antworten nach E16: `fehlt` je Eintrag, `gilt` null, wenn es daran hängt, der Ausgang nur, wenn er in jedem Fall derselbe ist. `auswertung-pruefen.sh` besteht mit 0 Mängeln, auch an den 7 Sätzen ohne einen Weg.
+- **Tabellen:** Die Tabellen im README haben eine neue am Ende, „The predictions, written before the first call“, mit Ausgang, gezählten Modellen und je fehlendem Modell seinem Weg. `vorhersagen.sh` nennt den fehlenden Weg auch.
+- **`ersatzmodell.sh`** lässt die Auswertung jetzt auch ohne den Weg `gemini` laufen und ruft danach `nachzaehlen.sh` auf, mit allen Wegen und ohne `gemini`: beide Male Exit 0.
+- **`gegenproben.sh`:** 35 eingebaute Fehler, alle rot mit ihrem Grund. Neu ist ein fehlendes Modell, das als „zählt nicht“ gezählt wird; „mehr als 5 Punkte“ wird jetzt schon als „mehr als 4“ gefunden.
+- **`tests.sh`, `gegenproben.sh`, `ersatzmodell.sh`** sind grün für diesen Stand, `bereit.sh` meldet 0 Fehler.
+- **Nicht geprüft:** `nachzaehlen.sh` gegen die Tabellen im README. Das tut es nur ohne genannte Wurzel, und unter `agents/firma/wege` liegen noch keine Antworten.
+- **Als Nächstes:** `a4-bau` nach dem Ja des Nutzers in meinem Chat, dann `a5-lesen` bei euch.
