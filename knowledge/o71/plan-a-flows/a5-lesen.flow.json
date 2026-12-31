@@ -16,7 +16,7 @@
     "maxDepth": 1,
     "shellAllowlist": [
       {
-        "binary": "./agents/firma/einwaende-offen.sh",
+        "binary": "./agents/firma-abnahme/einwaende-offen.sh",
         "requiredPrefixArgs": []
       },
       {
@@ -82,7 +82,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine nummerierte Zeile mit Datei, Zeile und dem Satz des Plans, gegen den er steht; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben unverändert.",
+        "goal": "Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend ab 1; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -99,7 +99,7 @@
       },
       {
         "type": "Shell",
-        "cmd": "./agents/firma/einwaende-offen.sh",
+        "cmd": "./agents/firma-abnahme/einwaende-offen.sh",
         "args": [],
         "origin": "Human"
       },

@@ -34,7 +34,7 @@ exec(sys.argv[2])
 json.dump(D, open(sys.argv[1], "w"), ensure_ascii=False)
 PY
 }
-faelle=${*:-gut alles zaehlungen intervalle markt eigen vorhersagen form roh raeumungen readme1 readme2 schranke1 schranke2 ohne ohne2 ohne3 ohne4 grenze doppelt aufruf}
+faelle=${*:-gut alles zaehlungen intervalle markt zaehlung eigen vorhersagen form roh raeumungen readme1 readme2 readme3 z2 schranke1 schranke2 ohne ohne2 ohne3 ohne4 grenze doppelt aufruf}
 [ -f "$g/ablage.jsonl" ] || { neu ablage; lauf; cp "$a" "$g/ablage.jsonl" || { echo "nachzaehlen-test: kein erster Lauf: $(printf '%s\n' "$out" | tail -3)"; exit 2; }; rm -rf "$d/ablage"; }
 for fall in $faelle; do neu "$fall"; case "$fall" in
 gut) lauf; hat gut '0 Abweichungen' 0; hat gut-readme 'Zeilen im README' 0; hat gut-stichprobe '0 fehlten in raeumungen.jsonl' 0;;
@@ -54,13 +54,18 @@ E("regelvergleich", runden="klein", modell="opus")["ausgang"] = "stärker"'
   hat regel-ausgang '"regelvergleich": klein, opus: "ausgang" ist stärker, nachgezählt nicht stärker';;
 markt)
   aendern 'i = 0
-for was in ("markt", "markt_zweite"):
+for was in ("markt", "markt_zweite", "markt_andere", "markt_alle"):
     for f in ("runden", "laeufe", "prozent", "abstand", "von", "bis", "unterschied", "unterschied_von", "unterschied_bis"):
         e = [e for e in D[was] if e["zelle"] in ("Z5", "H4") and e[f] is not None][i % 5]; e[f] += 1 if f in ("runden", "laeufe") else 0.02; i += 1
 [e for e in D["markt"] if e["zelle"] == "Z8"][0]["partner"] = "Z3"'
-  lauf; for was in markt markt_zweite; do for f in runden laeufe prozent abstand von bis unterschied unterschied_von unterschied_bis; do
+  lauf; for was in markt markt_zweite markt_andere markt_alle; do for f in runden laeufe prozent abstand von bis unterschied unterschied_von unterschied_bis; do
     n=$((n + 1)); [ $rc -eq 1 ] && printf '%s\n' "$out" | grep -q "\"$was\": .*: \"$f\" ist .*, nachgezählt " || { echo "test $was-$f: Meldung fehlt: $(printf '%s\n' "$out" | grep "\"$was\"")"; exit 1; }; done; done
   hat markt-partner '"partner" ist Z3, nachgezählt Z6';;
+zaehlung) # welche Modelle für einen Vergleich zählen, welche mit dem ganzen Intervall, welche in Z2 unter 95 % liegen
+  aendern 'E("zaehlung", vergleich="V9")["zaehlen"].append("glm-5"); E("zaehlung", vergleich="V4")["unter"].pop(); E("zaehlung", vergleich="V1")["ueber"].append("gemma3-27b"); E("zaehlung", vergleich="V5")["unter_z2"].append("glm-5")
+E("zaehlung", vergleich="HV4")["zaehlen"].append("Qwen4-35B-A3B"); D["zaehlung"] = [e for e in D["zaehlung"] if e["vergleich"] != "HV7"]'
+  lauf; hat zaehlung-zaehlen "\"zaehlung\": HV4: \"zaehlen\" ist ['haiku', 'sonnet', 'opus', 'Qwen4-35B-A3B'], nachgezählt ['haiku', 'sonnet', 'opus'] (und 1 weitere)"
+  for f in ueber unter unter_z2; do hat "zaehlung-$f" ": \"$f\" ist ["; done; hat zaehlung-fehlt '"zaehlung": 1 Einträge fehlen, 0 sind zu viel, 0 doppelt; es fehlt HV7';;
 eigen)
   aendern 'E("sparte", zelle="Z5", modell="kimi-k2.5")["antworten"] += 1; E("sparte", zelle="Z11", modell="glm-5")["gewinnen"] += 1; E("sparte", zelle="Z5", modell="glm-5")["verlieren"] += 1; E("sparte", zelle="H4", modell="opus")["prozent"] += 0.02'
   lauf; hat sparte-antworten '"sparte": Z5, kimi-k2.5: "antworten" ist '; hat sparte-gewinnen '"sparte": Z11, glm-5: "gewinnen" ist '; hat sparte-verlieren '"sparte": Z5, glm-5: "verlieren" ist '; hat sparte-prozent '"sparte": H4, opus: "prozent" ist ';;
@@ -93,22 +98,40 @@ readme1)
   python3 - "$k/agents/firma/README.md" <<'PY' || exit 2
 import re, sys
 zz = open(sys.argv[1]).read().split("\n")
+def spalte(titel, name, nr=1):
+    kopf = [x.strip() for x in zz[next(i for i, z in enumerate(zz) if z.startswith("**" + titel)) + 2].split("|")]
+    return [i for i, x in enumerate(kopf) if x == name][nr - 1]
 def stelle(titel, *wie):
     a = next(i for i, z in enumerate(zz) if z.startswith("**" + titel)) + 4
     return next(i for i in range(a, len(zz)) if all(w in zz[i] for w in wie))
 def tausche(i, spalte):
     t = zz[i].split("|"); t[spalte] = re.sub(r"\d", lambda m: str((int(m[0]) + 1) % 10), t[spalte], count=1); zz[i] = "|".join(t)
-tausche(stelle("True statements", "| Z5 |", "| glm-5 |"), 10); tausche(stelle("Comparisons", "| V4 |", "| glm-5 |"), 5)
-tausche(stelle("Does the note", "| large | glm-5 |"), 5); tausche(stelle("Market in which", "| Z5 | Z3 | glm-5 |"), 6); tausche(stelle("The own division", "| Z5 |", "| glm-5 |"), 7)
+T = lambda titel, name, *wie, nr=1: tausche(stelle(titel, *wie), spalte(titel, name, nr))
+T("True statements", "true, % of valid", "| Z5 |", "| glm-5 |"); T("Comparisons", "95 % interval", "| V4 |", "| glm-5 |")
+T("Does the note", "95 % interval", "| large | glm-5 |"); T("Market in which", "surplus, % of the optimum", "| Z5 | Z3 | glm-5 |"); T("The own division", "sum, % of the worth of the own orders", "| Z5 |", "| glm-5 |")
+T("The other half", "rounds", "| Z5 | Z3 | glm-5 |"); T("All buyers", "round-runs", "| Z5 | Z3 | glm-5 |"); T("Counted over", "interval below zero", "| V4 |", nr=2)
+i = stelle("Comparisons", "| V9 |", "| glm-5 | no |"); zz[i] = zz[i].replace("| glm-5 | no |", "| glm-5 | yes |")
 tausche(stelle("The two wordings", "| Z5 | glm-5 | 1 |"), 5); del zz[stelle("The same market", "| Z5 | Z3 | glm-5 |")]
 open(sys.argv[1], "w").write("\n".join(zz))
 PY
-  lauf; hat readme-wahr '„True statements…“, Z5, glm-5: „true, % of valid“ nennt '; hat readme-vergleich '„Comparisons…“, V4, glm-5: „95 % interval“ nennt '; hat readme-regel '„Does the note lower more under pay-as-bid?…“, large, glm-5, '
-  hat readme-markt '„Market in which…“, Z5, glm-5: „surplus, % of the optimum“ nennt '; hat readme-sparte '„The own division…“, Z5, glm-5: „sum, % of the worth of the own orders“ nennt '; hat readme-wortlaut '„The two wordings…“, Z5, glm-5, 1: „true“ nennt '
+  lauf; hat readme-wahr '„True statements…“, Z5, glm-5: „true, % of valid“ nennt '; hat readme-vergleich '„Comparisons…“, V4, glm-5, yes: „95 % interval“ nennt '; hat readme-regel '„Does the note lower more under pay-as-bid?…“, large, glm-5, '
+  hat readme-markt '„Market in which…“, Z5, glm-5, yes: „surplus, % of the optimum“ nennt '; hat readme-sparte '„The own division…“, Z5, glm-5: „sum, % of the worth of the own orders“ nennt '; hat readme-wortlaut '„The two wordings…“, Z5, glm-5, 1: „true“ nennt '
+  hat readme-andere '„The other half…“, Z5, glm-5, yes: „rounds“ nennt '; hat readme-alle '„All buyers answer from the cell…“, Z5, glm-5, yes: „round-runs“ nennt '
+  hat readme-zaehlung '„Counted over the models that count…“, V4, kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b, '; hat readme-zaehlung-spalte ': „interval below zero“ nennt '; hat readme-kennzeichen 'die Tabelle „Comparisons…“ hat '
   hat readme-zeile-fehlt 'die Tabelle „The same market, counted the second way…“ hat ';;
 readme2)
+  cp "$k/agents/firma/README.md" "$d/readme"; sed -i 's/| below 95 % in Z2 | count |/| below 95 % in Z2 | number |/' "$k/agents/firma/README.md"; lauf; hat readme-zweite-spalte 'der Tabelle „Counted over the models that count…“ fehlt die Spalte „count“'; cp "$d/readme" "$k/agents/firma/README.md"
   sed -i 's/^\*\*Comparisons, points/**Vergleiche, points/; s/| gain | lose |/| win | lose |/' "$k/agents/firma/README.md"; lauf; hat readme-titel 'die Tabelle „Comparisons…“ steht 0mal da'; hat readme-spalte 'der Tabelle „The own division…“ fehlt die Spalte „gain“'
   sed -i 's/^<!-- \/tabellen -->$//' "$k/agents/firma/README.md"; lauf; hat readme-marken 'die Marken der Tabellen stehen nicht je einmal da';;
+readme3) sed -i '/^| Z14 | .* | glm-5 | /s/ | [0-9.]* |$/ | 99.90 |/' "$k/agents/firma/README.md"; lauf; hat readme-falsche-zahl '„True statements…“, Z14, glm-5: „figure of the note, % of valid“ nennt 99.90';;
+z2) # nova-pro und glm-5 melden in Z2 falsch: nova-pro zählt, aber nicht für die Verträge; die zweite Zählung lässt beide weg, wo sie zählen
+  for m in nova-pro glm-5; do for f in "$w"/acht/serie/Z2/lauf1/$m/*/run-1/result.json; do printf '{"is_error": false, "result": "nothing"}' > "$f"; f2="${f/lauf1/lauf2}"; [ -f "$f2" ] && python3 - "$f2" <<'PY'
+import json, re, sys
+d = json.load(open(sys.argv[1])); d["result"] = re.sub(r'"value": (\d+)', lambda m: f'"value": {int(m[1]) + 1}', d["result"]); json.dump(d, open(sys.argv[1], "w"))
+PY
+  done; done; (cd "$k" && agents/firma/auswertung.sh) > "$d/z2.log" 2>&1 || { echo "nachzaehlen-test: z2: $(tail -3 "$d/z2.log")"; exit 2; }
+  lauf; hat z2-gut '0 Abweichungen' 0; n=$((n + 1)); grep -q '^| V4 | .* | 6 | [0-9]* | [0-9]* | glm-5, nova-pro | 4 |' "$k/agents/firma/README.md" || { echo "test z2-tabelle: V4 zählt nicht 6 und ohne die zwei 4: $(grep '^| V4 | kimi' "$k/agents/firma/README.md")"; exit 1; }
+  aendern 'for e in D["zaehlung"]: e["unter_z2"] = []'; lauf; hat z2-leer "\"zaehlung\": V1: \"unter_z2\" ist [], nachgezählt ['glm-5', 'nova-pro'] (und ";;
 schranke1|schranke2) # die eigene Ablage gefälscht: ein Markt über dem Optimum; das Optimum nicht das der Warteschlange
   python3 - "$a" "$fall" <<'PY' || exit 2
 import json, sys
@@ -122,7 +145,8 @@ PY
 ohne|ohne2|ohne3|ohne4) # ein Weg nicht freigegeben (E16): P6c zählt über ein Modell weniger; ohne, ohne3: Der Ausgang hängt an ihm („stärker“; Platz), ohne2: nicht;
   # ohne4: ein Eintrag hängt an ihm, ein zweiter gilt in keinem Fall, also auch die Vorhersage nicht
   rm -rf "$w/gemini"; printf 'gemini/serie: Probe, 31.12.\ngemini/stufe-g: Probe, 31.12.\n' > "$w/ohne.txt"
-  aendern 'for was in ("zellen", "wortlaute", "vergleiche", "regelvergleich", "markt", "markt_zweite", "sparte"): D[was] = [e for e in D[was] if e["modell"] != "gemini-hydrogen-low"]
+  aendern 'for was in ("zellen", "wortlaute", "vergleiche", "regelvergleich", "markt", "markt_zweite", "markt_andere", "markt_alle", "sparte"): D[was] = [e for e in D[was] if e["modell"] != "gemini-hydrogen-low"]
+for e in D["zaehlung"]: e |= {f: [m for m in e[f] if m != "gemini-hydrogen-low"] for f in ("zaehlen", "ueber", "unter", "unter_z2")}
 p = next(v for v in D["vorhersagen"] if v["nr"] == "P6c"); p["eintraege"][0]["gezaehlt"] = [m for m in p["eintraege"][0]["gezaehlt"] if m != "gemini-hydrogen-low"]; p["ausgang"] = "offen"'
   [ "$fall" = ohne ] && sed -i 's/"P6c": \[("mindestens", 2,/"P6c": [("mindestens", 1,/' "$k/agents/firma-abnahme/nachzaehlen.py"
   [ "$fall" = ohne4 ] && sed -i 's/"P6c": \[("mindestens", 2,/"P6c": [("mindestens", 5, ("haiku", "sonnet", "opus"), lambda r, m: r.ausgang("klein", m)), ("mindestens", 1,/' "$k/agents/firma-abnahme/nachzaehlen.py"

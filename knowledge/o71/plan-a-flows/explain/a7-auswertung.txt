@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 48 steps, depth 1)
-explain   fdd713…1c5b
-hash      fdd713c379ff1df3e02b71d30312973c746c5c20e6f67d4180f5b4f0acf41c5b
+explain   92faff…f3d3
+hash      92faff84e1c3dff8b8cd1647beb93068d134aaee7d974c86e1dca0b3f5fdf3d3
 
    wenn nicht agents/firma/stand/a6-acht existiert:
 1    bricht ab: Die Serie der acht ist nicht vollständig (a6-acht)

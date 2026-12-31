@@ -16,7 +16,7 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); d=$(mktemp
 teile=${*:-auslegen texte vorhersagen zellen auswertung}
 # Ein eigener kleiner Klon von ase mit genau den Quellen, committet: firma-abnahme-auslegen.sh verlangt committete Quellen.
 mkdir -p "$d/ase/tools/artikel-a" "$d/ase/knowledge/o71" || exit 2
-cp -r "$here/firma-abnahme" "$here/firma-abnahme-auslegen.sh" "$d/ase/tools/artikel-a/" && cp "$repo/knowledge/o71/artikel-a-plan.json" "$repo/knowledge/o71/artikel-a-plan-auszug.md" "$d/ase/knowledge/o71/" || exit 2
+cp -r "$here/firma-abnahme" "$here/firma-abnahme-auslegen.sh" "$here/zusagen-pruefen.py" "$d/ase/tools/artikel-a/" && cp "$repo/knowledge/o71/plan-folgeartikel.md" "$repo/knowledge/o71/artikel-a-zusagen.md" "$repo/knowledge/o71/artikel-a-plan.json" "$repo/knowledge/o71/artikel-a-plan-auszug.md" "$d/ase/knowledge/o71/" || exit 2
 rm -rf "$d/ase/tools/artikel-a/firma-abnahme/__pycache__" "$d/ase/tools/artikel-a/firma-abnahme/"*.gegenprobe   # die Sicherung einer laufenden Gegenprobe gehört nicht zu den Quellen (L#151)
 (cd "$d/ase" && git init -q . && git add -A && git -c user.name=probe -c user.email=probe@example.invalid commit -q -m probe) || exit 2
 auslegen="$d/ase/tools/artikel-a/firma-abnahme-auslegen.sh"
@@ -172,8 +172,8 @@ arme() { python3 -B -c "import json, sys; a = json.load(open(sys.argv[1])); z = 
 fall() { [ -z "$nur" ] || [ "$nur" = "$1" ]; }                        # zellen:<fall> lässt nur diesen Fall laufen
 for arg in $teile; do teil=${arg%%:*}; nur=; case "$arg" in *:*) nur=${arg#*:};; esac; case "$teil" in
 auslegen)
-  neu auslegen-gut; n=$((n + 1)); case "$aus" in *"14 Dateien nach "*"jede gleicht ihrer Quelle; Fassung V; aus ase "*) ;; *) echo "test auslegen-gut: Meldung fehlt: $aus"; exit 1;; esac
-  n=$((n + 1)); for f in abnahme.py texte-pruefen.sh texte_pruefen.py vorhersagen-pruefen.sh vorhersagen_pruefen.py zellen-pruefen.sh zellen_pruefen.py auswertung-pruefen.sh auswertung_pruefen.py nachzaehlen.sh nachzaehlen.py plan.json plan-auszug.md fassung.txt; do [ -s "$k/agents/firma-abnahme/$f" ] || { echo "test auslegen-dateien: $f fehlt"; exit 1; }; done
+  neu auslegen-gut; n=$((n + 1)); case "$aus" in *"16 Dateien nach "*"jede gleicht ihrer Quelle; Fassung V; aus ase "*) ;; *) echo "test auslegen-gut: Meldung fehlt: $aus"; exit 1;; esac
+  n=$((n + 1)); for f in abnahme.py texte-pruefen.sh texte_pruefen.py vorhersagen-pruefen.sh vorhersagen_pruefen.py zellen-pruefen.sh zellen_pruefen.py auswertung-pruefen.sh auswertung_pruefen.py nachzaehlen.sh nachzaehlen.py einwaende-offen.sh einwaende_offen.py plan.json plan-auszug.md fassung.txt; do [ -s "$k/agents/firma-abnahme/$f" ] || { echo "test auslegen-dateien: $f fehlt"; exit 1; }; done
   [ -x "$k/agents/firma-abnahme/texte-pruefen.sh" ] || { echo "test auslegen-dateien: texte-pruefen.sh ist nicht ausführbar"; exit 1; }
   n=$((n + 1)); printf '{}\n' > "$b/plan.json"; rm -rf "$k/agents/firma-abnahme"; aus=$("$auslegen" "$k" 2>&1); rc=$?
   { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-anderer-plan: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
@@ -189,6 +189,11 @@ auslegen)
   rm "$d/ase/tools/artikel-a/firma-abnahme/abnahme.py.gegenprobe"
   { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-gegenprobe: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
   case "$aus" in *"abnahme.py.gegenprobe liegt da, die Sicherung einer Gegenprobe"*) ;; *) echo "test auslegen-gegenprobe: Meldung fehlt: $aus"; exit 1;; esac
+  # ein Satz des Plans ohne Zeile in artikel-a-zusagen.md (L#157), committet
+  neu auslegen-zusage; n=$((n + 1)); rm -rf "$k/agents/firma-abnahme"; (cd "$d/ase" && sed -i '/^| - \*\*Falsche Zahl:/d' knowledge/o71/artikel-a-zusagen.md && git -c user.name=probe -c user.email=probe@example.invalid commit -qam zusage) || exit 2
+  aus=$("$auslegen" "$k" 2>&1); rc=$?; (cd "$d/ase" && git reset -q --hard HEAD~1) || exit 2
+  { [ $rc -eq 1 ] && [ ! -e "$k/agents/firma-abnahme" ]; } || { echo "test auslegen-zusage: Exit $rc statt 1, oder doch ausgelegt: $aus"; exit 1; }
+  case "$aus" in *"Falsche Zahl:"*"hat 0 Zeilen in der Liste"*"nichts ausgelegt: Der Plan sagt dem Artikel etwas zu, das keine Stelle hat"*) ;; *) echo "test auslegen-zusage: Meldung fehlt: $aus"; exit 1;; esac
   n=$((n + 1)); "$auslegen" > /dev/null 2>&1; [ $? -eq 2 ] || { echo "test auslegen-aufruf: nicht Exit 2"; exit 1; }
   ;;
 texte)

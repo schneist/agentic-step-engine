@@ -432,7 +432,7 @@ Seit dem 28.12. steht jeder Schritt, der Arbeit ist, als Flow von ase da: [plan-
 | `a8-leser` | S8 | ase | ein Agentenschritt ohne Vorwissen | 0 | 1 | 1 | 33 |
 | `a8-abschluss` | S8 | ase | Artikel-A-Sitzung, Nutzer | 1 | 1 | 3 | 40 |
 
-12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 8 in ase vorhanden; was im Klon von auction schon steht, sieht diese Zählung nicht. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
+12 Flows und 2 Folgen; 18 Fragen an den Nutzer, 16 Agentenschritte, 37 Skripte, davon 9 in ase vorhanden; was im Klon von auction schon steht, sieht diese Zählung nicht. 6 Aufrufe kosten Geld, Limit oder Rechenzeit; vor jedem steht eine eigene Frage.
 
 - **Feste Schritte** sind Aufrufe von Skripten; ein Tor nach jedem bricht ab, wenn es scheitert. K1 ohne eine Fassung, die sich auf den großen Runden unter pay-as-bid lohnt, bricht `a2-rechnungen` mit dem Satz aus 3.5 ab.
 - **Wo ein Urteil nötig ist,** steht ein Agentenschritt mit enger Hülle (eine Datei oder ein Ordner) und einer Abnahme durch ein Skript. Die Abnahmen des Baus schreibt die Review-Sitzung vor dem Bau; sie liegen dort, wohin kein Agentenschritt schreiben darf. Nach jeder Abnahme steht ein Tor: Scheitert sie in jedem Durchlauf, bricht der Flow ab (seit dem 28.12.; davor gab `a0-freigabe` eine dreimal abgelehnte Datei frei, Fund der Artikel-A-Sitzung). `plan-a-flows/a0-probe.sh` lässt `a0-freigabe` dafür ohne Modell laufen, mit richtiger und mit falscher Datei.

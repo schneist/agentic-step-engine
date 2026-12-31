@@ -13,7 +13,7 @@
   "maxDepth": 1,
   "shellAllowlist": [
     {
-      "binary": "./agents/firma/einwaende-offen.sh",
+      "binary": "./agents/firma-abnahme/einwaende-offen.sh",
       "requiredPrefixArgs": []
     },
     {

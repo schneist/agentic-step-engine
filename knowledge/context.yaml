@@ -991,6 +991,7 @@ lessons:
   - { id: "L#154", type: lesson, status: recorded, source: "findings.md#L#154", verified: 2026-12-30, title: "Abnahme eines Agentenschritts nur an Ergebnissen aus eigener Hand geprüft", files: [tools/artikel-a/seite-pruefen.sh, knowledge/o71/plan-a-flows/a3-lauf-20261230/kosten.py] }
   - { id: "L#155", type: lesson, status: recorded, source: "findings.md#L#155", verified: 2026-12-31, title: "Prüfdaten einer Abnahme weit von der Schwelle weg; die Abnahme der Auswertung verlangt je Schwelle ein Modell dicht darunter und dicht darüber", files: [tools/artikel-a/firma-abnahme/auswertung_pruefen.py, knowledge/o71/plan-a-flows/schwellen-20261231/schwellen.py] }
   - { id: "L#156", type: lesson, status: recorded, source: "findings.md#L#156", verified: 2026-12-31, title: "Eine Abnahme kannte eine Eingabe nicht, die der Flow vorsieht (ein abgelehnter Weg); 7 Sätze ohne Modelle von Teil H", files: [tools/artikel-a/firma-abnahme/auswertung_pruefen.py] }
+  - { id: "L#157", type: lesson, status: recorded, source: "findings.md#L#157", verified: 2026-12-31, title: "Zusagen des Plans in keiner Abnahme und keiner Tabelle; jede hat jetzt eine Stelle, sonst wird nicht ausgelegt", files: [tools/artikel-a/zusagen-pruefen.py, knowledge/o71/artikel-a-zusagen.md, tools/artikel-a/firma-abnahme-auslegen.sh] }
 evals:
   - id: eval.1
     type: eval

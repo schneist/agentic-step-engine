@@ -18,7 +18,7 @@
     "./agents/firma-abnahme/vorhersagen-pruefen.sh",
     "./agents/firma-abnahme/zellen-pruefen.sh",
     "./agents/firma-abnahme/auswertung-pruefen.sh",
-    "./agents/firma/einwaende-offen.sh",
+    "./agents/firma-abnahme/einwaende-offen.sh",
     "./agents/firma/alle-da.sh",
     "./agents/firma/auswertung.sh",
     "./agents/firma/vorhersagen.sh",

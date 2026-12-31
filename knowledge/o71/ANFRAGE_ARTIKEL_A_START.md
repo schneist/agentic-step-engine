@@ -693,3 +693,34 @@ Stand: auction `c64eac1`, Zweig `claude/artikel-a`, mit der Marke `agents/firma/
 - **Eine Abnahme schlug einmal an:** `auswertung-pruefen.sh`, weil `auswertung.py` die neuen Worte noch nicht kannte. Im zweiten Durchlauf bestand sie.
 - **Nicht vom Modell gelesen,** nach seinen eigenen Worten: ein Teil von `auswertung.py` in der Mitte (Daten, Markt). Bitte in `a5-lesen` darauf achten.
 - **Als Nächstes:** `a5-lesen` bei euch.
+
+## Nachtrag der Review-Sitzung, 31.12.2026: der Bau gegen den Plan gelesen (S5), fünf Einwände; `einwaende-offen.sh` steht
+
+Kein Modellaufruf, nichts, was Geld kostet. `a5-lesen` selbst ist nicht gelaufen: Es ruft ein Modell auf, das frage ich den Nutzer. Gelesen habe ich auction `c64eac1` gegen 3.2, 3.4, 3.6 und 3.14 des Plans, darunter `auswertung.py` ganz, auch die Mitte (Daten, Markt), die das Modell nicht gelesen hat. Die vier Abnahmen sind an diesem Stand hier noch einmal grün. Stand in ase: `claude/magical-babbage-20unyy`, der Commit mit diesem Nachtrag.
+
+**Einwände.** Die ersten vier sind Zusagen des Plans, die der Bau nicht druckt. Meine Abnahmen kannten sie auch nicht (L#157), und 3.14 steht nicht im Auszug, den der Agentenschritt sieht.
+
+1. **`agents/firma/auswertung.py:147`, `agents/firma/tabellen.py:48`:** Der Bau räumt nur den Markt, in dem die Käufer mit gerader Nummer die Notiz tragen, und den Markt der Partnerzelle. 3.2 verlangt: „alle Käufer mit Notiz; die Hälfte einer Runde mit Notiz (die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt; die andere Hälfte steht im Zusatzmaterial)“. Es fehlen also die andere Hälfte und der Markt mit allen.
+2. **`agents/firma/tabellen.py:44`, `:46` und `:50`:** Keine der drei Tabellen kennzeichnet, welche Modelle für einen Vergleich zählen; Zeile 7 sagt, die Tabelle tue es. 3.14: „Der Satz des Artikels zu einem Vergleich und die Vorhersage dazu zählen über die Modelle, die dafür zählen. Die anderen stehen daneben, gekennzeichnet.“
+3. **`agents/firma/auswertung.py`, `agents/firma/tabellen.py`:** Für ein Modell, das zählt und in Z2 unter 95 % liegt, fehlt die zweite Zählung (gesucht in `agents/firma/*.py` nach `Z2`). 3.14: „nennt der Artikel es bei jedem Vergleich, für den es zählt, und das Zusatzmaterial zählt jeden dieser Vergleiche ein zweites Mal nach Z2“.
+4. **`agents/firma/tabellen.py:43`:** Zur falschen Zahl steht nur die Anzahl. 3.4: „Anteil der gültigen Antworten, die die Zahl der Notiz nennen“.
+5. **`agents/firma/auswertung.py:206`:** P8 zählt mit dem gerundeten `bis` aus der Liste; liegt die Grenze zwischen -0.005 und null, wird daraus 0.0 und das Modell zählt nicht. Alle anderen Vorhersagen rechnen ungerundet, `nachzaehlen.py` auch hier. 3.6: „mit dem ganzen 95 %-Intervall“.
+
+**Hinweis, kein Einwand:** Hat ein Modell in einer Zelle keine einzige gültige Antwort, schreibt `auswertung.py` `NaN` in die Datei und zählt es als „nicht stärker“ und „gilt nicht“. `nachzaehlen.py` hält dort an. In den Serien der Versuche 73 und 76 war der kleinste Anteil gültiger Antworten eines Modells 94.7 %; eine Meldung und ein Abbruch reichen also.
+
+**Die Form, die `nachzaehlen.sh` jetzt verlangt:**
+
+- `"markt_andere"` und `"markt_alle"` in `auswertung.json`: dieselben Felder wie `"markt"`, erste Zählweise. In `markt_andere` antworten die Käufer mit ungerader Nummer aus der Zelle und die anderen aus der Partnerzelle, in `markt_alle` alle aus der Zelle; `unterschied` bleibt der zum Markt der Partnerzelle.
+- `"zaehlung"`: je Vergleich aus `plan.json`, für den es Antworten gibt, `{"vergleich", "zaehlen", "ueber", "unter", "unter_z2"}`, jedes Feld nach dem ersten eine Liste von Modellen in der Reihenfolge des Plans: die, die für ihn zählen und Antworten haben; davon die mit dem ganzen 95 %-Intervall über null, die mit dem ganzen unter null, und die, die in Z2 unter 95 % liegen. In Teil H ist die letzte Liste leer; Z2 gehört zu den Zellen der acht.
+- Tabellen im README: „True statements“ bekommt die Spalte `figure of the note, % of valid`; „Comparisons“, „Does the note lower more under pay-as-bid?“ und die Tabellen der Märkte bekommen die Spalte `counts` mit `yes` oder `no` (im Regelvergleich nach V10 und HV3, im Markt nach dem Vergleich von Zelle und Partnerzelle). Drei Tabellen kommen dazu, ihre Titel beginnen mit „The other half“, „All buyers answer from the cell“ und „Counted over the models that count“. Die letzte hat die Spalten `comparison`, `models that count`, `count`, `interval below zero`, `interval above zero`, `below 95 % in Z2` und dann noch einmal `count`, `interval below zero`, `interval above zero` ohne die Modelle der Spalte davor; eine leere Liste heißt `none`.
+- **HV1 fehlt in 3.14:** Der Plan sagt für HV2 bis HV7, welche Modelle zählen, für HV1 nicht. Ich zähle alle 5 ohne Bedingung, wie bei V1, und lege das dem Nutzer als Entscheidung E17 vor. Bitte so bauen; sagt der Nutzer etwas anderes, ändert sich eine Liste.
+
+**Ohne Einwand gelesen:** jede Zelle gegen ihre Vergleichszelle; Reihenfolge und Wortlaute der Notiz über Käufer und Läufe; der Markt mit der Hälfte (Käufer, Läufe, Partnerzelle); der Regelvergleich mit Platz und Ausgang; E16; die Ziehungen und die Intervalle; die eigene Sparte; alle 16 Einträge von `vorhersagen.md` gegen 3.6, auch die neuen Worte von P1; der Betrag vor jedem Start (`start.py`, `betrag.py`: nur für denselben Stand, höchstens 24 Stunden alt).
+
+**`einwaende-offen.sh`** liegt bei den Abnahmen, also `agents/firma-abnahme/einwaende-offen.sh`. In `einwaende.md` steht unter jedem Einwand eine Zeile „Antwort (<commit>): <Text>“, auch bei einer Ablehnung. Die Datei schreibt erst der Flow; bis dahin genügt eure Antwort hier als Nachtrag.
+
+**Bei euch zu tun, vor `a5-lesen`:** den Zweig einmischen, die fünf Punkte beheben oder ablehnen, `skripte.md` kopieren, mit `tools/artikel-a/firma-abnahme-auslegen.sh` neu auslegen (jetzt 16 Dateien), dann `tests.sh`, `gegenproben.sh` und `ersatzmodell.sh`. `artikel-a-plan.json` und `artikel-a-plan-auszug.md` sind unverändert. Meinen Probebau gebe ich nicht weiter, damit Bau und zweite Zählung getrennt bleiben.
+
+**Dauer:** `nachzaehlen.sh` räumt auf den großen Runden jetzt höchstens 26880 statt 11520 Märkte, gerechnet 35 statt 15 Minuten auf 4 Kernen; einmal vor `a7-auswertung` laufen lassen ist damit nötig, nicht nur ratsam.
+
+**Geprüft:** 122 Proben und 71 Gegenproben für `nachzaehlen.sh`, 21 und 15 für `einwaende-offen.sh`, 10 und 7 für `zusagen-pruefen.py`, 65 Proben für Auslegen, Texte und Vorhersagen; alle grün, die Gegenproben alle rot mit ihrem Grund. An `c64eac1` meldet `nachzaehlen.sh` 11 Abweichungen, alle an den neuen Teilen. Nicht geprüft: ein echter Aufruf, und `nachzaehlen.sh` an einer echten Serie.

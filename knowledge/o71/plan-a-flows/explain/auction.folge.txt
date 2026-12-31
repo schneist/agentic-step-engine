@@ -39,8 +39,8 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 ── Stufe a4-bau: a4-bau.flow.json
 dryrun    ok  (worst case 596 steps, depth 1)
-explain   b9a9aa…4c6c
-hash      b9a9aa6c22bfa2a279eef51eeed33cbc3c19788dcd9ebfb3183476d0bae94c6c
+explain   7960d4…b8ff
+hash      7960d4ebd57935c6cecb8c8d8ba073072cad430e05fa3d446eed695948d3b8ff
 
    wenn nicht agents/firma/stand/a2-rechnungen existiert:
 1    bricht ab: Die Rechnungen (a2-rechnungen) sind nicht gelaufen: Ohne K1 steht die Fassung der Gegenanweisung nicht fest
@@ -246,8 +246,8 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 ── Stufe a5-lesen: a5-lesen.flow.json
 dryrun    ok  (worst case 53 steps, depth 1)
-explain   8912b8…eb14
-hash      8912b8290bcca0d953e459a24aae7e249fba1df697449c07f395ad911cd0eb14
+explain   1f7971…5aad
+hash      1f797199d6a5e8382e3056665aebe9a5cf07f71d7842d49e77313624c7665aad
 
    wenn nicht agents/firma/stand/a4-bau existiert:
 1    bricht ab: Der Bau (a4-bau) ist nicht fertig
@@ -264,15 +264,15 @@ hash      8912b8290bcca0d953e459a24aae7e249fba1df697449c07f395ad911cd0eb14
    kann Ergebnisse von Schritt 1, 2, 3 sehen
    ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
 5  Hier entscheidet der Agent:
-   Ziel (313 Zeichen):
+   Ziel (399 Zeichen):
    │ Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine
-   │   nummerierte Zeile mit Datei, Zeile und dem Satz des Plans, gegen den er steht; gibt es keinen und
-   │   ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen,
-   │   bleiben unverändert.
+   │   Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend
+   │   ab 1; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten,
+   │   die schon dastehen, bleiben unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.
    darf ReadFile, WriteFile, EditFile · unter agents/firma/einwaende.md · sieht Ergebnisse unter agents/firma/ · max 4 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4 sehen
    ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
-6  führt aus: ./agents/firma/einwaende-offen.sh (führt Workspace-Code aus)
+6  führt aus: ./agents/firma-abnahme/einwaende-offen.sh (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
 7    bricht ab: Es gibt Einwände ohne Antwort; die Artikel-A-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal
    wenn nicht agents/firma/stand/a5-lesen existiert:
@@ -281,7 +281,7 @@ hash      8912b8290bcca0d953e459a24aae7e249fba1df697449c07f395ad911cd0eb14
        │ Bau gegen den Plan gelesen; kein Einwand offen
 9  fertig: Der Bau ist gegen den Plan gelesen; kein Einwand ist offen
 
-shell     ./agents/firma/einwaende-offen.sh, grep
+shell     ./agents/firma-abnahme/einwaende-offen.sh, grep
 nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
 sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
 
@@ -349,8 +349,8 @@ wirkung   python3 agents/firma/lauf.py (kostet Geld)
 
 ── Stufe a7-auswertung: a7-auswertung.flow.json
 dryrun    ok  (worst case 48 steps, depth 1)
-explain   fdd713…1c5b
-hash      fdd713c379ff1df3e02b71d30312973c746c5c20e6f67d4180f5b4f0acf41c5b
+explain   92faff…f3d3
+hash      92faff84e1c3dff8b8cd1647beb93068d134aaee7d974c86e1dca0b3f5fdf3d3
 
    wenn nicht agents/firma/stand/a6-acht existiert:
 1    bricht ab: Die Serie der acht ist nicht vollständig (a6-acht)
@@ -392,4 +392,4 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 folge     5 Stufen: a2-rechnungen → a4-bau → a5-lesen → a6-acht → a7-auswertung; die nächste läuft nur nach done
 folge     freigegeben wird die Folge, nicht eine Stufe
-folge-hash 6a11c459a84ff320f9927e292d1c548c009c348784ad1aae81a812d308c45012
+folge-hash e2de9087b1825323afdd349d98af17c27bb8652076e11f51a1c956e2fc257047
