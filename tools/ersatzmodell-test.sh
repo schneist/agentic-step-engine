@@ -45,4 +45,9 @@ frage frage-form 2 "{\"modell\": [$gut], \"nutzer\": [1]}" 'antworten.json ist e
 frage frage-antwort-uebrig 5 "{\"modell\": [$gut], \"nutzer\": [\"ja\", \"ja\"]}" '1 von 2 Antworten des Nutzers gegeben'
 "$here/ersatzmodell.py" "$d/a.json" "$d/flow.json" > /dev/null 2>&1; [ $? -eq 2 ] || { echo "test: zu wenige Argumente müssen Exit 2 geben"; exit 1; }
 "$here/ersatzmodell.py" "$d/a.json" "$d/huelle.json" "$d/huelle.json" "$d/konfig.json" "$d/ws0" > /dev/null 2>&1; [ $? -eq 6 ] || { echo "test: ohne Plan muss Exit 6 kommen"; exit 1; }
+# --mit-git nimmt die Geschichte mit in die Kopie, ohne den Schalter fehlt sie; ein Ersatz für ase sagt, was in der Kopie liegt
+printf '#!/bin/sh\n[ "$1" = plan ] && echo "hash %064d" && exit 0\n[ -d .git ] && echo git-da || echo git-fehlt\n' 0 > "$d/ase"; chmod +x "$d/ase"; mkdir -p "$d/wsgit/.git"; echo '[]' > "$d/a.json"
+for fall in "git-da --mit-git" "git-fehlt"; do set -- $fall; soll=$1; shift; n=$((n+1))
+  out=$(ASE="$d/ase" "$here/ersatzmodell.py" "$@" "$d/a.json" "$d/flow.json" "$d/huelle.json" "$d/konfig.json" "$d/wsgit" 2>&1)
+  case "$out" in *"$soll"*) ;; *) echo "test mit-git: erwartet $soll: $out"; exit 1;; esac; done
 echo "ersatzmodell: $((n+2)) Proben grün"

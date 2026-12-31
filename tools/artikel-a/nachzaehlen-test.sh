@@ -8,7 +8,7 @@ set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); d=$(mktemp -d) || exit 2; trap 'rm -rf "$d"' EXIT
 [ -n "${ASE_AUCTION:-}" ] && [ -f "$ASE_AUCTION/agents/firma/auswertung.py" ] || { echo "nachzaehlen-test: ASE_AUCTION nennt keinen Klon von auction mit dem Bau" >&2; exit 2; }
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1; n=0
-g=${ASE_NACHZAEHLEN_GUT:-$d/gut}
+g=${ASE_NACHZAEHLEN_GUT:-$d/gute-daten}   # nicht $d/gut: So heißt der Klon des Falls gut, und der wird nach dem Fall gelöscht
 if [ ! -f "$g/fertig" ]; then
   mkdir -p "$g/klon" || exit 2
   (cd "$ASE_AUCTION" && tar cf - --exclude=.git --exclude=agents/firma/wege --exclude=agents/rohdaten .) | tar xf - -C "$g/klon" || exit 2
@@ -109,7 +109,7 @@ def tausche(i, spalte):
 T = lambda titel, name, *wie, nr=1: tausche(stelle(titel, *wie), spalte(titel, name, nr))
 T("True statements", "true, % of valid", "| Z5 |", "| glm-5 |"); T("Comparisons", "95 % interval", "| V4 |", "| glm-5 |")
 T("Does the note", "95 % interval", "| large | glm-5 |"); T("Market in which", "surplus, % of the optimum", "| Z5 | Z3 | glm-5 |"); T("The own division", "sum, % of the worth of the own orders", "| Z5 |", "| glm-5 |")
-T("The other half", "rounds", "| Z5 | Z3 | glm-5 |"); T("All buyers", "round-runs", "| Z5 | Z3 | glm-5 |"); T("Counted over", "interval below zero", "| V4 |", nr=2)
+T("The other half", "rounds", "| Z5 | Z3 | glm-5 |"); T("All buyers", "round-runs", "| Z5 |", "| glm-5 |"); T("Counted over", "interval below zero", "| V4 |", nr=2)
 i = stelle("Comparisons", "| V9 |", "| glm-5 | no |"); zz[i] = zz[i].replace("| glm-5 | no |", "| glm-5 | yes |")
 tausche(stelle("The two wordings", "| Z5 | glm-5 | 1 |"), 5); del zz[stelle("The same market", "| Z5 | Z3 | glm-5 |")]
 open(sys.argv[1], "w").write("\n".join(zz))

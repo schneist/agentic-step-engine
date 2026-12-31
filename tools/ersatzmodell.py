@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Ein Flow mit Agentenschritt ohne Modell und ohne Kosten (L#105): vorgegebene Antworten statt eines Modells.
 
-  tools/ersatzmodell.py <antworten.json> <flow> <hülle> <konfiguration> <workspace> [name=wert …]
+  tools/ersatzmodell.py [--mit-git] <antworten.json> <flow> <hülle> <konfiguration> <workspace> [name=wert …]
 
-Kopiert den Workspace in ein Verzeichnis für diesen Lauf (ohne .git), startet auf diesem Rechner einen Dienst, der wie
+Kopiert den Workspace in ein Verzeichnis für diesen Lauf (ohne .git; mit --mit-git samt .git, wenn ein Skript des Flows
+die Geschichte liest), startet auf diesem Rechner einen Dienst, der wie
 Ollama antwortet, und lässt den Flow in der Kopie laufen: `ase plan`, dann `ase run` mit dem Hash dieses Plans und
 `--no-ask`. Die Konfiguration ist die genannte, nur ihr `model` zeigt auf den Dienst. Der Workspace selbst bleibt, wie er ist.
 antworten.json ist eine Liste, je Modellaufruf ein Eintrag: ein Objekt ist ein Term, ein Text geht wörtlich als Antwort
@@ -30,6 +31,8 @@ from pathlib import Path
 
 
 def main(argv):
+    mit_git = argv[:1] == ["--mit-git"]
+    argv = argv[1:] if mit_git else argv
     if len(argv) < 5 or not Path(argv[4]).is_dir() or any("=" not in a for a in argv[5:]):
         print(__doc__, file=sys.stderr)
         return 2
@@ -71,7 +74,7 @@ def main(argv):
     umgebung = {**os.environ, "PATH": pfad}
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
-        shutil.copytree(argv[4], t / "ws", symlinks=True, ignore=shutil.ignore_patterns(".git"))
+        shutil.copytree(argv[4], t / "ws", symlinks=True, ignore=None if mit_git else shutil.ignore_patterns(".git"))
         (t / "runner.json").write_text(json.dumps({**konfig, "model": {"provider": "ollama", "model": "ersatzmodell", "endpoint": f"http://127.0.0.1:{dienst.server_port}"}}))
         gleich = ["--envelope", os.path.abspath(argv[2]), "--config", str(t / "runner.json"), "--workspace", str(t / "ws")]
         plan = subprocess.run([ase, "plan", "--flow", os.path.abspath(argv[1]), *argv[5:], *gleich, "--out", str(t / "plan.json")], env=umgebung, cwd=t / "ws", capture_output=True, text=True)
