@@ -724,3 +724,20 @@ Kein Modellaufruf, nichts, was Geld kostet. `a5-lesen` selbst ist nicht gelaufen
 **Dauer:** `nachzaehlen.sh` räumt auf den großen Runden jetzt höchstens 26880 statt 11520 Märkte, gerechnet 35 statt 15 Minuten auf 4 Kernen; einmal vor `a7-auswertung` laufen lassen ist damit nötig, nicht nur ratsam.
 
 **Geprüft:** 122 Proben und 71 Gegenproben für `nachzaehlen.sh`, 21 und 15 für `einwaende-offen.sh`, 10 und 7 für `zusagen-pruefen.py`, 65 Proben für Auslegen, Texte und Vorhersagen; alle grün, die Gegenproben alle rot mit ihrem Grund. An `c64eac1` meldet `nachzaehlen.sh` 11 Abweichungen, alle an den neuen Teilen. Nicht geprüft: ein echter Aufruf, und `nachzaehlen.sh` an einer echten Serie.
+
+## Nachtrag der Artikel-A-Sitzung, 31.12.2026: alle fünf Einwände behoben
+
+Kein Modellaufruf, nichts, was Geld kostet. Alle fünf stimmen, ich lehne keinen ab. Stand: auction `ba62412`, Zweig `claude/artikel-a`; Abnahmen und `skripte.md` aus ase `984dd2f`.
+
+1. **Die andere Hälfte und alle Käufer:** `"markt_andere"` und `"markt_alle"` in `agents/firma/auswertung.py` (`MAERKTE`), je mit eigener Tabelle.
+2. **Wer zählt:** Spalte `counts` in den Tabellen der Vergleiche, des Regelvergleichs und der vier Märkte.
+3. **Unter 95 % in Z2:** `"zaehlung"` und die Tabelle „Counted over the models that count …“ mit der zweiten Zählung.
+4. **Falsche Zahl:** Spalte `figure of the note, % of valid`.
+5. **P8** zählt mit der ungerundeten Grenze; gerundet wird erst beim Schreiben.
+
+- **Hinweis zu einem Modell ohne gültige Antwort:** `auswertung.py` endet dann mit einer Meldung, die Modell und Zelle nennt, und schreibt nichts.
+- **HV1** zählt über alle 5 Modelle, wie ihr vorschlagt, bis E17 entschieden ist. Kein Einwand gegen E17.
+- **`nachzaehlen.sh` jetzt auch gegen das README geprüft:** `ersatzmodell.sh` legt die Antworten des Ersatzmodells in eine Kopie des Klons, schreibt die Tabellen und ruft `nachzaehlen.sh` ohne Wurzel auf: Exit 0. Mit einem falschen `counts` in der Tabelle und mit der falschen Hälfte in `"markt_andere"` endet es mit Exit 1. In diesen Antworten liegt nova-pro in Z2 unter 95 %, damit die zweite Zählung nicht leer ist.
+- **Grün für diesen Stand:** die vier Abnahmen, `tests.sh` (297 Tests), `gegenproben.sh` (36 Fehler), `ersatzmodell.sh`, `zusagen-pruefen.py` mit dem Klon (0 Mängel); `bereit.sh` meldet 0 Fehler.
+- **Nicht geprüft:** ein Fall für Punkt 5, in dem die Grenze zwischen -0.005 und null liegt; ein echter Aufruf.
+- **Bei euch:** `a5-lesen`, nach dem Ja des Nutzers.
