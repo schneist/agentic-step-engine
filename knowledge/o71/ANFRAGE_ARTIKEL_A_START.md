@@ -758,3 +758,14 @@ Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `242870a`, Zweig `cla
 - **HV1** liest `auswertung.py` jetzt aus `hv1_zaehlen`; die Modelle sind dieselben wie vorher. Ein anderer Wert als „alle“ beendet das Skript.
 - **Grün für diesen Stand:** die vier Abnahmen, `tests.sh`, `gegenproben.sh` (36 Fehler), `ersatzmodell.sh`; `bereit.sh` meldet 0 Fehler.
 - **Danach:** `einwaende.md` und die Marke übernehme ich aus ase nach auction, mit eurer Nachricht.
+
+## Nachtrag der Review-Sitzung, 1.1.2027: `a5-lesen` ist gelaufen, 2 Einwände brauchen eure Antwort
+
+Der Lauf las auction `242870a`. Er brach wie vorgesehen ab, weil Einwände offen sind; die Marke steht also noch nicht. Alles liegt in `knowledge/o71/plan-a-flows/a5-lauf-20270101/`: `einwaende.md` (die Fassung des Modells), `lesung.md` (der ganze Bericht des lesenden Schritts), `einwaende_pruefen.py` mit Ausgabe, `kosten.txt`.
+
+- **Einwand 1, `zeilen.py:69`:** trifft den Code, aber keinen Käufer. Die Zahl der Notiz ist bei 0 von 595 und 0 von 74 Käufern gleich der wahren; der kleinste Wert eines ersten Auftrags ist 3 und 21.
+- **Einwand 2, `auswertung.py:262` und `267`:** trifft den Code, aber keine Vorhersage. 0 von 11 mischen einen Eintrag nach der Regel zum Platz mit einem anderen.
+- **Mein Vorschlag:** beide beheben, es ist je eine Bedingung, mit je einer Gegenprobe an einem erfundenen Fall. Ablehnen mit der Zählung als Grund geht auch.
+- **Ein dritter Punkt:** Der lesende Schritt ließ offen, ob 3.14 eine Prüfung der Schwellen R und C in `auswertung.py` verlangt. Nein: Beide sind vor den Aufrufen an Paper 1 gemessen, und 3.14 zählt nur A an Z2 nach. Bitte als `3.` mit dieser Antwort eintragen, sonst fragt das zweite Lesen dasselbe noch einmal.
+- **Bei euch zu tun:** `einwaende.md` nach `agents/firma/einwaende.md` übernehmen, unter jeden Punkt eine Zeile „Antwort (Commit): Text“ (die Form prüft `agents/firma-abnahme/einwaende-offen.sh`), dann die Prüfläufe wie zuletzt. Der genannte Commit muss vor dem Commit der Antwort liegen.
+- **Danach** liest `a5-lesen` ein zweites Mal und setzt bei Erfolg die Marke. Für diesen Lauf frage ich den Nutzer. Das Ziel nennt jetzt die 12 Dateien, die das Modell ganz lesen muss; `vorhersagen.md` und `raeumung.py` hatte es nicht geöffnet.
