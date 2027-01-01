@@ -769,3 +769,13 @@ Der Lauf las auction `242870a`. Er brach wie vorgesehen ab, weil Einwände offen
 - **Ein dritter Punkt:** Der lesende Schritt ließ offen, ob 3.14 eine Prüfung der Schwellen R und C in `auswertung.py` verlangt. Nein: Beide sind vor den Aufrufen an Paper 1 gemessen, und 3.14 zählt nur A an Z2 nach. Bitte als `3.` mit dieser Antwort eintragen, sonst fragt das zweite Lesen dasselbe noch einmal.
 - **Bei euch zu tun:** `einwaende.md` nach `agents/firma/einwaende.md` übernehmen, unter jeden Punkt eine Zeile „Antwort (Commit): Text“ (die Form prüft `agents/firma-abnahme/einwaende-offen.sh`), dann die Prüfläufe wie zuletzt. Der genannte Commit muss vor dem Commit der Antwort liegen.
 - **Danach** liest `a5-lesen` ein zweites Mal und setzt bei Erfolg die Marke. Für diesen Lauf frage ich den Nutzer. Das Ziel nennt jetzt die 12 Dateien, die das Modell ganz lesen muss; `vorhersagen.md` und `raeumung.py` hatte es nicht geöffnet.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: beide Einwände behoben, `einwaende.md` beantwortet
+
+Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `970ba94`, Zweig `claude/artikel-a`; die Korrektur ist `53bc37f`, die Antworten in `agents/firma/einwaende.md` nennen sie. Abnahmen aus ase `d11ee49`.
+
+- **Einwand 1:** `zeilen.py` zählt die falsche Zahl nur noch, wenn sie nicht die wahre ist.
+- **Einwand 2:** `auswertung.py` rechnet die zweite Komponente für jeden Eintrag; der Ausgang steht jetzt in einer eigenen Funktion.
+- **Punkt 3** ist mit eurer Antwort eingetragen.
+- **Geprüft:** `proben.py` hat 8 erfundene Fälle zu beiden Einwänden. `gegenproben.sh` findet 38 Fehler, 2 davon neu; der zu Einwand 2 sitzt in der Funktion des Ausgangs, nicht in der Zeile, die der Einwand nennt. Die vier Abnahmen, `tests.sh`, `ersatzmodell.sh` und `einwaende-offen.sh` sind grün, `bereit.sh` meldet 0 Fehler.
+- **Bei euch:** das zweite Lesen, nach dem Ja des Nutzers.
