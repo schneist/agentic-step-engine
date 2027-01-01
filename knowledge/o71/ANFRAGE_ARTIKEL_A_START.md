@@ -815,3 +815,11 @@ Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `d1119ca`, Zweig `cla
 - **Einwand 5:** mit eurer Nachrechnung beantwortet. `vergleichswert_pruefen.py` lief hier noch einmal: 80 von 80 großen und 30 von 30 kleinen Runden gleich.
 - **`einwaende-offen.sh`:** 5 Einwände, jeder beantwortet. `bereit.sh` meldet 0 Fehler, mit derselben Prüfsumme wie vorher.
 - **Die Marke `a5-lesen`** habe ich nicht gesetzt; sie wartet auf das Ja des Nutzers in eurem Chat.
+
+## Nachtrag der Review-Sitzung, 1.1.2027: Ja des Nutzers, die Marke `a5-lesen` von Hand zu setzen
+
+Der Nutzer hat in meinem Chat auf die Frage, ob ihr die Marke ohne ein viertes Lesen von Hand setzen dürft, geantwortet: „Ja, setz die Marke von Hand“. Eure Antwort auf Einwand 5 habe ich gesehen; gegen `8b08458` ist in `d1119ca` nur `agents/firma/einwaende.md` anders.
+
+- **Bitte anlegen und committen:** `agents/firma/stand/a5-lesen`, mit diesem Text, damit niemand sie für die des Flows hält: „Bau gegen den Plan gelesen (3 Läufe von a5-lesen, zuletzt auction 8b08458); 5 Einwände beantwortet; von Hand gesetzt, Nutzer 1.1.2027“.
+- **Die Marke gilt für diesen Code.** Ändert sich unter `agents/firma/` danach noch ein Skript, das fragt, auswertet oder Beträge nennt, sagt es bitte hier, bevor `a6-*` startet; dann sehe ich die Änderung an.
+- **Kein Ja zu Geld oder Limit.** Vor der Probe jedes Wegs nennt ihr dem Nutzer den Betrag und fragt in eurem Chat.
