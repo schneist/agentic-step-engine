@@ -246,29 +246,33 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 ── Stufe a5-lesen: a5-lesen.flow.json
 dryrun    ok  (worst case 53 steps, depth 1)
-explain   1f7971…5aad
-hash      1f797199d6a5e8382e3056665aebe9a5cf07f71d7842d49e77313624c7665aad
+explain   fb22b6…10eb
+hash      fb22b6785a31b0bb1ab310b37517125fef4c63f4e53d99ea5b8d6830051b10eb
 
    wenn nicht agents/firma/stand/a4-bau existiert:
 1    bricht ab: Der Bau (a4-bau) ist nicht fertig
 2  liest agents/firma/plan.json
 3  liest agents/firma/plan-auszug.md
 4  Hier entscheidet der Agent:
-   Ziel (439 Zeichen):
+   Ziel (717 Zeichen):
    │ Lies den Bau unter agents/firma/ gegen plan.json und die Abschnitte 3.2 und 3.4 des Plans
    │   (plan-auszug.md): Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten
    │   Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich
-   │   zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Ändere nichts; beende mit Done und nenne
-   │   jeden Einwand mit Datei und Zeile, oder „keine Einwände“.
+   │   zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Ist die Ausgabe einer Datei gekürzt
+   │   (auswertung.py ist länger als eine Ausgabe), lies die ausgelassenen Zeilen mit grep nach (-n und -A
+   │   150, als Muster der Anfang der ersten Zeile, die fehlt), bis du sie ganz gesehen hast. Ändere
+   │   nichts; beende mit Done und nenne jeden Einwand mit Datei und Zeile, oder „keine Einwände“, und
+   │   danach jede Datei, die du nicht ganz gelesen hast.
    darf ReadFile, ListDir, Shell · unter agents/firma/ · max 40 Schritte · Tiefe 0 · shell: grep
    kann Ergebnisse von Schritt 1, 2, 3 sehen
    ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
 5  Hier entscheidet der Agent:
-   Ziel (399 Zeichen):
+   Ziel (467 Zeichen):
    │ Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine
    │   Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend
-   │   ab 1; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten,
-   │   die schon dastehen, bleiben unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.
+   │   ab 1; eine nicht ganz gelesene Datei ist kein Einwand und steht nicht da; gibt es keinen und ist die
+   │   Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben
+   │   unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.
    darf ReadFile, WriteFile, EditFile · unter agents/firma/einwaende.md · sieht Ergebnisse unter agents/firma/ · max 4 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 1, 2, 3, 4 sehen
    ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
@@ -392,4 +396,4 @@ sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse 
 
 folge     5 Stufen: a2-rechnungen → a4-bau → a5-lesen → a6-acht → a7-auswertung; die nächste läuft nur nach done
 folge     freigegeben wird die Folge, nicht eine Stufe
-folge-hash e2de9087b1825323afdd349d98af17c27bb8652076e11f51a1c956e2fc257047
+folge-hash 8e5bb8070ac7f11b52257eb4a777b3854f3611f3496d1b72a102066d3fb549f4

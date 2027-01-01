@@ -61,7 +61,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Lies den Bau unter agents/firma/ gegen plan.json und die Abschnitte 3.2 und 3.4 des Plans (plan-auszug.md): Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Ändere nichts; beende mit Done und nenne jeden Einwand mit Datei und Zeile, oder „keine Einwände“.",
+        "goal": "Lies den Bau unter agents/firma/ gegen plan.json und die Abschnitte 3.2 und 3.4 des Plans (plan-auszug.md): Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Ist die Ausgabe einer Datei gekürzt (auswertung.py ist länger als eine Ausgabe), lies die ausgelassenen Zeilen mit grep nach (-n und -A 150, als Muster der Anfang der ersten Zeile, die fehlt), bis du sie ganz gesehen hast. Ändere nichts; beende mit Done und nenne jeden Einwand mit Datei und Zeile, oder „keine Einwände“, und danach jede Datei, die du nicht ganz gelesen hast.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
@@ -82,7 +82,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend ab 1; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.",
+        "goal": "Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend ab 1; eine nicht ganz gelesene Datei ist kein Einwand und steht nicht da; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.",
         "envelope": {
           "allowedOps": [
             "ReadFile",
