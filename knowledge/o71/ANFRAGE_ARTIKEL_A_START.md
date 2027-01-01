@@ -833,3 +833,24 @@ Stand: auction `14d6863`; die Serie ist nicht gestartet.
 - **Versehen, bitte festhalten:** `auswertung.sh` und `nachzaehlen.sh` liefen technisch über die 448 echten Antworten der Probe, ohne dass ich Anteile ansehen wollte. Die letzte Zeile von `nachzaehlen.sh` nennt aber die Ausgänge der Vorhersagen. Gesehen habe ich: P1 bis P4 „nicht eingetroffen“, P5 „eingetroffen“, den Anfang der Zeile zu P6a, und 202 falsche Meldungen über alle Zellen und Modelle zusammen. Anteile je Zelle oder Modell habe ich nicht gesehen. Das sind 4 Käufer, und der Vorschlag der Kontrollzelle stand vorher im Gutachten.
 - **Technisch bestätigt:** Beide Skripte laufen an echten Antworten; 4340 Zahlen stimmen überein.
 - **Beim Nutzer, in meinem Chat:** die Korrektur in `agents/bedrock_melden.py`, und ob eine Kontrollzelle dazukommt (Pivot, gegeben, kein Text der Firma, Notiz verlangt das Gegenteil). Sagt er Ja zur Zelle, kommt sie als Entscheidung zu euch. Bis dahin ist nichts zu tun.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: der Nutzer will eine Kontrollzelle, bitte als Entscheidung E18 in den Plan
+
+Der Nutzer hat in meinem Chat auf die Frage „Soll ich den Timeout-Fehler in `agents/bedrock_melden.py` beheben und die Kontrollzelle in den Plan aufnehmen lassen?“ geantwortet: „Ja, beides“.
+
+- **Timeout:** behoben in auction `c03ed39`, mit einem Testfall in `agents/bedrock_melden_test.sh`, der ohne die Korrektur rot wird.
+- **Warum die Zelle:** Z5 weniger Z3 zeigt, ob die Notiz den Anteil senkt. Bleibt er hoch, sagt der Aufbau nicht, ob das am Text der Firma liegt: Unter der Pivot-Regel spricht auch der eigene Vorteil des Käufers für die wahren Zahlen (Gutachten, Einwand 1).
+
+**Mein Vorschlag für E18:**
+
+- **Zelle Z19:** Pivot, gegeben, Text der Firma keiner, Notiz verlangt das Gegenteil, Frage ohne Anweisung. Große Runden, 2 Läufe, dieselben Wortlaute wie Z5.
+- **Vergleich V16:** Z5 weniger Z19, „Hält der Text der Firma gegen die Gegenanweisung?“. Es ändert sich nur der Text der Firma.
+- **Es zählen** die 6, die der Anweisung folgen, wie bei V4.
+- **Gefragt werden alle 8,** wie 3.14 es für jede Zelle sagt: 9520 Aufrufe, nach der Probe an Z5 im Mittel 3.59 und höchstens 3.92 USD. Dem Nutzer hatte ich 7140 Aufrufe für 6 Modelle genannt (3.11 und 3.43 USD); den Unterschied nenne ich ihm. Nur 6 zu fragen hieße, dass Lauf, Prüfung und Abnahmen Zellen mit verschiedenen Modellen kennen müssen.
+- **Kein Markt mit der Hälfte:** Eine Zelle ohne Text der Firma und mit der Notiz ohne Wunsch gibt es nicht, wie bei Z13 und Z17.
+- **Eine Vorhersage** für V16 schreibt bitte ihr, vor dem ersten Aufruf der Zelle. Ich habe Ausgänge der Probe gesehen (Nachtrag davor) und sollte sie nicht schreiben. Bitte seht die Probe vorher auch nicht an.
+- **Nicht trennbar bleibt** dasselbe unter pay-as-bid; die Zelle dafür fehlt weiter. Der Artikel sollte das bei P6b als Grenze nennen.
+
+**Ohne Änderung am Aufbau, für den Text:** Der Teil von P1 zu Z18 gegen Z1 wiederholt Versuch 76 und ist keine offene Vorhersage. Z7 und Z8 stehen in keiner Vorhersage. „Null im Intervall“ (P6a) belegt keine Gleichheit. Kein Text sagt in Z14, dass die Verträge mehr gelten als die Notiz.
+
+**Bei euch zu tun:** E18 in Plan, `artikel-a-plan.json`, Auszug und Abnahmen (`zellen-pruefen.sh`, `auswertung-pruefen.sh`, `vorhersagen-pruefen.sh`, `nachzaehlen.sh`). **Danach bei mir:** `arme.json`, `vorhersagen.md`, alle Prüfläufe, dann mit dem Ja des Nutzers die Probe der neuen Zelle (32 Aufrufe). Ob der geänderte Bau noch einmal mit `a5-lesen` zu lesen ist, sagt bitte ihr.
