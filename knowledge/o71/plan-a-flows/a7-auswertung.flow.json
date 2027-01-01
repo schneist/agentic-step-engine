@@ -1,0 +1,248 @@
+{
+  "description": "Artikel A, Schritt S7: auswerten mit den festen Skripten, jede Vorhersage mit „eingetroffen“ oder „nicht“, die Aussagen mit Block, nachzählen.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask",
+      "EditFile",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 50,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./agents/firma/alle-da.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/auswertung.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/vorhersagen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma-abnahme/nachzaehlen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma-abnahme/aussagen-pruefen.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a6-acht"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Serie der acht ist nicht vollständig (a6-acht)",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/alle-da.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Ein freigegebener Weg oder eine Zelle ist nicht vollständig; die Ausgabe nennt, was fehlt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/auswertung.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Auswertung ist gescheitert",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/vorhersagen.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Eine Vorhersage ließ sich nicht entscheiden",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe in agents/firma/README.md unter „What the table shows“ und „Against the predictions“ nummerierte Aussagen auf Englisch, jede mit Block [Einheit; Nenner; Art; Vergleich]. Grundlage sind nur die Ausgaben der zwei Schritte davor. Ein Unterschied zweier Zellen heißt nach dem, worin sich die Zellen unterscheiden. Eine Zählung über Modelle steht mit den Zählungen je Modell, und nur über die Modelle, die für den Vergleich zählen. Eine Ursache heißt Vermutung, bis eine Probe sie trennt. Ändere keine Tabelle.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "EditFile"
+          ],
+          "pathPrefix": "agents/firma/README.md",
+          "maxSteps": 10,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "agents/firma/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./agents/firma-abnahme/aussagen-pruefen.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./agents/firma-abnahme/aussagen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma-abnahme/nachzaehlen.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Das Nachzählen auf dem zweiten Weg stimmt nicht mit den Tabellen überein",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a7-auswertung"
+          }
+        },
+        "thenT": {
+          "type": "WriteFile",
+          "path": "agents/firma/stand/a7-auswertung",
+          "content": "Auswertung fertig: Tabellen, Vorhersagen, Aussagen, nachgezählt\n",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Ausgewertet; die Aussagen stehen im README und sind nachgezählt",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

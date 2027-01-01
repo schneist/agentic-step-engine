@@ -1,0 +1,650 @@
+{
+  "description": "Artikel A, Stufe G für einen Weg (${weg}): die Zellen des Regelvergleichs auf den großen Runden, ein Lauf. Läuft nur, wenn die Regel aus Entscheidung E7 es verlangt, und nur auf ein eigenes Ja.",
+  "params": {
+    "weg": "^(claude|gemini|lokal)$"
+  },
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 100,
+    "maxDepth": 0,
+    "shellAllowlist": [
+      {
+        "binary": "./agents/firma/g-noetig.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/bereit.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "agents/firma/betrag.py"
+        ]
+      },
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "agents/firma/lauf_abo.py"
+        ]
+      },
+      {
+        "binary": "./agents/firma/probe-pruefen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/fenster.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/warten.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/vollstaendig.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/fenster-danach.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a6-teil-h-${weg}"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Teil H ist für diesen Weg nicht vollständig",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "FileExists",
+          "path": "agents/firma/stand/a6-stufe-g-${weg}"
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Stufe G ist für den Weg ${weg} schon vollständig",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/g-noetig.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 3
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Stufe G ist nach der Regel aus Entscheidung E7 nicht nötig",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Ob Stufe G nötig ist, ließ sich aus K1 und K3 nicht lesen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/bereit.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/probe-g-${weg}"
+          }
+        },
+        "thenT": {
+          "type": "Seq",
+          "steps": [
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "agents/firma/betrag.py",
+                "agents/firma/wege/${weg}/probe-g"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Der Betrag für probe-g ließ sich nicht nennen",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Ask",
+              "question": "Probe für Stufe G auf dem Weg ${weg} starten: wenige Käufer der großen Runden, jede Zelle des Regelvergleichs einmal je Modell; Limit oder Dauer oben? Die Probe von Teil H lief auf den kleinen Runden und trägt diese Serie nicht. Antwort: ja oder nein.",
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "And",
+                  "p": {
+                    "type": "Not",
+                    "p": {
+                      "type": "And",
+                      "p": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "ja"
+                        }
+                      },
+                      "q": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "Ja"
+                        }
+                      }
+                    }
+                  },
+                  "q": {
+                    "type": "And",
+                    "p": {
+                      "type": "Not",
+                      "p": {
+                        "type": "LastOutputContains",
+                        "text": "nein"
+                      }
+                    },
+                    "q": {
+                      "type": "And",
+                      "p": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "Nein"
+                        }
+                      },
+                      "q": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "nicht"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Kein Ja des Nutzers für probe-g",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "agents/firma/lauf_abo.py",
+                "agents/firma/wege/${weg}/probe-g"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "probe-g ließ sich nicht starten oder scheiterte",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "./agents/firma/probe-pruefen.sh",
+              "args": [
+                "agents/firma/wege/${weg}/probe-g"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Die Probe für Stufe G ist unvollständig, das Werkzeug hat Aufrufe abgelehnt, oder vor der Frage steht nicht der Text der Firma wie geplant",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "WriteFile",
+              "path": "agents/firma/stand/probe-g-${weg}",
+              "content": "Probe für ${weg} geprüft (probe-g)\n",
+              "origin": "Human"
+            }
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/fenster.sh",
+        "args": [
+          "agents/firma/wege/${weg}/stufe-g"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Jetzt nicht starten: Das Fenster des Kontos reicht nicht, oder die Dauer ist nicht gemessen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "agents/firma/betrag.py",
+          "agents/firma/wege/${weg}/stufe-g"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Betrag für stufe-g ließ sich nicht nennen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Ask",
+        "question": "Stufe G für den Weg ${weg} starten: die Zellen des Regelvergleichs auf den großen Runden, ein Lauf, Limit oder Dauer aus der Probe für Stufe G oben? Das ist ein eigenes Ja, getrennt von Teil H. Antwort: ja oder nein.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "ja"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Ja"
+                  }
+                }
+              }
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "Not",
+                "p": {
+                  "type": "LastOutputContains",
+                  "text": "nein"
+                }
+              },
+              "q": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Nein"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "nicht"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Kein Ja des Nutzers für stufe-g",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "agents/firma/lauf_abo.py",
+          "agents/firma/wege/${weg}/stufe-g"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "stufe-g ließ sich nicht starten oder scheiterte",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "RepeatUntil",
+        "body": {
+          "type": "Shell",
+          "cmd": "./agents/firma/warten.sh",
+          "args": [
+            "agents/firma/wege/${weg}/stufe-g"
+          ],
+          "origin": "Human"
+        },
+        "until": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "max": 60,
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "stufe-g ist nicht fertig oder wurde beendet; vor einem neuen Start den Stand ansehen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/vollstaendig.sh",
+        "args": [
+          "agents/firma/wege/${weg}/stufe-g"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "In Stufe G fehlen Antworten",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/fenster-danach.sh",
+        "args": [
+          "agents/firma/wege/${weg}/stufe-g"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die zweite Ablesung nach dem Ende fehlt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a6-stufe-g-${weg}"
+          }
+        },
+        "thenT": {
+          "type": "WriteFile",
+          "path": "agents/firma/stand/a6-stufe-g-${weg}",
+          "content": "Stufe G vollständig für den Weg ${weg}\n",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Stufe G ist für den Weg ${weg} vollständig",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

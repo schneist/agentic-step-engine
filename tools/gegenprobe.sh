@@ -7,12 +7,21 @@
 # Exit 0, wenn die Tests mit dem Fehlverhalten rot werden und <text> ausgeben; 1, wenn sie grün bleiben (der Test prüft es
 # nicht); 3, wenn der Ausdruck die Datei nicht ändert; 4, wenn sie rot sind, aber ohne <text>; 5, wenn sie schon vorher rot
 # sind oder <text> schon vorher ausgeben; 2 bei falschem Aufruf. Die Datei ist danach in jedem Fall wie vorher.
+# Die Sicherung liegt während der Gegenprobe als <datei>.gegenprobe neben der Datei (L#151): Endet das Skript nicht selbst
+# (Neustart des Workers), bleibt sie liegen und zeigt, dass der Fehler noch in der Datei stehen kann. Liegt eine da, startet
+# nichts (Exit 6), und .githooks/pre-commit lehnt den Commit ab.
 # Kein sh -c: Programm und Argumente gehen als Liste weiter.
 set -uo pipefail
 export PYTHONDONTWRITEBYTECODE=1  # Python erkennt eine gleich große Änderung in derselben Sekunde sonst nicht
 [ $# -ge 5 ] && [ "$1" = --grund ] && [ -n "$2" ] && [ -f "$3" ] || { echo "Aufruf: $0 --grund <text> <datei> <sed-ausdruck> <programm> [argumente …]" >&2; exit 2; }
 grund=$2; datei=$3; ausdruck=$4; shift 4
-sicher=$(mktemp) || exit 2; aus=$(mktemp) || exit 2
+sicher="$datei.gegenprobe"
+if [ -e "$sicher" ]; then
+  echo "gegenprobe: $sicher liegt da, nichts gestartet: Eine frühere Gegenprobe hat ihren Fehler vielleicht nicht zurückgenommen (L#151)." >&2
+  echo "Vergleichen (cmp $sicher $datei); weicht die Datei ab, die Sicherung zurückkopieren; dann die Sicherung entfernen." >&2
+  exit 6
+fi
+aus=$(mktemp) || exit 2
 cp -p "$datei" "$sicher" || exit 2
 trap 'cp -p "$sicher" "$datei"; rm -f "$sicher" "$aus"' EXIT
 sed -i -e "$ausdruck" "$datei" || exit 2

@@ -1,0 +1,69 @@
+sandbox   AUS (Konfiguration sandbox: false): Programme sehen alles, was der Nutzer sieht, auch Netz und Zugangsdaten
+dryrun    ok  (worst case 68 steps, depth 0)
+explain   11f645…773b
+hash      11f645d37fbb7342e48d0b4d1a281f30e646f650c3e3f6b2dfc2c74f4810773b
+params    weg=lokal
+
+   wenn nicht agents/firma/stand/a5-lesen existiert:
+1    bricht ab: Der Bau ist nicht gegen den Plan gelesen (a5-lesen); die Marke kommt mit git aus der Cloud
+   wenn agents/firma/stand/a6-teil-h-lokal existiert:
+2    fertig: Teil H ist für den Weg lokal schon vollständig
+3  führt aus: ./agents/firma/bereit.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+4    bricht ab: Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber
+   wenn nicht agents/firma/stand/probe-lokal existiert:
+5    führt aus: python3 agents/firma/betrag.py agents/firma/wege/lokal/probe (führt Workspace-Code aus)
+     wenn nicht Exit-Code 0:
+6      bricht ab: Der Betrag für probe ließ sich nicht nennen
+7    fragt:
+       Frage (159 Zeichen):
+       │ Probe für den Weg lokal starten: jede Zelle einmal je Modell, dazu die Messung, welcher Text vor der
+       │   Frage steht; Limit oder Dauer oben? Antwort: ja oder nein.
+     wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+8      bricht ab: Kein Ja des Nutzers für probe
+9    führt aus: python3 agents/firma/lauf_abo.py agents/firma/wege/lokal/probe (führt Workspace-Code aus) (nicht umkehrbar)
+     wenn nicht Exit-Code 0:
+10     bricht ab: probe ließ sich nicht starten oder scheiterte
+11   führt aus: ./agents/firma/probe-pruefen.sh agents/firma/wege/lokal/probe (führt Workspace-Code aus)
+     wenn nicht Exit-Code 0:
+12     bricht ab: Die Probe ist unvollständig, das Werkzeug hat Aufrufe abgelehnt, oder vor der Frage steht nicht der Text der Firma wie geplant
+13   legt agents/firma/stand/probe-lokal neu an (32 Zeichen)
+       Inhalt (1 Zeile):
+       │ Probe für lokal geprüft (probe)
+14 führt aus: ./agents/firma/fenster.sh agents/firma/wege/lokal/serie (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+15   bricht ab: Jetzt nicht starten: Das Fenster des Kontos reicht nicht, oder die Dauer ist nicht gemessen; mit den Zahlen oben zum Nutzer
+16 führt aus: python3 agents/firma/betrag.py agents/firma/wege/lokal/serie (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+17   bricht ab: Der Betrag für serie ließ sich nicht nennen
+18 fragt:
+     Frage (162 Zeichen):
+     │ Serie für den Weg lokal starten: die Zellen von Teil H, jeder Käufer der kleinen Runden in jedem
+     │   Lauf, Limit oder Dauer aus der Probe oben? Antwort: ja oder nein.
+   wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+19   bricht ab: Kein Ja des Nutzers für serie
+20 führt aus: python3 agents/firma/lauf_abo.py agents/firma/wege/lokal/serie (führt Workspace-Code aus) (nicht umkehrbar)
+   wenn nicht Exit-Code 0:
+21   bricht ab: serie ließ sich nicht starten oder scheiterte
+   wiederhole höchstens 40-mal, bis Exit-Code 0:
+22   führt aus: ./agents/firma/warten.sh agents/firma/wege/lokal/serie (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+23   bricht ab: serie ist nicht fertig oder wurde beendet; vor einem neuen Start den Stand ansehen
+24 führt aus: ./agents/firma/vollstaendig.sh agents/firma/wege/lokal/serie (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+25   bricht ab: In der Serie fehlen Antworten
+26 führt aus: ./agents/firma/fenster-danach.sh agents/firma/wege/lokal/serie (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+27   bricht ab: Die zweite Ablesung nach dem Ende fehlt
+   wenn nicht agents/firma/stand/a6-teil-h-lokal existiert:
+28   legt agents/firma/stand/a6-teil-h-lokal neu an (37 Zeichen)
+       Inhalt (1 Zeile):
+       │ Teil H vollständig für den Weg lokal
+29 fertig: Teil H ist für den Weg lokal vollständig
+
+shell     ./agents/firma/bereit.sh, ./agents/firma/fenster-danach.sh, ./agents/firma/fenster.sh, ./agents/firma/probe-pruefen.sh, ./agents/firma/vollstaendig.sh, ./agents/firma/warten.sh, python3 agents/firma/betrag.py, python3 agents/firma/lauf_abo.py
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+wirkung   python3 agents/firma/lauf_abo.py (nicht umkehrbar)
+--no-ask   möglich: vor jeder Wirkung steht auf jedem Weg ein Ask, oder sie ist ohne Frage erlaubt
+skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
+fingerprint b9c23cf5b99ce66015ff6e63789a97338a2a7885e39f520cf4210a81cde42091

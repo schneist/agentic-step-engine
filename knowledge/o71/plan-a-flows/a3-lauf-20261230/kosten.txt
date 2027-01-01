@@ -1,0 +1,5 @@
+Cache-Schreiben zum Doppelten: 1.82 USD
+Cache-Schreiben zum 1.25-Fachen: 1.42 USD
+Tokens: Eingabe 12, Ausgabe 36549, Cache schreiben 134947, Cache lesen 58795; Summe 230303
+Modellaufrufe 6, Durchläufe 3, Abnahmen nicht bestanden 3, Schritte 22, Sekunden 311, Ausgang aborted
+Freigegeben waren höchstens 2.02 USD; Schätzung der Ausgabe 3 mal 16000 = 48000 Tokens, gemessen 36549

@@ -17,6 +17,17 @@ if [ "${ASE_LAUF:-}" != 1 ] && [ -x tools/lauf-aktiv.sh ] && ! laeufe=$(tools/la
   exit 1
 fi
 
+# L#151: kein Commit, solange die Sicherung einer Gegenprobe im Klon liegt (tools/gegenprobe.sh legt sie als <datei>.gegenprobe
+# neben die Datei und räumt sie am Ende weg). Liegt eine da, läuft eine Gegenprobe noch, oder eine ist abgebrochen und ihr
+# eingebauter Fehler steht vielleicht noch in der Datei. Gesucht wird im Arbeitsverzeichnis, auch unter .gitignore.
+sicherungen=$(git ls-files --others -- '*.gegenprobe' | head -5)
+if [ -n "$sicherungen" ]; then
+  echo "pre-commit: die Sicherung einer Gegenprobe liegt im Klon, abgelehnt (L#151):" >&2
+  echo "$sicherungen" >&2
+  echo "Läuft keine Gegenprobe mehr: Datei mit der Sicherung vergleichen (cmp), bei Abweichung zurückkopieren, Sicherung entfernen." >&2
+  exit 1
+fi
+
 # L#58: Zusammenfassung und Einleitung des Artikels (O#71) ändern sich nur in einem Commit, der auch eine Vorlage an
 # den unabhängigen Leser oder dessen Bericht ändert (knowledge/o71/gegenpruefung-jaamas*.md). Anlass: Am 11.12. gingen
 # beide zweimal ohne Leser nach main; zwei Leser fanden danach falsche und zu starke Sätze.

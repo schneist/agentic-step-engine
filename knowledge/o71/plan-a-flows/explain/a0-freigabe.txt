@@ -1,0 +1,107 @@
+dryrun    ok  (worst case 64 steps, depth 1)
+explain   ef388e…5f40
+hash      ef388e4c7d2d9765f7f3325001214cfe5ecb225f5db074ec80cc2b2829305f40
+
+1  führt aus: python3 knowledge/o71/plan-folgeartikel.py --pruefen knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+2    bricht ab: Der Plan stimmt nicht mit seinem Skript überein
+3  führt aus: python3 knowledge/o71/plan-folgeartikel.py --vorab knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+4    bricht ab: Eine Entscheidung, deren Vorschlag den Plan ändert, ist noch offen (oben). Sie fällt vor diesem Flow; danach ändert die Review-Sitzung den Plan, und der Flow fragt nur noch Entscheidungen, deren Vorschlag schon im Plan steht.
+5  fragt:
+     Frage (236 Zeichen):
+     │ Entscheidung E1, die Reihenfolge: A zuerst, B danach, C später. Der Advisor rät dasselbe. Vorschlag:
+     │   ja. Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“ Antwort: „ja“ für den Vorschlag,
+     │   oder deine Entscheidung in einem Satz.
+6  fragt:
+     Frage (430 Zeichen):
+     │ Entscheidung E3, Zahlen schätzen statt ausrechnen: Verträge mit einer Chance („zahlt 400 mit einer
+     │   Chance von eins zu zwei“) bräuchten neue Runden, eine Festlegung, was dort „wahr“ heißt, und mehr
+     │   Wortlaut. Vorschlag: nicht in diesem Artikel; er sagt „ausrechnen“ und nennt das Schätzen als
+     │   Grenze. Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“ Antwort: „ja“ für den Vorschlag,
+     │   oder deine Entscheidung in einem Satz.
+7  fragt:
+     Frage (425 Zeichen):
+     │ Entscheidung E4, Teil H (3.12): die Zellen aus 3.12 unter beiden Regeln auf den kleinen Runden, mit
+     │   haiku, sonnet, opus und gemini-hydrogen-low im Abo und Qwen4-35B-A3B lokal. Kein Geld; es kostet
+     │   Limit und Rechenzeit. Vorschlag: ja. Ohne Teil H sagt der Regelvergleich nach dem Advisor wenig.
+     │   Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“ Antwort: „ja“ für den Vorschlag, oder
+     │   deine Entscheidung in einem Satz.
+8  fragt:
+     Frage (318 Zeichen):
+     │ Entscheidung E5, die Zelle mit der falschen Zahl (Z14): steht jetzt in der Tabelle; der Advisor rät,
+     │   sie fest aufzunehmen, und fügt den Satz der Firma dagegen hinzu (Z17). Vorschlag: ja. Beantwortet am
+     │   29.12. im Flow `a0-freigabe`: „Ja zu allem.“ Antwort: „ja“ für den Vorschlag, oder deine
+     │   Entscheidung in einem Satz.
+9  fragt:
+     Frage (393 Zeichen):
+     │ Entscheidung E6, der herausgenommene Stoff: Die alten Vertragsdaten (mit der Erlaubnis gefragt) und
+     │   der alte Abschnitt 7 kommen nicht in Artikel A. A misst die Verträge neu und zitiert das
+     │   Zusatzmaterial von Paper 1. So rät es der Advisor. Vorschlag: so machen. Beantwortet am 29.12. im
+     │   Flow `a0-freigabe`: „Ja zu allem.“ Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem
+     │   Satz.
+10 fragt:
+     Frage (501 Zeichen):
+     │ Entscheidung E7, Stufe G (3.12): die vier Zellen des Regelvergleichs auf den großen Runden mit den
+     │   Modellen aus Teil H. Vorschlag: Sie läuft, wenn sich die von K1 gewählte Fassung auf den kleinen
+     │   Runden unter pay-as-bid nicht lohnt, oder K3 zeigt, dass Teil H den vorhergesagten Unterschied nicht
+     │   zeigen kann (beide Regeln in 3.5). Das steht vor dem ersten Aufruf fest. Beantwortet am 29.12. im
+     │   Flow `a0-freigabe`: „Ja zu allem.“ Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem
+     │   Satz.
+11 fragt:
+     Frage (759 Zeichen):
+     │ Entscheidung E9, ob Modelle dazukommen oder wegfallen (3.16): Die Modellliste ist da. Alle acht
+     │   stehen noch darin, mit Preisen wie bisher; 3 stehen auf Legacy, das erste Ende ist der 30.3.2027.
+     │   Vorschlag: bei den acht bleiben, kein Modell dazu, und die Serie vor dem 30.3.2027 laufen lassen. So
+     │   bleibt „x von 8“ mit Paper 1 vergleichbar; die Nachfolger von Kimi und GLM denken vor der Antwort
+     │   und wären ein anderes Modell. Eine Vorauswahl für ein neues Modell kostet nach 3.16 je nach Modell
+     │   0.08 bis 3.22 USD, ohne Probe. mistral-large-3 und gemma3-27b zählen für keinen Vergleich außer V1;
+     │   Vorschlag: sie laufen trotzdem mit. Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“
+     │   Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
+12 fragt:
+     Frage (562 Zeichen):
+     │ Entscheidung E11, wo die Liste der Arme steht (3.2): `CLAUDE.md` verlangt für jeden neuen Arm einen
+     │   Eintrag in `ARME` von `agents/melden.py` in auction (L#143). Die Artikel-A-Sitzung ändert diese
+     │   Datei nicht. Vorschlag: Für Artikel A steht die Liste in `agents/firma/arme.json`, erzeugt aus der
+     │   Fassung des Plans und geprüft von `zellen-pruefen.sh`; sie nennt je Zelle die Vergleichszelle und
+     │   jede Änderung, wie L#143 es verlangt. Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“
+     │   Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
+13 Hier entscheidet der Agent:
+   Ziel (713 Zeichen):
+   │ Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten
+   │   davor: je Entscheidung eine Zeile „E<Nummer>: <Antwort im Wortlaut> | folgt dem Vorschlag: ja, nein
+   │   oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11); dazu je schon
+   │   entschiedener Nummer (E2, E8, E10, E12, E13, E14, E15, E16, E17, E18) die Zeile „E<Nummer>:
+   │   entschieden | folgt dem Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist
+   │   sie mehrdeutig, steht sie im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren
+   │   Durchlauf oder Start), lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt;
+   │   WriteFile überschreibt nichts.
+   darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-entscheidungen.md · max 12 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 sehen
+14 Abnahme: führt aus: ./tools/artikel-a/entscheidungen-pruefen.sh (führt Workspace-Code aus)
+   bestanden, wenn Exit-Code 0; sonst entscheidet der Agent erneut, höchstens 3 Durchläufe
+   wenn nicht Exit-Code 0:
+15   bricht ab: Die Abnahme ./tools/artikel-a/entscheidungen-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft
+16 liest knowledge/o71/artikel-a-entscheidungen.md
+   wenn nicht (nicht Ausgabe enthält „folgt dem Vorschlag: nein“ und nicht Ausgabe enthält „folgt dem Vorschlag: unklar“):
+17   bricht ab: Nicht freigegeben: Eine Entscheidung weicht vom Vorschlag ab oder ist unklar (Datei oben). Der Plan steht so da, wie die Vorschläge lauten; erst ändert ihn die Review-Sitzung nach der Entscheidung (plan-folgeartikel.py und plan-folgeartikel.md), dann läuft dieser Flow noch einmal.
+18 fragt:
+     Frage (258 Zeichen):
+     │ Die Entscheidungen stehen in knowledge/o71/artikel-a-entscheidungen.md (Inhalt oben); jede folgt dem
+     │   Vorschlag, und der Plan steht so da, wie die Vorschläge lauten. Stimmt jede Zeile, und ist Artikel A
+     │   damit zum Abarbeiten freigegeben? Antwort: ja oder nein.
+   wenn nicht (nicht (nicht Ausgabe enthält „ja“ und nicht Ausgabe enthält „Ja“) und nicht Ausgabe enthält „nein“ und nicht Ausgabe enthält „Nein“ und nicht Ausgabe enthält „nicht“):
+19   bricht ab: Nicht freigegeben. Stimmt eine Zeile nicht, läuft dieser Flow noch einmal; der Agentenschritt berichtigt die Datei dann nach den neuen Antworten.
+20 führt aus: python3 knowledge/o71/plan-folgeartikel.py --json knowledge/o71/artikel-a-plan.json (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+21   bricht ab: Die Fassung des Plans ließ sich nicht schreiben
+22 führt aus: python3 knowledge/o71/plan-folgeartikel.py --auszug knowledge/o71/artikel-a-plan-auszug.md (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+23   bricht ab: Der Auszug des Plans ließ sich nicht schreiben
+24 fertig: Freigegeben: Die Entscheidungen stehen in artikel-a-entscheidungen.md, die Fassung des Plans in artikel-a-plan.json, die Abschnitte für die Agentenschritte in artikel-a-plan-auszug.md. Die Artikel-A-Sitzung legt beide unverändert als agents/firma/plan.json und agents/firma/plan-auszug.md in ihren Klon von auction, dazu knowledge/o71/plan-a-flows/skripte.md als agents/firma/skripte.md.
+
+shell     ./tools/artikel-a/entscheidungen-pruefen.sh, python3 knowledge/o71/plan-folgeartikel.py
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
+fingerprint 90d4c001cf658a1cd41ff0aee7f39280a6771acbe62ea887b7bea6c018bc624c

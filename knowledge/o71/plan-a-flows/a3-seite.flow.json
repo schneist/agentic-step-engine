@@ -1,0 +1,206 @@
+{
+  "description": "Artikel A, Schritt S3: eine Seite mit Titel, Hauptaussage je Ausgang und Gerüst der Zusammenfassung; der Nutzer liest sie.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask",
+      "EditFile",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 40,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./tools/artikel-a/seite-pruefen.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "knowledge/o71/artikel-a-plan.json"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "knowledge/o71/artikel-a-plan.json fehlt: Der Flow a0-freigabe ist nicht bis zum Ende gelaufen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "knowledge/o71/artikel-a-plan-auszug.md"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "knowledge/o71/artikel-a-plan-auszug.md fehlt: Der Flow a0-freigabe ist nicht bis zum Ende gelaufen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-plan.json",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "knowledge/o71/artikel-a-plan-auszug.md",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe knowledge/o71/artikel-a-seite.md auf Englisch: eine Zeile „# <Titel>“; die Hauptaussage für jeden Ausgang aus Abschnitt 3.7 des Plans (in artikel-a-plan-auszug.md, Ergebnis des Schritts davor), mindestens eine Aussage je Zeile der Tabelle dort; das Gerüst der Zusammenfassung. Jede Aussage steht in einer Zeile, beginnt mit „<n>. “, nennt die Zelle oder den Vergleich aus artikel-a-plan.json, der sie misst (Z…, V…, H…, HV…), und endet mit dem Block [Einheit: …; Nenner: …; Art: …; Vergleich: …]. Einheit ist eine von Antworten, Käufer, Runden, Läufe, Meldungen, Aufrufe, Betrag, Anteil; Nenner nennt mit Ziffer die Fälle, die das Gegenteil zeigen können; Art ist eine von Befund, Probe, Rechnung, Lesart, Grenze, Rat; Vergleich ist „keiner“ oder „gleich (…)“ oder „ungleich (…)“ mit beiden Seiten in der Klammer. Vergleicht ein Befund Anteile, steht vor dem Block „Kann den Fall haben: <in der einen Zelle>; <in der anderen>.“. Nichts, was Abschnitt 3.13 des Plans ausschließt (im selben Auszug). Keine Zahl, die nicht im Plan steht.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "knowledge/o71/artikel-a-seite.md",
+          "maxSteps": 6,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "knowledge/o71/"
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./tools/artikel-a/seite-pruefen.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die Abnahme ./tools/artikel-a/seite-pruefen.sh ist auch im letzten von 3 Durchläufen nicht bestanden (Ausgabe oben); nichts danach läuft",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Ask",
+        "question": "Die Seite steht in knowledge/o71/artikel-a-seite.md und hat ihre Abnahme bestanden. Hast du sie gelesen, und trägt sie den Artikel? Antwort: ja oder nein.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "ja"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Ja"
+                  }
+                }
+              }
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "Not",
+                "p": {
+                  "type": "LastOutputContains",
+                  "text": "nein"
+                }
+              },
+              "q": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Nein"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "nicht"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Nutzer hat die Seite nicht bestätigt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Die Seite steht und ist vom Nutzer gelesen",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

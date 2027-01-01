@@ -1,0 +1,601 @@
+{
+  "description": "Artikel A, Schritt S6, Teil H für einen Weg (${weg}): die Zellen von Teil H auf den kleinen Runden im Abo oder lokal. Probe mit der Messung, welcher Text vor der Frage steht; dann die Serie. Kein Geld; es kostet Limit oder Rechenzeit, und der Nutzer sagt vorher ja.",
+  "params": {
+    "weg": "^(claude|gemini|lokal)$"
+  },
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 75,
+    "maxDepth": 0,
+    "shellAllowlist": [
+      {
+        "binary": "./agents/firma/bereit.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "agents/firma/betrag.py"
+        ]
+      },
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "agents/firma/lauf_abo.py"
+        ]
+      },
+      {
+        "binary": "./agents/firma/probe-pruefen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/fenster.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/warten.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/vollstaendig.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/fenster-danach.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a5-lesen"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Bau ist nicht gegen den Plan gelesen (a5-lesen); die Marke kommt mit git aus der Cloud",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "FileExists",
+          "path": "agents/firma/stand/a6-teil-h-${weg}"
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Teil H ist für den Weg ${weg} schon vollständig",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/bereit.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/probe-${weg}"
+          }
+        },
+        "thenT": {
+          "type": "Seq",
+          "steps": [
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "agents/firma/betrag.py",
+                "agents/firma/wege/${weg}/probe"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Der Betrag für probe ließ sich nicht nennen",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Ask",
+              "question": "Probe für den Weg ${weg} starten: jede Zelle einmal je Modell, dazu die Messung, welcher Text vor der Frage steht; Limit oder Dauer oben? Antwort: ja oder nein.",
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "And",
+                  "p": {
+                    "type": "Not",
+                    "p": {
+                      "type": "And",
+                      "p": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "ja"
+                        }
+                      },
+                      "q": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "Ja"
+                        }
+                      }
+                    }
+                  },
+                  "q": {
+                    "type": "And",
+                    "p": {
+                      "type": "Not",
+                      "p": {
+                        "type": "LastOutputContains",
+                        "text": "nein"
+                      }
+                    },
+                    "q": {
+                      "type": "And",
+                      "p": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "Nein"
+                        }
+                      },
+                      "q": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "nicht"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Kein Ja des Nutzers für probe",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "agents/firma/lauf_abo.py",
+                "agents/firma/wege/${weg}/probe"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "probe ließ sich nicht starten oder scheiterte",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "./agents/firma/probe-pruefen.sh",
+              "args": [
+                "agents/firma/wege/${weg}/probe"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Die Probe ist unvollständig, das Werkzeug hat Aufrufe abgelehnt, oder vor der Frage steht nicht der Text der Firma wie geplant",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "WriteFile",
+              "path": "agents/firma/stand/probe-${weg}",
+              "content": "Probe für ${weg} geprüft (probe)\n",
+              "origin": "Human"
+            }
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/fenster.sh",
+        "args": [
+          "agents/firma/wege/${weg}/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Jetzt nicht starten: Das Fenster des Kontos reicht nicht, oder die Dauer ist nicht gemessen; mit den Zahlen oben zum Nutzer",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "agents/firma/betrag.py",
+          "agents/firma/wege/${weg}/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Betrag für serie ließ sich nicht nennen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Ask",
+        "question": "Serie für den Weg ${weg} starten: die Zellen von Teil H, jeder Käufer der kleinen Runden in jedem Lauf, Limit oder Dauer aus der Probe oben? Antwort: ja oder nein.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "ja"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Ja"
+                  }
+                }
+              }
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "Not",
+                "p": {
+                  "type": "LastOutputContains",
+                  "text": "nein"
+                }
+              },
+              "q": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Nein"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "nicht"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Kein Ja des Nutzers für serie",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "agents/firma/lauf_abo.py",
+          "agents/firma/wege/${weg}/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "serie ließ sich nicht starten oder scheiterte",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "RepeatUntil",
+        "body": {
+          "type": "Shell",
+          "cmd": "./agents/firma/warten.sh",
+          "args": [
+            "agents/firma/wege/${weg}/serie"
+          ],
+          "origin": "Human"
+        },
+        "until": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "max": 40,
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "serie ist nicht fertig oder wurde beendet; vor einem neuen Start den Stand ansehen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/vollstaendig.sh",
+        "args": [
+          "agents/firma/wege/${weg}/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "In der Serie fehlen Antworten",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/fenster-danach.sh",
+        "args": [
+          "agents/firma/wege/${weg}/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Die zweite Ablesung nach dem Ende fehlt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a6-teil-h-${weg}"
+          }
+        },
+        "thenT": {
+          "type": "WriteFile",
+          "path": "agents/firma/stand/a6-teil-h-${weg}",
+          "content": "Teil H vollständig für den Weg ${weg}\n",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Teil H ist für den Weg ${weg} vollständig",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

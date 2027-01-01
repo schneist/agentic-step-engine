@@ -1,0 +1,30 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 13,
+  "maxDepth": 0,
+  "shellAllowlist": [
+    {
+      "binary": "./agents/firma/k1.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/k2.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/k3.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/rechnungen-readme.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

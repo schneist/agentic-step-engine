@@ -1,0 +1,4 @@
+gut: Exit 0; 9 Fragen mit „ja“ beantwortet; 1 Modellaufrufe; Exit der Abnahme [0]; „existiert schon“ nein; E3 in der Datei ja; artikel-a-plan.json geschrieben, 15 Zellen, mit Z15 und Z16
+falsch-dann-gut: Exit 3; 8 Fragen mit „ja“ beantwortet; 4 Modellaufrufe; Exit der Abnahme [1]; „existiert schon“ ja; E3 in der Datei nein; artikel-a-plan.json nicht geschrieben
+falsch-bleibt: Exit 0; 9 Fragen mit „ja“ beantwortet; 3 Modellaufrufe; Exit der Abnahme [1, 1, 1]; „existiert schon“ nein; E3 in der Datei nein; artikel-a-plan.json geschrieben, 15 Zellen, mit Z15 und Z16
+zweiter-start: Exit 3; 8 Fragen mit „ja“ beantwortet; 3 Modellaufrufe; Exit der Abnahme []; „existiert schon“ ja; E3 in der Datei ja; artikel-a-plan.json nicht geschrieben

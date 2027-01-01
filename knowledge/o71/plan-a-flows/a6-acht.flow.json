@@ -1,0 +1,533 @@
+{
+  "description": "Artikel A, Schritt S6 für die acht: Probe, dann die Serie aller Zellen an einem Tag über die Cloud-Plattform. Vor Probe und Serie nennt ein Schritt den Betrag, und der Nutzer sagt ja.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 40,
+    "maxDepth": 0,
+    "shellAllowlist": [
+      {
+        "binary": "./agents/firma/bereit.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "agents/firma/betrag.py"
+        ]
+      },
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "agents/firma/lauf.py"
+        ]
+      },
+      {
+        "binary": "./agents/firma/probe-pruefen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/warten.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "./agents/firma/vollstaendig.sh",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a5-lesen"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Bau ist nicht gegen den Plan gelesen (a5-lesen)",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "FileExists",
+          "path": "agents/firma/stand/a6-acht"
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Die Serie der acht ist schon vollständig",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/bereit.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Tests, Gegenproben oder der Lauf mit dem Ersatzmodell gelten nicht für diesen Stand, oder der Klon ist außerhalb von agents/firma/ nicht sauber",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/probe-acht"
+          }
+        },
+        "thenT": {
+          "type": "Seq",
+          "steps": [
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "agents/firma/betrag.py",
+                "agents/firma/wege/acht/probe"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Der Betrag für probe ließ sich nicht nennen",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Ask",
+              "question": "Probe mit den acht starten: wenige Käufer je Modell und Zelle, Aufrufe und Betrag oben? Antwort: ja oder nein.",
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "And",
+                  "p": {
+                    "type": "Not",
+                    "p": {
+                      "type": "And",
+                      "p": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "ja"
+                        }
+                      },
+                      "q": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "Ja"
+                        }
+                      }
+                    }
+                  },
+                  "q": {
+                    "type": "And",
+                    "p": {
+                      "type": "Not",
+                      "p": {
+                        "type": "LastOutputContains",
+                        "text": "nein"
+                      }
+                    },
+                    "q": {
+                      "type": "And",
+                      "p": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "Nein"
+                        }
+                      },
+                      "q": {
+                        "type": "Not",
+                        "p": {
+                          "type": "LastOutputContains",
+                          "text": "nicht"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Kein Ja des Nutzers für probe",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "agents/firma/lauf.py",
+                "agents/firma/wege/acht/probe"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "probe ließ sich nicht starten oder scheiterte",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "./agents/firma/probe-pruefen.sh",
+              "args": [
+                "agents/firma/wege/acht/probe"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "Not",
+                "p": {
+                  "type": "LastExitCode",
+                  "code": 0
+                }
+              },
+              "thenT": {
+                "type": "Abort",
+                "reason": "Die Probe ist unvollständig, eine Prüfung der Antworten schlägt an, oder vor der Frage stand ein anderer Text als erwartet",
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Seq",
+                "steps": [],
+                "origin": "Human"
+              },
+              "origin": "Human"
+            },
+            {
+              "type": "WriteFile",
+              "path": "agents/firma/stand/probe-acht",
+              "content": "Probe für acht geprüft (probe)\n",
+              "origin": "Human"
+            }
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "agents/firma/betrag.py",
+          "agents/firma/wege/acht/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Betrag für serie ließ sich nicht nennen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Ask",
+        "question": "Serie mit den acht starten: alle Zellen des Plans, jeder Käufer der großen Runden in jedem Lauf, Betrag aus der Probe oben? Antwort: ja oder nein.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "ja"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Ja"
+                  }
+                }
+              }
+            },
+            "q": {
+              "type": "And",
+              "p": {
+                "type": "Not",
+                "p": {
+                  "type": "LastOutputContains",
+                  "text": "nein"
+                }
+              },
+              "q": {
+                "type": "And",
+                "p": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "Nein"
+                  }
+                },
+                "q": {
+                  "type": "Not",
+                  "p": {
+                    "type": "LastOutputContains",
+                    "text": "nicht"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Kein Ja des Nutzers für serie",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "agents/firma/lauf.py",
+          "agents/firma/wege/acht/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "serie ließ sich nicht starten oder scheiterte",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "RepeatUntil",
+        "body": {
+          "type": "Shell",
+          "cmd": "./agents/firma/warten.sh",
+          "args": [
+            "agents/firma/wege/acht/serie"
+          ],
+          "origin": "Human"
+        },
+        "until": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "max": 12,
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "serie ist nicht fertig oder wurde beendet; vor einem neuen Start den Stand ansehen",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma/vollstaendig.sh",
+        "args": [
+          "agents/firma/wege/acht/serie"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "In der Serie fehlen Antworten; nur die unvollständige Zelle wird wiederholt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a6-acht"
+          }
+        },
+        "thenT": {
+          "type": "WriteFile",
+          "path": "agents/firma/stand/a6-acht",
+          "content": "Serie der acht vollständig\n",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Die Serie der acht ist vollständig",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

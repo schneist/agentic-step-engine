@@ -1,0 +1,52 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask",
+    "EditFile",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 600,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "./agents/firma/muster.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/gegenproben.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/ersatzmodell.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/tests.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma-abnahme/texte-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma-abnahme/vorhersagen-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma-abnahme/zellen-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma-abnahme/auswertung-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "grep",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

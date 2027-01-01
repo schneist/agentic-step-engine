@@ -1,0 +1,2 @@
+groß: 80 Runden, 595 Käufer; mit Wartekosten 282 (47.4 %); im ersten Auftrag 209 (35.1 %); je drei Läufe: 846 und 627 Antworten; Namen der Aufträge ['o0', 'o1']
+klein: 30 Runden, 74 Käufer; mit Wartekosten 34 (45.9 %); im ersten Auftrag 24 (32.4 %); je drei Läufe: 102 und 72 Antworten; Namen der Aufträge ['o0', 'o1']

@@ -1,0 +1,47 @@
+dryrun    ok  (worst case 53 steps, depth 1)
+explain   651cfc…26b2
+hash      651cfc5c28043656824c7ac89eb09b5d5fd316a9b5c41928247c8046e38d26b2
+
+   wenn nicht agents/firma/stand/a4-bau existiert:
+1    bricht ab: Der Bau (a4-bau) ist nicht fertig
+2  liest agents/firma/plan.json
+3  liest agents/firma/plan-auszug.md
+4  Hier entscheidet der Agent:
+   Ziel (953 Zeichen):
+   │ Lies den Bau unter agents/firma/ gegen plan.json und die Abschnitte 3.2 und 3.4 des Plans
+   │   (plan-auszug.md): Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten
+   │   Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich
+   │   zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Lies dafür ganz: arme.json, fragen.py,
+   │   zeilen.py, raeumung.py, auswertung.py, tabellen.py, vorhersagen.md, betrag.py, start.py, lauf.py,
+   │   lauf_abo.py und wege.py; steht einwaende.md schon da, auch sie: Trifft jede Antwort ihren Einwand?
+   │   Ist die Ausgabe einer Datei gekürzt (auswertung.py ist länger als eine Ausgabe), lies die
+   │   ausgelassenen Zeilen mit grep nach (-n und -A 150, als Muster der Anfang der ersten Zeile, die
+   │   fehlt), bis du sie ganz gesehen hast. Ändere nichts; beende mit Done und nenne jeden Einwand mit
+   │   Datei und Zeile, oder „keine Einwände“, und danach jede Datei, die du nicht ganz gelesen hast.
+   darf ReadFile, ListDir, Shell · unter agents/firma/ · max 40 Schritte · Tiefe 0 · shell: grep
+   kann Ergebnisse von Schritt 1, 2, 3 sehen
+   ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
+5  Hier entscheidet der Agent:
+   Ziel (467 Zeichen):
+   │ Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine
+   │   Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend
+   │   ab 1; eine nicht ganz gelesene Datei ist kein Einwand und steht nicht da; gibt es keinen und ist die
+   │   Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben
+   │   unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.
+   darf ReadFile, WriteFile, EditFile · unter agents/firma/einwaende.md · sieht Ergebnisse unter agents/firma/ · max 4 Schritte · Tiefe 0
+   kann Ergebnisse von Schritt 1, 2, 3, 4 sehen
+   ohne Abnahme: kein Programm prüft das Ergebnis im Schritt selbst, kein zweiter Durchlauf
+6  führt aus: ./agents/firma-abnahme/einwaende-offen.sh (führt Workspace-Code aus)
+   wenn nicht Exit-Code 0:
+7    bricht ab: Es gibt Einwände ohne Antwort; die Artikel-A-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal
+   wenn nicht agents/firma/stand/a5-lesen existiert:
+8    legt agents/firma/stand/a5-lesen neu an (47 Zeichen)
+       Inhalt (1 Zeile):
+       │ Bau gegen den Plan gelesen; kein Einwand offen
+9  fertig: Der Bau ist gegen den Plan gelesen; kein Einwand ist offen
+
+shell     ./agents/firma-abnahme/einwaende-offen.sh, grep
+nicht erlaubt, u. a.: git push, git commit, git tag, rm, curl
+sandbox   jeder Aufruf sieht nur das Arbeitsverzeichnis und Systemverzeichnisse (lesbar), ohne Netz
+skripte   nicht geprüft (ohne --workspace; ase run prüft vor der Freigabe)
+fingerprint 955d15bf7007278b3759b6558454b5e0ccf720c2ac4eceb089bc3f95af44e208

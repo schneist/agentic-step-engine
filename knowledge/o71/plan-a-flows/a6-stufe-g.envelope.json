@@ -1,0 +1,54 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 100,
+  "maxDepth": 0,
+  "shellAllowlist": [
+    {
+      "binary": "./agents/firma/g-noetig.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/bereit.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "agents/firma/betrag.py"
+      ]
+    },
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "agents/firma/lauf_abo.py"
+      ]
+    },
+    {
+      "binary": "./agents/firma/probe-pruefen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/fenster.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/warten.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/vollstaendig.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/fenster-danach.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

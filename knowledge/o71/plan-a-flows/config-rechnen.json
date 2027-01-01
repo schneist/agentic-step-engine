@@ -1,0 +1,12 @@
+{
+  "limits": {
+    "shellTimeoutSeconds": 3600,
+    "maxDurationSeconds": 21600
+  },
+  "scripts": [
+    "./agents/firma/k1.sh",
+    "./agents/firma/k2.sh",
+    "./agents/firma/k3.sh",
+    "./agents/firma/rechnungen-readme.sh"
+  ]
+}

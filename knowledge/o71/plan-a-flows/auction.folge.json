@@ -1,0 +1,41 @@
+{
+  "description": "Artikel A im Klon von auction: Rechnungen, Bau, Lesen gegen den Plan, Probe und Serie der acht, Auswertung. Die nächste Stufe läuft nur, wenn die vorige mit done endet.",
+  "params": {},
+  "stufen": [
+    {
+      "name": "a2-rechnungen",
+      "flow": "a2-rechnungen.flow.json",
+      "envelope": "a2-rechnungen.envelope.json",
+      "config": "config-rechnen.json",
+      "werte": {}
+    },
+    {
+      "name": "a4-bau",
+      "flow": "a4-bau.flow.json",
+      "envelope": "a4-bau.envelope.json",
+      "config": "config-bau.json",
+      "werte": {}
+    },
+    {
+      "name": "a5-lesen",
+      "flow": "a5-lesen.flow.json",
+      "envelope": "a5-lesen.envelope.json",
+      "config": "config-bau.json",
+      "werte": {}
+    },
+    {
+      "name": "a6-acht",
+      "flow": "a6-acht.flow.json",
+      "envelope": "a6-acht.envelope.json",
+      "config": "config-netz.json",
+      "werte": {}
+    },
+    {
+      "name": "a7-auswertung",
+      "flow": "a7-auswertung.flow.json",
+      "envelope": "a7-auswertung.envelope.json",
+      "config": "config-bau.json",
+      "werte": {}
+    }
+  ]
+}

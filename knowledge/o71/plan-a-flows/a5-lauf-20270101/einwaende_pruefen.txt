@@ -1,0 +1,4 @@
+Zellen mit falscher Zahl: Z14 (gross), Z17 (gross), H6 (klein)
+Einwand 1, gross: 0 von 595 Käufern; kleinster Wert eines ersten Auftrags 3
+Einwand 1, klein: 0 von 74 Käufern; kleinster Wert eines ersten Auftrags 21
+Einwand 2: 0 von 11 Vorhersagen mischen beide Arten

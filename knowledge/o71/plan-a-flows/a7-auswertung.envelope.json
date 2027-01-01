@@ -1,0 +1,36 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask",
+    "EditFile",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 50,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "./agents/firma/alle-da.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/auswertung.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma/vorhersagen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma-abnahme/nachzaehlen.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./agents/firma-abnahme/aussagen-pruefen.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

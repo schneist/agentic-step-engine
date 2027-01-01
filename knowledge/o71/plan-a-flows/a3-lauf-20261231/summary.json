@@ -1,0 +1,40 @@
+{
+  "promptSha" : "4263a9a5ec3de3f723b05c53fda56e562472cd456c50cf2b830ce93794fcd3ad",
+  "aseCommit" : "6a4e318366fe33314d5af4a857e3bae95a7c8446",
+  "approval" : "--approve",
+  "outcome" : "ask",
+  "source" : "/home/user/agentic-step-engine/knowledge/o71/plan-a-flows/a3-seite.flow.json",
+  "sourceSha" : "c66ee9507797869184b6642a139156172f4f848364ecf8e375dff9b6ff4a9949",
+  "workspaceSha" : "d0a4dd9b8769821c4cda66353ecc264743fb1dbb90551457bad0c4eb51ae5297",
+  "seconds" : 220.093,
+  "record" : "/tmp/claude-0/s/656752988802/scratchpad/a3-lauf2/record.jsonl",
+  "termHash" : "f86ff14ff8918777d0a6b2ba8908219da20589fae8105b82d3151c1c6a228dcb",
+  "planFingerprint" : "43a64caca7b81a951003007bf912092f6b1587647712d58b3f670f1802ea94e6",
+  "steps" : 15,
+  "planCalls" : 0,
+  "planCandidates" : 1,
+  "planAgreeing" : 1,
+  "fillCalls" : 3,
+  "gate1Rejections" : 0,
+  "gate2Rejections" : 0,
+  "unusableAnswers" : 0,
+  "runtimeFailures" : 0,
+  "holeRounds" : 1,
+  "verifyFailures" : 1,
+  "asked" : true,
+  "tokens" : 122863,
+  "fillTokens" : {
+    "input" : 6,
+    "output" : 27032,
+    "cacheWrite" : 72307,
+    "cacheRead" : 23518
+  },
+  "changedFiles" : [
+    "knowledge/o71/artikel-a-seite.md"
+  ],
+  "fillFingerprints" : [
+    "ac1ed4f592486c424a852c6ce1fed3de6bdb61810a565130e2fc6a102891b79f",
+    "3076b846099dca7ca8023d3d403fb2b80fedb5a87679a8d78082748bd211ee98",
+    "3fa3d7c8ab310366968070007aaa2d4c8b74e5de73dde82bf110e686a7ac6fe0"
+  ]
+}

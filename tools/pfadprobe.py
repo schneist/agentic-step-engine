@@ -13,9 +13,15 @@ Als Pfad gilt ein Wort in Backticks (ohne Leerzeichen) mit „/“ oder mit eine
 Nicht geprüft und mit Zahl genannt: Pfade außerhalb der Repositories (/…, ~/…, s3://…, https://…), Platzhalter (<…>, $…),
 Namen von Zweigen, Schlüssel des Leitstands (streams/, laeufe/ase-…, entscheidungen/, anfragen/, ziele/, verlauf/, flows/).
 Ein Pfad, den der Text absichtlich falsch zitiert oder erst vorschlägt, kommt in --erlaubt und wird genannt.
+„Gibt es nicht“ (L#153): Ein Absatz oder Listenpunkt, der gegenüber HEAD neu ist und „gibt es kein“, „gibt es keine“, „gibt es keinen“,
+„gibt es nicht“ oder „es gibt kein(e/en)“ sagt, nennt im selben Absatz „gesucht in“ mit dem Verzeichnis oder dem Befehl in Backticks;
+sonst ist es ein Mangel. Ein Zitat in „…“ zählt nicht. Neu heißt: steht so nicht in der Fassung der Datei auf HEAD ihres Klons; liegt
+die Datei in keinem Klon oder dort nicht auf HEAD, ist jeder Absatz neu. Anlass: „für die kleinen Runden gibt es keine informierte
+Warteschlange“ stand im Plan und beim Nutzer, angesehen waren zwei Dateien; es gibt sie seit Versuch 39.
 Anlass: ANFRAGE_METHODIK.md nannte `cfd_plan/langsam_vt_g82fein/durchsicht_unabhaengig.md`; richtig war `cfd_diagnose/…`.
 `git show --stat` hatte den Anfang als „.../“ gekürzt, und er war geraten.
-Exit 0: alle gefunden oder erlaubt; 1: mindestens einer nicht (wird genannt); 2: falscher Aufruf oder kein Pfad im Text.
+Exit 0: alle gefunden oder erlaubt, und kein neues „gibt es nicht“ ohne „gesucht in“; 1: mindestens ein Mangel (wird genannt);
+2: falscher Aufruf oder kein Pfad im Text.
 """
 import difflib
 import re
@@ -26,6 +32,8 @@ from pathlib import Path
 
 LEITSTAND = re.compile(r"(streams|entscheidungen|anfragen|ziele|verlauf|flows)/|laeufe/(ase|ducktest)-")
 AUSSEN = re.compile(r"[/~$]|[a-z0-9]+://|\.\./")
+GIBT_NICHT = re.compile(r"\bgibt es (?:kein|keine|keinen|nicht)\b|\bes gibt (?:kein|keine|keinen)\b", re.I)
+GESUCHT = re.compile(r"\bgesucht in\b[^`]{0,80}`[^`]+`", re.I)
 
 
 def git(repo, *args):
@@ -58,6 +66,29 @@ class Baum:
 
     def zeilen(self, datei):
         return len((git(self.repo, "show", f"{self.commit}:{datei}") or "").splitlines())
+
+
+def absaetze(text):
+    """Die Absätze und Listenpunkte eines Texts, Leerraum vereinheitlicht."""
+    teile = re.split(r"\n\s*\n|\n(?=\s*(?:[-*] |\d+\. |#|\|))", text)
+    return [" ".join(t.split()) for t in teile if t.strip()]
+
+
+def gibt_es_nicht(datei, text):
+    """(Zahl der gegenüber HEAD neuen Absätze, Mängel): neue Absätze mit „gibt es nicht“ ohne „gesucht in `…`“ (L#153)."""
+    datei = Path(datei).resolve()
+    oben = git(str(datei.parent), "rev-parse", "--show-toplevel")
+    alt = git(oben.strip(), "show", "HEAD:" + datei.relative_to(Path(oben.strip()).resolve()).as_posix()) if oben else None
+    alt = set(absaetze(re.sub(r"^```.*?^```", "", alt, flags=re.S | re.M))) if alt else set()
+    neu = [a for a in absaetze(text) if a not in alt]
+    mangel = []
+    for a in neu:
+        ohne_zitat = re.sub(r"„[^“]*“|`[^`]*`", "", a)
+        m = GIBT_NICHT.search(ohne_zitat)
+        if m and not GESUCHT.search(a):
+            stelle = ohne_zitat[max(0, m.start() - 60):m.end() + 30].strip()
+            mangel.append(f"„… {stelle} …“: sagt „{m.group(0)}“ ohne „gesucht in `<Verzeichnis oder Befehl>`“ im selben Absatz (L#153)")
+    return len(neu), mangel
 
 
 def main(argv):
@@ -103,14 +134,16 @@ def main(argv):
                 gut += 1
                 if "*" not in pfad and "/" in pfad and len(treffer) > 1:
                     print(f"pfadprobe: {wort} ist mehrdeutig: {', '.join(t for _, t in treffer[:3])}")
-    for z in mangel:
+    neue, ohne_suche = gibt_es_nicht(args[0], text)
+    for z in mangel + ohne_suche:
         print("pfadprobe: " + z)
     print(f"pfadprobe: {gut} Pfade gefunden, {len(mangel)} Mängel; erlaubt: {', '.join(frei) or 'keine'}; "
           f"nicht geprüft {len(aussen)}: {', '.join(aussen) or 'keine'}")
-    if not (gut or mangel or frei):
+    print(f"pfadprobe: {neue} Absätze neu gegenüber HEAD, {len(ohne_suche)} davon mit „gibt es nicht“ ohne „gesucht in“")
+    if not (gut or mangel or frei or ohne_suche):
         print("pfadprobe: kein Pfad in Backticks", file=sys.stderr)
         return 2
-    return 1 if mangel else 0
+    return 1 if mangel or ohne_suche else 0
 
 
 if __name__ == "__main__":

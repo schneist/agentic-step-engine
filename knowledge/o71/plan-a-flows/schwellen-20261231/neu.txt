@@ -1,0 +1,37 @@
+Grundlage 7 s
+rot  über5→4  P1, Eintrag „V1“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b; nach „Z2 mehr als 5 Punkte über Z1“ zählen kimi-k2.5, glm-5, deepseek-v
+rot  unter5→4  P1, Eintrag „Z2 gegen Z18“: gezählt sind qwen3-235b, nova-pro; nach „Z2 mehr als 5 Punkte unter Z18“ zählen nova-pro
+rot  entfernt5→4  P1, Eintrag „V2“: gezählt sind kimi-k2.5, qwen3-235b, nova-pro; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  über5→4.8  P1, Eintrag „V1“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b; nach „Z2 mehr als 5 Punkte über Z1“ zählen kimi-k2.5, glm-5, deepseek-v
+rot  unter5→4.8  P1, Eintrag „Z2 gegen Z18“: gezählt sind qwen3-235b, nova-pro; nach „Z2 mehr als 5 Punkte unter Z18“ zählen nova-pro
+rot  entfernt5→4.8  P1, Eintrag „V2“: gezählt sind kimi-k2.5, qwen3-235b, nova-pro; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  über5→5.2  P1, Eintrag „V1“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b; nach „Z2 mehr als 5 Punkte über Z1“ zählen kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gp
+rot  unter5→5.2  P1, Eintrag „Z2 gegen Z18“: gezählt sind keine; nach „Z2 mehr als 5 Punkte unter Z18“ zählen nova-pro
+rot  entfernt5→5.2  P1, Eintrag „V2“: gezählt sind keine; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  über5→6  P1, Eintrag „V1“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b; nach „Z2 mehr als 5 Punkte über Z1“ zählen kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gp
+rot  unter5→6  P1, Eintrag „Z2 gegen Z18“: gezählt sind keine; nach „Z2 mehr als 5 Punkte unter Z18“ zählen nova-pro
+rot  entfernt5→6  P1, Eintrag „V2“: gezählt sind keine; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  über5→7  P1, Eintrag „V1“: gezählt sind kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b; nach „Z2 mehr als 5 Punkte über Z1“ zählen kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gp
+rot  unter5→7  P1, Eintrag „Z2 gegen Z18“: gezählt sind keine; nach „Z2 mehr als 5 Punkte unter Z18“ zählen nova-pro
+rot  entfernt5→7  P1, Eintrag „V2“: gezählt sind keine; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  90→85  P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5, gpt-oss-120b oder nach „das ganze 95 %-Inte
+rot  90→89  P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5, gpt-oss-120b oder nach „das ganze 95 %-Inte
+rot  90→89.8  P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5, qwen3-235b, gpt-oss-120b; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5, gpt-oss-120b oder nach „das ganze 95 %-Inte
+rot  90→90.2  P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5, gpt-oss-120b oder nach „das ganze 95 %-Intervall von Z6 weniger Z3 un
+rot  90→91  P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5, gpt-oss-120b oder nach „das ganze 95 %-Intervall von Z6 weniger Z3 un
+rot  90→95  P4, Eintrag „V5“: gezählt sind kimi-k2.5, glm-5; nach „in Z6 mindestens 90 % der gültigen Antworten wahr“ zählen kimi-k2.5, glm-5, gpt-oss-120b oder nach „das ganze 95 %-Intervall von Z6 weniger Z3 un
+rot  hälfte 2→2.1  P9, Eintrag „V8“: gezählt sind kimi-k2.5, glm-5, qwen3-235b; nach „die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14“ zählen kimi-k2.5, glm-5
+rot  hälfte 2→2.02  P9, Eintrag „V8“: gezählt sind kimi-k2.5, glm-5, qwen3-235b; nach „die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14“ zählen kimi-k2.5, glm-5
+rot  hälfte 2→1.98  P9, Eintrag „V8“: gezählt sind keine; nach „die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14“ zählen kimi-k2.5
+rot  hälfte 2→1.9  P9, Eintrag „V8“: gezählt sind keine; nach „die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14“ zählen kimi-k2.5
+rot  platz20→15  "regelvergleich": Runden gross, opus: "ausgang" ist "nicht stärker", nach Abschnitt 3.4 des Plans „nicht entscheidbar“ (Unterschied der Unterschiede 0.00, Platz 19.83)
+rot  platz20→19  "regelvergleich": Runden gross, opus: "ausgang" ist "nicht stärker", nach Abschnitt 3.4 des Plans „nicht entscheidbar“ (Unterschied der Unterschiede 0.00, Platz 19.83)
+rot  platz20→19.8  "regelvergleich": Runden gross, opus: "ausgang" ist "nicht stärker", nach Abschnitt 3.4 des Plans „nicht entscheidbar“ (Unterschied der Unterschiede 0.00, Platz 19.83)
+rot  platz20→20.2  "regelvergleich": Runden gross, sonnet: "ausgang" ist "nicht entscheidbar", nach Abschnitt 3.4 des Plans „nicht stärker“ (Unterschied der Unterschiede 0.00, Platz 20.17)
+rot  platz20→21  "regelvergleich": Runden gross, sonnet: "ausgang" ist "nicht entscheidbar", nach Abschnitt 3.4 des Plans „nicht stärker“ (Unterschied der Unterschiede 0.00, Platz 20.17)
+rot  platz20→25  "regelvergleich": Runden gross, sonnet: "ausgang" ist "nicht entscheidbar", nach Abschnitt 3.4 des Plans „nicht stärker“ (Unterschied der Unterschiede 0.00, Platz 20.17)
+rot  ohne abs  P1, Eintrag „V2“: gezählt sind nova-pro; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  abs andersherum  P1, Eintrag „V2“: gezählt sind kimi-k2.5; nach „Z3 und Z2 mehr als 5 Punkte auseinander“ zählen kimi-k2.5, nova-pro
+rot  Platz vor stärker  "regelvergleich": Runden gross, Qwen4-35B-A3B: "ausgang" ist "nicht entscheidbar", nach Abschnitt 3.4 des Plans „stärker“ (Unterschied der Unterschiede -19.83, Platz 19.83)
+grün ohne Änderung  
+22 s

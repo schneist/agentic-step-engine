@@ -1,0 +1,48 @@
+{
+  "sandbox": false,
+  "limits": {
+    "shellTimeoutSeconds": 3600,
+    "maxDurationSeconds": 432000
+  },
+  "scripts": [
+    "./agents/firma/bereit.sh",
+    {
+      "path": "./agents/firma/probe-pruefen.sh",
+      "positional": "Paths"
+    },
+    {
+      "path": "./agents/firma/fenster.sh",
+      "positional": "Paths"
+    },
+    {
+      "path": "./agents/firma/warten.sh",
+      "positional": "Paths"
+    },
+    {
+      "path": "./agents/firma/vollstaendig.sh",
+      "positional": "Paths"
+    },
+    {
+      "path": "./agents/firma/fenster-danach.sh",
+      "positional": "Paths"
+    },
+    "./agents/firma/g-noetig.sh"
+  ],
+  "programs": [
+    {
+      "binary": "python3",
+      "args": [
+        "agents/firma/betrag.py"
+      ],
+      "positional": "Paths"
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "agents/firma/lauf_abo.py"
+      ],
+      "positional": "Paths",
+      "effect": "irreversible"
+    }
+  ]
+}

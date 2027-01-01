@@ -1,0 +1,2 @@
+gross: 80 von 80 Runden gleich (Zahlen vom Typ int); Summe gespeichert 367915, gerechnet 367915
+klein: 30 von 30 Runden gleich (Zahlen vom Typ int); Summe gespeichert 49706, gerechnet 49706

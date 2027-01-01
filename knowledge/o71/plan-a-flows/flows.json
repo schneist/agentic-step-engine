@@ -1,0 +1,138 @@
+[
+  {
+    "flow": "a0-freigabe",
+    "schritt": "Abschnitt 4",
+    "klon": "ase",
+    "wer": "Artikel-A-Sitzung; der Nutzer antwortet",
+    "config": "text",
+    "params": {},
+    "fragen": 9,
+    "agentenschritte": 1,
+    "skripte": 2
+  },
+  {
+    "flow": "a2-rechnungen",
+    "schritt": "S2",
+    "klon": "auction",
+    "wer": "Artikel-A-Sitzung",
+    "config": "rechnen",
+    "params": {},
+    "fragen": 1,
+    "agentenschritte": 0,
+    "skripte": 4
+  },
+  {
+    "flow": "a3-seite",
+    "schritt": "S3",
+    "klon": "ase",
+    "wer": "Review-Sitzung, dann Nutzer",
+    "config": "text",
+    "params": {},
+    "fragen": 1,
+    "agentenschritte": 1,
+    "skripte": 1
+  },
+  {
+    "flow": "a4-bau",
+    "schritt": "S4",
+    "klon": "auction",
+    "wer": "Artikel-A-Sitzung",
+    "config": "bau",
+    "params": {},
+    "fragen": 0,
+    "agentenschritte": 4,
+    "skripte": 8
+  },
+  {
+    "flow": "a5-lesen",
+    "schritt": "S5",
+    "klon": "auction",
+    "wer": "Review-Sitzung",
+    "config": "bau",
+    "params": {},
+    "fragen": 0,
+    "agentenschritte": 2,
+    "skripte": 1
+  },
+  {
+    "flow": "a6-acht",
+    "schritt": "S6",
+    "klon": "auction",
+    "wer": "Artikel-A-Sitzung",
+    "config": "netz",
+    "params": {},
+    "fragen": 2,
+    "agentenschritte": 0,
+    "skripte": 6
+  },
+  {
+    "flow": "a6-teil-h",
+    "schritt": "S6",
+    "klon": "auction, auf Harrysole",
+    "wer": "Sitzung auf Harrysole",
+    "config": "abo",
+    "params": {
+      "weg": "^(claude|gemini|lokal)$"
+    },
+    "fragen": 2,
+    "agentenschritte": 0,
+    "skripte": 8
+  },
+  {
+    "flow": "a6-stufe-g",
+    "schritt": "S6",
+    "klon": "auction, auf Harrysole",
+    "wer": "Sitzung auf Harrysole",
+    "config": "abo",
+    "params": {
+      "weg": "^(claude|gemini|lokal)$"
+    },
+    "fragen": 2,
+    "agentenschritte": 0,
+    "skripte": 9
+  },
+  {
+    "flow": "a7-auswertung",
+    "schritt": "S7",
+    "klon": "auction",
+    "wer": "Artikel-A-Sitzung, dann Review-Sitzung",
+    "config": "bau",
+    "params": {},
+    "fragen": 0,
+    "agentenschritte": 1,
+    "skripte": 5
+  },
+  {
+    "flow": "a8-text",
+    "schritt": "S8",
+    "klon": "ase",
+    "wer": "Artikel-A-Sitzung",
+    "config": "text",
+    "params": {},
+    "fragen": 0,
+    "agentenschritte": 5,
+    "skripte": 3
+  },
+  {
+    "flow": "a8-leser",
+    "schritt": "S8",
+    "klon": "ase",
+    "wer": "ein Agentenschritt ohne Vorwissen",
+    "config": "text",
+    "params": {},
+    "fragen": 0,
+    "agentenschritte": 1,
+    "skripte": 1
+  },
+  {
+    "flow": "a8-abschluss",
+    "schritt": "S8",
+    "klon": "ase",
+    "wer": "Artikel-A-Sitzung, Nutzer",
+    "config": "text",
+    "params": {},
+    "fragen": 1,
+    "agentenschritte": 1,
+    "skripte": 3
+  }
+]

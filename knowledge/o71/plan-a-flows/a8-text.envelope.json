@@ -1,0 +1,28 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "Shell",
+    "Ask",
+    "EditFile",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 250,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "./tools/artikel-a/literatur-bereit.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./tools/artikel-a/anfang.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "./tools/artikel-a/umfang.sh",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

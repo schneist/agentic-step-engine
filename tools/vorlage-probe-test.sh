@@ -12,6 +12,7 @@ pruefe() { # <name> <zeile> <erwarteter Text>
 }
 pruefe ohne '- A1. Opus gewinnt in 399 von 667.' 'Block'
 pruefe ohne-R '- R1. Opus gewinnt in 399 von 667.' 'Block'
+pruefe ohne-U '- U1. Opus gewinnt in 399 von 667.' 'Block'
 pruefe einheit '- A1. x [Einheit: Fälle; Nenner: 667; Art: Befund; Vergleich: keiner]' 'Einheit nennt keine'
 pruefe nenner '- A1. x [Einheit: Antworten; Nenner: alle; Art: Befund; Vergleich: keiner]' 'Nenner ohne Zahl'
 pruefe art '- A1. x [Einheit: Antworten; Nenner: 667; Art: Ergebnis; Vergleich: keiner]' 'Art ist keine'
@@ -57,4 +58,4 @@ pruefe rat "$R $BR" 'Rat ohne „Bringt'
 pruefe rat-ohne-preis "$R Bringt: 6 der acht mehr Überschuss. Nicht gemessen: andere Generatoren. $BR" 'Rat ohne „Bringt'
 printf '%s\n' "$R Bringt: 6 der acht mehr Überschuss. Kostet: mit wahren Werten 3.19 Punkte. Nicht gemessen: andere Generatoren. $BR" > "$d/rat-gut.md"
 "$here/vorlage-probe.py" "$d/rat-gut.md" > /dev/null || { echo "test: Rat mit Preis abgelehnt"; exit 1; }
-echo "vorlage-probe: 27 Proben grün"
+echo "vorlage-probe: 28 Proben grün"

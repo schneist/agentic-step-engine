@@ -1,0 +1,157 @@
+{
+  "description": "Artikel A, Schritt S5: den Bau gegen den Plan lesen. Ein Agentenschritt liest und darf nichts ändern, ein zweiter schreibt die Einwände auf; offene Einwände halten den Flow an.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "Shell",
+      "Ask",
+      "EditFile",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 60,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./agents/firma-abnahme/einwaende-offen.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "grep",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a4-bau"
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Der Bau (a4-bau) ist nicht fertig",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "agents/firma/plan.json",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "agents/firma/plan-auszug.md",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Lies den Bau unter agents/firma/ gegen plan.json und die Abschnitte 3.2 und 3.4 des Plans (plan-auszug.md): Unterscheidet sich jede Zelle von ihrer Vergleichszelle nur an der gemeinten Stelle? Zählt die Auswertung so, wie der Plan es festlegt, auch welche Modelle für welchen Vergleich zählen? Steht vor jedem Aufruf mit Wirkung der Betrag? Lies dafür ganz: arme.json, fragen.py, zeilen.py, raeumung.py, auswertung.py, tabellen.py, vorhersagen.md, betrag.py, start.py, lauf.py, lauf_abo.py und wege.py; steht einwaende.md schon da, auch sie: Trifft jede Antwort ihren Einwand? Ist die Ausgabe einer Datei gekürzt (auswertung.py ist länger als eine Ausgabe), lies die ausgelassenen Zeilen mit grep nach (-n und -A 150, als Muster der Anfang der ersten Zeile, die fehlt), bis du sie ganz gesehen hast. Ändere nichts; beende mit Done und nenne jeden Einwand mit Datei und Zeile, oder „keine Einwände“, und danach jede Datei, die du nicht ganz gelesen hast.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "ListDir",
+            "Shell"
+          ],
+          "pathPrefix": "agents/firma/",
+          "maxSteps": 40,
+          "maxDepth": 0,
+          "shellAllowlist": [
+            {
+              "binary": "grep",
+              "requiredPrefixArgs": []
+            }
+          ]
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe oder ergänze agents/firma/einwaende.md aus dem Ergebnis des Schritts davor: je Einwand eine Zeile „<Nummer>. <Datei>:<Zeile>: <Einwand und der Satz des Plans, gegen den er steht>“, fortlaufend ab 1; eine nicht ganz gelesene Datei ist kein Einwand und steht nicht da; gibt es keinen und ist die Datei neu, die eine Zeile „keine Einwände“. Zeilen und Antworten, die schon dastehen, bleiben unverändert; ein neuer Einwand kommt mit der nächsten Nummer ans Ende.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "agents/firma/einwaende.md",
+          "maxSteps": 4,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "agents/firma/"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./agents/firma-abnahme/einwaende-offen.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Es gibt Einwände ohne Antwort; die Artikel-A-Sitzung antwortet in einwaende.md mit dem Commit, dann läuft dieser Flow noch einmal",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "FileExists",
+            "path": "agents/firma/stand/a5-lesen"
+          }
+        },
+        "thenT": {
+          "type": "WriteFile",
+          "path": "agents/firma/stand/a5-lesen",
+          "content": "Bau gegen den Plan gelesen; kein Einwand offen\n",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Der Bau ist gegen den Plan gelesen; kein Einwand ist offen",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}
