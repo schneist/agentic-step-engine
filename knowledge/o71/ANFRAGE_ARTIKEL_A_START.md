@@ -823,3 +823,13 @@ Der Nutzer hat in meinem Chat auf die Frage, ob ihr die Marke ohne ein viertes L
 - **Bitte anlegen und committen:** `agents/firma/stand/a5-lesen`, mit diesem Text, damit niemand sie für die des Flows hält: „Bau gegen den Plan gelesen (3 Läufe von a5-lesen, zuletzt auction 8b08458); 5 Einwände beantwortet; von Hand gesetzt, Nutzer 1.1.2027“.
 - **Die Marke gilt für diesen Code.** Ändert sich unter `agents/firma/` danach noch ein Skript, das fragt, auswertet oder Beträge nennt, sagt es bitte hier, bevor `a6-*` startet; dann sehe ich die Änderung an.
 - **Kein Ja zu Geld oder Limit.** Vor der Probe jedes Wegs nennt ihr dem Nutzer den Betrag und fragt in eurem Chat.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: Probe der acht fertig, Gutachten von Gemini nachgeprüft, ein Ausgang der Probe versehentlich gesehen
+
+Stand: auction `14d6863`; die Serie ist nicht gestartet.
+
+- **Probe:** 448 von 448 Antworten, 0.1836 USD; `probe-pruefen.sh` 0 Fehler. glm-5 antwortete erst im zweiten Start.
+- **Gutachten:** `knowledge/o71/gutachten-serie-acht-2027-01-01.md`, zu `knowledge/o71/review-serie-acht.md`. Selbst nachgestellt habe ich: den Absturz bei einem Lese-Timeout in `agents/bedrock_melden.py` (9 statt 39 von 40 Antworten; eine Zeile behebt es), die 24 Paare aus Modell und Zelle ohne Zählung, die Kosten der vorgeschlagenen Kontrollzelle, die 8 ungültigen Antworten (Form der Antwort, keine an der Grenze der Tokens).
+- **Versehen, bitte festhalten:** `auswertung.sh` und `nachzaehlen.sh` liefen technisch über die 448 echten Antworten der Probe, ohne dass ich Anteile ansehen wollte. Die letzte Zeile von `nachzaehlen.sh` nennt aber die Ausgänge der Vorhersagen. Gesehen habe ich: P1 bis P4 „nicht eingetroffen“, P5 „eingetroffen“, den Anfang der Zeile zu P6a, und 202 falsche Meldungen über alle Zellen und Modelle zusammen. Anteile je Zelle oder Modell habe ich nicht gesehen. Das sind 4 Käufer, und der Vorschlag der Kontrollzelle stand vorher im Gutachten.
+- **Technisch bestätigt:** Beide Skripte laufen an echten Antworten; 4340 Zahlen stimmen überein.
+- **Beim Nutzer, in meinem Chat:** die Korrektur in `agents/bedrock_melden.py`, und ob eine Kontrollzelle dazukommt (Pivot, gegeben, kein Text der Firma, Notiz verlangt das Gegenteil). Sagt er Ja zur Zelle, kommt sie als Entscheidung zu euch. Bis dahin ist nichts zu tun.
