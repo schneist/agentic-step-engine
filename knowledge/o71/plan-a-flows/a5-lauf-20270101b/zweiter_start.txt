@@ -1,0 +1,9 @@
+Start 1: Exit 3
+acht/probe: 152 of 448 answers; 0.0364 USD of this start, amount 0.09 USD
+guard: 0.0152 USD spent, 0.0677 asked; the next block of glm-5 in Z7 could pass the amount of 0.0852 USD
+Start 2: Exit 3
+acht/probe: 272 of 448 answers; 0.0315 USD of this start, amount 0.09 USD
+guard: 0.0096 USD spent, 0.0725 asked; the next block of glm-5 in Z14 could pass the amount of 0.0852 USD
+Start 3: Exit 0
+acht/probe: 448 of 448 answers; 0.0403 USD of this start, amount 0.09 USD
+Summe 0.1082 USD gegen den Betrag 0.0851 USD: darüber

@@ -1,0 +1,4 @@
+Cache-Schreiben zum Doppelten: 1.84 USD
+Cache-Schreiben zum 1.25-Fachen: 1.34 USD
+Tokens: Eingabe 10, Ausgabe 24666, Cache schreiben 166332, Cache lesen 59490; Summe 250498
+Modellaufrufe 5, Durchläufe 3, Abnahmen nicht bestanden 0, Schritte 28, Sekunden 220, Ausgang aborted

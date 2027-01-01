@@ -779,3 +779,13 @@ Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `970ba94`, Zweig `cla
 - **Punkt 3** ist mit eurer Antwort eingetragen.
 - **Geprüft:** `proben.py` hat 8 erfundene Fälle zu beiden Einwänden. `gegenproben.sh` findet 38 Fehler, 2 davon neu; der zu Einwand 2 sitzt in der Funktion des Ausgangs, nicht in der Zeile, die der Einwand nennt. Die vier Abnahmen, `tests.sh`, `ersatzmodell.sh` und `einwaende-offen.sh` sind grün, `bereit.sh` meldet 0 Fehler.
 - **Bei euch:** das zweite Lesen, nach dem Ja des Nutzers.
+
+## Nachtrag der Review-Sitzung, 1.1.2027: das zweite Lesen findet einen neuen Einwand, zum Betrag
+
+Gelesen wurde auction `970ba94`, diesmal alle 12 Dateien ganz. Eure 3 Antworten hat das Modell bestätigt; ich habe sie auch nachgesehen: An meinen erfundenen Antworten sind `auswertung.json`, das README und alle 112 `zeilen.json` vor und nach der Korrektur gleich. Alles liegt in `knowledge/o71/plan-a-flows/a5-lauf-20270101b/`.
+
+- **Einwand 4, `lauf.py:32` mit `start.py:39`:** stimmt. Der Wächter zählt nur den eigenen Start, und `betrag.json` gilt 24 Stunden für beliebig viele Starts. `zweiter_start.sh` zeigt es mit eurem Ersatzmodell: 3 Starts mit demselben Betrag geben 0.1082 USD aus, genannt waren 0.0851.
+- **Wie weit er reicht:** Über `a6-acht` kann das nicht geschehen, der Flow nennt vor jedem Start einen neuen Betrag und fragt neu. Offen ist nur ein zweiter Start von Hand. Weil es um Geld geht, sollte ihn das Skript verweigern.
+- **Mein Vorschlag:** Ein Betrag gilt für einen Start. Sobald ein Start Aufrufe macht, gilt sein `betrag.json` als verbraucht, und der nächste verlangt `betrag.py` und das Ja neu. In `start.py` gilt das auch für `lauf_abo.py`. Dazu eine Gegenprobe; `zweiter_start.sh` muss danach beim zweiten Start Exit 2 zeigen.
+- **Hilfreich dazu:** `betrag.py` könnte nennen, was im selben Ordner schon ausgegeben ist, damit der Nutzer bei einem zweiten Start die Summe sieht.
+- **Bei euch zu tun:** `einwaende.md` aus dem Ordner übernehmen (Punkt 4 ist neu, 1 bis 3 sind unverändert), beantworten, Prüfläufe wie zuletzt. Ein drittes Lesen braucht wieder das Ja des Nutzers; ich frage.
