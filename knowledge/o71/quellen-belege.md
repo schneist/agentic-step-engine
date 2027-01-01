@@ -80,3 +80,5 @@ doi 10.7551/mitpress/9780262033428.003.0002; Zusammenfassung des Kapitels in Ope
 ## Seit dem 23.12.2026 im Volltext gelesen
 
 Li 2017, Qi et al. 2026 (seit 27.12. nicht mehr im Entwurf), Saijo, Sjöström and Yamato 2003 und arXiv 2610.21711: gelesen von der Review-Sitzung, die genannten Stellen und eine Wortsuche im Rest; Seiten und Fassungen in [quellen-volltext.md](quellen-volltext.md).
+
+arXiv 2612.15329v1 (Bichler u. a., Dezember 2026), seit dem 1.1.2027 im Entwurf: Haupttext gelesen; Stellen und Umfang in [quellen-volltext.md](quellen-volltext.md).

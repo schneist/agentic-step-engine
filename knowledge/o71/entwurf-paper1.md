@@ -136,7 +136,8 @@ market differs from these, so we compare no figures with theirs.
 **Language models in other economic roles.** Chen et al. [2023 (FT)] find the budget choices of GPT largely consistent with utility maximisation, but markedly less so when prices are framed
 differently. In repeated price competition, agents that post one price every period from the raw history can keep prices above the competitive
 level when they play against copies of themselves, while agents that from time to time give probability distributions, from summaries of their own profits, move towards that level
-[Bichler et al., arXiv 2610.21711 (FT)]. In both, how the task is put to the model matters.
+[Bichler et al., arXiv 2610.21711 (FT)]. In a later study with a known last period, such agents cut the price shortly before the end, but mostly held the
+monopoly price to the last period when told that the rival is the same model [Bichler et al., arXiv 2612.15329 (FT)]. In these studies, how the task is put to the model matters.
 
 **Markets for compute and agent work.** Market-oriented programming [Wellman 1993 (FT)] and the contract net [Smith
 1980 (ABS); Sandholm 1993 (ABS)] are the classical forms. Themis [Mahajan et al., arXiv 1907.01484 (FT)]
@@ -646,6 +647,7 @@ provides; they caused no extra charge. The author paid for all other model calls
 - Attiyeh, G., Franciosi, R., Isaac, R. M. (2000). Experiments with the Pivot Process for Providing Public Goods. *Public Choice* 102(1–2), 93–112. doi 10.1023/a:1005025416722.
 - Ausubel, L. M., Milgrom, P. R. (2005). The Lovely but Lonely Vickrey Auction. In: *Combinatorial Auctions*, 17–40. MIT Press. doi 10.7551/mitpress/9780262033428.003.0002.
 - Bichler, M., Hierhager, P., Köck, K., Pieroth, F. (2026). How language model agents reshape price competition. arXiv 2610.21711.
+- Bichler, M., Hierhager, P., Köck, K., Pieroth, F. (2026). Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play. arXiv 2612.15329.
 - Bichler, M., Schneider, S., Güler, K., Sayal, M. (2011). Compact bidding languages and supplier selection for markets with economies of scale and scope. *European Journal of Operational Research* 214(1), 67–77. doi 10.1016/j.ejor.2011.03.048.
 - Cason, T. N., Saijo, T., Sjöström, T., Yamato, T. (2006). Secure implementation experiments: Do strategy-proof mechanisms really work? *Games and Economic Behavior* 57(2), 206–235. doi 10.1016/j.geb.2005.12.007 (read as Caltech Social Science Working Paper 1165).
 - Chen, Y., Liu, T. X., Shan, Y., Zhong, S. (2023). The emergence of economic rationality of GPT. *Proceedings of the National Academy of Sciences* 120(51), e2316205120. doi 10.1073/pnas.2316205120 (read as arXiv 2305.12763).
