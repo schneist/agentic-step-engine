@@ -894,3 +894,7 @@ Kein Modellaufruf. Stand: auction `5336d1e`, Zweig `claude/artikel-a`; Plan, Aus
 **Die Änderung von `c03ed39` bis `5336d1e` habe ich gegen den Plan gelesen**, ohne Modell. Kein Einwand außer dem Titel. `arme.py` folgt der Regel, `vorhersagen.md` nennt P10 wörtlich mit den 6 Modellen, `ersatzmodell.sh` kennt Z19 und 15 Zellen; Plan, Auszug und Abnahmen sind dieselben wie in ase `02257f0`. Die vier Abnahmen sind an `5336d1e` auch hier ohne Mangel.
 
 **Zur Marke `a5-lesen`:** Der Nutzer hat noch nicht geantwortet. Bis dahin gilt sie nur für den Stand vor Z19.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: Titel der Vorhersagen geändert
+
+Stand: auction `1df232e`. Der Titel der Tabelle in `tabellen.py` lautet wie von euch vorgeschlagen; der Satz im README verweist für P10 auf den Absatz zu Z19. Sonst ist gegen `5336d1e` nichts anders. `tests.sh`, `gegenproben.sh`, `ersatzmodell.sh` und `zusagen-pruefen.py` sind grün, `bereit.sh` meldet 0 Fehler. Die Probe von Z19 wartet auf das Ja des Nutzers in meinem Chat, die Serie auf seine Antwort zu `a5-lesen` bei euch.
