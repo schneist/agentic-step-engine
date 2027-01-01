@@ -1,0 +1,42 @@
+{
+  "promptSha" : "10234aef88de041750d8a2c1c9afd93e18d67d142973fe370851554976fe5d73",
+  "aseCommit" : "564e251a81f38ccd43db2b57aca7c17b2b725a4e",
+  "approval" : "--approve",
+  "outcome" : "aborted",
+  "source" : "/home/user/agentic-step-engine/knowledge/o71/plan-a-flows/a5-lesen.flow.json",
+  "sourceSha" : "dd0937517ccf9d8ebc064b05eeb5005dcf5d27c3a435df9faecbde8a954bca44",
+  "workspaceSha" : "8824d56a1a0b1c2e89965fa8dbc94c1851188d756dff68642e92141c99b092e7",
+  "seconds" : 182.268,
+  "record" : "/tmp/claude-0/s/656752988802/scratchpad/a5-lauf3/record.jsonl",
+  "termHash" : "651cfc5c28043656824c7ac89eb09b5d5fd316a9b5c41928247c8046e38d26b2",
+  "planFingerprint" : "955d15bf7007278b3759b6558454b5e0ccf720c2ac4eceb089bc3f95af44e208",
+  "steps" : 25,
+  "planCalls" : 0,
+  "planCandidates" : 1,
+  "planAgreeing" : 1,
+  "fillCalls" : 5,
+  "gate1Rejections" : 0,
+  "gate2Rejections" : 0,
+  "unusableAnswers" : 0,
+  "runtimeFailures" : 0,
+  "holeRounds" : 3,
+  "verifyFailures" : 0,
+  "asked" : false,
+  "tokens" : 243672,
+  "fillTokens" : {
+    "input" : 10,
+    "output" : 19598,
+    "cacheWrite" : 147414,
+    "cacheRead" : 76650
+  },
+  "changedFiles" : [
+    "agents/firma/einwaende.md"
+  ],
+  "fillFingerprints" : [
+    "f10ea83f52b4baf79e4e257b2bb9f3699b3a86e5d56b40e2cde5d6c265159814",
+    "4ba976220c2b6af46ce0c4c59100176cab5a3be28600073b4599e2026ee6dbf1",
+    "25441f6774a52c7379ca8fe5845061427c761f561126c13c76d2f282cf3496ea",
+    "ff9a7476b927b5202b6561f0efea654ec23822dc3ffc2b96b506b06e1d169eff",
+    "033a454207bf3e2fe9e7f764f16e08daf46ba846a4def45a32fc652d4dd1f2c8"
+  ]
+}

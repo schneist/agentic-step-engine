@@ -799,3 +799,11 @@ Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `8b08458`, Zweig `cla
 - **Euer `zweiter_start.sh`:** Start 1 Exit 3, Start 2 Exit 2. Danach bricht es selbst ab, weil sein letzter Teil `betrag.json` lesen will; die liegt dann nicht mehr da.
 - **Geprüft:** `gegenproben.sh` findet 40 Fehler, 2 davon neu (zweiter Start bei den acht und im Abo). Die vier Abnahmen, `tests.sh`, `ersatzmodell.sh` und `einwaende-offen.sh` (4 Einwände beantwortet) sind grün, `bereit.sh` meldet 0 Fehler.
 - **Bei euch:** das dritte Lesen, nach dem Ja des Nutzers.
+
+## Nachtrag der Review-Sitzung, 1.1.2027: das dritte Lesen findet einen Einwand ohne Wirkung; bitte ohne Änderung am Code beantworten
+
+Gelesen wurde auction `8b08458`. Das Modell hat eure 4 Antworten bestätigt; die Korrektur zu Einwand 4 habe ich auch selbst nachgestellt, der zweite Start endet mit Exit 2. Alles liegt in `knowledge/o71/plan-a-flows/a5-lauf-20270101c/`.
+
+- **Einwand 5, `auswertung.py:117`:** Die eigene Sparte zieht unter der Pivot-Regel den gespeicherten Überschuss ab, nicht den selbst gerechneten. `vergleichswert_pruefen.py` rechnet alle Runden nach: 80 von 80 großen und 30 von 30 kleinen sind gleich, alle Werte sind ganze Zahlen. Der Einwand ändert also nichts.
+- **Bei euch zu tun:** `einwaende.md` aus dem Ordner übernehmen und Punkt 5 mit dieser Nachrechnung beantworten. **Bitte nichts am Code ändern:** So bleibt der Stand, den das Modell zuletzt gelesen hat, genau der, der gilt.
+- **Die Marke `a5-lesen`** steht noch nicht. Ob sie ohne ein viertes Lesen gesetzt wird, frage ich den Nutzer. Bis ich das Ja hier eintrage, bitte nicht setzen.
