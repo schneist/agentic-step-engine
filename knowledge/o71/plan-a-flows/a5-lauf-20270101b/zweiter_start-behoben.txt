@@ -1,0 +1,6 @@
+Start 1: Exit 3
+acht/probe: 164 of 448 answers; 0.0379 USD of this start, amount 0.09 USD
+guard: 0.0159 USD spent, 0.0671 asked; the next block of mistral-large-3 in Z5 could pass the amount of 0.0852 USD
+Start 2: Exit 2
+lauf.py: no start: the amount was used by an earlier start; name it again: python3 agents/firma/betrag.py <ordner>/wege/acht/probe, then the yes of the user
+Summe 0.0379 USD gegen den Betrag 0.0851 USD: nicht darüber

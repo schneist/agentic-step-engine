@@ -20,7 +20,7 @@ done
 python3 - "$O" <<'PY'
 import json, sys
 from pathlib import Path
-o = Path(sys.argv[1]); b = json.loads((o / "betrag.json").read_text())["usd"]
+o = Path(sys.argv[1]); b = json.loads(min(o.glob("betrag*.json"), key=lambda f: f.stat().st_mtime).read_text())["usd"]   # ab auction 087c3f1 heißt er nach dem Start betrag-<Zeit>.json
 s = sum(json.loads(f.read_text()).get("total_cost_usd") or 0 for n in ("result.json", "fehler.json") for f in o.rglob(n))
 print(f"Summe {s:.4f} USD gegen den Betrag {b:.4f} USD: {'darüber' if s > b * 1.0005 else 'nicht darüber'}")
 PY
