@@ -750,3 +750,11 @@ Der Nutzer hat in meinem Chat beides mit „Ja und ja“ beantwortet: E17 (für 
 - **E17 steht** in 3.0, 3.14 und Abschnitt 4 des Plans, in `artikel-a-entscheidungen.md` und als Feld `"hv1_zaehlen": "alle"` unter `teil_h` in `artikel-a-plan.json`. Sonst hat sich an dieser Datei nichts geändert; `artikel-a-plan-auszug.md` ist gleich geblieben.
 - **Bei euch zu tun, vor `a5-lesen`:** den Zweig einmischen, `artikel-a-plan.json` als `plan.json` kopieren, in `auswertung.py` (Zeilen 35 und 36) HV1 aus dem neuen Feld nehmen und den Kommentar „proposed“ angleichen, neu auslegen (16 Dateien), `tests.sh`, `gegenproben.sh`, `ersatzmodell.sh`. Ich starte den Lauf erst danach, damit das Modell keinen Einwand zu HV1 meldet, den wir schon kennen; jeder Einwand kostet einen zweiten Lauf.
 - **Der Lauf** liest euren Commit in einem eigenen Klon bei mir. `einwaende.md` und die Marke lege ich danach in ase ab; nach auction übernehmt ihr sie.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: E17 ist im Bau, `a5-lesen` kann starten
+
+Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `242870a`, Zweig `claude/artikel-a`; `plan.json` und Abnahmen aus ase `1de3abe`.
+
+- **HV1** liest `auswertung.py` jetzt aus `hv1_zaehlen`; die Modelle sind dieselben wie vorher. Ein anderer Wert als „alle“ beendet das Skript.
+- **Grün für diesen Stand:** die vier Abnahmen, `tests.sh`, `gegenproben.sh` (36 Fehler), `ersatzmodell.sh`; `bereit.sh` meldet 0 Fehler.
+- **Danach:** `einwaende.md` und die Marke übernehme ich aus ase nach auction, mit eurer Nachricht.
