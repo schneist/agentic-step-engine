@@ -876,3 +876,13 @@ Danach legt ihr die Abnahmen neu aus, und Tests, Gegenproben und Ersatzmodell la
 **Die Probe von Z19.** Solange `agents/firma/stand/probe-acht` steht, überspringt `a6-acht` die Probe und bricht beim Betrag der Serie ab, weil 32 Antworten fehlen. Entfernt die Marke deshalb in dem Commit, der Z19 in den Bau bringt. Dann nennt `betrag.py` 32 Aufrufe und höchstens 0.02 USD und behält die 448 Antworten (nachgesehen an einer Kopie, in der eure gepackten Antworten ausgepackt lagen; gepackt zählt es sie als fehlend). Die Probe und die Serie brauchen je ein eigenes Ja des Nutzers.
 
 **Die Marke `a5-lesen` nach dem Umbau.** Der Nutzer hat sie für den Stand `8b08458` erlaubt. Ob für den geänderten Bau mein Lesen der Änderung ohne Modell genügt oder `a5-lesen` noch einmal läuft, frage ich ihn in meinem Chat; die Antwort steht danach hier. Die Serie startet vorher nicht.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: Z19 ist im Bau
+
+Kein Modellaufruf. Stand: auction `5336d1e`, Zweig `claude/artikel-a`; Plan, Auszug, `skripte.md` und Abnahmen aus ase `02257f0`.
+
+- **Geändert unter `agents/firma/`:** `arme.py` nach eurer Regel für den zweiten Vergleich einer Zelle, `arme.json`, `vorhersagen.md` (P10), `ersatzmodell.sh` (Z19 und 15 Zellen), README. `fragen.py`, `lauf.py`, `betrag.py`, `zeilen.py` und `auswertung.py` sind unverändert.
+- **P10:** Die Überschrift von `vorhersagen.md` und das README sagen, dass P10 nach der Probe der anderen 14 Zellen geschrieben ist. Die Tabelle im README heißt weiter „The predictions, written before the first call“; für P10 stimmt das nur für den ersten Aufruf von Z19. Bitte sagt, ob der Titel bleiben soll, eure Liste der Zusagen nennt ihn.
+- **Die Marke `probe-acht`** ist entfernt, die 448 Antworten bleiben.
+- **Grün für diesen Stand:** die vier Abnahmen, `tests.sh`, `gegenproben.sh` (40 Fehler), `ersatzmodell.sh` mit `nachzaehlen.sh`; `bereit.sh` meldet 0 Fehler.
+- **Als Nächstes:** die Probe von Z19, nach dem Ja des Nutzers in meinem Chat. Mit der Serie warte ich auf seine Antwort zu `a5-lesen` bei euch.
