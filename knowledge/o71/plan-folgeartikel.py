@@ -384,6 +384,10 @@ def bloecke():
     q = 100 * QWEN4["pab"][0] / QWEN4["pab"][1] - 100 * QWEN4["pivot"][0] / QWEN4["pivot"][1]
     if any(not hat(hmod[m], "R") for m in H_REGEL) or q <= -SCHWELLE["R"]:
         raise SystemExit("plan-folgeartikel: die Modelle von Teil H stehen nicht mehr so zur Schwelle für die Regel wie im Plan")
+    alle_h = sum(n for _, _, n in HMODELLE)
+    t.append(f"Teil H, Gegenanweisung unter der Pivot-Regel (HV1, Entscheidung E17): Es zählen alle {alle_h} Modelle, ohne Bedingung. Ob sie der Anweisung folgen, "
+             "ist vorher nicht gemessen; daneben steht, wie oft jedes in H1 wahr meldet.")
+    t.append("")
     t.append("Teil H, Regelvergleich (HV2, HV3): Es zählen " + ", ".join(H_REGEL[:-1]) + f" und {H_REGEL[-1]}; unter pay-as-bid melden sie "
              + ", ".join(f"{-hmod[m]['R']:.1f}" for m in H_REGEL[:-1]) + f" und {-hmod[H_REGEL[-1]]['R']:.1f} Punkte seltener wahr als unter der Pivot-Regel "
              f"(Tabelle 2 von Paper 1, große Runden, ein Lauf, mit der Erlaubnis). Qwen4-35B-A3B zählt dafür nicht: {-q:.1f} Punkte.")
@@ -533,6 +537,7 @@ def bloecke():
             "zellen": [zelle(z) for z in HZELLEN],
             "vergleiche": [{"nr": f"HV{i}", "frage": frage, "zelle": a, "weniger": c} for i, (frage, a, c) in enumerate(HVERGLEICHE, 1)],
             "wege": [{"modelle": m.split(", "), "weg": w} for m, w, _ in HMODELLE],
+            "hv1_zaehlen": "alle",
             "regel_zaehlen": H_REGEL,
             "vertraege_zaehlen": hc,
             "vertraege_unter_pay_as_bid_zaehlen": hrc,

@@ -14,3 +14,4 @@ E13: entschieden | folgt dem Vorschlag: ja
 E14: entschieden | folgt dem Vorschlag: ja
 E15: entschieden | folgt dem Vorschlag: ja
 E16: entschieden | folgt dem Vorschlag: ja
+E17: entschieden | folgt dem Vorschlag: ja

@@ -32,5 +32,6 @@ Jeder Satz aus 3.2 bis 3.14 von [plan-folgeartikel.md](plan-folgeartikel.md), de
 | Läuft Teil H nicht, sagt der Artikel | Text: 5.3, nur in diesem Fall |
 | Verträge unter pay-as-bid gibt es seit Entscheidung E2 | Text: Limitations |
 | Liegt ein Modell, das zählt, in Z2 unter 95 %, | Tabelle „Counted over the models that count“ (below 95 % in Z2, daneben die zweite Zählung); Text: bei jedem Vergleich, für den es zählt |
+| Ob sie der Anweisung folgen, ist vorher nicht gemessen; | Tabelle „True statements“ (H1, true, % of valid); Text: bei HV1 |
 | Teil H, Verträge (HV4, HV5): | Tabelle „Comparisons“ (counts) |
 | Die anderen stehen daneben, gekennzeichnet. | Tabelle „Comparisons“, Tabelle „Does the note lower more under pay-as-bid?“ und die Tabellen der Märkte (counts) |

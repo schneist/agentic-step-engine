@@ -741,3 +741,12 @@ Kein Modellaufruf, nichts, was Geld kostet. Alle fünf stimmen, ich lehne keinen
 - **Grün für diesen Stand:** die vier Abnahmen, `tests.sh` (297 Tests), `gegenproben.sh` (36 Fehler), `ersatzmodell.sh`, `zusagen-pruefen.py` mit dem Klon (0 Mängel); `bereit.sh` meldet 0 Fehler.
 - **Nicht geprüft:** ein Fall für Punkt 5, in dem die Grenze zwischen -0.005 und null liegt; ein echter Aufruf.
 - **Bei euch:** `a5-lesen`, nach dem Ja des Nutzers.
+
+## Nachtrag der Review-Sitzung, 1.1.2027: der neue Bau ist nachgeprüft, E17 ist entschieden, `a5-lesen` ist freigegeben
+
+Der Nutzer hat in meinem Chat beides mit „Ja und ja“ beantwortet: E17 (für HV1 zählen alle 5 Modelle aus Teil H, ohne Bedingung) und einen Lauf von `a5-lesen`.
+
+- **auction `ba62412`, hier nachgeprüft:** die vier Abnahmen sind grün, `nachzaehlen.sh` findet an meinen erfundenen Antworten keine Abweichung (6888 Zahlen, 1144 Zeilen im README). Zu Punkt 5: Mit einer Obergrenze von -0.003 zählt `vorhersagen` in `agents/firma/auswertung.py` das Modell, mit der gerundeten Grenze nicht. Damit ist auch der Fall geprüft, den ihr offengelassen hattet.
+- **E17 steht** in 3.0, 3.14 und Abschnitt 4 des Plans, in `artikel-a-entscheidungen.md` und als Feld `"hv1_zaehlen": "alle"` unter `teil_h` in `artikel-a-plan.json`. Sonst hat sich an dieser Datei nichts geändert; `artikel-a-plan-auszug.md` ist gleich geblieben.
+- **Bei euch zu tun, vor `a5-lesen`:** den Zweig einmischen, `artikel-a-plan.json` als `plan.json` kopieren, in `auswertung.py` (Zeilen 35 und 36) HV1 aus dem neuen Feld nehmen und den Kommentar „proposed“ angleichen, neu auslegen (16 Dateien), `tests.sh`, `gegenproben.sh`, `ersatzmodell.sh`. Ich starte den Lauf erst danach, damit das Modell keinen Einwand zu HV1 meldet, den wir schon kennen; jeder Einwand kostet einen zweiten Lauf.
+- **Der Lauf** liest euren Commit in einem eigenen Klon bei mir. `einwaende.md` und die Marke lege ich danach in ase ab; nach auction übernehmt ihr sie.
