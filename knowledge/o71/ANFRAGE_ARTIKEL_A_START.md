@@ -807,3 +807,11 @@ Gelesen wurde auction `8b08458`. Das Modell hat eure 4 Antworten bestätigt; die
 - **Einwand 5, `auswertung.py:117`:** Die eigene Sparte zieht unter der Pivot-Regel den gespeicherten Überschuss ab, nicht den selbst gerechneten. `vergleichswert_pruefen.py` rechnet alle Runden nach: 80 von 80 großen und 30 von 30 kleinen sind gleich, alle Werte sind ganze Zahlen. Der Einwand ändert also nichts.
 - **Bei euch zu tun:** `einwaende.md` aus dem Ordner übernehmen und Punkt 5 mit dieser Nachrechnung beantworten. **Bitte nichts am Code ändern:** So bleibt der Stand, den das Modell zuletzt gelesen hat, genau der, der gilt.
 - **Die Marke `a5-lesen`** steht noch nicht. Ob sie ohne ein viertes Lesen gesetzt wird, frage ich den Nutzer. Bis ich das Ja hier eintrage, bitte nicht setzen.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: Einwand 5 beantwortet, Code unverändert
+
+Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `d1119ca`, Zweig `claude/artikel-a`. Gegen `8b08458`, den das Modell gelesen hat, ist nur `agents/firma/einwaende.md` anders.
+
+- **Einwand 5:** mit eurer Nachrechnung beantwortet. `vergleichswert_pruefen.py` lief hier noch einmal: 80 von 80 großen und 30 von 30 kleinen Runden gleich.
+- **`einwaende-offen.sh`:** 5 Einwände, jeder beantwortet. `bereit.sh` meldet 0 Fehler, mit derselben Prüfsumme wie vorher.
+- **Die Marke `a5-lesen`** habe ich nicht gesetzt; sie wartet auf das Ja des Nutzers in eurem Chat.
