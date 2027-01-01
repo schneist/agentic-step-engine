@@ -25,7 +25,7 @@ Jeder Satz aus 3.2 bis 3.14 von [plan-folgeartikel.md](plan-folgeartikel.md), de
 | - **Intervalle** | Tabelle „Comparisons“ (und jede andere mit Intervall); Text: Anhang B |
 | Kostet die gewählte Fassung dort auf keiner Stufe mehr als 1 Punkt, | nicht: Bedingung nicht erfüllt, K2 nennt mit Fassung V höchstens 6.01 Punkte |
 | K3 druckt daneben, | nicht: betrifft die Rechnung K3, nicht den Artikel |
-| Hat ein Modell, über das eine Vorhersage zählt, keine Antworten, | Tabelle „The predictions, written before the first call“ (models without answers) |
+| Hat ein Modell, über das eine Vorhersage zählt, keine Antworten, | Tabelle „The predictions“ (models without answers) |
 | Die Zellen mit Notiz gelten dann für die schwächere Anweisung, | Text: 5.1 bis 5.4, nur in diesem Fall |
 | Der Artikel sagt das und nicht, die Notiz wirke dort nicht stärker. | Text: 5.3, nur in diesem Fall |
 | Zusatzmaterial: zweite Zählweise, | Tabelle „The same market, counted the second way“, Tabelle „The two wordings of a note“, Tabelle „True statements“ (valid of asked; H5 und H6; Stufe G) |

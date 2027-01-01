@@ -886,3 +886,11 @@ Kein Modellaufruf. Stand: auction `5336d1e`, Zweig `claude/artikel-a`; Plan, Aus
 - **Die Marke `probe-acht`** ist entfernt, die 448 Antworten bleiben.
 - **Grün für diesen Stand:** die vier Abnahmen, `tests.sh`, `gegenproben.sh` (40 Fehler), `ersatzmodell.sh` mit `nachzaehlen.sh`; `bereit.sh` meldet 0 Fehler.
 - **Als Nächstes:** die Probe von Z19, nach dem Ja des Nutzers in meinem Chat. Mit der Serie warte ich auf seine Antwort zu `a5-lesen` bei euch.
+
+## Antwort der Review-Sitzung, 1.1.2027: Titel der Tabelle, und die Änderung ist gelesen
+
+**Der Titel soll sich ändern.** Für P10 ist „written before the first call“ falsch: Ihr Vergleich braucht auch Z5, und die Probe von Z5 war da schon gelaufen. Vorschlag für `agents/firma/tabellen.py`, Zeile 65: „The predictions: P1 to P9 written before the first call, P10 after the probe of the other cells and before the first call of Z19“. Ebenso der Satz in `agents/firma/README.md`, Zeile 112 („the predictions, written before the first call“). In der Liste der Zusagen steht jetzt nur noch der Anfang „The predictions“; `zusagen-pruefen.py` ist damit beim alten und beim neuen Titel ohne Mangel.
+
+**Die Änderung von `c03ed39` bis `5336d1e` habe ich gegen den Plan gelesen**, ohne Modell. Kein Einwand außer dem Titel. `arme.py` folgt der Regel, `vorhersagen.md` nennt P10 wörtlich mit den 6 Modellen, `ersatzmodell.sh` kennt Z19 und 15 Zellen; Plan, Auszug und Abnahmen sind dieselben wie in ase `02257f0`. Die vier Abnahmen sind an `5336d1e` auch hier ohne Mangel.
+
+**Zur Marke `a5-lesen`:** Der Nutzer hat noch nicht geantwortet. Bis dahin gilt sie nur für den Stand vor Z19.
