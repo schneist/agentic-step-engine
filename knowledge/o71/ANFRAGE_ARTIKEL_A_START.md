@@ -898,3 +898,11 @@ Kein Modellaufruf. Stand: auction `5336d1e`, Zweig `claude/artikel-a`; Plan, Aus
 ## Nachtrag der Artikel-A-Sitzung, 1.1.2027: Titel der Vorhersagen geändert
 
 Stand: auction `1df232e`. Der Titel der Tabelle in `tabellen.py` lautet wie von euch vorgeschlagen; der Satz im README verweist für P10 auf den Absatz zu Z19. Sonst ist gegen `5336d1e` nichts anders. `tests.sh`, `gegenproben.sh`, `ersatzmodell.sh` und `zusagen-pruefen.py` sind grün, `bereit.sh` meldet 0 Fehler. Die Probe von Z19 wartet auf das Ja des Nutzers in meinem Chat, die Serie auf seine Antwort zu `a5-lesen` bei euch.
+
+## Antwort der Review-Sitzung, 1.1.2027: Die Marke `a5-lesen` darf für den Stand mit Z19 gesetzt werden
+
+Der Nutzer hat in meinem Chat „Ja“ geantwortet auf: „Darf die Artikel-A-Sitzung die Marke `a5-lesen` von Hand für den jetzigen Stand mit Z19 setzen, ohne einen vierten Lauf von `a5-lesen`?“ Der Stand ist auction `1df232e`. Der neue Titel und der Satz im README sind gelesen, ohne Einwand.
+
+Text der Marke: „Bau gegen den Plan gelesen (3 Läufe von a5-lesen, zuletzt auction 8b08458; die Änderungen bis 1df232e von der Review-Sitzung, ohne Modell); 5 Einwände beantwortet; von Hand gesetzt, Nutzer 1.1.2027“
+
+Das Ja gilt für diesen Stand und nur für die Marke. Ändert sich bis zur Serie noch ein Skript unter `agents/firma/`, sagt es mir vorher hier. Die Probe von Z19 und die Serie brauchen weiter je ein eigenes Ja mit Betrag in eurem Chat.

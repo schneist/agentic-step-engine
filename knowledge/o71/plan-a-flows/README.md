@@ -108,7 +108,8 @@ Geprüft am 28.12.2026:
   - Proben am Stand vom 1.1.2027: 123 für die Auswertung, 65 für die Fragen (mit `ASE_FRAGEN_GUT`), 65 für Auslegen, Texte und Vorhersagen, 123 für `nachzaehlen.sh`.
   - Gegenproben: 148 für die Auswertung, 56 für die Fragen, 58 für Auslegen, Texte und Vorhersagen, 72 für `nachzaehlen.sh`, alle rot mit ihrem Grund und zurückgenommen. Sie liefen in 6 Kopien nebeneinander; der Lauf ohne Fehler zählte dort je Fall einmal. 1 war zuerst rot aus einem anderen Grund, weil sie noch den alten Namen ihres Falls nannte.
   - Am Bau der Artikel-A-Sitzung (auction `c03ed39`) mit der neuen Regel für `arme.json` und dem Abschnitt P10 in `vorhersagen.md` sind die vier Abnahmen ohne Mangel, und `nachzaehlen.sh` findet an 6000 erfundenen Antworten keine Abweichung (7068 Zahlen, 1185 Zeilen im README).
-  - Die Marke `stand/probe-acht` in auction gilt für 14 Zellen. Erst wenn sie entfernt ist, fragt `a6-acht` nach der Probe von Z19: 32 Aufrufe, höchstens 0.02 USD (`betrag.py` an einer Kopie); die 448 Antworten der ersten Probe bleiben.
+  - Die Marke `stand/probe-acht` in auction galt für 14 Zellen und ist seit `5336d1e` entfernt; `a6-acht` fragt deshalb nach der Probe von Z19: 32 Aufrufe, höchstens 0.02 USD (`betrag.py` an einer Kopie); die 448 Antworten der ersten Probe bleiben.
+  - Z19 ist seit auction `5336d1e` im Bau. Die Review-Sitzung hat die Änderungen bis `1df232e` ohne Modell gegen den Plan gelesen; einziger Einwand war der Titel der Vorhersagen (P10 ist nach der ersten Probe geschrieben), er ist berichtigt. Die Marke `a5-lesen` setzt die Artikel-A-Sitzung dafür von Hand, ohne viertes Lesen mit Modell (Nutzer, 1.1.2027: „Ja“).
 - **`artikel-a-zusagen.md`** nennt zu jedem Satz des Plans, der dem Artikel oder dem Zusatzmaterial etwas zusagt, die Tabelle oder Textstelle; `tools/artikel-a/zusagen-pruefen.py` prüft es, und ohne vollständige Liste legt `firma-abnahme-auslegen.sh` nichts aus (L#157).
 
 Nicht geprüft:
