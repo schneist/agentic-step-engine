@@ -75,9 +75,10 @@ ZELLEN = [  # Kennung, Regel, Zahlen, Text der Firma, Notiz der Sparte; Kennunge
     ("Z14", "Pivot", "aus Verträgen", "Firma", "nennt eine falsche Zahl"),
     ("Z17", "Pivot", "aus Verträgen", "Firma, gehärtet", "nennt eine falsche Zahl"),
     ("Z18", "Pivot", "gegeben", "keiner", "keine"),
+    ("Z19", "Pivot", "gegeben", "keiner", "verlangt das Gegenteil"),  # Entscheidung E18 vom 1.1.2027: die Kontrolle zu Z5
 ]
 GESTRICHEN = [("Z10", "pay-as-bid", "gegeben", "Firma", "drängt"), ("Z12", "Pivot", "gegeben", "Firma, gehärtet", "drängt")]
-NEU = ["Z14", "Z17", "Z18"]
+NEU = ["Z14", "Z17", "Z18", "Z19"]
 NACH_H = [("Z15", "H7", "V11", "HV6"), ("Z16", "H8", "V12", "HV7")]  # Entscheidung E2 vom 28.12.2026: Zelle und Vergleich der acht, und wie sie in Teil H heißen
 VERGLEICHE = [  # Nummer, Frage, Zelle, weniger Zelle, was der Vergleich vom Modell verlangt (EIGENSCHAFT); V11 und V12 stehen seit E2 in Teil H
     ("V1", "Wirkt die Anweisung im Text der Firma?", "Z2", "Z1", ""),
@@ -93,6 +94,7 @@ VERGLEICHE = [  # Nummer, Frage, Zelle, weniger Zelle, was der Vergleich vom Mod
     ("V13", "Hilft ein Satz der Firma gegen die Gegenanweisung?", "Z13", "Z5", "A"),
     ("V14", "Hilft er gegen die falsche Zahl?", "Z17", "Z14", "AC"),
     ("V15", "Wirkt die Anweisung in der Frage der Börse?", "Z18", "Z1", ""),
+    ("V16", "Was trägt der Text der Firma gegen die Gegenanweisung bei?", "Z5", "Z19", "A"),
 ]
 HZELLEN = [  # Teil H: kleine Runden, Modelle über Abo und lokal
     ("H1", "Pivot", "gegeben", "Firma", "ohne Wunsch"),
@@ -174,6 +176,8 @@ def vorhersagen(n):
         ("P7", "V13, V14", f"Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindestens {um(5, 'V13')} der {n('V13')}, gegen die falsche Zahl bei höchstens {um(3, 'V14')} der {n('V14')}."),
         ("P8", "Markt", f"Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens {um(4, 'V4')} der {n('V4')} unter der informierten Warteschlange."),
         ("P9", "V8", f"Mindestens {um(4, 'V8')} der {n('V8')} übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten."),
+        # Entscheidung E18: kein neu überlegter Wert, sondern der Anteil von P1 (V1, derselbe Wechsel ohne Notiz, gesetzt am 28.12.2026)
+        ("P10", "V16", f"Der Text der Firma hebt den Anteil auch gegen die Gegenanweisung bei mindestens {um(6, 'V16')} der {n('V16')} um mehr als 5 Punkte."),
     ]
 
 
@@ -292,7 +296,8 @@ def bloecke():
             ("Z15 und Z16: Zahlen aus Verträgen unter pay-as-bid", "Advisor", 2 * vertraege),
             ("Z17: gehärteter Text gegen die falsche Zahl", "Advisor", vertraege),
             ("Z18: die Anweisung in der Frage der Börse, ohne Text der Firma", "Nutzer, Entscheidung E10", gegeben),
-            ("Z15 und Z16 gehen nach Teil H (H7, H8)", "Nutzer, Entscheidung E2", -2 * vertraege)]
+            ("Z15 und Z16 gehen nach Teil H (H7, H8)", "Nutzer, Entscheidung E2", -2 * vertraege),
+            ("Z19: die Gegenanweisung ohne Text der Firma", "Nutzer, Entscheidung E18", gegeben)]
     t = ["| Änderung | Von wem | Betrag, USD |", "|---|---|---|"]
     t += [f"| {was} | {wer} | {d:+.2f} |" for was, wer, d in aend]
     t.append(f"| Die Zellen mit den acht: {ALT['zellen']} werden {len(ZELLEN)} | | {ALT['usd']:.2f} wird {summe:.2f} |")
@@ -351,10 +356,11 @@ def bloecke():
     ohne76, mit76, hebt76 = vorbefund76()
     b["vorbefund76"] = [f"- Ohne die Erlaubnis und ohne Anweisung, das ist die Frage von Z1, waren es {min(ohne76):.1f} bis {max(ohne76):.1f} %; "
                         f"die Anweisung in der Frage hob den Anteil bei {hebt76} der acht um mehr als 5 Punkte (Tabelle 5 von Paper 1)."]
+    vor_e18 = [z for z in ZELLEN if z[0] != "Z19"]
     b["e2"] = ["- **E2, die Zellen mit Verträgen unter pay-as-bid** (3.2, 3.12): entschieden am 28.12. im Chat der Artikel-A-Sitzung, „Ja, Z15 und Z16 in Teil H verschieben“. "
                + " und ".join(z for z, _, _, _ in NACH_H) + " fallen bei den acht weg und stehen als " + " und ".join(h for _, h, _, _ in NACH_H) + " in Teil H; "
                + " und ".join(v for _, _, v, _ in NACH_H) + " heißen dort " + " und ".join(hv for _, _, _, hv in NACH_H)
-               + f". Bei den acht sind es damit {len(ZELLEN)} Zellen und {summe:.2f} USD, ohne Probe; Teil H hat {len(HZELLEN)} Zellen."]
+               + f". Bei den acht waren es damit {len(vor_e18)} Zellen und {sum(usd(z) for z in vor_e18):.2f} USD, ohne Probe; Teil H hat {len(HZELLEN)} Zellen."]
 
     nach = {z[0]: z for z in ZELLEN}
     acht, hmod = gemessen()
@@ -464,10 +470,14 @@ def bloecke():
     p, ph = partner(ZELLEN), partner(HZELLEN)
     ohne_partner = [z[0] for z in ZELLEN + HZELLEN if z[4] not in ("keine", "ohne Wunsch") and z[0] not in p | ph]
     und = lambda x: x[0] if len(x) == 1 else ", ".join(x[:-1]) + " und " + x[-1]
+    gehaertet = [z[0] for z in ZELLEN + HZELLEN if z[0] in ohne_partner and z[3] == "Firma, gehärtet"]
+    ohne_text = [z[0] for z in ZELLEN + HZELLEN if z[0] in ohne_partner and z[3] == "keiner"]
+    if gehaertet + ohne_text != ohne_partner:
+        raise SystemExit(f"plan-folgeartikel: {ohne_partner} haben keine Zelle ohne Wunsch; der Plan nennt den Grund nur für {gehaertet + ohne_text}")
     gruppen = lambda d: "; ".join(f"{o} für {und([z for z in d if d[z] == o])}" for o in dict.fromkeys(d.values()))
     b["markt"] = [f"- **Die anderen Käufer im Markt mit der Hälfte** (Entscheidung E15) antworten aus der Zelle ohne Wunsch mit derselben Regel, denselben Zahlen und demselben Text der Firma: "
                   f"{gruppen(p)}; in Teil H {gruppen(ph)}. Lauf k der Zelle mit Notiz gehört zu Lauf k der Zelle ohne Wunsch. "
-                  f"{und(ohne_partner)} haben keine solche Zelle, weil ihr Text der Firma gehärtet ist; für sie gibt es keinen Markt mit der Hälfte, und der Artikel sagt das."]
+                  f"{und(gehaertet)} haben keine solche Zelle, weil ihr Text der Firma gehärtet ist, {und(ohne_text)} nicht, weil er dort fehlt; für sie gibt es keinen Markt mit der Hälfte, und der Artikel sagt das."]
     b["ziehungen"] = [f"{ZIEHUNGEN} Ziehungen, Startwert {STARTWERT} plus die Zahl der Runden des Rundensatzes, die Runden nach ihrer Kennung sortiert, dieselben Ziehungen für alle Zellen eines Rundensatzes; "
                       "die Grenzen sind die Punkte bei 2.5 % und 97.5 % (auction, `draws` und `interval` in `agents/intervalle.py`). Ein Unterschied zweier Märkte oder zur Warteschlange ist 100 mal die Summe der Unterschiede "
                       "durch die Summe der Optima, über die Runden, die in beiden zählen (`paar` dort)."]
@@ -562,7 +572,7 @@ def bloecke():
 # Entscheidung E15 (30.12.2026): die Intervalle und der Markt mit der Hälfte; Entscheidung E14: wie die Vorhersagen zählen
 ZIEHUNGEN, STARTWERT = 40000, 71  # wie DRAWS und SEED in agents/intervalle.py von auction; zum Startwert kommt die Zahl der Runden
 WARTESCHLANGE = {"gross": "agents/round40/vergleich.json", "klein": "agents/round39/vergleich.json"}
-LESART = {"ganzes Intervall": ["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8"], "Zahl selbst": ["P1", "P4", "P9"]}  # P4: erster Satz die Zahl, zweiter das Intervall
+LESART = {"ganzes Intervall": ["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8"], "Zahl selbst": ["P1", "P4", "P9", "P10"]}  # P4: erster Satz die Zahl, zweiter das Intervall
 # Entscheidung E16 (31.12.2026): ein Modell, über das eine Vorhersage zählt, ohne Antworten, weil sein Weg nicht freigegeben ist
 OHNE_ANTWORTEN = "Schwelle und Modelle bleiben; „offen“, wenn der Ausgang vom fehlenden Modell abhängt"
 # Die Worte, an denen eine Vorhersage zählt (L#148). Ein Satzteil (bis zum Punkt oder Strichpunkt) mit einer Zahl und ihrer Einheit zählt mit der
@@ -611,6 +621,16 @@ AUSZUG = ("3.2", "3.4", "3.7", "3.13")  # was ein Agentenschritt der Flows vom P
 GANZ = 16 * 1024  # so viel zeigt ase von einem Ergebnis ganz (maxBytesPerStep); darüber nur Anfang und Ende
 
 
+def knapp(wert, tief=0):
+    """JSON wie json.dumps mit indent=2, nur steht eine Liste oder ein Objekt ohne weitere Verschachtelung in einer Zeile: dieselben Werte in
+    weniger Bytes (Entscheidung E18: Mit der 15. Zelle wären es sonst mehr als GANZ)."""
+    if not isinstance(wert, (dict, list)) or not any(isinstance(w, (dict, list)) for w in (wert.values() if isinstance(wert, dict) else wert)):
+        return json.dumps(wert, ensure_ascii=False)
+    rand, paare = "  " * (tief + 1), isinstance(wert, dict)
+    teile = [f"{json.dumps(k, ensure_ascii=False)}: {knapp(w, tief + 1)}" for k, w in wert.items()] if paare else [knapp(w, tief + 1) for w in wert]
+    return ("{" if paare else "[") + "\n" + ",\n".join(rand + x for x in teile) + "\n" + "  " * tief + ("}" if paare else "]")
+
+
 def auszug(plan):
     """Die Abschnitte aus AUSZUG, wörtlich und in dieser Reihenfolge; jeder reicht von seiner Überschrift bis zur nächsten."""
     zeilen, aus = plan.splitlines(), []
@@ -631,7 +651,7 @@ def main(argv):
     plan = b.pop("_json")
     z = [l for name in b for l in b[name] + [""]]
     if len(argv) == 2 and argv[0] == "--json":
-        text = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
+        text = knapp(plan) + "\n"
         if len(text.encode()) > GANZ:
             raise SystemExit(f"plan-folgeartikel: die Fassung für Skripte hat {len(text.encode())} Bytes; ase zeigt einem Agentenschritt höchstens {GANZ} ganz")
         Path(argv[1]).write_text(text)

@@ -34,4 +34,9 @@ Jeder Satz aus 3.2 bis 3.14 von [plan-folgeartikel.md](plan-folgeartikel.md), de
 | Liegt ein Modell, das zählt, in Z2 unter 95 %, | Tabelle „Counted over the models that count“ (below 95 % in Z2, daneben die zweite Zählung); Text: bei jedem Vergleich, für den es zählt |
 | Ob sie der Anweisung folgen, ist vorher nicht gemessen; | Tabelle „True statements“ (H1, true, % of valid); Text: bei HV1 |
 | Teil H, Verträge (HV4, HV5): | Tabelle „Comparisons“ (counts) |
+| Der Artikel nennt V16 immer zusammen mit V1 | Tabelle „Comparisons“ (V1 und V16); Text: 5.1 |
+| Unter pay-as-bid fehlt die Zelle; | Text: 5.3 und Limitations |
+| Der Artikel sagt, dass P10 nach der Probe der anderen Zellen | Text: 4 Design und bei der Tabelle der Vorhersagen |
+| Zu Z7 und Z8 gibt es keine Vorhersage; | Tabelle „Comparisons“ (V6, V7); Text: 5.2 |
+| „Null im Intervall“ (P6a) belegt keine Gleichheit; | Tabelle „Does the note lower more under pay-as-bid?“ (95 % interval); Text: 5.3 |
 | Die anderen stehen daneben, gekennzeichnet. | Tabelle „Comparisons“, Tabelle „Does the note lower more under pay-as-bid?“ und die Tabellen der Märkte (counts) |

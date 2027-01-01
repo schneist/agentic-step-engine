@@ -12,11 +12,11 @@ hat() { # <name> <exit> <erwarteter Text>
   n=$((n + 1)); [ "$rc" -eq "$2" ] || { echo "test $1: Exit $rc statt $2: $out"; exit 1; }
   case "$out" in *"$3"*) ;; *) echo "test $1: Meldung fehlt ($3): $out"; exit 1;; esac
 }
-neu; lauf; hat gut 0 'keine offene Entscheidung, die vor dem Flow fallen muss; 11 Vorhersagen zählen an Worten mit Lesart; 3 Rechnungen ohne Modell haben ein Ergebnis'
+neu; lauf; hat gut 0 'keine offene Entscheidung, die vor dem Flow fallen muss; 12 Vorhersagen zählen an Worten mit Lesart; 3 Rechnungen ohne Modell haben ein Ergebnis'
 # die Lesart je Vorhersage
 neu; s 's/^LESART = {"ganzes Intervall": \["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8"\]/LESART = {"ganzes Intervall": ["P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7"]/'; lauf
 hat lesart-fehlt 1 'P8: der Text zählt nach „ganzes Intervall“; LESART nennt P8 unter keiner Lesart'
-neu; s 's/"Zahl selbst": \["P1", "P4", "P9"\]}/"Zahl selbst": ["P1", "P4", "P5", "P9"]}/'; lauf
+neu; s 's/"Zahl selbst": \["P1", "P4", "P9", "P10"\]}/"Zahl selbst": ["P1", "P4", "P5", "P9", "P10"]}/'; lauf
 hat lesart-zu-viel 1 'P5: der Text zählt nach „ganzes Intervall“; LESART nennt P5 unter „ganzes Intervall“ und „Zahl selbst“'
 neu; s 's/Die Gegenanweisung senkt ihn bei mindestens/Die Gegenanweisung drückt ihn bei mindestens/'; lauf
 hat wort-unbekannt 1 'P3: kein Wort der Vorhersage steht in der Liste der Lesarten (WORTE im Skript)'

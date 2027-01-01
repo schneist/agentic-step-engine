@@ -71,8 +71,8 @@ eigen)
   lauf; hat sparte-antworten '"sparte": Z5, kimi-k2.5: "antworten" ist '; hat sparte-gewinnen '"sparte": Z11, glm-5: "gewinnen" ist '; hat sparte-verlieren '"sparte": Z5, glm-5: "verlieren" ist '; hat sparte-prozent '"sparte": H4, opus: "prozent" ist ';;
 vorhersagen)
   aendern 'V = {v["nr"]: v for v in D["vorhersagen"]}
-V["P3"]["eintraege"][0]["gezaehlt"].pop(); V["P8"]["ausgang"] = "eingetroffen"; V["P5"]["eintraege"][0]["gezaehlt"].append("glm-5"); D["vorhersagen"] = [v for v in D["vorhersagen"] if v["nr"] != "P9"]'
-  lauf; hat p3-gezaehlt 'P3: gezählt sind '; hat p5-gezaehlt "P5: gezählt sind [['glm-5']], nachgezählt [[]]"; hat p8-ausgang 'P8: „eingetroffen“, nachgezählt „nicht eingetroffen“'; hat p9-fehlt 'P9 fehlt in "vorhersagen"'
+V["P3"]["eintraege"][0]["gezaehlt"].pop(); V["P8"]["ausgang"] = "eingetroffen"; V["P5"]["eintraege"][0]["gezaehlt"].append("glm-5"); V["P10"]["eintraege"][0]["gezaehlt"].append("glm-5"); D["vorhersagen"] = [v for v in D["vorhersagen"] if v["nr"] != "P9"]'
+  lauf; hat p3-gezaehlt 'P3: gezählt sind '; hat p5-gezaehlt "P5: gezählt sind [['glm-5']], nachgezählt [[]]"; hat p8-ausgang 'P8: „eingetroffen“, nachgezählt „nicht eingetroffen“'; hat p9-fehlt 'P9 fehlt in "vorhersagen"'; hat p10-gezaehlt "P10: gezählt sind [['glm-5', 'nova-pro']], nachgezählt [['nova-pro']]"
   # unter einem Platz von 90 statt 20 Punkten ist kein Unterschied der Unterschiede entscheidbar, der nicht „stärker“ heißt
   sed -i 's/self.platz(satz, modell) < 20 /self.platz(satz, modell) < 90 /' "$k/agents/firma-abnahme/nachzaehlen.py"; lauf; hat p6c-platz 'P6c: „nicht eingetroffen“, nachgezählt „nicht entscheidbar“';;
 form)

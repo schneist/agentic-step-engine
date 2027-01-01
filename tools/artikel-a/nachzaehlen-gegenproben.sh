@@ -35,6 +35,7 @@ g alles 'test stichprobe:' 's/ else v\[0\] - q\[satz\]\[rid\]\[0\]$/ else q[satz
 g alles 'test stichprobe:' 's/minus\[s\] += gewinn_von\[f\] < 0/minus[s] += gewinn_von[f] <= 0/'
 g alles 'test stichprobe:' 's/^                    werte\[z, m\] += sum(/                    werte[z, m] += max(/'
 g alles 'test stichprobe:' 's/r.anteil("Z2", m) - r.anteil("Z1", m) > 5), /r.anteil("Z2", m) - r.anteil("Z1", m) > 50), /'
+g alles 'test stichprobe:' 's/r.anteil("Z5", m) - r.anteil("Z19", m) > 5)/r.anteil("Z5", m) - r.anteil("Z19", m) > 4)/'
 g alles 'test stichprobe:' 's/"P4": \[("mindestens", 2, VIER, lambda r, m: r.anteil("Z6", m) >= 90)/"P4": [("mindestens", 2, VIER, lambda r, m: r.anteil("Z6", m) >= 101)/'
 g alles 'test stichprobe:' 's/lambda r, m: 2 \* r.zellen/lambda r, m: 9 * r.zellen/'
 g grenze 'test grenze-hoechstens:' 's/gut = (lambda x: x <= k) if richtung == "höchstens"/gut = (lambda x: x < k) if richtung == "höchstens"/'

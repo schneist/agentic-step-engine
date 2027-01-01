@@ -1,6 +1,6 @@
 dryrun    ok  (worst case 64 steps, depth 1)
-explain   98332f…28a1
-hash      98332f70eb5882a6ff11021982940d4dfe46ceecd50bdd381d791bd5eb1b28a1
+explain   ef388e…5f40
+hash      ef388e4c7d2d9765f7f3325001214cfe5ecb225f5db074ec80cc2b2829305f40
 
 1  führt aus: python3 knowledge/o71/plan-folgeartikel.py --pruefen knowledge/o71/plan-folgeartikel.md (führt Workspace-Code aus)
    wenn nicht Exit-Code 0:
@@ -67,15 +67,15 @@ hash      98332f70eb5882a6ff11021982940d4dfe46ceecd50bdd381d791bd5eb1b28a1
      │   jede Änderung, wie L#143 es verlangt. Beantwortet am 29.12. im Flow `a0-freigabe`: „Ja zu allem.“
      │   Antwort: „ja“ für den Vorschlag, oder deine Entscheidung in einem Satz.
 13 Hier entscheidet der Agent:
-   Ziel (708 Zeichen):
+   Ziel (713 Zeichen):
    │ Schreibe knowledge/o71/artikel-a-entscheidungen.md aus den Antworten des Nutzers in den Schritten
    │   davor: je Entscheidung eine Zeile „E<Nummer>: <Antwort im Wortlaut> | folgt dem Vorschlag: ja, nein
    │   oder unklar“, in der Reihenfolge der Fragen (E1, E3, E4, E5, E6, E7, E9, E11); dazu je schon
-   │   entschiedener Nummer (E2, E8, E10, E12, E13, E14, E15, E16, E17) die Zeile „E<Nummer>: entschieden |
-   │   folgt dem Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist sie mehrdeutig,
-   │   steht sie im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren Durchlauf oder
-   │   Start), lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt; WriteFile
-   │   überschreibt nichts.
+   │   entschiedener Nummer (E2, E8, E10, E12, E13, E14, E15, E16, E17, E18) die Zeile „E<Nummer>:
+   │   entschieden | folgt dem Vorschlag: ja“. Lege keine Antwort aus: Passt sie nicht zur Frage oder ist
+   │   sie mehrdeutig, steht sie im Wortlaut da mit „unklar“. Liegt die Datei schon da (aus einem früheren
+   │   Durchlauf oder Start), lies sie und berichtige jede Zeile mit EditFile nach den Antworten von jetzt;
+   │   WriteFile überschreibt nichts.
    darf ReadFile, WriteFile, EditFile · unter knowledge/o71/artikel-a-entscheidungen.md · max 12 Schritte · Tiefe 0
    kann Ergebnisse von Schritt 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 sehen
 14 Abnahme: führt aus: ./tools/artikel-a/entscheidungen-pruefen.sh (führt Workspace-Code aus)

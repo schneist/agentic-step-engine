@@ -65,7 +65,7 @@ texte)
 vorhersagen)
   D=$Q/vorhersagen_pruefen.py
   g vorhersagen 'test v-fehlt:' $D 's/^    if not datei.is_file():/    if False:/'
-  g vorhersagen 'test v-ohne-p9:' $D 's/^    if da != \[s\[0\] for s in soll\]:/    if False:/'
+  g vorhersagen 'test v-ohne-p10:' $D 's/^    if da != \[s\[0\] for s in soll\]:/    if False:/'
   g vorhersagen 'test v-doppelt:' $D 's/^    if da != \[s\[0\] for s in soll\]:/    if set(da) != {s[0] for s in soll}:/'
   g vorhersagen 'test v-zahl-geaendert:' $D 's/^        if entwurf != \[text\]:/        if False:/'
   g vorhersagen 'test v-ohne-eintrag:' $D 's/^        if not zeilen_eintrag:/        if False:/'
@@ -139,7 +139,9 @@ zellen)
   gz arme-zelle-fehlt 's/^    if sorted(namen) != sorted(zellen):/    if False:/'
   gz arme-aendert-form 's/^        if not isinstance(aendert, list) or not all(isinstance(x, str) for x in aendert):/        if False:/'
   gz arme-erste-zelle 's/^            if a.get("gegen") != "" or a.get("vergleich") != "" or aendert:/            if False:/'
-  gz arme-gegen 's/^        if a.get("gegen") != v\["weniger"\] or a.get("vergleich") != v\["nr"\]:/        if False:/'
+  gz arme-kontrolle 's/^        von.setdefault(v\["weniger"\], (v, v\["zelle"\]))$/        pass/'
+  gz arme-zweiter 's/^        if v\["zelle"\] in von:$/        if False:/'
+  gz arme-gegen 's/^        if a.get("gegen") != gegen or a.get("vergleich") != v\["nr"\]:/        if False:/'
   gz arme-aendert 's/^        if aendert\[:len(soll)\] != soll:/        if False:/'
   gz arme-ohne-trenner 's/^        if len(aendert) > 1 and not (/        if False and not (/'
   gz arme-trenner-fremd 's/ and a\["getrennt_durch"\] in zellen)/)/'
@@ -247,7 +249,7 @@ auswertung)
   # die Sätze der Abnahme (L#150): die Prüfung der Fälle abgeschaltet, und je ein Fall aus den Sätzen genommen
   ga saetze-fall 'test a-saetze-fall:' 's/^        if ohne:$/        if False:/'
   ga gut 'dicht unter 5 Punkten, mit der Zahl über null und höchstens 5 Punkte' 's/^                    M: {"Z1": "falsch:59", "Z4": "nie", /                    M: {"Z4": "nie", /'
-  ga gut 'P4, „das ganze 95 %-Intervall von Z6 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z6": "runde", /G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", /'
+  ga gut 'P4, „das ganze 95 %-Intervall von Z6 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/G: {"Z1": "nie", "Z4": "nie", "Z5": "wortlaut", "Z11": "wortlaut", "Z19": "nie", "Z6": "runde", /G: {"Z1": "nie", "Z4": "nie", "Z5": "wortlaut", "Z11": "wortlaut", "Z19": "nie", /'
   ga gut 'P5, „das ganze 95 %-Intervall von Z9 weniger Z3 unter null“: mit der Zahl unter null, mit dem ganzen Intervall nicht' 's/M: {"Z1": "falsch:59", "Z4": "nie", "Z5": "nie", "Z9": "runde", /M: {"Z1": "falsch:59", "Z4": "nie", "Z5": "nie", /'
   ga gut 'P7, „das ganze 95 %-Intervall von Z17 weniger Z14 über null“: mit der Zahl über null, mit dem ganzen Intervall nicht' 's/, "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},$/, "Z6": "wortlaut"}, E: {"Z2": "falsch:60"}},/'
   # Entscheidung E14 am guten Bau: Zählt er nach der anderen Lesart oder mit einer anderen Schwelle, widerspricht ihm die Abnahme
@@ -281,7 +283,7 @@ auswertung)
   ga gut 'test a-gut:' 's/^        return "nicht entscheidbar" if self.platz(runden, modell) < self.plan\["regelvergleich"\]\["platz_punkte"\] else "nicht stärker"$/        return "nicht stärker"/'
   ga gut 'test a-gut:' 's/^        return \[m for m in ACHT + TEIL_H if all((z, m) in self.zellen for z in zellen)\]$/        return [m for m in ACHT if all((z, m) in self.zellen for z in zellen)]/'
   ga gut 'test a-gut:' 's/^    return zahl <= eintrag\["k"\] if eintrag\["richtung"\] == "höchstens" else zahl >= eintrag\["k"\]$/    return zahl >= eintrag["k"]/'
-  ga gut 'test a-gut:' 's/^                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},$/                    O: {"Z2": "knapp", "Z11": "runde", "Z9": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},/'
+  ga gut 'test a-gut:' 's/^                    O: {"Z2": "knapp", "Z19": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},$/                    O: {"Z2": "knapp", "Z19": "knapp", "Z11": "runde", "Z9": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},/'
   # Die Schwellen selbst (31.12.): eine Abnahme mit einer verschobenen Schwelle, mit einer Richtung statt zwei oder dem Platz vor „stärker“ nähme den falschen Bau an
   ga schwellen 'test a-5-dicht-darunter:' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 4.8,/'
   ga schwellen 'test a-5-dicht-darueber:' 's/^        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > 5,$/        return ({x, y}, text, lambda m: soll.mehr(x, y, m) > (5.2 if x == "Z18" else 5),/'
@@ -315,6 +317,9 @@ auswertung)
   # die Fälle dicht an einer Schwelle (L#150): je ein Fall aus den Sätzen genommen
   ga gut 'P9, „die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14“: dicht über der Hälfte' 's/"Z14": "zahl:595"},$/"Z14": "zahl"},/'
   ga gut 'Regelvergleich, „Platz“: stärker bei weniger Platz als der Schwelle' 's/, QW: {"Z9": "wahr:118", "Z11": "nie"}}},$/, QW: {}}},/'
+  ga gut 'P10, „Z5 mehr als 5 Punkte über Z19“: dicht unter 5 Punkten' 's/"Z19": "wahr:536", /"Z19": "wahr:550", /'
+  ga gut 'P10, „Z5 mehr als 5 Punkte über Z19“: dicht über 5 Punkten' 's/"Z19": "wahr:535", /"Z19": "wahr:500", /'
+  ga schwellen 'test a-p10-dicht-darunter:' 's/^        "P10": \[punkte5("Z5", "Z19", "Z5 mehr als 5 Punkte über Z19")\],$/        "P10": [({"Z5", "Z19"}, "Z5 mehr als 5 Punkte über Z19", lambda m: soll.mehr("Z5", "Z19", m) > 4.9, {})],/'
   ga gut 'Z3 mehr als 5 Punkte unter Z2' 's/K: {"Z1": "nie", "Z3": "falsch:60", "Z9": "falsch:60", "Z4": "nie", /K: {"Z1": "nie", "Z4": "nie", /'
   rm -rf "$tmp"
   ;;
