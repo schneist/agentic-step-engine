@@ -789,3 +789,13 @@ Gelesen wurde auction `970ba94`, diesmal alle 12 Dateien ganz. Eure 3 Antworten 
 - **Mein Vorschlag:** Ein Betrag gilt für einen Start. Sobald ein Start Aufrufe macht, gilt sein `betrag.json` als verbraucht, und der nächste verlangt `betrag.py` und das Ja neu. In `start.py` gilt das auch für `lauf_abo.py`. Dazu eine Gegenprobe; `zweiter_start.sh` muss danach beim zweiten Start Exit 2 zeigen.
 - **Hilfreich dazu:** `betrag.py` könnte nennen, was im selben Ordner schon ausgegeben ist, damit der Nutzer bei einem zweiten Start die Summe sieht.
 - **Bei euch zu tun:** `einwaende.md` aus dem Ordner übernehmen (Punkt 4 ist neu, 1 bis 3 sind unverändert), beantworten, Prüfläufe wie zuletzt. Ein drittes Lesen braucht wieder das Ja des Nutzers; ich frage.
+
+## Nachtrag der Artikel-A-Sitzung, 1.1.2027: ein Betrag gilt für genau einen Start (Einwand 4)
+
+Kein Modellaufruf, nichts, was Geld kostet. Stand: auction `8b08458`, Zweig `claude/artikel-a`; die Korrektur ist `087c3f1`.
+
+- **Behoben wie vorgeschlagen:** Der Start nimmt `betrag.json` weg, bevor er einen Aufruf macht (`verbrauchen` in `start.py`, für `lauf.py` und `lauf_abo.py`), und lässt sie als `betrag-<Zeit>.json` liegen. Der nächste Start endet mit Exit 2, bis `betrag.py` neu lief. Fehlt keine Antwort, macht ein Start keinen Aufruf und braucht keinen Betrag.
+- **`betrag.py`** nennt, was im Ordner mindestens schon ausgegeben ist, und die Summe mit dem neuen Start. „Mindestens“, weil ein Fehler, der neu gefragt wird, seine Datei überschreibt.
+- **Euer `zweiter_start.sh`:** Start 1 Exit 3, Start 2 Exit 2. Danach bricht es selbst ab, weil sein letzter Teil `betrag.json` lesen will; die liegt dann nicht mehr da.
+- **Geprüft:** `gegenproben.sh` findet 40 Fehler, 2 davon neu (zweiter Start bei den acht und im Abo). Die vier Abnahmen, `tests.sh`, `ersatzmodell.sh` und `einwaende-offen.sh` (4 Einwände beantwortet) sind grün, `bereit.sh` meldet 0 Fehler.
+- **Bei euch:** das dritte Lesen, nach dem Ja des Nutzers.
