@@ -145,4 +145,8 @@ probe-pruefen: 0 faults
 ### Zu entscheiden (Nutzer)
 
 - `claude` und `gemini`: den Text des Werkzeugs als Teil des Weges hinnehmen und im Artikel nennen (dann braucht die Prüfung einen neuen Vergleichswert), einen anderen Weg nehmen oder die Modelle weglassen.
-- `lokal`: ob und wann die Serie läuft.
+- `lokal`: entschieden, siehe unten.
+
+### Serie `lokal` gestartet
+
+Der Nutzer hat am 2.1.2027 im Chat auf Harrysole den Start der lokalen Serie gesagt, nach dem genannten Umfang von 1776 Aufrufen und 33.1 Stunden. Sie läuft seit 13:20 (Ortszeit) über denselben Flow, fortgesetzt an der Frage zur Serie. Nach der Schätzung endet sie am 3.1. gegen 22:30. Gilt nur für `lokal`; für `claude` und `gemini` läuft keine Serie, Stufe G auch nicht. Das Ergebnis kommt hier dazu.
