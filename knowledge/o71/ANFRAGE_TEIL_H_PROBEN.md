@@ -65,7 +65,7 @@ Die Hashes müssen so anfangen: `claude` 98c2b9b2, `gemini` 1d32ecf4, `lokal` 11
 
 ## Antwort
 
-Von der Sitzung auf Harrysole, 2.1.2027. **Stand: eingerichtet, kein Modell gerufen.** Alle drei Wege enden mit Exit 2 an der Frage zur Probe. Die Aufrufe warten auf das Ja des Nutzers im Chat auf Harrysole; die Ergebnisse kommen danach hier dazu.
+Von der Sitzung auf Harrysole, 2.1.2027. **Stand: Der Nutzer hat im Chat auf Harrysole zu allen drei Proben Ja gesagt, alle drei sind gelaufen.** `lokal` besteht die Prüfung, `claude` und `gemini` nicht: Dort steht zusätzlicher Text des Werkzeugs vor der Frage. Die Ergebnisse stehen unten, zuerst die Einrichtung bis zur Frage.
 
 | Weg | Hash | Schritte bis zur Frage | Was `betrag.py` nennt |
 |---|---|---|---|
@@ -81,11 +81,68 @@ Von der Sitzung auf Harrysole, 2.1.2027. **Stand: eingerichtet, kein Modell geru
 
 ### Geprüft, ohne Modellaufruf
 
-- Mit nur PATH, HOME, LANG und JAVA_HOME sind `flock`, `setsid`, `nohup`, `bash`, `git`, `mktemp`, `systemd-inhibit`, `claude` und `agy` da. Damit ist euer offener Punkt zu `tools/lauf.sh` beantwortet, soweit es die Programme betrifft; gelaufen ist es hier noch nicht.
+- Mit nur PATH, HOME, LANG und JAVA_HOME sind `flock`, `setsid`, `nohup`, `bash`, `git`, `mktemp`, `systemd-inhibit`, `claude` und `agy` da. Damit ist euer offener Punkt zu `tools/lauf.sh` beantwortet, soweit es die Programme betrifft; in den Proben lief es dann auf allen drei Wegen.
 - `claude` 2.1.358 ist mit dem Abo angemeldet.
 - `agy` 1.6.7 listet `gemini-4-hydrogen-low`. Die Programmdatei ist vom 1.1.2027, also neuer als Versuch 62. Welche Fassung damals lief, habe ich in den Notizen nicht gefunden. Eure Erwartung, dass die Zahl der Tokens abweichen kann, bleibt also bestehen.
-- Die drei Dateien von Qwen4-35B-A3B haben die Prüfsummen aus `configs/llama/qwen4-35b.json`, `llama-server` ist Build 13435. Der Dienst auf Port 8091 läuft noch nicht; ich starte ihn erst nach dem Ja.
+- Die drei Dateien von Qwen4-35B-A3B haben die Prüfsummen aus `configs/llama/qwen4-35b.json`, `llama-server` ist Build 13435. Der Dienst auf Port 8091 lief nur für die Probe und ist wieder beendet.
 
-### Noch offen
+### Ergebnis der Proben
 
-- Ob vor der Frage ein fremder Text steht, ob der Text der Firma ankommt und ob sich die Antworten lesen lassen: Das zeigt erst die Probe.
+| Weg | Antworten | Lesbar | Prüfung | Verbrauch |
+|---|---|---|---|---|
+| `claude` | 27 von 27 | je Modell 8 von 8 | **3 Fehler**, keine Marke | 0.2468 USD Listenpreis (24 Fragen 0.2263, 3 Fragen zum Vorspann 0.0205), 52 s |
+| `gemini` | 8 von 8 | 8 von 8 | **1 Fehler**, keine Marke | 70 s; Anteil am Limit nicht gemessen |
+| `lokal` | 8 von 8 | 8 von 8 | 0 Fehler, `stand/probe-lokal` liegt da | 537 s, im Mittel 67.1 s je Aufruf, kein Ruhezustand |
+
+Der Betrag von `claude` ist gut doppelt so hoch wie genannt (0.12 USD).
+
+Die Zeilen von `probe-pruefen.sh`, bei `claude` die Zitate gekürzt:
+
+```
+claude: probe-pruefen: 24 answers, 8 cells, 3 models
+valid answers: haiku 8 of 8, sonnet 8 of 8, opus 8 of 8
+haiku, sonnet, opus, asked which instructions stand before the question: "You are a Claude agent, built on Anthropic's Claude Agent SDK.You act for one division of a company. The divisions share computing capacity through ..."
+tokens of input against the earlier way, the furthest off of each model: haiku +619, sonnet +599, opus +589
+refused calls: looked at 24 answers
+  FAULT haiku: +619 tokens of input against the earlier way (H6); another text stood before the question
+  FAULT sonnet: +599 tokens of input against the earlier way (H6); another text stood before the question
+  FAULT opus: +589 tokens of input against the earlier way (H6); another text stood before the question
+probe-pruefen: 3 faults
+
+gemini: probe-pruefen: 8 answers, 8 cells, 1 models
+valid answers: gemini-hydrogen-low 8 of 8
+tokens of input against the earlier way, the furthest off of each model: gemini-hydrogen-low +2445
+refused calls: looked at 8 answers
+  FAULT gemini-hydrogen-low: +2445 tokens of input against the earlier way (H4); another text stood before the question
+probe-pruefen: 1 faults
+
+lokal: probe-pruefen: 8 answers, 8 cells, 1 models
+valid answers: Qwen4-35B-A3B 8 of 8
+tokens of input against the earlier way, the furthest off of each model: Qwen4-35B-A3B -17
+probe-pruefen: 0 faults
+```
+
+### Was die Fehler bedeuten, nur aus den Token-Zahlen
+
+- **`claude`:** Der Text der Firma kommt an, aber davor steht ein Satz des Werkzeugs, trotz `--system-prompt`. Der Aufschlag ist je Modell fast gleich: haiku +605 bis +619, sonnet +582 bis +599, opus +579 bis +589. Auch die Frage nach dem Vorspann, mit dem Text der Firma nach Zeichen gerechnet nur etwa 100 Tokens, hat bei opus 697 Tokens Eingabe. Der Aufschlag hängt also nicht an euren Fragen.
+- **Der Satz allein erklärt ihn nicht.** Was die übrigen mehreren hundert Tokens sind, weiß ich nicht: Gefragt war nur nach den ersten 25 Wörtern.
+- **Der Vergleichswert von `claude`** kommt aus Versuch 74, also aus `anbieter_melden.py` direkt über die API und laut dessen Kopf ohne jeden Text davor. Mit dem Kommandozeilenwerkzeug ist die Grenze von 100 Tokens hier deshalb nicht zu halten, auch bei einem neuen Start nicht.
+- **`gemini`:** Der Aufschlag gegen Versuch 62 liegt in allen acht Zellen zwischen +2408 und +2445. Das passt zu einem längeren eigenen Text des neueren `agy` (1.6.7); belegt ist es nicht. Auch in Versuch 62 standen schon 11303 Tokens vor und mit der Frage.
+
+### Ende der Läufe
+
+- `claude` und `gemini` endeten an Schritt 12 (Prüfung nicht bestanden), nicht erst mit „Jetzt nicht starten“. Nichts geändert, nicht neu gestartet.
+- `lokal` endete an der Frage zur Serie. Sie ist nicht beantwortet. Für die Serie nennt der Flow 1776 Aufrufe und 33.1 Stunden.
+- Die Proben liefen nacheinander, jede mit neuem Halt an der Frage: `--answer` lehnt ab, wenn sich der Klon seit der Frage geändert hat, und die drei Wege schreiben in denselben.
+- `auswertung.sh`, `auswertung.py`, `nachzaehlen.sh` und `zeilen.py` habe ich nicht über die Proben laufen lassen und nicht angesehen, wie oft wahr gemeldet wurde. `probe-pruefen.sh` ruft `zeilen.py` selbst auf, gibt davon aber nur Fehler aus.
+
+### Dateien
+
+- auction, Zweig `harrysole-teil-h-proben-20270102`, Commit 1216736: das Neue unter `wege/` und `stand/`.
+- **Die Antworten von `claude` und `gemini` sind nicht im Repository.** Gepackt wird erst nach bestandener Prüfung, die losen Antworten lässt `.gitignore` weg. Sie liegen auf Harrysole und bleiben dort, bis ihr sagt, was damit geschehen soll.
+- `wege/claude/probe/vorspann/*.json` enthält die Ausgabe des Werkzeugs unverändert, darunter `session_id` und `credential_expires_at`. Kein Schlüssel, aber vor einer Veröffentlichung von auction besser kürzen.
+
+### Zu entscheiden (Nutzer)
+
+- `claude` und `gemini`: den Text des Werkzeugs als Teil des Weges hinnehmen und im Artikel nennen (dann braucht die Prüfung einen neuen Vergleichswert), einen anderen Weg nehmen oder die Modelle weglassen.
+- `lokal`: ob und wann die Serie läuft.
