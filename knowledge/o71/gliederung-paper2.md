@@ -1,6 +1,6 @@
 ---
 type: gliederung
-title: "Paper 2, one page: does a subsidy buy truth, or do the suppliers absorb it?"
+title: "Paper 2, outline: is a market among agents worth it when finding one's value uses the capacity being shared?"
 status: draft
 updated: 2027-01-02
 topic: O#71
@@ -9,6 +9,46 @@ topic: O#71
 # Paper 2: Who Pays for Truth? Subsidised Markets with Language Model Agents
 
 Outline asked for by the user on 24 December 2026; no trial, cost or change to Paper 1 is approved. "Calculated" means without a model.
+
+**State on 2 January 2027 (user; nothing measured, no trial or cost approved).** Two reviews of the plan below, by a Gemini model and by Claude on another machine
+(branches `harrysole-gemini-plan-paper2-20270102`, commit 2145665, and `harrysole-claude-paper2-gutachten-20270102`, commit d5c3050), reject it as outlined. What they found and we
+confirmed is under "Reviews" below. The user keeps the setting inside a firm and moves the question. The title above is the old working title and no longer fits.
+
+**Question now.** Inside a firm, head office sets few rules and divisions act on their own; agents of the divisions both run on the compute platform and bid for it. Paper 1 gave
+each agent its true figures and says so: figures an agent must estimate were not tested. Here an agent must find them, by reading documents and by trial runs on the platform
+itself, so finding one's value uses the capacity that is being shared. Is a market among such agents still worth it, and from what scarcity on?
+
+**What the user holds, and how far it is backed.** (1) Head office cannot allocate well because it does not know the values: the user's experience, not measured. (2) A plan by
+head office would need every value at once, found on the same platform, while a market can ask for more exactness where the allocation depends on it: an argument, not measured.
+(3) Whether a few classes (urgent, normal, can wait) are enough depends on the number of jobs relative to the capacity of the platform: an argument, not measured; in Paper 1 the
+generator sets the scarcity. (4) Central rules cost on every call, for example a long system prompt: what stands before a question is measured in Paper 1 for its ways of calling.
+(5) The worth of a job should be readable from indicators afterwards; that separates an agent that misstates from one that estimates badly. Not part of any trial so far.
+
+**Claims to test** (none measured): (a) with figures the agents must find, the market's lead over the queue shrinks or turns, by the capacity the finding uses and by the errors
+it leaves; Paper 1 measured a lead of under 4 percentage points with truthful agents that were given their figures; (b) rough classes first and exact figures only where the
+allocation depends on them keep most of the lead at a fraction of the trial runs; (c) a full plan that finds every value at once uses more capacity than the stepwise market
+and is no better in surplus; (d) the tighter the capacity, the more the exact figures are worth.
+
+**Three things to keep apart:** what misstating costs (Paper 1), what a wrong estimate costs, what estimating costs.
+
+**Limits set by the user:** budgets of the divisions are given and bind; where they come from is not studied. Suppliers that overstate their costs are no longer the core.
+
+**Nearest work for the new question** (one pass, search excerpts only, nothing read in full): bidders who must compute their values at a cost [Larson and Sandholm 2001 (SNIP)];
+auctions that ask for less because they proceed step by step (D. Parkes, "Auction Design with Costly Preference Elicitation"; search excerpt, year not confirmed); language models as proxies that ask a person step by step [Huang et al. 2025, arXiv 2501.14625 (SNIP)];
+the token cost of one bidding decision is small against the profit at stake [arXiv 2611.34068 (SNIP)], so the cost that matters here is trial runs and reading, not thinking.
+The setting itself, head office and divisions that report truthfully, is old [Groves and Loeb 1979 (META)], doi 10.1287/mnsc.25.3.221; it must be read before anything is claimed.
+We found no work in which estimating uses the resource that is auctioned. That is not a claim of novelty.
+
+**Reviews (2 January), checked by us.** Both are right that the example below does not carry the old question: 1840 is not the lone supplier's best overstatement. In
+[paper2-beispiel.py](paper2-beispiel.py) an overstatement of 2000 gains the supplier 2000 while the outside money falls from 1880 to 1560, because the buyers then pay 660 instead of
+180. Beyond 1840 the supplier takes the buyers' surplus, not the subsidy. Also from the reviews, not checked by us beyond the catalogue entries: the overstatement moves money
+inside the firm and leaves the surplus as it is, so head office has no stated reason to stop it; the four means of head office are four small experiments; "agents overstate
+little" would mostly measure the wording. Both reviews advise a public programme in place of a firm; the user keeps the firm (above). What both leave open, and a possible
+smaller study: two suppliers that are both agents, undercutting or holding prices up.
+
+---
+
+**Earlier plan (24 December 2026, with the firm setting added on 2 January before the reviews). Kept for the record; no longer the core.**
 
 **Question.** Where suppliers give quantity discounts, a market that rewards truthful buyers can pay out more than it takes in. Outside money, for example from a state, can
 cover the gap. Does it buy truthful statements, or do suppliers that are agents too raise their stated costs and absorb it? Paper 1 leaves this open: its suppliers post fixed prices.
@@ -22,7 +62,7 @@ pivot rule; suppliers get the cost they state.
 | A alone | 1840 | 180 | 1880 | 1840 |
 | A and a truthful rival | 100 | 180 | 40 | 0 |
 
-The outside money pays a lone supplier's whole overstatement; a truthful rival with the same costs stops it.
+Corrected on 2 January: the row with 1840 is the largest overstatement the outside money pays in full, not the supplier's best one (see "Reviews" above). A truthful rival with the same costs stops the overstatement in this example.
 
 **Claims to test** (none measured): (1) model suppliers overstate more when outside money covers the gap than when the market must balance; (2) a second supplier or a cap on
 the subsidy holds this down; (3) the subsidy then buys less surplus than calculated at fixed supplier prices.
