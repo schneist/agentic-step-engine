@@ -2,7 +2,7 @@
 type: gliederung
 title: "Paper 2, one page: does a subsidy buy truth, or do the suppliers absorb it?"
 status: draft
-updated: 2026-12-24
+updated: 2027-01-02
 topic: O#71
 ---
 
@@ -46,7 +46,34 @@ by the pivot rule, where truth is a best answer. Measures: overstatement, outsid
 arXiv 2609.02580 (ABS)]. None of the four abstracts names models stating suppliers' costs in a subsidised market. That is not yet a claim of novelty.
 
 **What could sink it.** "Obvious: pay what they state and they state more" (the answer must be how much, and what stops it). "Common good" is not measured: say surplus. We need a setting with a funder and
-separate owners; candidate: a public programme that buys compute from private providers (not checked).
+separate owners; candidates: a public programme that buys compute from private providers (not checked), or a firm (below).
+
+**Setting inside a firm** (user, 2 January 2027; nothing measured, no design or cost approved). The funder is the firm's head office, the buyers are its divisions, and the suppliers are
+internal IT departments that state their own costs. Three things are easier than in an open market: head office can make the platform mandatory, it can cover a gap because the money is its own,
+and the surplus of the whole firm is a stated goal. The question stays the same where an IT department has an interest of its own: does the money of head office buy truthful statements, or does
+the department absorb it? What a department wants (load, budget, staff) is not settled by the literature we saw and would be varied in the wording of the role.
+
+Means of head office, to be compared by what truth costs under each:
+
+| Means | What it costs the firm |
+|---|---|
+| none: the gap is covered without limit | the overstated costs |
+| competition: a second IT department | keeping a department that gets few orders |
+| audit: stated costs are checked with some probability | the checks |
+| cap: an outside price as the limit | little, if a comparable outside price exists |
+
+In the example above one supplier is cheapest (a first run costs 100, each further one 60), and the truthful rival stops the overstatement without getting an order. The example prices
+that rival at nothing; in a firm a department without orders still has to be kept. Head office then pays either way, the overstatement or the rival, and that is the title's question. None of
+this is measured.
+
+**Nearest work for the firm setting** (one pass on 2 January, abstracts only): internal markets for compute in which teams bid and the operator sets prices
+[Stokely et al. 2009, arXiv 2503.17691 (ABS)], [Sivan et al. 2026, arXiv 2607.09802 (ABS)]; neither abstract names suppliers that state costs. Language models as sellers reach prices above the
+competitive level, and the wording moves how far [Fish et al. 2024, arXiv 2404.00806 (ABS)]: collusion between two departments is a limit to name, not a contribution. Language models misreport
+for gain less often than people in classic dishonesty tasks, more with higher stakes [Ozer et al. 2026, arXiv 2612.08897 (ABS)]: model suppliers may overstate little, which would itself be the
+result. Audit policies against misreporting agents exist as theory [Das et al. 2026, arXiv 2604.25085 (ABS)]; we found no measurement of model agents under audit. That is not yet a claim of novelty.
+
+**Objections in the firm setting:** "head office can simply check the costs" (audit is therefore an arm with its cost, not an assumption); two departments of one firm meet again and again
+(repeated rounds, or named as a limit); internal money may not bind divisions the way real money does (not addressed by this outline).
 
 **First steps:** best-answer calculation for suppliers, no model calls, to see whether the effect is worth measuring; then the literature; then a written design and a probe with its amount named first.
 
