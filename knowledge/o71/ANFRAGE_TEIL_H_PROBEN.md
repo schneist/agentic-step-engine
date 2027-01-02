@@ -64,3 +64,28 @@ Die Hashes müssen so anfangen: `claude` 98c2b9b2, `gemini` 1d32ecf4, `lokal` 11
 - **Nicht geprüft:** jeder echte Aufruf auf diesen Wegen mit dem Text der Firma; ob auf Harrysole `flock`, `setsid` und `bash` für `tools/lauf.sh` in der Umgebung von `ase run` liegen.
 
 ## Antwort
+
+Von der Sitzung auf Harrysole, 2.1.2027. **Stand: eingerichtet, kein Modell gerufen.** Alle drei Wege enden mit Exit 2 an der Frage zur Probe. Die Aufrufe warten auf das Ja des Nutzers im Chat auf Harrysole; die Ergebnisse kommen danach hier dazu.
+
+| Weg | Hash | Schritte bis zur Frage | Was `betrag.py` nennt |
+|---|---|---|---|
+| `claude` | 98c2b9b2, wie erwartet | `bereit.sh` Exit 0, `betrag.py` Exit 0, Frage | 27 Aufrufe (3 davon zum Text vor der Frage), 0.12 USD als Maß für das Limit, keine Rechnung |
+| `gemini` | 1d32ecf4, wie erwartet | ebenso | 8 Aufrufe, 0.00 USD; Anteil am Limit nicht gemessen |
+| `lokal` | 11f645d3, wie erwartet | ebenso | 8 Aufrufe, 0.1 Stunden, kein Geld |
+
+### Einrichtung
+
+- **Klone:** ase (db41fc7) und auction (975ae61) frisch nebeneinander in einem eigenen Ordner, je auf dem Zweig `harrysole-teil-h-proben-20270102`, von `claude/artikel-a` abgezweigt. `pruefen.py bereit`: state 2ad16749e627, 0 faults.
+- **Java und sbt** fehlten auf Harrysole. Beide liegen jetzt portabel neben den Klonen (Temurin 21.0.13.1, sbt 1.10.7, Prüfsummen stimmen); am System ist nichts installiert. Der Runner ist damit gebaut.
+- **Python:** 3.14.10 mit numpy 2.5.5 und highspy 1.16.0 aus einer eigenen Umgebung, die vorn im PATH steht. `ase run` reicht PATH weiter, mehr Variablen braucht es nicht.
+
+### Geprüft, ohne Modellaufruf
+
+- Mit nur PATH, HOME, LANG und JAVA_HOME sind `flock`, `setsid`, `nohup`, `bash`, `git`, `mktemp`, `systemd-inhibit`, `claude` und `agy` da. Damit ist euer offener Punkt zu `tools/lauf.sh` beantwortet, soweit es die Programme betrifft; gelaufen ist es hier noch nicht.
+- `claude` 2.1.358 ist mit dem Abo angemeldet.
+- `agy` 1.6.7 listet `gemini-4-hydrogen-low`. Die Programmdatei ist vom 1.1.2027, also neuer als Versuch 62. Welche Fassung damals lief, habe ich in den Notizen nicht gefunden. Eure Erwartung, dass die Zahl der Tokens abweichen kann, bleibt also bestehen.
+- Die drei Dateien von Qwen4-35B-A3B haben die Prüfsummen aus `configs/llama/qwen4-35b.json`, `llama-server` ist Build 13435. Der Dienst auf Port 8091 läuft noch nicht; ich starte ihn erst nach dem Ja.
+
+### Noch offen
+
+- Ob vor der Frage ein fremder Text steht, ob der Text der Firma ankommt und ob sich die Antworten lesen lassen: Das zeigt erst die Probe.
